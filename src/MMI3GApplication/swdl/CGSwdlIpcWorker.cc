@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 /* asmtree-syms: _ZN15CGSwdlIpcWorkerD1Ev=0x08fa5f40 _ZTV15CGSwdlIpcWorker=0x0994d84c _ZN11CWorkerBaseC2Ev=0x08c781e8 _ZN15CGSwdlIpcWorkerC1EPiS0_RK9CHBStringh=0x08fa626c _ZN13CHBIpcMessageC1Ev=0x08fa6760 _ZN13CHBIpcMessageC1ERKS_=0x08fa6788 _ZN13CHBIpcMessageD1Ev=0x08fa67a0 _ZN31CGSwdlIpcWorkerNotificationDataC1E13CHBIpcMessage=0x08fa5e64 _ZN31CGSwdlIpcWorkerNotificationDataD1Ev=0x08fa5e8c memset=0x0804b7cc memcpy=0x08049910 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CGSwdlIpcWorker.h"
 #include "CHBSWDLDebugLog.h"
 #include "CHBTrace.h"
+#include "CHBEvent.h"
 
 struct fd_set {
     unsigned m_bits[8];
@@ -38,13 +39,6 @@ struct IpcRequest {
 extern const IpcRequest openRequest __asm__("d_0994d95a");
 
 enum { WorkerContinue = 10 };
-
-class CHBEvent {
-public:
-    virtual ~CHBEvent();
-    virtual void vf08();
-    virtual void post();
-};
 
 class CGSwdlIpcWorkerNotificationData {
 public:
@@ -100,7 +94,7 @@ void CGSwdlIpcWorker::init()
     CHBIpcMessage message;
     IpcRequest request = openRequest;
     message.set(&request.m_code, request.m_length, 1);
-    createNotificationEvent(CGSwdlIpcWorkerNotificationData(message))->post();
+    createNotificationEvent(CGSwdlIpcWorkerNotificationData(message))->send();
 }
 
 int CGSwdlIpcWorker::execute()
@@ -125,7 +119,7 @@ int CGSwdlIpcWorker::execute()
             int count = ipcRead(*m_handle, m_buffer, 254);
             if (count > 0 && m_buffer[0] + m_headerLength == count) {
                 message.set(m_buffer, count, 0);
-                createNotificationEvent(CGSwdlIpcWorkerNotificationData(message))->post();
+                createNotificationEvent(CGSwdlIpcWorkerNotificationData(message))->send();
             } else {
                 trace.info(msgReadFailed, count, m_buffer[0] + m_headerLength);
                 swdlDebugLog(msgReadFailed, count, m_buffer[0] + m_headerLength);

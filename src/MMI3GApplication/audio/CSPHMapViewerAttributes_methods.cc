@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CMapMotionC1Ev=0x08560c58 _ZN11CHBByteListC1Ev=0x08085636 _ZN11MapPositionC1Ev=0x08560280 _ZN11ScreenPointC1Ev=0x0856025c _ZN12CBthsIntListC1Ev=0x08073e7c _ZN15CNavSegmentListC1Ev=0x0855e124 _ZN17CMapRectangleListC1Ev=0x0855e094 _ZN17CSelectedSegmentsC1Ev=0x09061b78 _ZN19CGBrunnelHeightListC1Ev=0x081231d0 _ZN23CSPHMapViewerAttributesC1Ev=0x09066ec8 _ZN6SData2C1ERKS_=0x09061d6c _ZN8CMapViewC1Ev=0x09061bd4 _ZN8InfoListC1Ev=0x08562b14 _ZN9CDmsOrderC1Ev=0x0810f770 _ZN9CPPosInfoC1Ev=0x0855e2a0 memcpy=0x08049910 */
+
+#include "CHBByteList.h"
 
 class SData {
 public:
@@ -17,14 +19,6 @@ public:
     char m_unused0[16];
     int m_16;
     int m_20;
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-    char m_data0[16];
 };
 
 class CMapRectangleList {

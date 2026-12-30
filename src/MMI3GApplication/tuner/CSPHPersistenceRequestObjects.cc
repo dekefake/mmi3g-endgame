@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN14CNavStringListC1Ev=0x080642b0 _ZN22CSPHPersistenceRequestC1Ev=0x0871ad7c */
+/* asmtree-syms: _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN13CHBStringListC1Ev=0x080642b0 _ZN22CSPHPersistenceRequestC1Ev=0x0871ad7c */
 #include "CHBString.h"
-
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CPersistenceData {
 public:
@@ -36,7 +30,7 @@ private:
     int m_40[4];
     CPersistenceIntArray m_56;
     int m_60[3];
-    CNavStringList m_72;
+    CHBStringList m_72;
 };
 
 CSPHPersistenceRequest::CSPHPersistenceRequest()

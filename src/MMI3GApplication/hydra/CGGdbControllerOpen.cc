@@ -162,10 +162,10 @@ static inline void resetDatabase(SGGdbDatabase &database)
     database.m_database.release();
     database.m_loader.release();
     database.m_rasterBlob.release();
-    database.m_areaStyles.clear();
-    database.m_lineStyles.clear();
-    database.m_pointStyles.clear();
-    database.m_roadIcons.clear();
+    database.m_areaStyles.resize(0, CHBString());
+    database.m_lineStyles.resize(0, CHBString());
+    database.m_pointStyles.resize(0, CHBString());
+    database.m_roadIcons.resize(0, CHBString());
     database.m_8 = 0;
     database.m_state = SGGdbDatabase::Closed;
 }

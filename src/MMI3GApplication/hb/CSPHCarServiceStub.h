@@ -1,7 +1,7 @@
 #ifndef CSPHCARSERVICESTUB_H
 #define CSPHCARSERVICESTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct CHBReportData {
     CHBReportData &operator=(const CHBReportData &other) __asm__("FUN_08086194");
@@ -126,7 +126,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     CarServiceStubAttributes m_attributes;
     int m_states[25];
 };

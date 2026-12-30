@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN16CGGRJobEventBaseC2Ev=0x08075b40 _ZN24CGScenerySegmentJobEventC1ERK19SGScenerySegmentJob=0x092a550c _ZTV24CGScenerySegmentJobEvent=0x09a01438 __movstrSI12_i4=0x0804d180 _ZN14CGSceneryRangeC1ERKS_=0x08121ba0 */
-class CGGRJobEventBase {
-public:
-    CGGRJobEventBase();
-    virtual ~CGGRJobEventBase();
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+/* asmtree-syms: _ZN8CHBEventC2Ev=0x08075b40 _ZN24CGScenerySegmentJobEventC1ERK19SGScenerySegmentJob=0x092a550c _ZTV24CGScenerySegmentJobEvent=0x09a01438 __movstrSI12_i4=0x0804d180 _ZN14CGSceneryRangeC1ERKS_=0x08121ba0 */
 
-private:
-    int m_0[4];
-};
+#include "CHBEvent.h"
 
 struct SGSceneryVertex {
     int m_x;
@@ -29,7 +23,7 @@ struct SGScenerySegmentJob {
     CGSceneryRange m_range;
 };
 
-class CGScenerySegmentJobEvent : public CGGRJobEventBase {
+class CGScenerySegmentJobEvent : public CHBEvent {
 public:
     CGScenerySegmentJobEvent(const SGScenerySegmentJob &job);
     virtual ~CGScenerySegmentJobEvent();

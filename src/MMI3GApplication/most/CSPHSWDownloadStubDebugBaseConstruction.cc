@@ -1,20 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CSwdlDeviceInfoDataD1Ev=0x08626f14 _ZN9CHBStringD1Ev=0x08077774 _ZN31CSPHSWDownloadStubDebugBaseDataD1Ev=0x0872e700 _ZTV27CSPHSWDownloadStubDebugBase=0x095d9878 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN31CSPHSWDownloadStubDebugBaseDataC1Ev=0x08657eac _ZN13CDirectoryRowC1Ev=0x0872e6dc _ZN19CSwdlDeviceTypeListC1Ev=0x08623868 _ZN14CNavStringListC1Ev=0x080642b0 _ZN27CSPHSWDownloadStubDebugBaseC2Ev=0x0872e868 */
+/* asmtree-syms: _ZN19CSwdlDeviceInfoDataD1Ev=0x08626f14 _ZN9CHBStringD1Ev=0x08077774 _ZN31CSPHSWDownloadStubDebugBaseDataD1Ev=0x0872e700 _ZTV27CSPHSWDownloadStubDebugBase=0x095d9878 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN31CSPHSWDownloadStubDebugBaseDataC1Ev=0x08657eac _ZN13CDirectoryRowC1Ev=0x0872e6dc _ZN19CSwdlDeviceTypeListC1Ev=0x08623868 _ZN13CHBStringListC1Ev=0x080642b0 _ZN27CSPHSWDownloadStubDebugBaseC2Ev=0x0872e868 */
 #include "CHBString.h"
 #include "CHBStubBase.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
 class CDirectoryRow {
 public:
     CDirectoryRow();
-
-    int m_0;
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
 
     int m_0;
 };
@@ -55,8 +49,8 @@ public:
     int m_180[14];
     CSwdlDeviceTypeList m_236;
     int m_240[4];
-    CNavStringList m_256;
-    int m_260[4];
+    CHBStringList m_256;
+    int m_272;
     int m_276;
     int m_280;
     int m_284;

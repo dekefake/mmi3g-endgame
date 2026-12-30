@@ -1,16 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN25CCarParkingSystemPresCtrlD1Ev=0x0886b254 _ZN25CCarParkingSystemPresCtrlD0Ev=0x0886b2e8 _ZTV25CCarParkingSystemPresCtrl=0x09677b00 _ZN16CCarPresCtrlBaseD2Ev=0x080753b4 _ZN16CCarPresListenerD2Ev=0x0915cd2c _ZdlPv=0x0807e414 _ZThn20_N25CCarParkingSystemPresCtrlD1Ev=0x0886b248 _ZThn20_N25CCarParkingSystemPresCtrlD0Ev=0x0886b2dc */
-struct CCarPresCtrlBase {
-    virtual ~CCarPresCtrlBase();
-    char pad[16];
-};
+/* asmtree-syms: _ZN25CCarParkingSystemPresCtrlD1Ev=0x0886b254 _ZN25CCarParkingSystemPresCtrlD0Ev=0x0886b2e8 _ZTV25CCarParkingSystemPresCtrl=0x09677b00 _ZN9CHBObjectD2Ev=0x080753b4 _ZN16CCarPresListenerD2Ev=0x0915cd2c _ZdlPv=0x0807e414 _ZThn20_N25CCarParkingSystemPresCtrlD1Ev=0x0886b248 _ZThn20_N25CCarParkingSystemPresCtrlD0Ev=0x0886b2dc */
+
+#include "CHBObject.h"
+
 struct CCarPresListener {
     virtual ~CCarPresListener();
 };
 struct CCarPresItem {
     virtual ~CCarPresItem();
 };
-struct CCarParkingSystemPresCtrl : CCarPresCtrlBase, CCarPresListener {
+struct CCarParkingSystemPresCtrl : CHBObject, CCarPresListener {
     virtual void k0();
     virtual void k1();
     virtual void k2();

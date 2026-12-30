@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CSGMapWindowIdC1Ei=0x080d2bce _ZN14CSGMapWindowIdC1Ev=0x080d2bbc _ZN12CSGMapWindowC1Ev=0x080d2cc8 _ZN12CSGMapWindowC1EiijRK12CSGMapExtentS2_=0x080d2cf4 _ZN20CSGMapWindowResponseC1ERKS_=0x080d23dc _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x0807d454 _ZN9CHBStringD1Ev=0x08077774 _ZN17CSGTmcDataMessageC1Ev=0x080ec3cc _ZN12CSwdlMessageC2Ev=0x08075b40 _ZTV17CSGTmcDataMessage=0x093e6564 _ZN12CTmcDataItemC1Ev=0x080ec3a0 _ZN14SGMapZoomScaleC1ERKS_=0x0810f660 _ZN16CMapGuidanceInfoC1Eiii20CMapGuidanceDistanceRK9CHBString=0x0810f984 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+/* asmtree-syms: _ZN14CSGMapWindowIdC1Ei=0x080d2bce _ZN14CSGMapWindowIdC1Ev=0x080d2bbc _ZN12CSGMapWindowC1Ev=0x080d2cc8 _ZN12CSGMapWindowC1EiijRK12CSGMapExtentS2_=0x080d2cf4 _ZN20CSGMapWindowResponseC1ERKS_=0x080d23dc _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x0807d454 _ZN9CHBStringD1Ev=0x08077774 _ZN17CSGTmcDataMessageC1Ev=0x080ec3cc _ZN8CHBEventC2Ev=0x08075b40 _ZTV17CSGTmcDataMessage=0x093e6564 _ZN12CTmcDataItemC1Ev=0x080ec3a0 _ZN14SGMapZoomScaleC1ERKS_=0x0810f660 _ZN16CMapGuidanceInfoC1Eiii20CMapGuidanceDistanceRK9CHBString=0x0810f984 */
 #include "CHBString.h"
+#include "CHBEvent.h"
 
 class CHBMessageStream;
 
@@ -111,15 +112,6 @@ CSGMapWindowResponse::CSGMapWindowResponse(const CSGMapWindowResponse &other)
 
 #pragma interface
 
-class CSwdlMessage {
-public:
-    CSwdlMessage();
-    virtual ~CSwdlMessage();
-
-private:
-    int m_4[4];
-};
-
 class CTmcDataItem {
 public:
     CTmcDataItem();
@@ -128,7 +120,7 @@ private:
     int m_0[4];
 };
 
-class CSGTmcDataMessage : public CSwdlMessage {
+class CSGTmcDataMessage : public CHBEvent {
 public:
     CSGTmcDataMessage();
     virtual ~CSGTmcDataMessage();

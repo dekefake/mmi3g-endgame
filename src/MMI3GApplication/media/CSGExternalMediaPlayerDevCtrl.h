@@ -2,6 +2,7 @@
 #define CSGEXTERNALMEDIAPLAYERDEVCTRL_H
 
 #include "CHBString.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -36,15 +37,6 @@ struct CPublisherRequest {
 struct CAttributeRequest {
     int m_tag;
     int m_index;
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 class CExternalMediaPlayerNotification {

@@ -2,14 +2,9 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN27CDiagnoseSpeechServiceProxyC1EPKcRK10CHBChannel=0x09087b08 _ZTV27CDiagnoseSpeechServiceProxy=0x0998ef70 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_09087964");
-
-struct CHBStringList {
-    CHBStringList();
-
-    int m_0[4];
-};
 
 class CDiagnoseSpeechServiceProxy : public CHBProxyBase {
 public:

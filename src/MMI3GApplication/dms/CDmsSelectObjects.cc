@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN10CHBVariantC1Ev=0x08328cc4 _ZN9CDmsOrderC1Ev=0x0810f770 _ZN10CDmsSelectC1Ev=0x0831846c */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN10CHBVariantC1Ev=0x08328cc4 _ZN9CDmsOrderC1Ev=0x0810f770 _ZN10CDmsSelectC1Ev=0x0831846c */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CDmsOrder {
 public:
     CDmsOrder();
-
-    int m_0;
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
 
     int m_0;
 };
@@ -30,8 +24,7 @@ public:
 private:
     int m_0;
     CHBString m_4;
-    CNavStringList m_8;
-    int m_12[3];
+    CHBStringList m_8;
     CHBVariant m_24;
     int m_28;
     CDmsOrder m_32;

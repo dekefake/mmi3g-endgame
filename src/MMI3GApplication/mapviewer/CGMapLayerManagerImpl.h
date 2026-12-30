@@ -5,6 +5,7 @@
 
 #include "CGMapLayerWindow.h"
 #include "gf.h"
+#include "CHBObject.h"
 
 class CHBMessage;
 class CHBString;
@@ -51,16 +52,6 @@ public:
 
 private:
     int m_4[26];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    ~CHBObject();
-    virtual void destroy();
-
-private:
-    int m_4[4];
 };
 
 class CGMapLayerWindowMap {

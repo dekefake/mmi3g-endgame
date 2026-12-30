@@ -1,14 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN17CEmergencyNumListC1Ei=0x0806c468 _ZN17CEmergencyNumListD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBStringListC1Ei=0x0806c468 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #pragma interface
 #include "CHBTrace.h"
-
-struct CEmergencyNumList {
-    CEmergencyNumList(int capacity);
-    ~CEmergencyNumList();
-
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 extern const CHBTraceInfo traceNetReg __asm__("d_09d06d38");
 extern const CHBTraceInfo traceEmergFailed __asm__("d_09d06d50");
@@ -36,7 +30,7 @@ public:
     virtual void vf60(); virtual void vf61(); virtual void vf62(); virtual void vf63();
     virtual void vf64(); virtual void vf65(); virtual void vf66(); virtual void vf67();
     virtual void vf68();
-    virtual void responseReadEmergencyNumbers(const CEmergencyNumList &numbers, const int &result);
+    virtual void responseReadEmergencyNumbers(const CHBStringList &numbers, const int &result);
 };
 
 class CTelephonyDevicePhoneClientBaseImpl {
@@ -60,6 +54,6 @@ void CTelephonyDevicePhoneClientBaseImpl::requestReadEmergencyNumbersFailed(int 
 {
     CHBTrace trace(&traceEmergFailed);
     trace.info(s_emergFailed, error);
-    CEmergencyNumList numbers(0);
+    CHBStringList numbers(0);
     m_stub->responseReadEmergencyNumbers(numbers, convertError(error));
 }

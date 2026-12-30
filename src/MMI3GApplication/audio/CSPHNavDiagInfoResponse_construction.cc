@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN23CSPHNavDiagInfoResponseC1ERKS_=0x09069d60 */
 
-class CHBByteList {
-public:
-    CHBByteList();
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    char m_data0[16];
-};
+#include "CHBByteList.h"
 
 class CSPHNavDiagInfoResponse {
 public:

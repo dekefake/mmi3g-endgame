@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN18CDmsMultiStatementC2Ei=0x083151b0 _ZN13CHBStringListC1Ei=0x0806c468 _ZN24CHBDmsMultiStatementDataC1Ev=0x08315220 _ZN26CDmsMultiStatementInfoBaseD2Ev=0x083158a4 _ZN24CHBDmsMultiStatementInfoD1Ev=0x083158cc _ZN13CDmsStatementC2Ei=0x08309a28 _ZN14CNavStringListC1Ev=0x080642b0 _ZN19CHBDmsStatementDataC1Ev=0x08315b64 _ZN21CDmsStatementInfoBaseD2Ev=0x083161f8 _ZN19CHBDmsStatementInfoD1Ev=0x08316220 _ZTV16CHBDmsSqlActions=0x09487614 _ZN16CHBDmsSqlActionsC2Ev=0x08316670 _ZN16CHBDmsSqlActionsD2Ev=0x08316688 _ZTV21CHBDmsSqlStateMachine=0x09487654 _ZN21CHBDmsSqlStateMachineD1Ev=0x08316710 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN18CDmsMultiStatementC2Ei=0x083151b0 _ZN13CHBStringListC1Ei=0x0806c468 _ZN24CHBDmsMultiStatementDataC1Ev=0x08315220 _ZN26CDmsMultiStatementInfoBaseD2Ev=0x083158a4 _ZN24CHBDmsMultiStatementInfoD1Ev=0x083158cc _ZN13CDmsStatementC2Ei=0x08309a28 _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CHBDmsStatementDataC1Ev=0x08315b64 _ZN21CDmsStatementInfoBaseD2Ev=0x083161f8 _ZN19CHBDmsStatementInfoD1Ev=0x08316220 _ZTV16CHBDmsSqlActions=0x09487614 _ZN16CHBDmsSqlActionsC2Ev=0x08316670 _ZN16CHBDmsSqlActionsD2Ev=0x08316688 _ZTV21CHBDmsSqlStateMachine=0x09487654 _ZN21CHBDmsSqlStateMachineD1Ev=0x08316710 */
 
 #pragma interface
+
+#include "CHBStringList.h"
 
 class CDmsMultiStatement {
 public:
@@ -31,19 +33,11 @@ public:
     int m_0;
 };
 
-class CHBStringList {
-public:
-    CHBStringList(int value);
-
-    int m_0;
-};
-
 class CHBDmsMultiStatementData : public CDmsMultiStatement {
 public:
     CHBDmsMultiStatementData();
 
     CHBStringList m_36;
-    int m_40[3];
     int m_52;
     int m_56;
     int m_60;
@@ -65,19 +59,11 @@ public:
     virtual ~CHBDmsSqlStateMachine();
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
-};
-
 class CHBDmsStatementData : public CDmsStatement {
 public:
     CHBDmsStatementData();
 
-    CNavStringList m_64;
-    int m_68[3];
+    CHBStringList m_64;
     int m_80;
     int m_84;
     int m_88;

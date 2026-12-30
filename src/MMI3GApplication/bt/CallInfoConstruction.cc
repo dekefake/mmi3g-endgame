@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CListE54DataD1Ev=0x084ab06c _ZN12CListD54DataD1Ev=0x084ab044 _ZN12CListC54DataD1Ev=0x084ab01c _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN12CListB54DataD1Ev=0x084aaff4 _ZN12CListA54DataD1Ev=0x084aafcc _ZN8CallInfoD1Ev=0x08f7c3f8 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CListE54DataD1Ev=0x084ab06c _ZN12CListD54DataD1Ev=0x084ab044 _ZN12CListC54DataD1Ev=0x084ab01c _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN12CListB54DataD1Ev=0x084aaff4 _ZN12CListA54DataD1Ev=0x084aafcc _ZN8CallInfoD1Ev=0x08f7c3f8 */
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CListA54Data {
 public:
@@ -61,12 +56,10 @@ private:
     int m_20[3];
     CListB54Data m_32;
     int m_36[3];
-    CHBSqlStringList m_48;
-    int m_52[3];
+    CHBStringList m_48;
     CPersistenceIntArray m_64;
     int m_68[3];
-    CHBSqlStringList m_80;
-    int m_84[3];
+    CHBStringList m_80;
     CPersistenceIntArray m_96;
     int m_100[3];
     CListC54Data m_112;

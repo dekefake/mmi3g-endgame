@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBEvent.h"
 
 extern const char devicePath[] __asm__("s_096a5b98");
 
@@ -45,16 +46,6 @@ public:
 
 private:
     int m_0[3];
-};
-
-class CHBEvent {
-public:
-    CHBEvent();
-    virtual ~CHBEvent();
-    virtual void e2();
-    virtual void e3();
-    virtual void e4();
-    int m_4[4];
 };
 
 class CIOControllerEvent : public CHBEvent {

@@ -1,17 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN21CSGMicrophoneResponseC1ERKS_=0x08fb6880 _ZN22CSGBTTelephonyResponseC1ERKS_=0x0846b38c _ZN25CSGMicrophoneResponseDataC1Ev=0x08f73bcc */
-class CNavStringList;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN21CSGMicrophoneResponseC1ERKS_=0x08fb6880 _ZN22CSGBTTelephonyResponseC1ERKS_=0x0846b38c _ZN25CSGMicrophoneResponseDataC1Ev=0x08f73bcc */
+
+#include "CHBStringList.h"
+
 class CSGBTTelephonyResponse;
 class CSGMicrophoneResponse;
 class CSGMicrophoneResponseData;
-
-class CNavStringList {
-public:
-    CNavStringList();
-    CNavStringList &operator=(const CNavStringList &other) __asm__("FUN_080b1208");
-
-    int m_0;
-};
 
 class CSGBTTelephonyResponse {
 public:
@@ -20,7 +14,7 @@ public:
     int m_0;
     int m_4;
     int m_8;
-    CNavStringList m_12;
+    CHBStringList m_12;
 };
 
 class CSGMicrophoneResponseData {

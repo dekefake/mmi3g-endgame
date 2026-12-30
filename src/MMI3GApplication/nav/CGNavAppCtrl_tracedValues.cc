@@ -1,24 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CNavRouteLinesC1Ev=0x080642b0 _ZN14CNavRouteLinesD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #pragma interface
 #include "CHBString.h"
 #include "CHBTrace.h"
-
-class CNavRouteLines {
-public:
-    CNavRouteLines();
-    ~CNavRouteLines();
-    int count() const { return m_count; }
-    const CHBString &at(int index) const __asm__("FUN_080643b4");
-
-private:
-    int m_count;
-    int m_4[3];
-};
+#include "CHBStringList.h"
 
 class CNavRoute {
 public:
-    int toStrings(CNavRouteLines &lines) const __asm__("FUN_0833f304");
+    int toStrings(CHBStringList &lines) const __asm__("FUN_0833f304");
 };
 
 class CGNavAppEtcTarget {
@@ -484,10 +473,10 @@ void CGNavAppCtrlValues::set_RG_RemainingRoute(const CNavRoute &route)
         trace.debug(s_Set_RG_RemainingRoute_to);
     trace.info(s_Route_r);
     {
-        CNavRouteLines lines;
+        CHBStringList lines;
         route.toStrings(lines);
         for (int i = 0; i < lines.count(); ++i)
-            trace.info(s_routeLineFmt, lines.at(i).c_str());
+            trace.info(s_routeLineFmt, lines.operator[](i).c_str());
     }
     m_stub.set_RG_RemainingRoute(route);
 }
@@ -499,10 +488,10 @@ void CGNavAppCtrlValues::set_RG_CurrentRoute(const CNavRoute &route)
         trace.debug(s_Set_RG_CurrentRoute_to);
     trace.info(s_Route_r);
     {
-        CNavRouteLines lines;
+        CHBStringList lines;
         route.toStrings(lines);
         for (int i = 0; i < lines.count(); ++i)
-            trace.info(s_routeLineFmt, lines.at(i).c_str());
+            trace.info(s_routeLineFmt, lines.operator[](i).c_str());
     }
     m_stub.set_RG_CurrentRoute(route);
 }
@@ -514,10 +503,10 @@ void CGNavAppCtrlValues::set_OnOff_PendingRoute(const CNavRoute &route)
         trace.debug(s_Set_OnOff_PendingRoute_to);
     trace.info(s_Route_r);
     {
-        CNavRouteLines lines;
+        CHBStringList lines;
         route.toStrings(lines);
         for (int i = 0; i < lines.count(); ++i)
-            trace.info(s_routeLineFmt, lines.at(i).c_str());
+            trace.info(s_routeLineFmt, lines.operator[](i).c_str());
     }
     m_stub.set_OnOff_PendingRoute(route);
 }

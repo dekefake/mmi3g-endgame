@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBObjectD2Ev=0x080753b4 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN35CDatabaseAccessRequestReadIntSetJobD1Ev=0x08902c9c _ZN35CDatabaseAccessRequestReadIntSetJobD0Ev=0x08902ce0 _ZN38CDatabaseAccessRequestReadStringSetJobD1Ev=0x08902d94 _ZN38CDatabaseAccessRequestReadStringSetJobD0Ev=0x08902dd8 _ZN28CIOCPresCtrlSWVersionInfoIOCD1Ev=0x08905290 _ZN39CDatabaseAccessRequestReadIntSetJobBaseD2Ev=0x08c78064 _ZTV35CDatabaseAccessRequestReadIntSetJob=0x096bcb80 _ZTV38CDatabaseAccessRequestReadStringSetJob=0x096bcbb8 _ZTV28CIOCPresCtrlSWVersionInfoIOC=0x096be308 */
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -55,13 +56,6 @@ public:
     int m_pad[10];
     int m_value;
     int m_value2;
-};
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    int m_pad[4];
 };
 
 class CCarHandlerBase {

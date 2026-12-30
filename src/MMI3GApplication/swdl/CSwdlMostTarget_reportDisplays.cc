@@ -1,18 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN11CStringListC1Ev=0x080642b0 _ZN11CStringListD1Ev=0x0804d4b0 _ZN9CByteListC1Ev=0x08085636 _ZN9CByteListD1Ev=0x0808588c _ZN8CIntListC1Ev=0x08073e7c _ZN8CIntListD1Ev=0x0804d504 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CByteListC1Ev=0x08085636 _ZN9CByteListD1Ev=0x0808588c _ZN8CIntListC1Ev=0x08073e7c _ZN8CIntListD1Ev=0x0804d504 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern const char s_front[] __asm__("s_095cb6e8");
 extern const char s_left[] __asm__("s_095cb704");
 extern const char s_right[] __asm__("s_095cb720");
-
-class CStringList {
-public:
-    CStringList();
-    ~CStringList();
-    void append(const CHBString &item) __asm__("FUN_08064d54");
-    int m_0[4];
-};
 
 class CByteList {
 public:
@@ -43,7 +36,7 @@ CSwdlConfiguration *swdlConfiguration() __asm__("FUN_08681224");
 
 struct CSwdlMostTarget {
     void reportDisplays() __asm__("FUN_086d71a0");
-    void sendFiles(const CStringList &names, const CByteList &indices, const CIntList &versions, const CIntList &states)
+    void sendFiles(const CHBStringList &names, const CByteList &indices, const CIntList &versions, const CIntList &states)
         __asm__("FUN_086b2b4c");
     int m_0[121];
     int m_type;
@@ -52,7 +45,7 @@ struct CSwdlMostTarget {
 void CSwdlMostTarget::reportDisplays()
 {
     CSwdlConfiguration *configuration = swdlConfiguration();
-    CStringList names;
+    CHBStringList names;
     CByteList indices;
     CIntList states;
     CIntList versions;

@@ -1,15 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZN8BDBaseD2D2Ev=0x08c78280 _ZN7BDImplDD1Ev=0x083a8384 _ZN7BDImplDD0Ev=0x083a8280 _ZTV7BDImplD=0x094eb554 _ZN3BDAD1Ev=0x083ac7a4 _ZN3BDBD1Ev=0x083a12b4 _ZN3BDCD1Ev=0x083aced4 _ZN3BDDD1Ev=0x083a8218 _ZN3BDED1Ev=0x083acc70 _ZN3BDFD1Ev=0x0839e224 _ZN3BDGD1Ev=0x0839ef38 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN7BDImplDD1Ev=0x083a8384 _ZN7BDImplDD0Ev=0x083a8280 _ZTV7BDImplD=0x094eb554 _ZN3BDAD1Ev=0x083ac7a4 _ZN3BDBD1Ev=0x083a12b4 _ZN3BDCD1Ev=0x083aced4 _ZN3BDDD1Ev=0x083a8218 _ZN3BDED1Ev=0x083acc70 _ZN3BDFD1Ev=0x0839e224 _ZN3BDGD1Ev=0x0839ef38 */
 #pragma interface
 #include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const char fileD[] __asm__("s_094eb5a0");
 
-struct BDBaseD2 {
-    virtual ~BDBaseD2();
-    int m_4[10];
-};
 struct BDA { ~BDA(); int m_[1]; };
 struct BDB { ~BDB(); int m_[1]; };
 struct BDC { ~BDC(); int m_[1]; };
@@ -25,7 +22,7 @@ struct BDTarget {
 void releaseA(void *p, int a) __asm__("FUN_083ac2c4");
 void releaseB(void *p, int a) __asm__("FUN_083aec7c");
 
-struct BDImplD : public BDBaseD2 {
+struct BDImplD : public CHBWorkerThread {
     ~BDImplD();
     CHBString m_44;
     BDG m_48;

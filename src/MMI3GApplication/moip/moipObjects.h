@@ -3,14 +3,7 @@
 
 #pragma interface
 #include "CHBString.h"
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-    int m_4[4];
-};
+#include "CHBObject.h"
 
 class CNavSubSystemBaseConfig : public CHBObject {
 public:

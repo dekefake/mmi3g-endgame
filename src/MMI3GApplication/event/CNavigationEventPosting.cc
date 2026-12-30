@@ -1,10 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-enum { NoThread = 32767 };
-class CHBEvent {
-public:
-    void post(unsigned thread) __asm__("FUN_0807651c");
-};
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 
+#include "CHBEvent.h"
+
+enum { NoThread = 32767 };
 class CHBTMCMsgQueueRSPEvent : public CHBEvent {
 public:
     static void post(void *data, unsigned thread) __asm__("FUN_080eabe4");

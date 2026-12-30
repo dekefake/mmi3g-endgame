@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZTV12CSSSPresCtrl=0x096f31fc _ZN12CSSSPresCtrlC1Ev=0x0897b6ec _ZN16CSSSPresCtrlStubC2Ev=0x091afaf0 _ZN18CSpeechHmiListenerC2Ev=0x089c9d7c _ZN12CHddListenerC2Ev=0x0852ce94 _ZN13CHBDeviceBaseC2Ev=0x08075388 _ZN16CDiagnoseServiceC2EPKc=0x09086760 _ZN12CTTSListenerC2Ev=0x087386a8 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZTV12CSSSPresCtrl=0x096f31fc _ZN12CSSSPresCtrlC1Ev=0x0897b6ec _ZN16CSSSPresCtrlStubC2Ev=0x091afaf0 _ZN18CSpeechHmiListenerC2Ev=0x089c9d7c _ZN12CHddListenerC2Ev=0x0852ce94 _ZN9CHBObjectC2Ev=0x08075388 _ZN16CDiagnoseServiceC2EPKc=0x09086760 _ZN12CTTSListenerC2Ev=0x087386a8 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBObject.h"
+#include "CHBTimer.h"
 
 void *operator new(unsigned size) throw();
 
@@ -57,15 +59,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBDeviceBase {
-public:
-    CHBDeviceBase();
-    virtual ~CHBDeviceBase();
-
-private:
-    int m_4[4];
 };
 
 class CDiagnoseServiceListener {
@@ -157,15 +150,7 @@ CHddManager *hddManager(const char *name) __asm__("FUN_0852bc30");
 int connectTTSPresCtrl(const char *name) __asm__("FUN_08737b04");
 int connectSpeechIODevCtrl(const char *name) __asm__("FUN_089c8290");
 
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_0[4];
-};
-
-class CSSSPresCtrl : public CSSSPresCtrlStub, public CSpeechHmiListener, public CHddListener, public CHBDeviceBase,
+class CSSSPresCtrl : public CSSSPresCtrlStub, public CSpeechHmiListener, public CHddListener, public CHBObject,
                      public CDiagnoseService, public CTTSListener, public CHBTimerListener {
 public:
     CSSSPresCtrl();
@@ -210,8 +195,8 @@ CSSSPresCtrl::CSSSPresCtrl()
     readSpeechData();
 }
 
-CHBDeviceBase *createCSSSPresCtrl() __asm__("FUN_0804f9b8");
-CHBDeviceBase *createCSSSPresCtrl()
+CHBObject *createCSSSPresCtrl() __asm__("FUN_0804f9b8");
+CHBObject *createCSSSPresCtrl()
 {
     return new CSSSPresCtrl;
 }

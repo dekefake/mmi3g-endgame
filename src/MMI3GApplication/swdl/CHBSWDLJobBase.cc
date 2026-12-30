@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 /* asmtree-syms: __udivsi3_i4=0x0804a33c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN22CSWDLProgressEventDataC1Eiaii=0x086ddb28 _ZN22CSWDLProgressEventDataD1Ev=0x086ddb7c _ZN27CHBSWDLJobFinishedEventDataC1EP14CHBSWDLJobBasei=0x08f9dad0 _ZN27CHBSWDLJobFinishedEventDataD1Ev=0x08f9db34 */
 #include "CHBSWDLDebugLog.h"
 #include "CHBSWDLJobBase.h"
 #include "CHBTrace.h"
+#include "CHBEvent.h"
 
 extern const CHBTraceInfo traceFinish __asm__("d_09d7785c");
 extern const CHBTraceInfo traceSetInitialProgress __asm__("d_09d77868");
@@ -15,13 +16,6 @@ extern const char msgFinish[] __asm__("s_09948848");
 extern const char msgState[] __asm__("s_0994886c");
 extern const char msgThreadRunning[] __asm__("s_09948894");
 extern unsigned lastPercent __asm__("d_09a5c8d0");
-
-class CHBEvent {
-public:
-    virtual ~CHBEvent();
-    virtual void vf08();
-    virtual void post();
-};
 
 class CSWDLProgressEventData {
 public:
@@ -67,7 +61,7 @@ void CHBSWDLJobBase::progress(unsigned steps)
     if (m_dataObject)
         trace.info(msgProgressPercent, m_dataObject->name().c_str(), m_steps, m_totalSteps, percent);
     if (percent != lastPercent) {
-        createProgressEvent(CSWDLProgressEventData(1, percent, 0, 0))->post();
+        createProgressEvent(CSWDLProgressEventData(1, percent, 0, 0))->send();
         lastPercent = percent;
     }
 }
@@ -82,7 +76,7 @@ void CHBSWDLJobBase::finish(int errorCode)
         m_state = 0;
         m_steps = m_totalSteps;
     }
-    createJobFinishedEvent(CHBSWDLJobFinishedEventData(this, m_module))->post();
+    createJobFinishedEvent(CHBSWDLJobFinishedEventData(this, m_module))->send();
     deactivate();
     trace.info(msgState, m_state);
     swdlDebugLog(msgState, m_state);

@@ -1,20 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/browser -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
-
-class CHBStringList {
-public:
-    int count() const { return m_count; }
-    CHBString &operator[](int i) __asm__("FUN_080643b4");
-    int indexOf(const CHBString &text) const __asm__("FUN_080af8b8");
-    void append(const CHBString &text) __asm__("FUN_08064d54");
-    void remove(int first, int last) __asm__("FUN_080b4860");
-
-private:
-    int m_count;
-    int m_capacity;
-    CHBString *m_data;
-    CHBString m_default;
-};
+#include "CHBStringList.h"
 
 class CHBIntList {
 public:

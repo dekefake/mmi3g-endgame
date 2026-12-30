@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 /* asmtree-syms: _ZN10CAdbActionC2Ev=0x088a0854 _ZN13CVCardCommandC2Ev=0x088abc3c _ZN23CLwtPoiSearchResultBaseC2Ei=0x08f2652c _ZN13CHBProxyEntryC2Ev=0x080724d8 _ZN20CHBComponentRegistryC1Ei=0x0806d82e _ZN17CHBProxyIndexListC1Ei=0x08071480 _ZN10CHbMemberCC1Ev=0x0807162c _ZN9CManeuverC2Ev=0x082228d4 _ZN21CHRISegmentIdObject16C1Ev=0x0822c2b4 _ZN8CHBEventC2Ev=0x08075b40 _ZN10CHbMemberEC1Ei=0x085347e4 _ZN10CHbMemberFC1Ei=0x085369f8 _ZN13CHBLogDevBaseC2Ev=0x08c6ed74 _ZN22CResourcePrioMethodd80C1Ev=0x0853dc58 _ZN22CResourcePrioMethodd81C1Ev=0x0853dff0 _ZN24CResourcePrioPropertyd82C1Ev=0x0853e2c8 _ZN22CResourcePrioMethodd84C1Ev=0x0853e52c _ZN22CResourcePrioMethodd85C1Ev=0x0853e7e8 _ZN17CNdrEventReceiverC2Ev=0x085411b8 _ZN32CInfotainmentRecorderPropertyd00C1Ev=0x08751994 _ZN32CInfotainmentRecorderPropertyd01C1Ev=0x08751bc4 _ZN32CInfotainmentRecorderPropertyd02C1Ev=0x08751e84 _ZN32CInfotainmentRecorderPropertyd03C1Ev=0x0875214c _ZN11CPlayer1045C1Ev=0x087523a0 _ZN32CInfotainmentRecorderPropertyd05C1Ev=0x08752724 _ZN32CInfotainmentRecorderPropertyd06C1Ev=0x08752944 _ZN32CInfotainmentRecorderPropertyd07C1Ev=0x08752b18 _ZN32CInfotainmentRecorderPropertyd08C1Ev=0x08752cec _ZN32CInfotainmentRecorderPropertyd09C1Ev=0x0875303c _ZN32CInfotainmentRecorderPropertyd0aC1Ev=0x08753208 _ZN32CInfotainmentRecorderPropertyd0bC1Ev=0x087533dc _ZN32CInfotainmentRecorderPropertyd0cC1Ev=0x08753708 _ZN11CPlayer1046C1Ev=0x08753a24 _ZN32CInfotainmentRecorderPropertyd0fC1Ev=0x08753d74 _ZN32CInfotainmentRecorderPropertyd0dC1Ev=0x087540c4 _ZN32CInfotainmentRecorderPropertyd10C1Ev=0x08754414 _ZN9CMenu3345C1Ev=0x087545e8 _ZN32CInfotainmentRecorderPropertyd13C1Ev=0x087547bc _ZN9CHBStringC1Ei=0x08078b38 _ZN8CHbBaseIC2Ei=0x089727a4 _ZN11CHbMemberBFC1Ei=0x0831b288 _ZN11CHbMemberBGC1Ei=0x084d110c _ZN20CPatternPathListBaseC2Ev=0x08e62d18 _ZN11CFeatureRefC1Ei=0x08e5e69c _ZN11CHbMemberBIC1Ei=0x08e62e0c _ZN11CHbMemberBJC1Ei=0x08e64b0c _ZN6ch_mapC2Ei=0x08c7ba44 _ZN11CHbMemberBKC1Ei=0x08e6587c _ZTV16CStartViewAction=0x096914e8 _ZN16CStartViewActionC1Eiii=0x088a0910 _ZTV19CStartSpellerAction=0x09691520 _ZN19CStartSpellerActionC1Eiii=0x088a097c _ZTV29CVCardImportEntriesFromVector=0x09692398 _ZN29CVCardImportEntriesFromVectorC1Ev=0x088aa074 _ZTV21CVCardMoveFromBtInbox=0x096925c8 _ZN21CVCardMoveFromBtInboxC1Ev=0x088aa84c _ZTV27CVCardImportEntriesFromOadb=0x0969271c _ZN27CVCardImportEntriesFromOadbC1Ev=0x088aac10 _ZTV24CVCardDeleteUSBFileNames=0x09692bb4 _ZN24CVCardDeleteUSBFileNamesC1Ev=0x088ab944 _ZTV19CLwtPoiAmountResult=0x09922854 _ZN19CLwtPoiAmountResultC1Ev=0x08f254a4 _ZTV18CLwtPoiSpellResult=0x09922870 _ZN18CLwtPoiSpellResultC1Ev=0x08f25614 _ZTV11CHBProxyMux=0x093cb008 _ZN11CHBProxyMuxC1Ei=0x0807164c _ZTV13CPoiRouteList=0x09423e40 _ZN13CPoiRouteListC1Ev=0x0822c2d8 _ZTV22CHddMutexInternalEvent=0x09552d60 _ZN22CHddMutexInternalEventC1Ei=0x08534820 _ZTV30CHddDriveIdentityInternalEvent=0x09552e94 _ZN30CHddDriveIdentityInternalEventC1Ei=0x08536a34 _ZTV28CResourcePrioMethodd80LogDev=0x0955429c _ZN28CResourcePrioMethodd80LogDevC1Ei=0x0853ed5c _ZTV11CNdrObject2=0x095545d0 _ZN11CNdrObject2C1Ev=0x085411dc _ZTV38CInfotainmentRecorderPropertyd00LogDev=0x095e219c _ZN38CInfotainmentRecorderPropertyd00LogDevC1Ei=0x087553e0 _ZTV21CVCardParserAdbAction=0x0969153c _ZN21CVCardParserAdbActionC1Eii=0x088a09b0 _ZTV19CSmsIndexListResult=0x096f1880 _ZN19CSmsIndexListResultC1Ei=0x08972980 _ZTV21CSmsStorageListResult=0x096f1860 _ZN21CSmsStorageListResultC1Ei=0x08972a24 _ZTV15CAddLeafCmd1Arg=0x0986dd88 _ZN15CAddLeafCmd1ArgC1Ei=0x08e62d94 _ZTV15CAddPathCmd1Arg=0x0986dcf4 _ZN15CAddPathCmd1ArgC1Ei=0x08e62e28 _ZTV11CAddCsetCmd=0x0986dc5c _ZN11CAddCsetCmdC1Ei=0x08e64b28 _ZTV10CPathTable=0x0986ddec _ZN10CPathTableC1Ei=0x08e65898 */
 #pragma interface
+
+#include "CHBEvent.h"
 
 extern char g_s_09554694[] __asm__("s_09554694");
 
@@ -56,12 +58,6 @@ class CHRISegmentIdObject16 {
 public:
     CHRISegmentIdObject16();
     char m_0;
-};
-
-class CHBEvent {
-public:
-    CHBEvent();
-    virtual ~CHBEvent();
 };
 
 class CHbMemberE {
@@ -384,7 +380,6 @@ class CHddMutexInternalEvent : public CHBEvent {
 public:
     CHddMutexInternalEvent(int b);
     virtual ~CHddMutexInternalEvent();
-    char m_pad4[16];
     CHbMemberE m_20;
 };
 
@@ -392,7 +387,6 @@ class CHddDriveIdentityInternalEvent : public CHBEvent {
 public:
     CHddDriveIdentityInternalEvent(int b);
     virtual ~CHddDriveIdentityInternalEvent();
-    char m_pad4[16];
     CHbMemberF m_20;
 };
 

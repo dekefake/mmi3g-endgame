@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN15CGMapBoundsBaseC1Ev=0x09267e38 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN20CAreaUpdateEventBaseC1EP5SData=0x09268020 _ZTV15CGMapBoundsBase=0x099fa72c _ZTV20CAreaUpdateEventBase=0x099fa710 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+/* asmtree-syms: _ZN15CGMapBoundsBaseC1Ev=0x09267e38 _ZN8CHBEventC2Ev=0x08075b40 _ZN20CAreaUpdateEventBaseC1EP5SData=0x09268020 _ZTV15CGMapBoundsBase=0x099fa72c _ZTV20CAreaUpdateEventBase=0x099fa710 */
 #pragma interface
+
+#include "CHBEvent.h"
 
 class SData3;
 class CGTilePointer;
@@ -30,15 +32,7 @@ public:
     virtual void vf00();
 };
 
-class CHBInternalEvent {
-public:
-    CHBInternalEvent();
-    virtual void vf00();
-
-    char m_unused4[16];
-};
-
-class CAreaUpdateEventBase : public CHBInternalEvent {
+class CAreaUpdateEventBase : public CHBEvent {
 public:
     CAreaUpdateEventBase(SData *data);
 

@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN15CPMutePinWorkerC1EPKci=0x087ed290 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZTV15CPMutePinWorker=0x09634714 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 #pragma interface
 
@@ -40,14 +41,6 @@ public:
     int m_pad[65];
     int m_value;
     int m_value2;
-};
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual void v0();
-
-    int m_pad[10];
 };
 
 class CIODevice {

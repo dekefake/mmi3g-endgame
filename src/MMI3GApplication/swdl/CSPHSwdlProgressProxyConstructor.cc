@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN21CSPHSwdlProgressProxyC1EPKcRK10CHBChannel=0x08726d44 _ZTV21CSPHSwdlProgressProxy=0x095d90e4 _ZN12CSessionTimeC1Ev=0x087253a0 _ZN20CSwdlModuleStateListC1Ev=0x0861cb5c _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_08726b5c");
 
@@ -15,12 +16,6 @@ struct CSwdlModuleStateList {
     CSwdlModuleStateList();
 
     int m_0[6];
-};
-
-struct CHBStringList {
-    CHBStringList();
-
-    int m_0[4];
 };
 
 class CSPHSwdlProgressProxy : public CHBProxyBase {

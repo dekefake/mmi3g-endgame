@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBTimerListener.h"
+#include "CHBObject.h"
 
 class CMostEventClient
 {
@@ -25,13 +26,6 @@ public:
     CCarRecord *gatewayAccess() __asm__("FUN_08754ef4");
     CCarRecord *onOffAccess() __asm__("FUN_08754ee0");
     void removeClient(CMostEventClient *client) __asm__("FUN_08c6f068");
-};
-
-class CHBObject
-{
-public:
-    virtual ~CHBObject();
-    int m_4[4];
 };
 
 class CIOCState

@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _ZN10CHbObject8D0Ev=0x086d793c _ZN14CSWFileRequestC1ERKS_=0x0869b010 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN18CSGOnOffClientBaseD2Ev=0x08769b7c _ZN23CSwdlStoredTargetObjectD2Ev=0x086dad00 _ZN26CSWFileRequestWorkerThreadC1EP14CSWFileRequest=0x086d0464 _ZTV10CHbObject8=0x095cbad4 _ZTV26CSWFileRequestWorkerThread=0x095c953c _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBParaTag.h"
+#include "CHBWorkerThread.h"
 
 class SSwdlData_15;
 class SData9;
 class SData10;
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual void vf00();
-
-    char m_unused4[40];
-};
 
 class CSWFileRequest {
 public:
@@ -144,13 +139,6 @@ public:
     virtual void vf58();
     virtual void vf5c();
     virtual void vf60(unsigned short);
-};
-
-class CHBParaTag {
-public:
-    int currentValue() __asm__("FUN_0809d2a8");
-
-    char m_data[4];
 };
 
 class SData10 {

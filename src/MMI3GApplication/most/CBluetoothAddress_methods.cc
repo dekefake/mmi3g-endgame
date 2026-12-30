@@ -1,17 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN14CMostSubSystemD2Ev=0x089ed970 _ZN17CBluetoothAddressC1ERKS_=0x089d6094 _ZN29CtemicbluetoothmostdeviceCtrlD1Ev=0x089d9e80 _ZTV29CtemicbluetoothmostdeviceCtrl=0x09723754 _ZdlPv=0x0807e414 */
 #pragma interface
 
+#include "CHBByteList.h"
+
 class CDTCPSourceFblock;
 class CMostDeviceRegistry;
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-    char m_data[4];
-};
 
 class CBluetoothAddress {
 public:

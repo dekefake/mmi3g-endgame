@@ -1,12 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN14CDmsStringListC1ERKS_=0x0806c508 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CDmsOrderC1ERKS_=0x08113928 _ZN10CDmsSelectC1ERKS_=0x083184b4 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CDmsOrderC1ERKS_=0x08113928 _ZN10CDmsSelectC1ERKS_=0x083184b4 */
 #include "CHBString.h"
-
-struct CDmsStringList {
-    CDmsStringList(const CDmsStringList &list);
-    CDmsStringList &operator=(const CDmsStringList &list) __asm__("FUN_080b1208");
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct CDmsWhere {
     CDmsWhere(const CDmsWhere &where);
@@ -28,7 +23,7 @@ public:
 private:
     unsigned m_flags;
     CHBString m_query;
-    CDmsStringList m_columns;
+    CHBStringList m_columns;
     CDmsWhere m_where;
     CDmsOrder m_order;
     int m_count;

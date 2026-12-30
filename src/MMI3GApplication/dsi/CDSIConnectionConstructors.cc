@@ -3,21 +3,13 @@
 #pragma interface
 
 #include "CHBStubBase.h"
+#include "CHBWorkerThread.h"
 
 extern const char dsiServiceName[] __asm__("s_095d6a20");
 
 struct SDSIChannelInfo {
     int m_channel;
     int m_owner;
-};
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-
-private:
-    int m_4[10];
 };
 
 class CDSIChannelThread : public CHBWorkerThread {

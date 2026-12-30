@@ -1,14 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN5SListC1Ev=0x080642b0 _ZN5SListD1Ev=0x0804d4b0 _ZN4BObjC1Ev=0x085898a0 _ZN4BObjD1Ev=0x0858ad58 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN4BObjC1Ev=0x085898a0 _ZN4BObjD1Ev=0x0858ad58 */
 #include "CHBTrace.h"
 #include "CHBString.h"
-
-struct SList {
-    SList();
-    ~SList();
-    void append(const CHBString &s) __asm__("FUN_08064d54");
-    int d[4];
-};
+#include "CHBStringList.h"
 
 struct BObj {
     BObj();
@@ -18,7 +12,7 @@ struct BObj {
 };
 
 const char *name0881f348(void *p) __asm__("FUN_0881f348");
-void run08588f10(void *o, const void *k, SList *l, BObj *b) __asm__("FUN_08588f10");
+void run08588f10(void *o, const void *k, CHBStringList *l, BObj *b) __asm__("FUN_08588f10");
 
 extern const CHBTraceInfo trace8819034 __asm__("d_09cfc53c");
 extern const char mA[] __asm__("s_096548f0");
@@ -47,7 +41,7 @@ void CBrowserR33A::f08819034()
         trace.debug(mB, s.c_str());
     if (s != key8819034)
         return;
-    SList l;
+    CHBStringList l;
     BObj b;
     int x = 8;
     b.set(x);

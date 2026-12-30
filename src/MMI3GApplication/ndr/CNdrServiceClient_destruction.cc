@@ -1,13 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CNdrObject2D1Ev=0x08541194 _ZN15CNdrServiceImplD1Ev=0x08541aac _ZN5SDataD0Ev=0x08540d9c _ZN9CHBObjectD2Ev=0x080753b4 _ZTV5SData=0x09554588 _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-
-    char m_unused4[16];
-};
+#include "CHBObject.h"
 
 class CNdrServiceImpl {
 public:

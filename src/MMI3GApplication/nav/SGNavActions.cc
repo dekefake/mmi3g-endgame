@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CNavGeoPosD1Ev=0x0834043a _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN20CGNavAppStateMachineD2Ev=0x08150ba4 _ZN22CSGNavAppEventListenerD2Ev=0x08108b10 _ZN5SGNavD1Ev=0x08136644 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZdlPv=0x0807e414 _ZN5SGNavD0Ev=0x08136524 _ZTV5SGNav=0x093f2dfc .LC0=0x093f36d4 */
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -8,7 +9,6 @@ class CGNavAppBase;
 class NavObject2;
 class NavObject3;
 class CGNavAppStateMachine;
-class CHBTimer;
 class CHBTimerListener;
 class CNavGeoPos;
 class CSGNavAppEventListener;
@@ -42,13 +42,6 @@ public:
 class CGNavAppStateMachine : public NavObject2, public NavObject3 {
 public:
     ~CGNavAppStateMachine();
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-
-    int m_0;
 };
 
 class CHBTimerListener {

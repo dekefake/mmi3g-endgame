@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN29DisplayManagementStubReplyMsgnwEj=0x0807e738 _ZN29DisplayManagementStubReplyMsgC1ERKiij=0x0917c3c8 */
+/* asmtree-syms: _ZN29DisplayManagementStubReplyMsgnwEj=0x0807e738 _ZN29DisplayManagementStubReplyMsgC1ERK10CHBProcessij=0x0917c3c8 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct DisplayManagementStubReplyMsg {
-    DisplayManagementStubReplyMsg(const int &address, int kind, unsigned id);
+    DisplayManagementStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[24];
@@ -89,6 +81,6 @@ void CSPHDisplayManagementStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new DisplayManagementStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new DisplayManagementStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

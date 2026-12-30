@@ -2,18 +2,13 @@
 /* asmtree-syms: _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN17CNdrEventReceiverD2Ev=0x08541140 _ZN18CNdrRequestContextD1Ev=0x08541194 _ZN24CNdrInfoDataWorkerThreadD1Ev=0x08542e38 _ZTV18CNdrRequestContext=0x095545d0 _ZTV24CNdrInfoDataWorkerThread=0x09554bd4 _ZdlPv=0x0807e414 */
 #pragma interface
 
+#include "CHBWorkerThread.h"
+
 class CNdrEventReceiver {
 public:
     virtual ~CNdrEventReceiver();
 
     int m_4[3];
-};
-
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-    int m_4[10];
 };
 
 class CNdrRequestContext : public CNdrEventReceiver {

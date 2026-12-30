@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN21CSWVersionMapBaseBaseD2Ev=0x0860f508 _ZN17CSWVersionMapBaseD2Ev=0x0860f570 _ZN28CSwdlDomainPacketMapBaseBaseD2Ev=0x0860f5a0 _ZN24CSwdlDomainPacketMapBaseD2Ev=0x0860f608 _ZN28CSwdlDomainResultMapBaseBaseD2Ev=0x0860f718 _ZN24CSwdlDomainResultMapBaseD2Ev=0x0860f770 _ZN10CSWVersionC1Ejjj=0x08640ef0 _ZN10SSwdlItem3C1Ev=0x086128e4 _ZN13CSWVersionMapC1Ev=0x0861295c _ZN14CNavStringListC1Ev=0x080642b0 _ZN10SSwdlItem4C1Ev=0x08612974 _ZN20CSwdlDomainPacketMapC1Ev=0x086129e4 _ZN4BObjC1Ev=0x085898a0 _ZN10SSwdlItem7C1Ev=0x0861b194 _ZN20CSwdlDomainResultMapC1Ev=0x0861b204 */
+/* asmtree-syms: _ZN12CASWDLStringC1Ev=0x08609ac0 _ZN21CSWVersionMapBaseBaseD2Ev=0x0860f508 _ZN17CSWVersionMapBaseD2Ev=0x0860f570 _ZN28CSwdlDomainPacketMapBaseBaseD2Ev=0x0860f5a0 _ZN24CSwdlDomainPacketMapBaseD2Ev=0x0860f608 _ZN28CSwdlDomainResultMapBaseBaseD2Ev=0x0860f718 _ZN24CSwdlDomainResultMapBaseD2Ev=0x0860f770 _ZN10CSWVersionC1Ejjj=0x08640ef0 _ZN10SSwdlItem3C1Ev=0x086128e4 _ZN13CSWVersionMapC1Ev=0x0861295c _ZN13CHBStringListC1Ev=0x080642b0 _ZN10SSwdlItem4C1Ev=0x08612974 _ZN20CSwdlDomainPacketMapC1Ev=0x086129e4 _ZN4BObjC1Ev=0x085898a0 _ZN10SSwdlItem7C1Ev=0x0861b194 _ZN20CSwdlDomainResultMapC1Ev=0x0861b204 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class BObj {
 public:
@@ -16,13 +17,6 @@ public:
     CHBString m_0;
     int m_4;
     int m_8;
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
 };
 
 class CSWVersion {
@@ -99,7 +93,7 @@ public:
     SSwdlItem4();
 
     CHBString m_0;
-    CNavStringList m_4;
+    CHBStringList m_4;
 };
 
 class SSwdlItem7 {

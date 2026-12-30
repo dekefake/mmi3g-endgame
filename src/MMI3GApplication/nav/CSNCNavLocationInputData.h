@@ -2,6 +2,8 @@
 #define CSNCNAVLOCATIONINPUTDATA_H
 
 #include "CHBString.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -38,24 +40,6 @@ public:
 
 private:
     int m_0[14];
-};
-
-class CHBStringList {
-public:
-    CHBStringList();
-    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[4];
 };
 
 class CNavValue8e3a194 {

@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CTimerKeysD1Ev=0x0804d504 _ZN11CTimerNamesD1Ev=0x080624a4 _ZN12CRBDiagBlockD2Ev=0x093ac7f4 _ZN12CRBDiagTableD0Ev=0x093ad308 _ZN13CTimerEntriesD1Ev=0x0808588c _ZTV12CRBDiagTable=0x09a254e4 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CTimerKeysD1Ev=0x0804d504 _ZN11CTimerNamesD1Ev=0x080624a4 _ZN12CRBDiagBlockD2Ev=0x093ac7f4 _ZN12CRBDiagTableD0Ev=0x093ad308 _ZN11CHBByteListD1Ev=0x0808588c _ZTV12CRBDiagTable=0x09a254e4 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBByteList.h"
 
 class CTimerKeys {
 public:
     ~CTimerKeys();
-
-private:
-    int m_0;
-};
-
-class CTimerEntries {
-public:
-    ~CTimerEntries();
 
 private:
     int m_0;
@@ -45,8 +39,7 @@ private:
     int m_60[2];
     CTimerNames m_68;
     int m_72[3];
-    CTimerEntries m_84;
-    int m_88[3];
+    CHBByteList m_84;
     CTimerKeys m_100;
 };
 

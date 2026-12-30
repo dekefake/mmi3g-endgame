@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CDDEntryListD1Ev=0x088be754 _ZN20CDataDisplayPresCtrlD1Ev=0x088bebe0 _ZN20CDataDisplayPresCtrlD0Ev=0x088be7fc _ZTV20CDataDisplayPresCtrl=0x09698e30 _ZN9CHBStringD1Ev=0x08077774 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN11CDDTextListD1Ev=0x0808588c _ZN8CDDBase0D2Ev=0x080753b4 _ZN9CDDBase20D2Ev=0x091713bc _ZN9CDDBaseDCD2Ev=0x09173930 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN10CDDBase158D2Ev=0x080b43a4 _ZN10CDDBase168D2Ev=0x0919d924 _ZN10CDDBase178D2Ev=0x09162c5c _ZN10CDDBase188D2Ev=0x0876c2a4 _ZThn392_N20CDataDisplayPresCtrlD1Ev=0x088beb74 _ZThn376_N20CDataDisplayPresCtrlD1Ev=0x088beb84 _ZThn360_N20CDataDisplayPresCtrlD1Ev=0x088beb94 _ZThn344_N20CDataDisplayPresCtrlD1Ev=0x088beba4 _ZThn328_N20CDataDisplayPresCtrlD1Ev=0x088bebb4 _ZThn220_N20CDataDisplayPresCtrlD1Ev=0x088bebc4 _ZThn20_N20CDataDisplayPresCtrlD1Ev=0x088bebd4 _ZThn392_N20CDataDisplayPresCtrlD0Ev=0x088be790 _ZThn376_N20CDataDisplayPresCtrlD0Ev=0x088be7a0 _ZThn360_N20CDataDisplayPresCtrlD0Ev=0x088be7b0 _ZThn344_N20CDataDisplayPresCtrlD0Ev=0x088be7c0 _ZThn328_N20CDataDisplayPresCtrlD0Ev=0x088be7d0 _ZThn220_N20CDataDisplayPresCtrlD0Ev=0x088be7e0 _ZThn20_N20CDataDisplayPresCtrlD0Ev=0x088be7f0 */
+/* asmtree-syms: _ZN12CDDEntryListD1Ev=0x088be754 _ZN20CDataDisplayPresCtrlD1Ev=0x088bebe0 _ZN20CDataDisplayPresCtrlD0Ev=0x088be7fc _ZTV20CDataDisplayPresCtrl=0x09698e30 _ZN9CHBStringD1Ev=0x08077774 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN11CDDTextListD1Ev=0x0808588c _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CDDBase20D2Ev=0x091713bc _ZN9CDDBaseDCD2Ev=0x09173930 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN10CDDBase158D2Ev=0x080b43a4 _ZN10CDDBase168D2Ev=0x0919d924 _ZN10CDDBase178D2Ev=0x09162c5c _ZN10CDDBase188D2Ev=0x0876c2a4 _ZThn392_N20CDataDisplayPresCtrlD1Ev=0x088beb74 _ZThn376_N20CDataDisplayPresCtrlD1Ev=0x088beb84 _ZThn360_N20CDataDisplayPresCtrlD1Ev=0x088beb94 _ZThn344_N20CDataDisplayPresCtrlD1Ev=0x088beba4 _ZThn328_N20CDataDisplayPresCtrlD1Ev=0x088bebb4 _ZThn220_N20CDataDisplayPresCtrlD1Ev=0x088bebc4 _ZThn20_N20CDataDisplayPresCtrlD1Ev=0x088bebd4 _ZThn392_N20CDataDisplayPresCtrlD0Ev=0x088be790 _ZThn376_N20CDataDisplayPresCtrlD0Ev=0x088be7a0 _ZThn360_N20CDataDisplayPresCtrlD0Ev=0x088be7b0 _ZThn344_N20CDataDisplayPresCtrlD0Ev=0x088be7c0 _ZThn328_N20CDataDisplayPresCtrlD0Ev=0x088be7d0 _ZThn220_N20CDataDisplayPresCtrlD0Ev=0x088be7e0 _ZThn20_N20CDataDisplayPresCtrlD0Ev=0x088be7f0 */
 #pragma interface
 #include "CHBString.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBObject.h"
 
 struct CDDEntry {
     ~CDDEntry() {}
@@ -40,12 +41,6 @@ struct CDDNamedValue {
     int m_value;
 };
 
-class CDDBase0 {
-public:
-    virtual ~CDDBase0();
-
-    char m_pad[16];
-};
 class CDDBase20 {
 public:
     virtual ~CDDBase20();
@@ -161,7 +156,7 @@ extern const char s_onOffPresCtrl[] __asm__("s_09699aa8");
 extern const char s_carServicePresCtrl[] __asm__("s_09699ab8");
 extern const char s_onOffDevCtrl[] __asm__("s_09699acc");
 
-class CDataDisplayPresCtrl : public CDDBase0, public CDDBase20, public CDDBaseDC, public CHBTimerListener, public CDDBase158,
+class CDataDisplayPresCtrl : public CHBObject, public CDDBase20, public CDDBaseDC, public CHBTimerListener, public CDDBase158,
                              public CDDBase168, public CDDBase178, public CDDBase188 {
 public:
     virtual ~CDataDisplayPresCtrl();

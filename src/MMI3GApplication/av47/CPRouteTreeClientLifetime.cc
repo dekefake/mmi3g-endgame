@@ -1,10 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN31CSGRouteTreeExtensionClientBaseC2EPKc=0x08dd1fe4 _ZN6ObjectC1Ei=0x0856c120 _ZN9CHBObjectC2Ev=0x08075388 _ZTV6Object=0x09562454 .LC0=0x09562518 */
 #pragma interface
 
+#include "CHBObject.h"
+
 class AvObject2;
 class AvObject3;
-class CHBObject;
 class CSGRouteTreeExtensionClientBase;
 class Object;
 
@@ -54,12 +55,6 @@ public:
     int m_pad4[2];
 };
 
-class CHBObject {
-public:
-    virtual void vf00();
-    CHBObject();
-};
-
 class CSGRouteTreeExtensionClientBase : public AvObject2, public AvObject3 {
 public:
     CSGRouteTreeExtensionClientBase(const char *);
@@ -71,7 +66,6 @@ public:
     Object(int);
     virtual ~Object();
 
-    int m_pad32[4];
     int m_48;
     int m_52;
     int m_56;

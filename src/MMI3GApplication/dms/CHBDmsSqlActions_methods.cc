@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CDmsStatementC1Ev=0x08309a08 _ZN13CDmsStatementC2Ei=0x08309a28 _ZN14CNavStringListC1Ev=0x080642b0 _ZN16CDmsRequestEntryC1Ei=0x08315e74 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN19CHBDmsStatementDataC1ERK16CHBSqlStringList=0x08315b9c atomic_add=0x0804992c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CDmsStatementC1Ev=0x08309a08 _ZN13CDmsStatementC2Ei=0x08309a28 _ZN13CHBStringListC1Ev=0x080642b0 _ZN16CDmsRequestEntryC1Ei=0x08315e74 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN19CHBDmsStatementDataC1ERK13CHBStringList=0x08315b9c atomic_add=0x0804992c */
+
+#include "CHBStringList.h"
+
 class CHBInputStream;
 class CHBDmsSqlRequestPartB;
 class CHbForwarder_12;
@@ -39,31 +42,15 @@ public:
     char m_data0[64];
 };
 
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &other);
-    ~CHBSqlStringList();
-
-    char m_data0[16];
-};
-
 class CHBDmsStatementData : public CDmsStatement {
 public:
-    CHBDmsStatementData(const CHBSqlStringList &hbSqlStringList);
+    CHBDmsStatementData(const CHBStringList &hbSqlStringList);
 
-    CHBSqlStringList m_64;
+    CHBStringList m_64;
     int m_80;
     int m_84;
     int m_88;
     int m_92;
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
-    ~CNavStringList();
-
-    char m_data[4];
 };
 
 class CDmsRequestEntry {
@@ -72,7 +59,7 @@ public:
     int update5(int) __asm__("FUN_08315e1c");
 
     CDmsStatement m_0;
-    CNavStringList m_64;
+    CHBStringList m_64;
 };
 
 class CHBDmsStatementInfo {
@@ -170,7 +157,7 @@ void CHBDmsMultiStatementInfo::add(const CDmsUpdate &update)
     getValue()->forward(&update);
 }
 
-CHBDmsStatementData::CHBDmsStatementData(const CHBSqlStringList &hbSqlStringList)
+CHBDmsStatementData::CHBDmsStatementData(const CHBStringList &hbSqlStringList)
     : CDmsStatement(10), m_64(hbSqlStringList), m_80(0), m_84(-1), m_88(-1), m_92(0)
 {
 }

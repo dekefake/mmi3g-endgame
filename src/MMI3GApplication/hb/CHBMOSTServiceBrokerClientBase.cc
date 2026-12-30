@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN30CHBMOSTServiceBrokerClientBaseC2EPv=0x08089834 _ZN30CHBMOSTServiceBrokerClientBaseD2Ev=0x080898a0 _ZThn16_N30CHBMOSTServiceBrokerClientBaseD1Ev=0x08089914 _ZN30CHBMOSTServiceBrokerClientBaseD1Ev=0x08089920 _ZThn16_N30CHBMOSTServiceBrokerClientBaseD0Ev=0x08089994 _ZN30CHBMOSTServiceBrokerClientBaseD0Ev=0x080899a0 _ZThn16_N30CHBMOSTServiceBrokerClientBase7notify1Ev=0x08089c80 _ZThn16_N30CHBMOSTServiceBrokerClientBase7notify2Ev=0x08089c9c _ZTV30CHBMOSTServiceBrokerClientBase=0x093d6e20 _ZN18CHBClient_093d6fb8C2Ev=0x0808adb8 _ZN18CHBClient_093d6fb8D2Ev=0x0808addc _ZN20CHBListener_093d4d2cC2Ev=0x08071044 _ZN20CHBListener_093d4d2cD2Ev=0x0807105c _ZdlPv=0x0807e414 */
 #include "CHBMOSTServiceBrokerClientBase.h"
 

@@ -1,9 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CHBCollatorD2Ev=0x08c79918 _ZN12CHddListenerD2Ev=0x0852ceb8 _ZN13CMmeHddClientD1Ev=0x083e1b3c _ZN14CGDriveDevCtrlD1Ev=0x083c8e84 _ZN14CHBIcuCollatorD1Ev=0x08c79644 _ZN14CHBIcuCollatorD2Ev=0x08c79688 _ZN15CGMmeZoneBrowseD1Ev=0x083f09a8 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN15CMmeAudioSourceD1Ev=0x083e2004 _ZN15CPMMEMediaModelD1Ev=0x0879d13c _ZN16CDmsViewListenerD1Ev=0x08f9577c _ZN16CDmsViewListenerD2Ev=0x08f95740 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN16CSlogWorkerEventD1Ev=0x087b25b4 _ZN17CDvdDriveListenerD2Ev=0x0844d5d8 _ZN17CHBSharedCollatorD1Ev=0x08c795d0 _ZN19CGMmeZoneControllerD2Ev=0x083ff870 _ZN19CMmeTrackInfoObjectD1Ev=0x083f2134 _ZN21CGMmeZoneBrowseMemberD1Ev=0x083f08d4 _ZN22CGInternalDriveControlD1Ev=0x083cdfac _ZN22CMmeDatabaseConnectionD1Ev=0x083e2604 _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN24CAudioManagementListenerD2Ev=0x08391aa4 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBObjectD2Ev=0x080753b4 _ZTV13CMmeHddClient=0x094fd644 _ZTV14CGDriveDevCtrl=0x094f5760 _ZTV14CHBIcuCollator=0x098063f8 _ZTV15CGMmeZoneBrowse=0x09501ed0 _ZTV15CMmeAudioSource=0x094fd6e0 _ZTV15CPMMEMediaModel=0x095ffc58 _ZTV16CDmsViewListener=0x099430c8 _ZTV16CSlogWorkerEvent=0x0960c2cc _ZTV22CGInternalDriveControl=0x094f6e08 _ZTV22CMmeDatabaseConnection=0x094fd850 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN11CHBCollatorD2Ev=0x08c79918 _ZN12CHddListenerD2Ev=0x0852ceb8 _ZN13CMmeHddClientD1Ev=0x083e1b3c _ZN14CGDriveDevCtrlD1Ev=0x083c8e84 _ZN14CHBIcuCollatorD1Ev=0x08c79644 _ZN14CHBIcuCollatorD2Ev=0x08c79688 _ZN15CGMmeZoneBrowseD1Ev=0x083f09a8 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN15CMmeAudioSourceD1Ev=0x083e2004 _ZN15CPMMEMediaModelD1Ev=0x0879d13c _ZN16CDmsViewListenerD1Ev=0x08f9577c _ZN16CDmsViewListenerD2Ev=0x08f95740 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CMostEventClientD2Ev=0x080b43a4 _ZN16CSlogWorkerEventD1Ev=0x087b25b4 _ZN17CDvdDriveListenerD2Ev=0x0844d5d8 _ZN17CHBSharedCollatorD1Ev=0x08c795d0 _ZN19CGMmeZoneControllerD2Ev=0x083ff870 _ZN19CMmeTrackInfoObjectD1Ev=0x083f2134 _ZN21CGMmeZoneBrowseMemberD1Ev=0x083f08d4 _ZN22CGInternalDriveControlD1Ev=0x083cdfac _ZN22CMmeDatabaseConnectionD1Ev=0x083e2604 _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN24CAudioManagementListenerD2Ev=0x08391aa4 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBObjectD2Ev=0x080753b4 _ZTV13CMmeHddClient=0x094fd644 _ZTV14CGDriveDevCtrl=0x094f5760 _ZTV14CHBIcuCollator=0x098063f8 _ZTV15CGMmeZoneBrowse=0x09501ed0 _ZTV15CMmeAudioSource=0x094fd6e0 _ZTV15CPMMEMediaModel=0x095ffc58 _ZTV16CDmsViewListener=0x099430c8 _ZTV16CSlogWorkerEvent=0x0960c2cc _ZTV22CGInternalDriveControl=0x094f6e08 _ZTV22CMmeDatabaseConnection=0x094fd850 _ZdlPv=0x0807e414 */
 #pragma interface
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBStringList.h"
+#include "CHBObject.h"
+#include "CHBWorkerThread.h"
 
 class AMQueue;
 class CAudioManagementListener;
@@ -22,10 +25,7 @@ class CGMmeZoneController;
 class CHBCollator;
 class CHBDmsSqlClientListener;
 class CHBIcuCollator;
-class CHBObject;
 class CHBSharedCollator;
-class CHBSqlStringList;
-class CHBWorkerThread;
 class CHddListener;
 class CHddMgrIntProxyAccess;
 class CMmeAudioSource;
@@ -36,16 +36,11 @@ class CMostEventClient;
 class CPMMEMediaModel;
 class CSlogWorkerEvent;
 
-class CHBObject {
-public:
-    virtual ~CHBObject();
-};
-
 class CGDriveDevCtrl : public CHBObject {
 public:
     virtual ~CGDriveDevCtrl();
 
-    int m_4[5];
+    int m_20;
     CGDriveDevCtrlItem *m_24;
 };
 
@@ -58,7 +53,7 @@ class CGInternalDriveControl : public CHBObject {
 public:
     virtual ~CGInternalDriveControl();
 
-    int m_4[5];
+    int m_20;
     CGInternalDriveControlItem *m_24;
 };
 
@@ -138,20 +133,14 @@ public:
     CDmsViewListenerItem *m_4;
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-};
-
 class CMmeDatabaseConnection : public CDmsViewListener, public CHBTimerListener {
 public:
     virtual ~CMmeDatabaseConnection();
 
     int m_24;
-    CHBSqlStringList m_28;
-    int m_32[3];
-    CHBSqlStringList m_44;
-    int m_48[6];
+    CHBStringList m_28;
+    CHBStringList m_44;
+    int m_60[3];
     CHBTimer m_72;
 };
 
@@ -203,16 +192,10 @@ public:
     void disconnect() __asm__("FUN_0844cc2c");
 };
 
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-};
-
 class CSlogWorkerEvent : public CHBWorkerThread {
 public:
     virtual ~CSlogWorkerEvent();
 
-    int m_4[10];
     int m_44;
 };
 

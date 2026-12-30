@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZTV28CPResourcePrioManagerDevImpl=0x095def64 _ZN28CPResourcePrioManagerDevImplC1Ei=0x08743fe4 _ZN12CMostDevImplC2Ev=0x08075388 _ZN18CMostEventListenerC2Ev=0x08c55ea4 _ZN20CMostControlListenerC2EPKc=0x08de6ba4 _ZN16CConnectionTableC1EPKci=0x09047204 _ZN14CSourceManagerC1ER17CConnectionEvents=0x0874abc4 _ZN14CPrioControlerC1ER19CConnectionRequestsi=0x087443c4 _ZN19CPAudi3GDiagnosticsC1EP15CDiagnosticsLog=0x08749d50 _ZN16CStaticBlockListC1Ev=0x087485ec _ZN17CGeneralLogDevSetC2ER19CPAudi3GDiagnosticsR16CStaticBlockList=0x08744704 _ZN12CPrioChannelC1EiPKc=0x0874394c _ZN12CServiceNameD1Ev=0x0808588c _ZN13CGSyncRoutingC1EPKcP17CGeneralLogDevSetRK12CServiceName=0x09038d14 _ZN15CSyncChannelSRMC1EP16CConnectionTableiiii=0x0874ad04 _ZN15CGSyncSourceSRMC1EP16CConnectionTableP13CGSyncRoutingiiiP15CDiagnosticsLogP19CPAudi3GDiagnosticsi=0x0874b2f8 _ZN10CGSyncSinkC1EP16CConnectionTableP13CGSyncRoutingiii=0x09037628 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZTV28CPResourcePrioManagerDevImpl=0x095def64 _ZN28CPResourcePrioManagerDevImplC1Ei=0x08743fe4 _ZN9CHBObjectC2Ev=0x08075388 _ZN18CMostEventListenerC2Ev=0x08c55ea4 _ZN20CMostControlListenerC2EPKc=0x08de6ba4 _ZN16CConnectionTableC1EPKci=0x09047204 _ZN14CSourceManagerC1ER17CConnectionEvents=0x0874abc4 _ZN14CPrioControlerC1ER19CConnectionRequestsi=0x087443c4 _ZN19CPAudi3GDiagnosticsC1EP15CDiagnosticsLog=0x08749d50 _ZN16CStaticBlockListC1Ev=0x087485ec _ZN17CGeneralLogDevSetC2ER19CPAudi3GDiagnosticsR16CStaticBlockList=0x08744704 _ZN12CPrioChannelC1EiPKc=0x0874394c _ZN11CHBByteListD1Ev=0x0808588c _ZN13CGSyncRoutingC1EPKcP17CGeneralLogDevSetRK11CHBByteList=0x09038d14 _ZN15CSyncChannelSRMC1EP16CConnectionTableiiii=0x0874ad04 _ZN15CGSyncSourceSRMC1EP16CConnectionTableP13CGSyncRoutingiiiP15CDiagnosticsLogP19CPAudi3GDiagnosticsi=0x0874b2f8 _ZN10CGSyncSinkC1EP16CConnectionTableP13CGSyncRoutingiii=0x09037628 */
 #include "CHBTrace.h"
+#include "CHBByteList.h"
+#include "CHBObject.h"
 
 #pragma interface
 
@@ -21,31 +23,12 @@ class CGSyncSourceSRM;
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 CDiagnosticsLog *openSubsystem(const char *name) __asm__("FUN_08de7b48");
 
-class CServiceName {
-public:
-    CServiceName(const CServiceName &other);
-    ~CServiceName();
-
-private:
-    int m_0[4];
-};
-
 class CSubsystemLog {
 public:
     CSubsystemLog(const char *name) : m_24(openSubsystem(name)) {}
 
     int m_0[6];
     CDiagnosticsLog *m_24;
-};
-
-class CMostDevImpl {
-public:
-    CMostDevImpl();
-    virtual ~CMostDevImpl();
-    virtual void onEvent();
-
-private:
-    int m_4[4];
 };
 
 class CMostEventListener {
@@ -164,7 +147,7 @@ private:
 class CStaticBlockList {
 public:
     CStaticBlockList();
-    CServiceName serviceName() __asm__("FUN_08748b00");
+    CHBByteList serviceName() __asm__("FUN_08748b00");
     ~CStaticBlockList();
 
 private:
@@ -192,7 +175,7 @@ public:
 
 class CGSyncRouting {
 public:
-    CGSyncRouting(const char *broker, CGeneralLogDevSet *devices, const CServiceName &name);
+    CGSyncRouting(const char *broker, CGeneralLogDevSet *devices, const CHBByteList &name);
     void addClient(CSyncClient *client) __asm__("FUN_09038e0c");
 
 private:
@@ -247,10 +230,11 @@ private:
     int m_0[7];
 };
 
-class CPResourcePrioManagerDevImpl : public CMostDevImpl, public CMostEventListener, public CMostControlListener {
+class CPResourcePrioManagerDevImpl : public CHBObject, public CMostEventListener, public CMostControlListener {
 public:
     CPResourcePrioManagerDevImpl(int attributes);
     virtual ~CPResourcePrioManagerDevImpl();
+    virtual void onEvent();
     void operator delete(void *object) __asm__("FUN_0807e414");
 
 private:
@@ -280,7 +264,7 @@ CPResourcePrioManagerDevImpl::CPResourcePrioManagerDevImpl(int attributes)
     trace.info(startingText);
     subscribe(0xc0000000, 1);
     {
-        CServiceName name = m_628.serviceName();
+        CHBByteList name = m_628.serviceName();
         m_700.m_12 = new CGSyncRouting(serviceBroker, &m_700, name);
     }
     m_156.setSourceManager(&m_380);

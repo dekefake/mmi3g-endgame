@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN16CSNCSDTPRequest2C1ER15CHBOutputStream=0x08e4cdcc _ZN16CSNCSDTPRequest2C1Ev=0x08e4cc3c _ZN16CSNCSDTPStubDataC1Ev=0x08e4af70 _ZN17CSNCSDTPResponse2C1ER15CHBOutputStream=0x08e4c9e8 _ZN17CSNCSDTPResponse2C1Ev=0x08e4c714 _ZN23CTmcSelectionFilterDataC1Ev=0x08e4a1d4 _ZN9CSdtpDataC1Ev=0x08e4afb0 */
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 class CHBOutputStream;
 class CHBInputStream;
@@ -99,14 +100,6 @@ public:
     ~CSdtpData();
 
     char m_data0[32];
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-    char m_data0[16];
 };
 
 class CSNCSDTPResponse {

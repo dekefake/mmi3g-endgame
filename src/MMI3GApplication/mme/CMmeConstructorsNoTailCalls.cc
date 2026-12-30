@@ -1,10 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CHBByteArrayC1Ev=0x08c7a850 _ZN12CVideoLayoutC1Ev=0x08f76090 _ZN13CSGMmeRequestC1ER14CHBInputStream=0x08467660 _ZN14CNavStringListC1Ev=0x080642b0 _ZN21CSGMmePlaybackRequestC1ER14CHBInputStream=0x0846444c */
+/* asmtree-syms: _ZN12CHBByteArrayC1Ev=0x08c7a850 _ZN12CVideoLayoutC1Ev=0x08f76090 _ZN13CSGMmeRequestC1ER14CHBInputStream=0x08467660 _ZN13CHBStringListC1Ev=0x080642b0 _ZN21CSGMmePlaybackRequestC1ER14CHBInputStream=0x0846444c */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBByteArray;
 class CHBInputStream;
-class CNavStringList;
 class CSGMmePlaybackRequest;
 class CSGMmeRequest;
 class CVideoLayout;
@@ -34,11 +34,6 @@ public:
     int doCSGMmeRequest(CSGMmeRequest *) __asm__("FUN_08467554");
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-};
-
 class CHBByteArray {
 public:
     CHBByteArray();
@@ -49,8 +44,7 @@ public:
     CSGMmeRequest(CHBInputStream &stream);
 
     int m_0[5];
-    CNavStringList m_20;
-    int m_24[3];
+    CHBStringList m_20;
     CHBString m_36;
     CHBString m_40;
     int m_44;

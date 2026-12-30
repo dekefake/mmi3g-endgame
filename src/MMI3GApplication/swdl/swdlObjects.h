@@ -5,7 +5,7 @@
 #include "../object/CGTmcEventCodeList.h"
 #include "../object/CHBSqlStringList.h"
 #include "CHBString.h"
-#include "../object/CHBWorkerThread.h"
+#include "CHBWorkerThread.h"
 #include "../object/CIODevice.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CPersistenceIntArray.h"

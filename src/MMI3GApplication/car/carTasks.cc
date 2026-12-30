@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN12CCarIntTaskAC1EP10STaskOwneri=0x08879ff4 _ZN12CCarRefTaskAC1EP10STaskOwnerRKi=0x08879ee0 _ZN12CCarIntTaskBC1EP10STaskOwneri=0x0887a598 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN13CCarValueTaskC1EP10STaskOwnerRKi=0x0887d888 _ZN12CCarPairListC1EP10STaskOwnerPKv=0x0887d96c _ZN14CCarStringListC1EP10STaskOwnerPKv=0x0887d7d8 _ZN14CCarLinkWorkerC1EPvRKi=0x0888560c _ZN15CCarLinkWorker2C1EPvRKi=0x08886d8c _ZN11CCarKeyTaskC1EP10STaskOwnerRK6SNamed=0x08879f58 _ZN9CCarValueC1Ev=0x08328cc4 _ZN9CCarValueD1Ev=0x08305d40 _ZN11CCarArgListC1Ei=0x0806c468 _ZN11CCarArgListD1Ev=0x0804d4b0 _ZN11CCarArgTaskC1EP10STaskOwnerRK7SCarArg=0x0887d794 _ZN10CCarKeyRecC1Ev=0x085bf8a4 _ZN10CCarKeyRecD1Ev=0x085bf930 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _Znwj=0x0807e738 _ZN12CCarIntTaskAC1EP10STaskOwneri=0x08879ff4 _ZN12CCarRefTaskAC1EP10STaskOwnerRKi=0x08879ee0 _ZN12CCarIntTaskBC1EP10STaskOwneri=0x0887a598 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN13CCarValueTaskC1EP10STaskOwnerRKi=0x0887d888 _ZN12CCarPairListC1EP10STaskOwnerPKv=0x0887d96c _ZN14CCarStringListC1EP10STaskOwnerPKv=0x0887d7d8 _ZN14CCarLinkWorkerC1EPvRKi=0x0888560c _ZN15CCarLinkWorker2C1EPvRKi=0x08886d8c _ZN11CCarKeyTaskC1EP10STaskOwnerRK6SNamed=0x08879f58 _ZN9CCarValueC1Ev=0x08328cc4 _ZN9CCarValueD1Ev=0x08305d40 _ZN13CHBStringListC1Ei=0x0806c468 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN11CCarArgTaskC1EP10STaskOwnerRK7SCarArg=0x0887d794 _ZN10CCarKeyRecC1Ev=0x085bf8a4 _ZN10CCarKeyRecD1Ev=0x085bf930 */
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "CHBList.h"
+#include "CHBStringList.h"
 
 void *operator new(unsigned int size) throw();
 
@@ -505,20 +506,11 @@ struct SPendingList {
     int count() const { return m_count; }
 };
 
-class CCarArgList {
-public:
-    CCarArgList(int capacity);
-    ~CCarArgList();
-    void append(const CHBString &s) __asm__("FUN_08064d54");
-    int m[3];
-    CHBString m_default;
-};
-
 class CCarQueryService {
 public:
     virtual void v0();
     virtual void v1();
-    virtual int query(const void *name, const CHBString &what, int a, int b, CCarArgList *args, int kind,
+    virtual int query(const void *name, const CHBString &what, int a, int b, CHBStringList *args, int kind,
                       CCarValue *value, int c);
 };
 
@@ -580,7 +572,7 @@ void SQueryOwner::runQuery()
         CCarValue value;
         setCarValue(&value, *pendingAt(&list, 0));
         pendingRemove(&list, 0, 0);
-        CCarArgList args(1);
+        CHBStringList args(1);
         busy = link.service->query(name, CHBString(sQueryWhat), 0, -1, &args, 4, &value, -1);
     } else {
         applyQueryPolicy(this, 1, &limit);
@@ -649,7 +641,7 @@ void SQueryOwner::onAdbState(const int &state, const int &kind)
             prepareAdb(this);
             setAdbState((int)v);
             flushAdbQueue(queue);
-            CCarArgList args(1);
+            CHBStringList args(1);
             args.append(CHBString(sAdbTable));
             countQuery = link.service->query(name, CHBString(sAdbCount), 0, -1, &args, 0, 0, -1);
             break;

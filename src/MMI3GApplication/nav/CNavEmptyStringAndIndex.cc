@@ -1,13 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CNavRecPartAC1Ev=0x080642b0 _ZN12CNavRecPartBC1Ev=0x08099b5c _ZN12CNavRecPartCC1Ev=0x08073e7c _ZTV15CNavEmptyRecord=0x09985d10 _ZN15CNavEmptyRecordC2Ev=0x085ad8d8 _ZN15CNavEmptyRecordC1Ev=0x085bc214 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CNavRecPartBC1Ev=0x08099b5c _ZN12CNavRecPartCC1Ev=0x08073e7c _ZTV15CNavEmptyRecord=0x09985d10 _ZN15CNavEmptyRecordC2Ev=0x085ad8d8 _ZN15CNavEmptyRecordC1Ev=0x085bc214 */
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 extern char g_navEmptyStrData[] __asm__("d_09a31390");
 struct CNavEmptyStr {
     CNavEmptyStr() : m_ptr(g_navEmptyStrData) {}
     char *m_ptr;
 };
-struct CNavRecPartA { CNavRecPartA(); char m_data[16]; };
 struct CNavRecPartB { CNavRecPartB(); char m_data[48]; };
 struct CNavRecPartC { CNavRecPartC(); char m_data[16]; };
 struct CNavEmptyRecord {
@@ -16,7 +16,7 @@ struct CNavEmptyRecord {
     int m_pad4[2];
     CNavEmptyStr m_str12;
     CNavEmptyStr m_str16;
-    CNavRecPartA m_partA;
+    CHBStringList m_partA;
     CNavRecPartB m_partB;
     CNavEmptyStr m_str84;
     CNavEmptyStr m_str88;

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10SSwdlItem3C1Ev=0x086128e4 _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN13CSWDeviceListC1Eii=0x0860f394 _ZN13CSWReleaseMapC1Ev=0x0868ad74 _ZN13CSWVersionMapC1Ev=0x0861295c _ZN14CNavStringListC1Ev=0x080642b0 _ZN14SNavSortedMap5C1Ev=0x0868adf4 _ZN15CSWNamedVersionC1ERKS_=0x0860a510 _ZN15CSWReleaseEntryC1ERKS_=0x0868a3e4 _ZN15CSwdlLogWriter1C1Ev=0x08691314 _ZN21CSwdlPreConditionItemD1Ev=0x0868db20 _ZN23CSwdlPreConditionV1ItemD1Ev=0x0868f624 _ZN32CASWDLLoggingDataContainerObjectC1Ev=0x0868ae0c _ZN34CASWDLLogUnusualEventWriterObject2D1Ev=0x0868db00 _ZN34CASWDLLogUnusualEventWriterObject4D1Ev=0x0868f604 _ZN5SDataC1Ev=0x0868ad04 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV15CSwdlLogWriter1=0x095be1c8 _ZTV32CASWDLLoggingDataContainerObject=0x095bdc4c */
+/* asmtree-syms: _ZN10SSwdlItem3C1Ev=0x086128e4 _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN13CSWDeviceListC1Eii=0x0860f394 _ZN13CSWReleaseMapC1Ev=0x0868ad74 _ZN13CSWVersionMapC1Ev=0x0861295c _ZN13CHBStringListC1Ev=0x080642b0 _ZN14SNavSortedMap5C1Ev=0x0868adf4 _ZN15CSWNamedVersionC1ERKS_=0x0860a510 _ZN15CSWReleaseEntryC1ERKS_=0x0868a3e4 _ZN15CSwdlLogWriter1C1Ev=0x08691314 _ZN21CSwdlPreConditionItemD1Ev=0x0868db20 _ZN23CSwdlPreConditionV1ItemD1Ev=0x0868f624 _ZN32CASWDLLoggingDataContainerObjectC1Ev=0x0868ae0c _ZN34CASWDLLogUnusualEventWriterObject2D1Ev=0x0868db00 _ZN34CASWDLLogUnusualEventWriterObject4D1Ev=0x0868f604 _ZN5SDataC1Ev=0x0868ad04 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV15CSwdlLogWriter1=0x095be1c8 _ZTV32CASWDLLoggingDataContainerObject=0x095bdc4c */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CSWNamedVersion {
 public:
@@ -58,14 +59,6 @@ public:
     char m_data0[28];
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-    ~CNavStringList();
-
-    char m_data0[16];
-};
-
 class CASWDLLoggingDataContainerObject {
 public:
     CASWDLLoggingDataContainerObject();
@@ -76,8 +69,8 @@ public:
     CSWReleaseMap m_76;
     CSWReleaseMap m_116;
     SNavSortedMap5 m_156;
-    CNavStringList m_184;
-    CNavStringList m_200;
+    CHBStringList m_184;
+    CHBStringList m_200;
 };
 
 class CSWUnusualEventList {

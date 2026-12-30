@@ -1,16 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN24CSPHCarServiceAttribute5D1Ev=0x0915fe28 _ZN24CSPHCarServiceAttribute4D1Ev=0x0915fdaa _ZN14CDDPowerStatusD1Ev=0x0915fd2c _ZN13CCarSubStatusD1Ev=0x0915fc1e _ZN12CChannelListD1Ev=0x0808588c _ZN22CSPHCarServiceResponseD1Ev=0x09162f60 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN24CSPHCarServiceAttribute5D1Ev=0x0915fe28 _ZN24CSPHCarServiceAttribute4D1Ev=0x0915fdaa _ZN14CDDPowerStatusD1Ev=0x0915fd2c _ZN13CCarSubStatusD1Ev=0x0915fc1e _ZN11CHBByteListD1Ev=0x0808588c _ZN22CSPHCarServiceResponseD1Ev=0x09162f60 */
+
+#include "CHBByteList.h"
 
 class CCarSubStatus {
 public:
     ~CCarSubStatus();
-
-    int m_0;
-};
-
-class CChannelList {
-public:
-    ~CChannelList();
 
     int m_0;
 };
@@ -42,8 +37,7 @@ public:
 
 private:
     int m_0[2];
-    CChannelList m_8;
-    int m_12[3];
+    CHBByteList m_8;
     CCarSubStatus m_24;
     int m_28[15];
     CDDPowerStatus m_88;

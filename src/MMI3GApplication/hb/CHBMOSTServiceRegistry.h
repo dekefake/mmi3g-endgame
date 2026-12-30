@@ -4,28 +4,10 @@
 #pragma interface
 
 #include "CHBMOSTServiceEntry.h"
+#include "CHBByteList.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new[](size_t size);
-
-class CHBByteList {
-public:
-    CHBByteList();
-    CHBByteList(const CHBByteList &other);
-    ~CHBByteList();
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    int count() const { return m_count; }
-    unsigned char &at(int index) __asm__("FUN_08085ef4");
-    const unsigned char &operator[](int index) const __asm__("FUN_08085ec0");
-    void resize(int count, const unsigned char &value) __asm__("FUN_08066840");
-    void insertAt(int index, int count, const unsigned char *values) __asm__("FUN_080669f4");
-
-    int m_count;
-    int m_capacity;
-    unsigned char *m_data;
-    unsigned char m_default;
-};
 
 struct CHBByteOrder {
     int compare(const unsigned char &a, const unsigned char &b) const

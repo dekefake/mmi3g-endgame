@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CHBSqlStringList.h"
 #include "CHBString.h"
-#include "../object/CHBWorkerThread.h"
+#include "CHBWorkerThread.h"
 
 class CMediaDetectorConfig {
 public:

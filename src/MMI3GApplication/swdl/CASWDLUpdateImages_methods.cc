@@ -1,20 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN13CSwdlIniEntryD1Ev=0x086df724 _ZN15CSwdlIniSectionD1Ev=0x086df824 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN18CSwdlTargetObject2D1Ev=0x086df7d4 _ZN26CSwdlSwdlInternalEventBaseC1EP6SData2=0x086d83c8 _ZTV26CSwdlSwdlInternalEventBase=0x095cbec8 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+/* asmtree-syms: _ZN11CSwdlStringD1Ev=0x08609ae0 _ZN13CSwdlIniEntryD1Ev=0x086df724 _ZN15CSwdlIniSectionD1Ev=0x086df824 _ZN8CHBEventC2Ev=0x08075b40 _ZN18CSwdlTargetObject2D1Ev=0x086df7d4 _ZN26CSwdlSwdlInternalEventBaseC1EP6SData2=0x086d83c8 _ZTV26CSwdlSwdlInternalEventBase=0x095cbec8 */
 #pragma interface
+
+#include "CHBEvent.h"
 
 class SData;
 class CASWDLClient;
 class SData2;
 
-class CHBInternalEvent {
-public:
-    CHBInternalEvent();
-    virtual void vf00();
-
-    char m_unused4[16];
-};
-
-class CSwdlSwdlInternalEventBase : public CHBInternalEvent {
+class CSwdlSwdlInternalEventBase : public CHBEvent {
 public:
     CSwdlSwdlInternalEventBase(SData2 *object);
 

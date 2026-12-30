@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN10CHBParaTagD1Ev=0x0809cfb4 _ZN11CSwdlStringC1Ev=0x08609ac0 _ZN11SwdlObject4C2Ev=0x086dad4c _ZN12CPhoneView12D1Ev=0x0875f844 _ZN16CMostPropertyCtlD2Ev=0x080ab768 _ZN18CSGOnOffClientBaseC2EPKc=0x08769b10 _ZN31CASWDLMmiSystemAdapterTargetDelC1Ei=0x086d7ba0 _ZdlPv=0x0807e414 _ZTV12CPhoneView12=0x095e4188 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 .LC0=0x095cbf08 */
 #pragma interface
+
+#include "CHBParaTag.h"
 
 void *operator new(unsigned size) throw();
 
@@ -11,7 +13,6 @@ class SwdlObject6;
 class CSGOnOffClientBase;
 class SwdlObject4;
 class CASWDLMmiSystemAdapterTargetDel;
-class CHBParaTag;
 class SwdlObject2;
 class SwdlObject3;
 class CMostPropertyCtl;
@@ -139,13 +140,6 @@ public:
     int m_80;
 };
 
-class CHBParaTag {
-public:
-    ~CHBParaTag();
-
-    int m_0;
-};
-
 class SwdlObject2 {
 public:
     virtual ~SwdlObject2();
@@ -198,7 +192,6 @@ public:
 
     int m_pad144[53];
     CHBParaTag m_356;
-    int m_pad360[5];
     CHBParaTag m_380;
 };
 

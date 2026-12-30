@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN11CNdrObject2D1Ev=0x08541194 _ZN15CNdrServiceImplC1Ev=0x085417d0 _ZN15CNdrServiceImplD1Ev=0x08541aac _ZN20CNdrNotifyControllerC1Ev=0x085411dc _ZN5SDataC1Ev=0x08540cf0 _ZN6SData2D1Ev=0x08540d4c _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZTV5SData=0x09554588 _ZTV6SData2=0x09554588 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
 class SData;
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-    char m_unused4[16];
-};
 
 class CNdrServiceImpl {
 public:

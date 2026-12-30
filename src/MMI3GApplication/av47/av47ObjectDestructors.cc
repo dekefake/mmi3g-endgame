@@ -1,8 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CPNavDBCheckerDelD0Ev=0x085846a8 _ZN22CPNavDBCheckerDelBase0D2Ev=0x0853f958 _ZN22CPNavDBCheckerDelBase2D2Ev=0x0872830c _ZN22CPNavDBCheckerDelBase4D2Ev=0x080857fc _ZN24CPNavDBCheckerDelMember0D1Ev=0x08574224 _ZN24CPNavDBCheckerDelMember1D1Ev=0x0804d4b0 _ZN24CPNavDBCheckerDelMember2D1Ev=0x080728e0 _ZN24CPNavDBCheckerDelMember3D1Ev=0x08607c60 _ZN24CPNavDBCheckerDelMember4D1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZN24CPNavDBCheckerDelMember6D1Ev=0x0856f88c _ZN24CPNavDBCheckerDelMember7D1Ev=0x0856f8f4 _ZN31CASWDLMmiSystemAdapterTargetDelD0Ev=0x086d7cbc _ZN36CASWDLMmiSystemAdapterTargetDelBase0D2Ev=0x08769b7c _ZN36CASWDLMmiSystemAdapterTargetDelBase2D2Ev=0x086dad64 _ZN38CASWDLMmiSystemAdapterTargetDelMember0D1Ev=0x08609ae0 _ZTV17CPNavDBCheckerDel=0x095690c8 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN17CPNavDBCheckerDelD0Ev=0x085846a8 _ZN22CPNavDBCheckerDelBase0D2Ev=0x0853f958 _ZN22CPNavDBCheckerDelBase2D2Ev=0x0872830c _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN24CPNavDBCheckerDelMember0D1Ev=0x08574224 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN24CPNavDBCheckerDelMember2D1Ev=0x080728e0 _ZN24CPNavDBCheckerDelMember3D1Ev=0x08607c60 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN9CHBStringD1Ev=0x08077774 _ZN24CPNavDBCheckerDelMember6D1Ev=0x0856f88c _ZN24CPNavDBCheckerDelMember7D1Ev=0x0856f8f4 _ZN31CASWDLMmiSystemAdapterTargetDelD0Ev=0x086d7cbc _ZN36CASWDLMmiSystemAdapterTargetDelBase0D2Ev=0x08769b7c _ZN36CASWDLMmiSystemAdapterTargetDelBase2D2Ev=0x086dad64 _ZN38CASWDLMmiSystemAdapterTargetDelMember0D1Ev=0x08609ae0 _ZTV17CPNavDBCheckerDel=0x095690c8 _ZTV31CASWDLMmiSystemAdapterTargetDel=0x095cbd20 _ZdlPv=0x0807e414 */
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBStringList.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CPNavDBCheckerDelBase0 {
 public:
@@ -113,20 +116,9 @@ public:
     int m_pad[2];
 };
 
-class CPNavDBCheckerDelBase4 {
-public:
-    virtual ~CPNavDBCheckerDelBase4();
-};
-
 class CPNavDBCheckerDelMember0 {
 public:
     ~CPNavDBCheckerDelMember0();
-    int m_0;
-};
-
-class CPNavDBCheckerDelMember1 {
-public:
-    ~CPNavDBCheckerDelMember1();
     int m_0;
 };
 
@@ -142,12 +134,6 @@ public:
     int m_0;
 };
 
-class CPNavDBCheckerDelMember4 {
-public:
-    ~CPNavDBCheckerDelMember4();
-    int m_0;
-};
-
 class CPNavDBCheckerDelMember6 {
 public:
     ~CPNavDBCheckerDelMember6();
@@ -160,39 +146,33 @@ public:
     int m_0;
 };
 
-class CPNavDBCheckerDel : public CPNavDBCheckerDelBase0, public CPNavDBCheckerDelBase1, public CPNavDBCheckerDelBase2, public CPNavDBCheckerDelBase3, public CPNavDBCheckerDelBase4 {
+class CPNavDBCheckerDel : public CPNavDBCheckerDelBase0, public CPNavDBCheckerDelBase1, public CPNavDBCheckerDelBase2, public CPNavDBCheckerDelBase3, public CHBTimerListener {
 public:
     virtual ~CPNavDBCheckerDel();
 private:
-    int m_pad0[4];
+    int m_pad12;
     CPNavDBCheckerDelMember0 m_off76;
     int m_pad1[21];
-    CPNavDBCheckerDelMember1 m_off164;
-    int m_pad2[3];
+    CHBStringList m_off164;
     CPNavDBCheckerDelMember0 m_off180;
     int m_pad3[21];
     CPNavDBCheckerDelMember2 m_off268;
     int m_pad4[3];
     CPNavDBCheckerDelMember3 m_off284;
     int m_pad5[9];
-    CPNavDBCheckerDelMember4 m_off324;
-    int m_pad6[3];
-    CPNavDBCheckerDelMember4 m_off340;
-    int m_pad7[3];
-    CPNavDBCheckerDelMember4 m_off356;
-    int m_pad8[3];
-    CPNavDBCheckerDelMember4 m_off372;
-    int m_pad9[4];
-    CPNavDBCheckerDelMember1 m_off392;
-    int m_pad10[3];
-    CPNavDBCheckerDelMember1 m_off408;
-    int m_pad11[5];
+    CHBTimer m_off324;
+    CHBTimer m_off340;
+    CHBTimer m_off356;
+    CHBTimer m_off372;
+    int m_388;
+    CHBStringList m_off392;
+    CHBStringList m_off408;
+    int m_424[2];
     CHBString m_off432;
     int m_436[2];
-    CPNavDBCheckerDelMember1 m_off444;
-    int m_pad13[3];
-    CPNavDBCheckerDelMember1 m_off460;
-    int m_pad14[4];
+    CHBStringList m_off444;
+    CHBStringList m_off460;
+    int m_476;
     CPNavDBCheckerDelMember6 m_off480;
     int m_pad15[7];
     CPNavDBCheckerDelMember7 m_off512;

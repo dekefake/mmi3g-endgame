@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBSqlDatabase.h"
+#include "CHBObject.h"
 
 class CHBSqlSerializedRecordset;
 class CHBSqlJobBackup;
@@ -407,7 +408,6 @@ private:
     int m_0[16];
 };
 
-
 class CHBDmsSqlBatch {
 public:
     CHBDmsSqlBatch();
@@ -671,15 +671,6 @@ private:
     int m_4[26];
     int m_status;
     int m_112;
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 template <int kind> class CHBDmsSqlJobHandler {

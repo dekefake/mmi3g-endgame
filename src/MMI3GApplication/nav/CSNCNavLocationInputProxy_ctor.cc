@@ -2,6 +2,8 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZTV25CSNCNavLocationInputProxy=0x0940f250 _ZN25CSNCNavLocationInputProxyC1EPKcRK10CHBChannel=0x081d86d4 _ZN16CNavValue81d7c70C1Ev=0x081d7c70 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3b37cC1Ei=0x08e3b37c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN16CNavValue8e3a194C1Ev=0x08e3a194 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -35,22 +37,6 @@ public:
 
 private:
     int m_0[14];
-};
-
-class CHBStringList {
-public:
-    CHBStringList();
-
-private:
-    int m_0[4];
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-
-private:
-    int m_0[4];
 };
 
 class CNavValue8e3a194 {

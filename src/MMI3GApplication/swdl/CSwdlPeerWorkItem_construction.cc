@@ -1,16 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN16IASWDLDeviceInfoC1Ei=0x086c4e2c _ZN17CSwdlPeerWorkItemC1EP5SData=0x086bda7c _ZTV16IASWDLDeviceInfo=0x095c6f4c _ZTV17CSwdlPeerWorkItem=0x095c6580 */
 #pragma interface
 
+#include "CHBWorkerThread.h"
+
 class SData;
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual void vf00();
-
-    char m_unused4[40];
-};
 
 class CSwdlPeerWorkItem : public CHBWorkerThread {
 public:

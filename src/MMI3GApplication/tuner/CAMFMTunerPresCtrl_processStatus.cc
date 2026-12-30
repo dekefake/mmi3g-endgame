@@ -183,7 +183,7 @@ void CAMFMTunerPresCtrl::processStatus(const SLogDevInfoEvent &event)
                    data.commentTitle.c_str(), data.comment.c_str(), data.price.c_str(), data.validUntil.c_str());
         const char *contact = data.contactUrl.c_str();
         unsigned char received = data.receivedAs;
-        int logoSize = data.logo.count;
+        int logoSize = data.logo.count();
         trace.info(sProcessStatusHDPSDInfo2SizeBinaryStream, contact, received,
                    data.seller.c_str(), data.description.c_str(), data.logoType.c_str(), logoSize);
         notifyChanged(0xc000000c);

@@ -4,21 +4,13 @@
 #include "CHBTrace.h"
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBObject.h"
 
 #pragma interface
 
 void *operator new(unsigned size) throw();
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CIntList {
 public:

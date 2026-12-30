@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CGNavAppStub27setDM_LastDestinations_ListERK22CGSNavDestinationNames=0x081752dc _ZN15CGNavMapAppStub15setMapViewInfosERK21CGNavMapAppAttributeA=0x08168170 _ZN17CMapPresenterBase14setAttribute23ERK11CHBByteList=0x0906454c _ZN26CHBNetBlockInformationStub18updateFallbackModeERKi=0x08de9d18 */
 #include "../hb/CHBAttributeStub.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -20,15 +21,6 @@ public:
 
 private:
     int m_0[1006];
-};
-
-class CHBByteList {
-public:
-    bool operator==(const CHBByteList &other) const __asm__("FUN_08089808");
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[79];
 };
 
 class CGNavMapAppStub : public CHBAttributeStub {
@@ -80,6 +72,7 @@ private:
 
     int m_108[4];
     CHBByteList m_attribute23;
+    int m_pad[75];
     int m_states[24];
 };
 

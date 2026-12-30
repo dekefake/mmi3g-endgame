@@ -1,8 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-cse-skip-blocks -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CSwdlTargetBaseC2ERK9CHBStringiiii=0x086b2828 _ZN11CSwdlIocJobC2EPKc=0x086c070c _ZN24CSPHBtPresCtrlClientBaseC2EPv=0x09138264 _ZTV15CSWDLBthsClient=0x0965fdec _ZN15CSWDLBthsClientC1EiRK15CSWDLBthsConfig=0x08831a60 _ZN18CBthsDeviceVersionC1Ev=0x086cfdfc _ZN10CBthsTimerC1EP11CSwdlEvents=0x08094968 _ZN15CBthsStringListC1Ev=0x080642b0 _ZN13CBthsFileListC1Ev=0x08085636 _ZN12CBthsIntListC1Ev=0x08073e7c _ZN15CSWDLBthsConfigC1ERKS_=0x08831848 _ZN15CSWDLBthsConfigD1Ev=0x08831444 _ZN11CBthsSMSObjC1EPvRK15CSWDLBthsConfig=0x0883080c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CSwdlTargetBaseC2ERK9CHBStringiiii=0x086b2828 _ZN11CSwdlIocJobC2EPKc=0x086c070c _ZN24CSPHBtPresCtrlClientBaseC2EPv=0x09138264 _ZTV15CSWDLBthsClient=0x0965fdec _ZN15CSWDLBthsClientC1EiRK15CSWDLBthsConfig=0x08831a60 _ZN18CBthsDeviceVersionC1Ev=0x086cfdfc _ZN10CBthsTimerC1EP11CSwdlEvents=0x08094968 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN12CBthsIntListC1Ev=0x08073e7c _ZN15CSWDLBthsConfigC1ERKS_=0x08831848 _ZN15CSWDLBthsConfigD1Ev=0x08831444 _ZN11CBthsSMSObjC1EPvRK15CSWDLBthsConfig=0x0883080c */
 #include "CSwdlIocTarget.h"
 #include "CSPHBtPresCtrlClientBase.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 extern const char s_deviceName[] __asm__("s_09660818");
 extern const char s_iocJob[] __asm__("s_09660820");
@@ -43,18 +45,6 @@ struct CBthsDeviceVersion {
     int m_0[23];
 };
 
-struct CBthsStringList {
-    CBthsStringList();
-
-    int m_0[4];
-};
-
-struct CBthsFileList {
-    CBthsFileList();
-
-    int m_0[4];
-};
-
 struct CBthsIntList {
     CBthsIntList();
 
@@ -84,8 +74,8 @@ private:
     CBthsDeviceVersion m_version;
     CBthsTimer m_timer;
     CBthsDownloadState m_state;
-    CBthsStringList m_492;
-    CBthsFileList m_508;
+    CHBStringList m_492;
+    CHBByteList m_508;
     CBthsIntList m_524;
     CBthsIntList m_540;
     int m_556;

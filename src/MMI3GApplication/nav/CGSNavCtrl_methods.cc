@@ -1,25 +1,18 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CGSNavPoiDataC1Ev=0x08dc1f30 _ZN14CGSNavFileDataC1Ev=0x08dc0508 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN27CGSNavAppAccessDataMember40C1Ev=0x08dbf018 _ZN27CGSNavAppAccessDataMember48C1Ev=0x08dbf050 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN21CGSNavPoiDataMember16C1Ev=0x08dc1ef8 _ZN16CHBSqlStringListC1Ev=0x080642b0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN19CGSNavAppAccessDataC1Ev=0x08dbf0ac _ZN6SData4C1Ev=0x08dbb388 _ZN6SData4D1Ev=0x08dbb170 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN13CGSNavPoiDataC1Ev=0x08dc1f30 _ZN14CGSNavFileDataC1Ev=0x08dc0508 _ZN14CNavInitObj_10C1Ev=0x08db8658 _ZN14CNavInitObj_20C1Ev=0x08db8888 _ZN14CNavInitObj_21C1Ev=0x08db88c0 _ZN14CNavInitObj_25C1Ev=0x08db8a70 _ZN14CNavInitObj_26C1Ev=0x08dbefa8 _ZN14CNavInitObj_27C1Ev=0x08dbefe0 _ZN27CGSNavAppAccessDataMember40C1Ev=0x08dbf018 _ZN27CGSNavAppAccessDataMember48C1Ev=0x08dbf050 _ZN14CNavInitObj_30C1Ev=0x08dc04ac _ZN21CGSNavPoiDataMember16C1Ev=0x08dc1ef8 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN19CGSNavAppAccessDataC1Ev=0x08dbf0ac _ZN6SData4C1Ev=0x08dbb388 _ZN6SData4D1Ev=0x08dbb170 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class SData2;
 class CLocation;
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList();
-    ~CHBSqlStringList();
-
-    char m_data0[16];
-};
 
 class SData4 {
 public:
     SData4();
     ~SData4();
 
-    CHBSqlStringList m_0;
-    CHBSqlStringList m_16;
+    CHBStringList m_0;
+    CHBStringList m_16;
     char m_unused32[4];
     CHBString m_36;
 };

@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN12SClampSignalC1Ev=0x0915fcdc _ZN13CCarSubStatusC1Ev=0x0915fb94 _ZN16STunerNosibPartBC1Ev=0x091668e8 _ZN19CCarServiceBaseDataC1Ev=0x0915fd74 _ZN20CCarPresListenerDataC1Ev=0x091667e4 _ZN20CCarServiceBaseData2C1Ev=0x0915fde6 _ZN23CSPHCarServiceResponse2C1ER15CHBOutputStream=0x0916354c _ZN23CSPHCarServiceResponse2C1Ev=0x09163018 _ZN32CSPHCarSuspensionControlResponseC1ER15CHBOutputStream=0x09166004 */
+
+#include "CHBByteList.h"
+
 class CHBOutputStream;
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-    char m_data0[16];
-};
 
 class CCarSubStatus {
 public:

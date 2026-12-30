@@ -1,11 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-class CHBParaTag;
-class CNavDatabaseActivationFunction;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
 
-class CHBParaTag {
-public:
-    unsigned char currentValue() __asm__("FUN_0809d2a8");
-};
+#include "CHBParaTag.h"
+
+class CNavDatabaseActivationFunction;
 
 class CNavDatabaseActivationFunction {
 public:

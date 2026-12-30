@@ -1,14 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #pragma interface
 
-class CHBByteList {
-public:
-    int find(const unsigned char &value) const __asm__("FUN_08346f6c");
-    void append(const unsigned char &value) __asm__("FUN_08066ae0");
-
-private:
-    int m_0[4];
-};
+#include "CHBByteList.h"
 
 class CHBWaveConfig {
 public:

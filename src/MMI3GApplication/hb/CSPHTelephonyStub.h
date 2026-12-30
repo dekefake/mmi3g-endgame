@@ -1,7 +1,7 @@
 #ifndef CSPHTELEPHONYSTUB_H
 #define CSPHTELEPHONYSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct CMostDeviceInfo {
     CMostDeviceInfo &operator=(const CMostDeviceInfo &other) __asm__("FUN_087366bc");
@@ -146,7 +146,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     TelephonyStubAttributes m_attributes;
     int m_states[21];
 };

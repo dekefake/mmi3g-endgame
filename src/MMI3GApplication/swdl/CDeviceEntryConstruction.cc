@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN12CDeviceEntryD1Ev=0x08724894 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN12CDeviceEntryD1Ev=0x08724894 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CPersistenceIntArray {
 public:
@@ -21,8 +15,7 @@ public:
     ~CDeviceEntry();
 
 private:
-    CHBSqlStringList m_0;
-    int m_4[3];
+    CHBStringList m_0;
     CPersistenceIntArray m_16;
     int m_20[5];
     CHBString m_40;
@@ -36,8 +29,8 @@ private:
     int m_88[3];
     CPersistenceIntArray m_100;
     int m_104[3];
-    CHBSqlStringList m_116;
-    int m_120[4];
+    CHBStringList m_116;
+    int m_132;
     CHBString m_136;
     CHBString m_140;
     CHBString m_144;

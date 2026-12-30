@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CIntListD1Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN12CASWDLStringD1Ev=0x08609ae0 _ZN12CASWDLStringC1EPKv=0x08609af8 _ZN17CSWIllegalFscListD1Ev=0x0869bddc _ZN25CASWDLDigitalRightsThreadD0Ev=0x0869dfcc _ZN25CASWDLDigitalRightsThreadD1Ev=0x0869e060 _ZN18CAGetFFSDataTargetD1Ev=0x086e6554 _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZTV25CASWDLDigitalRightsThread=0x095bf2ec */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBWorkerThread.h"
 
 #pragma interface
 
@@ -12,13 +13,6 @@ class CIntList {
 public:
     ~CIntList();
     void append(const int &) __asm__("FUN_0806dfe8");
-};
-
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-    int m_pad[10];
 };
 
 class CSWIllegalFscList {

@@ -3,19 +3,11 @@
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw() __asm__("FUN_0807e738");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const CHBTraceInfo traceDriveDevCtrl __asm__("d_09cd9e24");
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual void v0();
-
-private:
-    int m_4[4];
-};
 
 class CGDriveDevCtrl;
 

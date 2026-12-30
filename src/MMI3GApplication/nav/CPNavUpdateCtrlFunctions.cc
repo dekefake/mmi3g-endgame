@@ -1,9 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
-
-class CNavStringList;
+#include "CHBStringList.h"
 
 class CSPHPersistenceClient {
 public:
@@ -18,7 +17,7 @@ public:
 class CPNavUpdateCtrl {
 public:
     void setDtcForNewRegion() __asm__("FUN_0858af54");
-    void startWorkerThread(int, CHBString &, CNavStringList &) __asm__("FUN_0858cbd4");
+    void startWorkerThread(int, CHBString &, CHBStringList &) __asm__("FUN_0858cbd4");
     void checkMedia() __asm__("FUN_0858d874");
     void updateStateOfOperation() __asm__("FUN_0858d9e0");
     static void requestReadBufferFailed(int, int type) __asm__("FUN_085892a0");
@@ -41,18 +40,6 @@ public:
     int m_value5;
     int m_pad6[183];
     int m_value6;
-};
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-};
-
-class CNavStringList : public CHBSqlStringList {
-public:
-    CNavStringList();
-
-    int m_pad[4];
 };
 
 extern char g_data[] __asm__("d_09571130");
@@ -118,7 +105,7 @@ void CPNavUpdateCtrl::checkAciosFile()
     m_value6 = 0;
     {
         CHBString string(g_data);
-        CNavStringList navStringList;
+        CHBStringList navStringList;
         startWorkerThread(6, string, navStringList);
     }
     updateStateOfOperation();

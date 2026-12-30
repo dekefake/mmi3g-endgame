@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CSPHSMSStub13setAttribute2ERK13CSmsFolderMap=0x091a7aec _ZN16CSGTelephonyStub14setAttribute19ERK11CHBByteList=0x0846ed74 _ZN17CProfMgrPhoneStub13setPhoneReadyEi=0x091cd1dc _ZN18CTelephonyMessages8setStateERKi=0x0919a138 _ZN18CTelephonyMessages9setMemoryERKi=0x0919a0f8 _ZN22CTelephonyPresCtrlStub9setStatusERK15CMostDeviceInfo=0x091b4614 _ZN25CSGTelephonyDeviceSMSStub13setAttribute3ERKi=0x084d1e24 _ZN25CSGTelephonyDeviceSMSStub13setAttribute4ERKi=0x084d1edc _ZN26CPhonebookDownloadCtrlBase12setAvailableEi=0x091cb25c _ZN26CSPHTelephonyCallListsStub13setAttribute1ERK19CallListsStubValueA=0x09142644 _ZN27CSGTelephonyDevicePhoneStub13setAttribute1ERK9CCallList=0x084d7204 _ZN8CSmsStub15setSendSettingsERK13SMSStubValueA=0x091a7b48 */
 #include "../hb/CHBAttributeStub.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -11,15 +12,6 @@ public:
 
 private:
     int m_0[69];
-};
-
-class CHBByteList {
-public:
-    bool operator==(const CHBByteList &other) const __asm__("FUN_08089808");
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[99];
 };
 
 class CMostDeviceInfo {
@@ -66,6 +58,7 @@ private:
     void notifyAttribute(int attribute) __asm__("FUN_0846d8a0");
 
     CHBByteList m_attribute19;
+    int m_pad[95];
     int m_states[20];
 };
 

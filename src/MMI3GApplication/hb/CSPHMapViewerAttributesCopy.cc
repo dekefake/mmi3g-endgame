@@ -1,12 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN23CSPHMapViewerAttributesC1ERKS_=0x09067c20 _ZN11Attribute16C1Ev=0x08085636 _ZN11Attribute32C1Ev=0x0855e094 _ZN11Attribute60C1Ev=0x0810f770 _ZN11Attribute96C1Ev=0x081231d0 _ZN12Attribute120C1Ev=0x08560280 _ZN12Attribute132C1Ev=0x0856025c _ZN12Attribute144C1Ev=0x08560c58 _ZN12Attribute204C1Ev=0x09061b78 _ZN12Attribute216C1Ev=0x0855e2a0 _ZN12Attribute356C1Ev=0x0855e124 _ZN12Attribute392C1Ev=0x09061bd4 _ZN12Attribute416C1Ev=0x08073e7c _ZN12Attribute436C1Ev=0x08562b14 */
+/* asmtree-syms: _ZN23CSPHMapViewerAttributesC1ERKS_=0x09067c20 _ZN11CHBByteListC1Ev=0x08085636 _ZN11Attribute32C1Ev=0x0855e094 _ZN11Attribute60C1Ev=0x0810f770 _ZN11Attribute96C1Ev=0x081231d0 _ZN12Attribute120C1Ev=0x08560280 _ZN12Attribute132C1Ev=0x0856025c _ZN12Attribute144C1Ev=0x08560c58 _ZN12Attribute204C1Ev=0x09061b78 _ZN12Attribute216C1Ev=0x0855e2a0 _ZN12Attribute356C1Ev=0x0855e124 _ZN12Attribute392C1Ev=0x09061bd4 _ZN12Attribute416C1Ev=0x08073e7c _ZN12Attribute436C1Ev=0x08562b14 */
 
-struct Attribute16 {
-    Attribute16();
-    Attribute16 &operator=(const Attribute16 &other) __asm__("FUN_08086194");
-
-    int m_0[4];
-};
+#include "CHBByteList.h"
 
 struct Attribute32 {
     Attribute32();
@@ -99,7 +94,7 @@ struct CSPHMapViewerAttributes {
     char m_4;
     int m_8;
     int m_12;
-    Attribute16 m_16;
+    CHBByteList m_16;
     Attribute32 m_32;
     Attribute60 m_60;
     Attribute60 m_76;
@@ -116,7 +111,7 @@ struct CSPHMapViewerAttributes {
     int m_168;
     int m_172;
     float m_176;
-    Attribute16 m_180;
+    CHBByteList m_180;
     int m_196;
     int m_200;
     Attribute204 m_204;

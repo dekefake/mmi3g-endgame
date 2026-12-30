@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CNavEntriesD2Ev=0x08598cf8 _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN5SDataD1Ev=0x08dafb30 _ZN6SData2D1Ev=0x08dafe6c _ZN6SData3D1Ev=0x08db0490 _ZN6SData4D1Ev=0x08db126c _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN11CNavEntriesD2Ev=0x08598cf8 _ZN12CNavLocationD1Ev=0x080ff20c _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN5SDataD1Ev=0x08dafb30 _ZN6SData2D1Ev=0x08dafe6c _ZN6SData3D1Ev=0x08db0490 _ZN6SData4D1Ev=0x08db126c _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CNavEntries {
 public:
@@ -25,19 +26,12 @@ public:
     CNavLocation m_24;
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    char m_data0[16];
-};
-
 class SData2 {
 public:
     ~SData2();
 
     CHBString m_0;
-    CHBSqlStringList m_4;
+    CHBStringList m_4;
     CHBString m_20;
     CHBString m_24;
     CHBString m_28;

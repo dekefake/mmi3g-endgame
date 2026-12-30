@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+
+#include "CHBEvent.h"
 
 class CMoipProxyDeviceEntry;
 class CMoipProxyLogDeviceEntry;
-
-class CHBEvent {
-public:
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void post() = 0;
-};
 
 class CHBMostOverIPEvent {
 public:
@@ -41,5 +35,5 @@ CMoipProxyLogDeviceEntry &CMoipProxyLogDeviceMap::at(int i)
 
 void CHBMostOverIPEvent::send() const
 {
-    doSend()->post();
+    doSend()->send();
 }

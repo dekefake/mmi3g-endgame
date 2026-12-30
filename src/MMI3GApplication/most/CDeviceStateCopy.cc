@@ -1,5 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CDeviceStateC1ERKS_=0x087354f0 _ZN7CFieldAC1Ev=0x08736698 _ZN7CFieldBC1Ev=0x08736778 _ZN7CFieldCC1Ev=0x087367f4 _ZN7CFieldDC1Ev=0x08736b54 _ZN7CFieldEC1Ev=0x08736870 _ZN7CFieldFC1Ev=0x08736958 _ZN7CFieldGC1Ev=0x08732240 _ZN7CFieldHC1Ev=0x08732330 _ZN7CFieldIC1Ev=0x087370b8 _ZN7CFieldJC1Ev=0x08736aec _ZN9CHBBufferC1Ev=0x080642b0 _ZN7CFieldKC1Ev=0x087323d0 _ZN7CFieldLC1Ev=0x087323f0 _ZN7CFieldMC1Ev=0x08732700 _ZN7CFieldNC1Ev=0x08732720 */
+/* asmtree-syms: _ZN12CDeviceStateC1ERKS_=0x087354f0 _ZN7CFieldAC1Ev=0x08736698 _ZN7CFieldBC1Ev=0x08736778 _ZN7CFieldCC1Ev=0x087367f4 _ZN7CFieldDC1Ev=0x08736b54 _ZN7CFieldEC1Ev=0x08736870 _ZN7CFieldFC1Ev=0x08736958 _ZN7CFieldGC1Ev=0x08732240 _ZN7CFieldHC1Ev=0x08732330 _ZN7CFieldIC1Ev=0x087370b8 _ZN7CFieldJC1Ev=0x08736aec _ZN13CHBStringListC1Ev=0x080642b0 _ZN7CFieldKC1Ev=0x087323d0 _ZN7CFieldLC1Ev=0x087323f0 _ZN7CFieldMC1Ev=0x08732700 _ZN7CFieldNC1Ev=0x08732720 */
+
+#include "CHBStringList.h"
 
 class CFieldA {
 public:
@@ -91,15 +93,6 @@ private:
     int m_0[3];
 };
 
-class CHBBuffer {
-public:
-    CHBBuffer();
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
-
 class CFieldK {
 public:
     CFieldK();
@@ -160,7 +153,7 @@ private:
     CFieldJ m_280;
     int m_292;
     int m_296;
-    CHBBuffer m_300;
+    CHBStringList m_300;
     int m_316;
     int m_320;
     CFieldK m_324;
@@ -171,7 +164,7 @@ private:
     CFieldN m_488;
     int m_512;
     int m_516;
-    CHBBuffer m_520;
+    CHBStringList m_520;
 };
 
 CDeviceState::CDeviceState(const CDeviceState &other)

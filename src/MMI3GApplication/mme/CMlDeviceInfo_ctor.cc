@@ -3,17 +3,9 @@
 #include "CHBTrace.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CMlDeviceInfoStub {
 public:

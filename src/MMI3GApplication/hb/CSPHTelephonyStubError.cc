@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN21TelephonyStubReplyMsgnwEj=0x0807e738 _ZN21TelephonyStubReplyMsgC1ERKiij=0x08734524 */
+/* asmtree-syms: _ZN21TelephonyStubReplyMsgnwEj=0x0807e738 _ZN21TelephonyStubReplyMsgC1ERK10CHBProcessij=0x08734524 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct TelephonyStubReplyMsg {
-    TelephonyStubReplyMsg(const int &address, int kind, unsigned id);
+    TelephonyStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[148];
@@ -28,7 +20,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[408];
+    char m_52[376];
     int m_428[21];
 };
 
@@ -248,6 +240,6 @@ void CSPHTelephonyStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new TelephonyStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new TelephonyStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

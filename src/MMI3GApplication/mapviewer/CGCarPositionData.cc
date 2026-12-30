@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CGMapSubjectC2Ev=0x08d20cbc _ZN20CGCarPositionTimeoutC2Ev=0x0808581c _ZTV17CGCarPositionData=0x098324f4 _ZN17CGCarPositionDataC1EP9CGMapViewi=0x08d20960 _ZN13CGCarPositionC1Ev=0x08d203e4 _ZN8CHBTimerC2EP20CGCarPositionTimeout=0x08094968 __fpscr_values=0x09a61230 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CGMapSubjectC2Ev=0x08d20cbc _ZN16CHBTimerListenerC2Ev=0x0808581c _ZTV17CGCarPositionData=0x098324f4 _ZN17CGCarPositionDataC1EP9CGMapViewi=0x08d20960 _ZN13CGCarPositionC1Ev=0x08d203e4 _ZN8CHBTimerC2EP16CHBTimerListener=0x08094968 __fpscr_values=0x09a61230 */
 #include "CHBTrace.h"
 #include "CGMapViewCtrl.h"
 #include "CGCarPosition.h"
+#include "CHBTimerListener.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
@@ -54,23 +55,11 @@ public:
 class CGMapSubject {
 public:
     CGMapSubject();
-    virtual void reserved0();
-    virtual void reserved1();
+    virtual ~CGMapSubject();
     virtual void changed();
 
 private:
     int m_reserved[6];
-};
-
-class CGCarPositionTimeout {
-public:
-    CGCarPositionTimeout();
-    virtual void reserved0();
-    virtual void reserved1();
-    virtual void timedOut();
-
-private:
-    int m_reserved[3];
 };
 
 class CGCarPositionListener {
@@ -85,7 +74,7 @@ public:
 
 class CHBTimer {
 public:
-    CHBTimer(CGCarPositionTimeout *client);
+    CHBTimer(CHBTimerListener *client);
 
 private:
     int m_reserved[4];
@@ -95,13 +84,13 @@ class CGCarPositionData;
 
 class CGCarPositionTimer : public CHBTimer {
 public:
-    CGCarPositionTimer(CGCarPositionTimeout *data) : CHBTimer(data) {}
+    CGCarPositionTimer(CHBTimerListener *data) : CHBTimer(data) {}
 };
 
-class CGCarPositionData : public CGMapSubject, public CGCarPositionTimeout, public CGCarPositionListener, public CGCarPositionObserver {
+class CGCarPositionData : public CGMapSubject, public CHBTimerListener, public CGCarPositionListener, public CGCarPositionObserver {
 public:
     CGCarPositionData(CGMapView *view, int interval);
-    virtual void timedOut();
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void positionChanged();
     virtual void observed();
     virtual void reset();
@@ -111,7 +100,7 @@ public:
 
 private:
     CGCarPositionData *self() __asm__("FUN_08d20450") __attribute__((pure));
-    CGCarPositionTimeout *timeout() { return self(); }
+    CHBTimerListener *timeout() { return self(); }
 
     CGCarPosition m_position;
     float m_distance;

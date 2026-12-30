@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN17CHBBrokerResponseC1ERKiij=0x08062018 _ZN20CHBServiceBrokerStubC2Ev=0x08060550 _ZN9CHBObjectC2Ev=0x08075388 _ZN17CHBBrokerListenerC1Ev=0x0806044c _ZN20CHBMOSTServiceBrokerC1ER14CHBMOSTManagerR24CHBMOSTServiceBrokerImpl=0x08085c30 _ZN24CHBMOSTServiceBrokerImplC1ER14CHBMOSTManager=0x0805f940 _ZTV24CHBMOSTServiceBrokerImpl=0x093d2c00 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBObject.h"
 
 extern const CHBTraceInfo brokerTrace __asm__("d_09a6af2c");
 extern const char registerDevice[] __asm__("s_093d2c9c");
@@ -58,7 +59,6 @@ class CHBBrokerResponse {
 public:
     CHBBrokerResponse(const int &address, int kind, unsigned id);
     CHBBrokerArguments &arguments() { return m_arguments; }
-
 
 private:
     int m_0[14];
@@ -125,15 +125,6 @@ private:
     CHBStubClientList m_clients;
     CHBBrokerData m_data;
     int m_state[8];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 class CHBMOSTManager;

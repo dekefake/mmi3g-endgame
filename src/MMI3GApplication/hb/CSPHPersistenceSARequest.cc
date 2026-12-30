@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN24CSPHPersistenceSARequestC1Ev=0x090ebe28 _ZN24CSPHPersistenceSARequestD1Ev=0x090ebe84 _ZN10SAByteListC1Ei=0x08386b84 _ZN10SAByteListD1Ev=0x0835cd58 _ZN9SAIntListC1Ei=0x080728b0 _ZN9SAIntListD1Ev=0x080728e0 _ZN12SAStringListC1Ei=0x0806c468 _ZN12SAStringListD1Ev=0x0804d4b0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN24CSPHPersistenceSARequestC1Ev=0x090ebe28 _ZN24CSPHPersistenceSARequestD1Ev=0x090ebe84 _ZN10SAByteListC1Ei=0x08386b84 _ZN10SAByteListD1Ev=0x0835cd58 _ZN9SAIntListC1Ei=0x080728b0 _ZN9SAIntListD1Ev=0x080728e0 _ZN13CHBStringListC1Ei=0x0806c468 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 int lockStatus(char *lock) __asm__("FUN_086fb6d4");
@@ -25,15 +26,6 @@ struct SAIntList {
     ~SAIntList();
     SAIntList &operator=(const SAIntList &other) __asm__("FUN_0832d5f8");
     void append(const unsigned &item) __asm__("FUN_0806dfe8");
-
-    int m_0[4];
-};
-
-struct SAStringList {
-    SAStringList(int count);
-    ~SAStringList();
-    SAStringList &operator=(const SAStringList &other) __asm__("FUN_080b1208");
-    void append(const CHBString &item) __asm__("FUN_08064d54");
 
     int m_0[4];
 };
@@ -85,7 +77,7 @@ struct CSPHPersistenceSARequest {
     int m_192;
     long long m_196;
     int m_204;
-    SAStringList m_208;
+    CHBStringList m_208;
     int m_224;
     long long m_228;
     int m_236;
@@ -253,7 +245,7 @@ int CSPHPersistenceSA::onRequest(SARequestStream *stream)
         if (lockStatus(&saLock) != -1)
             return 0;
         int count = value;
-        SAStringList list(count);
+        CHBStringList list(count);
         for (int i = 0; i < count; ++i) {
             CHBString item;
             stream->readString(item);

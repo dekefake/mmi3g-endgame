@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN12CChannelListD1Ev=0x0808588c _ZN24CSPHDataDisplaySAMsgDataD1Ev=0x090c2fa0 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN11CHBByteListD1Ev=0x0808588c _ZN24CSPHDataDisplaySAMsgDataD1Ev=0x090c2fa0 */
 #include "CHBString.h"
-
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
+#include "CHBByteList.h"
 
 class CSPHDataDisplaySAMsgData {
 public:
@@ -15,8 +9,8 @@ public:
 
 private:
     int m_0[5];
-    CChannelList m_20;
-    int m_24[4];
+    CHBByteList m_20;
+    int m_36;
     CHBString m_40;
     CHBString m_44;
     CHBString m_48;

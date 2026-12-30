@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN23PersistenceStubReplyMsgnwEj=0x0807e738 _ZN23PersistenceStubReplyMsgC1ERKiij=0x0871a76c */
+/* asmtree-syms: _ZN23PersistenceStubReplyMsgnwEj=0x0807e738 _ZN23PersistenceStubReplyMsgC1ERK10CHBProcessij=0x0871a76c */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct PersistenceStubReplyMsg {
-    PersistenceStubReplyMsg(const int &address, int kind, unsigned id);
+    PersistenceStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[38];
@@ -28,7 +20,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[92];
+    char m_52[60];
     int m_112[1];
 };
 
@@ -85,6 +77,6 @@ void CSPHPersistenceStub::sendError(unsigned id)
     }
     int client = findClient(id);
     if (client >= 0) {
-        send(client, new PersistenceStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new PersistenceStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

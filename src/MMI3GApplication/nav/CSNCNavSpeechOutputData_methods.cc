@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBMemoryStream.h"
+#include "CHBByteList.h"
 
 class SData;
 class CMostProperty;
@@ -145,13 +146,6 @@ class SData2 {
 public:
     char m_unused0[36];
     int m_36;
-};
-
-class CHBByteList {
-public:
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    char m_data[4];
 };
 
 class SData3 {

@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CNavDeviceCtrl.h"
+#include "CHBStringList.h"
 
 class CSNCNavLocationInputClient {
 public:
@@ -13,16 +14,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBStringList {
-public:
-    CHBStringList();
-    ~CHBStringList();
-    CHBStringList &operator=(const CHBStringList &other);
-
-private:
-    int m_0[4];
 };
 
 class CValueListGetStatus {

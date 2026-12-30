@@ -1,23 +1,16 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CGGMemLockD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 .LC0=0x093d6058 */
+/* asmtree-syms: _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 .LC0=0x093d6058 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CGGMemEntry;
-class CGGMemLock;
 class CGGMemTracker;
 class CHBMutex;
-
-class CGGMemLock {
-public:
-    ~CGGMemLock();
-
-    int m_0;
-};
 
 class CGGMemEntry {
 public:
     CHBString m_0;
-    CGGMemLock m_4;
+    CHBStringList m_4;
 };
 
 class CGGMemTracker {

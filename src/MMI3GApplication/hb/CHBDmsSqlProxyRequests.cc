@@ -1,15 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBStringListaSERKS_=0x080b1208 _ZN14CHBDmsSqlProxy10newRequestEi=0x08f5f284 _ZN14CHBDmsSqlProxy8request8EPKvRK9CHBStringS4_=0x08f5f51c _ZN14CHBDmsSqlProxy9request14EPKv=0x08f5f880 _ZN14CHBDmsSqlProxy9request18EPKvRK9CHBStringS4_S4_=0x08f5f990 _ZN14CHBDmsSqlProxy9request19EPKv=0x08f5fa10 _ZN14CHBDmsSqlProxy8request0ERK13CHBStringList=0x08f5ff88 _ZN9CHBStringaSERKS_=0x080641d0 */
+/* asmtree-syms: _ZN14CHBDmsSqlProxy10newRequestEi=0x08f5f284 _ZN14CHBDmsSqlProxy8request8EPKvRK9CHBStringS4_=0x08f5f51c _ZN14CHBDmsSqlProxy9request14EPKv=0x08f5f880 _ZN14CHBDmsSqlProxy9request18EPKvRK9CHBStringS4_S4_=0x08f5f990 _ZN14CHBDmsSqlProxy9request19EPKv=0x08f5fa10 _ZN14CHBDmsSqlProxy8request0ERK13CHBStringList=0x08f5ff88 */
 #include "CHBString.h"
 #include "CHBRequestProxy.h"
-
-class CHBStringList {
-public:
-    CHBStringList &operator=(const CHBStringList &other);
-
-private:
-    int m_0;
-};
+#include "CHBStringList.h"
 
 struct SHBDmsSqlParams8 {
     int m_0[12];

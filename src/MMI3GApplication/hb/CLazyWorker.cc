@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV11CLazyWorker=0x0968484c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN14CNavStringListC1Ev=0x080642b0 _ZN11CLazyJobMapC1Ei=0x08887868 _ZN11CLazyWorkerC1EP10SLazyOwner=0x088878d8 .LC0=0x0968488c */
+/* asmtree-syms: _ZTV11CLazyWorker=0x0968484c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CLazyJobMapC1Ei=0x08887868 _ZN11CLazyWorkerC1EP10SLazyOwner=0x088878d8 .LC0=0x0968488c */
 #pragma interface
 
 #include "CHBString.h"
-
-class CNavStringList
-{
-public:
-    CNavStringList();
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class CLazyJobMap
 {
@@ -27,7 +21,7 @@ public:
     virtual ~CLazyWorker();
     int m_thread;
     SLazyOwner *m_owner;
-    CNavStringList m_12;
+    CHBStringList m_12;
     int m_28;
     int m_32;
     CLazyJobMap m_36;

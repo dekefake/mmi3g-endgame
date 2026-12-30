@@ -1,16 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CGMapViewCtrlC2Eii=0x0811e550 _ZN20CGMapObjectSelectionC1Ev=0x08d32a78 _ZN21CGNavMapAppAttributePC1Ev=0x08112374 _ZN22CSGNavAppEventListenerC2Ev=0x08108aec _ZN25CGMapPosInfoCollectorPartC1Ev=0x0811ef1c _ZN9CHBObjectC2Ev=0x08075388 _ZTV25CGMapPosInfoCollectorPart=0x093eb6e4 */
 #pragma interface
 
-class CHBObject {
-public:
-    CHBObject();
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-
-    char m_unused4[16];
-};
+#include "CHBObject.h"
 
 class CGMapViewCtrl {
 public:
@@ -46,6 +38,7 @@ public:
 class CGMapPosInfoCollectorPart : public CHBObject, public CGMapViewCtrl, public CSGNavAppEventListener {
 public:
     CGMapPosInfoCollectorPart();
+    virtual void vf08();
 
     int m_52;
     CGMapObjectSelection m_56;

@@ -6,6 +6,7 @@
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
 #include "CInterfaceVersion.h"
+#include "CHBObject.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -221,15 +222,6 @@ public:
     virtual void getStatus(unsigned id, CHydraStatus *status);
     virtual void vf4c();
     virtual int getContainer(int client, unsigned id, CHydraContainer *container);
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_data[4];
 };
 
 struct CHydraMemory {

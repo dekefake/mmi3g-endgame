@@ -1,24 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD2Ev=0x08077774 _ZN13CatalogFieldID1Ev=0x0870917c _ZN12CChannelListD2Ev=0x0808588c _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN11CHBByteListC2Ev=0x08085636 _ZN7CFieldQC1Ev=0x0870920c _ZTV17CNavPresenterStub=0x095d78a4 _ZN13CatalogFieldPD1Ev=0x08563ce8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x08574144 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN13CatalogFieldND1Ev=0x08590738 _ZN13CatalogFieldMD1Ev=0x08591f68 _ZN13CatalogFieldKD1Ev=0x0857401c _ZN13CatalogFieldJD1Ev=0x08563d10 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN13CatalogFieldED1Ev=0x08574044 _ZN12CChannelListD1Ev=0x0808588c _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN13CatalogFieldGD1Ev=0x085740a0 _ZN13CatalogFieldFD1Ev=0x08574650 _ZN13CatalogFieldDD1Ev=0x0857419c _ZN18CGNavAppAttributeAD1Ev=0x0814d5a4 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN17CNavPresenterStubD2Ev=0x0870c714 */
+/* asmtree-syms: _ZN9CHBStringD2Ev=0x08077774 _ZN13CatalogFieldID1Ev=0x0870917c _ZN11CHBByteListD2Ev=0x0808588c _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN11CHBByteListC2Ev=0x08085636 _ZN7CFieldQC1Ev=0x0870920c _ZTV17CNavPresenterStub=0x095d78a4 _ZN13CatalogFieldPD1Ev=0x08563ce8 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTurnListD1Ev=0x08574144 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN13CatalogFieldND1Ev=0x08590738 _ZN13CatalogFieldMD1Ev=0x08591f68 _ZN13CatalogFieldKD1Ev=0x0857401c _ZN13CatalogFieldJD1Ev=0x08563d10 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN13CatalogFieldED1Ev=0x08574044 _ZN11CHBByteListD1Ev=0x0808588c _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN13CatalogFieldGD1Ev=0x085740a0 _ZN13CatalogFieldFD1Ev=0x08574650 _ZN13CatalogFieldDD1Ev=0x0857419c _ZN18CGNavAppAttributeAD1Ev=0x0814d5a4 _ZN11CHBStubBaseD2Ev=0x0806f098 _ZN17CNavPresenterStubD2Ev=0x0870c714 */
 
 #pragma interface
 
 #include "CHBStubBase.h"
 #include "CHBString.h"
-
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 class CFieldQ : public CHBByteList {
 public:
@@ -28,13 +16,6 @@ public:
 class CGNavAppAttributeA {
 public:
     ~CGNavAppAttributeA();
-
-    int m_0;
-};
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
 
     int m_0;
 };
@@ -166,8 +147,8 @@ public:
     CPersistenceIntArray m_796;
     int m_800[4];
     CatalogFieldI m_816;
-    CChannelList m_820;
-    int m_824[4];
+    CHBByteList m_820;
+    int m_836;
     CatalogFieldE m_840;
     int m_844[7];
     CNavRouteRecord m_872;
@@ -184,10 +165,8 @@ public:
     int m_1436[4];
     CatalogFieldN m_1452;
     int m_1456[11];
-    CHBSqlStringList m_1500;
-    int m_1504[3];
-    CHBSqlStringList m_1516;
-    int m_1520[3];
+    CHBStringList m_1500;
+    CHBStringList m_1516;
     CHBString m_1532;
     int m_1536;
     CTurnList m_1540;
@@ -196,7 +175,7 @@ public:
     CatalogFieldP m_1616;
 };
 
-class CatalogFieldQ : public CChannelList {
+class CatalogFieldQ : public CHBByteList {
 public:
     ~CatalogFieldQ();
 };

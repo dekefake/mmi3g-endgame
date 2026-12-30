@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN18CNavUpdateJobPathsD1Ev=0x08498a4c _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN29CSGObjectAccessDeviceResponseD1Ev=0x084c9c54 */
+/* asmtree-syms: _ZN18CNavUpdateJobPathsD1Ev=0x08498a4c _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN29CSGObjectAccessDeviceResponseD1Ev=0x084c9c54 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CNavUpdateJobPaths {
 public:
@@ -51,14 +45,13 @@ private:
     int m_136[6];
     CPersistenceIntArray m_160;
     int m_164[3];
-    CHBSqlStringList m_176;
-    int m_180[3];
-    CHBSqlStringList m_192;
-    int m_196[4];
+    CHBStringList m_176;
+    CHBStringList m_192;
+    int m_208;
     CPersistenceIntArray m_212;
     int m_216[3];
-    CHBSqlStringList m_228;
-    int m_232[4];
+    CHBStringList m_228;
+    int m_244;
     CNavUpdateJobPaths m_248;
 };
 

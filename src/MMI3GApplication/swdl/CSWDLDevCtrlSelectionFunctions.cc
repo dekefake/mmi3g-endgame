@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN8CIntListD2Ev=0x080728e0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN12CASWDLStringD2Ev=0x08609ae0 _ZN11CSwdlStringC1ER9CHBString=0x08609b1c _ZN15CSwdlMessageKeyC1Eiii=0x086b3764 _ZN15CSwdlMessageKeyD1Ev=0x086b37a8 _ZN13CSWFileWriterC1Ev=0x086e4808 _ZN13CSWFileWriterD1Ev=0x086e5bfc _ZN12CSwdlDevCtrlC1Ei=0x0872e410 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -71,11 +72,6 @@ public:
     CPersistenceData();
 };
 
-class CHBByteList {
-public:
-    CHBByteList();
-};
-
 class CSPSwdlDevCtrlDebug {
 public:
     void requestIsDataModule(int, int) __asm__("FUN_0862d7b8");
@@ -103,7 +99,7 @@ public:
     int m_pad3[3];
     CHBString m_string8;
     CHBByteList m_byteList;
-    int m_pad4[105];
+    int m_pad4[102];
     CSPSwdlDevCtrlDebug m_swdlDevCtrlDebug;
 };
 

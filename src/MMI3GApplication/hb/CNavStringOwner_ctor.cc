@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
-/* asmtree-syms: _ZN14CNavStringListC2Ev=0x080642b0 _ZN15CNavStringOwnerC1Ei=0x086f994c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBStringListC2Ev=0x080642b0 _ZN15CNavStringOwnerC1Ei=0x086f994c */
 
-class CNavStringList
-{
-public:
-    CNavStringList();
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
-class CNavStringOwner : public CNavStringList
+class CNavStringOwner : public CHBStringList
 {
 public:
     CNavStringOwner(int owner);

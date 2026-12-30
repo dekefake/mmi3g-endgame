@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZThn108_N24CAudioManagementPresCtrl24requestRequestConnectionERK5CConn=0x087e552c _ZThn108_N24CAudioManagementPresCtrl24requestReleaseConnectionERK5CConn=0x087e883c _ZThn108_N24CAudioManagementPresCtrl23requestFadeToConnectionERK5CConn=0x087e5810 _ZThn108_N24CAudioManagementPresCtrl43requestRequestActiveEntertainmentConnectionERKi=0x087e592c _ZThn108_N24CAudioManagementPresCtrl30requestRequestActiveConnectionERKi=0x087e59ac _ZThn108_N24CAudioManagementPresCtrl20requestStopAudioDoneERK5CConn=0x087e5a34 */
 #include "CMixerControl.h"
+#include "CHBTimer.h"
 
 enum { TRACE_INFO = 64 };
 
@@ -423,16 +424,6 @@ class CPClusterConnection {
 public:
     void requestConnection(const CConn &conn) __asm__("FUN_087ee188");
     void releaseConnection(const CConn &conn) __asm__("FUN_087ee400");
-};
-
-class CHBTimer {
-public:
-    void stop() __asm__("FUN_08094a38");
-    int isActive() const { return m_12 != 0; }
-
-private:
-    int m_0[3];
-    int m_12;
 };
 
 const char *connectionName(const CConn &conn) __asm__("FUN_087e41e4");
@@ -1457,7 +1448,7 @@ void CAudioManagementPresCtrl::requestRequestConnection(const CConn &conn)
         int zone = connectionZone(&conn);
         if (zone == 0) {
             if (m_entConnection.m_id != conn.m_id) {
-                if (m_stopTimer.isActive()) {
+                if (m_stopTimer.isRunning()) {
                     if (trace.isEnabled(TRACE_INFO))
                         trace.debug(msgStopTimer, connectionName(m_entConnection));
                     m_stopPending = zone;

@@ -2,6 +2,7 @@
 #define CPROFILEMANAGERPRESCTRL_H
 
 #include "CProfileManagerCommand.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -12,16 +13,6 @@ class CProfileManagerPresCtrl;
 class CProfileManagerJob {
 public:
     virtual void run();
-};
-
-class CHBStringList {
-public:
-    CHBStringList(int capacity) __asm__("FUN_0806c468");
-    ~CHBStringList() __asm__("FUN_0804d4b0");
-    void append(const CHBString &text) __asm__("FUN_08064d54");
-
-private:
-    int m_0[4];
 };
 
 class CProfileInfo {
@@ -287,7 +278,6 @@ public:
 private:
     int m_4l[3];
 };
-
 
 unsigned toProfileNumber(unsigned profileId) __asm__("FUN_08890904");
 unsigned toProfileId(unsigned profileNumber) __asm__("FUN_0888f170");

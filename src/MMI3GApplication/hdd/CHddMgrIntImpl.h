@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBTimerListener.h"
+#include "CHBObject.h"
 
 struct CHBTraceInfo;
 
@@ -17,15 +18,6 @@ public:
     unsigned short m_major;
     unsigned short m_minor;
     unsigned short m_patch;
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
 };
 
 class CHBTimerEvent;

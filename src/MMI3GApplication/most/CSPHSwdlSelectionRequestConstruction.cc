@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CChannelListD1Ev=0x0808588c _ZN9CHBStringD1Ev=0x08077774 _ZN16CPersistenceDataD1Ev=0x0835cd58 _ZN24CSPHSwdlSelectionRequestD1Ev=0x0872e08c */
+/* asmtree-syms: _ZN11CHBByteListD1Ev=0x0808588c _ZN9CHBStringD1Ev=0x08077774 _ZN16CPersistenceDataD1Ev=0x0835cd58 _ZN24CSPHSwdlSelectionRequestD1Ev=0x0872e08c */
 #include "CHBString.h"
-
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
+#include "CHBByteList.h"
 
 class CPersistenceData {
 public:
@@ -33,7 +27,7 @@ private:
     CPersistenceData m_52;
     int m_56[3];
     CHBString m_68;
-    CChannelList m_72;
+    CHBByteList m_72;
 };
 
 CSPHSwdlSelectionRequest::~CSPHSwdlSelectionRequest()

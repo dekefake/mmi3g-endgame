@@ -1,17 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CSPHCarKombiStub13setAttribute0ERK18CarKombiStubValueA=0x091570c0 _ZN16CSPHCarLightStub14setAttribute13ERK18CarLightStubValueB=0x0915abe0 _ZN18CSPHCarClimateStub13setAttribute4ERK20CarClimateStubValueC=0x09147468 _ZN18CSPHCarClimateStub14setAttribute33ERK20CarClimateStubValueF=0x091474c4 _ZN18CSPHCarComfortStub13setAttribute0ERK20CarComfortStubValueA=0x0914df84 _ZN18CSPHCarServiceStub13setAttribute1ERK11CHBByteList=0x091619c0 _ZN24CSPHCarParkingSystemStub13setAttribute0ERK26CarParkingSystemStubValueA=0x0915dbc4 _ZN27CSPHCarDriverAssistanceStub13setAttribute9ERK29CarDriverAssistanceStubValueB=0x09151e94 _ZN28CSPHCarSuspensionControlStub13setAttribute0ERK30CarSuspensionControlStubValueA=0x09164874 */
 #include "../hb/CHBAttributeStub.h"
+#include "CHBByteList.h"
 
 #pragma interface
-
-class CHBByteList {
-public:
-    bool operator==(const CHBByteList &other) const __asm__("FUN_08089808");
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[46];
-};
 
 class CarClimateStubValueC {
 public:
@@ -219,6 +211,7 @@ private:
 
     int m_108[2];
     CHBByteList m_attribute1;
+    int m_pad[42];
     int m_states[2];
 };
 

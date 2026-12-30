@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN17CSPHMOSTInfoProxyC1EPKcRK10CHBChannel=0x0919533c _ZTV17CSPHMOSTInfoProxy=0x099d7e98 _ZN11SDeviceInfoC1Ev=0x09194564 _ZN11CHBByteListC1Ev=0x08085636 _ZN7CHBListItEC1Ev=0x0806244c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
 #include "CHBProxyBase.h"
+#include "CHBByteList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_091951c0");
 
@@ -18,12 +19,6 @@ struct SDeviceInfo {
     SDeviceInfo();
 
     int m_0;
-};
-
-struct CHBByteList {
-    CHBByteList();
-
-    int m_0[4];
 };
 
 class CSPHMOSTInfoProxy : public CHBProxyBase {

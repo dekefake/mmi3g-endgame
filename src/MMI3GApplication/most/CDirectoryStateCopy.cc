@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CDirectoryStateC1ERKS_=0x0872dca8 _ZN7CFieldAC1Ev=0x0860a714 _ZN11CStringListC1Ev=0x08099b5c _ZN7CFieldBC1Ev=0x08728158 _ZN9CHBBufferC1Ev=0x080642b0 _ZN8CIntListC1Ev=0x08085636 */
+/* asmtree-syms: _ZN15CDirectoryStateC1ERKS_=0x0872dca8 _ZN7CFieldAC1Ev=0x0860a714 _ZN11CStringListC1Ev=0x08099b5c _ZN7CFieldBC1Ev=0x08728158 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 class CFieldA {
 public:
@@ -32,24 +34,6 @@ private:
 
 extern char *const emptyString __asm__("d_09a31390");
 
-class CHBBuffer {
-public:
-    CHBBuffer();
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
-
-class CIntList {
-public:
-    CIntList();
-    CIntList &operator=(const CIntList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[4];
-};
-
 class CDirectoryState {
 public:
     CDirectoryState(const CDirectoryState &other);
@@ -72,19 +56,19 @@ private:
     CHBString m_172;
     int m_176;
     CHBString m_180;
-    CHBBuffer m_184;
+    CHBStringList m_184;
     int m_200;
     int m_204;
     char m_208;
-    CHBBuffer m_212;
-    CHBBuffer m_228;
+    CHBStringList m_212;
+    CHBStringList m_228;
     int m_244;
     int m_248;
     CHBString m_252;
     int m_256;
     int m_260;
     CHBString m_264;
-    CIntList m_268;
+    CHBByteList m_268;
     int m_284;
     int m_288;
     int m_292;

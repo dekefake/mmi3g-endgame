@@ -1,22 +1,17 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CBthsIntListC1Ev=0x08073e7c _ZN13CHBBrowserMapC1Ev=0x08f6f5c0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN15CBrowserHeadersC1Ev=0x08f6f34c _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN5SDataC1ERKS_=0x08f6f5f4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CBthsIntListC1Ev=0x08073e7c _ZN13CHBBrowserMapC1Ev=0x08f6f5c0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN15CBrowserHeadersC1Ev=0x08f6f34c _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN5SDataC1ERKS_=0x08f6f5f4 */
+
+#include "CHBStringList.h"
+
 class CHBInputStream;
 class CHBOutputStream;
-
-class CNavStringList {
-public:
-    CNavStringList();
-    ~CNavStringList();
-
-    char m_data0[16];
-};
 
 class CBrowserHeaders {
 public:
     CBrowserHeaders();
 
-    CNavStringList m_0;
-    CNavStringList m_16;
+    CHBStringList m_0;
+    CHBStringList m_16;
 };
 
 class CBthsIntList {
@@ -31,17 +26,9 @@ class CHBBrowserMap {
 public:
     CHBBrowserMap();
 
-    CNavStringList m_0;
-    CNavStringList m_16;
+    CHBStringList m_0;
+    CHBStringList m_16;
     CBthsIntList m_32;
-};
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &other);
-    ~CHBSqlStringList();
-
-    char m_data0[16];
 };
 
 class CCOMVersionList {
@@ -56,8 +43,8 @@ class SData {
 public:
     SData(const SData &other);
 
-    CHBSqlStringList m_0;
-    CHBSqlStringList m_16;
+    CHBStringList m_0;
+    CHBStringList m_16;
     CCOMVersionList m_32;
 };
 

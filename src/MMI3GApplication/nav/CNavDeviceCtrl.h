@@ -6,15 +6,7 @@
 #include "CHBRequestProxy.h"
 #include "CHBTrace.h"
 #include "../most/CMostProperty.h"
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
+#include "CHBObject.h"
 
 class CMostNotificationClient {
 public:

@@ -4,21 +4,7 @@
 #pragma interface
 
 #include "CMostProperty.h"
-
-class CHBByteList {
-public:
-    CHBByteList();
-    const unsigned char &operator[](int i) const __asm__("FUN_08085ec0");
-    void resize(int n, const unsigned char &fill) __asm__("FUN_08066840");
-    void append(const unsigned char &value) __asm__("FUN_08066ae0");
-    int count() const { return m_count; }
-
-private:
-    int m_count;
-    int m_capacity;
-    unsigned char *m_data;
-    unsigned char m_default;
-};
+#include "CHBByteList.h"
 
 class CBluetoothAddress : public CHBByteList {
 public:

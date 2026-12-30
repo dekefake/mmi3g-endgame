@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 void operator delete(void *ptr) throw() __asm__("FUN_0807e414");
 
@@ -193,12 +194,6 @@ struct CLogFuncListener {
 class CMoipTransport {
 public:
     ~CMoipTransport();
-};
-
-class CHBWorkerThread {
-    int m_base[10];
-public:
-    virtual ~CHBWorkerThread();
 };
 
 class CLogFuncPropUnclassifiedObjectBase : public CHBWorkerThread {

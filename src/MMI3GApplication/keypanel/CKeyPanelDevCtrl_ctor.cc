@@ -3,21 +3,13 @@
 #include "CHBTrace.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBObject.h"
 
 #pragma interface
 
 void *operator new(unsigned size) throw();
 
 enum { INVALID_PROCESS = 32767 };
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CKeyPanelDevCtrlStub {
 public:

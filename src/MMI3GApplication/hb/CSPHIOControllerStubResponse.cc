@@ -1,15 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN27IOControllerStubResponseMsgC1ERKiij=0x09181df8 */
+/* asmtree-syms: _ZN27IOControllerStubResponseMsgC1ERK10CHBProcessij=0x09181df8 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct IOControllerData {
     IOControllerData &operator=(const IOControllerData &other) __asm__("FUN_08444368");
@@ -17,7 +9,7 @@ struct IOControllerData {
 };
 
 struct IOControllerStubResponseMsg {
-    IOControllerStubResponseMsg(const int &address, int kind, unsigned id);
+    IOControllerStubResponseMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) __asm__("FUN_0807e738");
     struct Body {
         char m_0[16];
@@ -49,7 +41,7 @@ void CSPHIOControllerStub::responseReadData(const char &a, const char &b, const 
 {
     int client = findClient(0x80000000);
     if (client >= 0) {
-        IOControllerStubResponseMsg *msg = new IOControllerStubResponseMsg(m_16.at(client).m_8, 512, 0x80000000);
+        IOControllerStubResponseMsg *msg = new IOControllerStubResponseMsg(m_16.at(client).m_process, 512, 0x80000000);
         msg->body().m_16 = a;
         msg->body().m_17 = b;
         msg->body().m_18 = c;

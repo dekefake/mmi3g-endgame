@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN10CZoomImageC1ER15CHBOutputStream=0x081dc848 _ZN10CZoomImageC1Ev=0x081dc6a0 _ZN11CGSegmentIdC1Ev=0x081b030c _ZN11CHBByteListC1Ev=0x08085636 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CZoomPositionC1Ev=0x081db950 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14SNavNosibPartBC1Ev=0x081db9c8 _ZN15CWaypointFilterC1Ev=0x08e30a80 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN17CNavDeviationListC1Ev=0x08e3ecec _ZN18CDisplayedSegmentsC1ER15CHBOutputStream=0x081db168 _ZN18CDisplayedSegmentsC1Ev=0x081db018 _ZN19CNavGpsPositionDataC1Ev=0x08e38720 _ZN22CSNCNavTrailMgtRequestC1Ev=0x081de02c _ZN29CSNCNavMapRouteDisplayRequestC1ER15CHBOutputStream=0x081db7c0 _ZN29CSNCNavMapRouteDisplayRequestC1Ev=0x081db5f0 memcpy=0x08049910 */
 
 #include "CHBMemoryStream.h"
+#include "CHBByteList.h"
 
 class CNavDataBuffer {
 public:
@@ -37,14 +38,6 @@ public:
     char m_data0[32];
 };
 
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-    char m_data0[20];
-};
-
 class CSNCNavMapRouteDisplayRequest {
 public:
     CSNCNavMapRouteDisplayRequest();
@@ -53,6 +46,7 @@ public:
     CHBMessageAddress m_0;
     CGSegmentId m_12;
     CHBByteList m_44;
+    int m_60;
     CGSegmentId m_64;
 };
 

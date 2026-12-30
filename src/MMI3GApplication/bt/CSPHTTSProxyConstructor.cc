@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN12CSPHTTSProxyC1EPKcRK10CHBChannel=0x087380c8 _ZTV12CSPHTTSProxy=0x095d9e94 _ZN12Attribute100C1Ev=0x08739454 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_08737f30");
 
@@ -9,12 +10,6 @@ struct Attribute100 {
     Attribute100();
 
     int m_0[2];
-};
-
-struct CHBStringList {
-    CHBStringList();
-
-    int m_0[4];
 };
 
 class CSPHTTSProxy : public CHBProxyBase {

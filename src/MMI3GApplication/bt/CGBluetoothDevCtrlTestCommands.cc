@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/bt -Isrc/MMI3GApplication/most -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN13CBTLinkPolicyC1Ev=0x08fafdc4 _ZN13CBTLinkPolicyD1Ev=0x08fafe14 _ZN15CHBStringVectorC1Ev=0x080642b0 _ZN15CHBStringVectorD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN13CBTLinkPolicyC1Ev=0x08fafdc4 _ZN13CBTLinkPolicyD1Ev=0x08fafe14 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #include "CHBTrace.h"
 #include "CBTDeviceAddress.h"
+#include "CHBStringList.h"
 
 struct CBTLinkPolicy {
     CBTLinkPolicy();
@@ -15,26 +16,12 @@ struct CBTLinkPolicy {
 class CSGBluetooth {
 public:
     static CSGBluetooth *attach(const char *name) __asm__("FUN_08fb28f4");
-    static void listNames(class CHBStringVector &names) __asm__("FUN_08fb2890");
+    static void listNames(class CHBStringList &names) __asm__("FUN_08fb2890");
     int requestAnswerServiceRequest(class CBTSingleton *listener, const CBTDeviceAddress &device,
                                      const int &service, unsigned char instance, const int &answer)
         __asm__("FUN_08fb3108");
     void requestSetLinkPolicy(const CBTLinkPolicy &inbound, const CBTLinkPolicy &outbound)
         __asm__("FUN_08fb2f5c");
-};
-
-class CHBStringVector {
-public:
-    CHBStringVector();
-    ~CHBStringVector();
-    int count() const { return m_count; }
-    const CHBString &operator[](int i) const __asm__("FUN_080643b4");
-
-private:
-    int m_count;
-    int m_capacity;
-    CHBString *m_data;
-    CHBString m_default;
 };
 
 class CTestProxyMap {
@@ -85,7 +72,7 @@ int setLinkPolicy(int role) __asm__("FUN_08f8b218");
 
 CSGBluetooth *findTestProxy(int role)
 {
-    CHBStringVector names;
+    CHBStringList names;
     CSGBluetooth::listNames(names);
     if (role >= 0 && role < names.count()) {
         CSGBluetooth *proxy;

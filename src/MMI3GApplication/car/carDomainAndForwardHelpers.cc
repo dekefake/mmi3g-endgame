@@ -5,6 +5,7 @@
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
 #include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 typedef unsigned int size_t;
 
@@ -737,13 +738,6 @@ CSystemInfo::CSystemInfo()
     m_map.insert(kSystemInfoKey1, 0);
     m_map.insert(kSystemInfoKey2, 0);
 }
-
-class CHBWorkerThread {
-    int m_base[10];
-public:
-    CHBWorkerThread();
-    virtual void run();
-};
 
 class CIODevice {
     int m_data[3];

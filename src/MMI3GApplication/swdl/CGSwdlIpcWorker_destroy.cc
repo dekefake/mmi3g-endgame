@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 class CIpcMessageQueue {
 public:
@@ -10,14 +11,6 @@ public:
 
 private:
     int m_0[128];
-};
-
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-
-private:
-    int m_4[10];
 };
 
 class CGSwdlIpcWorker : public CHBWorkerThread {

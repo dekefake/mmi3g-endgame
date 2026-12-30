@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/most */
-/* asmtree-syms: _ZN15CHBFunctionBase11sendMessageEP16CHBMessageStreami=0x0809a4dc _ZN15CHBReceiverListC1Ev=0x08099b5c _ZN15CHBReceiverListD1Ev=0x080728e0 _ZN15CHBInstanceListC1Ev=0x08085636 _ZN15CHBInstanceListD1Ev=0x0808588c _ZN21CHBMOSTServiceKeyListD1Ev=0x08063688 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10MOSTHeaderC1Eiiiiit=0x0808d18c _ZN10MOSTHeaderD1Ev=0x0808d21c _ZN11MOSTMessageC1ERK10MOSTHeaderRK16CHBMessageStreamii=0x0808cd48 _ZN11MOSTMessageD1Ev=0x0808cdc0 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN16CHBFunctionEventC1Ei=0x0809a864 _ZN16CHBFunctionEventC1Eittix=0x0809a89c _ZN16CHBFunctionEventD1Ev=0x0809a928 _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN15CHBFunctionBase11sendMessageEP16CHBMessageStreami=0x0809a4dc _ZN15CHBReceiverListC1Ev=0x08099b5c _ZN15CHBReceiverListD1Ev=0x080728e0 _ZN11CHBByteListC1Ev=0x08085636 _ZN11CHBByteListD1Ev=0x0808588c _ZN21CHBMOSTServiceKeyListD1Ev=0x08063688 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10MOSTHeaderC1Eiiiiit=0x0808d18c _ZN10MOSTHeaderD1Ev=0x0808d21c _ZN11MOSTMessageC1ERK10MOSTHeaderRK16CHBMessageStreamii=0x0808cd48 _ZN11MOSTMessageD1Ev=0x0808cdc0 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1Eii=0x08072668 _ZN16CHBFunctionEventC1Ei=0x0809a864 _ZN16CHBFunctionEventC1Eittix=0x0809a89c _ZN16CHBFunctionEventD1Ev=0x0809a928 _ZN16CHBMessageStreamC1Ev=0x0807dd08 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 */
 #include "CHBFunctionPropSingle.h"
+#include "CHBByteList.h"
 
 CHBLogFuncIndication *createIndication(const CHBFunctionEvent &event) __asm__("FUN_0808f764");
 CHBOutputStream &operator<<(CHBOutputStream &stream, const int &value) __asm__("FUN_0805e9f6");
@@ -27,20 +28,6 @@ private:
     int m_capacity;
     int *m_data;
     int m_default;
-};
-
-class CHBInstanceList {
-public:
-    CHBInstanceList();
-    ~CHBInstanceList();
-    void append(const unsigned char &instance) __asm__("FUN_08066ae0");
-    const unsigned char &at(int index) const __asm__("FUN_08085ef4");
-
-private:
-    int m_count;
-    int m_capacity;
-    unsigned char *m_data;
-    unsigned char m_default;
 };
 
 struct CHBMOSTServiceKey {
@@ -268,7 +255,7 @@ void CHBFunctionBase::sendMessage(CHBMessageStream *stream, const int opType)
     int i = 0;
     CHBTrace trace(&traceSendMessage);
     CHBReceiverList receivers;
-    CHBInstanceList instances;
+    CHBByteList instances;
     if (!m_block) {
         hbAssertFailed(93, fileFunctionBase);
     } else {

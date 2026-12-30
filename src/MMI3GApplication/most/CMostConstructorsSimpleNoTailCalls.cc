@@ -1,12 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN16CRoutingListenerC1Ev=0x08739c9c _ZN16CRoutingObserverC2Ev=0x08c55ea4 _ZN19CRoutingEventClientC2Ev=0x08182f60 _ZN20CRoutingListenerBaseC2Ev=0x08075388 _ZTV16CRoutingListener=0x095da01c */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CRoutingListenerC1Ev=0x08739c9c _ZN16CRoutingObserverC2Ev=0x08c55ea4 _ZN19CRoutingEventClientC2Ev=0x08182f60 _ZN9CHBObjectC2Ev=0x08075388 _ZTV16CRoutingListener=0x095da01c */
 #pragma interface
+
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
 class CRoutingEventClient;
 class CRoutingListener;
-class CRoutingListenerBase;
 class CRoutingObserver;
 class CRoutingSource;
 
@@ -16,15 +17,6 @@ public:
     virtual ~CRoutingEventClient();
 
     int m_4[3];
-};
-
-class CRoutingListenerBase {
-public:
-    CRoutingListenerBase();
-    virtual ~CRoutingListenerBase();
-    virtual void vf08();
-
-    int m_4[4];
 };
 
 class CRoutingObserver {
@@ -39,10 +31,11 @@ public:
     int m_4[26];
 };
 
-class CRoutingListener : public CRoutingListenerBase, public CRoutingObserver, public CRoutingEventClient {
+class CRoutingListener : public CHBObject, public CRoutingObserver, public CRoutingEventClient {
 public:
     CRoutingListener();
     virtual ~CRoutingListener();
+    virtual void vf08();
 
     CRoutingSource *m_144;
 };

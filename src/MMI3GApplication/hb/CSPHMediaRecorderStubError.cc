@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN25MediaRecorderStubReplyMsgnwEj=0x0807e738 _ZN25MediaRecorderStubReplyMsgC1ERKiij=0x0919230c */
+/* asmtree-syms: _ZN25MediaRecorderStubReplyMsgnwEj=0x0807e738 _ZN25MediaRecorderStubReplyMsgC1ERK10CHBProcessij=0x0919230c */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct MediaRecorderStubReplyMsg {
-    MediaRecorderStubReplyMsg(const int &address, int kind, unsigned id);
+    MediaRecorderStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[101];
@@ -28,7 +20,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[376];
+    char m_52[344];
     int m_396[18];
 };
 
@@ -122,6 +114,6 @@ void CSPHMediaRecorderStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new MediaRecorderStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new MediaRecorderStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

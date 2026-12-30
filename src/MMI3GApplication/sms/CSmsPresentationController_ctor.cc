@@ -1,7 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-cse-skip-blocks -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _Znwj=0x0807e738 _ZN26CSmsPresentationControllerC1Ev=0x0896440c _ZTV26CSmsPresentationController=0x096ec0f8 _ZTV18CSmsDeviceListener=0x096ec2c4 _ZN14CConsoleClientC2Ev=0x08075388 _ZN8CSmsStubC2Ev=0x091a6f34 _ZN14CSmsFolderStubC2Ev=0x08968cf4 _ZN18CSmsShutdownClientC2Ev=0x091c9214 _ZN17CSmsSubmitMessageC1Ev=0x08f78a10 _ZN17CSmsStorageBufferC1Ev=0x08962e24 _ZN26CSmsPresCntrlActionHandlerC1EP26CSmsPresentationController=0x089696a4 _ZN16CSmsPresCntrlFSMC1EP26CSmsPresCntrlActionHandler=0x08972cd4 _ZN16CSmsNameResolverC1EP26CSmsPresentationController=0x08969fb0 _ZN13CSmsFolderMapC1Ev=0x089624f8 _ZN13CSmsEntryListC1Ev=0x08961f24 _ZN14CSmsRequestMapC1Ev=0x08964330 _ZN11CStringListC1Ev=0x080642b0 _ZN11CStringListC1ERKS_=0x0806c508 _ZN11CStringListD1Ev=0x0804d4b0 _ZN20CSmsDeviceControllerC1EP18CSmsDeviceListener11CStringListP19CSmsGenObjectAccess=0x089681d0 _ZN16CSmsSendSettingsC1Ev=0x091a5e90 _ZN16CSmsSendSettingsD1Ev=0x091a5edc _ZN12CSmsValidityD1Ev=0x08f775c8 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _Znwj=0x0807e738 _ZN26CSmsPresentationControllerC1Ev=0x0896440c _ZTV26CSmsPresentationController=0x096ec0f8 _ZTV18CSmsDeviceListener=0x096ec2c4 _ZN9CHBObjectC2Ev=0x08075388 _ZN8CSmsStubC2Ev=0x091a6f34 _ZN14CSmsFolderStubC2Ev=0x08968cf4 _ZN18CSmsShutdownClientC2Ev=0x091c9214 _ZN17CSmsSubmitMessageC1Ev=0x08f78a10 _ZN17CSmsStorageBufferC1Ev=0x08962e24 _ZN26CSmsPresCntrlActionHandlerC1EP26CSmsPresentationController=0x089696a4 _ZN16CSmsPresCntrlFSMC1EP26CSmsPresCntrlActionHandler=0x08972cd4 _ZN16CSmsNameResolverC1EP26CSmsPresentationController=0x08969fb0 _ZN13CSmsFolderMapC1Ev=0x089624f8 _ZN13CSmsEntryListC1Ev=0x08961f24 _ZN14CSmsRequestMapC1Ev=0x08964330 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN20CSmsDeviceControllerC1EP18CSmsDeviceListener13CHBStringListP19CSmsGenObjectAccess=0x089681d0 _ZN16CSmsSendSettingsC1Ev=0x091a5e90 _ZN16CSmsSendSettingsD1Ev=0x091a5edc _ZN12CSmsValidityD1Ev=0x08f775c8 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -14,17 +16,6 @@ extern CHBString phoneNames[2] __asm__("d_09d05618");
 
 class CSmsPresentationController;
 class CSmsGenObjectAccess;
-
-class CStringList {
-public:
-    CStringList();
-    CStringList(const CStringList &other);
-    ~CStringList();
-    void append(const CHBString &value) __asm__("FUN_08064d54");
-
-private:
-    int m_data[4];
-};
 
 class CSmsSendSettings {
 public:
@@ -140,19 +131,10 @@ public:
 
 class CSmsDeviceController {
 public:
-    CSmsDeviceController(CSmsDeviceListener *listener, CStringList roles, CSmsGenObjectAccess *access);
+    CSmsDeviceController(CSmsDeviceListener *listener, CHBStringList roles, CSmsGenObjectAccess *access);
 
 private:
     int m_data[91];
-};
-
-class CConsoleClient {
-public:
-    CConsoleClient();
-    virtual ~CConsoleClient();
-
-private:
-    int m_data[4];
 };
 
 class CSmsStub {
@@ -233,7 +215,7 @@ private:
     int m_data[28];
 };
 
-class CSmsPresentationController : public CConsoleClient,
+class CSmsPresentationController : public CHBObject,
                                    public CSmsStub,
                                    public CSmsFolderStub,
                                    public CSmsDeviceListener,
@@ -300,7 +282,7 @@ CSmsPresentationController::CSmsPresentationController()
 {
     CHBTrace trace(&traceConstructor);
     trace.info(sConstructorCalled);
-    CStringList names;
+    CHBStringList names;
     const CHBString *name = phoneNames;
     while (differs(*name, CHBString(nameEol))) {
         names.append(*name);

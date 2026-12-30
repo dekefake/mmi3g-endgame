@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CMoipMessageaSERKS_=0x0808cde8 _ZN21CNavDevCtrlBaseConfigC1ERK9CHBString=0x0818217c _ZN14CSPNavFeatures9callback2EP15CHBWorkerRunner=0x0818337c _ZN20CHBMOSTOverIPManager18findProxyLogDeviceEhh=0x08185274 _ZN20CHBMOSTOverIPManager15findProxyDeviceEhh=0x081853b8 _ZN16CTcpClientSocket4initEiPKc=0x08c77584 _ZTV21CNavDevCtrlBaseConfig=0x09402864 _ZN14CConsoleClientC2Ev=0x08075388 _ZN9CHBStringC1EPKc=0x08078040 _ZN30CLogFuncPropUnclassifiedObjectC1EPvti=0x08186d88 _ZN30CLogFuncPropUnclassifiedObjectD1Ev=0x08186dac _ZN14CSocketAddressC1EiiPKc=0x086fbc14 _ZN14CSocketAddressD1Ev=0x086fbc68 */
+/* asmtree-syms: _ZN12CMoipMessageaSERKS_=0x0808cde8 _ZN21CNavDevCtrlBaseConfigC1ERK9CHBString=0x0818217c _ZN14CSPNavFeatures9callback2EP15CHBWorkerRunner=0x0818337c _ZN20CHBMOSTOverIPManager18findProxyLogDeviceEhh=0x08185274 _ZN20CHBMOSTOverIPManager15findProxyDeviceEhh=0x081853b8 _ZN16CTcpClientSocket4initEiPKc=0x08c77584 _ZTV21CNavDevCtrlBaseConfig=0x09402864 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBStringC1EPKc=0x08078040 _ZN30CLogFuncPropUnclassifiedObjectC1EPvti=0x08186d88 _ZN30CLogFuncPropUnclassifiedObjectD1Ev=0x08186dac _ZN14CSocketAddressC1EiiPKc=0x086fbc14 _ZN14CSocketAddressD1Ev=0x086fbc68 */
 #pragma interface
 
 #include "CHBMemoryStream.h"
 #include "CHBString.h"
+#include "CHBObject.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
@@ -31,30 +32,24 @@ CMoipMessage &CMoipMessage::operator=(const CMoipMessage &other) {
     return *this;
 }
 
-class CConsoleClient {
-    int m_base[4];
-public:
-    CConsoleClient();
-    virtual void v0();
-};
-
 class CNavDevCtrlBaseConfig;
 
 extern const char kStrNavDevCfgCpp[] __asm__("s_09402884");
 extern const char kStrNavDevEmpty[] __asm__("d_09402880");
 extern CNavDevCtrlBaseConfig *g_navFeatures __asm__("d_09a328e0");
 
-class CNavDevCtrlBaseConfig : public CConsoleClient {
+class CNavDevCtrlBaseConfig : public CHBObject {
     CHBString m_name;
     char m_24;
     char m_25;
     char m_26;
 public:
     CNavDevCtrlBaseConfig(const CHBString &name);
+    virtual void v0();
 };
 
 CNavDevCtrlBaseConfig::CNavDevCtrlBaseConfig(const CHBString &name)
-    : CConsoleClient(),
+    : CHBObject(),
       m_name(kStrNavDevEmpty),
       m_24(1),
       m_25(-1),

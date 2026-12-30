@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN16CPersistenceDataC1ERKS_=0x084442e8 _ZN20CPersistenceIntArrayC1ERKS_=0x0831b288 _ZN21CPersistencyDataEntryC1ERKS_=0x090ec948 _ZN21CPersistencyTextEntryC1ERKS_=0x090ec96c _ZN25CPersistencyIntArrayEntryC1ERKS_=0x090ec990 _ZN26CPersistencyIntArrayRecordC1ERKS_=0x090ec9b4 _ZN28CPersistencyStringListRecordC1ERKS_=0x090ec9dc _ZN9CHBStringC1ERKS_=0x08078b38 */
+/* asmtree-syms: _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN16CPersistenceDataC1ERKS_=0x084442e8 _ZN20CPersistenceIntArrayC1ERKS_=0x0831b288 _ZN21CPersistencyDataEntryC1ERKS_=0x090ec948 _ZN21CPersistencyTextEntryC1ERKS_=0x090ec96c _ZN25CPersistencyIntArrayEntryC1ERKS_=0x090ec990 _ZN26CPersistencyIntArrayRecordC1ERKS_=0x090ec9b4 _ZN28CPersistencyStringListRecordC1ERKS_=0x090ec9dc _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CPersistenceData {
 public:
@@ -13,14 +14,6 @@ private:
 class CPersistenceIntArray {
 public:
     CPersistenceIntArray(const CPersistenceIntArray &array);
-
-private:
-    int m_0[4];
-};
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &list);
 
 private:
     int m_0[4];
@@ -65,7 +58,7 @@ struct CPersistencyStringListRecord {
     int m_0;
     long long m_4;
     int m_12;
-    CHBSqlStringList m_value;
+    CHBStringList m_value;
 };
 
 CPersistencyDataEntry::CPersistencyDataEntry(const CPersistencyDataEntry &entry)

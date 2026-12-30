@@ -1,7 +1,7 @@
 #ifndef CSPHMOSTINFOSTUB_H
 #define CSPHMOSTINFOSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct MOSTInfoStubValueA {
     MOSTInfoStubValueA &operator=(const MOSTInfoStubValueA &other) __asm__("FUN_09194580");
@@ -36,7 +36,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     MOSTInfoStubAttributes m_attributes;
     int m_states[3];
 };

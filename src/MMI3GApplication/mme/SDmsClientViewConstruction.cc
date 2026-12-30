@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN18CPlaylistEntryListD1Ev=0x08776d68 _ZN8SAIdListD1Ev=0x08788060 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZN14SDmsClientViewD1Ev=0x087d1970 */
+/* asmtree-syms: _ZN18CPlaylistEntryListD1Ev=0x08776d68 _ZN8SAIdListD1Ev=0x08788060 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZN14SDmsClientViewD1Ev=0x087d1970 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CPlaylistEntryList {
 public:
@@ -40,8 +34,7 @@ private:
     CHBString m_56;
     CHBString m_60;
     int m_64[6];
-    CHBSqlStringList m_88;
-    int m_92[3];
+    CHBStringList m_88;
     SAIdList m_104;
     int m_108[4];
     CPlaylistEntryList m_124;

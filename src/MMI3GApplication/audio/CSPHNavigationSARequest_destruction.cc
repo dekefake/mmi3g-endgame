@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN33CSPHNavigationSARequestMember1636D1Ev=0x090e3de4 _ZN20SHbNosibComposite_11D1Ev=0x090e3ba8 _ZN20SHbNosibComposite_12D1Ev=0x090e3bf8 _ZN20SHbNosibComposite_13D1Ev=0x090e3cb0 _ZN20SHbNosibComposite_14D1Ev=0x090e3d08 _ZN20SHbNosibComposite_15D1Ev=0x090e3da0 _ZN23CSPHNavigationSARequestD1Ev=0x090e4104 _ZN5SDataD1Ev=0x090e3e24 _ZN6SData2D1Ev=0x090d814c _ZN6SData3D1Ev=0x090d818c _ZN8SABEntryD1Ev=0x085bd820 _ZN9CHBStringD1Ev=0x08077774 */
+/* asmtree-syms: _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN33CSPHNavigationSARequestMember1636D1Ev=0x090e3de4 _ZN20SHbNosibComposite_11D1Ev=0x090e3ba8 _ZN20SHbNosibComposite_12D1Ev=0x090e3bf8 _ZN20SHbNosibComposite_13D1Ev=0x090e3cb0 _ZN20SHbNosibComposite_14D1Ev=0x090e3d08 _ZN20SHbNosibComposite_15D1Ev=0x090e3da0 _ZN23CSPHNavigationSARequestD1Ev=0x090e4104 _ZN5SDataD1Ev=0x090e3e24 _ZN6SData2D1Ev=0x090d814c _ZN6SData3D1Ev=0x090d818c _ZN8SABEntryD1Ev=0x085bd820 _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class SHbNosibComposite_11 {
 public:
@@ -86,13 +87,6 @@ public:
     char m_data0[344];
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    char m_data0[28];
-};
-
 class SHbNosibComposite_15 {
 public:
     ~SHbNosibComposite_15();
@@ -139,7 +133,8 @@ public:
     SABEntry m_1872;
     CHBString m_2216;
     char m_unused2220[8];
-    CHBSqlStringList m_2228;
+    CHBStringList m_2228;
+    int m_2244[3];
     CHBString m_2256;
     char m_unused2260[4];
     CHBString m_2264;

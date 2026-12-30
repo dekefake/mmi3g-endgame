@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
-/* asmtree-syms: _ZN16CSGNavClientBaseC2EPKc=0x080fb98c _ZN26CSGMediaDetectorClientBaseC2EPKc=0x08fb6ff0 _ZN23CSPSwdlConfigClientBaseC2EPKc=0x08607ddc _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN25CSPHPersistenceClientBaseC2EPKc=0x08718948 _ZN22CSPHddMgrIntClientBaseC2EPKc=0x09032aec _ZN19CSPHOnOffClientBaseC2EPKc=0x087682d0 _ZTV14CHydraConsumer=0x0956e7e0 _ZTV15CPNavUpdateCtrl=0x0956e200 _ZN12CUpdateTimerC1EP16CHBTimerListener=0x08094968 _ZN14CNavStringListC1Ev=0x080642b0 _ZN15CNavJobTypeListC1Ev=0x085890b4 _ZN17CNavParameterListC1Ev=0x08498710 _ZN19CNavDatabaseCheckerC1EP15CPNavUpdateCtrlPv=0x08581e80 _ZN10CMediaListC1Ev=0x083d0758 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CPNavUpdateCtrlC1EP18CNavUpdateListenerPv=0x0858ef1c */
+/* asmtree-syms: _ZN16CSGNavClientBaseC2EPKc=0x080fb98c _ZN26CSGMediaDetectorClientBaseC2EPKc=0x08fb6ff0 _ZN23CSPSwdlConfigClientBaseC2EPKc=0x08607ddc _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN25CSPHPersistenceClientBaseC2EPKc=0x08718948 _ZN22CSPHddMgrIntClientBaseC2EPKc=0x09032aec _ZN19CSPHOnOffClientBaseC2EPKc=0x087682d0 _ZTV14CHydraConsumer=0x0956e7e0 _ZTV15CPNavUpdateCtrl=0x0956e200 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN14CNavStringListC1Ev=0x080642b0 _ZN15CNavJobTypeListC1Ev=0x085890b4 _ZN17CNavParameterListC1Ev=0x08498710 _ZN19CNavDatabaseCheckerC1EP15CPNavUpdateCtrlPv=0x08581e80 _ZN10CMediaListC1Ev=0x083d0758 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CPNavUpdateCtrlC1EP18CNavUpdateListenerPv=0x0858ef1c */
 #pragma interface
 #include "CHBTrace.h"
 #include "CNavStringList.h"
+#include "CHBTimer.h"
 
 class CPNavUpdateCtrl;
 class CNavUpdateListener;
@@ -165,15 +166,6 @@ public:
     void request(unsigned id, int isEnabled) __asm__("FUN_087684b8");
 };
 
-class CUpdateTimer {
-public:
-    CUpdateTimer(CHBTimerListener *listener);
-    void start(int milliseconds, int isRepeated) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
-
 class CNavJobTypeList {
 public:
     CNavJobTypeList();
@@ -240,12 +232,12 @@ private:
     int m_navState;
     CNavUpdateListener *m_listener;
     int m_isDiskRequested;
-    CUpdateTimer m_delayTimer;
-    CUpdateTimer m_diskErrorTimer;
-    CUpdateTimer m_hydraErrorTimer;
-    CUpdateTimer m_insertStateTimer;
-    CUpdateTimer m_ejectTimer;
-    CUpdateTimer m_lowVoltageTimer;
+    CHBTimer m_delayTimer;
+    CHBTimer m_diskErrorTimer;
+    CHBTimer m_hydraErrorTimer;
+    CHBTimer m_insertStateTimer;
+    CHBTimer m_ejectTimer;
+    CHBTimer m_lowVoltageTimer;
     int m_isLowVoltageEject;
     int m_errors;
     CNavText m_mapStyle;

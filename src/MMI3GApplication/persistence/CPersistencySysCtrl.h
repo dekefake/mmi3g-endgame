@@ -4,18 +4,10 @@
 #pragma interface
 
 #include "CPersistencyRegistration.h"
+#include "CHBObject.h"
 
 class CPersistencySysCtrl;
 class CPersistencyClientEvent;
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    int m_4[4];
-};
 
 class CPersistencyStub {
 public:

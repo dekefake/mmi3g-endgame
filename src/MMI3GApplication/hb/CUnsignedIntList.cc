@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN12CHBLogDevKeyC1ERKtPKP13CHBLogDevBase=0x08065ab0 _ZN12CHBLogDevKeyD1Ev=0x08065ac6 _ZN14CHBTraceConfigC1Ev=0x0806d5e4 _ZN20CHBComponentRegistryD2Ev=0x0806d81c _ZN17CHBInterfaceWatchC1Ev=0x08070088 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 class CHBComponent;
 class CHBErrorReceiver;
@@ -10,7 +11,6 @@ class CHBListIntHandover;
 class CHBLogDevBase;
 class CHBLogDevKey;
 class CHBProxyBase;
-class CHBStringList;
 class CHBThreadAddress;
 class CHBThreadContextHandover;
 class CHBTraceChannel;
@@ -92,11 +92,6 @@ public:
 class CNavTextList {
 public:
     void resize(int, CHBString &) __asm__("FUN_0806e14c");
-};
-
-class CHBStringList : public CNavTextList {
-public:
-    void clear() __asm__("FUN_0806e1c4");
 };
 
 class CHBInterfaceWatch {

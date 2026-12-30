@@ -4,13 +4,7 @@
 #pragma interface
 
 #include "CHBStubBase.h"
-
-class CHBByteList {
-public:
-    CHBByteList();
-
-    int m_0;
-};
+#include "CHBByteList.h"
 
 class CCarSubStatus {
 public:
@@ -48,7 +42,6 @@ public:
 private:
     int m_108[2];
     CHBByteList m_116;
-    int m_120[3];
     CCarSubStatus m_132;
     int m_136[15];
     SClampSignal m_196;

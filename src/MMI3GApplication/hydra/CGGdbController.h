@@ -85,10 +85,10 @@ struct SGGdbDatabase {
         m_loader.release();
         m_database.release();
         m_firstLayer = 0;
-        m_areaStyles.clear();
-        m_lineStyles.clear();
-        m_pointStyles.clear();
-        m_roadIcons.clear();
+        m_areaStyles.resize(0, CHBString());
+        m_lineStyles.resize(0, CHBString());
+        m_pointStyles.resize(0, CHBString());
+        m_roadIcons.resize(0, CHBString());
     }
 
     unsigned char m_state;

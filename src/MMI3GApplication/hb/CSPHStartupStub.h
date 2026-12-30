@@ -1,7 +1,7 @@
 #ifndef CSPHSTARTUPSTUB_H
 #define CSPHSTARTUPSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct StartupStubAttributes {
     int m_domainStatus_Root;
@@ -62,7 +62,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     StartupStubAttributes m_attributes;
     int m_states[13];
 };

@@ -3,8 +3,8 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBObject.h"
 
-class CHBObject;
 class TmcObject4;
 class TmcObject5;
 class CSGTmcDataClientClientBase;
@@ -14,17 +14,6 @@ class TmcObject3;
 class CSGTmcCmdCtrlClientBase;
 class CGTmcShmDevCtrlCmdCtrlClient;
 class TmcObject6;
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-
-    int m_pad4[4];
-};
 
 class TmcObject4 {
 public:
@@ -59,6 +48,10 @@ public:
 class CGTmcData : public CHBObject, public CSGTmcDataClientClientBase {
 public:
     virtual ~CGTmcData();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
 
     int m_pad40[2];
     CHBString m_48;

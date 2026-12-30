@@ -1,24 +1,20 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN23CSyncResourceDescriptorC2Ev=0x090434c8 _ZN28CGSyncSinkResourceDescriptorC1Ev=0x0904a6e0 _ZN37CtemicbluetoothdiagnoseserviceRequestC1ER14CHBInputStream=0x089cbdf4 _ZTV28CGSyncSinkResourceDescriptor=0x09984808 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN23CSyncResourceDescriptorC2Ev=0x090434c8 _ZN28CGSyncSinkResourceDescriptorC1Ev=0x0904a6e0 _ZN37CtemicbluetoothdiagnoseserviceRequestC1ER14CHBInputStream=0x089cbdf4 _ZTV28CGSyncSinkResourceDescriptor=0x09984808 */
 #pragma interface
+
+#include "CHBStringList.h"
 
 class CGSyncSinkResourceDescriptor;
 class CHBInputStream;
-class CNavStringList;
 class CSyncResourceDescriptor;
 class CtemicbluetoothdiagnoseserviceRequest;
-
-class CNavStringList {
-public:
-    CNavStringList();
-};
 
 class CtemicbluetoothdiagnoseserviceRequest {
 public:
     CtemicbluetoothdiagnoseserviceRequest(CHBInputStream &stream);
 
     int m_0;
-    CNavStringList m_4;
+    CHBStringList m_4;
 };
 
 class CHBInputStream {

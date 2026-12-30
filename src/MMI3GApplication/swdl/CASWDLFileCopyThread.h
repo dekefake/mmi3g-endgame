@@ -10,25 +10,13 @@
 #include "CSwdlDataTarget.h"
 #include "CSwdlSortedStrings.h"
 #include "CSwdlTextCrc.h"
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual int execute() = 0;
-
-private:
-    int m_4[10];
-};
+#include "CHBWorkerThread.h"
 
 class CASWDLFileCopyThread : public CHBWorkerThread {
 public:
     CASWDLFileCopyThread(CASWDLFileCopy *copy, const CASWDLFileCopyInfoVector &infos, int *stopped, int *failed);
     virtual ~CASWDLFileCopyThread();
-    virtual int execute() __asm__("FUN_08640464");
+    virtual int run() __asm__("FUN_08640464");
     static CSwdlString parentDirectory(const CSwdlString &path) __asm__("FUN_0863ba08");
 
 private:

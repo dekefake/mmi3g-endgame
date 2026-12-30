@@ -1,20 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZN14CNavTripStartsD1Ev=0x08e3a204 _ZN12CChannelListD1Ev=0x0808588c _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN20CLISelectionCriteriaD1Ev=0x08e3b35c _ZN11CMostHandleD1Ev=0x08defd54 _ZN16SValueListStatusD1Ev=0x081d7c58 _ZN24CSNCNavLocationInputDataD1Ev=0x081d9334 */
+/* asmtree-syms: _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 _ZN14CNavTripStartsD1Ev=0x08e3a204 _ZN11CHBByteListD1Ev=0x0808588c _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN20CLISelectionCriteriaD1Ev=0x08e3b35c _ZN11CMostHandleD1Ev=0x08defd54 _ZN16SValueListStatusD1Ev=0x081d7c58 _ZN24CSNCNavLocationInputDataD1Ev=0x081d9334 */
 #include "CHBString.h"
-
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 class CLISelectionCriteria {
 public:
@@ -66,10 +54,8 @@ private:
     int m_56[7];
     CNavTripStart m_84;
     int m_88[16];
-    CHBSqlStringList m_152;
-    int m_156[3];
-    CChannelList m_168;
-    int m_172[3];
+    CHBStringList m_152;
+    CHBByteList m_168;
     CHBString m_184;
     CHBString m_188;
     int m_192;
@@ -77,14 +63,13 @@ private:
     int m_200[14];
     CNavTripStart m_256;
     int m_260[13];
-    CChannelList m_312;
-    int m_316[8];
+    CHBByteList m_312;
+    int m_328[5];
     CNavTripStarts m_348;
     int m_352[28];
     CHBString m_464;
-    CHBSqlStringList m_468;
-    int m_472[3];
-    CHBSqlStringList m_484;
+    CHBStringList m_468;
+    CHBStringList m_484;
 };
 
 CSNCNavLocationInputData::~CSNCNavLocationInputData()

@@ -1,22 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 
-class CHBEvent;
+#include "CHBEvent.h"
 
 class CDSIShellEvent {
 public:
     CHBEvent *doPost() __asm__("FUN_08704c64");
-    void post() __asm__("FUN_08704c9c");
+    void send() __asm__("FUN_08704c9c");
 };
 
-class CHBEvent {
-public:
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void post() = 0;
-};
-
-void CDSIShellEvent::post()
+void CDSIShellEvent::send()
 {
-    doPost()->post();
+    doPost()->send();
 }

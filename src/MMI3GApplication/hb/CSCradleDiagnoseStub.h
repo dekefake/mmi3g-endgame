@@ -1,7 +1,7 @@
 #ifndef CSCRADLEDIAGNOSESTUB_H
 #define CSCRADLEDIAGNOSESTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct SCradleDiagnoseStubValueA {
     SCradleDiagnoseStubValueA &operator=(const SCradleDiagnoseStubValueA &other) __asm__("FUN_091996d2");
@@ -40,7 +40,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     SCradleDiagnoseStubAttributes m_attributes;
     int m_states[5];
 };

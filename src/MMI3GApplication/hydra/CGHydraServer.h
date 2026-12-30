@@ -11,6 +11,7 @@
 #include "CHBStringList.h"
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBObject.h"
 
 class CGFileResource;
 class CGResourceAdministrator;
@@ -40,30 +41,6 @@ public:
 
     int m_4;
     int m_changed;
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void slot15();
-    virtual void slot16();
-    virtual void slot17();
-
-    int m_4[4];
 };
 
 class CGHydraServerStub {
@@ -135,6 +112,22 @@ public:
     enum { FirstBusyHandler = 3, LastBusyHandler = 3, LayerHandlerAmount = 14 };
 
     CGHydraServer();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void slot17();
     void processTimerEvent(CHBTimerEvent *event) __asm__("FUN_080b0390");
     bool open(CGFileResource *resource) __asm__("FUN_080b10a4");
     void close(CGFileResource *resource) __asm__("FUN_080b1018");

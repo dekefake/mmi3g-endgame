@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN12CSGSNavProxyC1EPKcRK10CHBChannel=0x08dd0238 _ZTV12CSGSNavProxy=0x09851eb8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_08dd0040");
 
@@ -9,12 +10,6 @@ struct CNavLocation {
     CNavLocation();
 
     int m_0[8];
-};
-
-struct CHBStringList {
-    CHBStringList();
-
-    int m_0[4];
 };
 
 class CSGSNavProxy : public CHBProxyBase {

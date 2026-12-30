@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN26CradleDiagnoseStubReplyMsgnwEj=0x0807e738 _ZN26CradleDiagnoseStubReplyMsgC1ERKiij=0x0919b118 */
+/* asmtree-syms: _ZN26CradleDiagnoseStubReplyMsgnwEj=0x0807e738 _ZN26CradleDiagnoseStubReplyMsgC1ERK10CHBProcessij=0x0919b118 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct CradleDiagnoseStubReplyMsg {
-    CradleDiagnoseStubReplyMsg(const int &address, int kind, unsigned id);
+    CradleDiagnoseStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[23];
@@ -28,7 +20,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[124];
+    char m_52[92];
     int m_144[5];
 };
 
@@ -59,6 +51,6 @@ void CSCradleDiagnoseStub::sendError(unsigned id)
     }
     int client = findClient(id);
     if (client >= 0) {
-        send(client, new CradleDiagnoseStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new CradleDiagnoseStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

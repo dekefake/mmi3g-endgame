@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN8InfoListD1Ev=0x08562ab4 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN8CMapViewD1Ev=0x09061bfc _ZN10CRouteListD1Ev=0x0855e1c4 _ZN9InfoEntryD1Ev=0x0855e2d8 _ZN17CSelectedSegmentsD1Ev=0x09061bbc _ZN12CChannelListD1Ev=0x0808588c _ZN14VisiblePOIListD1Ev=0x08562a64 _ZN10CScaleListD1Ev=0x08111b1c _ZN9CDmsOrderD1Ev=0x08111b6c _ZN18ScreenViewPortListD1Ev=0x0855e1ec _ZN23CSPHMapViewerAttributesD1Ev=0x09066d88 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN8InfoListD1Ev=0x08562ab4 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN8CMapViewD1Ev=0x09061bfc _ZN10CRouteListD1Ev=0x0855e1c4 _ZN9InfoEntryD1Ev=0x0855e2d8 _ZN17CSelectedSegmentsD1Ev=0x09061bbc _ZN11CHBByteListD1Ev=0x0808588c _ZN14VisiblePOIListD1Ev=0x08562a64 _ZN10CScaleListD1Ev=0x08111b1c _ZN9CDmsOrderD1Ev=0x08111b6c _ZN18ScreenViewPortListD1Ev=0x0855e1ec _ZN23CSPHMapViewerAttributesD1Ev=0x09066d88 */
 
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
+#include "CHBByteList.h"
 
 class CDmsOrder {
 public:
@@ -84,8 +79,7 @@ public:
 
 private:
     int m_0[4];
-    CChannelList m_16;
-    int m_20[3];
+    CHBByteList m_16;
     ScreenViewPortList m_32;
     int m_36[6];
     CDmsOrder m_60;
@@ -96,8 +90,8 @@ private:
     int m_100[11];
     VisiblePOIList m_144;
     int m_148[8];
-    CChannelList m_180;
-    int m_184[5];
+    CHBByteList m_180;
+    int m_196[2];
     CSelectedSegments m_204;
     int m_208[2];
     InfoEntry m_216;

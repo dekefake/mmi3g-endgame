@@ -6,26 +6,15 @@
 #include "CHBString.h"
 #include "CSWFile.h"
 #include "CSWFscList.h"
-
-class CHBWorkerThread {
-public:
-    CHBWorkerThread();
-    virtual ~CHBWorkerThread();
-    virtual void v2();
-    virtual void stop() __asm__("FUN_08c78408");
-    virtual void v4();
-    virtual int run() = 0;
-
-private:
-    int m_4[10];
-};
+#include "CHBWorkerThread.h"
 
 class CASWDLDigitalRightsThread : public CHBWorkerThread {
 public:
     CASWDLDigitalRightsThread(const CHBString &directory, const CHBString &file, int fast);
     CASWDLDigitalRightsThread(const CHBString &directory, int fast);
     virtual ~CASWDLDigitalRightsThread();
-    virtual int run() __asm__("FUN_0869e8ac");
+    virtual int run();
+    virtual int v4() __asm__("FUN_0869e8ac");
 
 private:
     void moveIllegal(const CHBString &name, const CHBString &reason) __asm__("FUN_0869dc38");

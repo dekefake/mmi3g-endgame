@@ -1,39 +1,18 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN11CSwdlClientC1EPi=0x086550bc _ZN14CNavStringListC1Ev=0x080642b0 _ZN19CSPHSwdlLoggingStubC2Ev=0x08631864 _ZN19CSWDLDevCtrlLoggingC1Ev=0x08622000 _ZN23CSPSwdlClientClientBaseC2Ei=0x086bf4d8 _ZN9CHBObjectC2Ev=0x08075388 _ZTV19CSWDLDevCtrlLogging=0x095a84a8 _ZTV11CSwdlClient=0x095b25a0 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN11CSwdlClientC1EPi=0x086550bc _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CSPHSwdlLoggingStubC2Ev=0x08631864 _ZN19CSWDLDevCtrlLoggingC1Ev=0x08622000 _ZN23CSPSwdlClientClientBaseC2Ei=0x086bf4d8 _ZN9CHBObjectC2Ev=0x08075388 _ZTV19CSWDLDevCtrlLogging=0x095a84a8 _ZTV11CSwdlClient=0x095b25a0 */
 #pragma interface
+
+#include "CHBStringList.h"
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
-class CHBObject;
-class CNavStringList;
 class CSPHSwdlLoggingStub;
 class SwdlObject2;
 class SwdlObject3;
 class CSPSwdlClientClientBase;
 class CSWDLDevCtrlLogging;
 class CSwdlClient;
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    CHBObject();
-
-    int m_pad4[4];
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
-};
 
 class CSPHSwdlLoggingStub {
 public:
@@ -67,20 +46,23 @@ class CSWDLDevCtrlLogging : public CHBObject, public CSPHSwdlLoggingStub {
 public:
     CSWDLDevCtrlLogging();
     virtual ~CSWDLDevCtrlLogging();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
 
     int m_pad24[26];
     int m_128;
     int m_132;
     int m_136;
     int m_140;
-    CNavStringList m_144;
-    int m_pad148[3];
-    CNavStringList m_160;
-    int m_pad164[3];
-    CNavStringList m_176;
-    int m_pad180[3];
-    CNavStringList m_192;
-    int m_pad196[3];
+    CHBStringList m_144;
+    CHBStringList m_160;
+    CHBStringList m_176;
+    CHBStringList m_192;
     int m_208;
     short m_212;
     short m_214;

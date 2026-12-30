@@ -1,7 +1,7 @@
 #ifndef CSPHCARDRIVERASSISTANCESTUB_H
 #define CSPHCARDRIVERASSISTANCESTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct CarDriverAssistanceStubValueA {
     bool operator==(const CarDriverAssistanceStubValueA &other) const __asm__("FUN_0915429e");
@@ -111,7 +111,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     CarDriverAssistanceStubAttributes m_attributes;
     int m_states[20];
 };

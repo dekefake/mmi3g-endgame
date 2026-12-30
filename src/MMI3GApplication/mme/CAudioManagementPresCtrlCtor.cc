@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN7CAMB000C2Ev=0x08f80728 _ZN7CAMB000D2Ev=0x08f80754 _ZN7CAMB06cC2Ev=0x0913137c _ZN7CAMB06cD2Ev=0x091313b0 _ZN7CAMB0e0C2Ev=0x091aaad0 _ZN7CAMB0e0D2Ev=0x091aac84 _ZN7CAMB284C2Ev=0x09128848 _ZN7CAMB284D2Ev=0x0912888c _ZN7CAMB338C2Ev=0x08391a80 _ZN7CAMB338D2Ev=0x08391aa4 _ZN7CAMB348C2Ev=0x083967d0 _ZN7CAMB348D2Ev=0x083967f4 _ZN7CAMB358C2Ev=0x0876c280 _ZN7CAMB358D2Ev=0x0876c2a4 _ZN7CAMB368C2Ev=0x087ea010 _ZN7CAMB368D2Ev=0x087e9958 _ZN7CAMB378C2Ev=0x08075388 _ZN7CAMB378D2Ev=0x080753b4 _ZN7CAMB38cC2Ev=0x0808581c _ZN7CAMB38cD2Ev=0x080857fc _ZN7CAMB39cC2Ev=0x080b44a4 _ZN7CAMB39cD2Ev=0x080b43a4 _ZN8CHBTimerC1EP7CAMB38c=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CAMM408C1EP24CAudioManagementPresCtrl=0x087ee0f4 _ZN7CAMM408D1Ev=0x087ee130 _ZN7CAMM41cC1EP24CAudioManagementPresCtrl=0x087ef338 _ZN7CAMM41cD1Ev=0x087ef534 _ZN7CAMM460C1EP24CAudioManagementPresCtrl=0x087eee60 _ZN7CAMM460D1Ev=0x087eeec0 _ZN7CAMM46cC1EP24CAudioManagementPresCtrl=0x087f1a04 _ZN7CAMM46cD1Ev=0x087f1958 _ZN7CAMM4ccC1Ev=0x087ed6d4 _ZN7CAMM4ccD1Ev=0x087ed7fc _ZdlPv=0x0807e414 _ZTV24CAudioManagementPresCtrl=0x0962f6c0 _ZN24CAudioManagementPresCtrlC1Ev=0x087ea64c _ZN24CAudioManagementPresCtrlD0Ev=0x087e9a14 _ZN24CAudioManagementPresCtrlD1Ev=0x087e9d64 _ZThn108_N24CAudioManagementPresCtrlD1Ev=0x087e9d58 _ZThn108_N24CAudioManagementPresCtrlD0Ev=0x087e9a08 _ZThn224_N24CAudioManagementPresCtrlD1Ev=0x087e9d48 _ZThn224_N24CAudioManagementPresCtrlD0Ev=0x087e99f8 _ZThn644_N24CAudioManagementPresCtrlD1Ev=0x087e9d38 _ZThn644_N24CAudioManagementPresCtrlD0Ev=0x087e99e8 _ZThn824_N24CAudioManagementPresCtrlD1Ev=0x087e9d28 _ZThn824_N24CAudioManagementPresCtrlD0Ev=0x087e99d8 _ZThn840_N24CAudioManagementPresCtrlD1Ev=0x087e9d18 _ZThn840_N24CAudioManagementPresCtrlD0Ev=0x087e99c8 _ZThn856_N24CAudioManagementPresCtrlD1Ev=0x087e9d08 _ZThn856_N24CAudioManagementPresCtrlD0Ev=0x087e99b8 _ZThn872_N24CAudioManagementPresCtrlD1Ev=0x087e9cf8 _ZThn872_N24CAudioManagementPresCtrlD0Ev=0x087e99a8 _ZThn888_N24CAudioManagementPresCtrlD1Ev=0x087e9ce8 _ZThn888_N24CAudioManagementPresCtrlD0Ev=0x087e9998 _ZThn908_N24CAudioManagementPresCtrlD1Ev=0x087e9cd8 _ZThn908_N24CAudioManagementPresCtrlD0Ev=0x087e9988 _ZThn924_N24CAudioManagementPresCtrlD1Ev=0x087e9cc8 _ZThn924_N24CAudioManagementPresCtrlD0Ev=0x087e9978 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN7CAMB000C2Ev=0x08f80728 _ZN7CAMB000D2Ev=0x08f80754 _ZN7CAMB06cC2Ev=0x0913137c _ZN7CAMB06cD2Ev=0x091313b0 _ZN7CAMB0e0C2Ev=0x091aaad0 _ZN7CAMB0e0D2Ev=0x091aac84 _ZN7CAMB284C2Ev=0x09128848 _ZN7CAMB284D2Ev=0x0912888c _ZN7CAMB338C2Ev=0x08391a80 _ZN7CAMB338D2Ev=0x08391aa4 _ZN7CAMB348C2Ev=0x083967d0 _ZN7CAMB348D2Ev=0x083967f4 _ZN7CAMB358C2Ev=0x0876c280 _ZN7CAMB358D2Ev=0x0876c2a4 _ZN7CAMB368C2Ev=0x087ea010 _ZN7CAMB368D2Ev=0x087e9958 _ZN9CHBObjectC2Ev=0x08075388 _ZN9CHBObjectD2Ev=0x080753b4 _ZN7CAMB38cC2Ev=0x0808581c _ZN7CAMB38cD2Ev=0x080857fc _ZN7CAMB39cC2Ev=0x080b44a4 _ZN7CAMB39cD2Ev=0x080b43a4 _ZN8CHBTimerC1EP7CAMB38c=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CAMM408C1EP24CAudioManagementPresCtrl=0x087ee0f4 _ZN7CAMM408D1Ev=0x087ee130 _ZN7CAMM41cC1EP24CAudioManagementPresCtrl=0x087ef338 _ZN7CAMM41cD1Ev=0x087ef534 _ZN7CAMM460C1EP24CAudioManagementPresCtrl=0x087eee60 _ZN7CAMM460D1Ev=0x087eeec0 _ZN7CAMM46cC1EP24CAudioManagementPresCtrl=0x087f1a04 _ZN7CAMM46cD1Ev=0x087f1958 _ZN7CAMM4ccC1Ev=0x087ed6d4 _ZN7CAMM4ccD1Ev=0x087ed7fc _ZdlPv=0x0807e414 _ZTV24CAudioManagementPresCtrl=0x0962f6c0 _ZN24CAudioManagementPresCtrlC1Ev=0x087ea64c _ZN24CAudioManagementPresCtrlD0Ev=0x087e9a14 _ZN24CAudioManagementPresCtrlD1Ev=0x087e9d64 _ZThn108_N24CAudioManagementPresCtrlD1Ev=0x087e9d58 _ZThn108_N24CAudioManagementPresCtrlD0Ev=0x087e9a08 _ZThn224_N24CAudioManagementPresCtrlD1Ev=0x087e9d48 _ZThn224_N24CAudioManagementPresCtrlD0Ev=0x087e99f8 _ZThn644_N24CAudioManagementPresCtrlD1Ev=0x087e9d38 _ZThn644_N24CAudioManagementPresCtrlD0Ev=0x087e99e8 _ZThn824_N24CAudioManagementPresCtrlD1Ev=0x087e9d28 _ZThn824_N24CAudioManagementPresCtrlD0Ev=0x087e99d8 _ZThn840_N24CAudioManagementPresCtrlD1Ev=0x087e9d18 _ZThn840_N24CAudioManagementPresCtrlD0Ev=0x087e99c8 _ZThn856_N24CAudioManagementPresCtrlD1Ev=0x087e9d08 _ZThn856_N24CAudioManagementPresCtrlD0Ev=0x087e99b8 _ZThn872_N24CAudioManagementPresCtrlD1Ev=0x087e9cf8 _ZThn872_N24CAudioManagementPresCtrlD0Ev=0x087e99a8 _ZThn888_N24CAudioManagementPresCtrlD1Ev=0x087e9ce8 _ZThn888_N24CAudioManagementPresCtrlD0Ev=0x087e9998 _ZThn908_N24CAudioManagementPresCtrlD1Ev=0x087e9cd8 _ZThn908_N24CAudioManagementPresCtrlD0Ev=0x087e9988 _ZThn924_N24CAudioManagementPresCtrlD1Ev=0x087e9cc8 _ZThn924_N24CAudioManagementPresCtrlD0Ev=0x087e9978 */
 #pragma interface
+
+#include "CHBObject.h"
 
 void *operator new(unsigned size) throw();
 
@@ -121,13 +123,6 @@ public:
     char m_pad[12];
 };
 
-class CAMB378 {
-public:
-    CAMB378();
-    virtual ~CAMB378();
-    char m_pad[16];
-};
-
 class CAMB38c {
 public:
     CAMB38c();
@@ -243,7 +238,7 @@ class CAudioManagementPresCtrl
       public CAMB348,
       public CAMB358,
       public CAMB368,
-      public CAMB378,
+      public CHBObject,
       public CAMB38c,
       public CAMB39c {
 public:
@@ -362,8 +357,8 @@ CAudioManagementPresCtrl::~CAudioManagementPresCtrl()
     stopBase7();
 }
 
-CAMB378 *createCAudioManagementPresCtrl() __asm__("FUN_0804e1fc");
-CAMB378 *createCAudioManagementPresCtrl()
+CHBObject *createCAudioManagementPresCtrl() __asm__("FUN_0804e1fc");
+CHBObject *createCAudioManagementPresCtrl()
 {
     return new CAudioManagementPresCtrl;
 }

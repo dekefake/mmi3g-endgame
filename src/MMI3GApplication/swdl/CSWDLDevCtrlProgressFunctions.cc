@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15SGSNavParameterC1ER9CHBStringS1_=0x0868a5a8 _ZN29CASWDLLogRetryIntSWLogPtrNodeC1Ei=0x086928d8 _ZN34CIntASWDLLogPostConditionDataEntryD2Ev=0x086928e8 _ZN34CASWDLLogRetryShortSWLogPtrElementC1Ei=0x086956b0 _ZN35CShortASWDLLogPostConditionDataItemD2Ev=0x086956c0 _ZN18CASWDLDigitalRightC1ER9CHBString=0x0869f29c _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 _ZTV18CASWDLDigitalRight=0x095bf798 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -68,11 +69,6 @@ public:
     int m_pad[51];
     CHBString m_string;
     int m_value;
-};
-
-class CHBStringList {
-public:
-    void append(const CHBString &) __asm__("FUN_08064d54");
 };
 
 class CSwdlDeviceJob {

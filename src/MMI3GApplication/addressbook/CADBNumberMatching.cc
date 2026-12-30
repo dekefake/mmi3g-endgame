@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fcheck-new */
-/* asmtree-syms: _ZGVZN18CADBNumberMatching22homeProfileDataChangedEvE15selectPhoneData=0x09cff7cc _ZGVZN18CADBNumberMatching23queryForNextPhoneNumberEvE15selectPhoneData=0x09cff7e4 _ZGVZN18CADBNumberMatching23queryForNextPhoneNumberEvE26selectPhoneDataHomeProfile=0x09cff7dc _ZGVZN18CADBNumberMatching23queryForNextPhoneNumberEvE7unknown=0x09cff7d4 _ZN10CHBVariantC1ERK14CHBVariantList=0x08328f10 _ZN10CHBVariantC1Ev=0x08328cc4 _ZN10CHBVariantD1Ev=0x08305d40 _ZN11CStringListD1Ev=0x0804d4b0 _ZN12CPhoneNumberC1Ev=0x09072fbc _ZN12CPhoneNumberD1Ev=0x08887684 _ZN14CHBVariantListD1Ev=0x083288a0 _ZN16CPhoneNumberListD1Ev=0x08887738 _ZN18CADBNumberMatchingD0Ev=0x08887790 _ZN18CADBNumberMatchingD1Ev=0x08887800 _ZN21CHBVariantListBuilderC1Eii=0x08334270 _ZN21CHBVariantListBuilderD1Ev=0x083341c8 _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV18CADBNumberMatching=0x0968484c _ZZN18CADBNumberMatching22homeProfileDataChangedEvE15selectPhoneData=0x09cff810 _ZZN18CADBNumberMatching23queryForNextPhoneNumberEvE15selectPhoneData=0x09cff7ec _ZZN18CADBNumberMatching23queryForNextPhoneNumberEvE26selectPhoneDataHomeProfile=0x09cff7f0 _ZZN18CADBNumberMatching23queryForNextPhoneNumberEvE7unknown=0x09cff7f4 _ZdlPv=0x0807e414 _Znwj=0x0807e738 __tcf_0=0x0888764c __tcf_1=0x08887668 __tcf_2=0x088876ac __tcf_3=0x088876f0 atexit=0x0804bfac */
+/* asmtree-syms: _ZGVZN18CADBNumberMatching22homeProfileDataChangedEvE15selectPhoneData=0x09cff7cc _ZGVZN18CADBNumberMatching23queryForNextPhoneNumberEvE15selectPhoneData=0x09cff7e4 _ZGVZN18CADBNumberMatching23queryForNextPhoneNumberEvE26selectPhoneDataHomeProfile=0x09cff7dc _ZGVZN18CADBNumberMatching23queryForNextPhoneNumberEvE7unknown=0x09cff7d4 _ZN10CHBVariantC1ERK14CHBVariantList=0x08328f10 _ZN10CHBVariantC1Ev=0x08328cc4 _ZN10CHBVariantD1Ev=0x08305d40 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN12CPhoneNumberC1Ev=0x09072fbc _ZN12CPhoneNumberD1Ev=0x08887684 _ZN14CHBVariantListD1Ev=0x083288a0 _ZN16CPhoneNumberListD1Ev=0x08887738 _ZN18CADBNumberMatchingD0Ev=0x08887790 _ZN18CADBNumberMatchingD1Ev=0x08887800 _ZN21CHBVariantListBuilderC1Eii=0x08334270 _ZN21CHBVariantListBuilderD1Ev=0x083341c8 _ZN23CHBDmsSqlClientListenerD2Ev=0x08f5b1f4 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV18CADBNumberMatching=0x0968484c _ZZN18CADBNumberMatching22homeProfileDataChangedEvE15selectPhoneData=0x09cff810 _ZZN18CADBNumberMatching23queryForNextPhoneNumberEvE15selectPhoneData=0x09cff7ec _ZZN18CADBNumberMatching23queryForNextPhoneNumberEvE26selectPhoneDataHomeProfile=0x09cff7f0 _ZZN18CADBNumberMatching23queryForNextPhoneNumberEvE7unknown=0x09cff7f4 _ZdlPv=0x0807e414 _Znwj=0x0807e738 __tcf_0=0x0888764c __tcf_1=0x08887668 __tcf_2=0x088876ac __tcf_3=0x088876f0 atexit=0x0804bfac */
 #pragma interface
 
 #include "CHBTrace.h"
 #include "CAddressbookQueries.h"
+#include "CHBStringList.h"
 
 extern const CHBTraceInfo traceCADBNumberMatchingQueryForNextPhoneNumber __asm__("d_09cff7a8");
 extern const CHBTraceInfo traceResolvePhoneNumbers __asm__("d_09cff7b4");
@@ -40,21 +41,6 @@ private:
     int m_capacity;
     CPhoneNumber *m_items;
     CPhoneNumber m_default;
-};
-
-class CStringList {
-public:
-    ~CStringList();
-    int count() const { return m_count; }
-    const CHBString &operator[](int index) const __asm__("FUN_080643b4");
-    const CHBString &at(int index) const __asm__("FUN_0806c590");
-    void append(const CHBString &value) __asm__("FUN_08064d54");
-    void clear() __asm__("FUN_0806e1c4");
-    void remove(int from, int to) __asm__("FUN_080b4860");
-
-private:
-    int m_count;
-    int m_4[3];
 };
 
 struct SHomeProfiles {
@@ -104,7 +90,7 @@ bool readPhoneNumber(CHBDmsSqlView *view, CPhoneNumber &number) __asm__("FUN_088
 class CADBNumberMatching : public CHBDmsSqlClientListener {
 public:
     virtual ~CADBNumberMatching();
-    void resolvePhoneNumbers(const CStringList &numbers) __asm__("FUN_08888174");
+    void resolvePhoneNumbers(const CHBStringList &numbers) __asm__("FUN_08888174");
 
 private:
     unsigned wildcards(const unsigned &hash) __asm__("FUN_088876c8");
@@ -114,7 +100,7 @@ private:
 
     CHBDmsSqlClient *m_dms;
     CAddressbookPresCtrl *m_presCtrl;
-    CStringList m_numbers;
+    CHBStringList m_numbers;
     CHBDmsSqlView *m_view;
     CHBDmsSqlView *m_homeProfileView;
     CPhoneNumberList m_results;
@@ -230,7 +216,7 @@ void CADBNumberMatching::homeProfileDataChanged()
     }
 }
 
-void CADBNumberMatching::resolvePhoneNumbers(const CStringList &numbers)
+void CADBNumberMatching::resolvePhoneNumbers(const CHBStringList &numbers)
 {
     CHBTrace trace(&traceResolvePhoneNumbers);
     const CProfileClient &client = m_presCtrl->profileClient();
@@ -248,6 +234,6 @@ void CADBNumberMatching::resolvePhoneNumbers(const CStringList &numbers)
     if (trace.isEnabled(64))
         trace.debug(s_096848fc, numbers.count());
     for (int i = 0; i < numbers.count(); i++)
-        m_numbers.append(numbers.at(i));
+        m_numbers.append(numbers.operator[](i));
     queryForNextPhoneNumber();
 }

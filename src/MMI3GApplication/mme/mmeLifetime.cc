@@ -5,6 +5,7 @@
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
 #include "CHBString.h"
+#include "CHBWorkerThread.h"
 
 class CFolderMmeListener;
 class CGMmeApi;
@@ -18,7 +19,6 @@ class CMmeObject;
 class CHBObject;
 class CGMmeZoneEventReceiver;
 class CGMmeZoneDevCtrl;
-class CHBWorkerThread;
 class CMmeWorker;
 class CSGMmeProxy;
 
@@ -124,16 +124,10 @@ public:
     CHBTimer m_2076;
 };
 
-class CHBWorkerThread {
-public:
-    virtual ~CHBWorkerThread();
-};
-
 class CMmeWorker : public CHBWorkerThread {
 public:
     virtual ~CMmeWorker();
 
-    int m_pad4[10];
     CMmeApi m_44;
     int m_pad64[14];
     CHBString m_120;

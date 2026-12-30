@@ -1,12 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBStubClient;
-
-class CHBStubClientList {
-public:
-    CHBStubClient &operator[](int index) __asm__("FUN_08060bb0");
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-};
+#include "CHBStubBase.h"
 
 CHBStubClient &CHBStubClientList::at(int index)
 {

@@ -4,6 +4,7 @@
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBStringList.h"
 
 class SData2;
 class CMediaCopyStatus;
@@ -28,14 +29,6 @@ public:
     virtual void vf38();
 
     char m_unused4[4];
-};
-
-class CHBStringList {
-public:
-    CHBStringList(int);
-    ~CHBStringList();
-
-    char m_data0[16];
 };
 
 class CMmeDatabaseConnection : public CDmsViewListener, public CHBTimerListener {

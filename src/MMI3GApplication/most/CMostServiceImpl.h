@@ -6,6 +6,7 @@
 #include "CHBTrace.h"
 #include "CHBString.h"
 #include "../gcf/CGScpApi.h"
+#include "CHBObject.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -27,15 +28,6 @@ public:
 
 private:
     char m_4[104];
-};
-
-class CHBObject {
-public:
-    CHBObject();
-    virtual ~CHBObject();
-
-private:
-    char m_4[16];
 };
 
 class CHBTimerListener {

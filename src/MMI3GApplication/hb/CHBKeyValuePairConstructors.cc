@@ -3,6 +3,7 @@
 
 #include "CHBMemoryStream.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBAddress {
 public:
@@ -26,10 +27,6 @@ private:
     int m_key;
 };
 
-class CHBStringList {
-public:
-    CHBStringList(const CHBStringList &other);
-};
 class CHBDmsSourceChange {
 public:
     CHBDmsSourceChange(const CHBDmsSourceChange &other);

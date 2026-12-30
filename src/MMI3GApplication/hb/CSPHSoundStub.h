@@ -1,7 +1,7 @@
 #ifndef CSPHSOUNDSTUB_H
 #define CSPHSOUNDSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct SoundStubValueA {
     SoundStubValueA &operator=(const SoundStubValueA &other) __asm__("FUN_091a9f8c");
@@ -148,7 +148,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     SoundStubAttributes m_attributes;
     int m_states[24];
 };

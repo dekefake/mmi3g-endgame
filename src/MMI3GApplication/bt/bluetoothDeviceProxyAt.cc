@@ -1,18 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CInstanceNameListC1Ev=0x080642b0 _ZN17CInstanceNameListD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #include "CHBString.h"
-
-class CInstanceNameList {
-public:
-    CInstanceNameList();
-    ~CInstanceNameList();
-    CHBString &operator[](int index) __asm__("FUN_080643b4");
-    int size() const { return m_count; }
-
-private:
-    int m_count;
-    int m_4[3];
-};
+#include "CHBStringList.h"
 
 class CDeviceProxyMap {
 public:
@@ -21,7 +10,7 @@ public:
     int insert(const int &key, const int &value) __asm__("FUN_08484ec0");
 };
 
-void listDeviceNames(CInstanceNameList *names) __asm__("FUN_0848a540");
+void listDeviceNames(CHBStringList *names) __asm__("FUN_0848a540");
 int createDeviceProxy(const char *name) __asm__("FUN_0848a580");
 
 extern CDeviceProxyMap sDeviceProxies __asm__("d_09cdccdc");
@@ -30,9 +19,9 @@ int bluetoothDeviceProxyAt(int index, CHBString &name) __asm__("FUN_08484efc");
 
 int bluetoothDeviceProxyAt(int index, CHBString &name)
 {
-    CInstanceNameList names;
+    CHBStringList names;
     listDeviceNames(&names);
-    if (index >= 0 && index < names.size()) {
+    if (index >= 0 && index < names.count()) {
         int proxy;
         int position = sDeviceProxies.find(index);
         if (position == -1) {

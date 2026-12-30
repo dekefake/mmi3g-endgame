@@ -1,7 +1,7 @@
 #ifndef CSPBTHSPRESCTRLSTUB_H
 #define CSPBTHSPRESCTRLSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 #include "CHBString.h"
 
 struct BTHSPresCtrlStubAttributes {
@@ -34,7 +34,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     BTHSPresCtrlStubAttributes m_attributes;
     int m_states[4];
 };

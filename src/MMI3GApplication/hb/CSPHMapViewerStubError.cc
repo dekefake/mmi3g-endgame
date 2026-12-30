@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN21MapViewerStubReplyMsgnwEj=0x0807e738 _ZN21MapViewerStubReplyMsgC1ERKiij=0x09066fc0 */
+/* asmtree-syms: _ZN21MapViewerStubReplyMsgnwEj=0x0807e738 _ZN21MapViewerStubReplyMsgC1ERK10CHBProcessij=0x09066fc0 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct MapViewerStubReplyMsg {
-    MapViewerStubReplyMsg(const int &address, int kind, unsigned id);
+    MapViewerStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[160];
@@ -28,7 +20,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[496];
+    char m_52[464];
     int m_516[30];
 };
 
@@ -191,6 +183,6 @@ void CSPHMapViewerStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new MapViewerStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new MapViewerStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

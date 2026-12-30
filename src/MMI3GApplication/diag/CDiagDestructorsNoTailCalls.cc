@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN10CTmcIdListD1Ev=0x0804d504 _ZN12CChannelListD1Ev=0x0808588c _ZN12CRBDiagBlockD2Ev=0x093ac7f4 _ZN12CRBDiagInputD1Ev=0x093a5e34 _ZN12CRBDiagTableD1Ev=0x093ad2a8 _ZN12CRBDiagTimerD1Ev=0x093acfb0 _ZN13CDiagFunctionD2Ev=0x086f5ef8 _ZN13CRBDiagFormatD1Ev=0x093b563c _ZN13CRBDiagSelectD1Ev=0x093af1a4 _ZN16CRBDiagInputBaseD2Ev=0x093a6db8 _ZN17CRBDiagConnectionD1Ev=0x093a6d08 _ZN17CRBDiagRunnerBaseD2Ev=0x093a55f4 _ZN18CDiagTimedFunctionD1Ev=0x086f90e4 _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN19CRBDiagBlockFactoryD1Ev=0x093a57c0 _ZN19CRBDiagBlockFactoryD2Ev=0x093a578c _ZTV12CRBDiagInput=0x09a24930 _ZTV12CRBDiagTable=0x09a254e4 _ZTV12CRBDiagTimer=0x09a25318 _ZTV13CRBDiagFormat=0x09a26750 _ZTV13CRBDiagSelect=0x09a259d8 _ZTV17CRBDiagConnection=0x09a249e4 _ZTV18CDiagTimedFunction=0x095d2fdc _ZTV19CRBDiagBlockFactory=0x09a248f4 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CTmcIdListD1Ev=0x0804d504 _ZN11CHBByteListD1Ev=0x0808588c _ZN12CRBDiagBlockD2Ev=0x093ac7f4 _ZN12CRBDiagInputD1Ev=0x093a5e34 _ZN12CRBDiagTableD1Ev=0x093ad2a8 _ZN12CRBDiagTimerD1Ev=0x093acfb0 _ZN13CDiagFunctionD2Ev=0x086f5ef8 _ZN13CRBDiagFormatD1Ev=0x093b563c _ZN13CRBDiagSelectD1Ev=0x093af1a4 _ZN16CRBDiagInputBaseD2Ev=0x093a6db8 _ZN17CRBDiagConnectionD1Ev=0x093a6d08 _ZN17CRBDiagRunnerBaseD2Ev=0x093a55f4 _ZN18CDiagTimedFunctionD1Ev=0x086f90e4 _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN19CRBDiagBlockFactoryD1Ev=0x093a57c0 _ZN19CRBDiagBlockFactoryD2Ev=0x093a578c _ZTV12CRBDiagInput=0x09a24930 _ZTV12CRBDiagTable=0x09a254e4 _ZTV12CRBDiagTimer=0x09a25318 _ZTV13CRBDiagFormat=0x09a26750 _ZTV13CRBDiagSelect=0x09a259d8 _ZTV17CRBDiagConnection=0x09a249e4 _ZTV18CDiagTimedFunction=0x095d2fdc _ZTV19CRBDiagBlockFactory=0x09a248f4 _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CChannelList;
+#include "CHBByteList.h"
+
 class CDiagFunction;
 class CDiagTimedFunction;
 class CDiagTimedFunctionItem;
@@ -114,11 +115,6 @@ public:
     ~CTmcIdList();
 };
 
-class CChannelList {
-public:
-    ~CChannelList();
-};
-
 class CGTmcEventCodeList {
 public:
     ~CGTmcEventCodeList();
@@ -135,8 +131,7 @@ public:
     int m_60[2];
     CGTmcEventCodeList m_68;
     int m_72[3];
-    CChannelList m_84;
-    int m_88[3];
+    CHBByteList m_84;
     CTmcIdList m_100;
 };
 

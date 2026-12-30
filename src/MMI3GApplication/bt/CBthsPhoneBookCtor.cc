@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _Znwj=0x0807e738 memset=0x0804b7cc _ZN6C9a281C2EPKc=0x091417e8 _ZN6C9a282C2EPKc=0x091b5100 _ZN6C9a283C2EPKc=0x09122888 _ZN6C9a284C2EPKc=0x0919e090 _ZN6C9a285C2EPKc=0x091cc6fc _ZN6C9a286C2EPKc=0x091d0dd0 _ZN6C9a287C2Ev=0x08075388 _ZN7CM9a28AC1Ev=0x08836880 _ZN7CM9a28BC1Ev=0x08839364 _ZN7CM9a28CC1Ev=0x085bf2b0 _ZN7CM9a28DC1Ev=0x080642b0 _ZN7CM9a28EC1Ev=0x08839a08 _ZN7CCrc9a2C1Ei=0x08c7cd80 _ZN9C08839a28C1EPv=0x08839a28 _ZTV9C08839a28=0x09662d30 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _Znwj=0x0807e738 memset=0x0804b7cc _ZN6C9a281C2EPKc=0x091417e8 _ZN6C9a282C2EPKc=0x091b5100 _ZN6C9a283C2EPKc=0x09122888 _ZN6C9a284C2EPKc=0x0919e090 _ZN6C9a285C2EPKc=0x091cc6fc _ZN6C9a286C2EPKc=0x091d0dd0 _ZN6C9a287C2Ev=0x08075388 _ZN7CM9a28AC1Ev=0x08836880 _ZN7CM9a28BC1Ev=0x08839364 _ZN7CM9a28CC1Ev=0x085bf2b0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN7CM9a28EC1Ev=0x08839a08 _ZN7CCrc9a2C1Ei=0x08c7cd80 _ZN9C08839a28C1EPv=0x08839a28 _ZTV9C08839a28=0x09662d30 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern "C" void *memset(void *, int, unsigned int);
 extern const CHBTraceInfo trace_9a28 __asm__("d_09cfd724");
@@ -45,7 +46,6 @@ class C9a287 { public: virtual void z0(); C9a287(); char m[0x64]; };
 struct CM9a28A { char m[20]; CM9a28A(); };
 struct CM9a28B { char m[20]; CM9a28B(); };
 struct CM9a28C { char m[0x158]; CM9a28C(); };
-struct CM9a28D { char m[16]; CM9a28D(); };
 struct CM9a28E { char m[20]; CM9a28E(); };
 struct CCrc9a2 { int m[3]; CCrc9a2(int x); };
 
@@ -59,7 +59,7 @@ public:
     char m_14c[28];
     CM9a28B m_168;
     CM9a28C m_17c;
-    CM9a28D m_2d4;
+    CHBStringList m_2d4;
     CHBString m_2e4;
     CM9a28E m_2e8;
     int m_2fc;

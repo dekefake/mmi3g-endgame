@@ -1,11 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBStringListC1ERKS_=0x0806c508 */
-class CHBStringList {
-public:
-    CHBStringList(const CHBStringList &other);
 
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class CDmsEntry {
 public:

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN27CGNavDevAbbreviationRequestC1ERKS_=0x08d9c92c _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 class CGNavDevContext {
 public:
@@ -57,13 +58,6 @@ public:
     CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
 
     char m_data0[16];
-};
-
-class CHBByteList {
-public:
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    char m_data[4];
 };
 
 class SData4 {

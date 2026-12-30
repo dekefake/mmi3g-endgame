@@ -3,6 +3,8 @@
 #include "CHBString.h"
 #include "CInterfaceVersion.h"
 #include "CHBMutex.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 #pragma interface
 
@@ -28,8 +30,6 @@ class CHBProxyBase;
 class CHBProxyMux;
 class CHBRecordColumn;
 class CHBThreadAddress;
-class CHBTimer;
-class CHBTimerListener;
 class CIGTileLayerObject;
 class CManeuverCalculation;
 class CManeuverCalculationItem;
@@ -230,20 +230,6 @@ public:
     virtual ~CGNavDevAFASMItem();
 };
 
-class CHBTimerListener {
-public:
-    virtual ~CHBTimerListener();
-    virtual void vf08();
-    virtual void vf0c();
-
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-};
-
 class CHBRecordColumn {
 public:
     ~CHBRecordColumn();
@@ -257,7 +243,6 @@ public:
     int m_40[3];
     int m_52;
     CHBTimer m_56;
-    int m_60[3];
     CHBString m_72;
 };
 
@@ -291,10 +276,11 @@ public:
 class CHBNetworkMasterShadow : public CHBTimerListener, public CHBMostEventListener {
 public:
     virtual ~CHBNetworkMasterShadow();
+    virtual void vf0c();
 
     int m_32[7];
     CHBTimer m_60;
-    int m_64[5];
+    int m_76[2];
     CGTmcEventCodeList m_84;
 };
 
@@ -348,7 +334,7 @@ public:
     CMapviewerObject2Member m_24;
     int m_28[3];
     CHBTimer m_40;
-    int m_44[5];
+    int m_56[2];
     CHBMutexPair m_64;
     CHBMutexPair m_72;
 };
@@ -364,6 +350,7 @@ public:
 class CGMapViewportTransition : public CHBTimerListener {
 public:
     virtual ~CGMapViewportTransition();
+    virtual void vf0c();
 
     int m_16;
     CGMapViewportTransitionItem *m_20;
@@ -396,10 +383,11 @@ public:
 class CGMapSoftScrollingCurveController : public CHBTimerListener {
 public:
     virtual ~CGMapSoftScrollingCurveController();
+    virtual void vf0c();
 
     int m_16;
     CHBTimer m_20;
-    int m_24[6];
+    int m_36[3];
     CGMapSoftScrollingCurveControllerItem *m_48;
     CGMapSoftScrollingCurveControllerItem2 *m_52;
 };

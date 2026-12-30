@@ -3,11 +3,11 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBObject.h"
 
 class CHBMOSTServiceBrokerProxy;
 class CHBNetBlockInformationClientBaseBroker;
 class CHBNetBlockInformationNotificationListener;
-class CHBObject;
 class CHBServiceStatusListener;
 class CPersistenceData;
 class CSPHMOSTInfoStub;
@@ -32,20 +32,6 @@ public:
     virtual void vf08();
 
     int m_pad4[3];
-};
-
-class CHBObject {
-public:
-    virtual ~CHBObject();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-
-    int m_pad4[4];
 };
 
 class CHBServiceStatusListener {
@@ -92,6 +78,13 @@ public:
 class CMOSTInfoPresCtrl : public CHBObject, public CSPHMOSTInfoStub, public CHBNetBlockInformationNotificationListener, public CHBServiceStatusListener, public CPersistenceClient {
 public:
     virtual ~CMOSTInfoPresCtrl();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1c();
+    virtual void vf20();
 
     int m_pad188[3];
     CHBNetBlockInformationClientBaseBroker *m_200;

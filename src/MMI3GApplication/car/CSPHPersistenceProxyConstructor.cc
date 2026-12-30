@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN20CSPHPersistenceProxyC1EPKcRK10CHBChannel=0x08719bbc _ZTV20CSPHPersistenceProxy=0x095d8200 _ZN7CHBListIcEC1Ev=0x0835cd10 _ZN7CHBListIiEC1Ev=0x08099b5c _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_087199dc");
 
@@ -11,12 +12,6 @@ public:
     CHBList();
 
 private:
-    int m_0[4];
-};
-
-struct CHBStringList {
-    CHBStringList();
-
     int m_0[4];
 };
 
