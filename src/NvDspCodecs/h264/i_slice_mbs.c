@@ -93,9 +93,9 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, void *header, int first_mb)
         out = decoder->batch_motion + index * 16;
         motion->mv[0] = 0;
         motion->unknown_6 = 0;
-        motion->ref_idx = -1;
-        motion->unknown_7 = 0;
         motion->unknown_5 = 0;
+        motion->unknown_7 = 0;
+        motion->ref_idx = -1;
         motion->mv[1] = 0;
         h264bp_fill_motion((const int *)motion, (int *)out);
         more = decoder->bits->position < decoder->bits->size;
@@ -109,11 +109,11 @@ int h264bp_decode_i_mbs(H264Decoder *decoder, void *header, int first_mb)
         }
         new_row = next != mb_addr + 1;
         end_of_row = width - decoder->mb_x == 1;
+        mb_addr = next;
         if ((index == decoder->mbs_per_batch) | (more == 0) | end_of_row | new_row) {
             h264bp_mb_run(decoder, index, end_of_row, 2);
             index = 0;
         }
-        mb_addr = next;
     } while (more);
     return 0;
 }

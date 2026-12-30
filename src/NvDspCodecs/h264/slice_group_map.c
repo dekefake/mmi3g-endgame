@@ -27,8 +27,7 @@ int h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps
     switch (pps->slice_group_map_type) {
     case 3:
         units = slice->slice_group_change_cycle * pps->slice_group_change_rate;
-        if (units > size)
-            units = size;
+        units = units < size ? units : size;
         for (i = 0; i < size; i++)
             map[i] = 1;
         x = (width - pps->slice_group_change_direction_flag) >> 1;
@@ -69,8 +68,7 @@ int h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps
         break;
     case 4:
         units = slice->slice_group_change_cycle * pps->slice_group_change_rate;
-        if (units > size)
-            units = size;
+        units = units < size ? units : size;
         upper = pps->slice_group_change_direction_flag ? size - units : units;
         for (i = 0; i < size; i++) {
             if (i < upper)
@@ -81,8 +79,7 @@ int h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps
         break;
     case 5:
         units = pps->slice_group_change_rate * slice->slice_group_change_cycle;
-        if (units > size)
-            units = size;
+        units = units < size ? units : size;
         upper = pps->slice_group_change_direction_flag ? size - units : units;
         k = 0;
         for (j = 0; j < width; j++) {
