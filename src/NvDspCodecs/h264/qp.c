@@ -27,11 +27,10 @@
 #define QP_LEVELS 52
 #define CLIP3(lo, hi, x) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
-int h264bp_update_qp(H264Decoder *decoder, int qp_delta)
+int h264bp_update_qp(H264Decoder * restrict decoder, int qp_delta)
 {
     const unsigned char *chroma_qp = decoder->tables->chroma_qp;
     int qp;
-    unsigned char chroma;
 
     qp = decoder->qp + qp_delta;
     qp = (qp + QP_LEVELS) % QP_LEVELS;
@@ -41,9 +40,8 @@ int h264bp_update_qp(H264Decoder *decoder, int qp_delta)
     decoder->qp_mod_6 = (unsigned char)qp % 6;
     decoder->qp_div_6 = decoder->qp / 6;
     qp = CLIP3(0, QP_LEVELS - 1, decoder->qp + decoder->pps->chroma_qp_index_offset);
-    chroma = chroma_qp[qp];
-    decoder->chroma_qp_mod_6 = chroma % 6;
-    decoder->chroma_qp_div_6 = chroma / 6;
+    decoder->chroma_qp_mod_6 = chroma_qp[qp] % 6;
+    decoder->chroma_qp_div_6 = chroma_qp[qp] / 6;
     decoder->luma_scale = decoder->level_scale[decoder->qp_mod_6];
     decoder->chroma_scale = decoder->level_scale[decoder->chroma_qp_mod_6];
     return 0;
