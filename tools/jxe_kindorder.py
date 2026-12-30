@@ -12,6 +12,7 @@ WRITER = 0x10015E20 - 0x10000000
 BEGIN = 0x10015F84 - 0x10000000
 FINISHED = "JVMJ2JX031I "
 PROCESSING = "JVMJ2JX029I processing: "
+RESTART = "restart"
 
 
 def stream(rom, o):
@@ -56,36 +57,64 @@ class Console:
         self.out.flush()
 
 
-def run(argv, mounts, order, quiet=True, build=None):
-    """order: class name -> (calls the romizer makes, calls to make instead)"""
+def reordered(want, streams):
+    return {n: s for n, s in streams.items() if want.get(n) and s != want[n] and sorted(s) == sorted(want[n])}
+
+
+def run(argv, mounts, want, known=(), quiet=True, build=None):
+    """want: class name -> stream to write, applied to the classes whose own stream holds the same slots. The first pass
+    over the jar goes by the known streams, else by index order; where that was wrong, the run starts over with the
+    streams it saw."""
+    own = reordered(want, {**{n: sorted(s, key=lambda slot: slot[1]) for n, s in want.items() if s}, **dict(known)})
+    rc, order, done, streams = attempt(argv, mounts, want, own, quiet, build)
+    if rc == RESTART:
+        rc, order, done, streams = attempt(argv, mounts, want, order, quiet, build)
+    return rc, done, set(order) - done, streams
+
+
+def attempt(argv, mounts, want, own, quiet, build):
     con = Console(sys.stdout, quiet)
-    st = {"cls": None, "n": 0, "phase": None, "k": 0, "names": [], "done": set(), "bad": set()}
+    calls, written, names, done = {}, {}, [], set()
+    order = dict(own)
+    st = {"cls": None, "n": 0, "phase": 0, "k": 0}
     go = jar2jxe.Emu.run
 
     def begin(uc, addr, size, emu):
         if con.phase != st["phase"]:
+            if st["phase"] == 0:
+                order.clear()
+                order.update(reordered(want, calls))
+                if any(written[n] != (want[n] if n in order else s) for n, s in calls.items()):
+                    emu.exit_code = RESTART
+                    uc.emu_stop()
+                    return
             st.update(phase=con.phase, k=0)
         if con.phase == 0:
-            st["names"].append(con.cls)
-        st["cls"] = st["names"][st["k"]] if st["k"] < len(st["names"]) else None
+            names.append(con.cls)
+            calls[con.cls], written[con.cls] = [], []
+        st["cls"] = names[st["k"]] if st["k"] < len(names) else None
         st["k"] += 1
         st["n"] = 0
 
     def write(uc, addr, size, emu):
-        cls = st["cls"]
-        want = order.get(cls)
-        if not want or cls in st["bad"]:
-            return
-        have, new = want
-        j = st["n"]
+        cls, j = st["cls"], st["n"]
         st["n"] += 1
-        if j >= len(have) or (uc.reg_read(UC_ARM_REG_R1), uc.reg_read(UC_ARM_REG_R2)) != have[j]:
-            st["bad"].add(cls)
-            return
-        uc.reg_write(UC_ARM_REG_R1, new[j][0])
-        uc.reg_write(UC_ARM_REG_R2, new[j][1])
-        if j == len(have) - 1 and con.phase:
-            st["done"].add(cls)
+        slot = new = uc.reg_read(UC_ARM_REG_R1), uc.reg_read(UC_ARM_REG_R2)
+        have = order.get(cls)
+        if have:
+            if j < len(have) and have[j] == slot:
+                new = want[cls][j]
+                uc.reg_write(UC_ARM_REG_R1, new[0])
+                uc.reg_write(UC_ARM_REG_R2, new[1])
+                if con.phase and j == len(have) - 1:
+                    done.add(cls)
+            else:
+                del order[cls]
+                if con.phase:
+                    raise RuntimeError("%s: slots changed between passes" % cls)
+        if con.phase == 0:
+            calls[cls].append(slot)
+            written[cls].append(new)
 
     def run_hooked(self):
         if not getattr(self, "kind_hooks", False):
@@ -104,4 +133,4 @@ def run(argv, mounts, order, quiet=True, build=None):
     finally:
         sys.stdout = saved
         jar2jxe.Emu.run = go
-    return rc, st["done"] - st["bad"], st["bad"]
+    return rc, order, done, calls
