@@ -33,16 +33,14 @@ void aac_twiddle_input(int *out, const int *in, int count, const short *twiddle,
 
 void aac_shift(const int *in, int shift, int count, int *out)
 {
-    int i;
-
     if (shift < 0) {
         shift = (short)-shift;
-        for (i = 0; i < count; i++) {
-            out[i] = *in++ << shift;
+        while (count-- > 0) {
+            *out++ = *in++ << shift;
         }
     } else {
-        for (i = 0; i < count; i++) {
-            out[i] = *in++ >> shift;
+        while (count-- > 0) {
+            *out++ = *in++ >> shift;
         }
     }
 }

@@ -118,42 +118,40 @@ void aac_core_init_tables(AacCore *core)
     aac_tables_init((AacTables *)core->decoder.tables);
 }
 
-AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate, AacCore *core, int channels, int clear)
+AacDecoder *aac_core_start(void *memory, AacFrameState *frame, int sampling_rate, void *core_memory, int channels, int clear)
 {
-    const AacRateInfo *rate;
-    int i, k;
+    int i, ch;
+    AacCore *core = core_memory;
 
+    core->decoder.frame = frame;
+    core->decoder.stream = &core->stream;
     if (clear) {
-        core->decoder.frame = frame;
-        core->decoder.stream = &core->stream;
         aac_stream_info_init(core->decoder.stream);
     }
-    for (i = 0; i < channels; i++) {
-        core->decoder.history[i] = &core->history[i];
+    for (ch = 0; ch < channels; ch++) {
+        core->decoder.history[ch] = &core->history[ch];
         core->decoder.unknown_36 = &core->unknown_88;
         if (clear) {
-            core->decoder.history[i]->last.window_shape = 0;
-            core->decoder.history[i]->last.window_sequence = 0;
+            core->decoder.history[ch]->last.window_shape = 0;
+            core->decoder.history[ch]->last.window_sequence = 0;
         }
+        core->decoder.history[ch]->last.overlap = core->overlap[ch].samples;
         if (clear) {
-            core->decoder.history[i]->overlap = core->overlap[i].samples;
-            for (k = 0; k < AAC_FRAME_LENGTH / 2; k++) {
-                core->decoder.history[i]->overlap[k] = 0;
+            for (i = 0; i < AAC_FRAME_LENGTH / 2; i++) {
+                core->decoder.history[ch]->last.overlap[i] = 0;
             }
         }
     }
     if (clear) {
         core->decoder.frame->element = 0;
     }
+    core->decoder.frame->channel_memory = core->decoder.channel_memory;
     if (clear) {
-        core->decoder.frame->channel_memory = core->decoder.channel_memory;
         core->decoder.frame->unknown_4 = 0;
         core->decoder.frame->unknown_8 = 0;
-        rate = core->decoder.tables->section->rates;
-        for (i = 0; i < AAC_SAMPLING_RATES; i++) {
-            if (rate[i].sampling_rate == sampling_rate) {
-                break;
-            }
+        i = 0;
+        while (i < AAC_SAMPLING_RATES && sampling_rate != core->decoder.tables->section->rates[i].sampling_rate) {
+            i++;
         }
         if (i == AAC_SAMPLING_RATES) {
             return 0;

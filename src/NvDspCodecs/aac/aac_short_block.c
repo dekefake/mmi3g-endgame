@@ -227,7 +227,7 @@ void aac_short_filterbank(AacChannelHistory *history, int *spectrum, void *unuse
     window = history->short_windows[aac_window_shape(ics)];
     long_window = history->long_windows[last->window_shape];
     short_window = history->short_windows[last->window_shape];
-    overlap = history->overlap;
+    overlap = history->last.overlap;
     base = tables->filterbank;
     headroom = aac_headroom(spectrum, work, 1024);
     twiddle = base->short_twiddle[0];

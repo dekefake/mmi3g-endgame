@@ -34,9 +34,16 @@ typedef struct {
     unsigned short used[16];
     short energy;
     unsigned char active;
-    unsigned short *correlated;
-    short *random;
 } AacNoise;
+
+typedef struct {
+    unsigned short correlated[16];
+    short random[1];
+} AacNoiseCorrelation;
+
+typedef struct {
+    short seed[2];
+} AacNoiseRandom;
 
 enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 13, AAC_INTENSITY_OUT, AAC_INTENSITY_IN };
 
@@ -60,6 +67,8 @@ typedef struct {
     short global_gain;
     AacStereo *stereo;
     AacNoise noise;
+    AacNoiseCorrelation *correlation;
+    AacNoiseRandom *random;
 } AacChannel;
 
 typedef struct {

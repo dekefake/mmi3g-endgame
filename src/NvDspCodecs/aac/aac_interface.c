@@ -139,8 +139,8 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         if (!extended || (extended->status.size != sizeof(AacExtendedStatus) && extended->status.size != sizeof(AacStatus))) {
             return -1;
         }
-        extended->status.buffers.minNumOutBufs = 1;
         extended->status.buffers.minNumInBufs = 1;
+        extended->status.buffers.minNumOutBufs = 1;
         extended->status.buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256U;
         extended->status.buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
         break;
@@ -178,9 +178,10 @@ int aac_check_buffers(IALG_Handle handle, const XDM_BufDesc *input, const XDM_Bu
 
 int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, AacInArgs *in_args, AacOutArgs *out_args)
 {
+    AacExtendedOutArgs *extended = (AacExtendedOutArgs *)out_args;
     AacObject *object = (AacObject *)handle;
     int error;
-    AacExtendedOutArgs *extended = (AacExtendedOutArgs *)out_args;
+    const AacTables *tables;
 
     if (extended && extended->base.size > (int)sizeof extended->base.size) {
         memset(&extended->base.extended_error, 0, extended->base.size - sizeof extended->base.size);
@@ -198,10 +199,11 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
         return -1;
     }
     object->instance.state->input_bytes = in_args->bytes;
+    tables = &object->tables;
     if (object->instance.state->decoding) {
-        error = aac_state_decode(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], &object->tables);
+        error = aac_state_decode(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], tables);
     } else {
-        error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], &object->tables,
+        error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], tables,
                                 object->reserved_table, object->unknown_516);
     }
     if (extended->base.size != sizeof(AacExtendedOutArgs)) {
