@@ -8,20 +8,17 @@ void *memset(void *target, int value, unsigned size);
 int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bitstream *bits)
 {
     SequenceParameterSet *sps = pps->sps;
+    unsigned char *map = pps->slice_group_map;
+    unsigned char type;
+    unsigned short total = sps->total_mbs;
+    unsigned *data = decoder->bits->data;
+    unsigned position = decoder->bits->position;
     unsigned char groups = pps->num_slice_groups;
     unsigned short width = sps->width_in_mbs;
     unsigned short height = sps->height_in_mbs;
-    unsigned short total = sps->total_mbs;
-    unsigned char *map = pps->slice_group_map;
-    unsigned position = decoder->bits->position;
-    unsigned *data = decoder->bits->data;
-    unsigned char type;
 
     pps->slice_group_map_type = 255;
-    if (groups < 2) {
-        if (groups == 1)
-            memset(pps->slice_group_map, 0, total);
-    } else {
+    if (groups >= 2) {
         memset(pps->slice_group_map, 0, total);
         type = NEXT_UE();
         pps->slice_group_map_type = type;
@@ -33,9 +30,9 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
             short left;
             unsigned char *target;
 
-            for (group = 0; group <= groups - 1 && start < sps->total_mbs; group++) {
+            for (group = 0; group <= groups - 1 && sps->total_mbs > start; group++) {
                     run = NEXT_UE() + 1;
-                    if (run > width * height)
+                    if (run > height * width)
                         H264(error)(ERROR_SLICE_GROUPS, decoder);
                     memset(map + start, group, run);
                     filled += run;
@@ -84,7 +81,7 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
                 unsigned short left = top_left[group] - top * width;
                 unsigned short right = bottom_right[group] - bottom * width;
                 unsigned char *target = map + top_left[group];
-                unsigned short row, column;
+                unsigned row, column;
 
                 for (row = top; row <= bottom; row++) {
                     for (column = left; column <= right; column++)
@@ -113,6 +110,9 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
             H264(error)(ERROR_SLICE_GROUPS, decoder);
             break;
         }
+    } else {
+        if (groups == 1)
+            memset(pps->slice_group_map, 0, total);
     }
     pps->slice_group_map_ready = 1;
     return 0;
