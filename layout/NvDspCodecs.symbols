@@ -1,7 +1,14 @@
 # address name
+00000640 h264mp_iq_size
+000008a0 h264mp_chroma_size
+000008e0 h264mp_inter_size h264mp_luma_size
 00000900 h264mp_bits_size
+00000a40 h264mp_intra_size
+00001460 h264mp_direct_size
 000015c0 h264mp_filter_size
+00003820 h264mp_cavlc_size
 00003c20 h264bp_cavlc_size
+00005620 h264mp_cabac_size
 00006980 h264mp_mb_size
 00009160 h264bp_mb_size
 0001ec00 interrupt_vectors
@@ -1359,6 +1366,7 @@
 8081c328 var_8081c328
 8081c430 mcbsp_md_port
 8081c4f8 mcbsp_md_fxns
+8081c7b0 h264mp_bufapi_params
 8081c7b8 var_8081c7b8
 8081c7f8 var_8081c7f8
 8081c80c var_8081c80c
@@ -1499,6 +1507,7 @@
 808f7a40 h264mp_finish_reference_marking
 808f7a54 h264mp_decode_nal
 808f7ce0 h264mp_map_frame_type
+808f7d28 h264mp_init_overlay_sections
 808f7ecc h264mp_init_tables
 808f821c fn_808f821c
 808f87d0 fn_808f87d0
@@ -2038,6 +2047,7 @@
 8097ae80 IOM_mdNotImpl
 8097aea0 CLK_getltime
 8097aee0 fn_8097aee0
+8097af80 h264mp_cabac_run h264mp_cabac_load
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual
@@ -2138,6 +2148,7 @@
 80997bc0 mpeg2_mc_half_average
 80997d60 mpeg2_mc_copy_average
 80998400 mpeg2_decode_slices
+80998900 h264mp_cavlc_run h264mp_cavlc_load
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099ab40 h264mp_cavlc_residual_block
@@ -2303,12 +2314,14 @@
 809c8a30 divx3_show_bits
 809ca380 h264mp_filter_run h264mp_filter_load
 809cad00 h264mp_one_to_one
+809ccf00 h264mp_direct_run h264mp_direct_load
 809cd400 h264mp_fill_bs_extra_top_edge
 809cd4c8 h264mp_fill_bs_extra_left_edge
 809cde60 h264mp_mbaff_cross_pmbair
 809ce210 h264mp_fld_to_mbaff
 809d0560 ac3_parse_bsi
 809d0d9c ac3_read_bsi
+809d1080 h264mp_intra_run h264mp_intra_load
 809d1ac0 buf_num_alloc
 809d1ac8 buf_init
 809d1b68 buf_moved
@@ -2333,12 +2346,16 @@
 809d25a0 h264mp_deblock_params
 809d2a60 h264mp_luma_dc_dequant
 809d2c60 h264mp_update_qp
+809d2e00 h264mp_inter_run h264mp_inter_load
+809d3700 h264mp_luma_run h264mp_luma_load
+809d4000 h264mp_chroma_run h264mp_chroma_load
 809d4bd8 var_809d4bd8
 809d4c20 var_809d4c20
 809d4fb0 var_809d4fb0
 809d52f8 var_809d52f8
 809d5340 var_809d5340
 809d56d0 var_809d56d0
+809d5700 h264mp_iq_run h264mp_iq_load
 809d6000 DEV_init
 809d6120 c_int00
 809d61e0 MEM_init
