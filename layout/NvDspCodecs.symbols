@@ -1732,7 +1732,7 @@
 8092d020 h264bp_copy_block_rows
 8092d068 h264bp_average_chroma
 8092d2b4 h264bp_bufapi_fxns
-8092d304 h264bp_bufapi_params
+8092d300 h264bp_bufapi_params
 8092d390 luma_4x4_block_scan
 8092d3a0 var_8092d3a0
 8092d3b0 var_8092d3b0

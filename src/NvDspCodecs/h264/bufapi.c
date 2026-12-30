@@ -9,10 +9,12 @@ int H264(bufapi_init)(BufferPool *pool, MemoryRecord *memory, BufferPool *parent
 {
     int i;
     BufferManager *manager;
+    void *base = memory[1].base;
 
     if (params == NULL)
         params = &H264(bufapi_params);
-    params->params->setup->manager = manager = memory[1].base;
+    params->params->setup->manager = base;
+    manager = base;
     for (i = 0; i < params->params->setup->count; i++)
         manager->buffers[i] = params->params->setup->buffers[i];
     manager->copy_buffer = params->params->setup->copy_buffer;
