@@ -759,6 +759,7 @@
 808f6590 90 src/NvDspCodecs/h264mp/start_code_mp.c .text 4.32 -o2 -ml3 -mt
 808f6b60 94 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_parse_aud 4.32 -o2 -ml3 -mt
 808f7ce0 48 src/NvDspCodecs/h264mp/frame_type_mp.c .text 4.32 -o2 -ml3 -mt
+808f7ecc 36c src/NvDspCodecs/h264mp/decoder_setup_mp.c .text 4.32 -o2 -ml3 -mt
 808fa068 a8 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text 4.32 -o2 -ml3 -mt
 808fbd00 434 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_delete_gap_frm_sliding 4.32 -o2 -ml3 -mt
 808fc134 3b8 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_sliding_window 4.32 -o2 -ml3 -mt
@@ -774,6 +775,11 @@
 808fd7c0 3c0 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt
 808ff438 38 src/NvDspCodecs/h264mp/advance_mb_mp.c .text 4.32 -o2 -ml3 -mt
 809001d0 24 src/NvDspCodecs/h264mp/abort_decode_mp.c .text 4.32 -o2 -ml3 -mt
+80900560 43c src/NvDspCodecs/h264mp/memory_arena.c .text 4.32 -o2 -ml3 -mt
+809009a0 c1c src/NvDspCodecs/h264mp/buffer_setup_mp.c .gap=_h264mp_init_state 4.32 -o2 -ml3 -mt
+809015bc 8 src/NvDspCodecs/h264mp/buffer_setup_mp.c .text=_fn_809015bc 4.32 -o2 -ml3 -mt
+809015c4 410 src/NvDspCodecs/h264mp/buffer_setup_mp.c .gap=_h264mp_create_buffer_pool 4.32 -o2 -ml3 -mt
+809019d4 394 src/NvDspCodecs/h264mp/buffer_setup_mp.c .text=_h264mp_attach_motion 4.32 -o2 -ml3 -mt
 80901d80 71c src/NvDspCodecs/h264mp/sei_mp.c .text 4.32 -o2 -ml3 -mt
 809024a0 c0 src/NvDspCodecs/h264mp/ceil_log2_mp.c .text 4.32 -o2 -ml3 -mt
 80902560 788 src/NvDspCodecs/h264mp/vui_mp.c .text 4.32 -o2 -ml3 -mt
@@ -804,7 +810,7 @@
 8091ca80 290 src/NvDspCodecs/h264/dma.c .text 4.32 -o2 -ml3 -mt -mi10
 8091d040 198 src/NvDspCodecs/h264/decoder_setup.c .gap=_fn_8091d040 4.32 -o2 -ml3 -mt -mi10
 8091d1d8 4c4 src/NvDspCodecs/h264/decoder_setup.c .gap=_fn_8091d1d8 4.32 -o2 -ml3 -mt -mi10
-8091d69c 2d4 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d69c 4.32 -o2 -ml3 -mt -mi10
+8091d69c 2d4 src/NvDspCodecs/h264/decoder_setup.c .text=_h264bp_init_tables 4.32 -o2 -ml3 -mt -mi10
 8091d970 10 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d970 4.32 -o2 -ml3 -mt -mi10
 8091def0 98 src/NvDspCodecs/h264/frame_type.c .text 4.32 -o2 -ml3 -mt -mi10
 8091dfa0 ac src/NvDspCodecs/h264/picture_boundary.c .gap=_h264bp_prepare_output 4.32 -o2 -ml3 -mt -mi10

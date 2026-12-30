@@ -15,6 +15,7 @@ void h264bp_copy_block(const unsigned char *source, unsigned char *target, int w
 void fn_8092e680(void);
 void *memset(void *target, int value, unsigned size);
 
+#ifndef H264_MAIN
 void fn_8091d040(H264Decoder *decoder)
 {
     unsigned short columns = 0;
@@ -116,57 +117,95 @@ void fn_8091d1d8(H264Decoder *decoder)
     decoder->display.ready_frame = NULL;
     decoder->chroma_crop_offset = 0;
 }
+#endif
 
-void fn_8091d69c(const void **tables, int unused, H264Decoder *decoder)
+void H264(init_tables)(const void **tables, int unused, H264Decoder *decoder)
 {
-    tables[3] = cavlc_total_zeros_offset;
-    tables[4] = cavlc_total_zeros;
-    tables[5] = cavlc_run_before;
-    tables[45] = luma_4x4_scan_index;
-    tables[6] = cavlc_coeff_token;
-    tables[7] = cavlc_coeff_token_chroma_dc;
-    tables[8] = cavlc_coeff_token_offset;
-    tables[9] = qp_chroma;
-    tables[10] = deblock_alpha;
-    tables[11] = qp_clip;
-    tables[12] = deblock_beta;
-    tables[13] = deblock_tc0;
+#ifdef H264_MAIN
+    tables[0] = cabac_range_lps;
+    tables[1] = cabac_trans_idx_lps;
+    tables[2] = cabac_trans_idx_mps;
+#endif
+    tables[3] = H264_TABLE(cavlc_total_zeros_offset);
+    tables[4] = H264_TABLE(cavlc_total_zeros);
+    tables[5] = H264_TABLE(cavlc_run_before);
+    tables[45] = H264_TABLE(luma_4x4_scan_index);
+    tables[6] = H264_TABLE(cavlc_coeff_token);
+    tables[7] = H264_TABLE(cavlc_coeff_token_chroma_dc);
+    tables[8] = H264_TABLE(cavlc_coeff_token_offset);
+    tables[9] = H264_TABLE(qp_chroma);
+    tables[10] = H264_TABLE(deblock_alpha);
+    tables[11] = H264_TABLE(qp_clip);
+    tables[12] = H264_TABLE(deblock_beta);
+    tables[13] = H264_TABLE(deblock_tc0);
+#ifdef H264_MAIN
+    tables[14] = var_809d52f8;
+#else
     tables[14] = var_809d4bd8;
-    tables[15] = sub_mb_num_parts;
-    tables[16] = sub_mb_width;
-    tables[17] = sub_mb_height;
-    tables[18] = mb_num_parts;
-    tables[19] = mb_part_width;
-    tables[20] = mb_part_height;
-    tables[21] = sub_mb_part_info;
+#endif
+    tables[15] = H264_TABLE(sub_mb_num_parts);
+    tables[16] = H264_TABLE(sub_mb_width);
+    tables[17] = H264_TABLE(sub_mb_height);
+    tables[18] = H264_TABLE(mb_num_parts);
+    tables[19] = H264_TABLE(mb_part_width);
+    tables[20] = H264_TABLE(mb_part_height);
+    tables[21] = H264_TABLE(sub_mb_part_info);
+#ifdef H264_MAIN
+    tables[24] = var_809d5340;
+#else
     tables[24] = var_809d4c20;
-    tables[28] = cbp_inter;
-    tables[29] = mb_part_shape;
-    tables[30] = sub_mb_part_shape;
-    tables[31] = sub_mb_pred_mode;
-    tables[32] = mb_part_pred_mode;
-    tables[33] = cbp_table;
-    tables[34] = intra16x16_cbp;
-    tables[35] = luma_4x4_raster_offset;
-    tables[36] = luma_4x4_block_scan;
+#endif
+    tables[28] = H264_TABLE(cbp_inter);
+    tables[29] = H264_TABLE(mb_part_shape);
+    tables[30] = H264_TABLE(sub_mb_part_shape);
+    tables[31] = H264_TABLE(sub_mb_pred_mode);
+    tables[32] = H264_TABLE(mb_part_pred_mode);
+    tables[33] = H264_TABLE(cbp_table);
+    tables[34] = H264_TABLE(intra16x16_cbp);
+    tables[35] = H264_TABLE(luma_4x4_raster_offset);
+    tables[36] = H264_TABLE(luma_4x4_block_scan);
+#ifdef H264_MAIN
+    tables[37] = var_8085a4f8;
+    tables[38] = var_8085a508;
+    tables[39] = var_8085a518;
+    tables[40] = luma_4x4_offset_stride_8;
+#else
     tables[37] = var_8092d3a0;
     tables[38] = var_8092d3b0;
     tables[39] = var_8092d3c0;
     tables[40] = var_8092d3d0;
-    tables[41] = zigzag_scan_4x4;
-    tables[42] = field_scan_4x4;
-    tables[43] = dequant4_coeff_zigzag;
-    tables[44] = dequant4_coeff_field;
+#endif
+    tables[41] = H264_TABLE(zigzag_scan_4x4);
+    tables[42] = H264_TABLE(field_scan_4x4);
+    tables[43] = H264_TABLE(dequant4_coeff_zigzag);
+    tables[44] = H264_TABLE(dequant4_coeff_field);
+#ifdef H264_MAIN
+    tables[46] = var_809d56d0;
+#else
     tables[46] = var_809d4fb0;
+#endif
     decoder->cavlc_tables[0] = ((const void *const *)decoder->tables)[3];
     decoder->cavlc_tables[1] = ((const void *const *)decoder->tables)[4];
     decoder->cavlc_tables[2] = ((const void *const *)decoder->tables)[5];
     decoder->cavlc_tables[3] = ((const void *const *)decoder->tables)[6];
     decoder->cavlc_tables[4] = ((const void *const *)decoder->tables)[7];
     decoder->cavlc_tables[5] = ((const void *const *)decoder->tables)[8];
+#ifdef H264_MAIN
+    decoder->cabac_tables[0] = ((const void *const *)decoder->tables)[0];
+    decoder->cabac_tables[1] = ((const void *const *)decoder->tables)[1];
+    decoder->cabac_tables[2] = ((const void *const *)decoder->tables)[2];
+#endif
 }
 
+#ifdef H264_MAIN
+void fn_808f821c(unsigned char **tables)
+{
+    tables[0] = var_808c3500;
+    tables[1] = var_808c3400;
+}
+#else
 void fn_8091d970(unsigned char **table)
 {
     *table = var_809dab00;
 }
+#endif

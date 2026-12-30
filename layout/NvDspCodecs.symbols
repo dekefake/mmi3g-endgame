@@ -1412,6 +1412,9 @@
 80859960 var_80859960
 80859988 var_80859988
 808599cc sha1_init
+8085a4f8 var_8085a4f8
+8085a508 var_8085a508
+8085a518 var_8085a518
 8085a737 h264mp_buffer_count_error
 8085cc90 var_8085cc90
 8085cc9c var_8085cc9c
@@ -1432,6 +1435,8 @@
 808c0b10 dc_low_motion_luma_vlc_stages
 808c2258 dc_high_motion_luma_vlc_stages
 808c3390 dc_high_motion_chroma_vlc_stages
+808c3400 var_808c3400
+808c3500 var_808c3500
 808ecc40 h264mp_error
 808ecd48 h264mp_decode_slice
 808edd60 h264mp_slice_i
@@ -1481,8 +1486,11 @@
 808f75e8 h264mp_parse_pps
 808f7a54 h264mp_decode_nal
 808f7ce0 h264mp_map_frame_type
+808f7ecc h264mp_init_tables
+808f821c fn_808f821c
 808f87d0 fn_808f87d0
 808fa068 h264mp_sps_changed
+808fa258 fn_808fa258
 808fbd00 h264mp_delete_gap_frm_sliding
 808fc134 h264mp_sliding_window
 808fc4ec h264mp_do_mmco_for_gaps
@@ -1495,8 +1503,16 @@
 808fd378 h264mp_init_ref_bufs
 808fd4f0 h264mp_delete_lt_node
 808fd7c0 h264mp_delete_st_node_or_make_lt
+808fe8c4 fn_808fe8c4
 808ff438 h264mp_advance_mb
 809001d0 h264mp_abort_decode
+80900560 h264mp_arena_alloc
+809005e0 h264mp_arena_alloc_aligned
+80900664 h264mp_arena_alloc_request
+809009a0 h264mp_init_state
+809015bc fn_809015bc
+809015c4 h264mp_create_buffer_pool
+809019d4 h264mp_attach_motion
 80901d80 h264mp_sei_buffering_period
 80901f8c h264mp_sei_recovery_point
 80902058 h264mp_sei_pic_timing
@@ -1548,7 +1564,7 @@
 8091cd10 fn_8091cd10
 8091d040 fn_8091d040
 8091d1d8 fn_8091d1d8
-8091d69c fn_8091d69c
+8091d69c h264bp_init_tables
 8091d970 fn_8091d970
 8091d980 h264bp_init
 8091def0 h264bp_map_frame_type
@@ -2237,6 +2253,9 @@
 809d4bd8 var_809d4bd8
 809d4c20 var_809d4c20
 809d4fb0 var_809d4fb0
+809d52f8 var_809d52f8
+809d5340 var_809d5340
+809d56d0 var_809d56d0
 809d6000 DEV_init
 809d6120 c_int00
 809d61e0 MEM_init
