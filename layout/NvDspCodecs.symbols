@@ -1552,6 +1552,7 @@
 80902d00 h264mp_byte_aligned
 80902d20 h264mp_step_output_rows
 80903120 fn_80903120
+80904ce0 h264mp_init_default_list
 809083dc fn_809083dc
 809086e0 h264mp_ipcm_mb
 80908c38 h264mp_copy_pcm_mb

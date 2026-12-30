@@ -89,7 +89,8 @@ typedef struct PictureBuffer {
     unsigned char unknown_23[5];
     unsigned char *unknown_28;
     struct MotionRecord *motion;
-    unsigned char unknown_30[8];
+    unsigned char unknown_30[4];
+    int pic_num;
     int frame_num;
     unsigned char unknown_3c[12];
     unsigned char picture_type;
@@ -107,7 +108,11 @@ typedef struct PictureBuffer {
 #endif
     unsigned char long_term_frame_idx;
     unsigned char long_term_pic_num;
+#ifdef H264_MAIN
+    unsigned char unknown_4c[8];
+#else
     unsigned char unknown_43[9];
+#endif
 } PictureBuffer;
 
 #endif
