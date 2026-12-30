@@ -4,6 +4,7 @@
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBString.h"
 
 class CTelephonyFSMSecondaryBase {
 public:
@@ -19,13 +20,6 @@ public:
     ~CTelEnteredPin();
 
     char m_data0[64];
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-    char m_data0[4];
 };
 
 class CTelephonyFSM : public CHBTimerListener, public CTelephonyFSMSecondaryBase {

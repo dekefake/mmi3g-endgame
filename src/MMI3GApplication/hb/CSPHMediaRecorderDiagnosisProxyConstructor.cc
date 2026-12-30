@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN31CSPHMediaRecorderDiagnosisProxyC1Eii=0x09193858 _ZTV31CSPHMediaRecorderDiagnosisProxy=0x099d7c90 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN31CSPHMediaRecorderDiagnosisProxyC1EPKcRK10CHBChannel=0x09193858 _ZTV31CSPHMediaRecorderDiagnosisProxy=0x099d7c90 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_09193808");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09193808");
 
-class CHBClient {
+class CSPHMediaRecorderDiagnosisProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHMediaRecorderDiagnosisProxy : public CHBClient {
-public:
-    CSPHMediaRecorderDiagnosisProxy(int a, int b);
+    CSPHMediaRecorderDiagnosisProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHMediaRecorderDiagnosisProxy();
 
 private:
@@ -24,14 +15,14 @@ private:
     int m_versions[3];
 };
 
-CSPHMediaRecorderDiagnosisProxy::CSPHMediaRecorderDiagnosisProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), m_versions, 0)
+CSPHMediaRecorderDiagnosisProxy::CSPHMediaRecorderDiagnosisProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHMediaRecorderDiagnosisProxy *createCSPHMediaRecorderDiagnosisProxy(int a, int b) __asm__("FUN_091938a8");
+CSPHMediaRecorderDiagnosisProxy *createCSPHMediaRecorderDiagnosisProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091938a8");
 
-CSPHMediaRecorderDiagnosisProxy *createCSPHMediaRecorderDiagnosisProxy(int a, int b)
+CSPHMediaRecorderDiagnosisProxy *createCSPHMediaRecorderDiagnosisProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHMediaRecorderDiagnosisProxy(a, b);
+    return new CSPHMediaRecorderDiagnosisProxy(key, channel);
 }

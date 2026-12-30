@@ -1,11 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN3StrC1ERKS_=0x08078b38 _ZN7S0907c2C1ERKS_=0x0907c294 */
-struct Str {
-    int p;
-    Str(const Str &);
-};
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN7S0907c2C1ERKS_=0x0907c294 */
+
+#include "CHBString.h"
+
 struct S0907c2 {
-    Str s;
+    CHBString s;
     char c4, c5, c6, c7, c8, c9, c10, c11;
     short w12;
     S0907c2(const S0907c2 &o);

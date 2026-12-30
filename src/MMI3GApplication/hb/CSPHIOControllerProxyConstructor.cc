@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSPHIOControllerProxyC1Eii=0x091815fc _ZTV21CSPHIOControllerProxy=0x099d6c98 _ZN7CHBListIcEC1Ev=0x0835cd10 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSPHIOControllerProxyC1EPKcRK10CHBChannel=0x091815fc _ZTV21CSPHIOControllerProxy=0x099d6c98 _ZN7CHBListIcEC1Ev=0x0835cd10 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091814b0");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091814b0");
 
 template <class T>
 class CHBList {
@@ -23,9 +14,9 @@ private:
     int m_0[4];
 };
 
-class CSPHIOControllerProxy : public CHBClient {
+class CSPHIOControllerProxy : public CHBProxyBase {
 public:
-    CSPHIOControllerProxy(int a, int b);
+    CSPHIOControllerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHIOControllerProxy();
 
 private:
@@ -35,14 +26,14 @@ private:
     CHBList<char> m_148;
 };
 
-CSPHIOControllerProxy::CSPHIOControllerProxy(int a, int b)
-    : CHBClient(a, b, 3, attributeInfo(), m_versions, m_requests)
+CSPHIOControllerProxy::CSPHIOControllerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 3, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHIOControllerProxy *createCSPHIOControllerProxy(int a, int b) __asm__("FUN_09181664");
+CSPHIOControllerProxy *createCSPHIOControllerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_09181664");
 
-CSPHIOControllerProxy *createCSPHIOControllerProxy(int a, int b)
+CSPHIOControllerProxy *createCSPHIOControllerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHIOControllerProxy(a, b);
+    return new CSPHIOControllerProxy(key, channel);
 }

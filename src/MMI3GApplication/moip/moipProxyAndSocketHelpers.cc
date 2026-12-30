@@ -3,15 +3,9 @@
 #pragma interface
 
 #include "CHBMemoryStream.h"
+#include "CHBString.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
-
-class CHBString {
-    void *m_data;
-public:
-    CHBString(const char *s);
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-};
 
 struct CHBMostOutMessage {
     int m_data[3];

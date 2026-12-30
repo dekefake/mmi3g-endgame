@@ -1,9 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-struct CHBString {
-    CHBString &operator=(const CHBString &o) __asm__("FUN_080641d0");
-    bool operator==(const CHBString &o) const __asm__("FUN_0806d7e8");
-    int m_0;
-};
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
+
 struct T09144314 {
     bool operator==(const T09144314 &o) const __asm__("FUN_091441b8");
     char m_0[32];

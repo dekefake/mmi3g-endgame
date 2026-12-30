@@ -2,14 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
 #include "CInterfaceVersion.h"
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
+#include "CHBString.h"
 
 class CIntList {
 public:

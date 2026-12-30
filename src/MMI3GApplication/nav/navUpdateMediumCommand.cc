@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN11CMediaStateC1Ev=0x083d0710 _ZN11CMediaStateD1Ev=0x083d072c _ZN10CMediaListC1Ev=0x083d0758 _ZN10CMediaListD1Ev=0x083d093c */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 #pragma interface
-
-class CHBString
-{
-public:
-    CHBString() : m_data(s_empty) {}
-
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    static char s_empty[] __asm__("d_09a31390");
-    char *m_data;
-};
 
 class CHBTraceCommand
 {

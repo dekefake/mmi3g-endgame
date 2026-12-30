@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12Browser7BaseC2Ei=0x083a6ab4 _ZN13CBrowserMsg25C1EiRKiRK9CHBStringS1_=0x083a74c0 _ZN2BXC1ERKS_=0x08c7aa38 _ZN5SDataC1EiRKiS1_S1_=0x083a7434 _ZN6SData2C1EiRK9CHBStringS2_S2_=0x083a7570 _ZN6SData3C1EiRK9CHBStringRKi=0x083a764c _ZN7BMsg590C1EiRK9CHBStringS2_iii=0x083ac590 _ZN8BMsg6354C1EiP2BXP9CHBStringii=0x083a6354 _ZN8BMsg7054C1EiRK9CHBStringS2_S2_S2_S2_PS0_S2_=0x083a7054 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV13CBrowserMsg25=0x094eb504 _ZTV5SData=0x094eb4f4 _ZTV6SData2=0x094eb514 _ZTV6SData3=0x094eb524 _ZTV7BMsg590=0x094ec520 _ZTV8BMsg6354=0x094eb0c4 _ZTV8BMsg7054=0x094eb450 */
 #pragma interface
+
+#include "CHBString.h"
 
 class Browser7Base {
 public:
@@ -15,14 +17,6 @@ class BX {
 public:
     BX(const BX &other);
     ~BX();
-
-    char m_data0[4];
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
 
     char m_data0[4];
 };

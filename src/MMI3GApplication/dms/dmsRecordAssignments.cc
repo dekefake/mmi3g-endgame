@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBStringListaSERKS_=0x080b1208 _ZN9CDmsValueaSERKS_=0x08330018 _ZN9CHBStringaSERKS_=0x080641d0 */
+/* asmtree-syms: _ZN13CHBStringListaSERKS_=0x080b1208 _ZN9CDmsValueaSERKS_=0x08330018 */
+
+#include "CHBString.h"
+
 class CHBStringList {
 public:
     CHBStringList &operator=(const CHBStringList &other);
@@ -28,13 +31,6 @@ public:
 
     int m_id;
     CDmsValue m_value;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other);
-
-    int m_0[1];
 };
 
 class SDmsRecord3 {

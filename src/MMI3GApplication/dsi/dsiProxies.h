@@ -2,16 +2,16 @@
 #define DSIPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "CHBMemoryStream.h"
 
-class CDSIShellProxy : public CHBClient {
+class CDSIShellProxy : public CHBProxyBase {
 public:
     CDSIShellProxy();
     virtual ~CDSIShellProxy();
 };
 
-class CSPPersistenceEngineeringProxy : public CHBClient {
+class CSPPersistenceEngineeringProxy : public CHBProxyBase {
 public:
     CSPPersistenceEngineeringProxy();
     virtual ~CSPPersistenceEngineeringProxy();

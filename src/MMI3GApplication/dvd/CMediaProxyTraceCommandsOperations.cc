@@ -1,19 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
+
+#include "CHBString.h"
 
 extern char hbEmptyString[] __asm__("d_09a31390");
 
-class CHBString;
 class CHBTraceCommand;
-
-class CHBString {
-public:
-    CHBString() : m_0(hbEmptyString) {}
-    ~CHBString();
-    int operator=(const CHBString &) __asm__("FUN_080641d0");
-
-    char *m_0;
-};
 
 class CHBTraceCommand {
 public:

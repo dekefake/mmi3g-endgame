@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN17CHBValueWrapWrap1C1Ev=0x08218f4c _ZN17CHBValueWrapWrap2C1Ev=0x08218f4c _ZN17CHBValueWrapWrap3C1Ev=0x08218f4c _ZN17CHBValueWrapWrap4C1Ev=0x08d30564 _ZN18CHBValueWrapWrap16C1Ei=0x08e60a28 _ZN18CHBValueWrapWrap17C1Ei=0x08e739e0 _ZN18CHBValueWrapWrap18C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap19C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap20C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap21C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap22C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap23C1EPv=0x081c4e1c _ZN18CHBValueWrapWrap24C1EPv=0x08e5ac24 _ZN18CHBValueWrapWrap25C1EPv=0x08e5ac24 _ZN18CHBValueWrapWrap26C1EPv=0x08e5ac24 _ZN18CHBValueWrapWrap27C1EPv=0x08fa6788 _ZN18CHBValueWrapWrap28C1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap29C1ERKS_=0x0810f660 _ZN18CHBValueWrapWrap30C1ERKS_=0x08d67d28 _ZN18CHBValueWrapWrap31C1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap32C1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap33C1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap34C1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap35C1ERKS_=0x08345560 _ZN18CHBValueWrapWrap36C1ERKS_=0x0833ff3c _ZN18CHBValueWrapWrap37C1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap38C1ERKS_=0x093aa780 */
+/* asmtree-syms: _ZN17CHBValueWrapWrap1C1Ev=0x08218f4c _ZN17CHBValueWrapWrap2C1Ev=0x08218f4c _ZN17CHBValueWrapWrap3C1Ev=0x08218f4c _ZN17CHBValueWrapWrap4C1Ev=0x08d30564 _ZN18CHBValueWrapWrap16C1Ei=0x08e60a28 _ZN18CHBValueWrapWrap17C1Ei=0x08e739e0 _ZN18CHBValueWrapWrap18C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap19C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap20C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap21C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap22C1Ei=0x08e5ac24 _ZN18CHBValueWrapWrap23C1EPv=0x081c4e1c _ZN18CHBValueWrapWrap24C1EPv=0x08e5ac24 _ZN18CHBValueWrapWrap25C1EPv=0x08e5ac24 _ZN18CHBValueWrapWrap26C1EPv=0x08e5ac24 _ZN18CHBValueWrapWrap27C1EPv=0x08fa6788 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap29C1ERKS_=0x0810f660 _ZN18CHBValueWrapWrap30C1ERKS_=0x08d67d28 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap35C1ERKS_=0x08345560 _ZN18CHBValueWrapWrap36C1ERKS_=0x0833ff3c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN18CHBValueWrapWrap38C1ERKS_=0x093aa780 */
+
+#include "CHBString.h"
+
 struct CHBValueWrapWrap1 {
     int v;
     CHBValueWrapWrap1();
@@ -305,14 +308,10 @@ CHBValueWrapWrap27 HBValueWrapFunc27(void *a)
     return CHBValueWrapWrap27(a);
 }
 
-struct CHBValueWrapWrap28 {
-    int v;
-    CHBValueWrapWrap28(const CHBValueWrapWrap28 &);
-};
-CHBValueWrapWrap28 HBValueWrapFunc28(char *self) __asm__("FUN_080f6ab8");
-CHBValueWrapWrap28 HBValueWrapFunc28(char *self)
+CHBString HBValueWrapFunc28(char *self) __asm__("FUN_080f6ab8");
+CHBString HBValueWrapFunc28(char *self)
 {
-    return *(CHBValueWrapWrap28 *)(self + 148);
+    return *(CHBString *)(self + 148);
 }
 
 struct CHBValueWrapWrap29 {
@@ -335,44 +334,28 @@ CHBValueWrapWrap30 HBValueWrapFunc30(char *self)
     return *(CHBValueWrapWrap30 *)(self + 168);
 }
 
-struct CHBValueWrapWrap31 {
-    int v;
-    CHBValueWrapWrap31(const CHBValueWrapWrap31 &);
-};
-CHBValueWrapWrap31 HBValueWrapFunc31(char *self) __asm__("FUN_0813ab04");
-CHBValueWrapWrap31 HBValueWrapFunc31(char *self)
+CHBString HBValueWrapFunc31(char *self) __asm__("FUN_0813ab04");
+CHBString HBValueWrapFunc31(char *self)
 {
-    return *(CHBValueWrapWrap31 *)(self + 140);
+    return *(CHBString *)(self + 140);
 }
 
-struct CHBValueWrapWrap32 {
-    int v;
-    CHBValueWrapWrap32(const CHBValueWrapWrap32 &);
-};
-CHBValueWrapWrap32 HBValueWrapFunc32(char *self) __asm__("FUN_08159228");
-CHBValueWrapWrap32 HBValueWrapFunc32(char *self)
+CHBString HBValueWrapFunc32(char *self) __asm__("FUN_08159228");
+CHBString HBValueWrapFunc32(char *self)
 {
-    return *(CHBValueWrapWrap32 *)(self + 128);
+    return *(CHBString *)(self + 128);
 }
 
-struct CHBValueWrapWrap33 {
-    int v;
-    CHBValueWrapWrap33(const CHBValueWrapWrap33 &);
-};
-CHBValueWrapWrap33 HBValueWrapFunc33(char *self) __asm__("FUN_0833ea60");
-CHBValueWrapWrap33 HBValueWrapFunc33(char *self)
+CHBString HBValueWrapFunc33(char *self) __asm__("FUN_0833ea60");
+CHBString HBValueWrapFunc33(char *self)
 {
-    return *(CHBValueWrapWrap33 *)(self + 128);
+    return *(CHBString *)(self + 128);
 }
 
-struct CHBValueWrapWrap34 {
-    int v;
-    CHBValueWrapWrap34(const CHBValueWrapWrap34 &);
-};
-CHBValueWrapWrap34 HBValueWrapFunc34(char *self) __asm__("FUN_0899566c");
-CHBValueWrapWrap34 HBValueWrapFunc34(char *self)
+CHBString HBValueWrapFunc34(char *self) __asm__("FUN_0899566c");
+CHBString HBValueWrapFunc34(char *self)
 {
-    return *(CHBValueWrapWrap34 *)(self + 308);
+    return *(CHBString *)(self + 308);
 }
 
 struct CHBValueWrapWrap35 {
@@ -395,14 +378,10 @@ CHBValueWrapWrap36 HBValueWrapFunc36(char *self)
     return *(CHBValueWrapWrap36 *)(self + 156);
 }
 
-struct CHBValueWrapWrap37 {
-    int v;
-    CHBValueWrapWrap37(const CHBValueWrapWrap37 &);
-};
-CHBValueWrapWrap37 HBValueWrapFunc37(char *self) __asm__("FUN_08da75d8");
-CHBValueWrapWrap37 HBValueWrapFunc37(char *self)
+CHBString HBValueWrapFunc37(char *self) __asm__("FUN_08da75d8");
+CHBString HBValueWrapFunc37(char *self)
 {
-    return *(CHBValueWrapWrap37 *)(self + 180);
+    return *(CHBString *)(self + 180);
 }
 
 struct CHBValueWrapWrap38 {

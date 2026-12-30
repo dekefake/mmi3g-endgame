@@ -1,15 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CSGTelephonyMessagenwEj=0x0807e738 _ZN19CSGTelephonyMessageC1ERK10CHBProcessij=0x084711c0 memcpy=0x08049910 */
 #include "CHBStubBase.h"
+#include "CHBString.h"
 
 struct CTelephonyAttribute19 {
     CTelephonyAttribute19 &operator=(const CTelephonyAttribute19 &v) __asm__("FUN_08086194");
     char m_0[16];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 struct CTelephonyAttribute10 {

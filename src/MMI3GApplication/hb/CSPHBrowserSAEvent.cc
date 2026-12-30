@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CSPHBrowserSAEventnwEj=0x0807e738 _ZN18CSPHBrowserSAEventC1Eisiiii=0x08700b78 */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 int lockStatus(char *lock) __asm__("FUN_086fb6d4");
@@ -20,10 +21,6 @@ extern const char zoomFactorUpdate[] __asm__("s_099967ec");
 extern const char currMediumUpdate[] __asm__("s_09996820");
 extern const char availableMediaListUpdate[] __asm__("s_09996854");
 extern const char unknownEvent[] __asm__("s_09996890");
-
-struct CHBString {
-    char *m_text;
-};
 
 struct AvailableMediaListItem;
 

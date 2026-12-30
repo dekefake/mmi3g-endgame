@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CEngList16C1ERKS_=0x0847d218 _ZN32CEngineeringAccessPresCtrlSystem6rebootEv=0x085ffa64 _ZN35CEngineeringAccessPresCtrlAmFmRadio11currentBandEv=0x0894cee0 _ZN30CEngineeringAccessPresCtrlBase12defaultResp4ERKi=0x0895327e _ZN30CEngineeringAccessPresCtrlBase12defaultResp8ERKi=0x0895330c _ZN30CEngineeringAccessPresCtrlBase12defaultResp6ERKi=0x08953898 _ZN30CEngineeringAccessPresCtrlBase13defaultResp10ERKi=0x089538f0 _ZN9CIODeviceC1Ev=0x0807ff34 _ZN9CIODeviceD1Ev=0x0807ff4c _ZN12CCOMNameListC1Ev=0x0835cd10 _ZN12CCOMNameListD1Ev=0x0835cd58 _ZN7CIdListC1Ev=0x08099b5c _ZN7CIdListD1Ev=0x080728e0 */
 #pragma interface
+
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -109,10 +111,6 @@ class CIdList {
 public:
     CIdList();
     ~CIdList();
-};
-
-struct CHBString {
-    void *m_data;
 };
 
 extern const CHBString kEmptyString __asm__("d_09a6b4c0");

@@ -4,6 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBString.h"
 
 void detach_083907fc(void *obj) __asm__("FUN_083907fc");
 void detach_08c6f068(void *obj, void *p0) __asm__("FUN_08c6f068");
@@ -39,12 +40,6 @@ class CPlaybackSkipFSMSecondaryBase {
 public:
     virtual ~CPlaybackSkipFSMSecondaryBase();
     void baseCleanupA() __asm__("FUN_08400fd4");
-};
-
-class CHBString {
-public:
-    ~CHBString();
-    int m_data;
 };
 
 class CPlaybackSkipFSM : public CHBTimerListener, public CPlaybackSkipFSMSecondaryBase {

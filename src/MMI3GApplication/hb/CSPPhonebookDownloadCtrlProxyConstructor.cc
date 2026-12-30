@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN29CSPPhonebookDownloadCtrlProxyC1Eii=0x091cb7f0 _ZTV29CSPPhonebookDownloadCtrlProxy=0x099db59c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN29CSPPhonebookDownloadCtrlProxyC1EPKcRK10CHBChannel=0x091cb7f0 _ZTV29CSPPhonebookDownloadCtrlProxy=0x099db59c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091cb794");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091cb794");
 
-class CHBClient {
+class CSPPhonebookDownloadCtrlProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPPhonebookDownloadCtrlProxy : public CHBClient {
-public:
-    CSPPhonebookDownloadCtrlProxy(int a, int b);
+    CSPPhonebookDownloadCtrlProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPPhonebookDownloadCtrlProxy();
 
 private:
@@ -25,14 +16,14 @@ private:
     int m_requests[8];
 };
 
-CSPPhonebookDownloadCtrlProxy::CSPPhonebookDownloadCtrlProxy(int a, int b)
-    : CHBClient(a, b, 11, attributeInfo(), m_versions, m_requests)
+CSPPhonebookDownloadCtrlProxy::CSPPhonebookDownloadCtrlProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 11, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPPhonebookDownloadCtrlProxy *createCSPPhonebookDownloadCtrlProxy(int a, int b) __asm__("FUN_091cb840");
+CSPPhonebookDownloadCtrlProxy *createCSPPhonebookDownloadCtrlProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091cb840");
 
-CSPPhonebookDownloadCtrlProxy *createCSPPhonebookDownloadCtrlProxy(int a, int b)
+CSPPhonebookDownloadCtrlProxy *createCSPPhonebookDownloadCtrlProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPPhonebookDownloadCtrlProxy(a, b);
+    return new CSPPhonebookDownloadCtrlProxy(key, channel);
 }

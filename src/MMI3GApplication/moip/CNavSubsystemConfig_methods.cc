@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CMoipAddressC1EiP6SData2P9CHBString=0x08182680 _ZN12CMoipAddressD1Ev=0x081826d4 _ZN12CMoipDtorObjC1EiP6SData3=0x08182610 _ZN12CMoipDtorObjD1Ev=0x0818262c _ZN17CMoipServerObjectC1Ei=0x08df5c04 _ZN17CMoipServerObjectD1Ev=0x08df5c20 _ZN6SData4D0Ev=0x08182714 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CMoipAddress=0x0940299c _ZTV6SData4=0x0940299c _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class SData3;
 class SData2;
 class SData5;
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data0[4];
-};
 
 class CMoipDtorObj {
 public:

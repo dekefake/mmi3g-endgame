@@ -1,12 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZdlPv=0x0807e414 _ZN9CHBStringD1Ev=0x08077774 _ZN14CCallListIndexD1Ev=0x084bea9c _ZTV12SGDeviceData=0x0970ceac _ZN12SGDeviceDataD0Ev=0x089a2448 _ZN12SGDeviceDataD1Ev=0x0897e348 _ZN23SGDeviceDataPrimaryBaseD2Ev=0x08fde9c4 */
 #pragma interface
 
-class CHBString {
-public:
-    ~CHBString();
-    char m_0;
-};
+#include "CHBString.h"
 
 class CCallListIndex {
 public:

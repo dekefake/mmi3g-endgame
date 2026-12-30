@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CSPHMapEngineeringProxyC1Eii=0x09060984 _ZTV23CSPHMapEngineeringProxy=0x0998b3f0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CSPHMapEngineeringProxyC1EPKcRK10CHBChannel=0x09060984 _ZTV23CSPHMapEngineeringProxy=0x0998b3f0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_09060934");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09060934");
 
-class CHBClient {
+class CSPHMapEngineeringProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHMapEngineeringProxy : public CHBClient {
-public:
-    CSPHMapEngineeringProxy(int a, int b);
+    CSPHMapEngineeringProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHMapEngineeringProxy();
 
 private:
@@ -24,14 +15,14 @@ private:
     int m_versions[6];
 };
 
-CSPHMapEngineeringProxy::CSPHMapEngineeringProxy(int a, int b)
-    : CHBClient(a, b, 12, attributeInfo(), m_versions, 0)
+CSPHMapEngineeringProxy::CSPHMapEngineeringProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 12, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHMapEngineeringProxy *createCSPHMapEngineeringProxy(int a, int b) __asm__("FUN_090609d4");
+CSPHMapEngineeringProxy *createCSPHMapEngineeringProxy(const char *key, const CHBChannel &channel) __asm__("FUN_090609d4");
 
-CSPHMapEngineeringProxy *createCSPHMapEngineeringProxy(int a, int b)
+CSPHMapEngineeringProxy *createCSPHMapEngineeringProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHMapEngineeringProxy(a, b);
+    return new CSPHMapEngineeringProxy(key, channel);
 }

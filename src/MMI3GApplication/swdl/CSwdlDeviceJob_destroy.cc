@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CSwdlDeviceJobD0Ev=0x086dbbd0 _ZN8CSmsTextD1Ev=0x0804d4b0 _ZN8CSwdlJobD2Ev=0x086dde90 _ZN9CHBStringD1Ev=0x08077774 _ZTV14CSwdlDeviceJob=0x095cc5e4 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CObject {
 public:
     virtual ~CObject();
-};
-
-class CHBString {
-public:
-    ~CHBString();
-
-private:
-    int m_0;
 };
 
 class CSmsText {

@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC2EPKc=0x08078040 _ZN20CMapviewerItem35BaseC2Ev=0x08cf638c _ZN20CMapviewerItem36BaseC2Ev=0x08cf6414 _ZN20CMapviewerItem37BaseC2Ev=0x08cf6484 _ZN23CMemTextureListBaseBaseD2Ev=0x08cf66ec _ZN20CGMemTextureListBaseD2Ev=0x08cf6e58 _ZN22CMemBufferListBaseBaseD2Ev=0x08cf6744 _ZN19CGMemBufferListBaseD2Ev=0x08cf6f04 _ZN22CMemSurfaceMapBaseBaseD2Ev=0x08cf679c _ZN19CGMemSurfaceMapBaseD2Ev=0x08cf6fb0 */
+
+#include "CHBString.h"
 
 class CMemBufferListBaseBase {
 public:
@@ -35,13 +37,6 @@ public:
 class CGMemTextureListBase : public CMemTextureListBaseBase {
 public:
     ~CGMemTextureListBase();
-};
-
-class CHBString {
-public:
-    CHBString(const char *text);
-
-    int m_0;
 };
 
 class CMapviewerItem35Base : public CHBString {

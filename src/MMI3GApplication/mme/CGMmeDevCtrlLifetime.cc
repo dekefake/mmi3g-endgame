@@ -4,13 +4,13 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBString.h"
 
 class CFolderMmeListener;
 class CGMmeBrowseController;
 class CGMmeDevCtrl;
 class CGMmeDvdController;
 class CGMmeZoneBrowse;
-class CHBString;
 class CMmeApi;
 class CMmeObject2;
 class CMmeObject;
@@ -51,13 +51,6 @@ public:
 class CGMmeZoneBrowse {
 public:
     ~CGMmeZoneBrowse();
-
-    int m_0;
-};
-
-class CHBString {
-public:
-    ~CHBString();
 
     int m_0;
 };

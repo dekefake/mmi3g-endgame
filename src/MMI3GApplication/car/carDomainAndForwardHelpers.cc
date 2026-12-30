@@ -4,6 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -25,15 +26,6 @@ public:
 };
 
 extern char hbEmptyString[] __asm__("d_09a31390");
-
-class CHBString {
-    char *m_data;
-public:
-    CHBString() : m_data(hbEmptyString) {}
-    CHBString(const char *s) __asm__("FUN_08078040");
-    ~CHBString() __asm__("FUN_08077774");
-    const char *c_str() const { return m_data + 17; }
-};
 
 class COnOffService {
     int m_base[3];

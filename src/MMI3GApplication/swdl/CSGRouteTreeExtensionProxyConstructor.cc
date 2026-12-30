@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN26CSGRouteTreeExtensionProxyC1Eii=0x08dd2c9c _ZTV26CSGRouteTreeExtensionProxy=0x098521c0 _ZN13CNavSelectionC1Ev=0x08d66e20 _ZN16CNavSegmentCardsC1Ev=0x0815d990 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN26CSGRouteTreeExtensionProxyC1EPKcRK10CHBChannel=0x08dd2c9c _ZTV26CSGRouteTreeExtensionProxy=0x098521c0 _ZN13CNavSelectionC1Ev=0x08d66e20 _ZN16CNavSegmentCardsC1Ev=0x0815d990 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08dd2b44");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08dd2b44");
 
 struct CNavSelection {
     CNavSelection();
@@ -26,9 +17,9 @@ struct CNavSegmentCards {
     int m_0[25];
 };
 
-class CSGRouteTreeExtensionProxy : public CHBClient {
+class CSGRouteTreeExtensionProxy : public CHBProxyBase {
 public:
-    CSGRouteTreeExtensionProxy(int a, int b);
+    CSGRouteTreeExtensionProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGRouteTreeExtensionProxy();
 
 private:
@@ -39,14 +30,14 @@ private:
     int m_requests[16];
 };
 
-CSGRouteTreeExtensionProxy::CSGRouteTreeExtensionProxy(int a, int b)
-    : CHBClient(a, b, 25, attributeInfo(), m_versions, m_requests)
+CSGRouteTreeExtensionProxy::CSGRouteTreeExtensionProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 25, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGRouteTreeExtensionProxy *createCSGRouteTreeExtensionProxy(int a, int b) __asm__("FUN_08dd2d10");
+CSGRouteTreeExtensionProxy *createCSGRouteTreeExtensionProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08dd2d10");
 
-CSGRouteTreeExtensionProxy *createCSGRouteTreeExtensionProxy(int a, int b)
+CSGRouteTreeExtensionProxy *createCSGRouteTreeExtensionProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGRouteTreeExtensionProxy(a, b);
+    return new CSGRouteTreeExtensionProxy(key, channel);
 }

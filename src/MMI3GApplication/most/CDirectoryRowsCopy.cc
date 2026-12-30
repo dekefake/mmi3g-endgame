@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fcheck-new -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znaj=0x0807e760 _ZN13CDirectoryRowC1Ev=0x0872e6dc _ZN9CHBStringC1ERKS_=0x08078b38 _ZN14CDirectoryDateC1ERKS_=0x08658150 _ZN14CDirectoryRowsC1ERKS_=0x0872eba8 */
 
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-private:
-    char *m_0;
-};
+#include "CHBString.h"
 
 class CDirectoryDate {
 public:

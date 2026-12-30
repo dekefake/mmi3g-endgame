@@ -2,14 +2,14 @@
 #define TMCPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBProxyBase.h"
+#include "CHBString.h"
 #include "../object/CTmcCountryName.h"
 #include "../object/CTmcEventList.h"
 #include "../object/CTmcIdList.h"
 #include "../object/CTmcLocationTableList.h"
 
-class CSGTmcWindowClientProxy : public CHBClient {
+class CSGTmcWindowClientProxy : public CHBProxyBase {
 public:
     CSGTmcWindowClientProxy();
     virtual ~CSGTmcWindowClientProxy();
@@ -26,7 +26,7 @@ public:
     int m_0;
 };
 
-class CSGTmcDataClientProxy : public CHBClient {
+class CSGTmcDataClientProxy : public CHBProxyBase {
 public:
     CSGTmcDataClientProxy();
     virtual ~CSGTmcDataClientProxy();
@@ -43,7 +43,7 @@ public:
     int m_0[9];
 };
 
-class CSGTmcCmdCtrlProxy : public CHBClient {
+class CSGTmcCmdCtrlProxy : public CHBProxyBase {
 public:
     CSGTmcCmdCtrlProxy();
     virtual ~CSGTmcCmdCtrlProxy();
@@ -55,7 +55,7 @@ public:
     CTmcFilterList m_tmcFilterList;
 };
 
-class CSGTmcWndCmdProxy : public CHBClient {
+class CSGTmcWndCmdProxy : public CHBProxyBase {
 public:
     CSGTmcWndCmdProxy();
     virtual ~CSGTmcWndCmdProxy();

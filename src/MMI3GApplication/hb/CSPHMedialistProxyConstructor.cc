@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN18CSPHMedialistProxyC1Eii=0x0918d9cc _ZTV18CSPHMedialistProxy=0x099d77a8 _ZN11CMediumListC1Ev=0x0876da4c _ZN19CMediaListModelDataC1Ev=0x0918c9fc _ZN19CPlaybackDeviceListC1Ev=0x0876e58c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN18CSPHMedialistProxyC1EPKcRK10CHBChannel=0x0918d9cc _ZTV18CSPHMedialistProxy=0x099d77a8 _ZN11CMediumListC1Ev=0x0876da4c _ZN19CMediaListModelDataC1Ev=0x0918c9fc _ZN19CPlaybackDeviceListC1Ev=0x0876e58c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0918d858");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0918d858");
 
 struct CMediumList {
     CMediumList();
@@ -32,9 +23,9 @@ struct CPlaybackDeviceList {
     int m_0[8];
 };
 
-class CSPHMedialistProxy : public CHBClient {
+class CSPHMedialistProxy : public CHBProxyBase {
 public:
-    CSPHMedialistProxy(int a, int b);
+    CSPHMedialistProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHMedialistProxy();
 
 private:
@@ -44,14 +35,14 @@ private:
     int m_versions[5];
 };
 
-CSPHMedialistProxy::CSPHMedialistProxy(int a, int b)
-    : CHBClient(a, b, 9, attributeInfo(), m_versions, 0)
+CSPHMedialistProxy::CSPHMedialistProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 9, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHMedialistProxy *createCSPHMedialistProxy(int a, int b) __asm__("FUN_0918da50");
+CSPHMedialistProxy *createCSPHMedialistProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0918da50");
 
-CSPHMedialistProxy *createCSPHMedialistProxy(int a, int b)
+CSPHMedialistProxy *createCSPHMedialistProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHMedialistProxy(a, b);
+    return new CSPHMedialistProxy(key, channel);
 }

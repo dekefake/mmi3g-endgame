@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
 
 class CHBMessageStream;
 
@@ -64,10 +66,6 @@ public:
 
 private:
     int m_0[4];
-};
-
-class CHBString {
-    int m_0;
 };
 
 CHBMessageStream &operator<<(CHBMessageStream &stream, const PhoneValue0 &value) __asm__("FUN_084d959e");

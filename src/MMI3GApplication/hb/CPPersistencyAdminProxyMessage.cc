@@ -3,14 +3,7 @@
 
 #include "CInterfaceVersion.h"
 #include "CHBMemoryStream.h"
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    int m_0;
-};
+#include "CHBString.h"
 
 struct CPPersistencyAdminProxyAttributes {
     const int &v0() const { return m_0; }

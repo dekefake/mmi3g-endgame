@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN11CScreenRectC1ERKS_=0x08121ba0 _ZN15CMapPosInfoCopyC1ERKS_=0x08d31df8 _ZN11MapPositionC1ERKS_=0x09052bde _ZN18MapViewportSettingC1ERKS_=0x090586e8 */
 
-struct CHBString {
-    CHBString(const CHBString &other);
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    int m_data;
-};
+#include "CHBString.h"
 
 struct CScreenRect {
     CScreenRect(const CScreenRect &other);

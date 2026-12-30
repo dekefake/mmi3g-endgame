@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CInterfaceVersion.h"
+#include "CHBString.h"
 
 struct CProxyHandle {
     int m_0[3];
@@ -172,11 +173,6 @@ struct CHBMOSTErrorList {
 struct CHBPairList {
     CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
     int m_0[4];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    int m_0;
 };
 
 struct CHDTunerTestMode {

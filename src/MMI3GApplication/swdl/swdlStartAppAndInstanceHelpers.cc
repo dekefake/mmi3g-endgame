@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN26CASWDLCompatibilityManager12parseVersionERK9CHBStringR10CSWVersion=0x0868a544 _ZN30CASWDLStartAppListUnfinishedDL4stopEv=0x086c8790 _ZN18CASWDLStartAppList7currentEv=0x086ca3f4 _ZN16CASWDLBthsUpdate11onBthsEventEii=0x08fbcc10 _ZN29CASWDownloadCtrlDataContainer8instanceEv=0x08681224 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN11CStringListC1Ev=0x080642b0 _ZN11CStringListD1Ev=0x0804d4b0 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 _ZN29CASWDownloadCtrlDataContainerC1Ev=0x08680ed4 */
 #pragma interface
+
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -22,11 +24,6 @@ struct CHBStringData {
     char m_chars[1];
 };
 
-struct CHBString {
-    CHBStringData *m_data;
-    const char *cStr() const { return m_data->m_chars; }
-};
-
 struct CSWVersion {
     unsigned m_major;
     unsigned m_minor;
@@ -41,7 +38,7 @@ public:
 };
 
 int CASWDLCompatibilityManager::parseVersion(const CHBString &text, CSWVersion &ver) {
-    return sscanf(text.cStr(), kStrVerFmt, &ver.m_major, &ver.m_minor, &ver.m_patch) == 3;
+    return sscanf(text.c_str(), kStrVerFmt, &ver.m_major, &ver.m_minor, &ver.m_patch) == 3;
 }
 
 struct CSwdlRestartTimer {

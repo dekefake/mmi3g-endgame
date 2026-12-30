@@ -3,14 +3,14 @@
 
 #pragma interface
 #include "../object/CDriveInformation.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CLoaderState.h"
 #include "../object/CPickupInfo.h"
 #include "../object/CSlotNameList.h"
 #include "../object/CSlotStatusList.h"
 #include "../object/SDriveStatus.h"
 
-class CSGDriveProxy : public CHBClient {
+class CSGDriveProxy : public CHBProxyBase {
 public:
     CSGDriveProxy();
     virtual ~CSGDriveProxy();
@@ -23,13 +23,13 @@ public:
     CSlotNameList m_slotNameList;
 };
 
-class CSGDTCPParamLoaderProxy : public CHBClient {
+class CSGDTCPParamLoaderProxy : public CHBProxyBase {
 public:
     CSGDTCPParamLoaderProxy();
     virtual ~CSGDTCPParamLoaderProxy();
 };
 
-class CSGErrorMemoryCtrlClientProxy : public CHBClient {
+class CSGErrorMemoryCtrlClientProxy : public CHBProxyBase {
 public:
     CSGErrorMemoryCtrlClientProxy();
     virtual ~CSGErrorMemoryCtrlClientProxy();

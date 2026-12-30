@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN30CSNavOnOffShutDownServiceProxyC1Eii=0x08e452d8 _ZTV30CSNavOnOffShutDownServiceProxy=0x0986bc74 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN30CSNavOnOffShutDownServiceProxyC1EPKcRK10CHBChannel=0x08e452d8 _ZTV30CSNavOnOffShutDownServiceProxy=0x0986bc74 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08e45288");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08e45288");
 
-class CHBClient {
+class CSNavOnOffShutDownServiceProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSNavOnOffShutDownServiceProxy : public CHBClient {
-public:
-    CSNavOnOffShutDownServiceProxy(int a, int b);
+    CSNavOnOffShutDownServiceProxy(const char *key, const CHBChannel &channel);
     virtual ~CSNavOnOffShutDownServiceProxy();
 
 private:
@@ -24,14 +15,14 @@ private:
     int m_versions[1];
 };
 
-CSNavOnOffShutDownServiceProxy::CSNavOnOffShutDownServiceProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), m_versions, 0)
+CSNavOnOffShutDownServiceProxy::CSNavOnOffShutDownServiceProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), m_versions, 0)
 {
 }
 
-CSNavOnOffShutDownServiceProxy *createCSNavOnOffShutDownServiceProxy(int a, int b) __asm__("FUN_08e45328");
+CSNavOnOffShutDownServiceProxy *createCSNavOnOffShutDownServiceProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08e45328");
 
-CSNavOnOffShutDownServiceProxy *createCSNavOnOffShutDownServiceProxy(int a, int b)
+CSNavOnOffShutDownServiceProxy *createCSNavOnOffShutDownServiceProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSNavOnOffShutDownServiceProxy(a, b);
+    return new CSNavOnOffShutDownServiceProxy(key, channel);
 }

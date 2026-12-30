@@ -1,23 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSGPersistencyProxyC1Eii=0x085298ac _ZTV19CSGPersistencyProxy=0x0954f580 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CSGPersistencyProxyC1EPKcRK10CHBChannel=0x085298ac _ZTV19CSGPersistencyProxy=0x0954f580 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08529850");
 
-const int *attributeInfo() __asm__("FUN_08529850");
-
-class CHBClient {
+class CSGPersistencyProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGPersistencyProxy : public CHBClient {
-public:
-    CSGPersistencyProxy(int a, int b);
+    CSGPersistencyProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGPersistencyProxy();
 
 private:
@@ -28,14 +18,14 @@ private:
     int m_124[2];
 };
 
-CSGPersistencyProxy::CSGPersistencyProxy(int a, int b)
-    : CHBClient(a, b, 9, attributeInfo(), m_versions, m_requests)
+CSGPersistencyProxy::CSGPersistencyProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 9, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGPersistencyProxy *createCSGPersistencyProxy(int a, int b) __asm__("FUN_08529908");
+CSGPersistencyProxy *createCSGPersistencyProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08529908");
 
-CSGPersistencyProxy *createCSGPersistencyProxy(int a, int b)
+CSGPersistencyProxy *createCSGPersistencyProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGPersistencyProxy(a, b);
+    return new CSGPersistencyProxy(key, channel);
 }

@@ -1,36 +1,27 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN38CSGNetworkMasterDiagnosticsClientProxyC1Eii=0x08deedbc _ZTV38CSGNetworkMasterDiagnosticsClientProxy=0x098595e8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN38CSGNetworkMasterDiagnosticsClientProxyC1EPKcRK10CHBChannel=0x08deedbc _ZTV38CSGNetworkMasterDiagnosticsClientProxy=0x098595e8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08deed68");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08deed68");
 
-class CHBClient {
+class CSGNetworkMasterDiagnosticsClientProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGNetworkMasterDiagnosticsClientProxy : public CHBClient {
-public:
-    CSGNetworkMasterDiagnosticsClientProxy(int a, int b);
+    CSGNetworkMasterDiagnosticsClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGNetworkMasterDiagnosticsClientProxy();
 
 private:
     int m_requests[2];
 };
 
-CSGNetworkMasterDiagnosticsClientProxy::CSGNetworkMasterDiagnosticsClientProxy(int a, int b)
-    : CHBClient(a, b, 2, attributeInfo(), 0, m_requests)
+CSGNetworkMasterDiagnosticsClientProxy::CSGNetworkMasterDiagnosticsClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 2, attributeInfo(), 0, m_requests)
 {
 }
 
-CSGNetworkMasterDiagnosticsClientProxy *createCSGNetworkMasterDiagnosticsClientProxy(int a, int b) __asm__("FUN_08deee0c");
+CSGNetworkMasterDiagnosticsClientProxy *createCSGNetworkMasterDiagnosticsClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08deee0c");
 
-CSGNetworkMasterDiagnosticsClientProxy *createCSGNetworkMasterDiagnosticsClientProxy(int a, int b)
+CSGNetworkMasterDiagnosticsClientProxy *createCSGNetworkMasterDiagnosticsClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGNetworkMasterDiagnosticsClientProxy(a, b);
+    return new CSGNetworkMasterDiagnosticsClientProxy(key, channel);
 }

@@ -2,7 +2,7 @@
 #define BTTASKS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CSvcList12.h"
 
 class CBTTask {

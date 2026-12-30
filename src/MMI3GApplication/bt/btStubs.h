@@ -14,7 +14,7 @@
 #include "../object/CChannelList.h"
 #include "../object/CDDPowerStatus.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CNadTemperature.h"
 #include "../object/COpItemb5.h"

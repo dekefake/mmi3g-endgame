@@ -1,9 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-struct CHBString {
-    bool operator==(const CHBString &other) const __asm__("FUN_0806d7e8");
-    char *m_text;
-};
+#include "CHBString.h"
 
 struct CMediaVersion {
     bool operator==(const CMediaVersion &other) const __asm__("FUN_0907b03a");

@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN18CSPHBluetoothProxyC1Eii=0x09136710 _ZTV18CSPHBluetoothProxy=0x099d2a30 _ZN19CBTDiscoveredDeviceC1Ev=0x090755b8 _ZN18CBTServiceInfoListC1Ev=0x087f59cc _ZN17CPairedDeviceListC1Ev=0x087f5a18 _ZN17CBTPairingRequestC1Ev=0x09132eb8 _ZN19CBTConnectionStatusC1Ev=0x09132f74 _ZN25CBTIncomingServiceRequestC1Ev=0x09132ff4 _ZN16CBTServiceStatusC1Ev=0x09133074 _ZN10CHBIntListC1Ev=0x08073e7c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN18CSPHBluetoothProxyC1EPKcRK10CHBChannel=0x09136710 _ZTV18CSPHBluetoothProxy=0x099d2a30 _ZN19CBTDiscoveredDeviceC1Ev=0x090755b8 _ZN18CBTServiceInfoListC1Ev=0x087f59cc _ZN17CPairedDeviceListC1Ev=0x087f5a18 _ZN17CBTPairingRequestC1Ev=0x09132eb8 _ZN19CBTConnectionStatusC1Ev=0x09132f74 _ZN25CBTIncomingServiceRequestC1Ev=0x09132ff4 _ZN16CBTServiceStatusC1Ev=0x09133074 _ZN10CHBIntListC1Ev=0x08073e7c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_09136490");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09136490");
 
 struct CBTDiscoveredDevice {
     CBTDiscoveredDevice();
@@ -63,9 +53,9 @@ struct CHBIntList {
     int m_0[5];
 };
 
-class CSPHBluetoothProxy : public CHBClient {
+class CSPHBluetoothProxy : public CHBProxyBase {
 public:
-    CSPHBluetoothProxy(int a, int b);
+    CSPHBluetoothProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHBluetoothProxy();
 
 private:
@@ -87,14 +77,14 @@ private:
     CHBIntList m_364;
 };
 
-CSPHBluetoothProxy::CSPHBluetoothProxy(int a, int b)
-    : CHBClient(a, b, 43, attributeInfo(), m_versions, m_requests)
+CSPHBluetoothProxy::CSPHBluetoothProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 43, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHBluetoothProxy *createCSPHBluetoothProxy(int a, int b) __asm__("FUN_09136804");
+CSPHBluetoothProxy *createCSPHBluetoothProxy(const char *key, const CHBChannel &channel) __asm__("FUN_09136804");
 
-CSPHBluetoothProxy *createCSPHBluetoothProxy(int a, int b)
+CSPHBluetoothProxy *createCSPHBluetoothProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHBluetoothProxy(a, b);
+    return new CSPHBluetoothProxy(key, channel);
 }

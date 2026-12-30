@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN22CSPHVCardExchangeProxyC1Eii=0x091c4c54 _ZTV22CSPHVCardExchangeProxy=0x099dac98 _ZN23CAddressbookListEntriesC1Ev=0x0887ae9c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN22CSPHVCardExchangeProxyC1EPKcRK10CHBChannel=0x091c4c54 _ZTV22CSPHVCardExchangeProxy=0x099dac98 _ZN23CAddressbookListEntriesC1Ev=0x0887ae9c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_091c4ad4");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091c4ad4");
 
 struct CAddressbookListEntries {
     CAddressbookListEntries();
@@ -21,9 +11,9 @@ struct CAddressbookListEntries {
     int m_0[14];
 };
 
-class CSPHVCardExchangeProxy : public CHBClient {
+class CSPHVCardExchangeProxy : public CHBProxyBase {
 public:
-    CSPHVCardExchangeProxy(int a, int b);
+    CSPHVCardExchangeProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHVCardExchangeProxy();
 
 private:
@@ -36,14 +26,14 @@ private:
     int m_272[4];
 };
 
-CSPHVCardExchangeProxy::CSPHVCardExchangeProxy(int a, int b)
-    : CHBClient(a, b, 24, attributeInfo(), m_versions, m_requests)
+CSPHVCardExchangeProxy::CSPHVCardExchangeProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 24, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHVCardExchangeProxy *createCSPHVCardExchangeProxy(int a, int b) __asm__("FUN_091c4ccc");
+CSPHVCardExchangeProxy *createCSPHVCardExchangeProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091c4ccc");
 
-CSPHVCardExchangeProxy *createCSPHVCardExchangeProxy(int a, int b)
+CSPHVCardExchangeProxy *createCSPHVCardExchangeProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHVCardExchangeProxy(a, b);
+    return new CSPHVCardExchangeProxy(key, channel);
 }

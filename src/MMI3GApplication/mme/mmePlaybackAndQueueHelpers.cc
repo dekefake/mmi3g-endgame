@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Z14readMmeBinDataR14CHBInputStreamR14CMmeBinaryData=0x08322e08 _ZN22CGMmeGlobalEventWorker8getStateEv=0x083d2ee8 _ZN7CGMmeIf19abortSyncMediaStoreERKy=0x083e5a64 _ZN7CGMmeIf25setUserPlayListSelectStmtERKyRK9CHBString=0x083e5d1c _ZN18CGMmeRipDmsAccess114onResultStatusERKi=0x083ed060 _ZN18CGMmeRipDmsAccess113selectFoldersEv=0x083eda84 _ZN18CGMmeRipDmsAccess117selectMediaStoresEv=0x083edb24 _ZN18CGMmeRipDmsAccess116selectMoveDeleteERK9CHBString=0x083edbc4 _ZN18CGMmeRipDmsAccess118selectFolderDeleteERK9CHBString=0x083ee104 _ZN18CGMmeRipDmsAccess119selectCopyQueueSizeEv=0x083ee6e0 _ZN18CGMmeRipDmsAccess120requestEncodeFormatsEv=0x083eec18 _ZN13CReMoveHelper10statisticsEPiS0_S0_=0x083ef00c _ZN20CGMmeZoneEventWorker8getStateEv=0x083ef9c4 _ZNK17CGMmePlaybackImpl19getTracksessionSizeEv=0x084074e8 _ZN17CGMmePlaybackImpl15onValuesChangedEP15CMmeSessionView=0x084077a8 _ZN18CFolderFilterQuery7releaseEi=0x087d6794 _ZN18CFolderFilterQuery12getPlaylistsERKiS1_=0x087d69b8 _ZN17CFolderScopeQuery7releaseEi=0x087d7054 _ZN21CPMMEPlayerFolderCtrl13cachedEntriesERKi=0x087d792a _ZN19CFolderContentQuery7releaseEi=0x087da820 _ZN16CFolderPathQuery7releaseEi=0x087db244 _ZN11CMixerGraph7releaseEv=0x087f3948 _Z12mmeStateNamei=0x08f73d14 _ZNK17CMmeDVDAttribute8eqERKS_=0x08f74084 _Z17skipDirectionNamei=0x08f75588 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 */
 #pragma interface
+
+#include "CHBString.h"
 
 struct CHBTraceInfo;
 
@@ -12,14 +14,6 @@ public:
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
     void warning(const char *fmt, ...) __asm__("FUN_08079d18");
     void error(const char *fmt, ...) __asm__("FUN_08079c54");
-};
-
-class CHBString {
-    char *m_data;
-public:
-    CHBString(const char *s);
-    ~CHBString();
-    const char *c_str() const { return m_data + 17; }
 };
 
 struct CHBInputStream {

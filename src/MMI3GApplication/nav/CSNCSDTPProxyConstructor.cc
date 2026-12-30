@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN13CSNCSDTPProxyC1Eii=0x08e4be70 _ZTV13CSNCSDTPProxy=0x0986c890 _ZN12Attribute104C1Ev=0x08e4af70 _ZN9CSdtpDataC1Ev=0x08e4afb0 _ZN11CHBByteListC1Ev=0x08085636 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CSNCSDTPProxyC1EPKcRK10CHBChannel=0x08e4be70 _ZTV13CSNCSDTPProxy=0x0986c890 _ZN12Attribute104C1Ev=0x08e4af70 _ZN9CSdtpDataC1Ev=0x08e4afb0 _ZN11CHBByteListC1Ev=0x08085636 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08e4bd00");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08e4bd00");
 
 struct Attribute104 {
     Attribute104();
@@ -32,9 +23,9 @@ struct CHBByteList {
     int m_0[5];
 };
 
-class CSNCSDTPProxy : public CHBClient {
+class CSNCSDTPProxy : public CHBProxyBase {
 public:
-    CSNCSDTPProxy(int a, int b);
+    CSNCSDTPProxy(const char *key, const CHBChannel &channel);
     virtual ~CSNCSDTPProxy();
 
 private:
@@ -46,14 +37,14 @@ private:
     CHBByteList m_172;
 };
 
-CSNCSDTPProxy::CSNCSDTPProxy(int a, int b)
-    : CHBClient(a, b, 13, attributeInfo(), m_versions, m_requests)
+CSNCSDTPProxy::CSNCSDTPProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 13, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSNCSDTPProxy *createCSNCSDTPProxy(int a, int b) __asm__("FUN_08e4bef0");
+CSNCSDTPProxy *createCSNCSDTPProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08e4bef0");
 
-CSNCSDTPProxy *createCSNCSDTPProxy(int a, int b)
+CSNCSDTPProxy *createCSNCSDTPProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSNCSDTPProxy(a, b);
+    return new CSNCSDTPProxy(key, channel);
 }

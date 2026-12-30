@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN24CSPHPowerManagementProxyC1Eii=0x0919d49c _ZTV24CSPHPowerManagementProxy=0x099d8964 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN24CSPHPowerManagementProxyC1EPKcRK10CHBChannel=0x0919d49c _ZTV24CSPHPowerManagementProxy=0x099d8964 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0919d44c");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0919d44c");
 
-class CHBClient {
+class CSPHPowerManagementProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHPowerManagementProxy : public CHBClient {
-public:
-    CSPHPowerManagementProxy(int a, int b);
+    CSPHPowerManagementProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHPowerManagementProxy();
 
 private:
@@ -24,14 +15,14 @@ private:
     int m_versions[1];
 };
 
-CSPHPowerManagementProxy::CSPHPowerManagementProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), m_versions, 0)
+CSPHPowerManagementProxy::CSPHPowerManagementProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHPowerManagementProxy *createCSPHPowerManagementProxy(int a, int b) __asm__("FUN_0919d4ec");
+CSPHPowerManagementProxy *createCSPHPowerManagementProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0919d4ec");
 
-CSPHPowerManagementProxy *createCSPHPowerManagementProxy(int a, int b)
+CSPHPowerManagementProxy *createCSPHPowerManagementProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHPowerManagementProxy(a, b);
+    return new CSPHPowerManagementProxy(key, channel);
 }

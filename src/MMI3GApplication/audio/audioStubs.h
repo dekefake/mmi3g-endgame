@@ -10,7 +10,7 @@
 #include "../object/CEntSourceList.h"
 #include "../object/CFaderData.h"
 #include "../object/CForegroundData.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CSGDriveControlStub1.h"
 #include "../object/CSoundPosition.h"

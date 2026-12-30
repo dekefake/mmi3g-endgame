@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN14CSGMmeDVDProxyC1Eii=0x08459340 _ZTV14CSGMmeDVDProxy=0x0951c644 _ZN16CDvdPlayPositionC1Ev=0x084572a8 _ZN12CDvdLanguageC1Ev=0x083f2cd0 _ZN15CDvdAudioStreamC1Ev=0x08457418 _ZN18CDvdSubtitleStreamC1Ev=0x08457438 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN14CSGMmeDVDProxyC1EPKcRK10CHBChannel=0x08459340 _ZTV14CSGMmeDVDProxy=0x0951c644 _ZN16CDvdPlayPositionC1Ev=0x084572a8 _ZN12CDvdLanguageC1Ev=0x083f2cd0 _ZN15CDvdAudioStreamC1Ev=0x08457418 _ZN18CDvdSubtitleStreamC1Ev=0x08457438 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_084591c0");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_084591c0");
 
 struct CDvdPlayPosition {
     CDvdPlayPosition();
@@ -38,9 +29,9 @@ struct CDvdSubtitleStream {
     int m_0[6];
 };
 
-class CSGMmeDVDProxy : public CHBClient {
+class CSGMmeDVDProxy : public CHBProxyBase {
 public:
-    CSGMmeDVDProxy(int a, int b);
+    CSGMmeDVDProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGMmeDVDProxy();
 
 private:
@@ -61,14 +52,14 @@ private:
     int m_requests[14];
 };
 
-CSGMmeDVDProxy::CSGMmeDVDProxy(int a, int b)
-    : CHBClient(a, b, 25, attributeInfo(), m_versions, m_requests)
+CSGMmeDVDProxy::CSGMmeDVDProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 25, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGMmeDVDProxy *createCSGMmeDVDProxy(int a, int b) __asm__("FUN_08459400");
+CSGMmeDVDProxy *createCSGMmeDVDProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08459400");
 
-CSGMmeDVDProxy *createCSGMmeDVDProxy(int a, int b)
+CSGMmeDVDProxy *createCSGMmeDVDProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGMmeDVDProxy(a, b);
+    return new CSGMmeDVDProxy(key, channel);
 }

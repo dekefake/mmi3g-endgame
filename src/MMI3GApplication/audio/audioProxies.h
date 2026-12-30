@@ -9,8 +9,8 @@
 #include "../object/CEntSourceList.h"
 #include "../object/CFaderData.h"
 #include "../object/CForegroundData.h"
-#include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBProxyBase.h"
+#include "CHBString.h"
 #include "../object/CMapView.h"
 #include "../object/CRouteList.h"
 #include "../object/CScaleList.h"
@@ -24,13 +24,13 @@
 #include "../object/ScreenViewPortList.h"
 #include "../object/VisiblePOIList.h"
 
-class CSGAudioManagementClientProxy : public CHBClient {
+class CSGAudioManagementClientProxy : public CHBProxyBase {
 public:
     CSGAudioManagementClientProxy();
     virtual ~CSGAudioManagementClientProxy();
 };
 
-class CSGAudioManagementProxy : public CHBClient {
+class CSGAudioManagementProxy : public CHBProxyBase {
 public:
     CSGAudioManagementProxy();
     virtual ~CSGAudioManagementProxy();
@@ -110,7 +110,7 @@ public:
     int m_0[3];
 };
 
-class CSGSoundProxy : public CHBClient {
+class CSGSoundProxy : public CHBProxyBase {
 public:
     CSGSoundProxy();
     virtual ~CSGSoundProxy();
@@ -157,7 +157,7 @@ public:
     int m_0;
 };
 
-class CSPHMapViewerProxy : public CHBClient {
+class CSPHMapViewerProxy : public CHBProxyBase {
 public:
     CSPHMapViewerProxy();
     virtual ~CSPHMapViewerProxy();
@@ -181,7 +181,7 @@ public:
     InfoList m_infoList;
 };
 
-class CSPHNavDiagInfoProxy : public CHBClient {
+class CSPHNavDiagInfoProxy : public CHBProxyBase {
 public:
     CSPHNavDiagInfoProxy();
     virtual ~CSPHNavDiagInfoProxy();
@@ -190,7 +190,7 @@ public:
     CChannelList m_channelList;
 };
 
-class CSPHTmcProxy : public CHBClient {
+class CSPHTmcProxy : public CHBProxyBase {
 public:
     CSPHTmcProxy();
     virtual ~CSPHTmcProxy();

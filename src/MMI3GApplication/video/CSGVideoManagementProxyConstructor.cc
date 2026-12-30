@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CSGVideoManagementProxyC1Eii=0x0847e44c _ZTV23CSGVideoManagementProxy=0x0951e3e0 _ZN15CVideoListStateC1Ev=0x084298c4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CSGVideoManagementProxyC1EPKcRK10CHBChannel=0x0847e44c _ZTV23CSGVideoManagementProxy=0x0951e3e0 _ZN15CVideoListStateC1Ev=0x084298c4 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0847e314");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0847e314");
 
 struct CVideoListState {
     CVideoListState();
@@ -20,9 +11,9 @@ struct CVideoListState {
     int m_0[4];
 };
 
-class CSGVideoManagementProxy : public CHBClient {
+class CSGVideoManagementProxy : public CHBProxyBase {
 public:
-    CSGVideoManagementProxy(int a, int b);
+    CSGVideoManagementProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGVideoManagementProxy();
 
 private:
@@ -32,14 +23,14 @@ private:
     int m_requests[17];
 };
 
-CSGVideoManagementProxy::CSGVideoManagementProxy(int a, int b)
-    : CHBClient(a, b, 31, attributeInfo(), m_versions, m_requests)
+CSGVideoManagementProxy::CSGVideoManagementProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 31, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGVideoManagementProxy *createCSGVideoManagementProxy(int a, int b) __asm__("FUN_0847e4ac");
+CSGVideoManagementProxy *createCSGVideoManagementProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0847e4ac");
 
-CSGVideoManagementProxy *createCSGVideoManagementProxy(int a, int b)
+CSGVideoManagementProxy *createCSGVideoManagementProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGVideoManagementProxy(a, b);
+    return new CSGVideoManagementProxy(key, channel);
 }

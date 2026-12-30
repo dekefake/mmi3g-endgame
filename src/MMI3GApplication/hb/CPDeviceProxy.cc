@@ -1,7 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN13CPDeviceProxyC1Eii=0x08732740 _ZTV13CPDeviceProxy=0x095d9b2c _ZN12DeviceFieldAC1Ev=0x08736698 _ZN12DeviceFieldBC1Ev=0x08736778 _ZN12DeviceFieldCC1Ev=0x087367f4 _ZN12DeviceFieldDC1Ev=0x08736b54 _ZN12DeviceFieldEC1Ev=0x08736870 _ZN12DeviceFieldFC1Ev=0x08736958 _ZN12DeviceFieldGC1Ev=0x08732240 _ZN12DeviceFieldHC1Ev=0x08732330 _ZN12DeviceFieldIC1Ev=0x087370b8 _ZN12DeviceFieldJC1Ev=0x08736aec _ZN11CHBPairListC1Ev=0x080642b0 _ZN12DeviceFieldKC1Ev=0x087323d0 _ZN12DeviceFieldLC1Ev=0x087323f0 _ZN12DeviceFieldMC1Ev=0x08732700 _ZN12DeviceFieldNC1Ev=0x08732720 _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CPDeviceProxyC1EPKcRK10CHBChannel=0x08732740 _ZTV13CPDeviceProxy=0x095d9b2c _ZN12DeviceFieldAC1Ev=0x08736698 _ZN12DeviceFieldBC1Ev=0x08736778 _ZN12DeviceFieldCC1Ev=0x087367f4 _ZN12DeviceFieldDC1Ev=0x08736b54 _ZN12DeviceFieldEC1Ev=0x08736870 _ZN12DeviceFieldFC1Ev=0x08736958 _ZN12DeviceFieldGC1Ev=0x08732240 _ZN12DeviceFieldHC1Ev=0x08732330 _ZN12DeviceFieldIC1Ev=0x087370b8 _ZN12DeviceFieldJC1Ev=0x08736aec _ZN11CHBPairListC1Ev=0x080642b0 _ZN12DeviceFieldKC1Ev=0x087323d0 _ZN12DeviceFieldLC1Ev=0x087323f0 _ZN12DeviceFieldMC1Ev=0x08732700 _ZN12DeviceFieldNC1Ev=0x08732720 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
 class DeviceFieldA {
 public:
@@ -123,22 +123,13 @@ private:
     int m_0[8];
 };
 
-class CHBClient {
+class CPDeviceProxy : public CHBProxyBase {
 public:
-    CHBClient(int address, int context, int count, const void *names, int *first, int *second);
+    CPDeviceProxy(const char *key, const CHBChannel &channel);
     virtual void v0();
 
 private:
-    int m_4[24];
-};
-
-class CPDeviceProxy : public CHBClient {
-public:
-    CPDeviceProxy(int address, int context);
-    virtual void v0();
-
-private:
-    static const void *names() __asm__("FUN_08732160");
+    static const CHBProxyInfo *names() __asm__("FUN_08732160");
 
     DeviceFieldA m_100;
     DeviceFieldB m_120;
@@ -165,13 +156,13 @@ private:
     CHBPairList m_744;
 };
 
-CPDeviceProxy::CPDeviceProxy(int address, int context)
-    : CHBClient(address, context, 67, names(), &m_420, &m_504)
+CPDeviceProxy::CPDeviceProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 67, names(), &m_420, &m_504)
 {
 }
 
-CPDeviceProxy *createCPDeviceProxy(int address, int context) __asm__("FUN_087328a8");
-CPDeviceProxy *createCPDeviceProxy(int address, int context)
+CPDeviceProxy *createCPDeviceProxy(const char *key, const CHBChannel &channel) __asm__("FUN_087328a8");
+CPDeviceProxy *createCPDeviceProxy(const char *key, const CHBChannel &channel)
 {
-    return new CPDeviceProxy(address, context);
+    return new CPDeviceProxy(key, channel);
 }

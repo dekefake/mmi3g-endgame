@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPSwdlDevCtrlProxyC1Eii=0x086c3604 _ZTV19CSPSwdlDevCtrlProxy=0x095c6cec _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN10CHBIntListC1Ev=0x08073e7c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CSPSwdlDevCtrlProxyC1EPKcRK10CHBChannel=0x086c3604 _ZTV19CSPSwdlDevCtrlProxy=0x095c6cec _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN10CHBIntListC1Ev=0x08073e7c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_086c33cc");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_086c33cc");
 
 struct CHBStringList {
     CHBStringList();
@@ -33,9 +23,9 @@ struct CHBIntList {
     int m_0[4];
 };
 
-class CSPSwdlDevCtrlProxy : public CHBClient {
+class CSPSwdlDevCtrlProxy : public CHBProxyBase {
 public:
-    CSPSwdlDevCtrlProxy(int a, int b);
+    CSPSwdlDevCtrlProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPSwdlDevCtrlProxy();
 
 private:
@@ -59,14 +49,14 @@ private:
     CHBIntList m_416;
 };
 
-CSPSwdlDevCtrlProxy::CSPSwdlDevCtrlProxy(int a, int b)
-    : CHBClient(a, b, 45, attributeInfo(), m_versions, m_requests)
+CSPSwdlDevCtrlProxy::CSPSwdlDevCtrlProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 45, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPSwdlDevCtrlProxy *createCSPSwdlDevCtrlProxy(int a, int b) __asm__("FUN_086c36d4");
+CSPSwdlDevCtrlProxy *createCSPSwdlDevCtrlProxy(const char *key, const CHBChannel &channel) __asm__("FUN_086c36d4");
 
-CSPSwdlDevCtrlProxy *createCSPSwdlDevCtrlProxy(int a, int b)
+CSPSwdlDevCtrlProxy *createCSPSwdlDevCtrlProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPSwdlDevCtrlProxy(a, b);
+    return new CSPSwdlDevCtrlProxy(key, channel);
 }

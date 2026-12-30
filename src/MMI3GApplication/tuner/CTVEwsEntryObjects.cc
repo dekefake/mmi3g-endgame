@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11Attribute48C1Ev=0x0907c4da _ZN9CHBStringD1Ev=0x08077774 _ZN6K0db8ED2Ev=0x0907ca08 _ZN15CTVTunedProgramD1Ev=0x0907cb74 _ZN9CHBStringD2Ev=0x08077774 _ZN10CTVProgramD1Ev=0x0907cee8 _ZN11CTVEpgEntryD1Ev=0x0907d050 _ZN16CTVProgramDetailD1Ev=0x0907d258 _ZN12CTVEpgDetailD1Ev=0x0907d3cc _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN11CTVEwsEntryD1Ev=0x0907d524 _ZN15CTVEwsEntryDataC1Ev=0x0907c680 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN11CTVEwsEntryC1Ev=0x0907d53c _ZN7XMLNodeC1Ev=0x0907d6c0 _ZN7XMLNodeD1Ev=0x0907e804 _ZN19XMLParserBase64ToolD1Ev=0x0907f4c4 */
+
+#include "CHBString.h"
 
 class Attribute48 {
 public:
@@ -13,13 +15,6 @@ class CGTmcEventCodeList {
 public:
     CGTmcEventCodeList();
     ~CGTmcEventCodeList();
-
-    int m_0;
-};
-
-class CHBString {
-public:
-    ~CHBString();
 
     int m_0;
 };

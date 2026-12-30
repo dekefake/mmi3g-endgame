@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN7CIdListC1Ei=0x080728b0 _ZN17CSmsTraceCBServer17onSettingsChangedEPK12SSmsSettings=0x0895f3c4 _ZN28NADSmsPresentationController8instanceEv=0x0895f7d8 _Z10smsReadPdui=0x089605f4 _Z14smsSetValidityi=0x08960660 _Z17smsRequestPduListv=0x089606dc _ZN13CSmsTimeStampaSERKS_=0x08962b18 _ZN14CSmsJobQueueS211addStoreJobEiRK10CSmsObjecti=0x08967aa4 _ZN14CSmsJobQueueS212addDeleteJobEiRK7CIdListi=0x08967e80 _ZN14CSmsJobQueueS210addReadJobEii=0x08967f0c _ZN19CSmsNumberResolverH22onResolveNumberBlockedEi=0x0896a170 _ZN14CSmsJobRunnerH7executeEv=0x0896c7bc _ZN11CSmsTextJobC1EiP18CSmsDeviceListenerRK9CHBString=0x0896cf00 _ZN11CSmsReadJobC1EiP18CSmsDeviceListeneri=0x0896d14c _ZN11CSmsReadJob8responseERK13CSmsJobResult=0x0896d228 _ZN13CSmsDeleteJob8responseERK13CSmsJobResult=0x0896d860 _ZN12CSmsStoreJob8responseERK13CSmsJobResult=0x0896db5c _ZN18CSmsStatusReportPd8getFlagsEPh=0x08f798c8 _ZN18CSmsStatusReportPd8setStateEPKh=0x08f7992e _ZN11CSmsTextPdu9setCodingEPKv=0x08f7b6b0 _ZNK11CSmsAddress19encodeServiceCentreEjPh=0x08f7d38c _ZNK11CSmsAddress6encodeEjPh=0x08f7d420 _ZTV11CSmsTextJob=0x096ef394 _ZTV11CSmsReadJob=0x096ef44c _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN11CIdListBaseC2Ei=0x0808489c _ZN28NADSmsPresentationControllerC1Ev=0x0895f1fc _ZN12CSmsStoreJobC1EiP18CSmsDeviceListenerRK10CSmsObjectRKi=0x0896da84 _ZN13CSmsDeleteJobC1EiP18CSmsDeviceListenerRK7CIdListRKi=0x0896d574 _ZN15CPhoneNumberLstC1Ev=0x0896a150 _ZN15CPhoneNumberLstD1Ev=0x08887738 _ZN7CSmsJobC2EiiiiP18CSmsDeviceListener=0x0896e960 _ZN10CSmsObjectC1Ev=0x08962030 */
 #pragma interface
+
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -19,12 +21,6 @@ public:
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
     void warning(const char *fmt, ...) __asm__("FUN_08079d18");
     void error(const char *fmt, ...) __asm__("FUN_08079c54");
-};
-
-class CHBString {
-    char *m_data;
-public:
-    CHBString(const CHBString &other);
 };
 
 class CIdListBase {

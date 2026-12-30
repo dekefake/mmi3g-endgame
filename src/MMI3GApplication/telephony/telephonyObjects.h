@@ -2,7 +2,7 @@
 #define TELEPHONYOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 
 class CSGTelephonyNotificationListener {
 public:

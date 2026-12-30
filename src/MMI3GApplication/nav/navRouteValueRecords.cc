@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CPart3d6d0C1ERKS_=0x0813d6d0 _ZN9CNavRouteC1ERKS_=0x0833ee94 _ZN17CNavIntersectionsC1ERKS_=0x08100a54 _ZN12SNavElement2C1ERKS_=0x0813d71c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN16CGNavMetaDataMapC1ERKS_=0x08158914 _ZN13CNavSegmentIdC1ERKS_=0x083397d6 _ZN19SNavRouteMemoryCopyC1ERKS_=0x0817db40 */
+
+#include "CHBString.h"
 
 struct CHBByteBuffer {
     CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
@@ -42,13 +44,6 @@ struct CNavValueList {
     CNavValueList &operator=(const CNavValueList &other) __asm__("FUN_08101974");
 
     int m_data[20];
-};
-
-struct CHBString {
-    CHBString(const CHBString &other);
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    int m_data;
 };
 
 struct CGNavMetaDataMap {

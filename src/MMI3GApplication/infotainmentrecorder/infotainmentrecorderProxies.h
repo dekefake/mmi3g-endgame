@@ -2,9 +2,9 @@
 #define INFOTAINMENTRECORDERPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
-class CSPHDisplayMgmtInternalCtrlProxy : public CHBClient {
+class CSPHDisplayMgmtInternalCtrlProxy : public CHBProxyBase {
 public:
     CSPHDisplayMgmtInternalCtrlProxy();
     virtual ~CSPHDisplayMgmtInternalCtrlProxy();

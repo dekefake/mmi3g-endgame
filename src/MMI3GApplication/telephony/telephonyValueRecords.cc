@@ -1,10 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    int m_data;
-};
+#include "CHBString.h"
 
 struct CFieldL {
     CFieldL &operator=(const CFieldL &other) __asm__("FUN_08733318");

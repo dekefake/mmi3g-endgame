@@ -1,16 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9G08397b48C1ERKS_=0x08078b38 _ZN9G08397bb4C1ERKS_=0x08f66c0c _ZN9G083a543cC1ERKS_=0x08f66bb8 _ZN9G083a8b2cC1ERKS_=0x08078b38 _ZN9G083a8bbcC1ERKS_=0x08078b38 _ZN9G083a8c94C1ERKS_=0x08078b38 _ZN9G083a8cb8C1ERKS_=0x08078b38 _ZN9G083a8cdcC1ERKS_=0x08078b38 _ZN9G083ad428C1ERKS_=0x08f66750 _ZN9G083ad44cC1ERKS_=0x08f66b20 _ZN9G083ad474C1ERKS_=0x08f6f5f4 _ZN9G083ad49cC1ERKS_=0x08f66750 _ZN9G083ad4c0C1ERKS_=0x08f668c4 _ZN9G083ad4e8C1ERKS_=0x08f668c4 _ZN9G083ad50cC1ERKS_=0x08c7aa38 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9G08397bb4C1ERKS_=0x08f66c0c _ZN9G083a543cC1ERKS_=0x08f66bb8 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9G083ad428C1ERKS_=0x08f66750 _ZN9G083ad44cC1ERKS_=0x08f66b20 _ZN9G083ad474C1ERKS_=0x08f6f5f4 _ZN9G083ad49cC1ERKS_=0x08f66750 _ZN9G083ad4c0C1ERKS_=0x08f668c4 _ZN9G083ad4e8C1ERKS_=0x08f668c4 _ZN9G083ad50cC1ERKS_=0x08c7aa38 */
 
-struct G08397b48 {
-    G08397b48(const G08397b48 &o);
-    int m_d;
-};
+#include "CHBString.h"
 
-G08397b48 get08397b48(char *p) __asm__("FUN_08397b48");
+CHBString get08397b48(char *p) __asm__("FUN_08397b48");
 
-G08397b48 get08397b48(char *p)
+CHBString get08397b48(char *p)
 {
-    return *(const G08397b48 *)(p + 0);
+    return *(const CHBString *)(p + 0);
 }
 
 struct G08397bb4 {
@@ -37,64 +34,39 @@ G083a543c get083a543c(char *p)
     return *(const G083a543c *)(p + 0);
 }
 
-struct G083a8b2c {
-    G083a8b2c(const G083a8b2c &o);
-    int m_d;
-};
+CHBString get083a8b2c(char *p) __asm__("FUN_083a8b2c");
 
-G083a8b2c get083a8b2c(char *p) __asm__("FUN_083a8b2c");
-
-G083a8b2c get083a8b2c(char *p)
+CHBString get083a8b2c(char *p)
 {
-    return *(const G083a8b2c *)(p + 0);
+    return *(const CHBString *)(p + 0);
 }
 
-struct G083a8bbc {
-    G083a8bbc(const G083a8bbc &o);
-    int m_d;
-};
+CHBString get083a8bbc(char *p) __asm__("FUN_083a8bbc");
 
-G083a8bbc get083a8bbc(char *p) __asm__("FUN_083a8bbc");
-
-G083a8bbc get083a8bbc(char *p)
+CHBString get083a8bbc(char *p)
 {
-    return *(const G083a8bbc *)(p + 0);
+    return *(const CHBString *)(p + 0);
 }
 
-struct G083a8c94 {
-    G083a8c94(const G083a8c94 &o);
-    int m_d;
-};
+CHBString get083a8c94(char *p) __asm__("FUN_083a8c94");
 
-G083a8c94 get083a8c94(char *p) __asm__("FUN_083a8c94");
-
-G083a8c94 get083a8c94(char *p)
+CHBString get083a8c94(char *p)
 {
-    return *(const G083a8c94 *)(p + 0);
+    return *(const CHBString *)(p + 0);
 }
 
-struct G083a8cb8 {
-    G083a8cb8(const G083a8cb8 &o);
-    int m_d;
-};
+CHBString get083a8cb8(char *p) __asm__("FUN_083a8cb8");
 
-G083a8cb8 get083a8cb8(char *p) __asm__("FUN_083a8cb8");
-
-G083a8cb8 get083a8cb8(char *p)
+CHBString get083a8cb8(char *p)
 {
-    return *(const G083a8cb8 *)(p + 0);
+    return *(const CHBString *)(p + 0);
 }
 
-struct G083a8cdc {
-    G083a8cdc(const G083a8cdc &o);
-    int m_d;
-};
+CHBString get083a8cdc(char *p) __asm__("FUN_083a8cdc");
 
-G083a8cdc get083a8cdc(char *p) __asm__("FUN_083a8cdc");
-
-G083a8cdc get083a8cdc(char *p)
+CHBString get083a8cdc(char *p)
 {
-    return *(const G083a8cdc *)(p + 0);
+    return *(const CHBString *)(p + 0);
 }
 
 struct G083ad428 {

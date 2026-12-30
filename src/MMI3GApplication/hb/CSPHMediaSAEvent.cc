@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CSPHMediaSAEventnwEj=0x0807e738 _ZN16CSPHMediaSAEventC1Eisiiii=0x08700b78 */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 int lockStatus(char *lock) __asm__("FUN_086fb6d4");
@@ -44,10 +45,6 @@ extern const char videoFormatUpdate[] __asm__("s_099af9dc");
 extern const char parentalMLUpdate[] __asm__("s_099afa14");
 extern const char syncedFilesSinceActivationUpdate[] __asm__("s_099afa48");
 extern const char unknownEvent[] __asm__("s_099afa8c");
-
-struct CHBString {
-    char *m_text;
-};
 
 struct ActiveMedia {
     int m_0[3];

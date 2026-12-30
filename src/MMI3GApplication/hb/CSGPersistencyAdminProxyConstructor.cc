@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN24CSGPersistencyAdminProxyC1Eii=0x09030758 _ZTV24CSGPersistencyAdminProxy=0x0997d018 _ZN31CSGPersistencyAdminResponseDataC1Ev=0x08084d46 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN24CSGPersistencyAdminProxyC1EPKcRK10CHBChannel=0x09030758 _ZTV24CSGPersistencyAdminProxy=0x0997d018 _ZN31CSGPersistencyAdminResponseDataC1Ev=0x08084d46 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_090306fc");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_090306fc");
 
 struct CSGPersistencyAdminResponseData {
     CSGPersistencyAdminResponseData();
@@ -27,9 +17,9 @@ struct CHBMemoryStream {
     int m_0[8];
 };
 
-class CSGPersistencyAdminProxy : public CHBClient {
+class CSGPersistencyAdminProxy : public CHBProxyBase {
 public:
-    CSGPersistencyAdminProxy(int a, int b);
+    CSGPersistencyAdminProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGPersistencyAdminProxy();
 
 private:
@@ -42,14 +32,14 @@ private:
     CHBMemoryStream m_172;
 };
 
-CSGPersistencyAdminProxy::CSGPersistencyAdminProxy(int a, int b)
-    : CHBClient(a, b, 23, attributeInfo(), m_versions, m_requests)
+CSGPersistencyAdminProxy::CSGPersistencyAdminProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 23, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGPersistencyAdminProxy *createCSGPersistencyAdminProxy(int a, int b) __asm__("FUN_090307d8");
+CSGPersistencyAdminProxy *createCSGPersistencyAdminProxy(const char *key, const CHBChannel &channel) __asm__("FUN_090307d8");
 
-CSGPersistencyAdminProxy *createCSGPersistencyAdminProxy(int a, int b)
+CSGPersistencyAdminProxy *createCSGPersistencyAdminProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGPersistencyAdminProxy(a, b);
+    return new CSGPersistencyAdminProxy(key, channel);
 }

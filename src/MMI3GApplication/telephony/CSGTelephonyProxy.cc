@@ -1,17 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 memcpy=0x08049910 */
 #include "CHBProxy.h"
+#include "CHBString.h"
 
 extern CHBProxyRequestMap requestMap __asm__("d_09cdc7f4");
 
 struct CTelephonyAttribute19 {
     CTelephonyAttribute19 &operator=(const CTelephonyAttribute19 &v) __asm__("FUN_08086194");
     char m_0[16];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 struct CTelephonyAttribute10 {

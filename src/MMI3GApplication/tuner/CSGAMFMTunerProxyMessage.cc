@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 memcpy=0x08049910 */
 
 #include "CHBProxy.h"
+#include "CHBString.h"
 
 class CAMFMTunerStation {
 public:
@@ -17,14 +18,6 @@ public:
 
 private:
     char m_0[60];
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    char m_0[4];
 };
 
 class CAMFMTunerInfoList {

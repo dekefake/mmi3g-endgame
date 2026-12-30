@@ -3,25 +3,25 @@
 
 #pragma interface
 #include "../object/CChannelList.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBMOSTServiceBrokerAttribute3.h"
 #include "../object/CHBMOSTServiceBrokerAttribute7.h"
 #include "../object/CHBMOSTServiceBrokerAttribute8.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMostAddressSet.h"
 #include "CHBMemoryStream.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CRegistryChange.h"
 #include "CInterfaceVersion.h"
 
-class CHBMOSTControlProxy : public CHBClient {
+class CHBMOSTControlProxy : public CHBProxyBase {
 public:
     CHBMOSTControlProxy();
     virtual ~CHBMOSTControlProxy();
 };
 
-class CHBMOSTServiceBrokerProxy : public CHBClient {
+class CHBMOSTServiceBrokerProxy : public CHBProxyBase {
 public:
     CHBMOSTServiceBrokerProxy();
     virtual ~CHBMOSTServiceBrokerProxy();
@@ -55,7 +55,7 @@ public:
     int m_0[9];
 };
 
-class CPBrowseProxy : public CHBClient {
+class CPBrowseProxy : public CHBProxyBase {
 public:
     CPBrowseProxy();
     virtual ~CPBrowseProxy();
@@ -85,13 +85,13 @@ public:
     CHBString m_string6;
 };
 
-class CSGSpeechIOProxy : public CHBClient {
+class CSGSpeechIOProxy : public CHBProxyBase {
 public:
     CSGSpeechIOProxy();
     virtual ~CSGSpeechIOProxy();
 };
 
-class CSGSpeechHMIDeviceProxy : public CHBClient {
+class CSGSpeechHMIDeviceProxy : public CHBProxyBase {
 public:
     CSGSpeechHMIDeviceProxy();
     virtual ~CSGSpeechHMIDeviceProxy();
@@ -100,7 +100,7 @@ public:
     CHBString m_string;
 };
 
-class CtemicscpSACProxy : public CHBClient {
+class CtemicscpSACProxy : public CHBProxyBase {
 public:
     CtemicscpSACProxy();
     virtual ~CtemicscpSACProxy();
@@ -110,7 +110,7 @@ public:
     CHBString m_string2;
 };
 
-class CHBSyncRoutingProxy : public CHBClient {
+class CHBSyncRoutingProxy : public CHBProxyBase {
 public:
     CHBSyncRoutingProxy();
     virtual ~CHBSyncRoutingProxy();
@@ -125,7 +125,7 @@ public:
     CHBMemoryStream m_mostPayload3;
 };
 
-class CSGPersistencyAdminProxy : public CHBClient {
+class CSGPersistencyAdminProxy : public CHBProxyBase {
 public:
     CSGPersistencyAdminProxy();
     virtual ~CSGPersistencyAdminProxy();
@@ -137,7 +137,7 @@ public:
     CHBMemoryStream m_mostPayload;
 };
 
-class CSGBluetoothVariantCodingProviderProxy : public CHBClient {
+class CSGBluetoothVariantCodingProviderProxy : public CHBProxyBase {
 public:
     CSGBluetoothVariantCodingProviderProxy();
     virtual ~CSGBluetoothVariantCodingProviderProxy();
@@ -146,7 +146,7 @@ public:
     CHBString m_string;
 };
 
-class CtemicbluetoothdiagnoseserviceProxy : public CHBClient {
+class CtemicbluetoothdiagnoseserviceProxy : public CHBProxyBase {
 public:
     CtemicbluetoothdiagnoseserviceProxy();
     virtual ~CtemicbluetoothdiagnoseserviceProxy();

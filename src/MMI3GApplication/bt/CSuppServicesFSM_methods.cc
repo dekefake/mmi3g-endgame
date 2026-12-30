@@ -4,6 +4,7 @@
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBString.h"
 
 class CSuppServicesFSMEventListener {
 public:
@@ -119,13 +120,6 @@ public:
     char m_data0[28];
 };
 
-class CHBString {
-public:
-    ~CHBString();
-
-    char m_data0[20];
-};
-
 class CCallListFSM : public CHBTimerListener, public CCallListFSMSecondaryBase {
 public:
     virtual ~CCallListFSM();
@@ -166,6 +160,7 @@ public:
     CHBTimer m_172;
     int m_188;
     CHBString m_192;
+    int m_196[4];
     StorageList m_212;
 };
 

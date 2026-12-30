@@ -1,16 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CPersistencyClientEntryD0Ev=0x08520d7c _ZTV23CPersistencyClientEntry=0x0954d250 _ZN9CHBStringD1Ev=0x08077774 _ZN16CPersistencyListD1Ev=0x0805f374 _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBString {
-public:
-    ~CHBString();
-
-    const char *c_str() const { return m_data + 17; }
-
-private:
-    const char *m_data;
-};
+#include "CHBString.h"
 
 class CPersistencyList {
 public:

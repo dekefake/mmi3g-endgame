@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CGTmcEventCodeList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CHBWorkerThread.h"
 
 class CReadThread : public CHBWorkerThread {

@@ -1,16 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV23CPersistencyClientEntry=0x0954d250 _ZN9CHBStringD1Ev=0x08077774 _ZN15CHBRecordColumnD1Ev=0x0805f374 _ZN23CPersistencyClientEntryD1Ev=0x08520df4 _ZdlPv=0x0807e414 */
 #pragma interface
 
-class CHBString
-{
-public:
-    ~CHBString();
-
-    const char *text() const { return m_data + 17; }
-
-    char *m_data;
-};
+#include "CHBString.h"
 
 class CHBRecordColumn
 {
@@ -39,7 +31,7 @@ public:
 CPersistencyClientEntry::~CPersistencyClientEntry()
 {
     if (m_isOpen)
-        closePersistencyFile(m_name.text());
+        closePersistencyFile(m_name.c_str());
     clearGeneralData();
     clearProfileData();
 }

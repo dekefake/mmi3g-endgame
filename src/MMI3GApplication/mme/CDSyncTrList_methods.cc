@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CDmsTxBaseC2Ei=0x0879371c _ZN10CHBString2D1Ev=0x08077774 _ZN11CMmeInitObjC1Ev=0x087d1950 _ZN11CMmeMemberAD1Ev=0x087ccf2c _ZN12CDSyncTrListC1Ei=0x087cbd6c _ZN14SDmsClientViewC1Ev=0x087d1e18 _ZN15CDSyncListPairsC1Ev=0x087cbe00 _ZN17CMMEDSyncAutoplayC1EiP5Lists=0x087d1358 _ZN18CPlaylistEntryListC1Ev=0x08774414 _ZN21CMMEDSyncAutoplayDataC1EP17CMMEDSyncAutoplayi=0x087d00fc _ZN33CSPHMedialistNotificationListenerC2Ev=0x0918de14 _ZN5SDataC1Ev=0x087d1f10 _ZTV12CDSyncTrList=0x09625854 _ZTV17CMMEDSyncAutoplay=0x096272dc memcpy=0x08049910 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CDmsTxBaseC2Ei=0x0879371c _ZN9CHBStringD1Ev=0x08077774 _ZN11CMmeInitObjC1Ev=0x087d1950 _ZN11CMmeMemberAD1Ev=0x087ccf2c _ZN12CDSyncTrListC1Ei=0x087cbd6c _ZN14SDmsClientViewC1Ev=0x087d1e18 _ZN15CDSyncListPairsC1Ev=0x087cbe00 _ZN17CMMEDSyncAutoplayC1EiP5Lists=0x087d1358 _ZN18CPlaylistEntryListC1Ev=0x08774414 _ZN21CMMEDSyncAutoplayDataC1EP17CMMEDSyncAutoplayi=0x087d00fc _ZN33CSPHMedialistNotificationListenerC2Ev=0x0918de14 _ZN5SDataC1Ev=0x087d1f10 _ZTV12CDSyncTrList=0x09625854 _ZTV17CMMEDSyncAutoplay=0x096272dc memcpy=0x08049910 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CMMEDSyncAutoplay;
 class Lists;
@@ -40,29 +42,22 @@ public:
     CPlaylistEntryList m_40;
 };
 
-class CHBString2 {
-public:
-    ~CHBString2();
-
-    char m_data0[4];
-};
-
 class CMmeMemberA {
 public:
     ~CMmeMemberA();
 
     char m_unused0[8];
-    CHBString2 m_8;
+    CHBString m_8;
     char m_unused12[4];
-    CHBString2 m_16;
+    CHBString m_16;
     char m_unused20[16];
-    CHBString2 m_36;
-    CHBString2 m_40;
-    CHBString2 m_44;
-    CHBString2 m_48;
-    CHBString2 m_52;
-    CHBString2 m_56;
-    CHBString2 m_60;
+    CHBString m_36;
+    CHBString m_40;
+    CHBString m_44;
+    CHBString m_48;
+    CHBString m_52;
+    CHBString m_56;
+    CHBString m_60;
 };
 
 class CDmsTxBase2 {
@@ -73,13 +68,6 @@ public:
     char m_unused0[20];
     int m_20;
     int m_24;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_data[4];
 };
 
 class CPDSyncMetaInfoTr {

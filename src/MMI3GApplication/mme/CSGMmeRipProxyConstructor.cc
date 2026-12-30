@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN14CSGMmeRipProxyC1Eii=0x0845c3f4 _ZTV14CSGMmeRipProxy=0x0951c898 _ZN12Attribute152C1Ev=0x0845c39c _ZN12Attribute192C1Ev=0x0845c3b4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN14CSGMmeRipProxyC1EPKcRK10CHBChannel=0x0845c3f4 _ZTV14CSGMmeRipProxy=0x0951c898 _ZN12Attribute152C1Ev=0x0845c39c _ZN12Attribute192C1Ev=0x0845c3b4 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0845c340");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0845c340");
 
 struct Attribute152 {
     Attribute152();
@@ -26,9 +17,9 @@ struct Attribute192 {
     int m_0[2];
 };
 
-class CSGMmeRipProxy : public CHBClient {
+class CSGMmeRipProxy : public CHBProxyBase {
 public:
-    CSGMmeRipProxy(int a, int b);
+    CSGMmeRipProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGMmeRipProxy();
 
 private:
@@ -39,14 +30,14 @@ private:
     int m_requests[24];
 };
 
-CSGMmeRipProxy::CSGMmeRipProxy(int a, int b)
-    : CHBClient(a, b, 30, attributeInfo(), m_versions, m_requests)
+CSGMmeRipProxy::CSGMmeRipProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 30, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGMmeRipProxy *createCSGMmeRipProxy(int a, int b) __asm__("FUN_0845c46c");
+CSGMmeRipProxy *createCSGMmeRipProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0845c46c");
 
-CSGMmeRipProxy *createCSGMmeRipProxy(int a, int b)
+CSGMmeRipProxy *createCSGMmeRipProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGMmeRipProxy(a, b);
+    return new CSGMmeRipProxy(key, channel);
 }

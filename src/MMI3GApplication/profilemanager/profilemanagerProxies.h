@@ -2,7 +2,7 @@
 #define PROFILEMANAGERPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 
 class CProfileSizeList {
 public:
@@ -12,7 +12,7 @@ public:
     int m_0;
 };
 
-class CSPProfMgrBTHSProxy : public CHBClient {
+class CSPProfMgrBTHSProxy : public CHBProxyBase {
 public:
     CSPProfMgrBTHSProxy();
     virtual ~CSPProfMgrBTHSProxy();
@@ -21,7 +21,7 @@ public:
     CProfileSizeList m_profileSizeList;
 };
 
-class CSPProfMgrEngineeringProxy : public CHBClient {
+class CSPProfMgrEngineeringProxy : public CHBProxyBase {
 public:
     CSPProfMgrEngineeringProxy();
     virtual ~CSPProfMgrEngineeringProxy();

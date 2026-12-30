@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN18CSGDeviceDataProxyC1Eii=0x084cf08c _ZTV18CSGDeviceDataProxy=0x0953c83c _ZN11StorageListC1Ev=0x084be93c _ZN7CHBListIiEC1Ev=0x08099b5c _ZN12Attribute216C1Ev=0x084beb80 _ZN12Attribute232C1Ev=0x084bec3c _ZN12Attribute248C1Ev=0x084cee98 _ZN12Attribute264C1Ev=0x084ceeb0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN18CSGDeviceDataProxyC1EPKcRK10CHBChannel=0x084cf08c _ZTV18CSGDeviceDataProxy=0x0953c83c _ZN11StorageListC1Ev=0x084be93c _ZN7CHBListIiEC1Ev=0x08099b5c _ZN12Attribute216C1Ev=0x084beb80 _ZN12Attribute232C1Ev=0x084bec3c _ZN12Attribute248C1Ev=0x084cee98 _ZN12Attribute264C1Ev=0x084ceeb0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_084cee3c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_084cee3c");
 
 template <class T>
 class CHBList {
@@ -53,9 +44,9 @@ struct Attribute264 {
     int m_0[4];
 };
 
-class CSGDeviceDataProxy : public CHBClient {
+class CSGDeviceDataProxy : public CHBProxyBase {
 public:
-    CSGDeviceDataProxy(int a, int b);
+    CSGDeviceDataProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGDeviceDataProxy();
 
 private:
@@ -73,14 +64,14 @@ private:
     int m_312[5];
 };
 
-CSGDeviceDataProxy::CSGDeviceDataProxy(int a, int b)
-    : CHBClient(a, b, 27, attributeInfo(), m_versions, m_requests)
+CSGDeviceDataProxy::CSGDeviceDataProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 27, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGDeviceDataProxy *createCSGDeviceDataProxy(int a, int b) __asm__("FUN_084cf158");
+CSGDeviceDataProxy *createCSGDeviceDataProxy(const char *key, const CHBChannel &channel) __asm__("FUN_084cf158");
 
-CSGDeviceDataProxy *createCSGDeviceDataProxy(int a, int b)
+CSGDeviceDataProxy *createCSGDeviceDataProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGDeviceDataProxy(a, b);
+    return new CSGDeviceDataProxy(key, channel);
 }

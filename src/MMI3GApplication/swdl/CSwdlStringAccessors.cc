@@ -1,15 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBString.h"
 
 class CSwdlDevice;
 class CSwdlString;
-
-class CHBString {
-public:
-    CHBString &operator=(const CSwdlString &other) __asm__("FUN_080641d0");
-    CHBString &append(const CSwdlString &s) __asm__("FUN_0806a1f4");
-
-    int m_0;
-};
 
 class CSwdlDeviceVectorData {
 public:

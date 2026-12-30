@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CUnifyResultC1Eiii=0x08e5dce0 _ZN16CFeatureSequenceC1Ev=0x08e5c2f8 _ZN16CGrammarFeaturesC1EP5SData=0x08e5c3b0 _ZN16CSetElementsBaseC2Ev=0x08e5c11c _ZN18CFeatureRefObject2C2Ev=0x08e5e030 _ZN22CFeatureRefSetElementsC1Ev=0x08e5c2c8 _ZN6SData4C2Ev=0x08e5c140 _ZN6SData5C1Ev=0x08e5c2c8 _ZN6SData6C1Ei=0x08e5e11c _ZN6ch_mapC2Ei=0x08c7ba44 _ZN8CFufNodeC2Ev=0x08e5c0e4 _ZN8CGrammarC1Ev=0x08e5e14c _ZTV16CFeatureSequence=0x0986d5fc _ZTV16CGrammarFeatures=0x0986d6bc _ZTV22CFeatureRefSetElements=0x0986d5e0 _ZTV8CGrammar=0x0986d720 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBInputStream;
 class SData;
@@ -125,11 +127,6 @@ public:
 class SData {
 public:
     int m_0;
-};
-
-class CHBString {
-public:
-    char m_data[4];
 };
 
 class SDTCPParamLoaderData1 {

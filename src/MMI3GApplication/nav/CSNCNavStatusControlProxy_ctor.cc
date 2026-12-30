@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV25CSNCNavStatusControlProxy=0x0940e6d8 _ZN25CSNCNavStatusControlProxyC1Eii=0x081cc634 _ZN16CNavValue81cbdacC1Ev=0x081cbdac _ZN16CNavValue8e3b8acC1Ei=0x08e3b8ac _ZN16CNavValue8e3f498C1Ev=0x08e3f498 _ZN16CNavValue8e38b28C1Ev=0x08e38b28 _ZN16CNavValue81cbe84C1Ev=0x081cbe84 _ZN16CNavValue8e3e8a4C1Ev=0x08e3e8a4 _ZN16CNavValue81cbefeC1Ev=0x081cbefe _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3bfb4C1Ev=0x08e3bfb4 _ZN16CNavValue8defe44C1Ei=0x08defe44 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZTV25CSNCNavStatusControlProxy=0x0940e6d8 _ZN25CSNCNavStatusControlProxyC1EPKcRK10CHBChannel=0x081cc634 _ZN16CNavValue81cbdacC1Ev=0x081cbdac _ZN16CNavValue8e3b8acC1Ei=0x08e3b8ac _ZN16CNavValue8e3f498C1Ev=0x08e3f498 _ZN16CNavValue8e38b28C1Ev=0x08e38b28 _ZN16CNavValue81cbe84C1Ev=0x081cbe84 _ZN16CNavValue8e3e8a4C1Ev=0x08e3e8a4 _ZN16CNavValue81cbefeC1Ev=0x081cbefe _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e3bfb4C1Ev=0x08e3bfb4 _ZN16CNavValue8defe44C1Ei=0x08defe44 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
 #pragma interface
-
-void *operator new(unsigned size) throw();
-
-class CHBProxy {
-public:
-    CHBProxy(int client, int server, int interface, int *requestMap, int *attributeStates, int *requestStates);
-    virtual ~CHBProxy();
-
-private:
-    char m_4[96];
-};
 
 class CNavValue81cbdac {
 public:
@@ -95,11 +85,11 @@ private:
     int m_0[9];
 };
 
-int *requestMap() __asm__("FUN_081cc5d8");
+const CHBProxyInfo *requestMap() __asm__("FUN_081cc5d8");
 
-class CSNCNavStatusControlProxy : public CHBProxy {
+class CSNCNavStatusControlProxy : public CHBProxyBase {
 public:
-    CSNCNavStatusControlProxy(int client, int server);
+    CSNCNavStatusControlProxy(const char *key, const CHBChannel &channel);
     virtual void onMessage();
 
 private:
@@ -128,13 +118,13 @@ private:
     int m_reserved[1];
 };
 
-CSNCNavStatusControlProxy::CSNCNavStatusControlProxy(int client, int server)
-    : CHBProxy(client, server, 31, requestMap(), m_attributeStates, m_requestStates)
+CSNCNavStatusControlProxy::CSNCNavStatusControlProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 31, requestMap(), m_attributeStates, m_requestStates)
 {
 }
 
-CSNCNavStatusControlProxy *createCSNCNavStatusControlProxy(int client, int server) __asm__("FUN_081cc760");
-CSNCNavStatusControlProxy *createCSNCNavStatusControlProxy(int client, int server)
+CSNCNavStatusControlProxy *createCSNCNavStatusControlProxy(const char *key, const CHBChannel &channel) __asm__("FUN_081cc760");
+CSNCNavStatusControlProxy *createCSNCNavStatusControlProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSNCNavStatusControlProxy(client, server);
+    return new CSNCNavStatusControlProxy(key, channel);
 }

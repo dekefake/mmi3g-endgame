@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CImageViewC1EP15CSwdlFlashEvent=0x086eb71c _ZN10CSwdlFlashC1Ev=0x086de010 _ZN12CSWTimerBaseC2Ev=0x086ed1ac _ZN14CSwdlTimerDataC1EP6SData2=0x086ed220 _ZN15CHBWorkerThreadC2Ev=0x08c781e8 _ZN15CSwdlFlashEventC1ERKS_=0x086eb6c4 _ZN18CGSwdlProgressBaseC2Eiii=0x086edbe4 _ZN6SData3C1Ei=0x086ef42c _ZN8CHBTimerC2Ei=0x08094920 _ZN8CSwdlCrcC1Ei=0x08c7cd80 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CSwdlLockC1Ei=0x086eb0e4 _ZTV10CImageView=0x095ced78 _ZTV6SData3=0x095d0030 _ZTV9CSwdlLock=0x095ced2c */
 #pragma interface
+
+#include "CHBString.h"
 
 class SData4;
 class SData5;
@@ -74,14 +76,6 @@ public:
     int m_140;
     int m_144;
     int m_148;
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data0[4];
 };
 
 class CSwdlTimerData {

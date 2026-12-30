@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN3M48C1EiP9CHBStringi=0x085defd0 _ZN6CHBJobC2Ev=0x08c78038 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV3M48=0x09592c2c */
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBJob {
 public:
@@ -8,13 +10,6 @@ public:
     virtual void vf00();
 
     char m_unused4[32];
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-
-    char m_data0[4];
 };
 
 class M48 : public CHBJob {

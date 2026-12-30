@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18CPlaylistEntryListD1Ev=0x08776d68 _ZN19CPMMEZoneFolderCtrlD1Ev=0x087c2f4c _ZN21CPMMEPlayerFolderCtrlD2Ev=0x087c1028 _ZN9CHBStringD1Ev=0x08077774 _ZN9CPIPodKeyC1ERKiRK9CPIPodBuf=0x087bce14 _ZTV19CPMMEZoneFolderCtrl=0x09613a04 _ZdlPv=0x0807e414 memcpy=0x08049910 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CPIPodBuf;
 
@@ -93,14 +95,6 @@ public:
     char m_data0[40];
 };
 
-class CHBString {
-public:
-    ~CHBString();
-    int format(const char *, int) __asm__("FUN_080786c8");
-
-    char m_data0[20];
-};
-
 class SData4 {
 public:
     char m_data0[20];
@@ -112,6 +106,7 @@ public:
 
     CPlaylistEntryList m_1700;
     CHBString m_1740;
+    int m_1744[4];
     SData4 m_1760;
     SData4 m_1780;
 };

@@ -4,16 +4,7 @@
 #pragma interface
 
 #include "../most/CHBLogFuncPropArrayOfRecord.h"
-
-class CHBString {
-public:
-    CHBString(const char *text);
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    char *m_0;
-};
+#include "CHBString.h"
 
 class CHBLogger {
 public:

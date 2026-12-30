@@ -1,17 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN16CPPhonebookProxyC1Eii=0x08721448 _ZTV16CPPhonebookProxy=0x095d8a7c _ZN11CHBPairListC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c _ZN8CIntListC1Ev=0x08085636 _ZN15PhonebookFieldAC1Ev=0x08073e7c _ZN9CHBClientC2EiiiPKvPiS2_=0x080936c8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CPPhonebookProxyC1EPKcRK10CHBChannel=0x08721448 _ZTV16CPPhonebookProxy=0x095d8a7c _ZN11CHBPairListC1Ev=0x080642b0 _ZN11CStringListC1Ev=0x08099b5c _ZN8CIntListC1Ev=0x08085636 _ZN15PhonebookFieldAC1Ev=0x08073e7c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBString.h"
+#include "CHBProxyBase.h"
 
 extern char *const emptyString __asm__("d_09a31390");
-
-class CHBString {
-public:
-    CHBString() : m_0((char *)&emptyString) {}
-
-private:
-    char *m_0;
-};
 
 class CHBPairList {
 public:
@@ -45,22 +38,13 @@ private:
     int m_0[4];
 };
 
-class CHBClient {
+class CPPhonebookProxy : public CHBProxyBase {
 public:
-    CHBClient(int address, int context, int count, const void *names, int *first, int *second);
+    CPPhonebookProxy(const char *key, const CHBChannel &channel);
     virtual void v0();
 
 private:
-    int m_4[24];
-};
-
-class CPPhonebookProxy : public CHBClient {
-public:
-    CPPhonebookProxy(int address, int context);
-    virtual void v0();
-
-private:
-    static const void *names() __asm__("FUN_087211b8");
+    static const CHBProxyInfo *names() __asm__("FUN_087211b8");
 
     CHBString m_100;
     int m_104;
@@ -85,13 +69,13 @@ private:
     int m_reserved[1];
 };
 
-CPPhonebookProxy::CPPhonebookProxy(int address, int context)
-    : CHBClient(address, context, 29, names(), &m_104, &m_108)
+CPPhonebookProxy::CPPhonebookProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 29, names(), &m_104, &m_108)
 {
 }
 
-CPPhonebookProxy *createCPPhonebookProxy(int address, int context) __asm__("FUN_08721534");
-CPPhonebookProxy *createCPPhonebookProxy(int address, int context)
+CPPhonebookProxy *createCPPhonebookProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08721534");
+CPPhonebookProxy *createCPPhonebookProxy(const char *key, const CHBChannel &channel)
 {
-    return new CPPhonebookProxy(address, context);
+    return new CPPhonebookProxy(key, channel);
 }

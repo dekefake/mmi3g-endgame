@@ -3,9 +3,9 @@
 
 #pragma interface
 #include "../object/ACCapabilities.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CPersistenceData.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CSPHCarKombiAttribute1.h"
@@ -34,7 +34,7 @@
 #include "../object/SSeatHeatingZones.h"
 #include "../object/SSettingsCapabilities.h"
 
-class CSPHPersistenceProxy : public CHBClient {
+class CSPHPersistenceProxy : public CHBProxyBase {
 public:
     CSPHPersistenceProxy();
     virtual ~CSPHPersistenceProxy();
@@ -48,7 +48,7 @@ public:
     CHBString m_string2;
 };
 
-class CSPHCarClimateProxy : public CHBClient {
+class CSPHCarClimateProxy : public CHBProxyBase {
 public:
     CSPHCarClimateProxy();
     virtual ~CSPHCarClimateProxy();
@@ -73,7 +73,7 @@ public:
     SAuxTimerData m_sAuxTimerData4;
 };
 
-class CSPHCarKombiProxy : public CHBClient {
+class CSPHCarKombiProxy : public CHBProxyBase {
 public:
     CSPHCarKombiProxy();
     virtual ~CSPHCarKombiProxy();
@@ -92,7 +92,7 @@ public:
     CHBString m_string;
 };
 
-class CSPHCarLightProxy : public CHBClient {
+class CSPHCarLightProxy : public CHBProxyBase {
 public:
     CSPHCarLightProxy();
     virtual ~CSPHCarLightProxy();
@@ -101,7 +101,7 @@ public:
     ExtLightAvailable m_extLightAvailable;
 };
 
-class CSPHCarParkingSystemProxy : public CHBClient {
+class CSPHCarParkingSystemProxy : public CHBProxyBase {
 public:
     CSPHCarParkingSystemProxy();
     virtual ~CSPHCarParkingSystemProxy();

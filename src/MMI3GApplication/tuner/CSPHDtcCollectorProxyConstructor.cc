@@ -1,33 +1,24 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSPHDtcCollectorProxyC1Eii=0x0917d158 _ZTV21CSPHDtcCollectorProxy=0x099d65c0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSPHDtcCollectorProxyC1EPKcRK10CHBChannel=0x0917d158 _ZTV21CSPHDtcCollectorProxy=0x099d65c0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0917d110");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0917d110");
 
-class CHBClient {
+class CSPHDtcCollectorProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHDtcCollectorProxy : public CHBClient {
-public:
-    CSPHDtcCollectorProxy(int a, int b);
+    CSPHDtcCollectorProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHDtcCollectorProxy();
 };
 
-CSPHDtcCollectorProxy::CSPHDtcCollectorProxy(int a, int b)
-    : CHBClient(a, b, 0, attributeInfo(), 0, 0)
+CSPHDtcCollectorProxy::CSPHDtcCollectorProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 0, attributeInfo(), 0, 0)
 {
 }
 
-CSPHDtcCollectorProxy *createCSPHDtcCollectorProxy(int a, int b) __asm__("FUN_0917d1a4");
+CSPHDtcCollectorProxy *createCSPHDtcCollectorProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0917d1a4");
 
-CSPHDtcCollectorProxy *createCSPHDtcCollectorProxy(int a, int b)
+CSPHDtcCollectorProxy *createCSPHDtcCollectorProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHDtcCollectorProxy(a, b);
+    return new CSPHDtcCollectorProxy(key, channel);
 }

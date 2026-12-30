@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN16CSPHTVTunerProxyC1Eii=0x091c1614 _ZTV16CSPHTVTunerProxy=0x099daa10 _ZN14CTVServiceListC1Ev=0x089af1fc _ZN15CTVTunedProgramC1Ev=0x0907caf0 _ZN7CHBListIiEC1Ev=0x08099b5c _ZN10CTVEpgListC1Ev=0x089b3e0c _ZN12CTVEpgDetailC1Ev=0x0907d398 _ZN10CTVEwsListC1Ev=0x089b42f0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CSPHTVTunerProxyC1EPKcRK10CHBChannel=0x091c1614 _ZTV16CSPHTVTunerProxy=0x099daa10 _ZN14CTVServiceListC1Ev=0x089af1fc _ZN15CTVTunedProgramC1Ev=0x0907caf0 _ZN7CHBListIiEC1Ev=0x08099b5c _ZN10CTVEpgListC1Ev=0x089b3e0c _ZN12CTVEpgDetailC1Ev=0x0907d398 _ZN10CTVEwsListC1Ev=0x089b42f0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_091c13f0");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091c13f0");
 
 template <class T>
 class CHBList {
@@ -54,9 +44,9 @@ struct CTVEwsList {
     int m_0[13];
 };
 
-class CSPHTVTunerProxy : public CHBClient {
+class CSPHTVTunerProxy : public CHBProxyBase {
 public:
-    CSPHTVTunerProxy(int a, int b);
+    CSPHTVTunerProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHTVTunerProxy();
 
 private:
@@ -75,14 +65,14 @@ private:
     int m_requests[2];
 };
 
-CSPHTVTunerProxy::CSPHTVTunerProxy(int a, int b)
-    : CHBClient(a, b, 50, attributeInfo(), m_versions, m_requests)
+CSPHTVTunerProxy::CSPHTVTunerProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 50, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHTVTunerProxy *createCSPHTVTunerProxy(int a, int b) __asm__("FUN_091c16e4");
+CSPHTVTunerProxy *createCSPHTVTunerProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091c16e4");
 
-CSPHTVTunerProxy *createCSPHTVTunerProxy(int a, int b)
+CSPHTVTunerProxy *createCSPHTVTunerProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHTVTunerProxy(a, b);
+    return new CSPHTVTunerProxy(key, channel);
 }

@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN29CSGTelephonyDeviceDialUpProxyC1Eii=0x08fdd48c _ZTV29CSGTelephonyDeviceDialUpProxy=0x0996ff2c _ZN11SDialUpModeC1Ev=0x08f7baec _ZN16CGPRSContextListC1Ev=0x0849e810 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN29CSGTelephonyDeviceDialUpProxyC1EPKcRK10CHBChannel=0x08fdd48c _ZTV29CSGTelephonyDeviceDialUpProxy=0x0996ff2c _ZN11SDialUpModeC1Ev=0x08f7baec _ZN16CGPRSContextListC1Ev=0x0849e810 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08fdd33c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08fdd33c");
 
 struct SDialUpMode {
     SDialUpMode();
@@ -26,9 +17,9 @@ struct CGPRSContextList {
     int m_0[9];
 };
 
-class CSGTelephonyDeviceDialUpProxy : public CHBClient {
+class CSGTelephonyDeviceDialUpProxy : public CHBProxyBase {
 public:
-    CSGTelephonyDeviceDialUpProxy(int a, int b);
+    CSGTelephonyDeviceDialUpProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGTelephonyDeviceDialUpProxy();
 
 private:
@@ -38,14 +29,14 @@ private:
     CGPRSContextList m_124;
 };
 
-CSGTelephonyDeviceDialUpProxy::CSGTelephonyDeviceDialUpProxy(int a, int b)
-    : CHBClient(a, b, 10, attributeInfo(), m_versions, m_requests)
+CSGTelephonyDeviceDialUpProxy::CSGTelephonyDeviceDialUpProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 10, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGTelephonyDeviceDialUpProxy *createCSGTelephonyDeviceDialUpProxy(int a, int b) __asm__("FUN_08fdd4f4");
+CSGTelephonyDeviceDialUpProxy *createCSGTelephonyDeviceDialUpProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08fdd4f4");
 
-CSGTelephonyDeviceDialUpProxy *createCSGTelephonyDeviceDialUpProxy(int a, int b)
+CSGTelephonyDeviceDialUpProxy *createCSGTelephonyDeviceDialUpProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGTelephonyDeviceDialUpProxy(a, b);
+    return new CSGTelephonyDeviceDialUpProxy(key, channel);
 }

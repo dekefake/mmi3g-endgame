@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 #include "CHBProxy.h"
+#include "CHBString.h"
 
 struct CMediaDetectorAttribute1 {
     CMediaDetectorAttribute1 &operator=(const CMediaDetectorAttribute1 &v) __asm__("FUN_084681bc");
@@ -10,11 +11,6 @@ struct CMediaDetectorAttribute1 {
 struct CMediaDetectorAttribute0 {
     CMediaDetectorAttribute0 &operator=(const CMediaDetectorAttribute0 &v) __asm__("FUN_08468290");
     char m_0[24];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 class CSGMediaDetectorPayload {

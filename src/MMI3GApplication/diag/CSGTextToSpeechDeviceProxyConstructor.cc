@@ -1,23 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN26CSGTextToSpeechDeviceProxyC1Eii=0x08fd2ae0 _ZTV26CSGTextToSpeechDeviceProxy=0x0996ef74 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN26CSGTextToSpeechDeviceProxyC1EPKcRK10CHBChannel=0x08fd2ae0 _ZTV26CSGTextToSpeechDeviceProxy=0x0996ef74 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08fd2a84");
 
-const int *attributeInfo() __asm__("FUN_08fd2a84");
-
-class CHBClient {
+class CSGTextToSpeechDeviceProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGTextToSpeechDeviceProxy : public CHBClient {
-public:
-    CSGTextToSpeechDeviceProxy(int a, int b);
+    CSGTextToSpeechDeviceProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGTextToSpeechDeviceProxy();
 
 private:
@@ -28,14 +18,14 @@ private:
     int m_180[8];
 };
 
-CSGTextToSpeechDeviceProxy::CSGTextToSpeechDeviceProxy(int a, int b)
-    : CHBClient(a, b, 22, attributeInfo(), m_versions, m_requests)
+CSGTextToSpeechDeviceProxy::CSGTextToSpeechDeviceProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 22, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGTextToSpeechDeviceProxy *createCSGTextToSpeechDeviceProxy(int a, int b) __asm__("FUN_08fd2b3c");
+CSGTextToSpeechDeviceProxy *createCSGTextToSpeechDeviceProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08fd2b3c");
 
-CSGTextToSpeechDeviceProxy *createCSGTextToSpeechDeviceProxy(int a, int b)
+CSGTextToSpeechDeviceProxy *createCSGTextToSpeechDeviceProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGTextToSpeechDeviceProxy(a, b);
+    return new CSGTextToSpeechDeviceProxy(key, channel);
 }

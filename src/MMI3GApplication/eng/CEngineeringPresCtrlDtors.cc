@@ -4,6 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBString.h"
 
 extern const char s_sym_096d7f6c[] __asm__("s_096d7f6c");
 extern const char s_sym_096d7f74[] __asm__("s_096d7f74");
@@ -69,12 +70,6 @@ public:
 class CEngineeringAccessPresCtrlHddTertiaryBase {
 public:
     virtual ~CEngineeringAccessPresCtrlHddTertiaryBase();
-};
-
-class CHBString {
-public:
-    ~CHBString();
-    int m_data;
 };
 
 class CEngineeringAccessPresCtrlHdd : public CEngineeringAccessPresCtrlHddPrimaryBase, public CEngineeringAccessPresCtrlHddSecondaryBase, public CEngineeringAccessPresCtrlHddTertiaryBase {

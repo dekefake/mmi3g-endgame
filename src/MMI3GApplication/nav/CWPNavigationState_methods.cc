@@ -1,21 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11SWPDistanceC1Ev=0x081de68a _ZN12CTimedLengthC1Ev=0x081de5ca _ZN12SWPDirectionC1Ev=0x081de6ee _ZN13CDistanceToGoC1Ev=0x081de576 _ZN14CNavDataBufferC1ERKS_=0x081e65e8 _ZN14CNavTrackpointC1Ev=0x08e310a8 _ZN14CRouteCountersC1Ev=0x081de62a _ZN15CWaypointFilterC1Ev=0x08e30a80 _ZN15SWPDistanceTimeC1Ev=0x081de820 _ZN15SWPWaypointInfoC1ERKS_=0x081de7e8 _ZN16SWPWaypointInfo2C1Ev=0x081de748 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN18CWPNavigationStateC1ER15CHBOutputStream=0x081e0714 _ZN18CWPNavigationStateC1Ev=0x081e02d0 _ZN19CMostTrackpointDataC1Ev=0x08e30234 _ZN21CNavSelectionCriteriaC1Ev=0x08e3a9fc _ZN21SWPTrackpointGuidanceC1Ev=0x081de51c _ZN23CSNCWPNavigationRequestC1ER15CHBOutputStream=0x081e11d0 _ZN23CSNCWPNavigationRequestC1Ev=0x081e1048 _ZN6SData4C2Ev=0x0807d408 _ZTV14CNavDataBuffer=0x098598bc */
 #pragma interface
 
-extern const char hbEmptyString[] __asm__("d_09a31390");
+#include "CHBString.h"
 
 class CHBOutputStream;
 class SData2;
 class CMrdEvent;
 class SData3;
-
-class CHBString {
-public:
-    CHBString() : m_text(hbEmptyString) {}
-    ~CHBString();
-
-    const char *m_text;
-};
 
 class CNavTrackpoint {
 public:

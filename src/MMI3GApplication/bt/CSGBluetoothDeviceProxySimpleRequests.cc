@@ -1,15 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBRequestProxy.h"
+#include "CHBString.h"
 
 struct BluetoothDeviceValueA {
     BluetoothDeviceValueA &operator=(const BluetoothDeviceValueA &other) __asm__("FUN_08f6e78c");
     char m_0[16];
-};
-
-struct CHBString {
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    char m_0[4];
 };
 
 struct BluetoothDeviceValueB {

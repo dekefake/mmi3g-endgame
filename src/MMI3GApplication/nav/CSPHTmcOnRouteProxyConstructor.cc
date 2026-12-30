@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN19CSPHTmcOnRouteProxyC1Eii=0x0906f0c0 _ZTV19CSPHTmcOnRouteProxy=0x0998c078 _ZN20CTmcEventDetailsListC1Ev=0x085ad950 _ZN1TC1Ev=0x085ad8d8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN19CSPHTmcOnRouteProxyC1EPKcRK10CHBChannel=0x0906f0c0 _ZTV19CSPHTmcOnRouteProxy=0x0998c078 _ZN20CTmcEventDetailsListC1Ev=0x085ad950 _ZN1TC1Ev=0x085ad8d8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0906ef50");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0906ef50");
 
 struct CTmcEventDetailsList {
     CTmcEventDetailsList();
@@ -26,9 +17,9 @@ struct T {
     int m_0[46];
 };
 
-class CSPHTmcOnRouteProxy : public CHBClient {
+class CSPHTmcOnRouteProxy : public CHBProxyBase {
 public:
-    CSPHTmcOnRouteProxy(int a, int b);
+    CSPHTmcOnRouteProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHTmcOnRouteProxy();
 
 private:
@@ -39,14 +30,14 @@ private:
     T m_504;
 };
 
-CSPHTmcOnRouteProxy::CSPHTmcOnRouteProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), m_versions, m_requests)
+CSPHTmcOnRouteProxy::CSPHTmcOnRouteProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHTmcOnRouteProxy *createCSPHTmcOnRouteProxy(int a, int b) __asm__("FUN_0906f140");
+CSPHTmcOnRouteProxy *createCSPHTmcOnRouteProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0906f140");
 
-CSPHTmcOnRouteProxy *createCSPHTmcOnRouteProxy(int a, int b)
+CSPHTmcOnRouteProxy *createCSPHTmcOnRouteProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHTmcOnRouteProxy(a, b);
+    return new CSPHTmcOnRouteProxy(key, channel);
 }

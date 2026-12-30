@@ -2,16 +2,11 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CBTDeviceStrC1ERK9CHBString=0x08f6e968 _ZN12CBTDeviceStrD1Ev=0x08f6e730 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 struct CHBStringData {
     char m_pad[17];
     char m_chars[1];
-};
-
-struct CHBString {
-    const char *c_str() const { return m_data->m_chars; }
-
-    CHBStringData *m_data;
 };
 
 struct CBTDeviceStr {

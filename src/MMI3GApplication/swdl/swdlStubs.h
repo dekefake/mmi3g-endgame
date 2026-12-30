@@ -2,7 +2,7 @@
 #define SWDLSTUBS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CSwdlDomainVersions.h"
 

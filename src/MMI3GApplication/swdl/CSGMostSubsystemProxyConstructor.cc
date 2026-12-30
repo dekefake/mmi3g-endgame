@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSGMostSubsystemProxyC1Eii=0x08dd3cc8 _ZTV21CSGMostSubsystemProxy=0x098523ac */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSGMostSubsystemProxyC1EPKcRK10CHBChannel=0x08dd3cc8 _ZTV21CSGMostSubsystemProxy=0x098523ac _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08dd3c80");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08dd3c80");
 
-class CHBClient {
+class CSGMostSubsystemProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGMostSubsystemProxy : public CHBClient {
-public:
-    CSGMostSubsystemProxy(int a, int b);
+    CSGMostSubsystemProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGMostSubsystemProxy();
 
 private:
@@ -24,14 +15,14 @@ private:
     int m_versions[1];
 };
 
-CSGMostSubsystemProxy::CSGMostSubsystemProxy(int a, int b)
-    : CHBClient(a, b, 1, attributeInfo(), m_versions, 0)
+CSGMostSubsystemProxy::CSGMostSubsystemProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 1, attributeInfo(), m_versions, 0)
 {
 }
 
-CSGMostSubsystemProxy *createCSGMostSubsystemProxy(int a, int b) __asm__("FUN_08dd3d18");
+CSGMostSubsystemProxy *createCSGMostSubsystemProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08dd3d18");
 
-CSGMostSubsystemProxy *createCSGMostSubsystemProxy(int a, int b)
+CSGMostSubsystemProxy *createCSGMostSubsystemProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGMostSubsystemProxy(a, b);
+    return new CSGMostSubsystemProxy(key, channel);
 }

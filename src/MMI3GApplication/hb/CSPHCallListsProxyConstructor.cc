@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN18CSPHCallListsProxyC1Eii=0x09142f20 _ZTV18CSPHCallListsProxy=0x099d37c4 _ZN9CCallListC1Ev=0x09141e18 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN18CSPHCallListsProxyC1EPKcRK10CHBChannel=0x09142f20 _ZTV18CSPHCallListsProxy=0x099d37c4 _ZN9CCallListC1Ev=0x09141e18 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_09142d8c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_09142d8c");
 
 struct CCallList {
     CCallList();
@@ -20,9 +11,9 @@ struct CCallList {
     int m_0[9];
 };
 
-class CSPHCallListsProxy : public CHBClient {
+class CSPHCallListsProxy : public CHBProxyBase {
 public:
-    CSPHCallListsProxy(int a, int b);
+    CSPHCallListsProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHCallListsProxy();
 
 private:
@@ -37,14 +28,14 @@ private:
     int m_versions[9];
 };
 
-CSPHCallListsProxy::CSPHCallListsProxy(int a, int b)
-    : CHBClient(a, b, 13, attributeInfo(), m_versions, 0)
+CSPHCallListsProxy::CSPHCallListsProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 13, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHCallListsProxy *createCSPHCallListsProxy(int a, int b) __asm__("FUN_09142fb0");
+CSPHCallListsProxy *createCSPHCallListsProxy(const char *key, const CHBChannel &channel) __asm__("FUN_09142fb0");
 
-CSPHCallListsProxy *createCSPHCallListsProxy(int a, int b)
+CSPHCallListsProxy *createCSPHCallListsProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHCallListsProxy(a, b);
+    return new CSPHCallListsProxy(key, channel);
 }

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN19CDeviceConnectedJobC1EiRK9CHBStringS2_S2_=0x08890af4 _ZN21CSetMaximumEntriesJobC1EiRKjS1_S1_=0x08890c50 _ZN23CDatabaseStartupJobBaseC2Ev=0x08890920 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV19CDeviceConnectedJob=0x0968d4c0 _ZTV21CSetMaximumEntriesJob=0x0968d584 */
 #pragma interface
+
+#include "CHBString.h"
 
 class SData;
 
@@ -11,14 +13,6 @@ public:
     virtual void vf00();
 
     char m_unused4[8];
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data0[4];
 };
 
 class CDeviceConnectedJob : public CDatabaseStartupJobBase {

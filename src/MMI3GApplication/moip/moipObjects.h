@@ -2,7 +2,7 @@
 #define MOIPOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 
 class CHBObject {
 public:

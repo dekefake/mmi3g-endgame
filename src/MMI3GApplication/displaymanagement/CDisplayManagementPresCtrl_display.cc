@@ -25,7 +25,7 @@ void CDisplayManagementPresCtrl::requestTakeScreenshot(const int &display, const
 {
     CHBTrace trace(&traceTakeScreenshot);
     if (trace.isEnabled(64))
-        trace.debug(textScreenshot, display, path.text());
+        trace.debug(textScreenshot, display, path.c_str());
     CDisplayManagementDevCtrlClient::requestTakeScreenshot(display, path);
     trace.info(textExecuting);
     int status = system(textCommand);

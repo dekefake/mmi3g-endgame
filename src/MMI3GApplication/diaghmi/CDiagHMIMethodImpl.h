@@ -5,6 +5,7 @@
 
 #include "CHBTrace.h"
 #include "CHBTimerListener.h"
+#include "CHBString.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -22,23 +23,6 @@ public:
     void append(const char &value) __asm__("FUN_0832bf24");
     void resize(int size, const char &value) __asm__("FUN_0837d72c");
     int m_0[4];
-};
-
-class CHBString {
-public:
-    CHBString();
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    const char *m_text;
-};
-
-class CHBFormatString {
-public:
-    CHBFormatString(const char *format, ...);
-    ~CHBFormatString();
-    const char *c_str() const __asm__("FUN_0806da0e");
-
-    char m_buffer[256];
 };
 
 class CHBClient_0871a370;

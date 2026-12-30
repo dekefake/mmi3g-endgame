@@ -2,8 +2,8 @@
 #define ENGPROXIES_H
 
 #pragma interface
-#include "../object/CHBClient.h"
-#include "../object/CHBString.h"
+#include "CHBProxyBase.h"
+#include "CHBString.h"
 
 class CVerList68 {
 public:
@@ -13,7 +13,7 @@ public:
     int m_0;
 };
 
-class CSGVersionInfoClientProxy : public CHBClient {
+class CSGVersionInfoClientProxy : public CHBProxyBase {
 public:
     CSGVersionInfoClientProxy();
     virtual ~CSGVersionInfoClientProxy();
@@ -30,7 +30,7 @@ public:
     int m_0[8];
 };
 
-class CSPHBthsHmiCtrlProxy : public CHBClient {
+class CSPHBthsHmiCtrlProxy : public CHBProxyBase {
 public:
     CSPHBthsHmiCtrlProxy();
     virtual ~CSPHBthsHmiCtrlProxy();

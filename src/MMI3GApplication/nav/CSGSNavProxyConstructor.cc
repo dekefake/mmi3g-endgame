@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN12CSGSNavProxyC1Eii=0x08dd0238 _ZTV12CSGSNavProxy=0x09851eb8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CHBStringListC1Ev=0x080642b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN12CSGSNavProxyC1EPKcRK10CHBChannel=0x08dd0238 _ZTV12CSGSNavProxy=0x09851eb8 _ZN12CNavLocationC1Ev=0x08343ed8 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_08dd0040");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08dd0040");
 
 struct CNavLocation {
     CNavLocation();
@@ -27,9 +17,9 @@ struct CHBStringList {
     int m_0[4];
 };
 
-class CSGSNavProxy : public CHBClient {
+class CSGSNavProxy : public CHBProxyBase {
 public:
-    CSGSNavProxy(int a, int b);
+    CSGSNavProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGSNavProxy();
 
 private:
@@ -52,14 +42,14 @@ private:
     int m_328[3];
 };
 
-CSGSNavProxy::CSGSNavProxy(int a, int b)
-    : CHBClient(a, b, 45, attributeInfo(), m_versions, m_requests)
+CSGSNavProxy::CSGSNavProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 45, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGSNavProxy *createCSGSNavProxy(int a, int b) __asm__("FUN_08dd02d4");
+CSGSNavProxy *createCSGSNavProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08dd02d4");
 
-CSGSNavProxy *createCSGSNavProxy(int a, int b)
+CSGSNavProxy *createCSGSNavProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGSNavProxy(a, b);
+    return new CSGSNavProxy(key, channel);
 }

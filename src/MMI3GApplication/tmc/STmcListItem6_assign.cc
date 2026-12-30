@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 
-class CHBString
-{
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    int m_0;
-};
+#include "CHBString.h"
 
 class STmcListItem6
 {

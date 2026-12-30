@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CAddressbookNameaSERKS_=0x085bf9c8 _ZN14CAdbCmdHandler23finalizeDeleteAllResultERKj=0x0887ae1c _ZN14CAdbCmdHandler30responseResetToFactorySettingsERKi=0x0887c1e4 _ZN15CAdbActionQueue11updateEntryERK17CAddressbookEntry=0x0887d4c4 _ZN14CAdbCmdHandler13viewResult2ndERKiRK13CADBEntryList=0x0887e5bc _ZN15CAdbActionQueue4postEP10CAdbAction=0x08883278 _ZN15CAdbEntryClient9sendEntryERK7CAdbCtxRK17CAddressbookEntry=0x08883698 _ZN21CAddressbookTEFWriterC1EP23CAddressbookTEFListenerRK9CHBStringS4_=0x088872a8 _ZN21CAddressbookTEFWriter14onStateChangedEP14CAdbTefSessioni=0x08887470 _ZN15CADBSpellerBaseC2Ev=0x08888dfc _ZTV21CAddressbookTEFWriter=0x096846a4 _ZTV15CADBSpellerBase=0x09684e7c _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN17CADBSpellerResultC1Ev=0x08889ec8 */
 #pragma interface
+
+#include "CHBString.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
@@ -14,16 +16,6 @@ public:
     Log(const CHBTraceInfo *info);
     ~Log();
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
-};
-
-class CHBString {
-    void *m_data;
-public:
-    CHBString() : m_data(hbEmptyString) {}
-    CHBString(const char *s);
-    CHBString(const CHBString &other);
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
 };
 
 class CAddressbookName {

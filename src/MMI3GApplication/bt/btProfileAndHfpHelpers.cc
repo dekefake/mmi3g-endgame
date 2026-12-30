@@ -4,6 +4,7 @@
 
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -22,16 +23,6 @@ public:
     ~Log();
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
     void warning(const char *fmt, ...) __asm__("FUN_08079d18");
-};
-
-class CHBString {
-    char *m_data;
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-    CHBString &operator=(const char *text) __asm__("FUN_0806a1b8");
-    void truncate(int length) __asm__("FUN_080787e0");
-    const char *c_str() const { return m_data + 17; }
 };
 
 struct CEnumEntry {

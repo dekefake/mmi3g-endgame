@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN28CSPHTIMTunerEngineeringProxyC1Eii=0x091bae6c _ZTV28CSPHTIMTunerEngineeringProxy=0x099da4a8 _ZN12Attribute100C1Ev=0x091ba4f0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN28CSPHTIMTunerEngineeringProxyC1EPKcRK10CHBChannel=0x091bae6c _ZTV28CSPHTIMTunerEngineeringProxy=0x099da4a8 _ZN12Attribute100C1Ev=0x091ba4f0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091bad40");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091bad40");
 
 struct Attribute100 {
     Attribute100();
@@ -20,9 +11,9 @@ struct Attribute100 {
     int m_0[6];
 };
 
-class CSPHTIMTunerEngineeringProxy : public CHBClient {
+class CSPHTIMTunerEngineeringProxy : public CHBProxyBase {
 public:
-    CSPHTIMTunerEngineeringProxy(int a, int b);
+    CSPHTIMTunerEngineeringProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHTIMTunerEngineeringProxy();
 
 private:
@@ -30,14 +21,14 @@ private:
     int m_versions[2];
 };
 
-CSPHTIMTunerEngineeringProxy::CSPHTIMTunerEngineeringProxy(int a, int b)
-    : CHBClient(a, b, 4, attributeInfo(), m_versions, 0)
+CSPHTIMTunerEngineeringProxy::CSPHTIMTunerEngineeringProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 4, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHTIMTunerEngineeringProxy *createCSPHTIMTunerEngineeringProxy(int a, int b) __asm__("FUN_091baec8");
+CSPHTIMTunerEngineeringProxy *createCSPHTIMTunerEngineeringProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091baec8");
 
-CSPHTIMTunerEngineeringProxy *createCSPHTIMTunerEngineeringProxy(int a, int b)
+CSPHTIMTunerEngineeringProxy *createCSPHTIMTunerEngineeringProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHTIMTunerEngineeringProxy(a, b);
+    return new CSPHTIMTunerEngineeringProxy(key, channel);
 }

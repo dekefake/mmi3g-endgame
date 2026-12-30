@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN25CSGNameResolveClientProxyC1Eii=0x084729e4 _ZTV25CSGNameResolveClientProxy=0x0951dad8 _ZN19CNameResolveRequestC1Ev=0x08f7e2e8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN25CSGNameResolveClientProxyC1EPKcRK10CHBChannel=0x084729e4 _ZTV25CSGNameResolveClientProxy=0x0951dad8 _ZN19CNameResolveRequestC1Ev=0x08f7e2e8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0847298c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0847298c");
 
 struct CNameResolveRequest {
     CNameResolveRequest();
@@ -20,9 +11,9 @@ struct CNameResolveRequest {
     int m_0[11];
 };
 
-class CSGNameResolveClientProxy : public CHBClient {
+class CSGNameResolveClientProxy : public CHBProxyBase {
 public:
-    CSGNameResolveClientProxy(int a, int b);
+    CSGNameResolveClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGNameResolveClientProxy();
 
 private:
@@ -32,14 +23,14 @@ private:
     CNameResolveRequest m_120;
 };
 
-CSGNameResolveClientProxy::CSGNameResolveClientProxy(int a, int b)
-    : CHBClient(a, b, 3, attributeInfo(), m_versions, m_requests)
+CSGNameResolveClientProxy::CSGNameResolveClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 3, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGNameResolveClientProxy *createCSGNameResolveClientProxy(int a, int b) __asm__("FUN_08472a40");
+CSGNameResolveClientProxy *createCSGNameResolveClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08472a40");
 
-CSGNameResolveClientProxy *createCSGNameResolveClientProxy(int a, int b)
+CSGNameResolveClientProxy *createCSGNameResolveClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGNameResolveClientProxy(a, b);
+    return new CSGNameResolveClientProxy(key, channel);
 }

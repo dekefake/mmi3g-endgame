@@ -4,9 +4,9 @@
 #pragma interface
 
 #include "CHBTimerListener.h"
+#include "CHBString.h"
 
 extern char s_hbEmpty[] __asm__("d_09a31390");
-struct CHBString { CHBString() : m_s(s_hbEmpty) {} CHBString(const char *); ~CHBString(); char *m_s; };
 struct CFontStringList { CFontStringList(); char m_d[16]; };
 struct CASWDLString { CASWDLString(); ~CASWDLString(); int m_d[3]; };
 

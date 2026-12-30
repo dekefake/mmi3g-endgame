@@ -2,9 +2,9 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN3M9cD1Ev=0x0804d504 _ZN4BaseD2Ev=0x089ec67c _ZdlPv=0x0807e414 _ZN1CD1Ev=0x08604710 _ZN1CD0Ev=0x08604658 _ZTV1C=0x0959feb4 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBString.h"
 extern const CHBTraceInfo ti __asm__("d_09ce2f44");
 void xfree(void *) __asm__("FUN_0807e3c4");
-struct CHBString { int p; ~CHBString(); };
 struct M9c { int p; ~M9c(); };
 struct Base {
     char pad[0x88];

@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSPHSwdlProgressProxyC1Eii=0x08726d44 _ZTV21CSPHSwdlProgressProxy=0x095d90e4 _ZN12CSessionTimeC1Ev=0x087253a0 _ZN20CSwdlModuleStateListC1Ev=0x0861cb5c _ZN13CHBStringListC1Ev=0x080642b0 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSPHSwdlProgressProxyC1EPKcRK10CHBChannel=0x08726d44 _ZTV21CSPHSwdlProgressProxy=0x095d90e4 _ZN12CSessionTimeC1Ev=0x087253a0 _ZN20CSwdlModuleStateListC1Ev=0x0861cb5c _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_08726b5c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08726b5c");
 
 struct CSessionTime {
     CSessionTime();
@@ -33,9 +23,9 @@ struct CHBStringList {
     int m_0[4];
 };
 
-class CSPHSwdlProgressProxy : public CHBClient {
+class CSPHSwdlProgressProxy : public CHBProxyBase {
 public:
-    CSPHSwdlProgressProxy(int a, int b);
+    CSPHSwdlProgressProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHSwdlProgressProxy();
 
 private:
@@ -55,14 +45,14 @@ private:
     CHBString m_292;
 };
 
-CSPHSwdlProgressProxy::CSPHSwdlProgressProxy(int a, int b)
-    : CHBClient(a, b, 12, attributeInfo(), m_versions, m_requests)
+CSPHSwdlProgressProxy::CSPHSwdlProgressProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 12, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHSwdlProgressProxy *createCSPHSwdlProgressProxy(int a, int b) __asm__("FUN_08726de4");
+CSPHSwdlProgressProxy *createCSPHSwdlProgressProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08726de4");
 
-CSPHSwdlProgressProxy *createCSPHSwdlProgressProxy(int a, int b)
+CSPHSwdlProgressProxy *createCSPHSwdlProgressProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHSwdlProgressProxy(a, b);
+    return new CSPHSwdlProgressProxy(key, channel);
 }

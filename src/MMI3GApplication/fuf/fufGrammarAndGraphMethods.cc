@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9CTreeNodeC1EPS_RK9CHBString=0x08e5a354 _ZN14SUnifierBufferC1Ev=0x08e60914 _ZN16SUnifierPositionC1EP16CConstituentNodeS1_=0x08e60884 _ZN20CBranchTraversorInitC1EPvP16CConstituentNode=0x08e61218 _ZN11CPatAltListC1EPv=0x08e64b28 _ZN15CAddPathCmd2ArgC1Eii=0x08e62e60 _ZN12CAddPathCmdAC1Eii=0x08e62dcc _ZN21CEnterSubgraphCmdEdgeC1Ei=0x08e62d3c _ZN19CFufConstituentPathC1EPvS0_S0_=0x08e62cd4 _ZN16CFufGraphPathCmdC1EPvS0_S0_=0x08e62c90 _ZN14CNodeMarkTableC1Ei=0x08e6d20c _ZN13CNodeStepListC1Ev=0x08e656b8 _ZN9CNodeStepC1EP7CFDNodei=0x08e65668 _ZN15CNodePathFinderC1EP7CFDNode=0x08e65b54 _ZN7CFDNodeD1Ev=0x08e6e4c0 _ZN15CFeatureNodeRefD1Ev=0x08e5a73c _ZN14CPatternCursorD1Ev=0x08e6f554 _ZN13CPatternPathsD1Ev=0x08e6f6f4 _ZN16CFeatureNodeBaseD2Ev=0x08e62be0 _ZTV7CBareFD=0x0986e4f4 _ZN7CBareFDD1Ev=0x08e6f7f8 _ZN7CBareFDD2Ev=0x08e6f860 _ZN18SFufShortPairEntryC1ERKtRKi=0x08e6f3de _ZN18SFufShortPairEntryD1Ev=0x08e6f3f4 _ZN19CGrammarSymbolTableC1Ev=0x08e7144c _ZN13CFeatureStoreC1Ev=0x08e724dc _ZN14CTypeNameTableC1ERKi=0x08e75c48 _ZN10CBitMatrixC1Ei=0x08e76418 _ZN15CTypeIndexTableC1ERKii=0x08e75c7c _ZN14CTypeHierarchyC1Ev=0x08e75d80 _ZN8CArcListC1Ev=0x08e727a8 _ZN12CFeatureListC1Eii=0x08e77fd0 _ZN12CFeatureListD1Ev=0x08e6de80 _ZN12CFeaturePathC1ERK12CFeatureList=0x08e7807c _ZN12CFeaturePathD1Ev=0x08e6e154 */
 #pragma interface
+
+#include "CHBString.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -12,12 +14,6 @@ extern const char sBranchTraversorFile[] __asm__("s_0986d800");
 extern const char sExtGrFile[] __asm__("s_0986d8e4");
 extern const char sBareGrFile[] __asm__("s_0986da50");
 extern const char sPatternIteratorFile[] __asm__("s_0986de4c");
-
-struct CHBString {
-    CHBString(const char *text);
-    ~CHBString();
-    char *m_text;
-};
 
 extern const CHBString *bottomTypeName __asm__("d_09d115d8");
 

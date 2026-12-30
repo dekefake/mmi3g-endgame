@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBLogFuncBase.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
 

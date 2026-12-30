@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBString {
-public:
-    CHBString &operator=(const char *text) __asm__("FUN_0806a1b8");
-
-    int m_0;
-};
+#include "CHBString.h"
 
 class CMmeDevCtrlConfig {
 public:

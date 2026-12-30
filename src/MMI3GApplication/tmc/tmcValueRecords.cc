@@ -1,18 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN12CTmcListItemC1ERKS_=0x080ebee4 _ZTV12CTmcListItem=0x093e6db4 */
 #pragma interface
+
+#include "CHBString.h"
 
 struct CFieldA {
     CFieldA &operator=(const CFieldA &other) __asm__("FUN_080d6bd4");
 
     int m_data[4];
-};
-
-struct CHBString {
-    CHBString(const CHBString &other);
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    int m_data;
 };
 
 struct CTmcMessageRequests {

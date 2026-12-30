@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZdaPv=0x0807e79c _ZN13SNavListDtor1D1Ev=0x08586230 _ZN7CHBListI13SNavListDtor1ED1Ev=0x085863b0 _ZN13SNavListDtor2D1Ev=0x0855e270 _ZN7CHBListI13SNavListDtor2ED1Ev=0x08569c90 _ZN13SNavListDtor3D1Ev=0x0855e270 _ZN7CHBListI13SNavListDtor3ED1Ev=0x08569d80 _ZN13SNavListDtor4D1Ev=0x085740f0 _ZN7CHBListI13SNavListDtor4ED1Ev=0x08574144 _ZN13SNavListDtor5D1Ev=0x0856f8f4 _ZN7CHBListI13SNavListDtor5ED1Ev=0x08574224 _ZN13SNavListDtor6D1Ev=0x08574ba4 _ZN7CHBListI13SNavListDtor6ED1Ev=0x08574bf8 _ZN19SNavListDtor7MemberD1Ev=0x08077774 _ZN7CHBListI13SNavListDtor7ED1Ev=0x0855e214 _ZN19SNavListDtor8MemberD1Ev=0x08563ce8 _ZN7CHBListI13SNavListDtor8ED1Ev=0x08563d10 _ZN19SNavListDtor9MemberD1Ev=0x08077774 _ZN7CHBListI13SNavListDtor9ED1Ev=0x08574044 _ZN20SNavListDtor10MemberD1Ev=0x08569c90 _ZN7CHBListI14SNavListDtor10ED1Ev=0x08574650 _ZN20SNavListDtor11MemberD1Ev=0x085906a8 _ZN7CHBListI14SNavListDtor11ED1Ev=0x08590738 */
+/* asmtree-syms: _ZdaPv=0x0807e79c _ZN13SNavListDtor1D1Ev=0x08586230 _ZN7CHBListI13SNavListDtor1ED1Ev=0x085863b0 _ZN13SNavListDtor2D1Ev=0x0855e270 _ZN7CHBListI13SNavListDtor2ED1Ev=0x08569c90 _ZN13SNavListDtor3D1Ev=0x0855e270 _ZN7CHBListI13SNavListDtor3ED1Ev=0x08569d80 _ZN13SNavListDtor4D1Ev=0x085740f0 _ZN7CHBListI13SNavListDtor4ED1Ev=0x08574144 _ZN13SNavListDtor5D1Ev=0x0856f8f4 _ZN7CHBListI13SNavListDtor5ED1Ev=0x08574224 _ZN13SNavListDtor6D1Ev=0x08574ba4 _ZN7CHBListI13SNavListDtor6ED1Ev=0x08574bf8 _ZN9CHBStringD1Ev=0x08077774 _ZN7CHBListI13SNavListDtor7ED1Ev=0x0855e214 _ZN19SNavListDtor8MemberD1Ev=0x08563ce8 _ZN7CHBListI13SNavListDtor8ED1Ev=0x08563d10 _ZN9CHBStringD1Ev=0x08077774 _ZN7CHBListI13SNavListDtor9ED1Ev=0x08574044 _ZN20SNavListDtor10MemberD1Ev=0x08569c90 _ZN7CHBListI14SNavListDtor10ED1Ev=0x08574650 _ZN20SNavListDtor11MemberD1Ev=0x085906a8 _ZN7CHBListI14SNavListDtor11ED1Ev=0x08590738 */
 #define CHBLIST_CTOR_OUT_OF_LINE
 #include "CHBList.h"
+#include "CHBString.h"
 
 struct SNavListDtor1 {
     ~SNavListDtor1();
@@ -45,13 +46,9 @@ struct SNavListDtor6 {
 
 template CHBList<SNavListDtor6>::~CHBList();
 
-struct SNavListDtor7Member {
-    ~SNavListDtor7Member();
-    int m_0;
-};
 struct SNavListDtor7 {
     int m_head[2];
-    SNavListDtor7Member m_member;
+    CHBString m_member;
     int m_tail[2];
 };
 
@@ -69,13 +66,9 @@ struct SNavListDtor8 {
 
 template CHBList<SNavListDtor8>::~CHBList();
 
-struct SNavListDtor9Member {
-    ~SNavListDtor9Member();
-    int m_0;
-};
 struct SNavListDtor9 {
     int m_head[3];
-    SNavListDtor9Member m_member;
+    CHBString m_member;
     int m_tail[1];
 };
 

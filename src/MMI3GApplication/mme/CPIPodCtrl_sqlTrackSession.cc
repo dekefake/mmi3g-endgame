@@ -1,14 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c */
 #include "CHBTrace.h"
+#include "CHBString.h"
 
 extern const CHBTraceInfo traceIpod __asm__("d_09cf8a4c");
 extern const char s_deprecated[] __asm__("s_095f448c");
 extern const char s_sqlQuery[] __asm__("s_095f44e0");
-
-struct CHBString {
-    int format(const char *fmt, ...) __asm__("FUN_080786c8");
-};
 
 struct CMsidHolder {
     long long msid() const { return m_msid; }

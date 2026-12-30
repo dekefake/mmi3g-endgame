@@ -2,7 +2,7 @@
 #define VCARDEXCHANGEOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/SAIdList.h"
 
 class CAddressbookAction {

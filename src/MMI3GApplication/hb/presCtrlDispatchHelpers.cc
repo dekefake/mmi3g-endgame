@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CGMapJVImpl13setReadyStateEi=0x080bac4c _ZN11CGMapJVImpl14requestSetDemoERKi=0x080bacb0 _ZN14CNavRouteField3setERK9CNavRoute=0x08137380 _ZN15CPNavUpdateCtrl17restoreAciosDbIniEv=0x08589e7c _ZN22CACtrlSoftwareDownload19processErrorInfoGetEi=0x08669194 _ZN22CACtrlSoftwareDownload15prepareDownloadEv=0x08669424 _ZN26CASWDLDigitalRightsManager7onTimerEi=0x0869d628 _ZN13CSWDLITClient24requestVersionListFailedEi=0x086adae8 _ZN11CPDiagnosis22processDiagCommandEvt2EPK15CDiagCommandEvt=0x086f1cac _ZN16CBrowserMediaMgrD1Ev=0x08821490 _ZN17CCarLightPresCtrl24requestSetIntLightAddon2ERKi=0x08866a94 _ZN12CAdbCarProxy12onLockFinishEv=0x08881204 _ZN23CProfileManagerPresCtrl21restartDownloadResultERKi=0x08891f78 _ZN23CProfileManagerPresCtrl15onDatabaseReadyEv=0x08894a84 _ZN17CDABTunerPresCtrl17onAudioManagementERK18CHBNotificationEvt=0x088b0b54 _ZN20SPHDisplayManagement13switchContextERKiS1_=0x088cd1f0 _ZN20SPHDisplayManagement13unlockContextERKi=0x088cd81c _ZN17CMOSTInfoPresCtrl12sendMostInfoEi=0x088d5c74 _ZN14COnOffPresCtrl19storePersistentDataEv=0x088da58c _ZN12CRACPresCtrl18requestWriteBufferERKx=0x088f68f4 _ZN12CRACPresCtrl18requestWriteStringERKx=0x088f6958 _ZN12CRACPresCtrl17requestReadStringERKx=0x088f69bc _ZN12CRACPresCtrl17requestWriteArrayERKx=0x088f6a4c _ZN12CRACPresCtrl16requestReadArrayERKx=0x088f6cdc _ZN18CSISAccessPresCtrl13processStatusEP10CSISStatus=0x088fc918 _ZN14CSDARSAppProxy19selectOperatingModeERKiPKh=0x08956f6c _ZN14CSDARSAppProxy13selectStationERKiPKh=0x08959c48 _ZN19CSmsGenObjectAccess15operationFailedEv=0x0896a92c _ZN12CTTSPresCtrl15requestSetPitchERKj=0x089aa4b0 _ZN12CTTSPresCtrl15requestSetSpeedERKj=0x089aa518 _ZN12CTTSPresCtrl16requestSetVolumeERKj=0x089aa580 _ZN12CTTSPresCtrl7addJobsEv=0x089aa854 _ZN29CtemicbluetoothmostdeviceCtrl9messageOfEP17CHBDeviceInfoData=0x089ce1e4 _ZN29CtemicbluetoothmostdeviceCtrl14respSetPasskeyEiP17CHBDeviceInfoData=0x089cedf0 _ZN9CGMapView19notifyStyleInfoDataEv=0x08d351dc _ZN15CTmcUpdateProxy12applyUpdatesEv=0x08d5fffc _ZN15CNavTimerRouter11handleTimerEPv=0x08d690f0 _ZN13CInternalType9querySizeEP17CInternalTypeItem=0x08e74c54 _ZN19CHBDmsSqlClientView9queryViewEi=0x08f5d780 _ZN16CHBSyncSourceSRM11forwardSyncEiii=0x09033dd8 _ZNK12CGSyncSrcSRM9isPendingEv=0x0903bf04 _ZNK12CGSyncSrcSRM8isLockedEv=0x0903bf1c _ZN16CGMapNameManager12containsNameEPK9CGMapName=0x09288748 _ZN15CGMapViewHelper10clearFlagsEv=0x0928d98c _ZTV16CBrowserMediaMgr=0x09657ad0 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN18CBrowserMediumListD1Ev=0x088213b4 _ZN26CSGMediaDetectorClientBaseD2Ev=0x08fb705c _ZN7CIdListC1Ev=0x08099b5c _ZN7CIdListD1Ev=0x080728e0 _ZN20CTmcStorageIdUpdatesC1Ev=0x080f84ec _ZN20CTmcStorageIdUpdatesD1Ev=0x080f84b4 */
 #pragma interface
+
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -23,15 +25,6 @@ public:
     void error(const char *fmt, ...) __asm__("FUN_08079c54");
     void detail(const char *fmt, ...) __asm__("FUN_08079b9c");
     int isEnabled(int mask) __asm__("FUN_080796b0");
-};
-
-class CHBString {
-    char *m_data;
-public:
-    CHBString(const char *s);
-    ~CHBString();
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-    const char *c_str() const { return m_data + 17; }
 };
 
 struct CGMapDemoTarget {

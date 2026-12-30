@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSGTmcDataClientProxyC1Eii=0x080f01d0 _ZTV21CSGTmcDataClientProxy=0x093e68f4 _ZN19CTmcMessageRequestsC1Ev=0x080d3984 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSGTmcDataClientProxyC1EPKcRK10CHBChannel=0x080f01d0 _ZTV21CSGTmcDataClientProxy=0x093e68f4 _ZN19CTmcMessageRequestsC1Ev=0x080d3984 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_080f009c");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_080f009c");
 
 struct CTmcMessageRequests {
     CTmcMessageRequests();
@@ -20,9 +11,9 @@ struct CTmcMessageRequests {
     int m_0[10];
 };
 
-class CSGTmcDataClientProxy : public CHBClient {
+class CSGTmcDataClientProxy : public CHBProxyBase {
 public:
-    CSGTmcDataClientProxy(int a, int b);
+    CSGTmcDataClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGTmcDataClientProxy();
 
 private:
@@ -32,14 +23,14 @@ private:
     CTmcMessageRequests m_120;
 };
 
-CSGTmcDataClientProxy::CSGTmcDataClientProxy(int a, int b)
-    : CHBClient(a, b, 8, attributeInfo(), m_versions, m_requests)
+CSGTmcDataClientProxy::CSGTmcDataClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 8, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGTmcDataClientProxy *createCSGTmcDataClientProxy(int a, int b) __asm__("FUN_080f022c");
+CSGTmcDataClientProxy *createCSGTmcDataClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_080f022c");
 
-CSGTmcDataClientProxy *createCSGTmcDataClientProxy(int a, int b)
+CSGTmcDataClientProxy *createCSGTmcDataClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGTmcDataClientProxy(a, b);
+    return new CSGTmcDataClientProxy(key, channel);
 }

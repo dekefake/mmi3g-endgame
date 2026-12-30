@@ -1,14 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringC2EPKc=0x08078040 _ZN27CMlDeviceInfoListeningEventC1EPKc=0x085df32c _ZN9CHBStringD2Ev=0x08077774 _ZN26CMlDeviceInfoListeningDataD1Ev=0x085df340 _ZN9CHBStringC2ERKS_=0x08078b38 _ZN26CMlDeviceInfoListeningDataC1ERKS_=0x085df500 */
 
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    CHBString(const char *text);
-    ~CHBString();
-
-    int m_0;
-};
+#include "CHBString.h"
 
 class CMlDeviceInfoListeningData : public CHBString {
 public:

@@ -1,36 +1,27 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN13CSGVCardProxyC1Eii=0x08fde1f8 _ZTV13CSGVCardProxy=0x099700b8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN13CSGVCardProxyC1EPKcRK10CHBChannel=0x08fde1f8 _ZTV13CSGVCardProxy=0x099700b8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08fde19c");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08fde19c");
 
-class CHBClient {
+class CSGVCardProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGVCardProxy : public CHBClient {
-public:
-    CSGVCardProxy(int a, int b);
+    CSGVCardProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGVCardProxy();
 
 private:
     int m_requests[16];
 };
 
-CSGVCardProxy::CSGVCardProxy(int a, int b)
-    : CHBClient(a, b, 9, attributeInfo(), 0, m_requests)
+CSGVCardProxy::CSGVCardProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 9, attributeInfo(), 0, m_requests)
 {
 }
 
-CSGVCardProxy *createCSGVCardProxy(int a, int b) __asm__("FUN_08fde248");
+CSGVCardProxy *createCSGVCardProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08fde248");
 
-CSGVCardProxy *createCSGVCardProxy(int a, int b)
+CSGVCardProxy *createCSGVCardProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGVCardProxy(a, b);
+    return new CSGVCardProxy(key, channel);
 }

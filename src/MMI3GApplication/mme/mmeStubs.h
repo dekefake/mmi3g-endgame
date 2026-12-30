@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CDeviceEntryList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "CHBStubBase.h"
 #include "../object/CMediaTypeList.h"
 #include "../object/CPlaylistEntryList.h"

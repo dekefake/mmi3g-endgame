@@ -2,7 +2,7 @@
 #define PERSISTENCEOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CHBWorkerThread.h"
 #include "CHBMemoryStream.h"
 

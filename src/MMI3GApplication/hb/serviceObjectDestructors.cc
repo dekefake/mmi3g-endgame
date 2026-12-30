@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CBtObject2D0Ev=0x08f5efe8 _ZN10CDmsObjectD0Ev=0x0832b634 _ZN10CFufObjectD0Ev=0x08e74080 _ZN10CLwtObjectD0Ev=0x08f26c00 _ZN11CDiagObjectD0Ev=0x093b04e8 _ZN11CLwtObject2D0Ev=0x08f27a88 _ZN12CCsetTypeDelD0Ev=0x08e6bc6c _ZN12CGTmcDataDelD0Ev=0x080eb180 _ZN14CBrowserObjectD0Ev=0x08f62f84 _ZN14CBtObjectBase0D2Ev=0x087189b4 _ZN14CBtObjectBase2D2Ev=0x091b516c _ZN15CBtObject2Base0D2Ev=0x08f5db80 _ZN15CDmsObjectBase0D2Ev=0x08333508 _ZN15CDmsObjectBase1D2Ev=0x08333554 _ZN15CFufObjectBase0D2Ev=0x08e735e8 _ZN15CLwtObjectBase0D2Ev=0x08f26f80 _ZN16CBtObjectMember0D1Ev=0x08077774 _ZN16CDiagObjectBase0D2Ev=0x093ac7f4 _ZN16CDiagObjectBase1D2Ev=0x08fd90d4 _ZN16CDiagObjectBase2D2Ev=0x093ac884 _ZN16CLwtObject2Base0D2Ev=0x08f284cc _ZN16CTelephonyObjectD0Ev=0x0899d5a8 _ZN17CCsetTypeDelBase0D2Ev=0x08e77aa4 _ZN17CCsetTypeDelBase1D2Ev=0x08e735e8 _ZN17CCsetTypeDelBase3D2Ev=0x08e72a3c _ZN17CDmsObjectMember0D1Ev=0x0832c3f8 _ZN17CDmsObjectMember1D1Ev=0x08077774 _ZN17CGTmcDataDelBase0D2Ev=0x080753b4 _ZN17CGTmcDataDelBase1D2Ev=0x080ef34c _ZN17CTelephonyObject2D0Ev=0x089a2ef0 _ZN18CLwtObject2Member0D1Ev=0x08f27a50 _ZN19CBrowserObjectBase0D2Ev=0x08f61ea0 _ZN19CCsetTypeDelMember0D1Ev=0x08e6ac9c _ZN19CGTmcDataDelMember0D1Ev=0x08077774 _ZN21CTelephonyObjectBase0D2Ev=0x091333b8 _ZN21CTelephonyObjectBase2D2Ev=0x0913ae08 _ZN22CTelephonyObject2Base0D2Ev=0x091c7910 _ZN22CTelephonyObject2Base2D2Ev=0x091ca720 _ZN22CTelephonyObject2Base4D2Ev=0x0873084c _ZN23CTelephonyObjectMember0D1Ev=0x087f7410 _ZN23CTelephonyObjectMember1D1Ev=0x08077774 _ZN30CLwtSimpleSurroundingSearchDelD0Ev=0x08f28210 _ZN35CLwtSimpleSurroundingSearchDelBase0D2Ev=0x08f284cc _ZN35CPersistenceNotificationConsumerDelD0Ev=0x088f678c _ZN40CPersistenceNotificationConsumerDelBase0D2Ev=0x080753b4 _ZN40CPersistenceNotificationConsumerDelBase1D2Ev=0x0871a394 _ZN40CPersistenceNotificationConsumerDelBase2D2Ev=0x08706eec _ZN9CBtObjectD0Ev=0x0882f5e0 _ZTV10CBtObject2=0x09930480 _ZTV10CDmsObject=0x09489690 _ZTV10CFufObject=0x0986eb18 _ZTV10CLwtObject=0x09922ab0 _ZTV11CDiagObject=0x09a25b6c _ZTV11CLwtObject2=0x09922b84 _ZTV12CCsetTypeDel=0x0986e168 _ZTV12CGTmcDataDel=0x093e6188 _ZTV14CBrowserObject=0x09930898 _ZTV16CTelephonyObject=0x0970a8f4 _ZTV17CTelephonyObject2=0x0970dd18 _ZTV30CLwtSimpleSurroundingSearchDel=0x09922dd8 _ZTV35CPersistenceNotificationConsumerDel=0x096b1190 _ZTV9CBtObject=0x0965edc8 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CBtObject2D0Ev=0x08f5efe8 _ZN10CDmsObjectD0Ev=0x0832b634 _ZN10CFufObjectD0Ev=0x08e74080 _ZN10CLwtObjectD0Ev=0x08f26c00 _ZN11CDiagObjectD0Ev=0x093b04e8 _ZN11CLwtObject2D0Ev=0x08f27a88 _ZN12CCsetTypeDelD0Ev=0x08e6bc6c _ZN12CGTmcDataDelD0Ev=0x080eb180 _ZN14CBrowserObjectD0Ev=0x08f62f84 _ZN14CBtObjectBase0D2Ev=0x087189b4 _ZN14CBtObjectBase2D2Ev=0x091b516c _ZN15CBtObject2Base0D2Ev=0x08f5db80 _ZN15CDmsObjectBase0D2Ev=0x08333508 _ZN15CDmsObjectBase1D2Ev=0x08333554 _ZN15CFufObjectBase0D2Ev=0x08e735e8 _ZN15CLwtObjectBase0D2Ev=0x08f26f80 _ZN9CHBStringD1Ev=0x08077774 _ZN16CDiagObjectBase0D2Ev=0x093ac7f4 _ZN16CDiagObjectBase1D2Ev=0x08fd90d4 _ZN16CDiagObjectBase2D2Ev=0x093ac884 _ZN16CLwtObject2Base0D2Ev=0x08f284cc _ZN16CTelephonyObjectD0Ev=0x0899d5a8 _ZN17CCsetTypeDelBase0D2Ev=0x08e77aa4 _ZN17CCsetTypeDelBase1D2Ev=0x08e735e8 _ZN17CCsetTypeDelBase3D2Ev=0x08e72a3c _ZN17CDmsObjectMember0D1Ev=0x0832c3f8 _ZN9CHBStringD1Ev=0x08077774 _ZN17CGTmcDataDelBase0D2Ev=0x080753b4 _ZN17CGTmcDataDelBase1D2Ev=0x080ef34c _ZN17CTelephonyObject2D0Ev=0x089a2ef0 _ZN18CLwtObject2Member0D1Ev=0x08f27a50 _ZN19CBrowserObjectBase0D2Ev=0x08f61ea0 _ZN19CCsetTypeDelMember0D1Ev=0x08e6ac9c _ZN9CHBStringD1Ev=0x08077774 _ZN21CTelephonyObjectBase0D2Ev=0x091333b8 _ZN21CTelephonyObjectBase2D2Ev=0x0913ae08 _ZN22CTelephonyObject2Base0D2Ev=0x091c7910 _ZN22CTelephonyObject2Base2D2Ev=0x091ca720 _ZN22CTelephonyObject2Base4D2Ev=0x0873084c _ZN23CTelephonyObjectMember0D1Ev=0x087f7410 _ZN9CHBStringD1Ev=0x08077774 _ZN30CLwtSimpleSurroundingSearchDelD0Ev=0x08f28210 _ZN35CLwtSimpleSurroundingSearchDelBase0D2Ev=0x08f284cc _ZN35CPersistenceNotificationConsumerDelD0Ev=0x088f678c _ZN40CPersistenceNotificationConsumerDelBase0D2Ev=0x080753b4 _ZN40CPersistenceNotificationConsumerDelBase1D2Ev=0x0871a394 _ZN40CPersistenceNotificationConsumerDelBase2D2Ev=0x08706eec _ZN9CBtObjectD0Ev=0x0882f5e0 _ZTV10CBtObject2=0x09930480 _ZTV10CDmsObject=0x09489690 _ZTV10CFufObject=0x0986eb18 _ZTV10CLwtObject=0x09922ab0 _ZTV11CDiagObject=0x09a25b6c _ZTV11CLwtObject2=0x09922b84 _ZTV12CCsetTypeDel=0x0986e168 _ZTV12CGTmcDataDel=0x093e6188 _ZTV14CBrowserObject=0x09930898 _ZTV16CTelephonyObject=0x0970a8f4 _ZTV17CTelephonyObject2=0x0970dd18 _ZTV30CLwtSimpleSurroundingSearchDel=0x09922dd8 _ZTV35CPersistenceNotificationConsumerDel=0x096b1190 _ZTV9CBtObject=0x0965edc8 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 class CBrowserObjectBase0 {
 public:
@@ -116,18 +118,12 @@ public:
     virtual void v0();
 };
 
-class CBtObjectMember0 {
-public:
-    ~CBtObjectMember0();
-    int m_0;
-};
-
 class CBtObject : public CBtObjectBase0, public CBtObjectBase1, public CBtObjectBase2, public CBtObjectBase3 {
 public:
     virtual ~CBtObject();
 private:
     int m_pad0[3];
-    CBtObjectMember0 m_off60;
+    CHBString m_off60;
 };
 
 CBtObject::~CBtObject() {}
@@ -290,12 +286,6 @@ public:
     int m_0;
 };
 
-class CDmsObjectMember1 {
-public:
-    ~CDmsObjectMember1();
-    int m_0;
-};
-
 class CDmsObject : public CDmsObjectBase0, public CDmsObjectBase1 {
 public:
     virtual ~CDmsObject();
@@ -304,7 +294,7 @@ private:
     CDmsObjectMember0 m_off12;
     int m_pad0[2];
     int m_off24;
-    CDmsObjectMember1 m_off28;
+    CHBString m_off28;
 };
 
 CDmsObject::~CDmsObject()
@@ -642,12 +632,6 @@ public:
     int m_0;
 };
 
-class CTelephonyObjectMember1 {
-public:
-    ~CTelephonyObjectMember1();
-    int m_0;
-};
-
 class CTelephonyObject : public CTelephonyObjectBase0, public CTelephonyObjectBase1, public CTelephonyObjectBase2, public CTelephonyObjectBase3 {
 public:
     virtual ~CTelephonyObject();
@@ -655,7 +639,7 @@ private:
     int m_pad0[3];
     CTelephonyObjectMember0 m_off60;
     int m_pad1[8];
-    CTelephonyObjectMember1 m_off96;
+    CHBString m_off96;
 };
 
 CTelephonyObject::~CTelephonyObject() {}
@@ -835,19 +819,13 @@ public:
     virtual void v0();
 };
 
-class CGTmcDataDelMember0 {
-public:
-    ~CGTmcDataDelMember0();
-    int m_0;
-};
-
 class CGTmcDataDel : public CGTmcDataDelBase0, public CGTmcDataDelBase1, public CGTmcDataDelBase2 {
 public:
     virtual ~CGTmcDataDel();
 private:
     int m_pad0[2];
-    CGTmcDataDelMember0 m_off48;
-    int m_pad1[1];
+    CHBString m_off48;
+    int m_52;
     int m_off56;
 };
 

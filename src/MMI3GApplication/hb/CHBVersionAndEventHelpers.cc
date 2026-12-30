@@ -1,14 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBApiVersionC1Eii=0x08084d62 _ZN15CHBServiceLabelC1EPKc=0x08078b38 */
+/* asmtree-syms: _ZN13CHBApiVersionC1Eii=0x08084d62 _ZN9CHBStringC1EPKc=0x08078b38 */
+
+#include "CHBString.h"
 
 struct CHBApiVersion {
     int m_words[4];
     CHBApiVersion(int major, int minor);
-};
-
-struct CHBServiceLabel {
-    int m_words[4];
-    CHBServiceLabel(const char *s);
 };
 
 CHBApiVersion getAudioManagementApiVersion() __asm__("FUN_087e4898");
@@ -66,10 +63,10 @@ CHBApiVersion getTtsPresCtrlApiVersion()
 }
 
 extern const char kDefaultServiceLabel[] __asm__("d_09a6b4c0");
-CHBServiceLabel getDefaultServiceLabel() __asm__("FUN_088a1a40");
-CHBServiceLabel getDefaultServiceLabel()
+CHBString getDefaultServiceLabel() __asm__("FUN_088a1a40");
+CHBString getDefaultServiceLabel()
 {
-    return CHBServiceLabel(kDefaultServiceLabel);
+    return CHBString(kDefaultServiceLabel);
 }
 
 void dispatchHBEvent(char *target, char *ev) __asm__("FUN_08076648");

@@ -1,16 +1,11 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN16CTTSAudioHandlerC1Ei=0x089abbc0 _ZN19CTTSPersistenceDataC1Ei=0x089ab990 _ZN23CSPHPersistenceListenerC2Ev=0x0871a370 _ZN24CAudioManagementListenerC2Ev=0x08391a80 _ZTV16CTTSAudioHandler=0x09711ee0 _ZTV19CTTSPersistenceData=0x09711de8 */
 #pragma interface
 
+#include "CHBString.h"
+
 class CSPHPersistenceProxy;
 class SData;
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-    char m_data[4];
-};
 
 class SData2 {
 public:

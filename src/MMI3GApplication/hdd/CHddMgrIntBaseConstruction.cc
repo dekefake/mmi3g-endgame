@@ -4,13 +4,7 @@
 #pragma interface
 
 #include "CHBStubBase.h"
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0[5];
-};
+#include "CHBString.h"
 
 class CHddOperation {
 public:
@@ -75,6 +69,7 @@ class CHddPartitionInfo : public CHBString {
 public:
     ~CHddPartitionInfo();
 
+    int m_4[4];
     CHddPartitionInfoData m_20;
 };
 

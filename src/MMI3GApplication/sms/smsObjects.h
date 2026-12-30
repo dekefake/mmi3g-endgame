@@ -2,7 +2,7 @@
 #define SMSOBJECTS_H
 
 #pragma interface
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CPersistenceIntArray.h"
 #include "../object/CSmsPduMessage.h"
 #include "../object/CSmsTextPdu.h"

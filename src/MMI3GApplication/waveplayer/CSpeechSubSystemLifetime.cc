@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CSyncSourceMapD1Ev=0x081c412c _ZN16CSpeechSubSystemD2Ev=0x0854a6f4 _ZN17CSyncDeviceClientD2Ev=0x081c4028 _ZN19SSDevImplDelMember2D1Ev=0x081c42d4 _ZN19SSDevImplDelMember3D1Ev=0x081c4810 _ZN24CHBSyncRoutingClientBaseD2Ev=0x08de6c10 _ZN9CHBStringD1Ev=0x08077774 _ZdlPv=0x0807e414 _ZTV16CSpeechSubSystem=0x0940dc70 */
 #pragma interface
 
-class CHBString;
+#include "CHBString.h"
+
 class WaveplayerObject2;
 class WaveplayerObject3;
 class CHBSyncRoutingClientBase;
@@ -11,13 +12,6 @@ class SSDevImplDelMember2;
 class SSDevImplDelMember3;
 class CSyncDeviceClient;
 class CSpeechSubSystem;
-
-class CHBString {
-public:
-    ~CHBString();
-
-    int m_0;
-};
 
 class WaveplayerObject2 {
 public:

@@ -1,33 +1,24 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN28CSGErrorMemoryAppClientProxyC1Eii=0x0902df78 _ZTV28CSGErrorMemoryAppClientProxy=0x0997cbd8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN28CSGErrorMemoryAppClientProxyC1EPKcRK10CHBChannel=0x0902df78 _ZTV28CSGErrorMemoryAppClientProxy=0x0997cbd8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0902df2c");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0902df2c");
 
-class CHBClient {
+class CSGErrorMemoryAppClientProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSGErrorMemoryAppClientProxy : public CHBClient {
-public:
-    CSGErrorMemoryAppClientProxy(int a, int b);
+    CSGErrorMemoryAppClientProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGErrorMemoryAppClientProxy();
 };
 
-CSGErrorMemoryAppClientProxy::CSGErrorMemoryAppClientProxy(int a, int b)
-    : CHBClient(a, b, 1, attributeInfo(), 0, 0)
+CSGErrorMemoryAppClientProxy::CSGErrorMemoryAppClientProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 1, attributeInfo(), 0, 0)
 {
 }
 
-CSGErrorMemoryAppClientProxy *createCSGErrorMemoryAppClientProxy(int a, int b) __asm__("FUN_0902dfc4");
+CSGErrorMemoryAppClientProxy *createCSGErrorMemoryAppClientProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0902dfc4");
 
-CSGErrorMemoryAppClientProxy *createCSGErrorMemoryAppClientProxy(int a, int b)
+CSGErrorMemoryAppClientProxy *createCSGErrorMemoryAppClientProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGErrorMemoryAppClientProxy(a, b);
+    return new CSGErrorMemoryAppClientProxy(key, channel);
 }

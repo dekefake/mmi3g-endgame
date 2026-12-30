@@ -1,4 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
+
+#include "CHBString.h"
+
 struct SNavigationArea {
     int m_longitude;
     int m_latitude;
@@ -7,14 +10,6 @@ struct SNavigationArea {
 struct SNavigationAreas {
     SNavigationArea m_current;
     SNavigationArea m_requested;
-};
-
-class CHBString {
-public:
-    CHBString &operator=(const CHBString &other) __asm__("FUN_080641d0");
-
-private:
-    const char *m_p;
 };
 
 struct SNavigationInput {

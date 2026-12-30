@@ -1,12 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBProxy.h"
+#include "CHBString.h"
 
 extern CHBProxyRequestMap requestMap __asm__("d_09cdc514");
-
-struct CHBString {
-    CHBString &operator=(const CHBString &v) __asm__("FUN_080641d0");
-    char m_0[4];
-};
 
 struct CMmeExploreResponse2Value1 {
     CMmeExploreResponse2Value1 &operator=(const CMmeExploreResponse2Value1 &v) __asm__("FUN_083f16e8");

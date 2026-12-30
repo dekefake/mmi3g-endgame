@@ -3,9 +3,9 @@
 
 #pragma interface
 #include "../object/CChannelList.h"
-#include "../object/CHBClient.h"
+#include "CHBProxyBase.h"
 #include "../object/CHBSqlStringList.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CNameResolveRequest.h"
 #include "../object/COpItemb5.h"
 #include "../object/CPersistenceIntArray.h"
@@ -20,7 +20,7 @@
 #include "../object/SCallCaps.h"
 #include "../object/SDialUpMode.h"
 
-class CSGTelephonyProxy : public CHBClient {
+class CSGTelephonyProxy : public CHBProxyBase {
 public:
     CSGTelephonyProxy();
     virtual ~CSGTelephonyProxy();
@@ -49,7 +49,7 @@ public:
     CHBString m_string6;
 };
 
-class CSGNameResolveClientProxy : public CHBClient {
+class CSGNameResolveClientProxy : public CHBProxyBase {
 public:
     CSGNameResolveClientProxy();
     virtual ~CSGNameResolveClientProxy();
@@ -66,7 +66,7 @@ public:
     int m_0[10];
 };
 
-class CSGTelephonyDevicePhoneProxy : public CHBClient {
+class CSGTelephonyDevicePhoneProxy : public CHBProxyBase {
 public:
     CSGTelephonyDevicePhoneProxy();
     virtual ~CSGTelephonyDevicePhoneProxy();
@@ -101,7 +101,7 @@ public:
     int m_0;
 };
 
-class CSGTelephonyDeviceDialUpProxy : public CHBClient {
+class CSGTelephonyDeviceDialUpProxy : public CHBProxyBase {
 public:
     CSGTelephonyDeviceDialUpProxy();
     virtual ~CSGTelephonyDeviceDialUpProxy();
@@ -110,7 +110,7 @@ public:
     CGPRSContextList m_prsContextList;
 };
 
-class CSGVCardProxy : public CHBClient {
+class CSGVCardProxy : public CHBProxyBase {
 public:
     CSGVCardProxy();
     virtual ~CSGVCardProxy();
@@ -132,7 +132,7 @@ public:
     int m_0[12];
 };
 
-class CSGTelephonyDeviceSMSProxy : public CHBClient {
+class CSGTelephonyDeviceSMSProxy : public CHBProxyBase {
 public:
     CSGTelephonyDeviceSMSProxy();
     virtual ~CSGTelephonyDeviceSMSProxy();

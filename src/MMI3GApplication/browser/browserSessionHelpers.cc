@@ -3,6 +3,7 @@
 #pragma interface
 
 #include "CHBMutex.h"
+#include "CHBString.h"
 
 typedef unsigned int size_t;
 
@@ -18,12 +19,6 @@ public:
     Log(const CHBTraceInfo *info);
     ~Log();
     void info(const char *fmt, ...) __asm__("FUN_08079ddc");
-};
-
-class CHBString {
-    void *m_data;
-public:
-    ~CHBString();
 };
 
 class SBrowserStringOwn1 {

@@ -1,36 +1,27 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN21CSPHMediaDblCtrlProxyC1Eii=0x0918a2b0 _ZTV21CSPHMediaDblCtrlProxy=0x099d7400 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN21CSPHMediaDblCtrlProxyC1EPKcRK10CHBChannel=0x0918a2b0 _ZTV21CSPHMediaDblCtrlProxy=0x099d7400 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0918a25c");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0918a25c");
 
-class CHBClient {
+class CSPHMediaDblCtrlProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHMediaDblCtrlProxy : public CHBClient {
-public:
-    CSPHMediaDblCtrlProxy(int a, int b);
+    CSPHMediaDblCtrlProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHMediaDblCtrlProxy();
 
 private:
     int m_requests[2];
 };
 
-CSPHMediaDblCtrlProxy::CSPHMediaDblCtrlProxy(int a, int b)
-    : CHBClient(a, b, 2, attributeInfo(), 0, m_requests)
+CSPHMediaDblCtrlProxy::CSPHMediaDblCtrlProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 2, attributeInfo(), 0, m_requests)
 {
 }
 
-CSPHMediaDblCtrlProxy *createCSPHMediaDblCtrlProxy(int a, int b) __asm__("FUN_0918a300");
+CSPHMediaDblCtrlProxy *createCSPHMediaDblCtrlProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0918a300");
 
-CSPHMediaDblCtrlProxy *createCSPHMediaDblCtrlProxy(int a, int b)
+CSPHMediaDblCtrlProxy *createCSPHMediaDblCtrlProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHMediaDblCtrlProxy(a, b);
+    return new CSPHMediaDblCtrlProxy(key, channel);
 }

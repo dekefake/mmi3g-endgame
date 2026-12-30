@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN25CASWDLCheckedSocketStreamC1EP14CCOMConnectioni=0x086be548 _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 _ZN11CHBPairListC1ERKS_=0x0806c508 _ZN11CHBPairListD1Ev=0x0804d4b0 _ZN13CHBStringListC1ERKS_=0x0831b288 _ZN13CHBStringListD1Ev=0x080728e0 */
+
+#include "CHBString.h"
 
 class CCOMConnection;
 
@@ -7,12 +9,6 @@ class CCOMPeer
 {
 public:
     CCOMConnection *connection() __asm__("FUN_086bd118");
-    int m_0;
-};
-
-class CHBString
-{
-public:
     int m_0;
 };
 

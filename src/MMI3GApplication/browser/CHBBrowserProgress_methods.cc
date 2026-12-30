@@ -3,19 +3,12 @@
 #pragma interface
 
 #include "CHBMutex.h"
+#include "CHBString.h"
 
 class SData;
 class SData2;
 class SData3;
 class CGFIFOQueue;
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data0[4];
-};
 
 class CBrowserCertificateDialogData {
 public:

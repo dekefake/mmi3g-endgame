@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CVMValueD1Ev=0x08307218 _ZTV17CHBDmsTraceOutput=0x09486b5c _ZN19CDmsTraceOutputBaseC2Ev=0x08321d90 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN17CHBDmsTraceOutputC1ERKiRK9CHBString=0x08308da0 _ZN9CHBStringC2ERKS_=0x08078b38 _ZN14CHBDmsJobEntryC1ERK9CHBStringRK11CHBDmsJobId=0x08309a98 _ZN9CHBStringD2Ev=0x08077774 _ZN14CHBDmsJobEntryD1Ev=0x08309ac4 _ZN19CHBSqlFunctionEntryD1Ev=0x08309b8c _ZN17CGPointerListBaseC2Ev=0x0805f2ec _ZN14CHBDmsSqlBatchC1Ev=0x08309ba4 _ZN14CDmsJobMapBaseD2Ev=0x08309cdc _ZN12CHBDmsJobMapD1Ev=0x08309cf4 _ZN16CDmsTableMapBaseD2Ev=0x0830c448 _ZN14CHBDmsTableMapD1Ev=0x0830c460 _ZN18CHBDmsListenerListC1Ei=0x0830d444 _ZN19CHBSqlFunctionEntryC1ERKS_=0x083207d4 */
 
 #pragma interface
+
+#include "CHBString.h"
 
 class CHBDmsJobId;
 
@@ -30,14 +32,6 @@ public:
     CGPointerListBase();
 
     int m_0[3];
-};
-
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    int m_0;
 };
 
 class CHBDmsJobEntry : public CHBString {

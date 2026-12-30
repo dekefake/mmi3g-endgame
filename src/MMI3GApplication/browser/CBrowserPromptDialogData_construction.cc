@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN14CBrowserObjectC2Ev=0x083bd6fc _ZN19CBrowserDrawHandlerC1Eii=0x083bb9d0 _ZN24CBrowserPromptDialogDataC1ERKS_=0x083b61e0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV19CBrowserDrawHandler=0x094f07ac */
 #pragma interface
 
-class CHBString {
-public:
-    CHBString(const CHBString &other);
-    ~CHBString();
-
-    char m_data0[4];
-};
+#include "CHBString.h"
 
 class CBrowserPromptDialogData {
 public:

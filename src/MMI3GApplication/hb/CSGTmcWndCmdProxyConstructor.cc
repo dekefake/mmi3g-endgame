@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN17CSGTmcWndCmdProxyC1Eii=0x08d5f3ec _ZTV17CSGTmcWndCmdProxy=0x0983bbb0 _ZN13CTmcEventListC1Ev=0x080e3b00 _ZN10CTmcHandleC1Ev=0x080d4244 _ZN14CTmcEventRangeC1Ev=0x080d4d3c _ZN12Attribute224C1Ev=0x080dd394 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN17CSGTmcWndCmdProxyC1EPKcRK10CHBChannel=0x08d5f3ec _ZTV17CSGTmcWndCmdProxy=0x0983bbb0 _ZN13CTmcEventListC1Ev=0x080e3b00 _ZN10CTmcHandleC1Ev=0x080d4244 _ZN14CTmcEventRangeC1Ev=0x080d4d3c _ZN12Attribute224C1Ev=0x080dd394 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
+#include "CHBProxyBase.h"
 
-void *operator new(unsigned size) throw();
-
-const int *attributeInfo() __asm__("FUN_08d5f258");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08d5f258");
 
 struct CTmcEventList {
     CTmcEventList();
@@ -39,9 +29,9 @@ struct Attribute224 {
     int m_0[49];
 };
 
-class CSGTmcWndCmdProxy : public CHBClient {
+class CSGTmcWndCmdProxy : public CHBProxyBase {
 public:
-    CSGTmcWndCmdProxy(int a, int b);
+    CSGTmcWndCmdProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGTmcWndCmdProxy();
 
 private:
@@ -58,14 +48,14 @@ private:
     Attribute224 m_224;
 };
 
-CSGTmcWndCmdProxy::CSGTmcWndCmdProxy(int a, int b)
-    : CHBClient(a, b, 16, attributeInfo(), m_versions, m_requests)
+CSGTmcWndCmdProxy::CSGTmcWndCmdProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 16, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSGTmcWndCmdProxy *createCSGTmcWndCmdProxy(int a, int b) __asm__("FUN_08d5f498");
+CSGTmcWndCmdProxy *createCSGTmcWndCmdProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08d5f498");
 
-CSGTmcWndCmdProxy *createCSGTmcWndCmdProxy(int a, int b)
+CSGTmcWndCmdProxy *createCSGTmcWndCmdProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGTmcWndCmdProxy(a, b);
+    return new CSGTmcWndCmdProxy(key, channel);
 }

@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN29CSPHCarSuspensionControlProxyC1Eii=0x0916543c _ZTV29CSPHCarSuspensionControlProxy=0x099d4e14 _ZN12Attribute100C1Ev=0x091667e4 _ZN12Attribute192C1Ev=0x091668e8 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN29CSPHCarSuspensionControlProxyC1EPKcRK10CHBChannel=0x0916543c _ZTV29CSPHCarSuspensionControlProxy=0x099d4e14 _ZN12Attribute100C1Ev=0x091667e4 _ZN12Attribute192C1Ev=0x091668e8 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_091653ec");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_091653ec");
 
 struct Attribute100 {
     Attribute100();
@@ -26,9 +17,9 @@ struct Attribute192 {
     int m_0[23];
 };
 
-class CSPHCarSuspensionControlProxy : public CHBClient {
+class CSPHCarSuspensionControlProxy : public CHBProxyBase {
 public:
-    CSPHCarSuspensionControlProxy(int a, int b);
+    CSPHCarSuspensionControlProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHCarSuspensionControlProxy();
 
 private:
@@ -37,14 +28,14 @@ private:
     int m_versions[21];
 };
 
-CSPHCarSuspensionControlProxy::CSPHCarSuspensionControlProxy(int a, int b)
-    : CHBClient(a, b, 36, attributeInfo(), m_versions, 0)
+CSPHCarSuspensionControlProxy::CSPHCarSuspensionControlProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 36, attributeInfo(), m_versions, 0)
 {
 }
 
-CSPHCarSuspensionControlProxy *createCSPHCarSuspensionControlProxy(int a, int b) __asm__("FUN_091654ac");
+CSPHCarSuspensionControlProxy *createCSPHCarSuspensionControlProxy(const char *key, const CHBChannel &channel) __asm__("FUN_091654ac");
 
-CSPHCarSuspensionControlProxy *createCSPHCarSuspensionControlProxy(int a, int b)
+CSPHCarSuspensionControlProxy *createCSPHCarSuspensionControlProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHCarSuspensionControlProxy(a, b);
+    return new CSPHCarSuspensionControlProxy(key, channel);
 }

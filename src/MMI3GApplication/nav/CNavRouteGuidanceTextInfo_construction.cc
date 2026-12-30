@@ -1,8 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CNavSignpostC1Ei=0x08e33658 _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16CRouteRingReaderC2Ev=0x08e45ecc _ZN23CNavSpeechOutputFromMMIC1Ei=0x081f1614 _ZN25CNavRouteGuidanceTextInfoC1Ei=0x081ef834 _ZTV23CNavSpeechOutputFromMMI=0x0941538c _ZTV25CNavRouteGuidanceTextInfo=0x09414918 */
 #pragma interface
 
-extern const char hbEmptyString[] __asm__("d_09a31390");
+#include "CHBString.h"
 
 class SData;
 
@@ -11,14 +11,6 @@ public:
     CRouteRingReader();
     ~CRouteRingReader();
     virtual void vf00();
-};
-
-class CHBString {
-public:
-    CHBString() : m_text(hbEmptyString) {}
-    ~CHBString();
-
-    const char *m_text;
 };
 
 class CNavSignpost {

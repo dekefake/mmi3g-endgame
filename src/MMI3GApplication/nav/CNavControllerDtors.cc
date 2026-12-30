@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN10CDTCPTimerD1Ev=0x08094ab4 _ZN12CNavLocationD1Ev=0x080ff20c _ZN13CGNavDCHelperD0Ev=0x08da8cbc _ZN13CGNavDCHelperD1Ev=0x08da8e2c _ZN13CGNavDCHelperD2Ev=0x08da8d84 _ZN13CGNavDistanceD1Ev=0x0834557e _ZN13CatalogFieldBD1Ev=0x08569dd8 _ZN16CGMapTrafficAreaD1Ev=0x0811175c _ZN16CImportExportFSMD0Ev=0x085a2de4 _ZN16CNavRouteFromGRMD0Ev=0x081ecd68 _ZN16CNavRouteFromGRMD1Ev=0x081ecdd8 _ZN17CGMapManeuverInfoD1Ev=0x0833fb48 _ZN17CMapPresLocationsD0Ev=0x08569ec0 _ZN17CMapPresLocationsD1Ev=0x08569fa8 _ZN18CGNavAppAttributeWD1Ev=0x081310c0 _ZN20CGNavRouteDataVectorD1Ev=0x08153bc4 _ZN22CGMapTrafficControllerD0Ev=0x08da537c _ZN22CMapViewerDestinationsD1Ev=0x08111c58 _ZN24CGNavDCHelperPrimaryBaseD2Ev=0x080753b4 _ZN24CMapPresLocationsMemberCD1Ev=0x08569ce8 _ZN25CGNavDCHelperTertiaryBaseD2Ev=0x0804d544 _ZN26CGNavDCHelperSecondaryBaseD2Ev=0x08108b10 _ZN27CImportExportFSMPrimaryBaseD2Ev=0x080857fc _ZN27CNavRouteFromGRMPrimaryBaseD2Ev=0x08e45ee4 _ZN28CMapPresLocationsPrimaryBaseD2Ev=0x08178e4c _ZN29CGMapTrafficControllerMemberAD1Ev=0x0856cc1c _ZN29CImportExportFSMSecondaryBaseD2Ev=0x085a1ee0 _ZN29CMapPresLocationsTertiaryBaseD2Ev=0x0871466c _ZN29CNavRouteFromGRMSecondaryBaseD2Ev=0x081ecc5c _ZN30CMapPresLocationsSecondaryBaseD2Ev=0x08108b10 _ZN33CGMapTrafficControllerPrimaryBaseD2Ev=0x080753b4 _ZN35CGMapTrafficControllerSecondaryBaseD2Ev=0x0804d544 _ZN36CGMapTrafficControllerQuaternaryBaseD2Ev=0x08da5120 _ZN9CHBStringD1Ev=0x08077774 _ZTV13CGNavDCHelper=0x0984dd48 _ZTV16CImportExportFSM=0x09578414 _ZTV16CNavRouteFromGRM=0x09413a90 _ZTV17CMapPresLocations=0x09561b64 _ZTV22CGMapTrafficController=0x0984d858 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBString.h"
 
 extern short g_state_09a32988 __asm__("d_09a32988");
 
@@ -131,12 +133,6 @@ public:
 class CDTCPTimer {
 public:
     ~CDTCPTimer();
-    int m_data;
-};
-
-class CHBString {
-public:
-    ~CHBString();
     int m_data;
 };
 

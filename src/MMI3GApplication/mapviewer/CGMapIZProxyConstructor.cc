@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN12CGMapIZProxyC1Eii=0x08d271bc _ZTV12CGMapIZProxy=0x09832f84 _ZN17CGMapManeuverListC1Ev=0x080c09d4 _ZN15CGMapViewCameraC1Ev=0x08d30aa4 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN12CGMapIZProxyC1EPKcRK10CHBChannel=0x08d271bc _ZTV12CGMapIZProxy=0x09832f84 _ZN17CGMapManeuverListC1Ev=0x080c09d4 _ZN15CGMapViewCameraC1Ev=0x08d30aa4 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_08d27020");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_08d27020");
 
 struct CGMapManeuverList {
     CGMapManeuverList();
@@ -26,9 +17,9 @@ struct CGMapViewCamera {
     int m_0[11];
 };
 
-class CGMapIZProxy : public CHBClient {
+class CGMapIZProxy : public CHBProxyBase {
 public:
-    CGMapIZProxy(int a, int b);
+    CGMapIZProxy(const char *key, const CHBChannel &channel);
     virtual ~CGMapIZProxy();
 
 private:
@@ -39,14 +30,14 @@ private:
     CGMapViewCamera m_196;
 };
 
-CGMapIZProxy::CGMapIZProxy(int a, int b)
-    : CHBClient(a, b, 20, attributeInfo(), m_versions, m_requests)
+CGMapIZProxy::CGMapIZProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 20, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CGMapIZProxy *createCGMapIZProxy(int a, int b) __asm__("FUN_08d27230");
+CGMapIZProxy *createCGMapIZProxy(const char *key, const CHBChannel &channel) __asm__("FUN_08d27230");
 
-CGMapIZProxy *createCGMapIZProxy(int a, int b)
+CGMapIZProxy *createCGMapIZProxy(const char *key, const CHBChannel &channel)
 {
-    return new CGMapIZProxy(a, b);
+    return new CGMapIZProxy(key, channel);
 }

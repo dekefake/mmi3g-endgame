@@ -1,18 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN23CSGErrorMemoryCtrlProxyC1Eii=0x0902c7e0 _ZTV23CSGErrorMemoryCtrlProxy=0x0997c99c _ZN12CHBErrorDataC1Ev=0x08c7aa10 */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN23CSGErrorMemoryCtrlProxyC1EPKcRK10CHBChannel=0x0902c7e0 _ZTV23CSGErrorMemoryCtrlProxy=0x0997c99c _ZN12CHBErrorDataC1Ev=0x08c7aa10 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0902c784");
-
-class CHBClient {
-public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0902c784");
 
 struct CHBErrorData {
     CHBErrorData();
@@ -20,9 +11,9 @@ struct CHBErrorData {
     int m_0;
 };
 
-class CSGErrorMemoryCtrlProxy : public CHBClient {
+class CSGErrorMemoryCtrlProxy : public CHBProxyBase {
 public:
-    CSGErrorMemoryCtrlProxy(int a, int b);
+    CSGErrorMemoryCtrlProxy(const char *key, const CHBChannel &channel);
     virtual ~CSGErrorMemoryCtrlProxy();
 
 private:
@@ -30,14 +21,14 @@ private:
     CHBErrorData m_112;
 };
 
-CSGErrorMemoryCtrlProxy::CSGErrorMemoryCtrlProxy(int a, int b)
-    : CHBClient(a, b, 18, attributeInfo(), 0, m_requests)
+CSGErrorMemoryCtrlProxy::CSGErrorMemoryCtrlProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 18, attributeInfo(), 0, m_requests)
 {
 }
 
-CSGErrorMemoryCtrlProxy *createCSGErrorMemoryCtrlProxy(int a, int b) __asm__("FUN_0902c83c");
+CSGErrorMemoryCtrlProxy *createCSGErrorMemoryCtrlProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0902c83c");
 
-CSGErrorMemoryCtrlProxy *createCSGErrorMemoryCtrlProxy(int a, int b)
+CSGErrorMemoryCtrlProxy *createCSGErrorMemoryCtrlProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSGErrorMemoryCtrlProxy(a, b);
+    return new CSGErrorMemoryCtrlProxy(key, channel);
 }

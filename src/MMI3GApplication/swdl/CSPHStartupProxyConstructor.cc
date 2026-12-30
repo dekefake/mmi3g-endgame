@@ -1,22 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN9CHBClientC2EiiiPKiPvS2_=0x080936c8 _ZN16CSPHStartupProxyC1Eii=0x0871df9c _ZTV16CSPHStartupProxy=0x095d878c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN16CSPHStartupProxyC1EPKcRK10CHBChannel=0x0871df9c _ZTV16CSPHStartupProxy=0x095d878c _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
-void *operator new(unsigned size) throw();
+#include "CHBProxyBase.h"
 
-const int *attributeInfo() __asm__("FUN_0871df44");
+const CHBProxyInfo *attributeInfo() __asm__("FUN_0871df44");
 
-class CHBClient {
+class CSPHStartupProxy : public CHBProxyBase {
 public:
-    CHBClient(int a, int b, int service, const int *info, void *versions, void *requests);
-    virtual ~CHBClient();
-
-private:
-    char m_4[96];
-};
-
-class CSPHStartupProxy : public CHBClient {
-public:
-    CSPHStartupProxy(int a, int b);
+    CSPHStartupProxy(const char *key, const CHBChannel &channel);
     virtual ~CSPHStartupProxy();
 
 private:
@@ -25,14 +16,14 @@ private:
     int m_requests[4];
 };
 
-CSPHStartupProxy::CSPHStartupProxy(int a, int b)
-    : CHBClient(a, b, 15, attributeInfo(), m_versions, m_requests)
+CSPHStartupProxy::CSPHStartupProxy(const char *key, const CHBChannel &channel)
+    : CHBProxyBase(key, channel, 15, attributeInfo(), m_versions, m_requests)
 {
 }
 
-CSPHStartupProxy *createCSPHStartupProxy(int a, int b) __asm__("FUN_0871dff4");
+CSPHStartupProxy *createCSPHStartupProxy(const char *key, const CHBChannel &channel) __asm__("FUN_0871dff4");
 
-CSPHStartupProxy *createCSPHStartupProxy(int a, int b)
+CSPHStartupProxy *createCSPHStartupProxy(const char *key, const CHBChannel &channel)
 {
-    return new CSPHStartupProxy(a, b);
+    return new CSPHStartupProxy(key, channel);
 }

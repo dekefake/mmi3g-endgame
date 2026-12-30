@@ -15,7 +15,7 @@
 #include "../object/CHBParameter.h"
 #include "../object/CHBParameterList.h"
 #include "../object/CHBRecordColumn.h"
-#include "../object/CHBString.h"
+#include "CHBString.h"
 #include "../object/CMMIStateProperty.h"
 #include "../object/CMmeRemoteBlock.h"
 #include "CHBMemoryStream.h"

@@ -4,6 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBString.h"
 
 class CCallListFSMSecondaryBase {
 public:
@@ -14,12 +15,6 @@ public:
 class CCallListFSMMemberB {
 public:
     ~CCallListFSMMemberB();
-    int m_data;
-};
-
-class CHBString {
-public:
-    ~CHBString();
     int m_data;
 };
 
