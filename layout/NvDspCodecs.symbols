@@ -2292,6 +2292,7 @@
 809cad00 h264mp_one_to_one
 809cd400 h264mp_fill_bs_extra_top_edge
 809cd4c8 h264mp_fill_bs_extra_left_edge
+809cde60 h264mp_mbaff_cross_pmbair
 809ce210 h264mp_fld_to_mbaff
 809d0560 ac3_parse_bsi
 809d0d9c ac3_read_bsi
