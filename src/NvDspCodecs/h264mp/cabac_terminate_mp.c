@@ -23,6 +23,7 @@
 
 #define H264_MAIN
 #include "h264mp_types.h"
+
 unsigned h264mp_cabac_terminate(CabacEngine *cabac, Bitstream *bits)
 {
     unsigned short offset = cabac->offset;
@@ -33,18 +34,19 @@ unsigned h264mp_cabac_terminate(CabacEngine *cabac, Bitstream *bits)
         bin = 1;
     } else {
         while (range < 256) {
-unsigned pos = bits->position;
- unsigned *data = bits->data;
- unsigned size = bits->size;
- unsigned bit;
-range <<= 1;
-bits->position = pos + 1;
-bit = data[pos >> 5];
-offset <<= 1;
-bit >>= (31 - (pos & 31));
-if (bits->position > size)
- h264mp_error(31, ((MainCabacEnv *)cabac)->decoder);
-offset |= bit & 1;
+            unsigned pos = bits->position;
+            unsigned *data = bits->data;
+            unsigned size = bits->size;
+            unsigned bit;
+
+            range <<= 1;
+            bits->position = pos + 1;
+            bit = data[pos >> 5];
+            offset <<= 1;
+            bit >>= (31 - (pos & 31));
+            if (bits->position > size)
+                h264mp_error(31, ((MainCabacEnv *)cabac)->decoder);
+            offset |= bit & 1;
         }
     }
     cabac->range = range;

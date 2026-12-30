@@ -66,7 +66,35 @@ void fn_808fa258(H264Decoder *decoder, int size, unsigned char field_shift)
 
 int h264mp_max_dpb_frames(const SequenceParameterSet *sps, H264Decoder *decoder)
 {
-    int frames = 3110400 / (sps->width_in_mbs * sps->height_in_mbs) / 384;
+    int level = (signed char)sps->level_idc;
+    int size = 3110400;
+    int frames;
+
+    level = level < 30 ? 30 : level;
+    level = 30 < level ? 30 : level;
+    level = level > 30 ? 30 : level;
+    switch (level) {
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 20:
+    case 21:
+    case 22:
+    case 30:
+    case 31:
+    case 32:
+    case 40:
+    case 41:
+    case 42:
+    case 50:
+    case 51:
+        break;
+    default:
+        H264(error)(ERROR_LEVEL, decoder);
+        break;
+    }
+    frames = size / (sps->width_in_mbs * (sps->height_in_mbs << (1 - sps->frame_mbs_only_flag))) / 384;
     if (frames >= 16)
         frames = 16;
     return frames;
