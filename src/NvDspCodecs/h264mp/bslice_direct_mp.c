@@ -68,14 +68,6 @@ typedef struct {
     unsigned char unknown_49[11];
 } MainPicBuf;
 
-typedef struct {
-    unsigned char unknown_0[60];
-    const unsigned char *num_submb_part;
-    unsigned char unknown_40[84];
-    const unsigned char *top_left_mb_part_indx_mod;
-    const unsigned char *submb_indx_mod_sp_drct;
-} MainDirectTables;
-
 typedef void (*ParseMvDirectFn)(H264Decoder *, MainPicBuf *, DirectMv *, unsigned char, int, MainMbInfo *);
 
 void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
@@ -91,7 +83,7 @@ void h264mp_mbaff_cross_pmbair(H264Decoder *decoder, MainPicBuf *col_pic, Direct
 void h264mp_fld_to_mbaff(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
                          int sub_mb_ofst, MainMbInfo *cur_mb_info);
 
-#pragma CODE_SECTION(h264mp_one_to_one, ".text:_h264mp_one_to_one")
+#pragma CODE_SECTION(h264mp_one_to_one, ".text_one_to_one")
 void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
                        int sub_mb_ofst, MainMbInfo *cur_mb_info)
 {
@@ -102,8 +94,8 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
     col_mb_pred_mode = col_zero_flag_start[decoder->sub_mb_num];
     init_colzero_flag = col_zero_flag_start[decoder->sub_mb_num] & 1;
     col_mb_pred_mode >>= 6;
-    direct->col_zeroflag_change = 0;
     direct->vert_mv_scale = 0;
+    direct->col_zeroflag_change = 0;
 
     if (wd_x == 16) {
         decoder->curr_b_type = (!!col_mb_pred_mode);
@@ -134,20 +126,20 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
 
     {
         const unsigned char *top_lt_mb_part_idx;
-        unsigned char col_sub_mb_pred_mode, blk, sub_blk, submb_col = 0;
-        unsigned char num_sub_blks, direct8x8inf, *col_zero_flag;
-        const unsigned char *num_sub_mb_part = ((const MainDirectTables *)decoder->tables)->num_submb_part;
+        unsigned char col_sub_mb_pred_mode, blk, sub_blk, submb_col;
+        unsigned char num_sub_blks, direct8x8inf, *col_zero_flag, sub_mb_num;
+        const unsigned char *num_sub_mb_part = ((const unsigned char **)decoder->tables)[15];
         unsigned char num_partitions = 0, partition_size;
         unsigned short mv_index;
         const unsigned char *top_lt_sub_mb_idx;
 
         sub_mb_num = decoder->sub_mb_num;
         direct8x8inf = decoder->slice->direct_8x8_inference_flag;
-        top_lt_mb_part_idx = ((const MainDirectTables *)decoder->tables)->top_left_mb_part_indx_mod + (3 << 1) + 1;
+        top_lt_mb_part_idx = ((const unsigned char **)decoder->tables)[37] + (3 << 1) + 1;
 
         for (blk = 0; blk < num_blks; blk++) {
             partition_size = 3;
-            top_lt_sub_mb_idx = ((const MainDirectTables *)decoder->tables)->submb_indx_mod_sp_drct;
+            top_lt_sub_mb_idx = ((const unsigned char **)decoder->tables)[38];
             if (direct8x8inf == 1) {
                 submb_col = sub_mb_num | (sub_mb_num >> 1);
                 mv_index = sub_mb_ofst + submb_col;
