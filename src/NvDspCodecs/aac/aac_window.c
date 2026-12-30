@@ -1,6 +1,6 @@
 #include "aac_channel.h"
 
-void aac_window(const int *in, const int *overlap, short *out, const short *window, int shift, short count, short stride)
+void aac_window(const int *in, const int *overlap, short *out, const short *window, short shift, short count, short stride)
 {
     int i;
     int value;

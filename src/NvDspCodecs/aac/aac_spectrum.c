@@ -21,16 +21,15 @@ void aac_dequantize(int *out, const short *in, int count, const int *pow43)
 {
     double second;
     int value;
-    double first;
+    const double *next;
     int position;
     int i;
     int peak;
     int magnitude;
-    const double *next;
+    double first;
     int fraction;
     int x;
     int peaks;
-    short rest;
     int index;
 
     peaks = 0;
@@ -60,17 +59,17 @@ void aac_dequantize(int *out, const short *in, int count, const int *pow43)
             if (magnitude < 512) {
                 value = pow43[magnitude] >> 4;
             } else {
-                index = magnitude >> 4;
+                index = (x < 0 ? -x : x) >> 4;
                 position = magnitude << 11;
                 fraction = position - (position & 0xffff8000);
-                rest = 32767 - fraction;
-                value = _mpylir(fraction, pow43[index + 1]) + _mpylir(rest, pow43[index]);
+                value = _mpylir((short)(32767 - fraction), pow43[index]) + _mpylir((short)fraction, pow43[index + 1]);
                 value = _mpylir(20643, value) << 2;
             }
             if (x < 0) {
-                value = -value;
+                *out++ = -value;
+            } else {
+                *out++ = value;
             }
-            *out++ = value;
         }
     }
 }

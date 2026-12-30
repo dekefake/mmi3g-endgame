@@ -5,6 +5,40 @@
 #define NOISE_FIRST_BITS 9
 #define NOISE_FIRST_OFFSET 256
 
+int aac_sqrt(unsigned value, int bits);
+
+void aac_noise_generate(int gain, int shift, int *spectrum, int start, int stop, short *seed)
+{
+    int i;
+    int value;
+    int energy = 0;
+    int even;
+    short norm;
+    short random;
+
+    if (start < stop) {
+        random = *seed;
+        for (i = start; i < stop; i++) {
+            random = random * 1321 + 14975;
+            value = _sshl(random, 13);
+            spectrum[i] = value;
+            energy = _sadd(energy, mul32_q31(value, value));
+        }
+        *seed = random;
+    }
+    norm = _norm(energy);
+    even = norm & ~1;
+    if (norm) {
+        energy = _sshvl(energy, even);
+        shift -= even >> 1;
+    }
+    energy = aac_sqrt(energy, 32);
+    gain = div32_pos_norm(gain, energy);
+    for (i = start; i < stop; i++) {
+        spectrum[i] = _sshvr(mul32_q31(spectrum[i], gain), shift);
+    }
+}
+
 void aac_noise_set_correlated(AacChannel *channel, short group, short band)
 {
     AacNoise *noise = &channel->noise;
