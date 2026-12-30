@@ -142,6 +142,23 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   field, not a local. `dspmatch.py` checks only the first packet of a `.gap` function: its MATCH there means nothing.
 - A function next to one with a 32-byte aligned loop gets `|| nop 1` pads: it matches only with that neighbour in the file.
 - `z = _mpyli(..); sum = _lo(z); *y++ = _ext(_lo(z), 0, 16)` keeps a store that `sum >> 16` drops.
+- `NULL == p` gives `cmpeq 0,p` and a branch, `p == NULL` a test of `p` itself. A named local for a call's result, and the block it is declared in,
+  changes registers far from the statement. A store that runs on both paths stands before the `if`.
+- The element type of a pointer picks its zero register: `int` shares the loop counter's, `unsigned` gets its own, `void *` makes the loop reload the list.
+- An argument register loaded from memory and untouched at a call is one more argument. `a = load; b = a` loads into a scratch register and copies.
+  `x = expr; flag = 1; return x;` keeps the last store from being copied into each predecessor.
+- `x = -x; x = x < 31 ? x : 31;` as two statements makes a stack temporary, as one it compares with -31. `(short)_norm(x)` keeps the `ext`. A struct with one
+  member puts a `short` in an 8-byte stack slot. An inline function passed to a macro that uses its argument twice is expanded twice.
+- `*out++ = *node->picture` copies a struct differently from `memcpy`. Loop pads depend on the function's offset mod 32 in its file, so a file has to start
+  where the image's file does.
+- Exp-Golomb reads: the reader takes the `Bitstream *`, not the address of its position. Read into an `unsigned char` local, store `value + 4` in the field and
+  check the field. Each count has its own local, declared in the order that gives the registers. `!(a == 66 || b == 1)` and `a != 66 && b != 1` differ in registers.
+- An aggregate initializer without its last member loads that byte from `.const`. A conditional load written before an unconditional one keeps the compiler
+  from merging the two.
+- Tables of pointers: a plain `t[n] = X;` list in ascending order. Each `case` has its own locals, also its own loop counter. Stack objects are declared in
+  address order. A caller-saved register that stays live across a call means that the callee is in the same file. An `int` flag can become 0 and -1, an
+  `unsigned char` stays 0 and 1.
+- One address may have several names in `layout/NvDspCodecs.symbols` (`address name alias...`): the linker's section start symbols share the address of a function.
 
 ### Parked
 
@@ -167,9 +184,9 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, only the last loop differs. All its operations are right, but the image pulls the `else` that stores 0 into the delay slots of the branch. Alone the loop compiles that way, in the whole function in no form tried. Three-argument `_extu` gives the image's mask and second byte |
-| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 6,700 forms tried, the last 3,800 without any gain: it needs another structure |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and 59 of 125: the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse |
+| `sbcenc_pack_frame` | 111 of 848: the first 691 words are the same, only the last loop differs. All its operations are right, but the image pulls the `else` that stores 0 into the delay slots of the branch. Alone the loop compiles that way, in the whole function in no form tried: two of the earlier `while (scalefactor[ch][sb] < sample)` loops are enough to prevent it. Three-argument `_extu` gives the image's mask and second byte |
+| `sbcenc_matrix_8_subbands` | 219 of 416, schedule and registers; 6,700 forms tried, the last 3,800 without any gain. Symbolic execution gives the same expressions, operand order and table addresses as the image; only the order of the loads from Y differs (3,2,5,6 in the image, 2,6,3,5 in ours) |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 24 of 104 and 59 of 125: the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse. Drafts outside the tree get to 21 and 55 words (PCM pointer set at its declaration); 1,944 more forms tried |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
@@ -195,18 +212,34 @@ Words that differ of the function's length, best draft:
 | `mpeg2_alg_alloc`, `mpeg2_start_picture`, `mpeg2_decode_frame`, `mpeg2_init_buffers` | 59 of 66 (16 bytes less stack), 283 of 322, 135 of 151, 142 of 170 the same |
 | `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
-| `h264bp_i_slice_data`, `h264bp_p_slice_data`, `h264bp_finish_picture`, `h264bp_end_of_picture` | 261 of 265 (order of two zero stores), 359 of 420, 120 of 128 (`a13` or `a11`), 127 of 182 the same |
-| `h264bp_decode_intra_mb`, `h264bp_decode_i_mbs`, `h264bp_dec_ref_pic_marking`, `h264bp_update_qp`, `h264bp_skip_mb` | 254 of 304, 201 of 273, 159 of 209, 79 of 104, 71 of 113 the same |
-| `h264bp_extend_side` | 2 of 210 words: two parallel moves swapped |
+| `h264bp_finish_picture`, `h264bp_end_of_picture` | 126 of 128 (`slice`, `order`, `idr` want `a10`, `a11`, `a13`; all 120 declaration orders tried), 134 of 182 (the image keeps `previous_id` in a register with two conditional `mvk 254`, ours folds it) |
+| `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried |
+| `h264bp_decode_p_mbs`, `h264bp_decode_i_mbs` | 326 of 443 (`index` and `mb_type` swap `b10` and `b12`, load order at the loop end; the best one to retry), 166 of 273 (the image extends `next` to 16 bits later) |
+| `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` and keeps `decoder` in `a11`; 482 declaration orders tried), 201 of 452 (store order; 7 instructions too long) |
+| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (spill slot order; its call of 0x8098ef40 scores higher with `int` parameters), 49 of 354 (136 bytes of stack in the image, 120 in ours) |
+| `h264bp_update_qp`, `h264bp_skip_mb` | 63 of 104 (stores come after the `chroma_qp` load), 70 of 113 (order of zero stores and copies) |
+| `h264bp_update_slice_group_map` | 203 of 221 without registers: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` throughout; 1,024 declaration orders tried |
+| `h264bp_delete_gap_frm_mmco` | 9 of 189 words: the second late `h264bp_error` call goes through `b6`, not `b5`; Main's copy too. 1,536 declaration orders and 512 rewrites tried |
+| `h264bp_read_pcm_mb` | 138 of 163 the same |
+| 0x8092b040 (`edge_rows.c`), 0x80924700 (`frame_gap.c`) | 39 of 103 words, registers of the B side only; 155 of 204 words, the image spills `max_frame_num` |
+| 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
+| 0x80928594 (batch window), `h264bp_set_left_part` (`output_window.c`) | 207 words for 204, early draft; close, registers |
+| 0x8091d040, 0x8091d1d8, 0x8091cd10 (outside the tree: `dma.c` is one whole entry) | drafts, 303 of 311 words long the second |
+| `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | early drafts |
+| `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
+| `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
+| `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders and 1,536 declaration orders tried |
 | 0x8092dd00 (reconstruction), 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | loop body right but a shared zero; registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
-| `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0, 0x80990000 | drafts outside the tree, 113 of 293 to 95 of 144 |
-| `aac_decode_channel_pair`, `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 124 of 129 (a call through `b5`, not `a3`), 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
-| `aac_clear_side_info` | only loop padding, probably needs 0x80943f80 in the same file |
+| `h264bp_ref_list_reordering`, `h264bp_error`, 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 84 of 293 (766 forms), 50 of 75 (the image keeps `decoder` in both `a10` and `b10`), 100 of 136, 86 of 144 |
+| `aac_alg_free`, `aac_read_program_config`, `aac_work_buffers` (0x80984e00) | 38 of 41 (store order), 393 of 398 (pointer and counter swapped), 5 of 8 words the same |
 | `aac_skip_bits`, `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move`, `aac_read_audio_specific_config`, `aac_control`, `aac_process`, `aac_alg_moved`, `aac_alg_alloc` | 28 of 39, 55 of 121 (the image walks pointers), 175 of 232, 63 of 114, 181 of 236, 178 of 189, 88 of 142, 98 of 139, 66 of 99 the same |
 | `aac_state_start`, `aac_alg_init`, `aac_state_open` | first drafts, far off; the last uses three zero registers and stores 88, 100, 92, 104 like an unrolled loop |
-| `aac_tns_read`, `aac_tns_filter`, `aac_tns_parcor_to_lpc`, `aac_noise_read`, `aac_noise_reset_correlated` | registers and structure |
-| `aac_apply_mid_side`, `aac_headroom`, `aac_read_scale_factor`, `aac_shift`, `aac_read_stereo_mask` | drafts outside the tree: 5 of 92 words differ in the first (`a5` and `a7`), the others are further off |
+| `aac_apply_mid_side`, `aac_noise_read`, `aac_noise_reset_correlated`, `aac_shift` | 87 of 92 (`a5` and `a7` swapped), 60 of 66 (1012 and 90 swap `a3` and `a5`), 20 of 22 (the image loads the pointer twice before the first store; 504 forms), 91 of 104 (about 3,000 forms) |
+| `aac_read_short_spectrum`, `aac_long_filterbank`, `aac_short_filterbank` | 227 of 230 and 248 of 266 without registers, 214 of 360 (320 bytes of stack in the image, 280 in ours) |
+| `aac_apply_intensity`, `aac_read_stereo_mask`, `aac_tns_filter`, `aac_dequantize`, `aac_pre_twiddle`, `aac_post_twiddle` | 113 of 121, 81 of 114, 114 of 231, 174 of 302, 54 of 117, 50 of 100 without registers |
+| `aac_read_scale_factor`, 0x80946620 (square root), `aac_huffman_decode`, the noise generator, `aac_noise_apply` | drafts outside the tree: 66 of 82, 138 of 168, 376 of 956, 205 of 208, about 90 of 215 without registers |
+| AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
 | WMV9 0x80708e44, 0x80724e80, 0x80725744, 0x8070d194, 0x8070d434, 0x809132a0, 0x809147e0, 0x80701c0c, 0x80719c70, 0x807197d8, 0x8072db68, 0x80719e08, 0x8072f4cc, 0x8072dd68, 0x8071a050, 0x8070b708, 0x8070c18c, 0x8070c384, 0x8070c3f0, 0x80719af4 | registers, order or size; retry with the right compiler |
@@ -218,6 +251,14 @@ Words that differ of the function's length, best draft:
 
 H.264 Baseline's kernels at 0x8092e5e0-0x8092fac0, 0x80930ae0-0x80931e20 and 0x80932f80-0x80934e00 (about 18,000 bytes) stay assembly: they put the loop branch and
 the return branch in one packet, make constants in multiplier slots and store below the stack pointer without a frame, which the compiler never did. Not tried: `.sa`.
+
+The CAVLC table readers at 0x8098dac0-0x8098ec60 (Baseline) and 0x8099a000-0x8099b1a0 (Main) are hand-written too.
+
+The stock firmware's slice groups of type 5 (0x8092a520) take the direction flag the other way round than the H.264 standard.
+
+`h264bp_process` passes `decoder->slice` to 0x80927014, which uses it as a decoder: the image does so too, the reason is not known.
+
+`src/NvDspCodecs/h264/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice.
 
 `fn_8077c3e8`, 0x8077c9d8 and 0x80747680 stay assembly from the firmware file for good: they hold DTCP keys or copy them from tables.
 

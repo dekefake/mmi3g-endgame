@@ -49,8 +49,15 @@ def units(path):
 def symbols(path):
     for line in open(path):
         if line.strip() and not line.startswith("#"):
-            address, name = line.split()
+            address, name, *_ = line.split()
             yield int(address, 16), name
+
+
+def aliases(path):
+    for line in open(path):
+        if line.strip() and not line.startswith("#"):
+            address, _, *names = line.split()
+            yield from ((int(address, 16), name) for name in names)
 
 
 def disassemble(blob, base):
@@ -68,6 +75,7 @@ def disassemble(blob, base):
 class Image:
     def __init__(self, found, layout, names):
         self.names = names
+        self.aliases = []
         self.sections, self.text, self.labels = [], {}, set()
         for (name, address, size, kind), (at, blob) in zip(layout, found, strict=True):
             if (address, size) != (at, len(blob)):
@@ -279,6 +287,7 @@ def script(image):
         lines.append('  "%s" 0x%08x : SUBALIGN(1) { KEEP(*("%s")) }' % (name, address, name))
     lines.append("  __c6xabi_DSBT_BASE = 0x%08x;" % ticoff.STATIC_BASE)
     lines += ["  %s = 0x%08x;" % (n, a) for a, n in sorted([*image.names.items(), *image.first.items()]) if image.kind(a) is None]
+    lines += ["  %s = 0x%08x;" % (n, a) for a, n in image.aliases]
     return "\n".join(lines + ["  /DISCARD/ : { *(*) }", "}"]) + "\n"
 
 
@@ -299,6 +308,7 @@ def main():
         raise SystemExit("a name is used twice: %s" % ", ".join(sorted({n for n in names.values() if list(names.values()).count(n) > 1})))
     image = Image(records(open(args.elf, "rb").read()), sections(args.layout), names)
     image.labels |= set(names)
+    image.aliases = [*aliases(args.symbols)]
     image.first = {start: named[start] for start, _, stem, *_ in taken if named.get(start, stem) != stem}
     taken = [unit for unit in taken if image.kind(unit[0])]
     for start, size, stem, *_ in taken:

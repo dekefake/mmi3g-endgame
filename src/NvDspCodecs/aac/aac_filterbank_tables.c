@@ -1,19 +1,6 @@
-const struct {
-    short long_twiddle[256][4];
-    short short_twiddle[32][4];
-    unsigned int long_digit_reversal[64];
-    unsigned int short_digit_reversal[64];
-    short fft512_twiddle_512[128][3][2];
-    short fft512_twiddle_128[32][3][2];
-    short fft512_twiddle_32[8][3][2];
-    short fft512_twiddle_8[2][3][2];
-    short fft64_twiddle_64[16][3][2];
-    short fft64_twiddle_16[4][3][2];
-    short sine_window_long[1024];
-    short kbd_window_long[1024];
-    short sine_window_short[128];
-    short kbd_window_short[128];
-} aac_filterbank_tables = {
+#include "aac_transform.h"
+
+const AacFilterbankTables aac_filterbank_tables = {
     .long_twiddle = {
         {32767, 32767,    13,   113}, {32767, 32766,   214,   314}, {32765, 32764,   415,   515},
         {32762, 32760,   616,   716}, {32758, 32755,   817,   917}, {32752, 32749,  1018,  1118},

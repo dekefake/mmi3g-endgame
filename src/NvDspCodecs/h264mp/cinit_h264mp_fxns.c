@@ -8,7 +8,7 @@ extern void h264mp_moved(void);
 extern void h264mp_num_alloc(void);
 extern void h264mp_process(void);
 extern void h264mp_control(void);
-extern void L_808f5678(void);
+extern void h264mp_split_nal_units(void);
 extern void L_808f5768(void);
 extern void h264mp_default_params(void);
 extern void h264mp_version(void);
@@ -47,7 +47,7 @@ const struct {
         .process = h264mp_process,
         .xdm_control = h264mp_control,
         .codec = {
-            L_808f5678,
+            h264mp_split_nal_units,
             L_808f5768,
             h264mp_default_params,
             h264mp_version,

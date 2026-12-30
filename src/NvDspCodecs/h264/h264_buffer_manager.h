@@ -4,6 +4,11 @@
 #include "h264_buffer.h"
 
 #define MAX_BUFFERS 32
+#ifdef H264_MAIN
+#define MAX_POOL_BUFFERS 30
+#else
+#define MAX_POOL_BUFFERS 32
+#endif
 
 typedef struct {
     int size;
@@ -38,7 +43,7 @@ typedef struct BufferManager {
 typedef struct BufferSetup {
     BufferManager *manager;
     unsigned char count;
-    void *buffers[MAX_BUFFERS];
+    void *buffers[MAX_POOL_BUFFERS];
     void (*copy_buffer)(void *buffer);
 } BufferSetup;
 

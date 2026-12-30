@@ -9,8 +9,8 @@ extern void h264bp_moved(void);
 extern void h264bp_num_alloc(void);
 extern void h264bp_process(void);
 extern void h264bp_control(void);
-extern void L_80924b4c(void);
-extern void L_80924c68(void);
+extern void h264bp_split_nal_units(void);
+extern void h264bp_get_frame(void);
 extern void h264bp_default_params(void);
 extern void h264bp_version(void);
 extern void h264bp_register_sections(void);
@@ -48,8 +48,8 @@ const struct {
         .process = h264bp_process,
         .xdm_control = h264bp_control,
         .codec = {
-            L_80924b4c,
-            L_80924c68,
+            h264bp_split_nal_units,
+            h264bp_get_frame,
             h264bp_default_params,
             h264bp_version,
             h264bp_register_sections,

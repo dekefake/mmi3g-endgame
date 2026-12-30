@@ -2,6 +2,7 @@
 #define AAC_ICS_H
 
 #include "aac_bit_buffer.h"
+#include "aac_transform.h"
 
 enum { AAC_ONLY_LONG, AAC_LONG_START, AAC_EIGHT_SHORT, AAC_LONG_STOP };
 
@@ -78,7 +79,7 @@ typedef struct {
     unsigned short codebook_prefix[12][17][2];
     unsigned int scalefactor_prefix[21];
     unsigned int pow43_q17[513];
-    unsigned short pow2_quarter_q14[4];
+    short pow2_quarter_q14[4];
     char tns_max_bands[12][2][2];
     int tns_coef_3bit_q31[8];
     int tns_coef_4bit_q31[16];
@@ -89,7 +90,7 @@ typedef struct {
 typedef struct {
     const AacDecodeTables *decode;
     const AacSectionTables *section;
-    const char *filterbank;
+    const AacFilterbankTables *filterbank;
     const short *long_offsets[AAC_SAMPLING_RATES];
     const short *short_offsets[AAC_SAMPLING_RATES];
     const char *codebooks[13];

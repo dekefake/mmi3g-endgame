@@ -3,69 +3,28 @@
 
 #include "h264_slice.h"
 
-typedef struct SliceHeader {
-    unsigned char unknown_0[24];
-    unsigned short frame_num;
-    unsigned short ref_frame_num;
-    unsigned char unknown_1c[3];
-    unsigned char slice_type;
-    unsigned char unknown_20[4];
-    unsigned char qp;
-    unsigned char disable_deblocking_filter_idc;
-    signed char alpha_offset;
-    signed char beta_offset;
-    unsigned char unknown_28;
-    unsigned char no_output_of_prior_pics_flag;
-    unsigned char long_term_reference_flag;
-    unsigned char num_ref_idx_active[2];
-    unsigned char unknown_2d;
-    unsigned char num_ref_idx_override_flag;
-    unsigned char unknown_2f[5];
-    unsigned char redundant_pic_cnt;
-    unsigned char unknown_35;
-    unsigned char nal_ref_idc;
-    unsigned char nal_unit_type;
-    unsigned char unknown_38;
-    unsigned char has_mmco5;
-    unsigned char unknown_3a[38];
-    unsigned short unknown_60;
-    unsigned char unknown_62[386];
-    H264Decoder *decoder;
-    unsigned char picture_released;
-    unsigned char unknown_1e9[3];
-    unsigned slice_group_change_cycle;
-    unsigned char ref_pic_list_reordering_flag;
-    unsigned char unknown_1f1[3];
-} SliceHeader;
-
-typedef struct {
-    int operation;
-    int difference_of_pic_nums;
-    int long_term_idx;
-    int max_long_term_idx;
-} MmcoCommand;
-
-typedef struct RefPicMarking {
-    unsigned char valid;
-    unsigned char adaptive;
-    unsigned char count;
-    unsigned char idr;
-    unsigned char no_output_of_prior_pics_flag;
-    unsigned char long_term_reference_flag;
-    MmcoCommand commands[8];
-} RefPicMarking;
-
 typedef struct CodecTables {
     unsigned char unknown_0[36];
     const unsigned char *chroma_qp;
-    unsigned char unknown_28[92];
+    unsigned char unknown_28[20];
+    const unsigned char *sub_mb_num_parts;
+    const unsigned char *sub_mb_width;
+    const unsigned char *sub_mb_height;
+    const unsigned char *mb_num_parts;
+    const unsigned char *mb_part_width;
+    const unsigned char *mb_part_height;
+    unsigned char unknown_54[12];
+    const unsigned char *sub_mb_index;
+    unsigned char unknown_64[12];
+    const unsigned char *cbp_inter;
+    unsigned char unknown_74[16];
     const unsigned char *cbp[2];
-    unsigned char unknown_8c[12];
+    unsigned char unknown_8c[24];
+    void *scans[3];
 } CodecTables;
 
 typedef struct BlockMotion {
-    short x;
-    short y;
+    short mv[2];
     signed char ref_idx;
     unsigned char unknown_5;
     unsigned char unknown_6;
@@ -76,7 +35,7 @@ typedef struct MacroblockInfo {
     unsigned char mb_type;
     unsigned char intra_chroma_pred_mode;
     unsigned char coded_block_pattern;
-    unsigned char unknown_3;
+    unsigned char mb_mode;
     unsigned char qp;
     unsigned char in_use;
     unsigned char available;
@@ -89,12 +48,15 @@ typedef struct MacroblockInfo {
     unsigned short mb_y;
     unsigned char use_predicted_mode[16];
     unsigned char intra_4x4_pred_mode[16];
-    unsigned char unknown_34[8];
+    short coefficient_start;
+    unsigned char unknown_36[6];
     MacroblockType *current;
     MacroblockType *above;
     MacroblockType *above_right;
     MacroblockType *above_copy;
-    unsigned char unknown_4c[34];
+    unsigned char unknown_4c[28];
+    unsigned char unknown_68;
+    unsigned char unknown_69[5];
     unsigned char left_type;
     unsigned char unknown_6f;
 } MacroblockInfo;

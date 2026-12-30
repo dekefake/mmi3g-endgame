@@ -1,4 +1,4 @@
-#include "h264_slice.h"
+#include "h264_codec.h"
 
 int H264(map_frame_type)(int type)
 {
@@ -22,3 +22,19 @@ int H264(map_frame_type)(int type)
     }
     return mapped;
 }
+
+#ifndef H264_MAIN
+int H264(frame_type_stub)(void)
+{
+    return 0;
+}
+
+void H264(reset_output)(H264Decoder *decoder)
+{
+    DisplayState *display = &decoder->display;
+
+    display->display_from_pool = 0;
+    if (NULL != decoder->buffers)
+        H264(flush_output)(decoder);
+}
+#endif

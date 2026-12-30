@@ -1,0 +1,70 @@
+#include "h264_dpb.h"
+#include "h264_error.h"
+#include "h264_mb.h"
+
+#define READ_UE_AT() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_UE, position, data)
+#define READ_SE_AT() h264bp_read_exp_golomb(decoder->bits, 0, &position, EXP_GOLOMB_SE, position, data)
+
+unsigned char h264bp_bit_length(unsigned value);
+void h264bp_update_slice_group_map(H264Decoder *decoder, PictureParameterSet *pps, SliceHeader *slice);
+void h264bp_init_default_list(H264Decoder *decoder);
+
+int h264bp_i_slice_data(H264Decoder *decoder, int first_mb)
+{
+    unsigned size;
+    unsigned *data = decoder->bits->data;
+    SliceHeader *slice = decoder->slice;
+    unsigned position = decoder->bits->position;
+    PictureParameterSet *pps = decoder->pps;
+    unsigned char idc;
+    unsigned char length;
+
+    if (slice->nal_ref_idc) {
+        if (decoder->marking->valid == 0)
+            decoder->marking_bits = h264bp_dec_ref_pic_marking(decoder);
+        else
+            decoder->bits->position += decoder->marking_bits;
+    }
+    position = decoder->bits->position;
+    slice->qp = READ_SE_AT() + pps->pic_init_qp;
+    if (slice->qp >= 52)
+        h264bp_error(30, decoder);
+    if (pps->deblocking_filter_control_present_flag == 1) {
+        idc = READ_UE_AT();
+        if (idc > 2)
+            h264bp_error(45, decoder);
+        slice->disable_deblocking_filter_idc = idc;
+        if (idc != 1) {
+            slice->alpha_offset = READ_SE_AT() * 2;
+            if (slice->alpha_offset > 12)
+                h264bp_error(45, decoder);
+            slice->beta_offset = READ_SE_AT() * 2;
+            if (slice->beta_offset > 12)
+                h264bp_error(45, decoder);
+        } else {
+            slice->alpha_offset = 0;
+            slice->beta_offset = 0;
+        }
+    } else {
+        slice->disable_deblocking_filter_idc = 0;
+        slice->alpha_offset = 0;
+        slice->beta_offset = 0;
+    }
+    if (pps->num_slice_groups >= 2 && pps->slice_group_map_type >= 3 && pps->slice_group_map_type < 6) {
+        unsigned rate = pps->slice_group_change_rate;
+        unsigned short height = decoder->height_in_mbs;
+        unsigned short width = decoder->width_in_mbs;
+
+        size = height * width / rate + (height * width % rate != 0) + 1;
+        length = h264bp_bit_length(size);
+        slice->slice_group_change_cycle = h264bp_read_bits(decoder->bits, length);
+        h264bp_update_slice_group_map(decoder, pps, slice);
+    }
+    if (NULL == decoder->ref_lists[0]) {
+        h264bp_init_default_list(decoder);
+        if (decoder->slice->default_list_size)
+            decoder->ref_lists[0] = decoder->dpb->default_list[0];
+    }
+    h264bp_decode_i_mbs(decoder, slice, first_mb);
+    return 0;
+}
