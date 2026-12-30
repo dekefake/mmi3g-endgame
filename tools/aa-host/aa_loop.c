@@ -298,8 +298,16 @@ static void p_message(int ch, int flags, const uint8_t *m, size_t n)
 			}
 			if (f.field == 1 && pb_find_uint(f.data, f.len, 1, &cid) && cid == 3)
 				phone.video_channel_seen = 1;
-			if (f.field == 1 && pb_find_uint(f.data, f.len, 1, &cid) && cid == AA_CH_NAVIGATION)
-				phone.nav_channel_seen = 1;
+			if (f.field == 1 && pb_find_uint(f.data, f.len, 1, &cid) && cid == AA_CH_NAVIGATION) {
+				pbr nr;
+				pbf nf;
+				uint64_t type;
+
+				pbr_init(&nr, f.data, f.len);
+				while (pbr_next(&nr, &nf) > 0)
+					if (nf.field == 8 && pb_find_uint(nf.data, nf.len, 2, &type))
+						phone.nav_channel_seen = type == AA_CLUSTER_ENUM;
+			}
 			if (f.field == 1 && pb_find_uint(f.data, f.len, 1, &cid) && cid == AA_CH_MEDIA_STATUS)
 				phone.media_status_seen = 1;
 			if (f.field == 1 && pb_find_uint(f.data, f.len, 1, &cid) && cid == 2) {

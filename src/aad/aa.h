@@ -174,6 +174,7 @@ struct aa_location {
 	int has;
 };
 
+enum { AA_CLUSTER_IMAGE = 1, AA_CLUSTER_ENUM = 2 };
 enum { AA_DRIVER_LEFT = 0, AA_DRIVER_RIGHT = 1 };
 
 struct aa_config {

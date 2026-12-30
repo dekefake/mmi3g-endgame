@@ -471,12 +471,7 @@ static int send_service_discovery(struct aa_session *s)
 		pbw_uint(&desc, 1, AA_CH_NAVIGATION);
 		pbw_init(&ch, cb, sizeof(cb));
 		pbw_uint(&ch, 1, 500);
-		pbw_uint(&ch, 2, 1);
-		pbw_init(&sub, sb, sizeof(sb));
-		pbw_uint(&sub, 1, 100);
-		pbw_uint(&sub, 2, 100);
-		pbw_uint(&sub, 3, 16);
-		pbw_msg(&ch, 3, &sub);
+		pbw_uint(&ch, 2, AA_CLUSTER_ENUM);
 		pbw_msg(&desc, 8, &ch);
 		pbw_msg(&w, 1, &desc);
 	}
