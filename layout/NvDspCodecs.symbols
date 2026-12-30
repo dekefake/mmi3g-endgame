@@ -1618,6 +1618,7 @@
 80924180 h264bp_load_motion
 809241a8 h264bp_match_motion
 8092434c h264bp_conceal_motion
+80924700 fn_80924700
 80924a60 h264bp_register_sections
 80924b4c h264bp_split_nal_units
 80924b98 h264bp_free
@@ -1658,6 +1659,7 @@
 809283d0 h264bp_buffer_get_display_field
 809284c0 h264bp_byte_aligned
 809284e0 h264bp_step_output_rows
+80928594 fn_80928594
 809288e0 h264bp_parse_aud
 80928974 h264bp_nal_stub
 8092897c h264bp_parse_sps
@@ -1673,6 +1675,7 @@
 8092a520 h264bp_update_slice_group_map
 8092a8a0 h264bp_parse_slice_groups
 8092b018 h264bp_bit_length
+8092b040 fn_8092b040
 8092b1e0 h264bp_read_pcm_mb
 8092b474 h264bp_copy_pcm_mb
 8092b580 h264bp_sei_buffering_period

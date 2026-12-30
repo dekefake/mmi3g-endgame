@@ -1,3 +1,4 @@
+#include "h264_buffer_manager.h"
 #include "h264_codec.h"
 
 int h264bp_register_sections(CodecHandle *handle, SectionRecord *records)
@@ -256,4 +257,118 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         break;
     }
     return result;
+}
+
+#define SET_RECORD(n, bytes, align, where) \
+    records[n].size = bytes; \
+    records[n].alignment = align; \
+    records[n].space = where; \
+    records[n].attributes = 1;
+
+typedef struct {
+    int height;
+    int width;
+    int num_frames;
+    int unknown_c[4];
+    int header_length;
+    unsigned *header;
+    int unknown_24[36];
+} FormatParams;
+
+typedef struct {
+    int size;
+    FormatParams format;
+} AllocParams;
+
+typedef int (*PoolAlloc)(const void *params, void **fxns, MemoryRecord *records);
+
+int h264bp_parse_sps(H264Decoder *decoder, Bitstream *bits, SequenceParameterSet *sps);
+int h264bp_max_dpb_frames(const SequenceParameterSet *sps, int *error_env);
+int h264bp_conceal_records(MemoryRecord *records, unsigned used);
+
+int h264bp_alloc(const AllocParams *params, void **fxns, MemoryRecord *records)
+{
+    AllocParams defaults;
+    const FormatParams *format = &params->format;
+    unsigned short height;
+    unsigned short width;
+    unsigned short width_in_mbs;
+    int height_in_mbs;
+    int num_frames;
+    int state_bytes;
+
+    if (!params) {
+        defaults.format.height = 576;
+        defaults.format.width = 720;
+        defaults.format.num_frames = 15;
+        format = &defaults.format;
+    }
+    if (format->header_length) {
+        Bitstream bits;
+        SequenceParameterSet sps = { 0 };
+
+        bits.position = 8;
+        bits.size = format->header_length * 8;
+        bits.data = format->header;
+        bits.decoder = NULL;
+        if (!h264bp_parse_sps(NULL, &bits, &sps)) {
+            height_in_mbs = sps.height_in_mbs;
+            width_in_mbs = sps.width_in_mbs;
+            height = height_in_mbs * 16;
+            width = width_in_mbs * 16;
+            num_frames = h264bp_max_dpb_frames(&sps, NULL) + 3;
+        } else {
+            height = 576;
+            width = 720;
+            height_in_mbs = 36;
+            width_in_mbs = 45;
+            num_frames = 15;
+        }
+    } else {
+        height = format->height;
+        width = format->width;
+        height_in_mbs = height >> 4;
+        width_in_mbs = width >> 4;
+        num_frames = format->num_frames + 1;
+    }
+    SET_RECORD(0, 20, 8, 2)
+    SET_RECORD(1, 1508, 8, 2)
+    SET_RECORD(2, 12, 128, 17)
+    SET_RECORD(3, 0x100000, 128, 17)
+    SET_RECORD(4, sizeof(MemoryRecord) * (h264bp_bufapi_fxns.num_alloc() + 53), 128, 17)
+    SET_RECORD(5, 4, 128, 17)
+    SET_RECORD(6, 52, 128, 17)
+    SET_RECORD(7, 428032, 128, 17)
+    SET_RECORD(8, 55808, 128, 17)
+    SET_RECORD(9, 24, 128, 17)
+    SET_RECORD(10, 16, 128, 17)
+    SET_RECORD(11, 2472, 128, 17)
+    SET_RECORD(12, 520, 128, 17)
+    SET_RECORD(13, 16, 8, 2)
+    SET_RECORD(14, 500, 8, 2)
+    SET_RECORD(15, 384, 8, 2)
+    SET_RECORD(16, 188, 8, 2)
+    SET_RECORD(17, 1620, 8, 2)
+    SET_RECORD(18, (height_in_mbs + 2) * (width_in_mbs * 2 + 4), 128, 17)
+    SET_RECORD(19, (width_in_mbs + 2) * (height_in_mbs + 2) * 16 + (width_in_mbs + 2) * (height_in_mbs + 2) * 8, 128, 17)
+    SET_RECORD(20, (width_in_mbs + 2) * (height_in_mbs + 2) * 16, 128, 17)
+    SET_RECORD(21, 4864, 128, 17)
+    SET_RECORD(22, 4864, 128, 17)
+    state_bytes = 60584 + width_in_mbs * 32 + width + (width >> 1) * 2;
+    SET_RECORD(23, state_bytes, 8, 2)
+    SET_RECORD(24, width_in_mbs * 4, 8, 2)
+    SET_RECORD(25, width_in_mbs * 4, 8, 2)
+    SET_RECORD(26, width_in_mbs * 4 + 32, 8, 2)
+    SET_RECORD(27, width_in_mbs * 16 + 32, 8, 2)
+    SET_RECORD(28, ((unsigned short)(height_in_mbs * width_in_mbs) + 7) >> 3, 8, 2)
+    SET_RECORD(29, 26, 8, 2)
+    SET_RECORD(30, width_in_mbs * 2 + 2, 8, 2)
+    SET_RECORD(31, width_in_mbs * 4, 8, 2)
+    SET_RECORD(32, (width_in_mbs + 2) * (height_in_mbs + 2) * 128, 128, 17)
+    SET_RECORD(33, 192, 128, 17)
+    SET_RECORD(34, 2508, 128, 17)
+    SET_RECORD(35, num_frames * ((height + 40) * (width + 48) + ((width >> 1) + 16) * ((height >> 1) + 16) * 2), 128, 17)
+    records[23].size += h264bp_conceal_records(records, state_bytes);
+    ((PoolAlloc)h264bp_bufapi_fxns.alloc)(NULL, NULL, &records[53]);
+    return h264bp_bufapi_fxns.num_alloc() + 53;
 }

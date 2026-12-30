@@ -4,12 +4,40 @@
 #include "h264_mb.h"
 
 typedef struct {
-    unsigned char unknown_0[84];
+    unsigned char *luma;
+    unsigned char *cb;
+    unsigned char *cr;
+    unsigned char *previous_luma;
+    unsigned char *previous_cb;
+    unsigned char *previous_cr;
+    int luma_bytes[2];
+    int chroma_bytes[2];
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+    unsigned short step[4];
+    unsigned short offset[4];
+    unsigned *edge_luma[2];
+    unsigned *edge_cb[2];
+    unsigned *edge_cr[2];
     unsigned char mode;
-    unsigned char unknown_55[47];
+    unsigned char fits;
+    unsigned char luma_lines;
+    unsigned char line_step;
+    void *motion[2];
+    unsigned short motion_bytes[10];
+    unsigned char unknown_74[16];
     unsigned char columns;
     unsigned char rows;
+    unsigned char *mb_target;
+    unsigned char *mb_source;
+    unsigned short mb_bytes[4];
+    void *unknown_98[3];
 } BatchWindow;
+
+typedef struct {
+    unsigned char unknown_0[24];
+    unsigned char store[3];
+} BatchStores;
 
 typedef struct {
     unsigned char mode;
