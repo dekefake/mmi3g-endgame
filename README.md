@@ -20,6 +20,8 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 
 ### Tested head units
 
+Not a conclusive list: not every report includes the head unit's part number, and other units may work too.
+
 | Head unit | Tested |
 | --- | :---: |
 | A5 B8 Coupé (MU9307) | ✅ |
