@@ -92,7 +92,7 @@ void h264bp_set_right_part(WindowPart *part, OutputWindow *window, unsigned shor
 
 void h264bp_set_left_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns, int extra)
 {
-    if (window->first_mb_y == mb_y)
+    if (mb_y == window->first_mb_y)
         part->y = window->top - mb_y * 16 + (mb_y ? 4 : 0);
     else
         part->y = 0;
@@ -101,21 +101,21 @@ void h264bp_set_left_part(WindowPart *part, OutputWindow *window, unsigned short
     if (batch == window->last_batch) {
         part->luma_width = window->right - window->left;
         part->chroma_width = (window->right >> 1) - (window->left >> 1);
-        part->last_chroma = 1;
         part->copy_chroma = 1;
+        part->last_chroma = 1;
     } else {
         part->luma_width = columns * 16 - part->luma_x + extra * 4;
         if (columns * 8 + extra * 4 > part->chroma_x) {
             part->chroma_width = columns * 8 - part->chroma_x + extra * 4;
-            part->last_chroma = 1;
             part->copy_chroma = 1;
+            part->last_chroma = 1;
         } else {
-            part->last_chroma = 0;
             part->copy_chroma = 0;
+            part->last_chroma = 0;
             window->chroma_pending = 1;
         }
     }
-    if (window->first_mb_y == mb_y)
+    if (mb_y == window->first_mb_y)
         part->height = mb_y * 16 - window->top + 12;
     else if (window->last_mb_y == mb_y)
         part->height = window->bottom - mb_y * 16 + 4;
@@ -126,12 +126,12 @@ void h264bp_set_left_part(WindowPart *part, OutputWindow *window, unsigned short
     part->luma_step = part->luma_width;
     part->chroma_step = part->chroma_width;
     if (window->left == 0 && columns * 16 + 4 <= window->last_batch) {
-        part->last_luma = 0;
         part->last_chroma = 0;
-        part->luma_x = 4;
-        part->chroma_x = 4;
+        part->last_luma = 0;
         part->luma_width = columns * 16 + 4;
         part->chroma_width = columns * 8 + 4;
+        part->luma_x = 4;
+        part->chroma_x = 4;
     }
 }
 

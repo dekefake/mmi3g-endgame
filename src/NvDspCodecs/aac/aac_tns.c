@@ -18,13 +18,14 @@ static inline int multiply_q31(int a, int b)
 void aac_tns_filter(int *spectrum, int count, int step, int *lpc, int order, int shift)
 {
     int state[AAC_TNS_MAX_ORDER + 1];
-    int i, k, sum;
+    int i, k, sum, neg_step;
 
+    neg_step = -step;
     if (order < AAC_TNS_KERNEL_ORDER) {
         for (i = order + 1; i < AAC_TNS_KERNEL_ORDER; i++) {
             lpc[i] = 0;
         }
-        lpc[AAC_TNS_KERNEL_ORDER] = 0;
+        lpc[i] = 0;
         order = AAC_TNS_KERNEL_ORDER;
     }
     for (i = 0; i < (count < order ? count : order); i++) {
@@ -42,11 +43,14 @@ void aac_tns_filter(int *spectrum, int count, int step, int *lpc, int order, int
         return;
     }
     for (i = order; i < count; i++) {
+        int y = *spectrum;
         sum = 0;
-        for (k = 1; k <= order; k++) {
-            sum = _sadd(sum, multiply_q31(_sshl(spectrum[-step * k], shift), lpc[k]));
+#pragma MUST_ITERATE(12,,2)
+#pragma UNROLL(2)
+        for (k = order; k > 0; k--) {
+            sum = _sadd(sum, multiply_q31(_sshl(spectrum[neg_step * k], shift), lpc[k]));
         }
-        *spectrum = _ssub(*spectrum, sum);
+        *spectrum = _ssub(y, sum);
         spectrum += step;
     }
 }

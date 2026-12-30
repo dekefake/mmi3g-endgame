@@ -9,11 +9,8 @@
 #define MAX_PENDING 16
 
 typedef struct {
-    union {
-        unsigned char seq_parameter_set_id;
-        const unsigned char *display_counts;
-    } u;
-    unsigned char unknown_4[12];
+    unsigned char seq_parameter_set_id;
+    unsigned char unknown_1[15];
     unsigned char pic_struct;
     unsigned char unknown_11;
     unsigned short recovery_frame_cnt;
@@ -269,7 +266,8 @@ struct H264Decoder {
     int batch_index;
     struct BlockMotion *mb_motion;
     struct BlockMotion *above_mb_motion;
-    unsigned char unknown_f0[8];
+    unsigned char unknown_f0[4];
+    const unsigned char **display_counts;
     void (*start_dma)(void *handle);
     unsigned char unknown_fc[12];
     PictureDma picture_dma;
