@@ -44,7 +44,7 @@ typedef struct MainSliceHeader {
     int idr_pic_id;
     unsigned short first_mb_in_slice;
     unsigned short frame_num;
-    unsigned char unknown_18;
+    unsigned char mbaff_frame_flag;
     unsigned char field_pic_flag;
     unsigned char bottom_field_flag;
     unsigned char slice_type;
@@ -73,7 +73,8 @@ typedef struct MainSliceHeader {
     unsigned char unknown_1de[2];
     H264Decoder *decoder;
     unsigned char picture_released;
-    unsigned char unknown_1e5[3];
+    unsigned char default_list_size;
+    unsigned char unknown_1e6[2];
 } MainSliceHeader;
 
 typedef struct MainDeblockInfo {

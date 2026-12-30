@@ -89,7 +89,8 @@ typedef struct PictureBuffer {
     unsigned char unknown_23[5];
     unsigned char *unknown_28;
     struct MotionRecord *motion;
-    unsigned char unknown_30[8];
+    unsigned char unknown_30[4];
+    int pic_num;
     int frame_num;
     unsigned char unknown_3c[12];
     unsigned char picture_type;
