@@ -27,7 +27,7 @@ typedef struct {
     PictureErrorFlags *picture;
 } ErrorDecoder;
 
-void fn_808f1100(ErrorDecoder *decoder);
+void h264mp_release_current_buffer(ErrorDecoder *decoder);
 void decoder_dma_wait(void *handle);
 
 void h264mp_error(int code, H264Decoder *handle)
@@ -38,7 +38,7 @@ void h264mp_error(int code, H264Decoder *handle)
 
     decoder->picture->flags |= (code < 3);
     decoder->picture->flags |= 1;
-    fn_808f1100(decoder);
+    h264mp_release_current_buffer(decoder);
     decoder->buf_id = 255;
     decoder->unknown_dc = 0;
     decoder->unknown_e4 = 0;

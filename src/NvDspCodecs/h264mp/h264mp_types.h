@@ -110,7 +110,9 @@ typedef struct MainFrameState {
 } MainFrameState;
 
 typedef struct MainSetup {
-    unsigned char unknown_0[40];
+    unsigned char unknown_0[24];
+    int requested_format;
+    unsigned char unknown_1c[12];
     MemoryParams memory;
     Setup5 setup5;
     Setup7 setup7;
@@ -124,7 +126,8 @@ typedef struct MainSetup {
 typedef struct MainDisplayState {
     signed char display_from_pool;
     signed char frame_ready;
-    unsigned char unknown_2[2];
+    signed char field_ready;
+    unsigned char unknown_3;
     MainFrameState *ready_frame;
     MainFrameState output_frame;
     unsigned char ready_buf_id;
