@@ -18,7 +18,7 @@ static inline int multiply_q31(int a, int b)
 void aac_tns_filter(int *spectrum, int count, int step, int *lpc, int order, int shift)
 {
     int state[AAC_TNS_MAX_ORDER + 1];
-    int i, k, sum, neg_step;
+    int i, k, y, neg_step;
 
     neg_step = -step;
     if (order < AAC_TNS_KERNEL_ORDER) {
@@ -29,22 +29,22 @@ void aac_tns_filter(int *spectrum, int count, int step, int *lpc, int order, int
         order = AAC_TNS_KERNEL_ORDER;
     }
     for (i = 0; i < (count < order ? count : order); i++) {
-        sum = *spectrum;
+        y = *spectrum;
         for (k = i < order ? i : order; k > 0; k--) {
-            sum = _ssub(sum, multiply_q31(state[k - 1], lpc[k]));
+            y = _ssub(y, multiply_q31(state[k - 1], lpc[k]));
             state[k] = state[k - 1];
         }
-        *spectrum = sum;
-        state[0] = _sshl(sum, shift);
+        *spectrum = y;
+        state[0] = _sshl(y, shift);
         spectrum += step;
     }
-    if (order == AAC_TNS_KERNEL_ORDER && count - order > 0) {
+    if (count - order > 0 && order == AAC_TNS_KERNEL_ORDER) {
         aac_tns_filter_order12(spectrum, count - order, step, lpc, state, shift);
         return;
     }
     for (i = order; i < count; i++) {
-        int y = *spectrum;
-        sum = 0;
+        int sum = 0;
+        y = *spectrum;
 #pragma MUST_ITERATE(12,,2)
 #pragma UNROLL(2)
         for (k = order; k > 0; k--) {
