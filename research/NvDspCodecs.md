@@ -154,6 +154,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Exp-Golomb reads: the reader takes the `Bitstream *`, not the address of its position. Read into an `unsigned char` local, store `value + 4` in the field and
   check the field. Each count has its own local, declared in the order that gives the registers. `!(a == 66 || b == 1)` and `a != 66 && b != 1` differ in registers.
 - `restrict` on the decoder parameter and reading `chroma_qp[qp]` twice instead of through a local closed `qp.c`.
+- `max = 32; if (!flag) max = 16;` gives `mvk 32; [!b0] mvk 16`, `?:` other registers. A loop bound read through a struct field with a `signed char` counter is
+  read again every time, one in a local gives a counted loop. Two bytes of one struct read into locals before both are stored share the load of its pointer.
+- Loads through other pointers are scheduled before the stores to a struct that is passed by value, not before those to one passed as `&copy`.
+- Positional scores mean nothing while the lengths differ: align the instructions with registers masked instead.
 - An aggregate initializer without its last member loads that byte from `.const`. A conditional load written before an unconditional one keeps the compiler
   from merging the two.
 - Tables of pointers: a plain `t[n] = X;` list in ascending order. Each `case` has its own locals, also its own loop counter. Stack objects are declared in
@@ -250,6 +254,12 @@ Words that differ of the function's length, best draft:
 | `h264bp_init` (0x8091d980, 1,392 bytes) | not drafted |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried |
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
+| `h264mp_slice_p` | 135 of 642 words, 9 too long: `b5` and `b6` for the constants 213 and 224, `a18`-`a20` in the map loops, stores of the deblocking `else` not merged; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
+| `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
+| 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
+| `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms) |
+| `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
+| `h264mp_get_frame`, `h264mp_control`, `h264mp_alg_control`, `h264mp_strip_trailing_bits`, `h264mp_next_nal_unit` | early drafts, not worked on |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
 | `aac_alg_free` | 6 of 48 words (a store and a load swapped); the best other form has the image's schedule with object and instance in swapped registers |
