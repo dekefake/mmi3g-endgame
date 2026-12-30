@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 struct NetAccess {
     void *owner;
     void *cfg;
@@ -48,7 +49,7 @@ int sNetAccess_SendVersionResponse(void *handle, void *gcf, const char *result)
             CDispatcher_SendError2Router(n->owner, "sNetAccess_SendVersionResponse(): GCFStruct_InitListFV() failed.");
             err = 1;
         } else if (GCFStruct_AppendStringListFV(list, "ID_NAS") != 0
-                   || GCFStruct_AppendStringListFV(list, "1.8.41_001") != 0) {
+                   || GCFStruct_AppendStringListFV(list, PSS_NAS_VERSION) != 0) {
             CDispatcher_SendError2Router(n->owner,
                 "sNetAccess_SendVersionResponse(): GCFStruct_AppendStringListFV() failed.");
             err = 1;

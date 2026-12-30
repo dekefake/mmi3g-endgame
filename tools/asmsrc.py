@@ -64,7 +64,7 @@ def emit(out, blob, base, a, b, kind, label, names, dis, x, entries):
         return
     if label:
         out.append("\t.global %s\n%s:\n" % (label, label))
-    if kind == "str":
+    if kind == "str" and blob[b - base - 1] == 0:
         out.append("\t.ascii %s\n\t.byte 0\n" % quote(blob[a - base:b - base - 1]))
     else:
         emit_data(out, blob, base, a, b, names)

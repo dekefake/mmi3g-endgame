@@ -1,7 +1,8 @@
 # PSSBSSProcess
 
 The phone and Bluetooth services process (`usr/bin/PSSBSSProcess`), C. `src/PSSBSSProcess/build.py` builds it from source without
-the stock file; both firmwares have the same file but for the load address.
+the stock file. The EU High and the Basic have the same file but for the load address. The US High has an older one: `HNAV_US`
+in the sources, `versions.h`, and the link order in `hnav-us/order.txt`.
 
 ## Build facts
 
@@ -14,7 +15,8 @@ the stock file; both firmwares have the same file but for the load address.
 | libc's `_salloc.c`, `slog.c`, behind `libc.so.2` | `libc/` (openQNX 6.4.0) | GCC 2.95.3 `-O2 -fno-delayed-branch -msmallpools` |
 | libgcc's `__set_fpscr`, `__ashldi3`, `__ashrdi3` | `lib1funcs-3.4.s`, `libgcc/ashldi3.c` | gas `--isa=sh3e`, GCC 3.4.4 `-O2 -fno-delayed-branch` |
 
-- `objects.txt` has 145 objects. A new one starts only where a string or table proves it, so an object there can hold several of the original's.
+- A new object in `objects.txt` starts only where a string, a table or the US link order proves it, so an object there can hold several of
+  the original's. The named ones are those `hnav-us/order.txt` moves; SQLite's `alter` and `date` link apart from its other files there.
 - `unusedStrings.c` and `unusedBuffers.c` are the strings and buffers of functions `--gc-sections` removed; the `ref` line has the imports only
   those functions called.
 - Eight io-char, libpm and libps functions nobody references are in the binary: `-u` keeps them. The objects stay separate on the link

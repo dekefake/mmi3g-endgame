@@ -1,0 +1,9 @@
+edit CombiProcessor/CombiProcessor(CarMenus)
+-        if ((carMenus.carViewOptionInstrCluster & 1) == 0) {
+-            this.lastSBCCapabilities.bCMenue1 = 0;
+-            this.lastSBCCapabilities.bCMenue2 = 0;
+-            this.lastSBCCapabilities.speedWarning = 0;
+-            this.lastSBCCapabilities.shiftUpIndication = 0;
+@@
+         }
+-    }

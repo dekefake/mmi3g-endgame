@@ -1,0 +1,205 @@
+drop import de.audi.tghu.car.app.CarStorage =caf90e64
+drop import org.dsi.ifc.base.DSIListener =5618cc6c
+drop import org.dsi.ifc.cardriverassistance.MKECapabilities =ef71455c
+drop DriverAssistanceProcessor/hcaAvailableLastMode =dbddda13
+drop DriverAssistanceProcessor/lastMKECapabilities =cef84825
+drop DriverAssistanceProcessor/updateATTR_HCA_STEERING_WHEEL_INTERVENTION(int, int) =9faae28c
+drop DriverAssistanceProcessor/updateATTR_HCA_STEERING_WHEEL_VIBRATION(boolean, int) =acf6eb25
+drop DriverAssistanceProcessor/updateMKEMenuEntryStates() =31feeb83
+drop DriverAssistanceProcessor/updateATTR_MKE_CAPABILITIES(MKECapabilities, int) =1db51840
+drop DriverAssistanceProcessor/updateATTR_MKE_SYSTEM_ONOFF(boolean, int) =4b2ec12f
+drop DriverAssistanceProcessor/static {} =42f62e02
+replace DriverAssistanceProcessor/attributes =6df65c46
++    short[] attributes = new short[]{10, 13, 11, 12, 14, 15, 16, 1, 3, 4, 2, 5, 8, 9, 6, 7};
+replace DriverAssistanceProcessor/availableConstants =ae329c20
++    private static int[] availableConstants = new int[]{0, 1, 2};
+replace DriverAssistanceProcessor/lastLDWCapabilities =b6b342cd
++    private LDWCapabilities lastLDWCapabilities = new LDWCapabilities(1, 1, 1);
+replace DriverAssistanceProcessor/DriverAssistanceProcessor(CarMenus) =e824cb7d
++    public DriverAssistanceProcessor(CarMenus carMenus) {
++        this.carMenus = carMenus;
++        this.createFASListener();
++        carMenus.modelBank.carSystemAccMainGongVolumeChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemAccMainStandardTimeBreakChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemAccMainDriveProgramChoice.setChoiceListener((ChoiceListener)this);
++        this.setCapabilityState(carMenus.modelBank.carSystemAccMainGongVolumeAvailableChoice, 2);
++        this.setCapabilityState(carMenus.modelBank.carSystemAccMainStandardTimeBreakAvailableChoice, 2);
++        this.setCapabilityState(carMenus.modelBank.carSystemAccMainDriveProgramAvailableChoice, 2);
++        carMenus.modelBank.carSystemLaneassistVibrationSettingsChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemLaneassistWarningChoice.setChoiceListener((ChoiceListener)this);
++        this.setCapabilityState(carMenus.modelBank.carSystemLaneassistVibrationSettingsAvailableChoice, 2);
++        this.setCapabilityState(carMenus.modelBank.carSystemLaneassistWarningAvailableChoice, 2);
++        carMenus.modelBank.carSystemSideassistBrightnessRange.setLimits(0, 4, 1);
++        carMenus.modelBank.carSystemSideassistBrightnessRange.setRangeListener((RangeListener)this);
++        carMenus.modelBank.carSystemSideassistSettingsGBChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemSideassistWarningChoice.setChoiceListener((ChoiceListener)this);
++        this.setCapabilityState(carMenus.modelBank.carSystemSideassistSettingsGBAvailableChoice, 2);
++        this.setCapabilityState(carMenus.modelBank.carSystemSideassistWarningAvailableChoice, 2);
++        carMenus.modelBank.carSystemPreviewApvSystemChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemPreviewWarningChoice.setChoiceListener((ChoiceListener)this);
++        this.setCapabilityState(carMenus.modelBank.carSystemPreviewApvSystemAvailableChoice, 2);
++        this.setCapabilityState(carMenus.modelBank.carSystemPreviewWarningAvailableChoice, 2);
++    }
+edit DriverAssistanceProcessor/createFASListener()
+-                this.carMenus.dsiCarDriverAssistance.setNotification(this.attributes, (DSIListener)this);
++                this.carMenus.dsiCarDriverAssistance.setNotification(this.attributes, this);
+replace DriverAssistanceProcessor/itemSelected(int, int, int) =59beacbf
++    public void itemSelected(int n, int n2, int n3) {
++        if (this.carMenus.dsiCarDriverAssistance == null) {
++            this.carMenus.logChannel.log(10000, 393404, (long)n, (long)n2);
++            return;
++        }
++        this.carMenus.logChannel.log(10000000, 393405, (long)n, (long)n2);
++        try {
++            switch (n) {
++                case 60154: {
++                    this.carMenus.lcDSIFAS.log(1000000, 393406, (long)n2);
++                    this.carMenus.dsiCarDriverAssistance.setACCGongVolume(n2);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemAccMainGongVolumeChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60156: {
++                    this.carMenus.lcDSIFAS.log(1000000, 393407, (long)n2);
++                    this.carMenus.dsiCarDriverAssistance.setACCTimeGap(n2);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemAccMainStandardTimeBreakChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60152: {
++                    this.carMenus.lcDSIFAS.log(1000000, 393408, (long)n2);
++                    this.carMenus.dsiCarDriverAssistance.setACCDrivingProgram(n2);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemAccMainDriveProgramChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60240: {
++                    switch (n2) {
++                        case 0: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393409, 0L);
++                            this.carMenus.dsiCarDriverAssistance.setLDWSteeringWheelVibration(0);
++                            break;
++                        }
++                        case 1: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393409, 1L);
++                            this.carMenus.dsiCarDriverAssistance.setLDWSteeringWheelVibration(1);
++                            break;
++                        }
++                        case 2: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393409, 2L);
++                            this.carMenus.dsiCarDriverAssistance.setLDWSteeringWheelVibration(2);
++                            break;
++                        }
++                        default:
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemLaneassistVibrationSettingsChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60242: {
++                    switch (n2) {
++                        case 0: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393410, 0L);
++                            this.carMenus.dsiCarDriverAssistance.setLDWWarningTime(0);
++                            break;
++                        }
++                        case 1: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393410, 1L);
++                            this.carMenus.dsiCarDriverAssistance.setLDWWarningTime(1);
++                            break;
++                        }
++                        case 2: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393410, 2L);
++                            this.carMenus.dsiCarDriverAssistance.setLDWWarningTime(2);
++                            break;
++                        }
++                        default:
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemLaneassistWarningChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60328: {
++                    switch (n2) {
++                        case 0: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393411, 0L);
++                            this.carMenus.dsiCarDriverAssistance.setSWAWarningTime(0);
++                            break;
++                        }
++                        case 1: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393411, 1L);
++                            this.carMenus.dsiCarDriverAssistance.setSWAWarningTime(1);
++                            break;
++                        }
++                        case 2: {
++                            this.carMenus.lcDSIFAS.log(1000000, 393411, 2L);
++                            this.carMenus.dsiCarDriverAssistance.setSWAWarningTime(2);
++                            break;
++                        }
++                        default:
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemSideassistWarningChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60326: {
++                    this.carMenus.lcDSIFAS.log(1000000, 393412, (long)n2);
++                    this.carMenus.dsiCarDriverAssistance.setSWASystem(n2);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemSideassistSettingsGBChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60290: {
++                    this.carMenus.lcDSIFAS.log(1000000, 393413, (long)n2);
++                    this.carMenus.dsiCarDriverAssistance.setAWVSystem(n2);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemPreviewApvSystemChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60292: {
++                    this.carMenus.lcDSIFAS.log(1000000, 393414, (long)n2);
++                    this.carMenus.dsiCarDriverAssistance.setAWVWarning(n2);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemPreviewWarningChoice.setValue(n2);
++                    }
++                    break;
++                }
++                default: {
++                    this.carMenus.logChannel.log(10000, 393415, (long)n, (long)n2);
++                    break;
++                }
++            }
++        }
++        catch (DSIFatalException dSIFatalException) {
++            this.carMenus.logChannel.log(10000, 393416, (Throwable)dSIFatalException);
++        }
++        catch (DSINonFatalException dSINonFatalException) {
++            this.carMenus.logChannel.log(10000, 393416, (Throwable)dSINonFatalException);
++        }
++    }
+replace DriverAssistanceProcessor/updateATTR_LDW_CAPABILITIES(LDWCapabilities, int) =a93995cd
++    public void updateATTR_LDW_CAPABILITIES(LDWCapabilities lDWCapabilities, int n) {
++        this.carMenus.lcDSIFAS.log(1000000, 393427, (Object)lDWCapabilities, (long)n);
++        if (n != 1) {
++            this.carMenus.lcDSIFAS.log(1000000, 393301);
++            return;
++        }
++        this.lastLDWCapabilities = lDWCapabilities;
++        this.updateLDWMenuEntryStates();
++    }
+edit DriverAssistanceProcessor/updateLDWMenuEntryStates()
+-        this.setCapabilityState(this.carMenus.modelBank.carFasLdwMainVibrationSettingsHcAvailableChoice, this.lastLDWCapabilities.getHCASteeringWheelVibration());
+-        this.setCapabilityState(this.carMenus.modelBank.carFasLdwMainSteeringAutoCorrectHcAvailableChoice, this.lastLDWCapabilities.getHCASteeringWheelIntervention());
+@@
+-        int[] nArray2 = new int[]{this.lastLDWCapabilities.getHCASteeringWheelVibration(), this.lastLDWCapabilities.getHCASteeringWheelIntervention()};
+-        CarMenus.setMenuAvailableStateExtended(this.carMenus.modelBank.carSystemMainEntryAvailableAudiActiveLaneAssistChoice, nArray2, availableConstants, this.carMenus.carViewOptionLaneDeparture);
+edit DriverAssistanceProcessor/updateMenuEntryStates()
+-        this.updateMKEMenuEntryStates();

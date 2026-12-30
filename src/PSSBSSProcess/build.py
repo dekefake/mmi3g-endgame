@@ -13,8 +13,9 @@ SQLITE_UNITS = {
     """.split(),
     "sqlite2": """
         analyze attach auth btree build callback delete expr func hash insert loadext opcodes os pager parse pragma select
-        vacuum vdbe alter date
+        vacuum vdbe
     """.split(),
+    "sqlite3": ["alter", "date"],
 }
 QNX_UNITS = {
     "io-char": """
@@ -82,7 +83,27 @@ def qnx(b, name):
                 **flags_of(b, path))
 
 
+def relink(b, objects, files):
+    """The objects in the link order of hnav-us/order.txt: names or ranges <first>..<last>, in place of the first of them."""
+    left, groups, at = iter(objects), [], {}
+    for words in b.words(b.source("objects.txt")):
+        if words[0] == "object":
+            at.update((name, len(groups)) for name in words[1:])
+            groups.append([next(left)])
+        elif words[0] == "file":
+            for name in words[1:]:
+                at[name] = len(groups)
+                groups.append([next(left) for _ in files[name]])
+    moved = []
+    for line in open(b.source("hnav-us/order.txt")).read().split():
+        first, _, last = line.partition("..")
+        moved += range(at[first], at[last or first] + 1)
+    rest = [i for i in range(len(groups)) if i not in moved]
+    return [path for i in rest[:min(moved)] + moved + rest[min(moved):] for path in groups[i]]
+
+
 def build(b):
+    us = b.fw == "hnav-us"
     start, end = b.crt("crt1", "crti", "crtbegin")
     pal = b.stubs("libpal_core.so", "libpal_audio.so", "libpal_bt.so", "libpal_nad_ctrl.so", "libparsercreator.so",
                   "libtools.so", "libscp_core.so", "libm.so.2", "libasound.so.2", "libsocket.so.2", sizes="sdk2.sizes")
@@ -92,9 +113,12 @@ def build(b):
     ashldi3, salloc, slog = (qnx(b, name) for name in ("libgcc/ashldi3", "libc/_salloc", "libc/slog"))
 
     asms = [("/dev/null", b.compile(path, "cs/%s.s" % b.stem(path), extra="-ffunction-sections "
-                                    "-fno-zero-initialized-in-bss", **flags_of(b, path))) for path in b.sources(deep=False)]
-    objects = b.regroup(b.source("objects.txt"), asms, "sh4", "--function-sections", files=sqlite(b))
+                                    "-fno-zero-initialized-in-bss" + " -DHNAV_US" * us, **flags_of(b, path))) for path in b.sources(deep=False)]
+    files = sqlite(b)
+    objects = b.regroup(b.source("objects.txt"), asms, "sh4", "--function-sections", files=files)
+    if us:
+        objects = relink(b, objects, files)
 
     program = b.link("PSSBSSProcess.elf", *start, *objects, *pal, *static, fpscr, ashldi3, libc, salloc, slog, *end,
                      options="-z now --gc-sections " + " ".join("-u" + name for name in UNREFERENCED))
-    b.qnx_info(program, "PSSBSSProcess", "--fill-bss", "--load-paddr", usage_raw="PSSBSSProcess.use")
+    b.qnx_info(program, "PSSBSSProcess", "--fill-bss", "--load-paddr", usage_raw="hnav-us/PSSBSSProcess.use" if us else "PSSBSSProcess.use")

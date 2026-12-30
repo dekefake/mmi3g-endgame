@@ -1,0 +1,25 @@
+edit BandListHandler/setAvailableWaveBands(WavebandInfo[])
+-                    final long n = AMFMTuner.getActiveStationFM().frequency - wavebandInfos[i].lowerLimit;
+-                    if (wavebandInfos[i].stepWidth != 0L && n % wavebandInfos[i].stepWidth != 0L) {
+-                        AbstractTuner.logTunerAmFmDSI.log(1000000, "[BandListHandler#setAvailableWaveBands] last FM station changed from %1 to %2", AMFMTuner.getActiveStationFM().frequency, wavebandInfos[i].lowerLimit);
+-                        AMFMTuner.getActiveStationFM().frequency = wavebandInfos[i].lowerLimit;
+-                        break;
+-                    }
+@@
+-                    }
+-                    final long n2 = AMFMTuner.getActiveStationMW().frequency - wavebandInfos[i].lowerLimit;
+-                    if (wavebandInfos[i].stepWidth != 0L && n2 % wavebandInfos[i].stepWidth != 0L) {
+-                        AbstractTuner.logTunerAmFmDSI.log(1000000, "[BandListHandler#setAvailableWaveBands] last MW station changed from %1 to %2", AMFMTuner.getActiveStationMW().frequency, wavebandInfos[i].lowerLimit);
+-                        AMFMTuner.getActiveStationMW().frequency = wavebandInfos[i].lowerLimit;
+-                        break;
+@@
+-                    final long n3 = AMFMTuner.getActiveStationLW().frequency - wavebandInfos[i].lowerLimit;
+-                    if (wavebandInfos[i].stepWidth != 0L && n3 % wavebandInfos[i].stepWidth != 0L) {
+-                        AbstractTuner.logTunerAmFmDSI.log(1000000, "[BandListHandler#setAvailableWaveBands] last LW station changed from %1 to %2", AMFMTuner.getActiveStationLW().frequency, wavebandInfos[i].lowerLimit);
+-                        AMFMTuner.getActiveStationLW().frequency = wavebandInfos[i].lowerLimit;
+@@
+                     }
+-                    break;
+-                }
++                default:
+             }

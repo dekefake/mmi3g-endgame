@@ -1,0 +1,3 @@
+edit MediaScreenBag1/tvFuncMain(MediaScreenFactory)
+-        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, 28063});
++        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, -1});

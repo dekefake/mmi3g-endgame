@@ -15,12 +15,18 @@ struct NetAccessNad {
     const struct NetAccessCmd *cmds;
 };
 
-struct NetAccessCmd netAccess_ac75Cmds[9] = {
+struct NetAccessCmd netAccess_ac75Cmds[] = {
     { 100, "AT\r", "OK", 1, 1 },
+#ifdef HNAV_US
+    { 100, "AT+GMR\r", "REVISION", 0, 2 },
+    { 100, "ATI255\r", "EC ", 0, 3 },
+    { 100, "AT^SCFG=\"Misc/CId\"\r", "^SCFG: \"Misc/CId\",\"", 0, 4 },
+#else
     { 100, "AT+GMR\r", "REVISION ", 0, 2 },
     { 100, "ATI1\r", "SIEMENS\r\nAC75\r\nREVISION ", 0, 3 },
     { 100, "ATI255\r", "EC ", 0, 4 },
     { 100, "AT^SCFG=\"Misc/CId\"\r", "^SCFG: \"Misc/CId\",\"", 0, 5 },
+#endif
     { 100, "AT\\Q3\r", "OK", 0, 1 },
     { 100, "AT&S0\r", "OK", 0, 1 },
     { 100, "AT\r", "OK", 2, 1 },

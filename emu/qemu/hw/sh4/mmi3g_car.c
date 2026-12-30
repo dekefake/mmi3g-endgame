@@ -8,6 +8,7 @@
 #define RPC_CAR_MENU_OPERATION 0x40
 #define RPC_STEERING_WHEEL 0x15
 #define RPC_VEHICLE_MODEL_LINE 0x18
+#define RPC_REGION_CODE 0x39
 #define DATASET_TEL_SETTINGS 3
 #define TEL_HFP 0x01
 #define TEL_BT 0x02
@@ -210,6 +211,18 @@ void mmi3g_car_set_rhd(bool rhd)
     car_rhd = rhd;
 }
 
+static uint8_t car_region;
+
+void mmi3g_car_set_region(uint8_t region)
+{
+    car_region = region;
+}
+
+uint8_t mmi3g_car_region(void)
+{
+    return car_region;
+}
+
 unsigned mmi3g_car_coding(unsigned id, uint8_t *p)
 {
     unsigned n = 0;
@@ -220,6 +233,10 @@ unsigned mmi3g_car_coding(unsigned id, uint8_t *p)
     }
     if (id == RPC_VEHICLE_MODEL_LINE) {
         p[0] = car_model_line;
+        return 1;
+    }
+    if (id == RPC_REGION_CODE) {
+        p[0] = car_region;
         return 1;
     }
     if (id != RPC_CAR_MENU_OPERATION) {

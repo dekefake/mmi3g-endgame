@@ -292,11 +292,13 @@ extern const Vtable<4> vtable_E0804801c __asm__("d_0806feac") = {
     }
 };
 
+#ifndef HNAV_US
 extern const Vtable<4> vtable_E08051cbc __asm__("d_0807004c") = {
     0, 0, {
         FUN_0806255c, FUN_080625d0, FUN_08052f3c, FUN_08052f5c
     }
 };
+#endif
 
 extern const Vtable<4> vtable_CGIrcSLogFilterBase __asm__("d_08071914") = {
     0, 0, {

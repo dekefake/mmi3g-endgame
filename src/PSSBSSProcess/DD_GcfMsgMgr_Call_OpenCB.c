@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 struct DdDeviceProperties {
     char data[68];
 };
@@ -275,7 +276,7 @@ void DD_GcfMsgMgr_Call_OpenCB(void *arg, int status)
     if (ctx->m != 0) {
         if (status == 1) {
             CDispatcher_SendInfo2Router(ctx->m->owner,
-                "Device Data service component, //AudiMMI3G/Development/P001_CW0945/sw/dss, revision=2 date=2011-06-10");
+                "Device Data service component, " PSS_DEVICE_DATA_VERSION);
             if (DdResult_toStr(sDeviceData_Open(ctx->m, ctx->assignedDevice, ctx->address, ctx->service),
                     &result) == 1)
                 CDispatcher_SendError2Router(ctx->m->owner,

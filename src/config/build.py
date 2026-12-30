@@ -1,6 +1,8 @@
+import os
+
 out = "lsd.sh"
 outs = "PSSBSSProcess.sh mme_data.sql pss.cfg ifs-root-version.txt efs-system-version.txt MainUnit-version.txt"
-fw = "hnav"
+fw = "hnav hnav-us"
 files = {
     "ifs:mnt/ifs-root/usr/bin/PSSBSSProcess.sh": "PSSBSSProcess.sh",
     "efs:lsd/lsd.sh": "lsd.sh",
@@ -13,7 +15,8 @@ files = {
 
 def build(b):
     for name in ("lsd.sh", "mme_data.sql", "PSSBSSProcess.sh", "pss.cfg"):
-        b.run(name, "cp $in $out", b.source(name))
+        own = b.source("%s/%s" % (b.fw, name))
+        b.run(name, "cp $in $out", own if os.path.exists(own) else b.source(name))
 
     versions = dict(line.strip().split("=", 1) for line in open(b.settings["FW_VERSION"]))
     ifs, efs = versions["ifs-root"], versions["efs-system"]

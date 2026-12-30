@@ -1,0 +1,6 @@
+drop DSICarSuspensionControlListener/updateCharismaAmbienceLight(int, int) =7c6e37ad
+drop DSICarSuspensionControlListener/updateCharismaActiveSeat(int, int) =f1caf4f6
+drop DSICarSuspensionControlListener/updateCharismaSteeringLight(int, int) =2d474c33
+drop DSICarSuspensionControlListener/updateCharismaSound(int, int) =bdd93068
+drop DSICarSuspensionControlListener/updateCharismaBeltPretensioner(int, int) =0fc036b6
+drop DSICarSuspensionControlListener/updateCharismaACC(int, int) =5496b5c6

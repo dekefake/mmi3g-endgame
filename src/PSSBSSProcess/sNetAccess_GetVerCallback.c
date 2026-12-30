@@ -83,7 +83,11 @@ int sNetAccess_GetVerCallback(void *h, struct NetAccess_Call *call)
                     CDispatcher_SendError2Router(n->owner,
                         "sNetAccess_SetPowerCallback(): StarRec_PAL_MutexSignal() failed.");
                 }
+#ifdef HNAV_US
+                if (sNetAccess_SendVersionResponse(h, resp, result) != 0) {
+#else
                 if (sNetAccess_SendVersionResponse(n, resp, result) != 0) {
+#endif
                     CDispatcher_SendError2Router(n->owner,
                         "sNetAccess_GetVerCallback(): sNetAccess_SendVersionResponse() failed.");
                     err = 1;

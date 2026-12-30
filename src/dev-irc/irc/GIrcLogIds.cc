@@ -35,7 +35,9 @@ const int E08051b08::s_logId = 0x606;
 const int E080481d4::s_logId = 0x406;
 const int E08048184::s_logId = 0x604;
 const int E0804814c::s_logId = 0x404;
+#ifndef HNAV_US
 const int E08051cbc::s_logId = 0x602;
+#endif
 const int E08046eb0::s_logId = 0x402;
 const int E0804801c::s_logId = 0x60a;
 const int E08043d44::s_logId = 0x40a;

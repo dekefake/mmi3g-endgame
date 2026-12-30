@@ -3,7 +3,7 @@
 -ffunction-sections assembly of every source and write one assembly file per object of the order file.
 
 Order file, one item per line:
-  object                  the next original object starts
+  object [<name>]         the next original object starts
   section                 the next functions are in another section of the object (GCC's .gnu.linkonce copies)
   <function>              its code; the string literals it uses first in this object go to .rodata here
   + <function>            the same in the section of the function before, for a thunk
@@ -17,7 +17,9 @@ Order file, one item per line:
   lits <function> <n>...  the order of a function's new literals, where it is not the compiler's
 Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped.
 
-usage: regroup.py [--function-sections] <order> <outdir> {<source>=<in.s>... | @<file with them>}"""
+--without names items a firmware does not have, one per line: their lines are left out.
+
+usage: regroup.py [--function-sections] [--without=<file>] <order> <outdir> {<source>=<in.s>... | @<file with them>}"""
 import copy
 import os
 import re
@@ -214,10 +216,12 @@ def main():
     if args[-1:] and args[-1].startswith("@"):
         args[-1:] = open(args[-1][1:]).read().split()
     own = "--function-sections" in args
+    dropped = {n for a in args if a.startswith("--without=") for n in open(a[10:]).read().split()}
     args = [a for a in args if not a.startswith("--")]
     if len(args) < 3:
         sys.exit(__doc__.strip().splitlines()[-1])
     lines = [l.split() for l in open(args[0]) if l.strip() and not l.startswith("#")]
+    lines = [p for p in lines if dropped.isdisjoint(n for x in p for n in x.split("="))]
     joined = [p[0] == "+" for p in lines]
     lines = [p[p[0] == "+":] for p in lines]
     known = {p[0] for p in lines} | {x.split("=")[0] for p in lines for x in p[1:]}

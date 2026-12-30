@@ -1,6 +1,6 @@
 out = "readsmart"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/readsmart"
-fw = "hnav"
+fw = "hnav hnav-us"
 
 
 def build(b):

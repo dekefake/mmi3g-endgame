@@ -1,6 +1,6 @@
 out = "tagit"
 orig = "efs-system_41/usr/bin/tagit"
-fw = "hnav"
+fw = "hnav hnav-us"
 
 
 def build(b):

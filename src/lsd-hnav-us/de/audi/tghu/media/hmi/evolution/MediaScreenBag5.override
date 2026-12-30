@@ -1,0 +1,6 @@
+edit MediaScreenBag5/tvFuncMainJapan(MediaScreenFactory)
+-        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, 28063});
++        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, -1});
+edit MediaScreenBag5/tvFuncMainChina(MediaScreenFactory)
+-        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, 28063});
++        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, -1});

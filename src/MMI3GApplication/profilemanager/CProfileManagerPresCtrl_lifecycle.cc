@@ -142,8 +142,10 @@ public:
     virtual void v17();
     virtual void v18();
     virtual void v19();
+#ifndef HNAV_US
     virtual void v20();
     virtual void v21();
+#endif
     void setDatabaseReady(int ready) __asm__("FUN_091cf700");
     void setActiveStorage(int storageId) __asm__("FUN_091cf82c");
 
@@ -542,8 +544,10 @@ public:
     virtual void v36();
     virtual void v37();
     virtual void v38();
+#ifndef HNAV_US
     virtual void v39();
     virtual void v40();
+#endif
     virtual void processEvent(const CHBTimerEvent &event);
     virtual void valuesChanged(CHBDmsSqlView *view);
 

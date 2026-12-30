@@ -381,4 +381,21 @@ rec {
     bsdtar -xf "BNav_EU_K0260_1_D1_(A4-A5-Q5-Q7).rar" -C $out/sss/general --strip-components 5 2/sssGen/data/0/default
     (cd $out && sha256sum -c --quiet ${../layout/bnav.fw.sha256})
   '';
+  fw-k0133 = pkgs.runCommand "k0133-3-update" {
+    src = (pkgs.requireFile {
+      name = "hnav-us-k0133_3.rar";
+      sha256 = "e25928b470e69e6b6224ab8c3848691de6e940807a0b472953111b91a4e391df";
+      message = ''
+        The stock HNav_US_K0133_3_D1 update (8R0906961CP.rar) is not in the store. Add it:
+          nix store add --mode flat --name hnav-us-k0133_3.rar 8R0906961CP.rar
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.libarchive ];
+    preferLocalBuild = true;
+  } ''
+    mkdir -p $out/sss/general
+    bsdtar -xf $src -C $out metainfo2.txt MU9307 MU9308
+    bsdtar -xf $src -C $out/sss/general --strip-components 4 sss/general/0/default
+    (cd $out && sha256sum -c --quiet ${../layout/hnav-us.fw.sha256})
+  '';
 }

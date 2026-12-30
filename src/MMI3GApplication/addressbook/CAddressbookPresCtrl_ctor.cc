@@ -235,8 +235,10 @@ public:
     virtual void v17();
     virtual void v18();
     virtual void v19();
+#ifndef HNAV_US
     virtual void v20();
     virtual void v21();
+#endif
 
 private:
     int m_4[3];

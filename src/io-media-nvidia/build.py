@@ -2,7 +2,7 @@ import listed
 
 out = "io-media-nvidia"
 orig = "ifs-root_41/mnt/ifs-root/sbin/io-media-nvidia"
-fw = "hnav"
+fw = "hnav hnav-us"
 
 LINK = "layout/io-media-nvidia.link"
 STOCK = "layout/io-media-nvidia.stock"

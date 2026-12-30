@@ -1,0 +1,3 @@
+edit TunerStorage/loadLastAMFMStations()
+-                final int[] intArray = storageManager.getIntArray(TunerStorage.TUNER_LASTSTATIONS, new int[] { 88300, 0, 540, 153, 0, 0, 0 });
++                final int[] intArray = storageManager.getIntArray(TunerStorage.TUNER_LASTSTATIONS, new int[7]);
