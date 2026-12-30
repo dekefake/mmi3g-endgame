@@ -787,6 +787,7 @@
 808f7cb8 8 src/NvDspCodecs/h264mp/nal_mp.c .text=_fn_808f7cb8 4.32 -o2 -ml3 -mt
 808f7cc0 4 src/NvDspCodecs/h264mp/nal_mp.c .text=_fn_808f7cc0 4.32 -o2 -ml3 -mt
 808f7ce0 48 src/NvDspCodecs/h264mp/frame_type_mp.c .text 4.32 -o2 -ml3 -mt
+808f7d28 1a4 src/NvDspCodecs/h264mp/overlay_sections_mp.c .text 4.32 -o2 -ml3 -mt
 808f7ecc 36c src/NvDspCodecs/h264mp/decoder_setup_mp.c .text 4.32 -o2 -ml3 -mt
 808f8ce0 88 src/NvDspCodecs/h264mp/output_reset_mp.c .text 4.32 -o2 -ml3 -mt
 808f8f54 a4 src/NvDspCodecs/h264mp/prepare_output_mp.c .text 4.32 -o2 -ml3 -mt
