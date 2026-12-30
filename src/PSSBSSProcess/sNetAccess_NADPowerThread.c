@@ -259,6 +259,16 @@ static __inline__ int sNetAccess_writeCustomerID(struct NetAccess *const n)
     return err;
 }
 
+#ifdef HNAV_US
+#define NAD_REVISION_LEN 7
+#define NAD_RESPONSE_HWREVISION 3
+#define NAD_RESPONSE_CUSTOMERID 4
+#else
+#define NAD_REVISION_LEN 9
+#define NAD_RESPONSE_HWREVISION 4
+#define NAD_RESPONSE_CUSTOMERID 5
+#endif
+
 static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct NetAccessCmd *const cmds, int *const recover)
 {
     char buf[116];
@@ -383,7 +393,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                         if (p != 0) {
                                             pos = p - buf;
                                             if (end >= pos + 15) {
-                                                n->swRevision = internStarRec_PAL_calloc(9, 1);
+                                                n->swRevision = internStarRec_PAL_calloc(NAD_REVISION_LEN, 1);
                                                 if (n->swRevision == 0) {
                                                     CDispatcher_SendError2Router(n->owner,
                                                         "sNetAccess_RunIOPort(): StarRec_PAL_calloc() failed.");
@@ -428,6 +438,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                     }
                                 }
                                 break;
+#ifndef HNAV_US
                             case 3:
                                 if (n->swRevision != 0) {
                                     if (end > 51) {
@@ -483,7 +494,8 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                     }
                                 }
                                 break;
-                            case 4:
+#endif
+                            case NAD_RESPONSE_HWREVISION:
                                 if (n->hwRevision == 0) {
                                     if (end > 5) {
                                         char *p;
@@ -549,7 +561,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                     }
                                 }
                                 break;
-                            case 5:
+                            case NAD_RESPONSE_CUSTOMERID:
                                 if (n->customerId == 0) {
                                     if (end > 19) {
                                         char *p;
@@ -650,6 +662,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                 }
                 if (timeout <= 0) {
                 if (retries > 0) {
+#ifndef HNAV_US
                     if (resp->type == 3 && !done) {
                         resp++;
                         cmd++;
@@ -666,6 +679,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                             }
                         }
                     } else
+#endif
                         err = 1;
                 } else {
                     retries++;

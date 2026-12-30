@@ -2,7 +2,7 @@ import listed
 
 out = "io-media-nvidia"
 orig = "ifs-root_41/mnt/ifs-root/sbin/io-media-nvidia"
-fw = "hnav"
+fw = "hnav hnav-us"
 differs = "A2DP fixes and trackplayer video, layout/io-media-nvidia.pinned"
 
 LINK = "layout/io-media-nvidia.link"

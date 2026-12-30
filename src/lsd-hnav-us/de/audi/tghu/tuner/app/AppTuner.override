@@ -1,0 +1,2 @@
+edit AppTuner/AppTuner(int)
+-        tunerModelBank.hdNameExtensionLabel.setText("");

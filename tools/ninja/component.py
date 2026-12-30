@@ -177,12 +177,14 @@ class Component(Runtime, Harman, Placed, CxxRuntime, OpenQNX, Pinned, SpeechLibr
         return self.assemble(asm, name + ".o", " ".join(filter(None, ["--isa=" + isa if isa else "", asflags])), objcopy,
                              program, names)
 
-    def regroup(self, order, asms, isa, flags="", files=None):
+    def regroup(self, order, asms, isa, flags="", files=None, without=None):
+        if without:
+            flags = ("%s --without=%s" % (flags, without)).strip()
         lines = [words for words in map(str.split, open(order)) if words[:1] in (["object"], ["file"])]
         count = sum(words[0] == "object" for words in lines)
         listed = ["objs/order.txt"] if count < len(lines) else []
         parts = self.edge("regroup", ["objs/%03d.s" % i for i in range(count)] + listed, [],
-                          [order, "tools/regroup.py"] + [path for pair in asms for path in pair if path != "/dev/null"],
+                          [order, "tools/regroup.py"] + [without] * bool(without) + [path for pair in asms for path in pair if path != "/dev/null"],
                           flags=flags, order=order, objs=self.out + "/objs",
                           sources=" ".join("%s=%s" % pair for pair in asms))
         objects = iter([self.assemble(part, "objs/%03d.o" % i, "--isa=" + isa) for i, part in enumerate(parts[:count])])

@@ -14,7 +14,11 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
     unsigned int len;
     int c;
 
+#ifdef HNAV_US
+    if (src == 0 || dst == 0)
+#else
     if (src == 0 || dst == 0 || max == 0)
+#endif
         ret = 4;
     else {
         len = StarRec_PAL_strlen(s);
@@ -22,10 +26,20 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
             c = s[i];
             if (c == '+' && seen == 0) {
                 seen = 1;
+#ifdef HNAV_US
+                if (j < max) {
+                    d[j] = '+';
+                    j++;
+                } else {
+                    ret = 6;
+                    break;
+                }
+#else
                 if (j >= max - 1)
                     break;
                 d[j] = '+';
                 j++;
+#endif
             } else if (c == '+' && seen == 1)
                 break;
             else if (c == 'p')
@@ -38,13 +52,30 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
                 break;
             else if ((unsigned char)(c - '0') <= 9 || c == '*' || c == '#') {
                 seen = 1;
+#ifdef HNAV_US
+                if (j < max) {
+                    d[j] = s[i];
+                    j++;
+                } else {
+                    ret = 6;
+                    break;
+                }
+#else
                 if (j >= max - 1)
                     break;
                 d[j] = s[i];
                 j++;
+#endif
             }
         }
+#ifdef HNAV_US
+        if (j < max)
+            d[j] = 0;
+        else
+            ret = 6;
+#else
         d[j] = 0;
+#endif
     }
     return ret;
 }

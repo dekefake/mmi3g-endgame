@@ -1,12 +1,13 @@
 out = "DSITracer.jar"
 orig = "efs-system_41/lsd/DSITracer.jar"
-fw = "hnav"
+fw = "hnav hnav-us"
 
 
 def build(b):
-    lsd = "out/build-hnav/lsd/lsd.jar"
+    lsd = b.settings["FW_OUT"] + "/lsd/lsd.jar"
+    work = "out/dsitracer" if b.fw == "hnav" else "out/dsitracer-" + b.fw
     b.run("DSITracer.jar",
-          "export $java_env && $python tools/dsitracer.py build --lsd %s && $python tools/dsitracer.py jar && "
-          "cp out/dsitracer/DSITracer.jar $out" % lsd,
-          needs=[lsd, *b.files("src/dsitracer", "src/dsitracer-stubs", "patches/dsitracer"), "layout/hnav.fw",
+          "export LSD_FW=%s $java_env && $python tools/dsitracer.py build --lsd %s && $python tools/dsitracer.py jar && "
+          "cp %s/DSITracer.jar $out" % (b.fw, lsd, work),
+          needs=[lsd, *b.files("src/dsitracer", "src/dsitracer-stubs", "patches/dsitracer"), "layout/%s.fw" % b.fw,
                  b.firmware(orig)])

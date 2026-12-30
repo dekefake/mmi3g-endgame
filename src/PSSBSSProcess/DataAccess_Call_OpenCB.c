@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 struct DA_sub2b4 {
     int a;
     int b;
@@ -382,7 +383,7 @@ void DataAccess_Call_OpenCB(void *arg, int status)
                     }
                 }
                 CDispatcher_SendInfo2Router(ctx->m->owner,
-                    "DataAccess service component, P001, ChangelistCnt=38, date=2008-10-16");
+                    "DataAccess service component, P001, " PSS_DATA_ACCESS_VERSION);
             }
             if (DataAccess_SendGCFResp(ctx->m, ctx->req, "result", str) != 0)
                 CDispatcher_SendError2Router(ctx->m->owner,

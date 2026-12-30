@@ -1,0 +1,74 @@
+drop CarModelBank/CAR_DRIVE_SELECT_TOGGLE_CHOICE =7a33205b
+drop CarModelBank/CAR_FAS_LDW_MAIN_STEERING_AUTO_CORRECT_HC_CHOICE =ed44abd6
+drop CarModelBank/CAR_FAS_LDW_MAIN_STEERING_AUTO_CORRECT_HC_AVAILABLE_CHOICE =355c7f2e
+drop CarModelBank/CAR_FAS_LDW_MAIN_VIBRATION_SETTINGS_HC_CHOICE =ea7ecb8c
+drop CarModelBank/CAR_FAS_LDW_MAIN_VIBRATION_SETTINGS_HC_AVAILABLE_CHOICE =89499fd6
+drop CarModelBank/CAR_FAS_MAIN_PAUSE_CHOICE =60ef116d
+drop CarModelBank/CAR_FAS_MAIN_PAUSE_AVAILABLE_CHOICE =158394c6
+drop CarModelBank/CAR_SYSTEM_CHARISMA_ACC_CHOICE =2ce8abfb
+drop CarModelBank/CAR_SYSTEM_CHARISMA_ACC_AVAILABLE_CHOICE =82892fb0
+drop CarModelBank/CAR_SYSTEM_CHARISMA_ACTIVE_SEAT_CHOICE =418ca96e
+drop CarModelBank/CAR_SYSTEM_CHARISMA_ACTIVE_SEAT_AVAILABLE_CHOICE =0e018160
+drop CarModelBank/CAR_SYSTEM_CHARISMA_BELT_PRETENSIONER_CHOICE =166dd38e
+drop CarModelBank/CAR_SYSTEM_CHARISMA_BELT_PRETENSIONER_AVAILABLE_CHOICE =fcde430a
+drop CarModelBank/CAR_SYSTEM_CHARISMA_INTERIOR_LIGHT_CHOICE =1d249c61
+drop CarModelBank/CAR_SYSTEM_CHARISMA_INTERIOR_LIGHT_AVAILABLE_CHOICE =4f7343f5
+drop CarModelBank/CAR_SYSTEM_CHARISMA_SOUND_CHOICE =d220b9bf
+drop CarModelBank/CAR_SYSTEM_CHARISMA_SOUND_AVAILABLE_CHOICE =aff57c7a
+drop CarModelBank/CAR_SYSTEM_CHARISMA_STEERING_LIGHT_CHOICE =265b8121
+drop CarModelBank/CAR_SYSTEM_CHARISMA_STEERING_LIGHT_AVAILABLE_CHOICE =ebcfb9e8
+drop CarModelBank/CAR_SYSTEM_MAIN_ENTRY_AVAILABLE_AUDI_ACTIVE_LANE_ASSIST_CHOICE =29fa296e
+drop CarModelBank/CAR_SYSTEM_MAIN_ENTRY_AVAILABLE_PAUSE_CHOICE =300b1d8b
+drop CarModelBank/carDriveSelectToggleChoice =cf17eaf7
+drop CarModelBank/carFasLdwMainSteeringAutoCorrectHcChoice =9cae2eb9
+drop CarModelBank/carFasLdwMainSteeringAutoCorrectHcAvailableChoice =ebbbcbc7
+drop CarModelBank/carFasLdwMainVibrationSettingsHcChoice =685faffe
+drop CarModelBank/carFasLdwMainVibrationSettingsHcAvailableChoice =37831d3d
+drop CarModelBank/carFasMainPauseChoice =08172b07
+drop CarModelBank/carFasMainPauseAvailableChoice =d89ec16c
+drop CarModelBank/carSystemCharismaAccChoice =e6012302
+drop CarModelBank/carSystemCharismaAccAvailableChoice =df83de52
+drop CarModelBank/carSystemCharismaActiveSeatChoice =96e7141c
+drop CarModelBank/carSystemCharismaActiveSeatAvailableChoice =d4f995da
+drop CarModelBank/carSystemCharismaBeltPretensionerChoice =ee5fe26e
+drop CarModelBank/carSystemCharismaBeltPretensionerAvailableChoice =922c96ca
+drop CarModelBank/carSystemCharismaInteriorLightChoice =0e04dc91
+drop CarModelBank/carSystemCharismaInteriorLightAvailableChoice =bce3ce00
+drop CarModelBank/carSystemCharismaSoundChoice =2b4d4623
+drop CarModelBank/carSystemCharismaSoundAvailableChoice =bdf64c77
+drop CarModelBank/carSystemCharismaSteeringLightChoice =14a7d60a
+drop CarModelBank/carSystemCharismaSteeringLightAvailableChoice =078db951
+drop CarModelBank/carSystemMainEntryAvailableAudiActiveLaneAssistChoice =2b9203c3
+drop CarModelBank/carSystemMainEntryAvailablePauseChoice =706b09cd
+edit CarModelBank/CarModelBank()
+-        super(6, 411, 393);
++        super(6, 388, 372);
+@@
+-        this.models[392] = (HMIModel)((Object)this.carDriveSelectToggleChoice);
+-        this.models[398] = (HMIModel)((Object)this.carFasLdwMainSteeringAutoCorrectHcChoice);
+-        this.models[393] = (HMIModel)((Object)this.carFasLdwMainSteeringAutoCorrectHcAvailableChoice);
+-        this.models[401] = (HMIModel)((Object)this.carFasLdwMainVibrationSettingsHcChoice);
+-        this.models[394] = (HMIModel)((Object)this.carFasLdwMainVibrationSettingsHcAvailableChoice);
+-        this.models[396] = (HMIModel)((Object)this.carFasMainPauseChoice);
+-        this.models[395] = (HMIModel)((Object)this.carFasMainPauseAvailableChoice);
+@@
+-        this.models[389] = (HMIModel)((Object)this.carSystemCharismaAccChoice);
+-        this.models[388] = (HMIModel)((Object)this.carSystemCharismaAccAvailableChoice);
+-        this.models[402] = (HMIModel)((Object)this.carSystemCharismaActiveSeatChoice);
+-        this.models[403] = (HMIModel)((Object)this.carSystemCharismaActiveSeatAvailableChoice);
+@@
+-        this.models[409] = (HMIModel)((Object)this.carSystemCharismaBeltPretensionerChoice);
+-        this.models[410] = (HMIModel)((Object)this.carSystemCharismaBeltPretensionerAvailableChoice);
+@@
+-        this.models[406] = (HMIModel)((Object)this.carSystemCharismaInteriorLightChoice);
+-        this.models[408] = (HMIModel)((Object)this.carSystemCharismaInteriorLightAvailableChoice);
+@@
+-        this.models[391] = (HMIModel)((Object)this.carSystemCharismaSoundChoice);
+-        this.models[390] = (HMIModel)((Object)this.carSystemCharismaSoundAvailableChoice);
+@@
+-        this.models[404] = (HMIModel)((Object)this.carSystemCharismaSteeringLightChoice);
+-        this.models[405] = (HMIModel)((Object)this.carSystemCharismaSteeringLightAvailableChoice);
+@@
+-        this.models[397] = (HMIModel)((Object)this.carSystemMainEntryAvailableAudiActiveLaneAssistChoice);
+@@
+-        this.models[400] = (HMIModel)((Object)this.carSystemMainEntryAvailablePauseChoice);

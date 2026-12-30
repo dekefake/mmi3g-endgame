@@ -33,8 +33,8 @@ UPSTREAM = {
     "de/audi/tghu/dsitrace/appender/Watchdog.java": "ant/org/apache/tools/ant/util/Watchdog.java",
     "de/audi/tghu/dsitrace/extension/mmecli/ProcessDestroyer.java": "ant/org/apache/tools/ant/taskdefs/ProcessDestroyer.java",
 }
-OUT = os.path.join(ROOT, "out/dsitracer")
-ORIG = os.path.join(ROOT, "firmware/3gh-k0257/0257_6---5th_3_MU9308_efs-system_41/lsd/DSITracer.jar")
+OUT = os.path.join(ROOT, "out/dsitracer" if lsd.FW == "hnav" else "out/dsitracer-" + lsd.FW)
+ORIG = os.path.join(ROOT, "firmware/%sefs-system_41/lsd/DSITracer.jar" % lsd.TREE)
 JAR = os.path.join(OUT, "DSITracer.jar")
 BUILT = (2009, 11, 3, 8, 51, 20)
 MANIFEST_TIME = (2009, 11, 3, 8, 51, 32)
@@ -59,9 +59,10 @@ def build(args):
     shutil.rmtree(stubs, ignore_errors=True)
     os.makedirs(stubs)
     bootcp = (args.lsd or lsd.ORIG) + ":" + lsd.jdk_rt()
-    for srcs, dst, cp in (([STUBS], stubs, bootcp), ([SRC, upstream], classes, stubs + ":" + bootcp)):
+    for srcs, path, dst, cp in (([STUBS], [STUBS, lsd.SRC, lsd.HARMAN], stubs, bootcp),
+                                ([SRC, upstream], [SRC, upstream], classes, stubs + ":" + bootcp)):
         sources = sorted(os.path.join(d, f) for src in srcs for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
-        p = subprocess.run(JAVAC + ["-bootclasspath", cp, "-sourcepath", ":".join(srcs), "-d", dst] + sources,
+        p = subprocess.run(JAVAC + ["-bootclasspath", cp, "-sourcepath", ":".join(path), "-d", dst] + sources,
                            capture_output=True, text=True)
         if p.returncode:
             out = p.stdout + p.stderr

@@ -1,0 +1,22 @@
+drop import com.harmanbecker.dsi.cardriverassistance.MKECapabilitiesImpl =932859cc
+drop DSICarDriverAssistanceListenerImpl/updateATTR_HCA_STEERING_WHEEL_VIBRATION(DSIStream) =fb40a2c4
+drop DSICarDriverAssistanceListenerImpl/updateATTR_HCA_STEERING_WHEEL_INTERVENTION(DSIStream) =d40b839f
+drop DSICarDriverAssistanceListenerImpl/updateATTR_MKE_CAPABILITIES(DSIStream) =afddbaad
+drop DSICarDriverAssistanceListenerImpl/updateATTR_MKE_SYSTEM_ONOFF(DSIStream) =bacd06e5
+edit DSICarDriverAssistanceListenerImpl/processNotification(DSIStream)
+-                case 17: {
+-                    this.updateATTR_HCA_STEERING_WHEEL_VIBRATION(dSIStream);
+-                    break;
+-                }
+-                case 18: {
+-                    this.updateATTR_HCA_STEERING_WHEEL_INTERVENTION(dSIStream);
+-                    break;
+-                }
+-                case 19: {
+-                    this.updateATTR_MKE_CAPABILITIES(dSIStream);
+-                    break;
+-                }
+-                case 20: {
+-                    this.updateATTR_MKE_SYSTEM_ONOFF(dSIStream);
+-                    break;
+-                }

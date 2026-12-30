@@ -6,13 +6,14 @@ UNITS = {
              "hnav/ctp_pool.c", "hnav/msg_queue.c", "timestamp.c", "hnav/state.c"],
     "bnav": ["main.c", "bnav/confparser.c", "bnav/hddmgrio.c", "timestamp.c", "bnav/state.c"],
 }
+UNITS["hnav-us"] = UNITS["hnav"]
 FLAGS = ("-Os -fno-strict-aliasing -fno-unit-at-a-time -fno-crossjumping "
          "-fno-rerun-cse-after-loop -ffunction-sections -fdata-sections")
 EXTRA = {"confparser": "-funit-at-a-time", "state": "-fno-data-sections"}
 
 
 def build(b):
-    start, end = b.crt("crt1", "crti", "crtbegin", nonote=b.CRT if b.fw == "hnav" else ("crt1",))
+    start, end = b.crt("crt1", "crti", "crtbegin", nonote=("crt1",) if b.fw == "bnav" else b.CRT)
     slog = b.slog("sh4")
     libgcc = b.libgcc("movstr_i4", "sdivsi3_i4", "udivsi3_i4", "set_fpscr", isa="sh4")
     libsocket, libecpp, libc = b.stubs("libsocket.so.2", "libecpp-ne.so.4", "libc.so.2")

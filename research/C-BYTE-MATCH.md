@@ -10759,6 +10759,16 @@ from the final code.
 - `a || b || c` becomes `(a | b | c) != 0` only when the operands have the same type; separate tests point to an
   `int`/`unsigned` mix.
 
+## Small differences between two versions of a function (GCC 3.4 `-Os`)
+
+- A block `x = 6; break;` in a loop is moved out in front of the loop when it is written `if (bad) { x = 6; break; }`, and stays at the
+  end of the body as the `else` of `if (good) { ... } else { x = 6; break; }` (`ObjectAccessCore_OICmplx_NormalizeNumber`).
+- A parameter copied to a local of another type (`n = h`) takes over all the earlier uses when it is itself used once more
+  after a call: one `f(h, ...)` instead of `f(n, ...)` at the end changed the register of ten loads before it
+  (`sNetAccess_GetVerCallback`).
+- `short p = block << 11;` shifts in 16 bits. A 32-bit shift that is cut afterwards is two statements:
+  `int offset = block << 11; unsigned short p = offset;` (`CGIrcControlJob::sendLogFile`).
+
 ## A constant 0 between two register arguments can be the high half of a 64-bit argument
 
 - When only the order of the argument loads of one call differs (the firmware loads `r5`, then `mov #0,r6`, then

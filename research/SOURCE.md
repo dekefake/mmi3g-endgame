@@ -58,7 +58,7 @@ rar (version 1079; the older base in its disc dirs `1/` and `2/` is not used), c
 `layout/bnav.fw.sha256`. `make firmware bnav` unpacks it into `firmware/3gb-k0260/` and checks it against
 `layout/bnav.firmware.sha256`; builds go to `out/build-bnav/`.
 
-Each firmware is described by `layout/<fw>.fw` (`hnav` and `bnav`): its tree under `firmware/`, main
+Each firmware is described by `layout/<fw>.fw` (`hnav`, `hnav-us` and `bnav`): its tree under `firmware/`, main
 unit, package, sums files and build parameters. `layout/<fw>.place` holds where mkifs placed each ifs-root ELF file
 (`tools/fw_place.py`), which the last step of a build reads for `--paddr`/`--size`. Components a
 firmware does not ship, that still differ on it or that are not set up for it yet (dsitracer) name theirs in
@@ -69,7 +69,41 @@ components and `io-media-generic` verify, every class of its `lsd.jxe` equals th
 (`LSD_FW=bnav tools/jxe_romcmp.py`), and only `ifs-root.ifs` (because of `lsd.jxe`) and `metainfo2.txt` differ from the
 stock update in `make fw-verify bnav`; on `main` its card has the A2DP changes (`A2DP.md`, "3G Basic").
 
-MMI3GApplication is the same source on both, linked at other addresses. The sources and `layout/MMI3GApplication.*`
+### US 3G High (HNav US)
+
+`make hnav-us` builds the HNav_US_K0133_3_D1 update (8R0906961CP) for US MMI 3G High units, MU9307/MU9308 like the EU
+one. Add the archive to the Nix store once:
+
+```sh
+nix store add --mode flat --name hnav-us-k0133_3.rar 8R0906961CP.rar
+```
+
+`fw-hnav-us/` links to `nix build .#fw-k0133`; `make firmware hnav-us` unpacks it into `firmware/3gh-us-k0133/`, builds
+go to `out/build-hnav-us/`. `research/3G-HIGH-US.md` says what differs from the EU firmware. Small differences are
+`#ifdef HNAV_US` in the shared source, larger ones are files in `src/<name>/hnav-us/`. `PSSBSSProcess` links the same
+objects in another order (`src/PSSBSSProcess/hnav-us/order.txt`). No Java class comes from the image: `src/lsd-hnav-us/`
+holds the classes only US has as `.java` files, and for a class it shares with the EU only what differs:
+
+- `ids.txt`: `<class path prefix> <first>[-<last>] <shift>`, text ids that are numbered differently. They are shifted in
+  every line taken from the shared class.
+- `dropped.txt`: shared classes US does not have.
+- `<class>.override`, applied by `tools/java_override.py` when `tools/lsd.py` builds (result in
+  `out/lsd-hnav-us/expanded/`). A member is named `Class/method(types)` or `Class/field`, nested classes `Outer/Inner/...`:
+
+| Step | Meaning |
+|---|---|
+| `drop <member> =<checksum>` | US does not have it |
+| `add after <member>`, `add first <class>` | the `+` lines are new members |
+| `edit <member>` | `-`/`+` lines with context, hunks separated by `@@`; `-` and context lines are the shared class's text |
+| `replace <member> =<checksum>` | the `+` lines are the whole member |
+
+The build stops when a named member is gone, an edit no longer matches the shared class, or a dropped or replaced member
+changed there (the checksum is of the shared text): bring the change over, then set the new checksum. To write an override, edit a full copy of the class and run
+`tools/java_override.py make <shared.java> <copy.java> <class path> src/lsd-hnav-us/ids.txt`.
+
+### One HMI source, several address maps
+
+MMI3GApplication is the same source on all of them, linked at other addresses. The sources and `layout/MMI3GApplication.*`
 name the High's addresses; `layout/MMI3GApplication.bnav.map` says where each address is on BNav, and the BNav build runs
 on a translated copy of both (`tools/fwmap.py apply`, `out/build-bnav/MMI3GApplication.src/`). The High build reads no
 map. The map's lines, all High addresses unless said otherwise:
@@ -113,7 +147,7 @@ make fw hnav           # the firmware update, in out/build-hnav/fw/card/
 | `qnx-<name>` | a helper program from `qnx/<name>/`, built by `tools/ninja/helpers.py` |
 | `list`, `clean` | the targets; remove `out/build-hnav/` |
 
-Every target needs a firmware name, `hnav` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
+Every target needs a firmware name, `hnav`, `hnav-us` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
 (BNav) above). Two firmwares can be named together, `make hnav bnav <targets>`, or built by two makes at the same time;
 two makes for the same firmware in one checkout are not supported. `BUILD_JOBS=3` caps the jobs of the whole run.
 

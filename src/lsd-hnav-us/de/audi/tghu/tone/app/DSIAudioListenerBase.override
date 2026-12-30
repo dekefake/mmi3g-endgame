@@ -1,0 +1,4 @@
+edit DSIAudioListenerBase/callStopAudioDone(int)
+-            case 96: 
+-            case 97: {
++            case 96: {

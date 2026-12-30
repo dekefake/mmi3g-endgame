@@ -5988,6 +5988,13 @@ addresses to the other's, so one set of sources and layouts builds both (`resear
   both sides of an overlap in asm.
 - Literal pools of matched code pair the two files' addresses; the pairs give the data shifts. A function whose pool
   has a pair that contradicts the map (another constant, a merged duplicate) stays asm.
+- Another firmware can link the same objects in another order. Look up every function's code in both files: where the
+  distance between them jumps, an object ends, also inside what one firmware alone shows as one object. `src/PSSBSSProcess/build.py` (`relink`)
+  then links the shared objects in the other order. Gaps and overlaps of the moved blocks come in pairs of the same
+  size; a pair is a function on the wrong side of a border.
+- Such a split can drop or double strings. Strings of removed functions vanish when no code refers to their object any
+  more, so they belong to the neighbour they sit next to in both files; a string that was written twice needs a border between
+  its two users.
 - Compare the 16-bit constants `mov.w` loads too: a changed frame size or field offset sits there, outside the code.
 - Sources may write addresses as decimal constants (`leaf/fields.cc`); translate those as well as `0x` and `FUN_`/`d_`.
 - That translation also hits a plain constant in the address range: the mask `0x807ffff` became `0x807febf` in the second

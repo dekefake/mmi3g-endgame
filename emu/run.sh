@@ -14,7 +14,7 @@ elif [ -n "$FW" ]; then
   done
   [ -n "$fw_id" ] || { echo "FW=$FW: neither a firmware (layout/*.fw) nor a firmware directory" >&2; exit 1; }
 elif [ -t 0 ]; then
-  ids=(hnav bnav)
+  ids=(hnav hnav-us bnav)
   echo "Which firmware?"
   for i in "${!ids[@]}"; do
     (. "layout/${ids[i]}.fw"
@@ -25,13 +25,13 @@ elif [ -t 0 ]; then
   done
   while [ -z "$fw_id" ]; do
     read -rp "Choice: " n || exit 1
-    case $n in 1 | hnav) fw_id=hnav ;; 2 | bnav) fw_id=bnav ;; esac
+    case $n in 1 | hnav) fw_id=hnav ;; 2 | hnav-us) fw_id=hnav-us ;; 3 | bnav) fw_id=bnav ;; esac
   done
 else
-  echo "name the firmware: emu/run.sh hnav|bnav [ifs]" >&2
+  echo "name the firmware: emu/run.sh hnav|hnav-us|bnav [ifs]" >&2
   exit 1
 fi
-[ -z "${1:-}" ] || [ -f "$1" ] || { echo "$1: neither a firmware (hnav, bnav) nor an ifs file" >&2; exit 1; }
+[ -z "${1:-}" ] || [ -f "$1" ] || { echo "$1: neither a firmware (hnav, hnav-us, bnav) nor an ifs file" >&2; exit 1; }
 . "layout/$fw_id.fw"
 [ -d "$FW_PKG_LINK/sss/general" ] || nix build --out-link "$FW_PKG_LINK" ".#$FW_PKG_ATTR"
 if [ -z "$fwdir" ]; then
@@ -90,4 +90,4 @@ fi
 exec "$qemu" -M "$FW_MACHINE" "${boot[@]}" -drive if=pflash,format=raw,file="$flash" -global mmi3g-pflash.secsi="$secsi" \
   -drive if=ide,bus=0,unit=0,media=cdrom ${hdd:+-drive if=ide,bus=1,unit=1,format=raw,file="$hdd"} \
   ${SD:+-drive if=sd,index=0,format=raw,file="$SD"} \
-  "${display[@]}" -serial null -serial mon:stdio ${ICOUNT:+-icount "$ICOUNT"} "${phone[@]}" "${@:2}"
+  "${display[@]}" -global mmi3g-fpga.region="${FW_REGION:-0}" -serial null -serial mon:stdio ${ICOUNT:+-icount "$ICOUNT"} "${phone[@]}" "${@:2}"

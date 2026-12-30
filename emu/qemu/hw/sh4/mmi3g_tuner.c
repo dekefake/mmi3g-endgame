@@ -88,12 +88,29 @@ typedef struct {
     uint32_t max, min, step;
 } Band;
 
-static const Band bands[] = {
+#define REGION_USA 2
+#define BANDS 4
+#define BAND_MW 0
+#define BAND_FM 3
+
+static const Band bands_europe[BANDS] = {
     { 1602, 531, 9 },
     { 279, 153, 3 },
     { 6200, 5900, 5 },
     { 108000, 87500, 100 },
 };
+
+static const Band bands_usa[BANDS] = {
+    { 1710, 530, 10 },
+    { 279, 153, 3 },
+    { 6200, 5900, 5 },
+    { 107900, 87700, 200 },
+};
+
+static const Band *tuner_bands(void)
+{
+    return mmi3g_car_region() == REGION_USA ? bands_usa : bands_europe;
+}
 
 typedef struct {
     uint32_t khz;
@@ -125,7 +142,7 @@ typedef struct {
     int seek_dir;
 } Tuner;
 
-static const Station fm[] = {
+static Station fm[] = {
     { 87900, 0xd312, PTY_INFO, FLAG_TP, "BAYERN 2", "Bayern 2 - radioWelt" },
     { 89300, 0xd3c3, PTY_POP, FLAG_TP, "ANTENNE ", "ANTENNE BAYERN - Hits" },
     { 91400, 0xd313, PTY_POP, FLAG_TP, "BAYERN 3", "Bayern 3 - Die Show" },
@@ -214,8 +231,8 @@ static void tuner_publish(Tuner *t)
     tuner_set8(t, TP_STATUS, st && (st->flags & FLAG_TP) ? 1 : 0);
 
     n = put_u32(d, t->waveband);
-    n += put_u32(d + n, t->waveband == WAVEBAND_FM ? t->khz : 87500);
-    n += put_u32(d + n, t->waveband == WAVEBAND_AM ? t->khz : 531);
+    n += put_u32(d + n, t->waveband == WAVEBAND_FM ? t->khz : tuner_bands()[BAND_FM].min);
+    n += put_u32(d + n, t->waveband == WAVEBAND_AM ? t->khz : tuner_bands()[BAND_MW].min);
     n += put_u32(d + n, st ? st->pi : 0);
     tuner_set(t, AT_LASTSITUATION, d, n);
 }
@@ -254,7 +271,7 @@ static void tuner_lists(Tuner *t)
 static void tuner_tune(Tuner *t, uint32_t khz)
 {
     t->khz = khz;
-    t->waveband = khz >= bands[3].min ? WAVEBAND_FM : WAVEBAND_AM;
+    t->waveband = khz >= tuner_bands()[BAND_FM].min ? WAVEBAND_FM : WAVEBAND_AM;
     for (unsigned i = 0; i < ARRAY_SIZE(fm); i++) {
         if (fm[i].khz == khz) {
             t->cur = i;
@@ -387,7 +404,7 @@ static void tuner_pcm(void *opaque)
         in = t->wav + 2 * t->wav_pos;
         t->wav_pos = (t->wav_pos + frames) % t->wav_frames;
     } else {
-        unsigned step = t->waveband == WAVEBAND_FM ? bands[3].step : 1;
+        unsigned step = t->waveband == WAVEBAND_FM ? tuner_bands()[BAND_FM].step : 1;
         double hz = TONE_BASE + TONE_STEP * (t->khz / step % TONE_STEPS);
 
         for (unsigned f = 0; f < frames; f++) {
@@ -485,7 +502,8 @@ static bool tuner_telegram(void *opaque, const MMI3GMostTel *m)
         t->waveband = p[2];
         t->sub_fm = p[3];
         t->sub_am = p[4];
-        tuner_tune(t, t->waveband == WAVEBAND_FM ? fm[t->cur].khz : 531);
+        tuner_tune(t, t->waveband == WAVEBAND_FM ? fm[t->cur].khz :
+                   tuner_bands()[BAND_MW].min);
         tuner_ack(t, m, p, 5);
         return true;
     case AT_SEEK:
@@ -556,9 +574,13 @@ static bool tuner_telegram(void *opaque, const MMI3GMostTel *m)
 static void tuner_reset(void *opaque)
 {
     Tuner *t = opaque;
+    const Band *bands = tuner_bands();
     uint8_t d[TEL_MAX];
     unsigned n;
 
+    for (unsigned i = 0; i < ARRAY_SIZE(fm); i++) {
+        fm[i].khz += (fm[i].khz - bands[BAND_FM].min) % bands[BAND_FM].step;
+    }
     timer_del(t->seek_timer);
     timer_del(t->scan_timer);
     timer_del(t->pcm_timer);
@@ -580,10 +602,10 @@ static void tuner_reset(void *opaque)
     tuner_set8(t, TA_MESSAGE, 0);
     tuner_set8(t, PTY31_MESSAGE, 0);
     tuner_set8(t, PTY31_SWITCH, 0);
-    tuner_set8(t, AT_REGIONCODE, 0);
+    tuner_set8(t, AT_REGIONCODE, mmi3g_car_region());
     n = put_rec(d);
-    d[n++] = 0;
-    for (unsigned i = 0; i < ARRAY_SIZE(bands); i++) {
+    d[n++] = mmi3g_car_region();
+    for (unsigned i = 0; i < BANDS; i++) {
         n += put_u32(d + n, bands[i].max);
         n += put_u32(d + n, bands[i].min);
         n += put_u32(d + n, bands[i].step);

@@ -15,6 +15,10 @@ void ATResp_CIMI(struct GRemoteCtrl *grc)
     int len;
 
     StarRec_PAL_strncpy(simId, grc->data.simId, 40);
+#ifdef HNAV_US
+    if (grc->cfg.fcc < 200)
+        simId[15] = 0;
+#endif
     if (simId[0] != 0) {
         len = StarRec_PAL_sprintf(buf, "\r\n+CIMI: \"");
         len += AT_HexEncode(buf + len, simId);

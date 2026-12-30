@@ -1,0 +1,55 @@
+drop DSICarSuspensionControlListenerImpl/updateCharismaAmbienceLight(DSIStream) =2074adf2
+drop DSICarSuspensionControlListenerImpl/updateCharismaActiveSeat(DSIStream) =20d94970
+drop DSICarSuspensionControlListenerImpl/updateCharismaSteeringLight(DSIStream) =bcf892ed
+drop DSICarSuspensionControlListenerImpl/updateCharismaSound(DSIStream) =cf3b4628
+drop DSICarSuspensionControlListenerImpl/updateCharismaBeltPretensioner(DSIStream) =2e41ea55
+drop DSICarSuspensionControlListenerImpl/updateCharismaACC(DSIStream) =e09bf83c
+edit DSICarSuspensionControlListenerImpl/processNotification(DSIStream)
+-                    this.updateCharismaAmbienceLight(dSIStream);
++                    this.updateAirSuspensionCapabilities(dSIStream);
+@@
+-                    this.updateCharismaActiveSeat(dSIStream);
++                    this.updateAirSuspensionActiveProfile(dSIStream);
+@@
+-                    this.updateCharismaSteeringLight(dSIStream);
++                    this.updateAirSuspensionActualNiveau(dSIStream);
+@@
+-                    this.updateCharismaSound(dSIStream);
++                    this.updateAirSuspensionTargetNiveau(dSIStream);
+@@
+-                    this.updateCharismaBeltPretensioner(dSIStream);
++                    this.updateAirSuspensionLiftVehicle(dSIStream);
+@@
+-                    this.updateCharismaACC(dSIStream);
++                    this.updateAirSuspensionSinkVehicle(dSIStream);
+@@
+-                    this.updateAirSuspensionCapabilities(dSIStream);
++                    this.updateAirSuspensionLoadingMode(dSIStream);
+@@
+-                    this.updateAirSuspensionActiveProfile(dSIStream);
++                    this.updateAirSuspensionTrailerMode(dSIStream);
+@@
+-                    this.updateAirSuspensionActualNiveau(dSIStream);
+-                    break;
+-                }
+-                case 16: {
+-                    this.updateAirSuspensionTargetNiveau(dSIStream);
+-                    break;
+-                }
+-                case 17: {
+-                    this.updateAirSuspensionLiftVehicle(dSIStream);
+-                    break;
+-                }
+-                case 18: {
+-                    this.updateAirSuspensionSinkVehicle(dSIStream);
+-                    break;
+-                }
+-                case 19: {
+-                    this.updateAirSuspensionLoadingMode(dSIStream);
+-                    break;
+-                }
+-                case 20: {
+-                    this.updateAirSuspensionTrailerMode(dSIStream);
+-                    break;
+-                }
+-                case 21: {

@@ -117,6 +117,7 @@ def source_rule(b, at):
     where = "--names %s --exports %s --data %s" % (names, exports, at.text("0x093caf60"))
     if at.tree:
         where += " --tree %s --translated %s" % (at.tree, b.folder)
+    where += " --define=-DHNAV_US" if b.fw == "hnav-us" else ""
     b.ninja.rule("mmi3g_source", SOURCE % where, restat="1", depfile="$folder/$objects.d", deps="gcc",
                  description="source $in")
     return names, exports
@@ -219,6 +220,8 @@ def build(b):
     for rule, settings in (("mmi3g_heavy", {}), ("mmi3g_heavy_changed", {"restat": "1"})):
         b.ninja.rule(rule, "$command", pool=POOL, **settings)
     b.ninja.rule("mmi3g_place", "$command", pool=POOL, restat="1", rspfile="$list", rspfile_content="$in")
+    b.ninja.rule("mmi3g_alias", "$python -I tools/appplace.py alias --output $folder --objcopy $objcopy "
+                 "|| { rm -f $folder/final/*.o; exit 1; }", keep=True, description="mmi3g_alias $folder")
 
     lists, sums, whole = sources(b, at, LAYOUT + ".cobjects")
     real = libraries(b, at)
@@ -237,8 +240,8 @@ def build(b):
         *objects, *(at.layout + e for e in (".link", ".placement", ".extern", ".jpegsyms")),
         *([at.layout + ".asm"] if at.translation else []), *b.tools("appplace.py", "link_order.py")],
         command=command + " @" + here("lists"), list=here("lists"))
-    b.run([name for name, _ in whole], step + "alias --output $outdir --objcopy $objcopy",
-          needs=[here("renames.txt"), *(path for _, path in whole)])
+    b.edge("mmi3g_alias", [name for name, _ in whole], [], [
+        here("renames.txt"), *(path for _, path in whole), *b.tools("appplace.py")], folder=b.out)
     layout = b.run("gen/layout.txt", step + "regions --output $outdir --original $in --bodies %s.bodies" % at.layout, original,
                    needs=[at.layout + ".bodies", *b.tools("asmtree.py")])
     roots = b.run("roots.txt", step + "units --output $outdir --original $in --assembler '$as'", original,

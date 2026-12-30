@@ -1,0 +1,22 @@
+drop CharismaCapabilitiesImpl/CharismaCapabilitiesImpl(int, int, int, int, int, int, int, int, int, int, int, int) =5d74e446
+add after CharismaCapabilitiesImpl/CharismaCapabilitiesImpl()
++    public CharismaCapabilitiesImpl(int n, int n2, int n3, int n4, int n5, int n6) {
++        super(n, n2, n3, n4, n5, n6);
++    }
+edit CharismaCapabilitiesImpl/CharismaCapabilitiesImpl(CharismaCapabilities)
+-        super(charismaCapabilities.driveConcept, charismaCapabilities.steering, charismaCapabilities.suspensionControl, charismaCapabilities.quattroSport, charismaCapabilities.automaticGear, charismaCapabilities.dynamicSteering, charismaCapabilities.ambienceLight, charismaCapabilities.activeSeat, charismaCapabilities.steeringLight, charismaCapabilities.sound, charismaCapabilities.beltPretensioner, charismaCapabilities.aCC);
++        super(charismaCapabilities.driveConcept, charismaCapabilities.steering, charismaCapabilities.suspensionControl, charismaCapabilities.quattroSport, charismaCapabilities.automaticGear, charismaCapabilities.dynamicSteering);
+edit CharismaCapabilitiesImpl/decodePayload(DataInputStream)
+-        this.ambienceLight = dataInputStream.readInt();
+-        this.activeSeat = dataInputStream.readInt();
+-        this.steeringLight = dataInputStream.readInt();
+-        this.sound = dataInputStream.readInt();
+-        this.beltPretensioner = dataInputStream.readInt();
+-        this.aCC = dataInputStream.readInt();
+edit CharismaCapabilitiesImpl/encodePayload(DataOutputStream)
+-        dataOutputStream.writeInt(this.ambienceLight);
+-        dataOutputStream.writeInt(this.activeSeat);
+-        dataOutputStream.writeInt(this.steeringLight);
+-        dataOutputStream.writeInt(this.sound);
+-        dataOutputStream.writeInt(this.beltPretensioner);
+-        dataOutputStream.writeInt(this.aCC);

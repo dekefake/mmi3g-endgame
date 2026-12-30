@@ -1,0 +1,5 @@
+edit TelephoneListener/updateCallList(CallInformation[], int)
+-        phoneApplication.setCallRelatedActionInProgress(false);
+edit TelephoneListener/responseAcceptCall(int)
+         phoneApplication.setAccepting(true);
++        phoneApplication.setCallRelatedActionInProgress(false);

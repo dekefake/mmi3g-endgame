@@ -1,0 +1,24 @@
+drop LDWCapabilities/hCASteeringWheelVibration =31db0147
+drop LDWCapabilities/hCASteeringWheelIntervention =89da2739
+drop LDWCapabilities/device =e12f5555
+drop LDWCapabilities/LDWCapabilities(int, int, int, int, int, int) =3ea6c8df
+drop LDWCapabilities/getHCASteeringWheelVibration() =85f80a6a
+drop LDWCapabilities/getHCASteeringWheelIntervention() =300393d9
+drop LDWCapabilities/getDevice() =85781be4
+edit LDWCapabilities/LDWCapabilities()
+-        this.hCASteeringWheelVibration = 0;
+-        this.hCASteeringWheelIntervention = 0;
+-        this.device = 0;
+add after LDWCapabilities/LDWCapabilities()
++    public LDWCapabilities(int n, int n2, int n3) {
++        this.system = n;
++        this.warningTime = n2;
++        this.steeringWheelVibration = n3;
++    }
+edit LDWCapabilities/toString()
+-        stringWriter.write(",");
+-        stringWriter.write(String.valueOf(this.hCASteeringWheelVibration));
+-        stringWriter.write(",");
+-        stringWriter.write(String.valueOf(this.hCASteeringWheelIntervention));
+-        stringWriter.write(",");
+-        stringWriter.write(String.valueOf(this.device));

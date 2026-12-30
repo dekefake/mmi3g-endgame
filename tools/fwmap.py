@@ -79,6 +79,10 @@ class Map:
             return a + self.runs[i][2]
         return self.points.get(a)
 
+    def start(self, a):
+        i = bisect.bisect_right(self.starts, a)
+        return a if self.at(a) is not None or i == len(self.runs) else self.starts[i]
+
     def bound(self, a):
         v = self.at(a)
         if v is None:
@@ -184,6 +188,18 @@ def short_pools(x, y, ranges, shift):
                         yield r
 
 
+def thunks(x, y, ranges, shift):
+    for r, q in zip(ranges, ranges[1:]):
+        if r[0] in shift:
+            for a in range(r[1], q[0] - 9, 2):
+                w, s = struct.unpack("<5H", x.get(a, a + 10)), shift[r[0]]
+                if w[0] >> 8 == 0x91 and w[1] >> 8 == 0xD3 and w[2:4] == (0x432B, 0x341C) \
+                        and x.get(a, a + 8) == y.get(a + s, a + s + 8):
+                    c = a + 4 + 2 * (w[0] & 0xff)
+                    if x.get(c, c + 2) != y.get(c + s, c + s + 2):
+                        yield a
+
+
 def data_runs(x, y, ranges, shift, text_end):
     votes = {}
     for r, q, a, s in pools(ranges, shift):
@@ -210,9 +226,11 @@ def close(x, y, runs, ends, text):
     def fits(a, s):
         return like(x, y, m, a, s) or all(like(x, y, m, a + k, s) for k in range(4, 36, 4))
 
-    def resume(e, limit, s):
+    def resume(e, limit, s, top):
         for a in range(e, min(limit, e + 0x40), 4):
             for d in sorted(range(-0x40, 0x44, 4), key=abs):
+                if a + s + d >= top:
+                    continue
                 words = {x.word(a + k) for k in range(0, 48, 4)}
                 if len(words) > 6 and all(like(x, y, m, a + k, s + d) for k in range(0, 48, 4)):
                     return [a, a, s + d]
@@ -229,7 +247,7 @@ def close(x, y, runs, ends, text):
         while e < limit and fits(e, s):
             e += 4
         out.append([a if i else ends[0], min(e, max(limit, b + 1)), s])
-        more = e < limit and resume(e, limit, s)
+        more = e < limit and resume(e, limit, s, nxt[0] + nxt[2] if nxt else y.hi)
         if more:
             runs.insert(i + 1, more)
         i += 1
@@ -318,6 +336,16 @@ def derive(args):
     runs = [tuple(r) for r in merge_spans(runs)]
     m = Map(runs)
 
+    for p in map(str.split, open(args.link)):
+        if p[:2] in (["section", ".ctors"], ["section", ".dtors"]):
+            table = range(int(p[2], 16), int(p[3], 16), 4)
+            at = [m.at(a) for a in table if m.at(a) is not None]
+            slots = {y.word(a): a for a in range(min(at), max(at) + 4, 4)}
+            found = {a: slots.get(m.at(x.word(a))) for a in table if m.at(a) is None}
+            runs += [(a, a + 4, w - a) for a, w in found.items() if w is not None]
+    runs = [tuple(r) for r in merge_spans(runs)]
+    m = Map(runs)
+
     points, asm = {}, {r[2] for r in lost}
     pairs = [(r, q, s, x.word(a), y.word(a + s)) for r, q, a, s in pools(ranges, shift)]
     pairs = [p for p in pairs if p[3] != p[4] and p[4] is not None]
@@ -330,6 +358,7 @@ def derive(args):
     m = Map(runs, points)
     asm |= {r[2] for r, _, _, v, w in pairs if m.at(v) != w}
     asm |= {r[2] for r in short_pools(x, y, ranges, shift)}
+    asm |= set(thunks(x, y, ranges, shift))
     asm |= {f for f in funcs if f not in xplt and f < text_end and f not in asm and (m.at(f) is None or f in points)}
 
     known = sorted((r[0] + shift[r[0]], r[1] + shift[r[0]]) for r in ranges if r[0] in shift)
@@ -405,7 +434,7 @@ class Translation:
             p = line.split()
             if p and re.fullmatch("[0-9a-f]{8}", p[0]) and (int(p[0], 16) in self.asm or self.map.at(int(p[0], 16)) is None):
                 continue
-            out.append(self.line(line))
+            out.append(self.line(re.sub(r"(?<=\.bss=)0[0-9a-f]{7}", lambda r: "%08x" % self.map.start(int(r.group(0), 16)), line)))
         return out
 
     def pinned(self, lines):

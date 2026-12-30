@@ -16,7 +16,9 @@ int ATResp_CLCC(struct GRemoteCtrl *grc)
     unsigned int n;
     int hf;
     char *buf;
+#ifndef HNAV_US
     int empty;
+#endif
     unsigned int i;
     int len;
     int fd54;
@@ -24,11 +26,17 @@ int ATResp_CLCC(struct GRemoteCtrl *grc)
     if (GRemoteCtrl_GetFd40(grc) == 1) {
         n = 0;
         hf = 0;
+#ifndef HNAV_US
         empty = 1;
+#endif
         for (i = 0; i < 7; i++)
             if (grc->data.call[i].used != 0)
                 n++;
+#ifdef HNAV_US
+        buf = internStarRec_PAL_calloc(n + 1, 361);
+#else
         buf = internStarRec_PAL_calloc(n + 1, 381);
+#endif
         if (buf == 0)
             return 0;
         fd54 = GRemoteCtrl_GetFd54(grc);
@@ -57,11 +65,15 @@ int ATResp_CLCC(struct GRemoteCtrl *grc)
                                                grc->data.call[i].state, grc->data.call[i].mode,
                                                grc->data.call[i].mpty, grc->data.call[i].number,
                                                grc->data.call[i].type, grc->data.call[i].prio);
+#ifndef HNAV_US
                 empty = 0;
+#endif
             }
         }
+#ifndef HNAV_US
         if (empty == 1)
             len += StarRec_PAL_sprintf(buf + len, "^CLCC:,,,,,\"\",,,\r\n");
+#endif
         GRemoteCtrl_ATSend(grc, buf, len);
         internStarRec_PAL_free(buf);
     }

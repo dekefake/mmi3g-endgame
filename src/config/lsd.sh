@@ -38,11 +38,7 @@ VMOPTIONS="$VMOPTIONS -Xmca8k -Xmco8k -Xmo16384k -Xmoi0 -Xmn512k -Xmx18432k"
 VMOPTIONS="$VMOPTIONS -DUseIconExtractor"
 
 ## configure Benchmark logging to slog
-SLOG=Ext.Benchmark=3
-if [ -e /HBpersistence/hmi_trace ]; then
-    SLOG="$SLOG,App.Media.Main=6,App.Media.DSI=6,App.Media.HMI=5,App.Media.Audio=5,App.Bluetooth.Main=4,App.Tone.Main=6,App.Tone.HMI=6,App.Tone.DSISound=6,App.Tone.DSIAudio=6"
-fi
-VMOPTIONS="$VMOPTIONS -DSLOG=$SLOG"
+VMOPTIONS="$VMOPTIONS -DSLOG=Ext.Benchmark=3"
 
 ## disable trace client connection
 #
@@ -79,7 +75,6 @@ VMOPTIONS="$VMOPTIONS -Dshowcombi=true"
 ## definition directory for green engineering screens:
 VMOPTIONS="$VMOPTIONS -Dde.audi.tghu.engineering.base_dir=/HBpersistence/engdefs"
 
-VMOPTIONS="$VMOPTIONS -Dmedia.config.bt=installed"
 ## images reside in file-system
 VMOPTIONS="$VMOPTIONS -DImageRoot=/lsd/images"
 

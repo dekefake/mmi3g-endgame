@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 typedef struct {
     char *buf;
     int len;
@@ -350,7 +351,7 @@ int RcCtrl_Init(struct RcCtrl **pp, void *owner, void *cfg, struct RcInfo *info)
     if (pp == 0 || owner == 0 || cfg == 0 || info == 0)
         ret = 1;
     else {
-        sprintf(buf, "Rc controller service component, revision=%u, date=%s", 26, "Aug 11 2011");
+        sprintf(buf, "Rc controller service component, revision=%u, date=%s", 26, PSS_BUILD_DATE);
         CDispatcher_SendInfo2Router(owner, buf);
         m = internStarRec_PAL_malloc(sizeof(struct RcCtrl));
         if (m == 0) {

@@ -1,0 +1,250 @@
+drop import org.dsi.ifc.base.DSIListener =5618cc6c
+add after import de.audi.atip.base.Framework
++import de.audi.atip.hmi.model.ButtonListener;
+drop SuspensionControlProcessor/updateCharismaACC(int, int) =c0bfcbc3
+drop SuspensionControlProcessor/updateCharismaSound(int, int) =6a0bba50
+drop SuspensionControlProcessor/updateCharismaActiveSeat(int, int) =5c424c1c
+drop SuspensionControlProcessor/updateCharismaBeltPretensioner(int, int) =f6113d8b
+drop SuspensionControlProcessor/updateCharismaAmbienceLight(int, int) =84d01298
+drop SuspensionControlProcessor/updateCharismaSteeringLight(int, int) =721a3af5
+replace SuspensionControlProcessor/attributes =6858310d
++    short[] attributes = new short[]{7, 8, 9, 15, 11, 13, 12, 10, 14, 6, 1, 2, 5, 3, 4};
+replace SuspensionControlProcessor/lastCharismaCapabilities =9c51594c
++    private CharismaCapabilities lastCharismaCapabilities = new CharismaCapabilities(1, 1, 1, 1, 1, 1);
+edit SuspensionControlProcessor/SuspensionControlProcessor(CarMenus)
+                         break block0;
+                     }
+-                    default:
+                 }
+@@
+-        carMenus.modelBank.carMainAirSuspensionChoice.setChoiceListener(this);
++        carMenus.modelBank.carMainAirSuspensionChoice.setChoiceListener((ChoiceListener)this);
+@@
+-        carMenus.modelBank.carSetupMenuCarjackChoice.setChoiceListener(this);
+-        Framework.getSysApp().getModelBank().carSetupMenuTrailerChoice.setChoiceListener(this);
++        carMenus.modelBank.carSetupMenuCarjackChoice.setChoiceListener((ChoiceListener)this);
++        Framework.getSysApp().getModelBank().carSetupMenuTrailerChoice.setChoiceListener((ChoiceListener)this);
+@@
+-        carMenus.modelBank.carSetupMenuLoadingModeButton.setButtonListener(this);
++        carMenus.modelBank.carSetupMenuLoadingModeButton.setButtonListener((ButtonListener)this);
+@@
+-        carMenus.modelBank.carSystemCharismaAccAvailableChoice.setValue(1);
+-        carMenus.modelBank.carSystemCharismaSoundAvailableChoice.setValue(1);
+-        carMenus.modelBank.carSystemCharismaEngineChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaSteeringChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaDampingChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaSportDiffChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaAccChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaSoundChoice.setChoiceListener(this);
++        carMenus.modelBank.carSystemCharismaEngineChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemCharismaSteeringChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemCharismaDampingChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemCharismaSportDiffChoice.setChoiceListener((ChoiceListener)this);
+@@
+-        carMenus.modelBank.carSystemCharismaDriveChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaAdSteeringChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaActiveSeatAvailableChoice.setValue(1);
+-        carMenus.modelBank.carSystemCharismaBeltPretensionerAvailableChoice.setValue(1);
+-        carMenus.modelBank.carSystemCharismaInteriorLightAvailableChoice.setValue(1);
+-        carMenus.modelBank.carSystemCharismaSteeringLightAvailableChoice.setValue(1);
+-        carMenus.modelBank.carSystemCharismaActiveSeatChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaBeltPretensionerChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaInteriorLightChoice.setChoiceListener(this);
+-        carMenus.modelBank.carSystemCharismaSteeringLightChoice.setChoiceListener(this);
++        carMenus.modelBank.carSystemCharismaDriveChoice.setChoiceListener((ChoiceListener)this);
++        carMenus.modelBank.carSystemCharismaAdSteeringChoice.setChoiceListener((ChoiceListener)this);
+edit SuspensionControlProcessor/createSuspensionControlListener()
+-                this.carMenus.dsiCarSuspensionControl.setNotification(this.attributes, (DSIListener)this);
++                this.carMenus.dsiCarSuspensionControl.setNotification(this.attributes, this);
+replace SuspensionControlProcessor/itemSelected(int, int, int) =91f3d5c5
++    public void itemSelected(int n, int n2, int n3) {
++        if (this.carMenus.dsiCarSuspensionControl == null) {
++            this.carMenus.logChannel.log(10000, 393713, (long)n, (long)n2);
++            return;
++        }
++        this.carMenus.logChannel.log(10000000, 393714, (long)n, (long)n2);
++        int n5;
++        try {
++            switch (n) {
++                case 60092: {
++                    int n4 = -1;
++                    block10 : switch (this.dsiAirSuspensionDevice) {
++                        case 0: {
++                            if (this.carMenus.carCodingOptionVehicleModelLine == 1 && this.carMenus.carCodingOptionVehicleDerivat == 5 || this.carMenus.carCodingOptionVehicleModelLine == 2) {
++                                switch (n2) {
++                                    case 0: {
++                                        n4 = 5;
++                                        break block10;
++                                    }
++                                    case 1: {
++                                        n4 = 4;
++                                        break block10;
++                                    }
++                                    case 2: {
++                                        n4 = 1;
++                                        break block10;
++                                    }
++                                    case 3: {
++                                        n4 = 2;
++                                        break block10;
++                                    }
++                                    case 4: {
++                                        n4 = 3;
++                                        break block10;
++                                    }
++                                }
++                                break;
++                            }
++                            switch (n2) {
++                                case 0: {
++                                    n4 = 4;
++                                    break block10;
++                                }
++                                case 1: {
++                                    n4 = 1;
++                                    break block10;
++                                }
++                                case 2: {
++                                    if (this.dsiAirSuspensionModel == 1) {
++                                        n4 = 6;
++                                        break block10;
++                                    }
++                                    n4 = 2;
++                                    break block10;
++                                }
++                                case 3: {
++                                    if (this.dsiAirSuspensionModel == 1) {
++                                        n4 = 7;
++                                        break block10;
++                                    }
++                                    n4 = 3;
++                                    break block10;
++                                }
++                            }
++                            break;
++                        }
++                        case 1: {
++                            switch (n2) {
++                                case 0: {
++                                    n4 = 8;
++                                    break block10;
++                                }
++                                case 1: {
++                                    n4 = 9;
++                                    break block10;
++                                }
++                                case 2: {
++                                    n4 = 10;
++                                    break block10;
++                                }
++                            }
++                            break;
++                        }
++                        default:
++                    }
++                    if (n4 != -1) {
++                        this.carMenus.lcDSISuspension.log(1000000, 393715, (long)n4);
++                        this.carMenus.dsiCarSuspensionControl.setAirSuspensionProfile(n4);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carMainAirSuspensionChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60148: {
++                    this.carMenus.lcDSISuspension.log(1000000, 393716, n2 == 0 ? false : true);
++                    this.carMenus.dsiCarSuspensionControl.setAirsuspensionCarJackMode(n2 == 0 ? false : true);
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSetupMenuCarjackChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 4: {
++                    this.carMenus.lcDSISuspension.log(1000000, 393717, n2 == 0 ? false : true);
++                    this.carMenus.dsiCarSuspensionControl.setAirsuspensionTrailerMode(n2 == 0 ? false : true);
++                    if (SIMULATION) {
++                        Framework.getSysApp().getModelBank().carSetupMenuTrailerChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60191: 
++                case 60193: {
++                    n5 = this.index2charisma(n2);
++                    if (n5 != -1) {
++                        this.carMenus.lcDSISuspension.log(1000000, 393718, (long)n5);
++                        this.carMenus.dsiCarSuspensionControl.setCharismaDriveConcept(n5);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemCharismaEngineChoice.setValue(n2);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemCharismaDriveChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60186: 
++                case 60198: {
++                    n5 = this.index2charisma(n2);
++                    if (n5 != -1) {
++                        this.carMenus.lcDSISuspension.log(1000000, 393719, (long)n5);
++                        this.carMenus.dsiCarSuspensionControl.setCharismaSteering(n5);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemCharismaSteeringChoice.setValue(n2);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemCharismaAdSteeringChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60189: {
++                    n5 = this.index2charisma(n2);
++                    if (n5 != -1) {
++                        this.carMenus.lcDSISuspension.log(1000000, 393720, (long)n5);
++                        this.carMenus.dsiCarSuspensionControl.setCharismaSuspensionControl(n5);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemCharismaDampingChoice.setValue(n2);
++                    }
++                    break;
++                }
++                case 60196: {
++                    n5 = this.index2charisma(n2);
++                    if (n5 != -1) {
++                        this.carMenus.lcDSISuspension.log(1000000, 393721, (long)n5);
++                        this.carMenus.dsiCarSuspensionControl.setCharismaQuattroSport(n5);
++                    }
++                    if (SIMULATION) {
++                        this.carMenus.modelBank.carSystemCharismaSportDiffChoice.setValue(n2);
++                    }
++                    break;
++                }
++                default: {
++                    this.carMenus.logChannel.log(10000, 393722, (long)n, (long)n2);
++                    break;
++                }
++            }
++        }
++        catch (DSIFatalException dSIFatalException) {
++            this.carMenus.logChannel.log(10000, 393723, (Throwable)dSIFatalException);
++        }
++        catch (DSINonFatalException dSINonFatalException) {
++            this.carMenus.logChannel.log(10000, 393723, (Throwable)dSINonFatalException);
++        }
++    }
+edit SuspensionControlProcessor/updateCharismaMenuEntryStates()
+-        this.setCapabilityState(this.carMenus.modelBank.carSystemCharismaAccAvailableChoice, this.lastCharismaCapabilities.getACC());
+-        this.setCapabilityState(this.carMenus.modelBank.carSystemCharismaSoundAvailableChoice, this.lastCharismaCapabilities.getSound());
+@@
+-        this.setCapabilityState(this.carMenus.modelBank.carSystemCharismaActiveSeatAvailableChoice, this.lastCharismaCapabilities.getActiveSeat());
+-        this.setCapabilityState(this.carMenus.modelBank.carSystemCharismaBeltPretensionerAvailableChoice, this.lastCharismaCapabilities.getBeltPretensioner());
+-        this.setCapabilityState(this.carMenus.modelBank.carSystemCharismaInteriorLightAvailableChoice, this.lastCharismaCapabilities.getAmbienceLight());
+-        this.setCapabilityState(this.carMenus.modelBank.carSystemCharismaSteeringLightAvailableChoice, this.lastCharismaCapabilities.getSteeringLight());
+-        int[] nArray = new int[]{this.lastCharismaCapabilities.getAutomaticGear(), this.lastCharismaCapabilities.getDriveConcept(), this.lastCharismaCapabilities.getSteering(), this.lastCharismaCapabilities.getDynamicSteering(), this.lastCharismaCapabilities.getSuspensionControl(), this.lastCharismaCapabilities.getQuattroSport(), this.lastCharismaCapabilities.getACC(), this.lastCharismaCapabilities.getSound()};
++        int[] nArray = new int[]{this.lastCharismaCapabilities.getAutomaticGear(), this.lastCharismaCapabilities.getDriveConcept(), this.lastCharismaCapabilities.getSteering(), this.lastCharismaCapabilities.getDynamicSteering(), this.lastCharismaCapabilities.getSuspensionControl(), this.lastCharismaCapabilities.getQuattroSport()};
+edit SuspensionControlProcessor/updateCharismaActiveProfile(int, int)
+-        if (n != 4) {
+-            this.carMenus.modelBank.carDriveSelectToggleChoice.setValue(this.carMenus.modelBank.carDriveSelectToggleChoice.getValue() ^ 1);
+@@
+         }
+-    }

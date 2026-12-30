@@ -1,0 +1,16 @@
+drop SharedHardkeysGUI/virtualButtonInfo =93e6858b
+replace SharedHardkeysGUI/views =1ee32e08
++    private HMIView[] views = new HMIView[4];
+edit SharedHardkeysGUI/SharedHardkeysGUI()
+-        this.virtualButtonInfo = new VirtualButtonMultiModelImpl(6, 43);
+-        this.views[4] = this.virtualButtonInfo;
+edit SharedHardkeysGUI/keyPressed(KeyEvent)
+-            case 43: {
+-                this.virtualButtonInfo.keyPressed(keyEvent);
+-                break;
+-            }
+edit SharedHardkeysGUI/keyReleased(KeyEvent)
+-            case 43: {
+-                this.virtualButtonInfo.keyReleased(keyEvent);
+-                break;
+-            }

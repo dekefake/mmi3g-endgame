@@ -10,12 +10,12 @@ TOOLS = ["unlink.py", "jar2jxe.py", "jxe_cporder.py", "jxe_peephole.py", "jxe_ut
 
 
 def files(fw):
-    folder, icons = ("HMISystemEvolution", POPUP) if fw == "hnav" else ("HMISystemBasic", POPUP + POPUP_BASIC)
+    folder, icons = ("HMISystemEvolution", POPUP) if fw != "bnav" else ("HMISystemBasic", POPUP + POPUP_BASIC)
     images = ["lsd/images/%s/%d.png" % (folder, icon) for icon in icons]
     return {"efs+:" + image: "src/" + image for image in images}
 
 
 def build(b):
     b.run(["lsd.jxe", "lsd.jar"], "LSD_FW=%s $java_env $python tools/lsd.py step $outdir" % b.fw,
-          needs=[*b.files("src/lsd", "src/lsd-harman", "src/lsd-stubs"), *b.tools(*TOOLS), "layout/%s.fw" % b.fw,
+          needs=[*b.files("src/lsd", "src/lsd-harman", "src/lsd-stubs", "src/lsd-" + b.fw), *b.tools(*TOOLS), "layout/%s.fw" % b.fw,
                  b.firmware(orig), b.firmware("efs-system_41/lsd/lsd.sh")])

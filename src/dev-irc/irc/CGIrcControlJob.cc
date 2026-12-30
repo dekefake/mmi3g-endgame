@@ -272,7 +272,12 @@ void CGIrcControlJob::sendLogFile(int function, int instance, int block)
                     ircTrace("file opened ...\n");
                 m_header.command = REPLY;
                 m_header.function = LOG_FILE;
+#ifdef HNAV_US
+                int offset = block << 11;
+                unsigned short position = offset;
+#else
                 int position = block << 11;
+#endif
                 if (ircTraceLevel > 3)
                     ircTrace("Seeking to Position: %d...\n", position);
                 if (lseek(fd, position, SEEK_CUR) != -1) {

@@ -1,0 +1,5 @@
+drop KeyEvent/KEY_INFO =b1219cb0
+edit KeyEvent/keycode2Text()
+-            case 43: {
+-                return "KEY_INFO";
+-            }

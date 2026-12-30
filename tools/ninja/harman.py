@@ -36,10 +36,10 @@ class Harman:
         return self.compile(path, output, " ".join(rest + [extra]).strip(), gcc=gcc,
                             includes=" ".join(dict.fromkeys(extra_inc + includes)) + " ")
 
-    def harman_objects(self, order, folder, extra="", flags=""):
+    def harman_objects(self, order, folder, extra="", flags="", without=None):
         asms = [(path, self.harman(path, "cs/%s.s" % self.stem(path, folder), extra=(
             "-ffunction-sections -fno-zero-initialized-in-bss " + extra).strip())) for path in self.sources(folder)]
-        return self.regroup(order, asms, "sh4", flags)
+        return self.regroup(order, asms, "sh4", flags, without=without)
 
     def pure(self):
         asm = self.harman(QNX_SRC + "/pure.cc", "pure.s", "-gcc=q3.3 -Isrc/ndr/supc++ -I%s -I$CC/include -O2 "

@@ -83,6 +83,8 @@ void mmi3g_ioc_vehicle_set_ami(MMI3GIOCVehicle *v, uint8_t code);
 void mmi3g_ioc_set_ami(MMI3GIOC *s, uint8_t code);
 bool mmi3g_car_set_model(const char *name);
 void mmi3g_car_set_rhd(bool rhd);
+void mmi3g_car_set_region(uint8_t region);
+uint8_t mmi3g_car_region(void);
 uint8_t mmi3g_ioc_ami(MMI3GIOC *s);
 uint8_t mmi3g_ioc_vehicle_ami(MMI3GIOCVehicle *v);
 

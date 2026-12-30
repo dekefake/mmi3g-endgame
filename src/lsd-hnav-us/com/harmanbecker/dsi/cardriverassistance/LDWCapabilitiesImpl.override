@@ -1,0 +1,16 @@
+drop LDWCapabilitiesImpl/LDWCapabilitiesImpl(int, int, int, int, int, int) =2d97d432
+add after LDWCapabilitiesImpl/LDWCapabilitiesImpl()
++    public LDWCapabilitiesImpl(int n, int n2, int n3) {
++        super(n, n2, n3);
++    }
+edit LDWCapabilitiesImpl/LDWCapabilitiesImpl(LDWCapabilities)
+-        super(lDWCapabilities.system, lDWCapabilities.warningTime, lDWCapabilities.steeringWheelVibration, lDWCapabilities.hCASteeringWheelVibration, lDWCapabilities.hCASteeringWheelIntervention, lDWCapabilities.device);
++        super(lDWCapabilities.system, lDWCapabilities.warningTime, lDWCapabilities.steeringWheelVibration);
+edit LDWCapabilitiesImpl/decodePayload(DataInputStream)
+-        this.hCASteeringWheelVibration = dataInputStream.readInt();
+-        this.hCASteeringWheelIntervention = dataInputStream.readInt();
+-        this.device = dataInputStream.readInt();
+edit LDWCapabilitiesImpl/encodePayload(DataOutputStream)
+-        dataOutputStream.writeInt(this.hCASteeringWheelVibration);
+-        dataOutputStream.writeInt(this.hCASteeringWheelIntervention);
+-        dataOutputStream.writeInt(this.device);

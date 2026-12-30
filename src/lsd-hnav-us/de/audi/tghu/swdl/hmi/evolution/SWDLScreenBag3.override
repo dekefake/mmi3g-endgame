@@ -1,0 +1,50 @@
+edit SWDLScreenBag3/swdlModeApplConfigSwConfig(SWDLScreenFactory)
+-        menuWidget.add(cursorBarWidgetEvolution);
+-        menuWidget.add(listWidget);
++        menuWidget.add((AbstractWidget)cursorBarWidgetEvolution);
++        menuWidget.add((AbstractWidget)listWidget);
+@@
+-        fishcanWidgetEvolution.add(menuWidget);
+-        fishcanWidgetEvolution.add(labelWidget2);
++        fishcanWidgetEvolution.add((AbstractWidget)menuWidget);
++        fishcanWidgetEvolution.add((AbstractWidget)labelWidget2);
+@@
+-        screenWidget.add(labelWidget);
+-        screenWidget.add(fishcanWidgetEvolution);
+-        screenWidget.add(softKeyWidgetEvolution);
+-        screenWidget.add(softKeyWidgetEvolution2);
+-        screenWidget.add(softKeyWidgetEvolution3);
+-        screenWidget.add(softKeyWidgetEvolution4);
+-        screenWidget.add(labelWidget3);
++        screenWidget.add((AbstractWidget)labelWidget);
++        screenWidget.add((AbstractWidget)fishcanWidgetEvolution);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution2);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution3);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution4);
++        screenWidget.add((AbstractWidget)labelWidget3);
+edit SWDLScreenBag3/swdlModeApplConfigAuthor(SWDLScreenFactory)
+-        menuWidget.add(cursorBarWidgetEvolution);
+-        menuWidget.add(listWidget);
++        menuWidget.add((AbstractWidget)cursorBarWidgetEvolution);
++        menuWidget.add((AbstractWidget)listWidget);
+@@
+-        fishcanWidgetEvolution.add(menuWidget);
+-        fishcanWidgetEvolution.add(labelWidget2);
++        fishcanWidgetEvolution.add((AbstractWidget)menuWidget);
++        fishcanWidgetEvolution.add((AbstractWidget)labelWidget2);
+@@
+-        screenWidget.add(labelWidget);
+-        screenWidget.add(fishcanWidgetEvolution);
+-        screenWidget.add(softKeyWidgetEvolution);
+-        screenWidget.add(softKeyWidgetEvolution2);
+-        screenWidget.add(softKeyWidgetEvolution3);
+-        screenWidget.add(softKeyWidgetEvolution4);
+-        screenWidget.add(labelWidget3);
++        screenWidget.add((AbstractWidget)labelWidget);
++        screenWidget.add((AbstractWidget)fishcanWidgetEvolution);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution2);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution3);
++        screenWidget.add((AbstractWidget)softKeyWidgetEvolution4);
++        screenWidget.add((AbstractWidget)labelWidget3);

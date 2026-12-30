@@ -52,8 +52,10 @@ public:
     virtual int vf15() __asm__("FUN_091cec84");
     virtual int vf16() __asm__("FUN_091cec98");
     virtual int vf17() __asm__("FUN_091cecac");
+#ifndef HNAV_US
     virtual int vf18() __asm__("FUN_091cecc0");
     virtual int vf19() __asm__("FUN_091cecd4");
+#endif
     virtual void notify1() __asm__("FUN_091cecf4");
     virtual void notify2() __asm__("FUN_091ced10");
 

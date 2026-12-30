@@ -1,4 +1,5 @@
 /* asmtree-cflags: -gcc=3.4 -Os -fno-gcse */
+#include "versions.h"
 struct NetAccess_Device {
     char name[36];
     int dlci;
@@ -169,7 +170,7 @@ int sNetAccess_OpenCallback(void *h, struct NetAccess_Call *call)
             }
             if (err == 0) {
                 if (first == 1)
-                    CDispatcher_SendInfo2Router(n->owner, "NetAccess service component, 1.8.041_001");
+                    CDispatcher_SendInfo2Router(n->owner, "NetAccess service component, " PSS_NAS_COMPONENT);
                 if (StarRec_PAL_strcmp(result, "NET_ACCESS_RESULT_OK") == 0) {
                     if (GCFStruct_AppendIntFV(resp, "max_read", 128) != 0
                         || GCFStruct_AppendIntFV(resp, "max_write", 256) != 0) {

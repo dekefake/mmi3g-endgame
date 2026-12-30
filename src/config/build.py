@@ -1,3 +1,5 @@
+import os
+
 out = "lsd.sh"
 differs = "own versions, start scripts and Bluetooth settings"
 
@@ -6,6 +8,9 @@ BASIC_A2DP = " ".join((
     "-e '/^BSS_A2DP.AdditionalDecoders = /d'",
     "-e 's/^BSS_A2DP.AudioSink1 .* STREAM$$/&, SRC_Config1/'",
     r"-e 's/^\(BSS_A2DP.SRC_Config1_frequencies *=\).*/\1 44100/'"))
+LSD_ADDED = "src/config/lsd_endgame.sh"
+LSD = (r"""-e '/-DSLOG=Ext\.Benchmark=3"$$/{r %s' -e 'd;}' -e '/-Dmedia\.config\.bt=notinstalled"$$/d'""" % LSD_ADDED)
+BASIC_MEMORY = r" -e 's/-Xmo16384k \(.*\) -Xmx18432k/-Xmo6144k \1 -Xmx8192k/'"
 MONITOR = " ".join((
     r"-e 's/^MonitorService.LogFileSize = -1$$/MonitorService.LogFileSize = 600000\nMonitorService.LogFileCount = 5/'",
     "-e 's|^MonitorService.LogFileName = /hbsystem/multicore/temic/0$$|MonitorService.LogFileName = /tmp/psslog|'",
@@ -24,7 +29,7 @@ def files(fw):
         "efs:etc/version/efs-system-version.txt": "efs-system-version.txt",
         "efs:etc/version/MainUnit-version.txt": "MainUnit-version.txt",
     }
-    if fw == "hnav":
+    if fw != "bnav":
         packed |= {
             "efs+:etc/pss_aac.cfg": "pss_aac.cfg",
             "efs+:etc/pss_aac_mon.cfg": "pss_aac_mon.cfg",
@@ -34,9 +39,9 @@ def files(fw):
     return packed
 
 
-def edited(b, output, source, edits, *lines):
+def edited(b, output, source, edits, *lines, needs=()):
     checks = "".join(" && grep -qx -- '%s' $out" % line for line in lines)
-    return b.run(output, "sed %s $in > $out%s" % (edits, checks), source)
+    return b.run(output, "sed %s $in > $out%s" % (edits, checks), source, needs=needs)
 
 
 def build(b):
@@ -45,8 +50,12 @@ def build(b):
             b.run(name, "cp $in $out", b.source(name))
 
     copy("PSSBSSProcess.sh")
-    if b.fw == "hnav":
-        copy("lsd.sh", "mme_data.sql", "pss.cfg", "vdev-logvolmgr.sh", "endgame-qr.png")
+    own = b.source("%s/lsd.sh" % b.fw)
+    edited(b, "lsd.sh", own if os.path.exists(own) else b.source("lsd.sh"), LSD + BASIC_MEMORY * (b.fw == "bnav"),
+           r'.*-DSLOG=\$$SLOG"', '.*-Dmedia.config.bt=installed"', *[".*-Xmo6144k .* -Xmx8192k.*"] * (b.fw == "bnav"),
+           needs=[LSD_ADDED])
+    if b.fw != "bnav":
+        copy("mme_data.sql", "pss.cfg", "vdev-logvolmgr.sh", "endgame-qr.png")
         b.run("vdev-logvolmgr", "cp $in $out && chmod 0755 $out",
               b.firmware("ifs-root_41/mnt/ifs-root/usr/bin/vdev-logvolmgr"))
         edited(b, "pss_aac.cfg", b.source("pss.cfg"),
@@ -54,8 +63,6 @@ def build(b):
                "BSS_A2DP.AdditionalDecoders = 0, 0x[0-9A-F]*, 2, 0x80018C83E800")
         settings = "pss", "pss_aac"
     else:
-        edited(b, "lsd.sh", b.source("lsd.sh"), r"'s/-Xmo16384k \(.*\) -Xmx18432k/-Xmo6144k \1 -Xmx8192k/'",
-               ".*-Xmo6144k .* -Xmx8192k.*")
         slot = r"INSERT INTO slots.*VALUES('\''/dev/wms/player1'\''"
         edited(b, "mme_data.sql", b.firmware("efs-system_41/mme/db/mme_data.sql"), r"'s|^--\(%s\)|\1|'" % slot,
                slot + r", 1, '\'''\'', 9 );.*")
