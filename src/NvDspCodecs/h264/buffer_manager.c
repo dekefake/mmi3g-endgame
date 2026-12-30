@@ -135,9 +135,15 @@ void *H264(buffer_get_display)(BufferManager *manager, unsigned char *index)
 
     for (i = 0; i < manager->count; i++) {
         if (order == manager->display_order[i]) {
+#ifdef H264_MAIN
+            *index = i;
+            manager->DISPLAYED++;
+            manager->display_order[i] = -1;
+#else
             manager->DISPLAYED = order;
             manager->display_order[i] = -1;
             *index = i;
+#endif
             return manager->buffers[i];
         }
     }

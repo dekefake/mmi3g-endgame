@@ -858,7 +858,7 @@
 8090994c 14 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_reset 4.32 -o2 -ml3 -mt
 80909960 c src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_count_acquired 4.32 -o2 -ml3 -mt
 8090996c 124 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get_free 4.32 -o2 -ml3 -mt
-80909a90 114 src/NvDspCodecs/h264mp/buffer_manager_mp.c .gap=_h264mp_buffer_get_display 4.32 -o2 -ml3 -mt
+80909a90 114 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get_display 4.32 -o2 -ml3 -mt
 80909ba4 68 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_find_next 4.32 -o2 -ml3 -mt
 80909c0c 44 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get 4.32 -o2 -ml3 -mt
 80909c50 58 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_state 4.32 -o2 -ml3 -mt
