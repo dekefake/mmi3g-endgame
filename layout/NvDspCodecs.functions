@@ -797,7 +797,7 @@
 808f9e60 190 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_renumber_pending 4.32 -o2 -ml3 -mt
 808f9ff0 78 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_frames_for_level 4.32 -o2 -ml3 -mt
 808fa068 a8 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_sps_changed 4.32 -o2 -ml3 -mt
-808fa110 148 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_fn_808fa110 4.32 -o2 -ml3 -mt
+808fa110 148 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_init_mb_group 4.32 -o2 -ml3 -mt
 808fa258 1d0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_fn_808fa258 4.32 -o2 -ml3 -mt
 808fa428 168 src/NvDspCodecs/h264mp/picture_boundary_mp.c .gap=_h264mp_max_dpb_frames 4.32 -o2 -ml3 -mt
 808fa590 264 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_wrap_frame_nums 4.32 -o2 -ml3 -mt

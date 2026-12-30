@@ -81,30 +81,31 @@ int h264mp_frames_for_level(int level)
 
 #include "../h264/picture_boundary.c"
 
-void fn_808fa110(H264Decoder *decoder, unsigned char level_idc)
+void h264mp_init_mb_group(H264Decoder *decoder, unsigned char level_idc)
 {
     SequenceParameterSet *sps = decoder->active_sps;
+    unsigned char frame_mbs_only = sps->frame_mbs_only_flag;
 
-    if (level_idc != 30) {
-        decoder->unknown_580 = 64;
-        if (decoder->width_in_mbs > 8)
-            decoder->mbs_per_batch = 4;
-        else
-            decoder->mbs_per_batch = (decoder->width_in_mbs >> sps->frame_mbs_only_flag) & ~1;
-        if (sps->frame_mbs_only_flag) {
-            if (decoder->width_in_mbs > 12)
-                decoder->mbs_per_batch = 6;
-        }
-    } else {
+    if (level_idc == 30) {
         decoder->unknown_580 = 32;
         if (decoder->width_in_mbs > 8)
             decoder->mbs_per_batch = 4;
         else
-            decoder->mbs_per_batch = (decoder->width_in_mbs >> sps->frame_mbs_only_flag) & ~1;
+            decoder->mbs_per_batch = (decoder->width_in_mbs >> frame_mbs_only) & ~1;
         if (decoder->width_in_mbs > 16)
             decoder->mbs_per_batch = 8;
         if (decoder->width_in_mbs > 20)
             decoder->mbs_per_batch = 10;
+    } else {
+        decoder->unknown_580 = 64;
+        if (decoder->width_in_mbs > 8)
+            decoder->mbs_per_batch = 4;
+        else
+            decoder->mbs_per_batch = (decoder->width_in_mbs >> frame_mbs_only) & ~1;
+        if (sps->frame_mbs_only_flag) {
+            if (decoder->width_in_mbs > 12)
+                decoder->mbs_per_batch = 6;
+        }
     }
     decoder->half_mbs_per_batch = decoder->mbs_per_batch >> 1;
     fn_807d9a00(decoder->dma[6], decoder->mbs_per_batch);
@@ -383,7 +384,7 @@ int h264mp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc
             h264mp_flush_output(decoder);
             h264mp_reset_ref_bufs(decoder->dpb, decoder->buffers);
         }
-        fn_808fa110(decoder, sps->level_idc);
+        h264mp_init_mb_group(decoder, sps->level_idc);
         h264mp_create_buffer_pool(1, 0, decoder->num_buffers, &decoder->buffers, decoder);
         h264mp_init_state(decoder);
         h264mp_attach_motion(3, decoder->num_buffers, decoder->pic_width, decoder->pic_height, decoder->buffers,

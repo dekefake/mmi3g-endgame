@@ -1509,6 +1509,7 @@
 808f9744 h264mp_fetch_ready_frame
 808f9ff0 h264mp_frames_for_level
 808fa068 h264mp_sps_changed
+808fa110 h264mp_init_mb_group
 808fa258 fn_808fa258
 808fa590 h264mp_wrap_frame_nums
 808faac8 h264mp_flush_output
