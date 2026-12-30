@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CByteList {
 public:
     void append(const char &value) __asm__("FUN_08066ae0");
-
-    int m_0;
-};
-
-class CHBStringList {
-public:
-    void append(const CHBString &value) __asm__("FUN_08064d54");
-    int indexOf(const CHBString &value) const __asm__("FUN_080af8b8");
-    void remove(int first, int last) __asm__("FUN_080b4860");
 
     int m_0;
 };

@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CPhonePart11D1Ev=0x08987e60 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN21CCradleDiagnoseClientD2Ev=0x09199870 _ZN23CSPHTelephonyClientBaseD2Ev=0x0873084c _ZN25CSPHAddressbookClientBaseD2Ev=0x091228f4 _ZN9CBthsSmsXD0Ev=0x089852a4 _ZTV12CPhonePart11=0x096fc504 _ZTV9CBthsSmsX=0x096f8bdc _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CPhonePart11D1Ev=0x08987e60 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN21CCradleDiagnoseClientD2Ev=0x09199870 _ZN23CSPHTelephonyClientBaseD2Ev=0x0873084c _ZN25CSPHAddressbookClientBaseD2Ev=0x091228f4 _ZN9CBthsSmsXD0Ev=0x089852a4 _ZTV12CPhonePart11=0x096fc504 _ZTV9CBthsSmsX=0x096f8bdc _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBStringList.h"
 
 class CSPHTelephonyClientBase {
 public:
@@ -197,19 +199,12 @@ public:
     char m_unused4[16];
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    char m_data0[16];
-};
-
 class CPhonePart11 : public CSPHAddressbookClientBase, public SData3 {
 public:
     virtual ~CPhonePart11();
 
-    CHBSqlStringList m_36;
-    CHBSqlStringList m_52;
+    CHBStringList m_36;
+    CHBStringList m_52;
 };
 
 class CTelephonyPresCtrlDebug {

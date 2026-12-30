@@ -38,6 +38,8 @@ public:
     virtual void *cast(const CHBEventType &type) __asm__("FUN_08076698");
     virtual void send();
     virtual void dispatch(CHBEventDispatcher *dispatcher) __asm__("FUN_080766c0");
+    void post(unsigned thread) __asm__("FUN_0807651c");
+    void post(unsigned thread, int later) __asm__("FUN_08076564");
 
 protected:
     void dispatch(CHBEventDispatcher *dispatcher, const CHBEventType &type, CHBEventHandler handler) __asm__("FUN_080766d0");

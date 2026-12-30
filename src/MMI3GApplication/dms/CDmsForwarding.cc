@@ -1,12 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-class CHBDmsSqlServiceImpl;
-class CHBString;
-class CHBStringList;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBStringList {
-public:
-    int indexOf(const CHBString &value) const __asm__("FUN_080af8b8");
-};
+#include "CHBStringList.h"
+
+class CHBDmsSqlServiceImpl;
 
 class CHBDmsSqlServiceImpl {
 public:

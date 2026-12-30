@@ -1,19 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CDmsSelectC1ERK9CHBStringRK16CHBSqlStringListiRK9CDmsWhereRK12CTriggerListi=0x08318510 _ZN12CTriggerListC1ERKS_=0x08113928 _ZN13CDmsStatementC1ERKS_=0x08309d88 _ZN13SDmsElement13C1ERKS_=0x0831936c _ZN14CHBSqlJobEventC2Eii=0x08320ea0 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN19CHBSqlJobQueryEventC1EiiP25CHBSqlSerializedRecordseti=0x083186a0 _ZN22CHBSqlJobCloseDatabaseC1Eiiii=0x083202d0 _ZN23CHBSqlJobQueryMultiNoTxC1EiiiRK13CDmsStatementRK9CHBString=0x0831a8d8 _ZN25CHBSqlSerializedRecordsetC1ERKS_=0x08322710 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CHBSqlJobC2Eiii=0x08321cc0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV19CHBSqlJobQueryEvent=0x09487b50 _ZTV22CHBSqlJobCloseDatabase=0x0948869c _ZTV23CHBSqlJobQueryMultiNoTx=0x09487eb8 */
+/* asmtree-syms: _ZN10CDmsSelectC1ERK9CHBStringRK13CHBStringListiRK9CDmsWhereRK12CTriggerListi=0x08318510 _ZN12CTriggerListC1ERKS_=0x08113928 _ZN13CDmsStatementC1ERKS_=0x08309d88 _ZN13SDmsElement13C1ERKS_=0x0831936c _ZN14CHBSqlJobEventC2Eii=0x08320ea0 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN19CHBSqlJobQueryEventC1EiiP25CHBSqlSerializedRecordseti=0x083186a0 _ZN22CHBSqlJobCloseDatabaseC1Eiiii=0x083202d0 _ZN23CHBSqlJobQueryMultiNoTxC1EiiiRK13CDmsStatementRK9CHBString=0x0831a8d8 _ZN25CHBSqlSerializedRecordsetC1ERKS_=0x08322710 _ZN9CDmsWhereC1ERKS_=0x08328cd8 _ZN9CHBSqlJobC2Eiii=0x08321cc0 _ZN9CHBStringC1ERKS_=0x08078b38 _ZTV19CHBSqlJobQueryEvent=0x09487b50 _ZTV22CHBSqlJobCloseDatabase=0x0948869c _ZTV23CHBSqlJobQueryMultiNoTx=0x09487eb8 */
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBOutputStream;
 class CHBInputStream;
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &other);
-    ~CHBSqlStringList();
-
-    char m_data0[16];
-};
 
 class CDmsWhere {
 public:
@@ -33,11 +26,11 @@ public:
 
 class CDmsSelect {
 public:
-    CDmsSelect(const CHBString &text, const CHBSqlStringList &hbSqlStringList, int value, const CDmsWhere &dmsWhere, const CTriggerList &triggerList, int value2);
+    CDmsSelect(const CHBString &text, const CHBStringList &hbSqlStringList, int value, const CDmsWhere &dmsWhere, const CTriggerList &triggerList, int value2);
 
     int m_0;
     CHBString m_4;
-    CHBSqlStringList m_8;
+    CHBStringList m_8;
     CDmsWhere m_24;
     CTriggerList m_32;
     int m_48;
@@ -208,7 +201,7 @@ CHBInputStream &operator>>(CHBInputStream &stream, CHBVariant2 &value) __asm__("
 CHBInputStream &operator>>(CHBInputStream &stream, unsigned &value) __asm__("FUN_0805ed94");
 CHBInputStream &operator>>(CHBInputStream &stream, SDmsRecord3 &value) __asm__("FUN_08318634");
 
-CDmsSelect::CDmsSelect(const CHBString &text, const CHBSqlStringList &hbSqlStringList, int value, const CDmsWhere &dmsWhere, const CTriggerList &triggerList, int value2)
+CDmsSelect::CDmsSelect(const CHBString &text, const CHBStringList &hbSqlStringList, int value, const CDmsWhere &dmsWhere, const CTriggerList &triggerList, int value2)
     : m_0(value), m_4(text), m_8(hbSqlStringList), m_24(dmsWhere), m_32(triggerList), m_48(value2)
 {
 }

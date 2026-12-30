@@ -2,14 +2,9 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN19CSPHCarServiceProxyC1EPKcRK10CHBChannel=0x091625d0 _ZTV19CSPHCarServiceProxy=0x099d4bb4 _ZN11CHBByteListC1Ev=0x08085636 _ZN12Attribute124C1Ev=0x0915fb94 _ZN12SClampSignalC1Ev=0x0915fcdc _ZN19CCarServiceBaseDataC1Ev=0x0915fd74 _ZN20CCarServiceBaseData2C1Ev=0x0915fde6 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
 #include "CHBProxyBase.h"
+#include "CHBByteList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_09162424");
-
-struct CHBByteList {
-    CHBByteList();
-
-    int m_0[4];
-};
 
 struct Attribute124 {
     Attribute124();

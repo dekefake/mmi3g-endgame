@@ -5,6 +5,7 @@
 #include "CHBTrace.h"
 #include "CHBTimer.h"
 #include "CHBTimerListener.h"
+#include "CHBStringList.h"
 
 void *operator new(unsigned size) throw();
 
@@ -497,14 +498,6 @@ public:
 
 private:
     int m_0[46];
-};
-
-class CHBStringList {
-public:
-    CHBStringList();
-
-private:
-    int m_0[4];
 };
 
 class CHBWorkerThread {

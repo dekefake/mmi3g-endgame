@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN14CCallListEntryC1Ev=0x090758f8 _ZN14CCallListEntryD1Ev=0x08985740 _ZN13CHBNumberListC1Ev=0x080642b0 _ZN13CHBNumberListD1Ev=0x0804d4b0 _ZN9CHBSqlRowC1Ev=0x08f5b518 _ZN9CHBSqlRowD1Ev=0x08f5b550 _ZN10CHBVariantD1Ev=0x08305d40 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN14CCallListEntryC1Ev=0x090758f8 _ZN14CCallListEntryD1Ev=0x08985740 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CHBSqlRowC1Ev=0x08f5b518 _ZN9CHBSqlRowD1Ev=0x08f5b550 _ZN10CHBVariantD1Ev=0x08305d40 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern const CHBTraceInfo traceUpdateMELists __asm__("d_09d06b40");
 extern const char unexpectedCall[] __asm__("s_096fd9d0");
@@ -68,16 +69,6 @@ public:
 
 private:
     int m_index;
-};
-
-class CHBNumberList {
-public:
-    CHBNumberList();
-    ~CHBNumberList();
-    void append(const CHBString &text) __asm__("FUN_08064d54");
-
-private:
-    int m_0[4];
 };
 
 class CCallListResponse {
@@ -168,7 +159,7 @@ public:
 
 class CNumberResolver {
 public:
-    void resolve(const CHBNumberList &numbers) __asm__("FUN_089881b0");
+    void resolve(const CHBStringList &numbers) __asm__("FUN_089881b0");
 };
 
 struct SPhoneState {
@@ -225,7 +216,7 @@ private:
 void CTelephonyCallListsImpl::updateMELists(CCallListResponse *response)
 {
     CHBTrace trace(&traceUpdateMELists);
-    CHBNumberList numbers;
+    CHBStringList numbers;
     if (m_index.count() == 0) {
         trace.warning(unexpectedCall);
         return;

@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZTV21CHBClassLoaderRequest=0x093d45e4 _ZN14CHBEventObjectC2Ev=0x08076060 _ZN12CHBArgumentsC1EPKci=0x0806c4e0 _ZN21CHBClassLoaderRequestC1EtPKci=0x0806c144 _ZTV15CHBStateRequest=0x093d4678 _ZN14CHBRequestBaseC2Ev=0x08082564 _ZN15CHBStateRequestC1Eti=0x0806cbdc _ZN15CHBStateMessageC1Eti=0x08092350 _ZTV14CHBTraceThread=0x093d47fc _ZN9CHBThreadC2EiiiPKvi=0x080758b0 _ZN9CHBThreadD2Ev=0x08075988 _ZN14CHBTraceThreadC1EiPK14CHBTraceConfigi=0x0806cf1c _ZN14CHBTraceThreadD1Ev=0x0806cfac _ZN14CHBTraceThreadD0Ev=0x0806cff8 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 strlen=0x0804cc08 _ZN13CHBStringListC2Ei=0x0806c468 _ZN14CHBTraceDeviceD1Ev=0x0806d218 _ZN19CHBTraceEnvironmentD1Ev=0x0806cee8 */
 #pragma interface
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern "C" unsigned strlen(const char *text);
 void hbErrorLog(int code, int level, const char *format, ...) __asm__("FUN_08082e60");
@@ -13,14 +14,6 @@ public:
 
 private:
     int m_4[4];
-};
-
-class CHBStringList {
-public:
-    CHBStringList(int capacity);
-
-private:
-    int m_0[4];
 };
 
 class CHBArguments : public CHBStringList {

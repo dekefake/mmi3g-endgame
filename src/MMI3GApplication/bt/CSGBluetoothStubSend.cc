@@ -1,21 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/bt -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN19CSGBluetoothMessagenwEj=0x0807e738 _ZN19CSGBluetoothMessageC1ERKiij=0x08fb4418 */
+/* asmtree-syms: _ZN19CSGBluetoothMessagenwEj=0x0807e738 _ZN19CSGBluetoothMessageC1ERK10CHBProcessij=0x08fb4418 */
 
 #include "CSGBluetoothMessage.h"
-
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 class CSGBluetoothMessage {
 public:
-    CSGBluetoothMessage(const int &address, int kind, unsigned id);
+    CSGBluetoothMessage(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
     CSGBluetoothAttributes &attributes() { return m_attributes; }
 
@@ -51,7 +42,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_20[56];
     CSGBluetoothAttributes m_attributes;
     int m_states[13];
 };
@@ -238,7 +229,7 @@ void CSGBluetoothStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        sendResult(client, new CSGBluetoothMessage(m_clients.at(client).m_8, kind, id));
+        sendResult(client, new CSGBluetoothMessage(m_clients.at(client).m_process, kind, id));
     }
 }
 

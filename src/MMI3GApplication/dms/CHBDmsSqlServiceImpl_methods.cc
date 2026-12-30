@@ -1,22 +1,18 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12SDmsElement7C1Ev=0x0830c3bc _ZN12SDmsElement8C1Ev=0x0830d384 _ZN14CNavStringListC1Ev=0x080642b0 _ZN18CHBDmsSourceChangeC1Ev=0x0832fff8 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12SDmsElement7C1Ev=0x0830c3bc _ZN12SDmsElement8C1Ev=0x0830d384 _ZN13CHBStringListC1Ev=0x080642b0 _ZN18CHBDmsSourceChangeC1Ev=0x0832fff8 */
+
+#include "CHBStringList.h"
+
 class CHBDmsMultiStatementInfo;
 class SData2;
 class SData;
-
-class CNavStringList {
-public:
-    CNavStringList();
-
-    char m_data[4];
-};
 
 class SDmsElement7 {
 public:
     SDmsElement7();
 
     int m_0;
-    CNavStringList m_4;
+    CHBStringList m_4;
 };
 
 class CHBDmsSourceChange {

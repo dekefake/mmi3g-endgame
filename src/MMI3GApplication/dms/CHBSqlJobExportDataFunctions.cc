@@ -1,23 +1,18 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListC1ERS_=0x0806c508 _ZN21CHBSqlJobNotifyTablesC1EP25CHBSqlJobNotifyTablesData=0x0831f6f0 */
+/* asmtree-syms: _ZN21CHBSqlJobNotifyTablesC1EP25CHBSqlJobNotifyTablesData=0x0831f6f0 _ZN13CHBStringListC1ERKS_=0x0806c508 */
 #pragma interface
+
+#include "CHBStringList.h"
 
 class CHBSqlJobExportDataListener;
 class CHBSqlJobNotifyTablesData;
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(CHBSqlStringList &);
-    CHBSqlStringList();
-};
 
 class CHBSqlJobNotifyTables {
 public:
     CHBSqlJobNotifyTables(CHBSqlJobNotifyTablesData *sqlJobNotifyTablesData);
 
     int m_value;
-    CHBSqlStringList m_sqlStringList;
-    int m_pad[3];
+    CHBStringList m_sqlStringList;
     int m_value2;
     int m_value3;
 };
@@ -48,8 +43,7 @@ public:
 class CHBSqlJobNotifyTablesData {
 public:
     int m_value;
-    CHBSqlStringList m_sqlStringList;
-    int m_pad[3];
+    CHBStringList m_sqlStringList;
     int m_value2;
     int m_value3;
 };

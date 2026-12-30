@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN11CHBByteListC1Ev=0x08085636 _ZN11CHBByteListD1Ev=0x0808588c */
 #include "CHBTrace.h"
+#include "CHBByteList.h"
 
 extern const CHBTraceInfo syncInfo __asm__("d_09cf6d04");
 extern const char allocText[] __asm__("d_095e02c8");
@@ -8,24 +9,12 @@ extern const char allocatedText[] __asm__("d_095e02e4");
 extern const char sourceFile[] __asm__("d_095e0124");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
-class CChannelList {
-public:
-    CChannelList();
-    ~CChannelList();
-    int count() const { return m_count; }
-    void append(const unsigned char &channel) __asm__("FUN_08066ae0");
-
-private:
-    int m_count;
-    int m_4[3];
-};
-
 class CSyncEndpoint {
 public:
     virtual ~CSyncEndpoint();
     virtual int device();
     int width() const __asm__("FUN_09036ca4");
-    void setChannels(const CChannelList &channels) __asm__("FUN_09036af0");
+    void setChannels(const CHBByteList &channels) __asm__("FUN_09036af0");
 };
 
 class CSyncConnection {
@@ -68,7 +57,7 @@ void CPSyncChannelSRM::alloc(CSyncConnection *connection)
         if (m_device != connection->sink()->device())
             hbAssertFailed(72, sourceFile);
         CSyncEndpoint *sink = connection->sink();
-        CChannelList channels;
+        CHBByteList channels;
         int channel = 0;
         while (channels.count() < source->width()) {
             channels.append(channel);

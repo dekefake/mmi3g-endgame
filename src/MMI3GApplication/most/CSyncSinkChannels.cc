@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBByteList {
-public:
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    char m_0;
-};
+#include "CHBByteList.h"
 
 class CSyncSinkChannels {
 public:

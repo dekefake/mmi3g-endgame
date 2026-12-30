@@ -1,18 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN26DiagHMIMethodsStubReplyMsgnwEj=0x0807e738 _ZN26DiagHMIMethodsStubReplyMsgC1ERKiij=0x09178890 */
+/* asmtree-syms: _ZN26DiagHMIMethodsStubReplyMsgnwEj=0x0807e738 _ZN26DiagHMIMethodsStubReplyMsgC1ERK10CHBProcessij=0x09178890 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct DiagHMIMethodsStubReplyMsg {
-    DiagHMIMethodsStubReplyMsg(const int &address, int kind, unsigned id);
+    DiagHMIMethodsStubReplyMsg(const CHBProcess &process, int kind, unsigned id);
     void *operator new(unsigned size) throw();
 
     int m_0[20];
@@ -101,6 +93,6 @@ void CSPHDiagHMIMethodsStub::sendError(unsigned id)
     }
     int client = findClient(request);
     if (client >= 0) {
-        send(client, new DiagHMIMethodsStubReplyMsg(m_16.at(client).m_8, kind, id));
+        send(client, new DiagHMIMethodsStubReplyMsg(m_16.at(client).m_process, kind, id));
     }
 }

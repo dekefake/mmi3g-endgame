@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBStubBase.h"
+#include "CHBByteList.h"
 
 class Attribute32 {
 public:
@@ -22,13 +23,6 @@ public:
 class CGBrunnelHeightList {
 public:
     CGBrunnelHeightList();
-
-    int m_0;
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
 
     int m_0;
 };
@@ -90,7 +84,6 @@ public:
 private:
     int m_108[4];
     CHBByteList m_124;
-    int m_128[3];
     Attribute32 m_140;
     int m_144[6];
     CDmsOrder m_168;
@@ -106,7 +99,7 @@ private:
     CMapMotion m_252;
     int m_256[8];
     CHBByteList m_288;
-    int m_292[5];
+    int m_304[2];
     CSelectedSegments m_312;
     int m_316[2];
     CPPosInfo m_324;

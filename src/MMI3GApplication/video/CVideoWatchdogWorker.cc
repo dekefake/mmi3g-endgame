@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBWorkerC2Ev=0x08c781e8 _ZN9CHBWorkerD2Ev=0x08c78280 _ZTV20CVideoWatchdogWorker=0x09514144 _ZdlPv=0x0807e414 _ZN31CVideoWatchdogNotificationEventnwEj=0x0807e738 _ZN31CVideoWatchdogNotificationEventC1ERK26CVideoWatchdogNotification=0x084307c8 _ZN20CVideoWatchdogWorkerC2EP13CVideoManagerP9CIODevicei=0x08430628 _ZN20CVideoWatchdogWorkerD1Ev=0x084306a0 _ZN20CVideoWatchdogWorkerD0Ev=0x084306fc _ZN26CVideoWatchdogNotificationC1ERK18CVideoWatchdogInfo=0x08430550 _ZN26CVideoWatchdogNotificationD1Ev=0x0843057c */
 #include "CHBTrace.h"
 #include "CVideoWatchdogWorker.h"
@@ -51,7 +51,7 @@ int CVideoWatchdogWorker::execute()
             if (status != 0) {
                 info.m_type = 2;
                 info.m_status = status;
-                CVideoWatchdogNotificationEvent::create(CVideoWatchdogNotification(info))->post();
+                CVideoWatchdogNotificationEvent::create(CVideoWatchdogNotification(info))->send();
                 delay = 0;
                 trace.info(msgWaitSentNotification, status);
             } else {
@@ -74,7 +74,7 @@ int CVideoWatchdogWorker::execute()
             if (m_state != 3) {
                 info.m_type = 3;
                 info.m_status = (unsigned)-1;
-                CVideoWatchdogNotificationEvent::create(CVideoWatchdogNotification(info))->post();
+                CVideoWatchdogNotificationEvent::create(CVideoWatchdogNotification(info))->send();
             }
             delay = 1000;
             m_state = 3;
@@ -82,7 +82,7 @@ int CVideoWatchdogWorker::execute()
         default:
             info.m_type = 3;
             info.m_status = (unsigned)-1;
-            CVideoWatchdogNotificationEvent::create(CVideoWatchdogNotification(info))->post();
+            CVideoWatchdogNotificationEvent::create(CVideoWatchdogNotification(info))->send();
             trace.error(msgWaitError, result);
             m_state = 3;
             break;

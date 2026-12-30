@@ -1,7 +1,7 @@
 #ifndef CSPHSELFDIAGNOSISTRIGGERSTUB_H
 #define CSPHSELFDIAGNOSISTRIGGERSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct SelfDiagnosisTriggerStubAttributes {
     int m_0;
@@ -29,7 +29,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     SelfDiagnosisTriggerStubAttributes m_attributes;
     int m_states[2];
 };

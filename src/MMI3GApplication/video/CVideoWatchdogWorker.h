@@ -3,6 +3,8 @@
 
 #pragma interface
 
+#include "CHBEvent.h"
+
 #define DEVCTL_VWD_WAIT_FOR_ERROR 0xc0040503
 
 class CVideoManager;
@@ -38,17 +40,6 @@ public:
 
 private:
     CVideoWatchdogInfo m_info;
-};
-
-class CHBEvent {
-public:
-    CHBEvent();
-    virtual ~CHBEvent();
-    virtual int v2();
-    virtual void post();
-
-private:
-    char m_pad4[20 - 4];
 };
 
 template <class T>

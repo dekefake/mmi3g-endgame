@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN12CChannelListD2Ev=0x0808588c _ZN12CCOMByteListC1ERS_=0x08085a24 _ZN20CPersistenceIntArrayC1ERS_=0x0831b288 _ZN25CASWDLCheckedSocketStreamC1EP14CCOMConnectioni=0x086be548 _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 */
+/* asmtree-syms: _ZN8CIntListD2Ev=0x080728e0 _ZN11CHBByteListD2Ev=0x0808588c _ZN12CCOMByteListC1ERS_=0x08085a24 _ZN20CPersistenceIntArrayC1ERS_=0x0831b288 _ZN25CASWDLCheckedSocketStreamC1EP14CCOMConnectioni=0x086be548 _ZN25CASWDLCheckedSocketStreamD1Ev=0x086be5a4 */
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 class CCOMByteList;
 class CCOMConnection;
@@ -60,17 +61,11 @@ public:
     int m_pad[4];
 };
 
-class CChannelList {
-public:
-    ~CChannelList();
-};
-
-class CCOMByteList : public CChannelList {
+class CCOMByteList : public CHBByteList {
 public:
     CCOMByteList(CCOMByteList &);
     CCOMStream &write(CCOMStream &) __asm__("FUN_0808c4d8");
 
-    int m_pad[4];
 };
 
 CHBOutputStream &operator<<(CHBOutputStream &, CHBString &) __asm__("FUN_08077954");

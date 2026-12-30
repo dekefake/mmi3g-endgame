@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CBthsSMSConfigC1ERKS_=0x088303d0 _ZN14CBthsSMSConfigD1Ev=0x08830364 _ZN14CNavStringListC1Ev=0x080642b0 _ZN14CNavStringListD1Ev=0x0804d4b0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8SBtItem6C1Ev=0x084a22f8 _ZN8SBtItem6D1Ev=0x084a1c84 _ZN8SBtItem8C1Ev=0x084a316c _ZN8SBtItem8D1Ev=0x084a3194 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9SBtItem28C1Ev=0x084b3428 _ZN9SBtItem28D1Ev=0x084b3450 _ZN9SBtItem29C1Ev=0x084b35d8 _ZN9SBtItem29D1Ev=0x084b3600 _ZN9SBtItem30C1Ev=0x084b3788 _ZN9SBtItem30D1Ev=0x084b37b0 _ZN9SBtItem31C1Ev=0x084b3938 _ZN9SBtItem31D1Ev=0x084b3960 _ZN9SBtItem32C1Ev=0x084b3ae8 _ZN9SBtItem32D1Ev=0x084b3b10 _ZN9SBtItem33C1Ev=0x084b3ce8 _ZN9SBtItem33D1Ev=0x084b3d10 .LC0=0x0951f744 .LC1=0x0951f764 .LC2=0x0951f788 .LC3=0x0951f7a8 .LC4=0x0951fbb0 .LC5=0x0965fb58 .LC6=0x09722ec0 */
+/* asmtree-syms: _ZN14CBthsSMSConfigC1ERKS_=0x088303d0 _ZN14CBthsSMSConfigD1Ev=0x08830364 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN8SBtItem6C1Ev=0x084a22f8 _ZN8SBtItem6D1Ev=0x084a1c84 _ZN8SBtItem8C1Ev=0x084a316c _ZN8SBtItem8D1Ev=0x084a3194 _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN9SBtItem28C1Ev=0x084b3428 _ZN9SBtItem28D1Ev=0x084b3450 _ZN9SBtItem29C1Ev=0x084b35d8 _ZN9SBtItem29D1Ev=0x084b3600 _ZN9SBtItem30C1Ev=0x084b3788 _ZN9SBtItem30D1Ev=0x084b37b0 _ZN9SBtItem31C1Ev=0x084b3938 _ZN9SBtItem31D1Ev=0x084b3960 _ZN9SBtItem32C1Ev=0x084b3ae8 _ZN9SBtItem32D1Ev=0x084b3b10 _ZN9SBtItem33C1Ev=0x084b3ce8 _ZN9SBtItem33D1Ev=0x084b3d10 .LC0=0x0951f744 .LC1=0x0951f764 .LC2=0x0951f788 .LC3=0x0951f7a8 .LC4=0x0951fbb0 .LC5=0x0965fb58 .LC6=0x09722ec0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 class CBluetoothAddress;
 class CBthsSMSConfig;
@@ -18,7 +19,6 @@ class CListD54;
 class CListD54Member;
 class CListE54;
 class CListE54Member;
-class CNavStringList;
 class CSGBluetoothApiBase;
 class SBtItem28;
 class SBtItem29;
@@ -30,21 +30,12 @@ class SBtItem6;
 class SBtItem6Member;
 class SBtItem8;
 
-class CNavStringList {
-public:
-    CNavStringList();
-    ~CNavStringList();
-    void append(const CHBString &value) __asm__("FUN_08064d54");
-
-    int m_0[4];
-};
-
 class CSGBluetoothApiBase {
 public:
     void vf0c() __asm__("FUN_08482b00");
     void setName(const CHBString &s) __asm__("FUN_08f71bc4");
     void clearName() __asm__("FUN_08f71be0");
-    void registerEventList(CNavStringList &events) __asm__("FUN_08f737f8");
+    void registerEventList(CHBStringList &events) __asm__("FUN_08f737f8");
 };
 
 class SBtItem6Member {
@@ -235,7 +226,7 @@ extern CHBTraceInfo traceBthsSMSObj __asm__("d_09cfcfd4");
 
 void CSGBluetoothApiBase::vf0c()
 {
-    CNavStringList navStringList;
+    CHBStringList navStringList;
     navStringList.append(CHBString("BSS_GAP_HCI_FATAL_ERROR"));
     navStringList.append(CHBString("BSS_GAP_DEVICE_DISCONNECTED"));
     navStringList.append(CHBString("BSS_GAP_PAIRING_ERROR"));

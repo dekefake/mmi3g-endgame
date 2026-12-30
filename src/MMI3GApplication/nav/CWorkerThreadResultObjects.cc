@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN24CNavPacketDescriptorDataD1Ev=0x0856f8cc _ZN13CatalogFieldGD1Ev=0x085740a0 _ZN13CNavSignEntryD1Ev=0x085740f0 _ZN12CCOMByteListC1ERKS_=0x08085a24 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN19CWorkerThreadResultC1ERKS_=0x08574968 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN24CNavPacketDescriptorDataD1Ev=0x0856f8cc _ZN13CatalogFieldGD1Ev=0x085740a0 _ZN13CNavSignEntryD1Ev=0x085740f0 _ZN12CCOMByteListC1ERKS_=0x08085a24 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN19CWorkerThreadResultC1ERKS_=0x08574968 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CCOMByteList {
 public:
     CCOMByteList(const CCOMByteList &other);
-
-    int m_0;
-};
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &other);
 
     int m_0;
 };
@@ -51,8 +45,7 @@ public:
     CCOMByteList m_4;
     int m_8[3];
     CHBString m_20;
-    CHBSqlStringList m_24;
-    int m_28[3];
+    CHBStringList m_24;
     int m_40;
     int m_44;
 };

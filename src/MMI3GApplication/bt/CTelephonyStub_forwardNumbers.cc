@@ -1,20 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN14CHBStringArrayC1ERKS_=0x0806c508 _ZN14CHBStringArrayD1Ev=0x0804d4b0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #pragma interface
 
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 extern const CHBTraceInfo traceForwardNumbers __asm__("d_09cfca70");
 extern const char msgForwardNumbers[] __asm__("s_0965c598");
-
-class CHBStringArray {
-public:
-    CHBStringArray(const CHBStringArray &other);
-    ~CHBStringArray();
-
-private:
-    int m_0[4];
-};
 
 class CTelephonyPhone {
 public:
@@ -185,22 +177,22 @@ public:
     virtual void v165();
     virtual void v166();
     virtual void v167();
-    virtual int dialNumbers(const CHBStringArray &numbers);
+    virtual int dialNumbers(const CHBStringList &numbers);
 };
 
 class CTelephonyControl {
 public:
-    void dialNumbers(const CHBStringArray &numbers) __asm__("FUN_0882b324");
+    void dialNumbers(const CHBStringList &numbers) __asm__("FUN_0882b324");
 
 private:
     int m_0[77];
     CTelephonyPhone *m_phone;
 };
 
-void CTelephonyControl::dialNumbers(const CHBStringArray &numbers)
+void CTelephonyControl::dialNumbers(const CHBStringList &numbers)
 {
     CHBTrace trace(&traceForwardNumbers);
-    CHBStringArray copy(numbers);
+    CHBStringList copy(numbers);
     trace.info(msgForwardNumbers);
     if (m_phone)
         m_phone->dialNumbers(copy);

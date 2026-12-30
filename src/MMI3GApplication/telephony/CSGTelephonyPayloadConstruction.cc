@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN21CTelCallWaitingStatusD1Ev=0x0846b9f6 _ZN17CTelServiceStatesD1Ev=0x084152e0 _ZN20CTelSuppServiceStateD1Ev=0x0846b970 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN19CNameResolveRequestD1Ev=0x08f7e2a8 _ZN12CChannelListD2Ev=0x0808588c _ZN19CSGTelephonyPayloadD1Ev=0x08470f90 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN21CTelCallWaitingStatusD1Ev=0x0846b9f6 _ZN17CTelServiceStatesD1Ev=0x084152e0 _ZN20CTelSuppServiceStateD1Ev=0x0846b970 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN19CNameResolveRequestD1Ev=0x08f7e2a8 _ZN11CHBByteListD2Ev=0x0808588c _ZN19CSGTelephonyPayloadD1Ev=0x08470f90 */
 #include "CHBString.h"
-
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0[12];
-};
+#include "CHBByteList.h"
 
 class CNameResolveRequest {
 public:
@@ -44,11 +38,12 @@ public:
     int m_0;
 };
 
-class CSGTelephonyPayload : public CChannelList {
+class CSGTelephonyPayload : public CHBByteList {
 public:
     ~CSGTelephonyPayload();
 
 private:
+    int m_16[8];
     CHBString m_48;
     int m_52[3];
     CNameResolveRequest m_64;

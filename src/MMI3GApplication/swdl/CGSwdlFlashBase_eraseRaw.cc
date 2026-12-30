@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/swdl */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CShellProcessC1Ev=0x086edb54 _ZN13CShellProcessD1Ev=0x086edb7c _ZN12CDSINameListC1Ev=0x080642b0 _ZN12CDSINameListD1Ev=0x0804d4b0 _ZN10CIndexListC1Ev=0x08085636 _ZN10CIndexListD1Ev=0x0808588c _ZN13CSwdlFileListC1Ev=0x08073e7c _ZN13CSwdlFileListD1Ev=0x0804d504 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CShellProcessC1Ev=0x086edb54 _ZN13CShellProcessD1Ev=0x086edb7c _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN11CHBByteListD1Ev=0x0808588c _ZN13CSwdlFileListC1Ev=0x08073e7c _ZN13CSwdlFileListD1Ev=0x0804d504 */
 #include "CHBTrace.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 extern const CHBTraceInfo s_eraseTrace __asm__("d_09ce57fc");
 extern const char s_eraseRange[] __asm__("s_095cd814");
@@ -49,20 +51,6 @@ int CGSwdlFlashBase::eraseRaw(unsigned sector, unsigned count)
 
 extern const CHBTraceInfo s_filesTrace __asm__("d_09ce55b0");
 
-class CDSINameList {
-public:
-    CDSINameList();
-    ~CDSINameList();
-    int m_0[4];
-};
-
-class CIndexList {
-public:
-    CIndexList();
-    ~CIndexList();
-    int m_0[4];
-};
-
 class CSwdlFileList {
 public:
     CSwdlFileList();
@@ -75,12 +63,12 @@ extern CSwdlFileList s_forcedFiles __asm__("d_09ce5588");
 
 struct CSwdlFileSelection {
     int load(int device) __asm__("FUN_086d3f78");
-    void copyTo(CDSINameList &names, CIndexList &kinds, CSwdlFileList &sizes, CSwdlFileList &states) __asm__("FUN_086d2fd0");
+    void copyTo(CHBStringList &names, CHBByteList &kinds, CSwdlFileList &sizes, CSwdlFileList &states) __asm__("FUN_086d2fd0");
 };
 
 struct CSwdlFileClient {
     int reportFiles(int device) __asm__("FUN_086d43e4");
-    void sendFiles(CDSINameList &names, CIndexList &kinds, CSwdlFileList &sizes, CSwdlFileList &states) __asm__("FUN_086b2b4c");
+    void sendFiles(CHBStringList &names, CHBByteList &kinds, CSwdlFileList &sizes, CSwdlFileList &states) __asm__("FUN_086b2b4c");
     int m_0[77];
     CSwdlFileSelection m_selection;
 };
@@ -89,8 +77,8 @@ int CSwdlFileClient::reportFiles(int device)
 {
     CHBTrace trace(&s_filesTrace);
     if (m_selection.load(device)) {
-        CDSINameList names;
-        CIndexList kinds;
+        CHBStringList names;
+        CHBByteList kinds;
         CSwdlFileList sizes;
         CSwdlFileList states;
         m_selection.copyTo(names, kinds, sizes, states);

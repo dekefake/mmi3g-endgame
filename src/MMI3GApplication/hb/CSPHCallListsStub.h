@@ -1,7 +1,7 @@
 #ifndef CSPHCALLLISTSSTUB_H
 #define CSPHCALLLISTSSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct CallListsStubValueA {
     bool operator==(const CallListsStubValueA &other) const __asm__("FUN_09142078");
@@ -54,7 +54,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     CallListsStubAttributes m_attributes;
     int m_states[9];
 };

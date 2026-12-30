@@ -1,19 +1,14 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN11SDeviceInfoC1Ev=0x09194564 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN21CSPHMOSTInfoResponse2C1ER15CHBOutputStream=0x09195f2c _ZN21CSPHMOSTInfoResponse2C1Ev=0x09195bf8 */
+
+#include "CHBByteList.h"
+
 class CHBOutputStream;
 
 class SDeviceInfo {
 public:
     SDeviceInfo();
     ~SDeviceInfo();
-
-    char m_data0[16];
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
 
     char m_data0[16];
 };

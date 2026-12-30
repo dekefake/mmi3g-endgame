@@ -1,17 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CDeviceEntryC1Ev=0x08724980 _ZN14CNavStringListC1Ev=0x080642b0 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c */
+/* asmtree-syms: _ZN12CDeviceEntryC1Ev=0x08724980 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CDeviceEntry;
-class CNavStringList;
 class CPersistenceIntArray;
-
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
-};
 
 class CPersistenceIntArray {
 public:
@@ -24,8 +17,7 @@ class CDeviceEntry {
 public:
     CDeviceEntry();
 
-    CNavStringList m_0;
-    int m_4[3];
+    CHBStringList m_0;
     CPersistenceIntArray m_16;
     int m_20[5];
     CHBString m_40;
@@ -39,8 +31,8 @@ public:
     int m_88[3];
     CPersistenceIntArray m_100;
     int m_104[3];
-    CNavStringList m_116;
-    int m_120[4];
+    CHBStringList m_116;
+    int m_132;
     CHBString m_136;
     CHBString m_140;
     CHBString m_144;

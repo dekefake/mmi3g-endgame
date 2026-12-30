@@ -3,15 +3,7 @@
 #include "CHBTraceInfo.h"
 #include "CHBString.h"
 #include "CHBMutex.h"
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-private:
-    int m_data[4];
-};
+#include "CHBByteList.h"
 
 extern const char constructorTraceName[] __asm__("s_095bfadc");
 extern const char dtorCASWDLDigitalRightTraceName[] __asm__("s_095bfb18");

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN13CNavRouteInfoC1Ev=0x0833535c _ZN19CGNavAppPoiPositionC1Ev=0x083354a0 _ZN16CNavDistanceInfoC1Ev=0x08335684 _ZN6CGPoisC1Ev=0x08148e04 _ZN14CNavMemoryInfoC1Ev=0x083357c0 _ZN12CNavTimeInfoC1Ev=0x08335b88 _ZN17CGCalculationListC1Ev=0x08335cf4 _ZN18CGNavAppAttributeKD1Ev=0x080fe54c _ZN9CNavRouteD1Ev=0x0833edd4 _ZN16CNavAppRouteDataD1Ev=0x0813bddc _ZN13CGNavAppRouteD1Ev=0x08335d0c _ZN17CNavConfigurationC1Ev=0x08336658 _ZN9CHBStringD1Ev=0x08077774 _ZN18CGSignPostRoadIconD1Ev=0x08336b4c _ZN18CGSignPostRoadInfoD1Ev=0x08336cb0 _ZTV12CNavSignText=0x0948a880 _ZN16CNavSignTextDataD1Ev=0x0816454c _ZN12CNavSignTextD1Ev=0x08336d20 _ZTV13CNavSignTexts=0x0948a890 _ZN17CNavSignTextsDataD1Ev=0x08336d80 _ZN13CNavSignTextsD1Ev=0x08336e20 _ZTV13CRoadInfoList=0x0948a890 _ZN17CRoadInfoListDataC1Ev=0x08336d60 _ZN13CRoadInfoListC1ERK13CRoadInfoData=0x083387bc */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CNavRouteInfoC1Ev=0x0833535c _ZN19CGNavAppPoiPositionC1Ev=0x083354a0 _ZN16CNavDistanceInfoC1Ev=0x08335684 _ZN6CGPoisC1Ev=0x08148e04 _ZN14CNavMemoryInfoC1Ev=0x083357c0 _ZN12CNavTimeInfoC1Ev=0x08335b88 _ZN17CGCalculationListC1Ev=0x08335cf4 _ZN18CGNavAppAttributeKD1Ev=0x080fe54c _ZN9CNavRouteD1Ev=0x0833edd4 _ZN16CNavAppRouteDataD1Ev=0x0813bddc _ZN13CGNavAppRouteD1Ev=0x08335d0c _ZN17CNavConfigurationC1Ev=0x08336658 _ZN9CHBStringD1Ev=0x08077774 _ZN18CGSignPostRoadIconD1Ev=0x08336b4c _ZN18CGSignPostRoadInfoD1Ev=0x08336cb0 _ZTV12CNavSignText=0x0948a880 _ZN16CNavSignTextDataD1Ev=0x0816454c _ZN12CNavSignTextD1Ev=0x08336d20 _ZTV13CNavSignTexts=0x0948a890 _ZN17CNavSignTextsDataD1Ev=0x08336d80 _ZN13CNavSignTextsD1Ev=0x08336e20 _ZTV13CRoadInfoList=0x0948a890 _ZN17CRoadInfoListDataC1Ev=0x08336d60 _ZN13CRoadInfoListC1ERK13CRoadInfoData=0x083387bc */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -138,13 +139,6 @@ public:
     CGPois m_24;
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-
-    int m_0;
-};
-
 class CNavRouteInfo {
 public:
     CNavRouteInfo();
@@ -153,7 +147,7 @@ public:
     int m_4;
     int m_8;
     int m_12;
-    CNavStringList m_16;
+    CHBStringList m_16;
 };
 
 class CNavSignTextData {

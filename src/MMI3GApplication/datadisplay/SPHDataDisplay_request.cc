@@ -1,14 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CDDManeuverC1Ev=0x08085636 _ZN14CDDRequestDataC1ER10CHBIStream=0x09173780 */
+/* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN14CDDRequestDataC1ER10CHBIStream=0x09173780 */
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 class CHBIStream;
-
-class CDDManeuver {
-public:
-    CDDManeuver();
-    char m_0[16];
-};
 
 class CDDRequestData {
 public:
@@ -16,7 +11,7 @@ public:
 
     int m_frame;
     int m_style;
-    CDDManeuver m_maneuver;
+    CHBByteList m_maneuver;
     char m_distanceBar;
     CHBString m_streetName;
     CHBString m_distanceToManeuver;

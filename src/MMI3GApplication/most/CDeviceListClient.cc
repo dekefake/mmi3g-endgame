@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV17CDeviceListClient=0x095df950 _ZN21CDeviceListClientBaseD2Ev=0x09041644 _ZN22CDeviceListClientBase4D2Ev=0x08de84dc _ZN23CDeviceListClientBase20D2Ev=0x080857fc _ZN15CDeviceListLockD1Ev=0x0808588c _ZN16CDeviceListQueueD1Ev=0x08094ab4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN17CDeviceListClientD0Ev=0x08749c00 _ZdaPv=0x0807e79c */
+/* asmtree-syms: _ZTV17CDeviceListClient=0x095df950 _ZN21CDeviceListClientBaseD2Ev=0x09041644 _ZN22CDeviceListClientBase4D2Ev=0x08de84dc _ZN23CDeviceListClientBase20D2Ev=0x080857fc _ZN11CHBByteListD1Ev=0x0808588c _ZN16CDeviceListQueueD1Ev=0x08094ab4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN17CDeviceListClientD0Ev=0x08749c00 _ZdaPv=0x0807e79c */
 
 #include "CHBMemoryStream.h"
+#include "CHBByteList.h"
 
 class CDeviceListClientRoot0 {
 public:
@@ -76,15 +77,6 @@ public:
     ~CDeviceListClientBase20();
 };
 
-class CDeviceListLock {
-public:
-    CDeviceListLock();
-    ~CDeviceListLock();
-
-private:
-    int m_0[4];
-};
-
 class CDeviceListQueue {
 public:
     CDeviceListQueue();
@@ -106,7 +98,7 @@ private:
     char m_44[4];
     int m_48;
     char m_52[8];
-    CDeviceListLock m_60;
+    CHBByteList m_60;
     CDeviceListQueue m_76;
     char m_80[32];
     CHBMemoryStream m_112;

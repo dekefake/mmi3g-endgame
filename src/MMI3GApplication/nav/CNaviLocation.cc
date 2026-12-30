@@ -1,11 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN13CNaviPositionC1Ev=0x08340410 _ZN13CNaviPositionD1Ev=0x0834043a _ZN16CLocationElementC1Ev=0x08340884 _ZN16CLocationElementD1Ev=0x08340920 _ZN19CLocationDescriptorC1Ev=0x08343ed8 _ZN19CLocationDescriptorC1ERKS_=0x08343194 _ZN19CLocationDescriptorD1Ev=0x080ff20c */
 #include "CLocationElement.h"
-
-class CHBStringList {
-public:
-    void append(const CHBString &text) __asm__("FUN_08064d54");
-};
+#include "CHBStringList.h"
 
 extern const char textMemory[] __asm__("s_0948f1a0");
 extern const char textPoiOnRoute[] __asm__("s_0948f1a4");

@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN15CTelNameVersionD1Ev=0x08f7c0d0 _ZN9COpListb5D1Ev=0x084aaf74 _ZN9SCallCapsD1Ev=0x08f7c1a4 _ZN8CallInfoD1Ev=0x08f7c3f8 _ZN9COpItemb5D1Ev=0x08f7bfd8 _ZN33CSGTelephonyDevicePhoneAttribute1D1Ev=0x084aae68 _ZN31CSGTelephonyDevicePhoneResponseD1Ev=0x084d9a30 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN15CTelNameVersionD1Ev=0x08f7c0d0 _ZN9COpListb5D1Ev=0x084aaf74 _ZN9SCallCapsD1Ev=0x08f7c1a4 _ZN8CallInfoD1Ev=0x08f7c3f8 _ZN9COpItemb5D1Ev=0x08f7bfd8 _ZN33CSGTelephonyDevicePhoneAttribute1D1Ev=0x084aae68 _ZN31CSGTelephonyDevicePhoneResponseD1Ev=0x084d9a30 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class COpItemb5 {
 public:
@@ -71,8 +65,8 @@ private:
     int m_304[9];
     CTelNameVersion m_340;
     int m_344[6];
-    CHBSqlStringList m_368;
-    int m_372[8];
+    CHBStringList m_368;
+    int m_384[5];
     CHBString m_404;
     int m_408[2];
     CHBString m_416;

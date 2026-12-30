@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBByteList.h"
 
 class CSNCNavStatusControlProxyData {
 public:
@@ -21,13 +23,6 @@ public:
     char m_unused0[4];
     CSNCNavStatusControlProxyData m_4;
     SData m_20;
-};
-
-class CHBByteList {
-public:
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-
-    char m_data[4];
 };
 
 class SData3 {

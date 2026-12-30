@@ -1,10 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN18CASWDLFileCopyInfoD1Ev=0x0861fbf0 _ZN18CASWDLFileCopyInfoC1Ev=0x08640b4c _ZN18CASWDLUpdateResultD1Ev=0x08656048 _ZN18CASWDLUpdateResultC1Ev=0x08656320 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN18CASWDLFileCopyInfoD1Ev=0x0861fbf0 _ZN18CASWDLFileCopyInfoC1Ev=0x08640b4c _ZN18CASWDLUpdateResultD1Ev=0x08656048 _ZN18CASWDLUpdateResultC1Ev=0x08656320 _ZN9CSwdlLockC1EP10CSwdlMutex=0x086eb0e4 _ZN9CSwdlLockD1Ev=0x086eb108 _ZN13CHBStringListD1Ev=0x0804d4b0 */
+
+#include "CHBStringList.h"
+
 class CASWDLDeviceInfoPostConditionData;
 class CASWDLDeviceInfoPreConditionData;
 class CASWDLDeviceInfoSelectionData;
 class CASWDLDeviceInfoSummaryData;
-class CHBStringList;
 class CHBWorkerThread;
 class CSwdlMutex;
 
@@ -52,22 +54,6 @@ class CASWDLDeviceInfoSelectionData {
 public:
     int m_pad[5];
     CSPHSwdlDeviceInfoStubDebug m_swdlDeviceInfoStubDebug;
-};
-
-class CHBStringList {
-public:
-};
-
-class CHBSqlStringList : public CHBStringList {
-public:
-    ~CHBSqlStringList();
-};
-
-class CNavStringList : public CHBSqlStringList {
-public:
-    CNavStringList();
-
-    int m_pad[4];
 };
 
 class CASWDLDeviceInfoSummary {
@@ -195,7 +181,7 @@ void CASWDLDeviceInfoSelection::requestIsDataModule()
 
 void CASWDLDeviceInfoSelection::requestGetFileNames()
 {
-    CNavStringList navStringList;
+    CHBStringList navStringList;
     m_swdlDeviceInfoSelectionData->m_swdlDeviceInfoStubDebug.responseGetFileNames(navStringList);
 }
 
@@ -222,7 +208,7 @@ void CASWDLDeviceInfoPreCondition::requestIsDataModule()
 
 void CASWDLDeviceInfoPreCondition::requestGetFileNames()
 {
-    CNavStringList navStringList;
+    CHBStringList navStringList;
     m_swdlDeviceInfoPreConditionData->m_swdlDeviceInfoStubDebug.responseGetFileNames(navStringList);
 }
 
@@ -235,7 +221,7 @@ void CASWDLDeviceInfoPostCondition::requestIsDataModule()
 
 void CASWDLDeviceInfoPostCondition::requestGetFileNames()
 {
-    CNavStringList navStringList;
+    CHBStringList navStringList;
     m_swdlDeviceInfoPostConditionData->m_swdlDeviceInfoStubDebug.responseGetFileNames(navStringList);
 }
 

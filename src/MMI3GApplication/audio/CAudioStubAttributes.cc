@@ -2,17 +2,9 @@
 /* asmtree-syms: _ZN16CTTSPresCtrlBase13setAttribute0ERK9CHBString=0x091bcc60 _ZN16CTTSPresCtrlBase13setAttribute1ERK9CHBString=0x091bccbc _ZN16CTTSPresCtrlBase14setAttribute13ERK13TTSStubValueA=0x091bcd18 _ZN21CSPHAMEngineeringStub13setAttribute1ERKi=0x09128e44 _ZN21CSPHAMEngineeringStub13setAttribute5Ei=0x09128d5c _ZN21CSPHAMEngineeringStub13setAttribute6Ei=0x09128d28 _ZN21CSPHAMEngineeringStub13setAttribute7Ei=0x09128cf4 _ZN29CDiagnoseSpeechClientBaseStub13setAttribute0ERK9CHBString=0x0908495c _ZN29CDiagnoseSpeechClientBaseStub13setAttribute1ERK9CHBString=0x09084900 _ZN29CDiagnoseSpeechClientBaseStub13setAttribute3ERK13CHBStringList=0x09084868 */
 #include "../hb/CHBAttributeStub.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 #pragma interface
-
-class CHBStringList {
-public:
-    bool operator==(const CHBStringList &other) const __asm__("FUN_081d7d04");
-    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[18];
-};
 
 class TTSStubValueA {
 public:
@@ -36,6 +28,7 @@ private:
     CHBString m_attribute1;
     int m_116;
     CHBStringList m_attribute3;
+    int m_pad[14];
     int m_states[4];
 };
 

@@ -1,14 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf */
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
 
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct CSPHOnOffState {
     bool operator==(const CSPHOnOffState &other) const __asm__("FUN_0876d098");
@@ -62,7 +54,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_20[56];
     CSPHOnOffAttributes m_attributes;
     int m_validity[7];
 };

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN23PersistenceStubReplyMsgC1Ev=0x0871a71c _ZN24CSPHSDARSTunerClientBaseC1Ei=0x0871aaac */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CPersistenceIntArrayC1Ev=0x08099b5c _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN23PersistenceStubReplyMsgC1Ev=0x0871a71c _ZN24CSPHSDARSTunerClientBaseC1Ei=0x0871aaac */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBEncodingTable;
 
@@ -19,11 +20,6 @@ public:
     CPersistenceIntArray();
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-};
-
 class PersistenceStubReplyMsg {
 public:
     PersistenceStubReplyMsg();
@@ -36,8 +32,7 @@ public:
     int m_pad3[3];
     CPersistenceIntArray m_persistenceIntArray2;
     int m_pad4[3];
-    CNavStringList m_navStringList;
-    int m_pad5[3];
+    CHBStringList m_navStringList;
     CHBString m_string2;
 };
 
@@ -53,8 +48,7 @@ public:
     int m_pad3[3];
     CPersistenceIntArray m_persistenceIntArray2;
     int m_pad4[3];
-    CNavStringList m_navStringList;
-    int m_pad5[3];
+    CHBStringList m_navStringList;
     CHBString m_string2;
 };
 

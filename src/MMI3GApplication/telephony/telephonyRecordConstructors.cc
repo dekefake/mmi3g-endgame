@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN16CSGTelephonyStubC1Ev=0x0846c488 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV16CSGTelephonyStub=0x0951d708 _ZN22CSGTelephonyStubField1C1Ev=0x08073e7c _ZN22CSGTelephonyStubField2C1Ev=0x08085636 _ZN22CSGTelephonyStubField3C1Ev=0x08414084 _ZN22CSGTelephonyStubField4C1Ev=0x08414b24 _ZN22CSGTelephonyStubField5C1Ev=0x0846b924 _ZN22CSGTelephonyStubField6C1Ev=0x0846b9c0 _ZN22CSGTelephonyStubField7C1Ev=0x08f7e2e8 */
+/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN16CSGTelephonyStubC1Ev=0x0846c488 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZTV16CSGTelephonyStub=0x0951d708 _ZN22CSGTelephonyStubField1C1Ev=0x08073e7c _ZN11CHBByteListC1Ev=0x08085636 _ZN22CSGTelephonyStubField3C1Ev=0x08414084 _ZN22CSGTelephonyStubField4C1Ev=0x08414b24 _ZN22CSGTelephonyStubField5C1Ev=0x0846b924 _ZN22CSGTelephonyStubField6C1Ev=0x0846b9c0 _ZN22CSGTelephonyStubField7C1Ev=0x08f7e2e8 */
 #pragma interface
 
 #include "CHBStubBase.h"
+#include "CHBByteList.h"
 
 struct CValueBase {
     CValueBase() {}
@@ -12,10 +13,6 @@ extern const char s_CSGTelephonyStubName[] __asm__("s_0951d890");
 struct CSGTelephonyStubField1 {
     CSGTelephonyStubField1();
     char m_[16];
-};
-struct CSGTelephonyStubField2 {
-    CSGTelephonyStubField2();
-    char m_[48];
 };
 struct CSGTelephonyStubField3 {
     CSGTelephonyStubField3();
@@ -40,7 +37,8 @@ struct CSGTelephonyStubField7 {
 struct CSGTelephonyStub : CHBStubBase {
     CSGTelephonyStub();
     virtual ~CSGTelephonyStub();
-    CSGTelephonyStubField2 m_108;
+    CHBByteList m_108;
+    int m_124[8];
     CValueBase m_156;
     char m_pad160[12];
     CSGTelephonyStubField7 m_172;

@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fomit-frame-pointer -fcheck-new -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/hydra -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN13CGClientLayerD1Ev=0x08c87240 _ZN24CGClientSoarTerrainLayerD1Ev=0x08c86d5c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN9CHBStringD1Ev=0x08077774 memcpy=0x08049910 _ZN13CGClientLayerC2Ev=0x08c87218 _ZN13CGClientLayerD2Ev=0x08c8722c _ZN13CGClientLayerD0Ev=0x08c87254 _ZN13CGClientLayer7destroyEv=0x08c87274 _ZTV13CGClientLayer=0x0980a690 _ZTV17CGClientTileLayer=0x09809dd0 _ZN17CGClientTileLayerC1Ev=0x08c86788 _ZN17CGClientTileLayerC2Ev=0x08c867e0 _ZN17CGClientTileLayerD0Ev=0x08c86838 _ZN17CGClientTileLayerD1Ev=0x08c8690c _ZN17CGClientTileLayerD2Ev=0x08c869d8 _ZTV20CGClientSurfaceLayer=0x09809f58 _ZN20CGClientSurfaceLayerC1Ev=0x08c86c14 _ZTV24CGClientSoarTerrainLayer=0x0980a120 _ZN24CGClientSoarTerrainLayerC1Ev=0x08c86d04 _ZN24CGClientSoarTerrainLayerD0Ev=0x08c86d78 _ZTV20CGClientSceneryLayer=0x0980a310 _ZN20CGClientSceneryLayerC1Ev=0x08c86f24 _ZTV22CGClientRouteTileLayer=0x0980a4ac _ZN22CGClientRouteTileLayerC1Ev=0x08c87018 _ZTV18CGClientImageLayer=0x0980a6bc _ZN18CGClientImageLayerC1Ev=0x08c872bc _ZN18CGClientImageLayerD0Ev=0x08c872f8 _ZN18CGClientImageLayerD1Ev=0x08c872dc */
+/* asmtree-syms: _ZN13CGClientLayerD1Ev=0x08c87240 _ZN24CGClientSoarTerrainLayerD1Ev=0x08c86d5c _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 memcpy=0x08049910 _ZN13CGClientLayerC2Ev=0x08c87218 _ZN13CGClientLayerD2Ev=0x08c8722c _ZN13CGClientLayerD0Ev=0x08c87254 _ZN13CGClientLayer7destroyEv=0x08c87274 _ZTV13CGClientLayer=0x0980a690 _ZTV17CGClientTileLayer=0x09809dd0 _ZN17CGClientTileLayerC1Ev=0x08c86788 _ZN17CGClientTileLayerC2Ev=0x08c867e0 _ZN17CGClientTileLayerD0Ev=0x08c86838 _ZN17CGClientTileLayerD1Ev=0x08c8690c _ZN17CGClientTileLayerD2Ev=0x08c869d8 _ZTV20CGClientSurfaceLayer=0x09809f58 _ZN20CGClientSurfaceLayerC1Ev=0x08c86c14 _ZTV24CGClientSoarTerrainLayer=0x0980a120 _ZN24CGClientSoarTerrainLayerC1Ev=0x08c86d04 _ZN24CGClientSoarTerrainLayerD0Ev=0x08c86d78 _ZTV20CGClientSceneryLayer=0x0980a310 _ZN20CGClientSceneryLayerC1Ev=0x08c86f24 _ZTV22CGClientRouteTileLayer=0x0980a4ac _ZN22CGClientRouteTileLayerC1Ev=0x08c87018 _ZTV18CGClientImageLayer=0x0980a6bc _ZN18CGClientImageLayerC1Ev=0x08c872bc _ZN18CGClientImageLayerD0Ev=0x08c872f8 _ZN18CGClientImageLayerD1Ev=0x08c872dc _ZN9CHBStringD1Ev=0x08077774 */
 #include "CGClientLayers.h"
 
 extern const CGnTraceContext traceTileCreate __asm__("d_09809f4c");
@@ -18,6 +18,11 @@ extern const char s_routeTileNotNull[] __asm__("s_0980a644");
 extern const CGnTraceContext traceImageCreate __asm__("d_0980a830");
 extern const char s_imageNotNull[] __asm__("s_0980a7c0");
 extern const char s_noImage[] __asm__("s_0980a7d4");
+
+inline void clearList(CHBStringList &list)
+{
+    list.resize(0, CHBString());
+}
 
 CGClientTileLayer::CGClientTileLayer() : m_tileType(0), m_minimumScale(0), m_maximumScale(0), m_36(0)
 {
@@ -39,10 +44,10 @@ CGClientTileLayer::~CGClientTileLayer()
     m_minimumScale = 0;
     m_maximumScale = 0;
     m_36 = 0;
-    m_40.clear();
-    m_56.clear();
-    m_72.clear();
-    m_88.clear();
+    clearList(m_40);
+    clearList(m_56);
+    clearList(m_72);
+    clearList(m_88);
 }
 
 bool CGClientTileLayer::create(const SGLayer &info, CGClientTileLayer *&layer)

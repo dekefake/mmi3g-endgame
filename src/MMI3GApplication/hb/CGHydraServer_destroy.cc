@@ -4,6 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBStringList.h"
 
 struct CGTraceInfo {
     const char *m_file;
@@ -118,14 +119,6 @@ public:
 
 private:
     int m_4[152];
-};
-
-class CHBStringList {
-public:
-    ~CHBStringList();
-
-private:
-    int m_0[4];
 };
 
 class CHydraRequests {

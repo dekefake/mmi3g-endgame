@@ -1,9 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListD2Ev=0x0804d4b0 _ZN14CNavStringListC1Ev=0x080642b0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN13CHBStringListD1Ev=0x0804d4b0 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
-class CHBStringList;
 class CHBTraceArg;
 
 class CHBTraceCommand {
@@ -19,23 +19,6 @@ public:
 class CSGObjectAccessDevice : public CGcfApiBase {
 public:
     void registerEventList() __asm__("FUN_0849bb74");
-};
-
-class CHBStringList {
-public:
-    void append(CHBString &) __asm__("FUN_08064d54");
-};
-
-class CHBSqlStringList : public CHBStringList {
-public:
-    ~CHBSqlStringList();
-};
-
-class CNavStringList : public CHBSqlStringList {
-public:
-    CNavStringList();
-
-    int m_pad[4];
 };
 
 extern char g_data2[] __asm__("d_09527e28");
@@ -68,7 +51,7 @@ int callback1()
 
 void CSGObjectAccessDevice::registerEventList()
 {
-    CNavStringList navStringList;
+    CHBStringList navStringList;
     {
         CHBString string(g_data2);
         navStringList.append(string);

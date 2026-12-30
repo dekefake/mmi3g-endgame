@@ -8,12 +8,18 @@ struct CHBProcess {
 };
 
 struct CHBStubClient {
+    CHBStubClient(unsigned id, int state, const CHBProcess &process);
+
     unsigned m_id;
     int m_state;
     CHBProcess m_process;
 };
 
 struct CHBStubClientList {
+    int find(const CHBStubClient &client) __asm__("FUN_08060c28");
+    int insert(const CHBStubClient &client) __asm__("FUN_080615b8");
+    void remove(int from, int to) __asm__("FUN_0806162c");
+    void remove(const CHBStubClient &client) __asm__("FUN_080616a4");
     CHBStubClient &operator[](int i) __asm__("FUN_08060bb0");
     CHBStubClient &at(int i) __asm__("FUN_08060c80");
     char m_0[36];

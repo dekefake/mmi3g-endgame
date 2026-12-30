@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CSGOnOffStub13setAttribute4ERKi=0x0876af5c _ZN18CSPSwdlDevCtrlStub16setDownloadStateERKi=0x086c26f0 _ZN18CSPSwdlDevCtrlStub28setDevicesWaitingForDownloadERK13CHBStringList=0x086c25e0 _ZN21CSPHSwdlSelectionStub14setLameClientsERK16BrowseStubFieldD=0x0872b46c */
 #include "../hb/CHBAttributeStub.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -11,15 +12,6 @@ public:
 
 private:
     int m_0[39];
-};
-
-class CHBStringList {
-public:
-    bool operator==(const CHBStringList &other) const __asm__("FUN_081d7d04");
-    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[13];
 };
 
 class CSPSwdlDevCtrlStub : public CHBAttributeStub {
@@ -33,6 +25,7 @@ private:
     int m_downloadState;
     int m_112[3];
     CHBStringList m_devicesWaitingForDownload;
+    int m_pad[9];
     int m_downloadStateState;
     int m_180[3];
     int m_devicesWaitingForDownloadState;

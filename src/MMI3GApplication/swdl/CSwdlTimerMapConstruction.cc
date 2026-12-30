@@ -1,17 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CSwdlFlashStateC1Ev=0x0861ca58 _ZN15CWorkerListBaseD2Ev=0x0861db7c _ZN11CWorkerListD1Ev=0x0861db94 _ZN10SSwdlItem9C1Ev=0x0861e5dc _ZN11SSwdlItem10C1Ev=0x0861e660 _ZN12CProcessListC1Ev=0x0861e6cc _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN18CASWDLFileCopyInfoD1Ev=0x0861fbf0 _ZN17CSwdlTimerMapBaseD2Ev=0x0865d978 _ZN13CSwdlTimerMapD1Ev=0x0865d990 */
+/* asmtree-syms: _ZN15CSwdlFlashStateC1Ev=0x0861ca58 _ZN15CWorkerListBaseD2Ev=0x0861db7c _ZN11CWorkerListD1Ev=0x0861db94 _ZN10SSwdlItem9C1Ev=0x0861e5dc _ZN11SSwdlItem10C1Ev=0x0861e660 _ZN12CProcessListC1Ev=0x0861e6cc _ZN9CHBStringD1Ev=0x08077774 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN18CASWDLFileCopyInfoD1Ev=0x0861fbf0 _ZN17CSwdlTimerMapBaseD2Ev=0x0865d978 _ZN13CSwdlTimerMapD1Ev=0x0865d990 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CTmcIdList {
 public:
     ~CTmcIdList();
-
-    int m_0;
-};
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
 
     int m_0;
 };
@@ -35,49 +29,34 @@ public:
     int m_20;
     CHBString m_24;
     CHBString m_28;
-    CHBSqlStringList m_32;
-    int m_36[3];
-    CHBSqlStringList m_48;
-    int m_52[3];
-    CHBSqlStringList m_64;
-    int m_68[3];
-    CHBSqlStringList m_80;
-    int m_84[3];
-    CHBSqlStringList m_96;
-    int m_100[3];
+    CHBStringList m_32;
+    CHBStringList m_48;
+    CHBStringList m_64;
+    CHBStringList m_80;
+    CHBStringList m_96;
     CPersistenceIntArray m_112;
     int m_116[3];
     CPersistenceIntArray m_128;
     int m_132[3];
-    CHBSqlStringList m_144;
-    int m_148[3];
-    CHBSqlStringList m_160;
-    int m_164[3];
-    CHBSqlStringList m_176;
-    int m_180[3];
-    CHBSqlStringList m_192;
-    int m_196[3];
-    CHBSqlStringList m_208;
-    int m_212[3];
-    CHBSqlStringList m_224;
-    int m_228[3];
-    CHBSqlStringList m_240;
-    int m_244[3];
-    CHBSqlStringList m_256;
-    int m_260[3];
-    CHBSqlStringList m_272;
-    int m_276[3];
-    CHBSqlStringList m_288;
-    int m_292[4];
+    CHBStringList m_144;
+    CHBStringList m_160;
+    CHBStringList m_176;
+    CHBStringList m_192;
+    CHBStringList m_208;
+    CHBStringList m_224;
+    CHBStringList m_240;
+    CHBStringList m_256;
+    CHBStringList m_272;
+    CHBStringList m_288;
+    int m_304;
     CHBString m_308;
     int m_312[5];
     CHBString m_332;
     CHBString m_336;
     int m_340[4];
-    CHBSqlStringList m_356;
-    int m_360[3];
-    CHBSqlStringList m_372;
-    int m_376[8];
+    CHBStringList m_356;
+    CHBStringList m_372;
+    int m_388[5];
     CTmcIdList m_408;
     int m_412[7];
     CHBString m_targetPath;

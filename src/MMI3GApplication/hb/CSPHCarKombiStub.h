@@ -1,7 +1,7 @@
 #ifndef CSPHCARKOMBISTUB_H
 #define CSPHCARKOMBISTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 #include "CHBString.h"
 
 struct CarKombiStubValueA {
@@ -157,7 +157,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     CarKombiStubAttributes m_attributes;
     int m_states[23];
 };

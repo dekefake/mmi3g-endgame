@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBVariantTable {
 public:
@@ -42,15 +43,6 @@ public:
 
 private:
     int m_0[5];
-};
-
-class CHBStringList {
-public:
-    CHBStringList(int capacity);
-    void append(const CHBString &value) __asm__("FUN_08064d54");
-
-private:
-    int m_0[4];
 };
 
 class CDMSScriptList {

@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN8SAIdListD1Ev=0x08788060 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN8SABEntryD2Ev=0x085bd820 _ZN22CSPHAddressbookRequestD1Ev=0x09127d58 */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN8SAIdListD1Ev=0x08788060 _ZN10CTmcIdListD1Ev=0x0804d504 _ZN8SABEntryD2Ev=0x085bd820 _ZN22CSPHAddressbookRequestD1Ev=0x09127d58 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class SABEntry {
 public:
@@ -40,8 +34,8 @@ private:
     int m_372[4];
     SAIdList m_388;
     int m_392[4];
-    CHBSqlStringList m_408;
-    int m_412[4];
+    CHBStringList m_408;
+    int m_424;
     CHBString m_428;
     CHBString m_432;
     CHBString m_436;

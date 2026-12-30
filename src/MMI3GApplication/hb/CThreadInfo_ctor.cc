@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN14CNavStringListC1Ev=0x080642b0 _ZN11CThreadInfoC1Ev=0x08cf6620 */
+/* asmtree-syms: _ZN9CHBStringC1EPKc=0x08078040 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CThreadInfoC1Ev=0x08cf6620 */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBComponent;
 
@@ -16,19 +17,12 @@ public:
 
 CHBComponent *currentComponent() __asm__("FUN_0807543c");
 
-class CNavStringList
-{
-public:
-    CNavStringList();
-    int m_0[4];
-};
-
 class CThreadInfo
 {
 public:
     CThreadInfo();
     CHBString m_name;
-    CNavStringList m_texts;
+    CHBStringList m_texts;
     int m_20;
     int m_24;
     int m_28;

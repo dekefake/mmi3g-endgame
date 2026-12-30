@@ -1,7 +1,7 @@
 #ifndef CSPHMAPVIEWERSTUB_H
 #define CSPHMAPVIEWERSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct MapViewerStubValueA {
     MapViewerStubValueA &operator=(const MapViewerStubValueA &other) __asm__("FUN_09061834");
@@ -140,7 +140,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     MapViewerStubAttributes m_attributes;
     int m_states[30];
 };

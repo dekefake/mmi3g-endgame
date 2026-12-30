@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV21CMostSyncResourceInfo=0x099847ec _ZN25CMostSyncResourceInfoBaseC2Ev=0x090433a4 _ZN11CHBByteListC1Ev=0x08085636 _ZN21CMostSyncResourceInfoC1Ev=0x0904a578 */
 
 #pragma interface
 
-class CHBByteList {
-public:
-    CHBByteList();
-
-    int m_0;
-};
+#include "CHBByteList.h"
 
 class CMostSyncResourceInfoBase {
 public:
@@ -26,7 +21,6 @@ public:
 
 private:
     CHBByteList m_8;
-    int m_12[3];
     signed char m_24;
 };
 

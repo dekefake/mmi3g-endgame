@@ -2,6 +2,7 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN28CSGTelephonyDevicePhoneProxyC1EPKcRK10CHBChannel=0x084d8660 _ZTV28CSGTelephonyDevicePhoneProxy=0x0953ce68 _ZN17CTelDeviceAddressC1Ev=0x084a7360 _ZN19CTelNetworkOperatorC1Ev=0x08f7bf24 _ZN15CTelNameVersionC1Ev=0x08f7c064 _ZN12CTelCallListC1Ev=0x08f7c480 _ZN17CTelPhoneFeaturesC1Ev=0x08f7c134 _ZN16CTelOperatorListC1Ev=0x084a7bf0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 #include "CHBString.h"
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_084d83d4");
 
@@ -41,12 +42,6 @@ struct CTelOperatorList {
     int m_0[10];
 };
 
-struct CHBStringList {
-    CHBStringList();
-
-    int m_0[9];
-};
-
 class CSGTelephonyDevicePhoneProxy : public CHBProxyBase {
 public:
     CSGTelephonyDevicePhoneProxy(const char *key, const CHBChannel &channel);
@@ -65,6 +60,7 @@ private:
     CTelNameVersion m_628;
     int m_640[4];
     CHBStringList m_656;
+    int m_672[5];
     CHBString m_692;
     int m_696[2];
     CHBString m_704;

@@ -1,12 +1,13 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN14CHBFontManagerC1Ei=0x083bec38 _ZN14CNavStringListC1Ev=0x080642b0 _ZN18CHBFontManagerItemC1Ev=0x083c691c _ZN19CHBFontManagerCacheC1Ev=0x083be488 _ZN20CHBFontManagerMemberC1Ev=0x083be468 _ZTV14CHBFontManager=0x094f1680 _Znwj=0x0807e738 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN14CHBFontManagerC1Ei=0x083bec38 _ZN13CHBStringListC1Ev=0x080642b0 _ZN18CHBFontManagerItemC1Ev=0x083c691c _ZN19CHBFontManagerCacheC1Ev=0x083be488 _ZN20CHBFontManagerMemberC1Ev=0x083be468 _ZTV14CHBFontManager=0x094f1680 _Znwj=0x0807e738 */
 #pragma interface
+
+#include "CHBStringList.h"
 
 class CHBFontManager;
 class CHBFontManagerCache;
 class CHBFontManagerItem;
 class CHBFontManagerMember;
-class CNavStringList;
 
 class CHBFontManagerMember {
 public:
@@ -18,13 +19,6 @@ public:
 class CHBFontManagerCache {
 public:
     CHBFontManagerCache();
-
-    int m_0;
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
 
     int m_0;
 };
@@ -48,8 +42,7 @@ public:
     int m_44;
     CHBFontManagerMember m_48;
     int m_52[3];
-    CNavStringList m_64;
-    int m_68[3];
+    CHBStringList m_64;
     CHBFontManagerCache m_80;
 };
 

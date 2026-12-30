@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBIpcBaseD2Ev=0x08fa55b0 _ZN13CCOMProxyBaseD2Ev=0x086bcc64 _ZN13CHBIpcMessageD1Ev=0x08fa67a0 _ZN14CGProgressCtrlD2Ev=0x086dde90 _ZN14CSwdlDeviceJobD1Ev=0x086dbc34 _ZN15CCOMProxyMemberD1Ev=0x086bce0c _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN16CGrammarFileBaseD2Ev=0x0809b45c _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN16IASWDLDeviceInfoD2Ev=0x086c4e54 _ZN17CHBIpcEventClientD2Ev=0x08fa5498 _ZN19CCOMReceiverStarterD1Ev=0x086bdab8 _ZN22CSPSwdlDevCtrlListenerD2Ev=0x086c3d44 _ZN28CASWDLDeviceInfoPreConditionD1Ev=0x0865403c _ZN29CASWDLDeviceInfoPostConditionD1Ev=0x086547dc _ZN30CEngineeringAccessPresCtrlBaseD2Ev=0x08953a78 _ZN30CEngineeringAccessPresCtrlSWDLD1Ev=0x08920338 _ZN8CCOMDataD1Ev=0x086d8734 _ZN9CCOMProxyD1Ev=0x086bce8c _ZN9CHBStringD1Ev=0x08077774 _ZTV10CHBIpcBase=0x0994cb60 _ZTV14CSwdlDeviceJob=0x095cc5e4 _ZTV19CCOMReceiverStarter=0x095c6580 _ZTV28CASWDLDeviceInfoPreCondition=0x095b24b4 _ZTV29CASWDLDeviceInfoPostCondition=0x095b2528 _ZTV30CEngineeringAccessPresCtrlSWDL=0x096ce62c _ZTV8CCOMData=0x095cbf68 _ZTV9CCOMProxy=0x095c63fc _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 .LC0=0x096ce67c */
+/* asmtree-syms: _ZN10CHBIpcBaseD2Ev=0x08fa55b0 _ZN13CCOMProxyBaseD2Ev=0x086bcc64 _ZN13CHBIpcMessageD1Ev=0x08fa67a0 _ZN14CGProgressCtrlD2Ev=0x086dde90 _ZN14CSwdlDeviceJobD1Ev=0x086dbc34 _ZN15CCOMProxyMemberD1Ev=0x086bce0c _ZN15CHBWorkerThreadD2Ev=0x08c78280 _ZN16CGrammarFileBaseD2Ev=0x0809b45c _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN16IASWDLDeviceInfoD2Ev=0x086c4e54 _ZN17CHBIpcEventClientD2Ev=0x08fa5498 _ZN19CCOMReceiverStarterD1Ev=0x086bdab8 _ZN22CSPSwdlDevCtrlListenerD2Ev=0x086c3d44 _ZN28CASWDLDeviceInfoPreConditionD1Ev=0x0865403c _ZN29CASWDLDeviceInfoPostConditionD1Ev=0x086547dc _ZN30CEngineeringAccessPresCtrlBaseD2Ev=0x08953a78 _ZN30CEngineeringAccessPresCtrlSWDLD1Ev=0x08920338 _ZN8CCOMDataD1Ev=0x086d8734 _ZN9CCOMProxyD1Ev=0x086bce8c _ZN9CHBStringD1Ev=0x08077774 _ZTV10CHBIpcBase=0x0994cb60 _ZTV14CSwdlDeviceJob=0x095cc5e4 _ZTV19CCOMReceiverStarter=0x095c6580 _ZTV28CASWDLDeviceInfoPreCondition=0x095b24b4 _ZTV29CASWDLDeviceInfoPostCondition=0x095b2528 _ZTV30CEngineeringAccessPresCtrlSWDL=0x096ce62c _ZTV8CCOMData=0x095cbf68 _ZTV9CCOMProxy=0x095c63fc _ZdaPv=0x0807e79c _ZdlPv=0x0807e414 .LC0=0x096ce67c */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -23,7 +24,6 @@ class CGrammarFileBase;
 class CHBIpcBase;
 class CHBIpcEventClient;
 class CHBIpcMessage;
-class CHBSqlStringList;
 class CHBWorkerThread;
 class CSPSwdlDevCtrlListener;
 class CSPSwdlDevCtrlProxy;
@@ -128,11 +128,6 @@ public:
     virtual ~CGProgressCtrl();
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-};
-
 class CSwdlDeviceJob : public CGProgressCtrl {
 public:
     virtual ~CSwdlDeviceJob();
@@ -140,8 +135,7 @@ public:
     int m_4[10];
     CSwdlDeviceJobItem *m_44;
     int m_48[2];
-    CHBSqlStringList m_56;
-    int m_60[3];
+    CHBStringList m_56;
     CHBString m_72;
     int m_76;
     CHBString m_80;

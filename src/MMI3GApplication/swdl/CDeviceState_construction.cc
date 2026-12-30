@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CDial9fcacC1Ev=0x087370b8 _ZN11SActivationC1Ev=0x08736698 _ZN12CDeviceStateC1ER15CHBOutputStream=0x08735360 _ZN12CDeviceStateC1Ev=0x08734418 _ZN12DeviceFieldDC1Ev=0x08736b54 _ZN12DeviceFieldFC1Ev=0x08736958 _ZN12DeviceFieldHC1Ev=0x08732330 _ZN14CNavStringListC1Ev=0x080642b0 _ZN6S20ObjC1Ev=0x087323f0 _ZN7CFieldBC1Ev=0x08736778 _ZN7CFieldCC1Ev=0x087367f4 _ZN7CFieldEC1Ev=0x08736870 _ZN7CFieldGC1Ev=0x08732240 _ZN7CFieldJC1Ev=0x08736aec _ZN7CFieldKC1Ev=0x087323d0 _ZN7SCFListC1Ev=0x08732700 _ZN7SFBListC1Ev=0x08732720 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CDial9fcacC1Ev=0x087370b8 _ZN11SActivationC1Ev=0x08736698 _ZN12CDeviceStateC1ER15CHBOutputStream=0x08735360 _ZN12CDeviceStateC1Ev=0x08734418 _ZN12DeviceFieldDC1Ev=0x08736b54 _ZN12DeviceFieldFC1Ev=0x08736958 _ZN12DeviceFieldHC1Ev=0x08732330 _ZN13CHBStringListC1Ev=0x080642b0 _ZN6S20ObjC1Ev=0x087323f0 _ZN7CFieldBC1Ev=0x08736778 _ZN7CFieldCC1Ev=0x087367f4 _ZN7CFieldEC1Ev=0x08736870 _ZN7CFieldGC1Ev=0x08732240 _ZN7CFieldJC1Ev=0x08736aec _ZN7CFieldKC1Ev=0x087323d0 _ZN7SCFListC1Ev=0x08732700 _ZN7SFBListC1Ev=0x08732720 */
+
+#include "CHBStringList.h"
+
 class CHBOutputStream;
 
 class SActivation {
@@ -82,14 +85,6 @@ public:
     char m_data0[20];
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-    ~CNavStringList();
-
-    char m_data0[24];
-};
-
 class CFieldK {
 public:
     CFieldK();
@@ -137,14 +132,15 @@ public:
     DeviceFieldH m_156;
     CDial9fcac m_192;
     CFieldJ m_280;
-    CNavStringList m_300;
+    CHBStringList m_300;
+    int m_316[2];
     CFieldK m_324;
     CDial9fcac m_348;
     char m_unused436[4];
     S20Obj m_440;
     SCFList m_460;
     SFBList m_488;
-    CNavStringList m_520;
+    CHBStringList m_520;
 };
 
 CHBOutputStream &operator<<(CHBOutputStream &stream, const SActivation &value) __asm__("FUN_08735118");

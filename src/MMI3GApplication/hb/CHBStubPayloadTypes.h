@@ -5,6 +5,7 @@
 
 #include "CInterfaceVersion.h"
 #include "CHBString.h"
+#include "CHBByteList.h"
 
 struct CProxyHandle {
     int m_0[3];
@@ -158,11 +159,6 @@ struct CGPRSContextList {
 struct CHBByteBuffer {
     CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
     int m_0[6];
-};
-
-struct CHBByteList {
-    CHBByteList &operator=(const CHBByteList &other) __asm__("FUN_08086194");
-    int m_0[4];
 };
 
 struct CHBMOSTErrorList {

@@ -1,15 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CSwdlDomainC1ERKS_=0x0860ce0c _ZN14CNavStringListC1Ev=0x080642b0 _ZN20CSPSwdlConfigRequestC1ER15CHBOutputStream=0x08609900 _ZN4BObjC1Ev=0x085898a0 _ZN9CHBStringC1ERKS_=0x08078b38 */
+/* asmtree-syms: _ZN11CSwdlDomainC1ERKS_=0x0860ce0c _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CSPSwdlConfigRequestC1ER15CHBOutputStream=0x08609900 _ZN4BObjC1Ev=0x085898a0 _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBOutputStream;
-
-class CNavStringList {
-public:
-    CNavStringList();
-
-    char m_data0[16];
-};
 
 class BObj {
 public:
@@ -24,7 +18,7 @@ public:
 
     CHBString m_0;
     char m_unused4[12];
-    CNavStringList m_16;
+    CHBStringList m_16;
     BObj m_32;
 };
 

@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN8CIntListD1Ev=0x080728e0 _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN35CPersistencySysCtrlClientDataMapperC1EP9CHBString=0x08523768 _ZN18CPersistencyClientC2Ev=0x08529de0 _ZN26CEngineeringAccessPresCtrlD1Ev=0x088fe60c _ZN39CDatabaseAccessRequestWriteStringSetJobD0Ev=0x08902e28 _ZN39CDatabaseAccessRequestWriteStringSetJobD1Ev=0x08902e84 _ZN36CDatabaseAccessRequestWriteIntSetJobD0Ev=0x08902ed4 _ZN36CDatabaseAccessRequestWriteIntSetJobD1Ev=0x08902f30 _ZN31CEngineeringPendingRequestEntryC1EP6EngKeyP10EngRequest=0x08921950 _ZN31CEngineeringPendingRequestEntryD1Ev=0x08921974 _ZN43CDatabaseAccessRequestWriteStringSetJobBaseD2Ev=0x08c78064 _ZTV35CPersistencySysCtrlClientDataMapper=0x0954e650 _ZTV26CEngineeringAccessPresCtrl=0x096b9cb8 _ZTV36CDatabaseAccessRequestWriteIntSetJob=0x096bcb64 _ZTV39CDatabaseAccessRequestWriteStringSetJob=0x096bcb9c */
+/* asmtree-syms: _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN8CIntListD1Ev=0x080728e0 _ZN9CHBObjectD2Ev=0x080753b4 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN35CPersistencySysCtrlClientDataMapperC1EP9CHBString=0x08523768 _ZN18CPersistencyClientC2Ev=0x08529de0 _ZN26CEngineeringAccessPresCtrlD1Ev=0x088fe60c _ZN39CDatabaseAccessRequestWriteStringSetJobD0Ev=0x08902e28 _ZN39CDatabaseAccessRequestWriteStringSetJobD1Ev=0x08902e84 _ZN36CDatabaseAccessRequestWriteIntSetJobD0Ev=0x08902ed4 _ZN36CDatabaseAccessRequestWriteIntSetJobD1Ev=0x08902f30 _ZN31CEngineeringPendingRequestEntryC1EP6EngKeyP10EngRequest=0x08921950 _ZN31CEngineeringPendingRequestEntryD1Ev=0x08921974 _ZN43CDatabaseAccessRequestWriteStringSetJobBaseD2Ev=0x08c78064 _ZTV35CPersistencySysCtrlClientDataMapper=0x0954e650 _ZTV26CEngineeringAccessPresCtrl=0x096b9cb8 _ZTV36CDatabaseAccessRequestWriteIntSetJob=0x096bcb64 _ZTV39CDatabaseAccessRequestWriteStringSetJob=0x096bcb9c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBStringList.h"
 
 #pragma interface
 
@@ -86,16 +87,11 @@ public:
     int m_pad[13];
 };
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-};
-
 class CDatabaseAccessRequestWriteStringSetJob : public CDatabaseAccessRequestWriteStringSetJobBase {
 public:
     virtual ~CDatabaseAccessRequestWriteStringSetJob();
 
-    CHBSqlStringList m_sqlStringList;
+    CHBStringList m_sqlStringList;
 };
 
 class CIntList {

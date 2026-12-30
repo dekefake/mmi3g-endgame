@@ -1,18 +1,12 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CHBDeviceEventC1EiiRK18CHBDeviceEventData=0x08c839f0 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZTV14CHBDeviceEvent=0x09808dc8 memcpy=0x08049910 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+/* asmtree-syms: _ZN14CHBDeviceEventC1EiiRK18CHBDeviceEventData=0x08c839f0 _ZN8CHBEventC2Ev=0x08075b40 _ZTV14CHBDeviceEvent=0x09808dc8 memcpy=0x08049910 */
 #pragma interface
+
+#include "CHBEvent.h"
 
 class CHBDeviceEventData;
 
-class CHBInternalEvent {
-public:
-    CHBInternalEvent();
-    virtual void vf00();
-
-    char m_unused4[16];
-};
-
-class CHBDeviceEvent : public CHBInternalEvent {
+class CHBDeviceEvent : public CHBEvent {
 public:
     CHBDeviceEvent(int value, int value2, const CHBDeviceEventData &hbDeviceEventData);
 

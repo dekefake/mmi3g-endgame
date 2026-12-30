@@ -1,20 +1,15 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV25CGNavDevUpdateNodeCommand=0x0984836c _ZN11CGSegmentIdC1Ev=0x081b030c _ZN11CHBByteListC1Ev=0x08085636 _ZN14CGRouteSegmentC1Ev=0x0833b408 _ZN25CGNavDevUpdateNodeCommandC1EP26CGNavDevUpdateNodeListener=0x08d8e1f0 */
 
 #pragma interface
+
+#include "CHBByteList.h"
 
 class CGNavDevUpdateNodeListener;
 
 class CGSegmentId {
 public:
     CGSegmentId();
-
-    int m_0;
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
 
     int m_0;
 };
@@ -35,7 +30,6 @@ private:
     CGSegmentId m_4;
     int m_8[4];
     CHBByteList m_24;
-    int m_28[3];
     int m_40;
     CGNavDevUpdateNodeListener *m_44;
     int m_48;

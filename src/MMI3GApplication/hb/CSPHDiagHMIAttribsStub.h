@@ -1,7 +1,7 @@
 #ifndef CSPHDIAGHMIATTRIBSSTUB_H
 #define CSPHDIAGHMIATTRIBSSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 
 struct DiagHMIAttribsStubValueA {
     DiagHMIAttribsStubValueA &operator=(const DiagHMIAttribsStubValueA &other) __asm__("FUN_0917694e");
@@ -62,7 +62,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     DiagHMIAttribsStubAttributes m_attributes;
     int m_states[13];
 };

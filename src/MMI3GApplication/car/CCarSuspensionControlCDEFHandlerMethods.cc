@@ -1,7 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+
+#include "CHBEvent.h"
 
 class CCarSuspensionControlModel;
-class CHBEvent;
 class CTmcLocationTables;
 
 class CCarSuspensionControlCDEFHandler {
@@ -24,14 +25,6 @@ public:
     CHBEvent *vierCLSetup() __asm__("FUN_091f376e");
 };
 
-class CHBEvent {
-public:
-    virtual void vf00() = 0;
-    virtual void vf04() = 0;
-    virtual void vf08() = 0;
-    virtual void post() = 0;
-};
-
 void CCarSuspensionControlCDEFHandler::setAvailableLocationTables(const CTmcLocationTables &tables)
 {
 }
@@ -41,7 +34,7 @@ void CCarSuspensionControlCDEFHandler::vf4c()
     m_28 = 0;
     m_32 = 0;
     m_36 = 0;
-    m_24->vierCLProfil()->post();
-    m_24->vierCLConfig()->post();
-    m_24->vierCLSetup()->post();
+    m_24->vierCLProfil()->send();
+    m_24->vierCLConfig()->send();
+    m_24->vierCLSetup()->send();
 }

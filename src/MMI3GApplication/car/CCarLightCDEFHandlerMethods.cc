@@ -1,7 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
+
+#include "CHBEvent.h"
 
 class CCarLightModel;
-class CHBEvent;
 
 class CCarLightCDEFHandler {
 public:
@@ -26,14 +27,6 @@ public:
     CHBEvent *fahrlicht() __asm__("FUN_091f3836");
 };
 
-class CHBEvent {
-public:
-    virtual void vf00() = 0;
-    virtual void vf04() = 0;
-    virtual void vf08() = 0;
-    virtual void post() = 0;
-};
-
 void CCarLightCDEFHandler::vf48()
 {
     m_28 = 0;
@@ -41,9 +34,9 @@ void CCarLightCDEFHandler::vf48()
     m_36 = 0;
     m_40 = 0;
     m_44 = 0;
-    m_24->innenLichtConfig()->post();
-    m_24->innenLichtProfil()->post();
-    m_24->innenLichtDaten()->post();
-    m_24->comingLeavingTime()->post();
-    m_24->fahrlicht()->post();
+    m_24->innenLichtConfig()->send();
+    m_24->innenLichtProfil()->send();
+    m_24->innenLichtDaten()->send();
+    m_24->comingLeavingTime()->send();
+    m_24->fahrlicht()->send();
 }

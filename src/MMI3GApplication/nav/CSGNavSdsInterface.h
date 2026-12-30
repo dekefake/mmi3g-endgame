@@ -4,14 +4,7 @@
 #pragma interface
 
 #include "CHBNetServiceInterfaces.h"
-
-class CHBStringList {
-public:
-    CHBStringList &operator=(const CHBStringList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class CNavLocation {
 public:

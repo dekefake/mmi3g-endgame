@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN11CHBByteListC1Ev=0x08085636 _ZN16SCallBarringListC1Ev=0x08735b30 _ZN16SCallForwardListC1Ev=0x08735a4c _ZN20CSPHTelephonyRequestC1ER14CHBInputStream=0x087361f4 _ZN25CSGTelephonyDevicePayloadC1ER14CHBInputStream=0x084dae90 _ZN33CSGTelephonyDeviceSWUpdateRequestC1ER14CHBInputStream=0x084dbe6c _ZN7SList16C1Ev=0x084a85ac */
 #include "CHBString.h"
+#include "CHBByteList.h"
 
-class CHBByteList;
 class CHBInputStream;
 class CSGTelephonyDevicePayload;
 class CSGTelephonyDeviceSWUpdateRequest;
@@ -40,11 +40,6 @@ public:
     int doCSGTelephonyDevicePayload(CSGTelephonyDevicePayload *) __asm__("FUN_084dad34");
     int doCSGTelephonyDeviceSWUpdateRequest(CSGTelephonyDeviceSWUpdateRequest *) __asm__("FUN_084dbe04");
     int doCSPHTelephonyRequest(CSPHTelephonyRequest *) __asm__("FUN_08736088");
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
 };
 
 class CSGTelephonyDeviceSWUpdateRequest {

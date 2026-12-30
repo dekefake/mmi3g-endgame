@@ -1,10 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CMmeObjectD0Ev=0x083e2594 _ZN11CMmeObject2D0Ev=0x083f093c _ZN11CMmeObject3D0Ev=0x083f6768 _ZN11CMmeObject4D0Ev=0x0874b39c _ZN15CGMmeRipImplDelD0Ev=0x083d8cdc _ZN15CMmeObjectBase0D2Ev=0x08f95740 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CMmeObject2Base0D2Ev=0x083ff870 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CMmeObject3Base0D2Ev=0x083ff870 _ZN16CMmeObject3Base1D2Ev=0x08402ff4 _ZN16CMmeObject3Base2D2Ev=0x08400f30 _ZN16CMmeObject4Base0D2Ev=0x09034c2c _ZN17CMmeObjectMember0D1Ev=0x0804d4b0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN18CMmeObject2Member0D1Ev=0x083f2134 _ZN18CMmeObject2Member1D1Ev=0x083f08d4 _ZN18CMmeObject3Member0D1Ev=0x08403344 _ZN18CMmeObject3Member1D1Ev=0x084011b8 _ZN18CMmeObject3Member2D1Ev=0x083fc264 _ZN18CMmeObject3Member3D1Ev=0x084073b4 _ZN20CGMmeRipImplDelBase0D2Ev=0x083d8c90 _ZN20CGMmeRipImplDelBase1D2Ev=0x083d8cb0 _ZN22CGMmeRipImplDelMember0D1Ev=0x083df038 _ZN22CGMmeRipImplDelMember1D1Ev=0x083eca54 _ZN22CGMmeRipImplDelMember2D1Ev=0x083d80ba _ZN22CGMmeRipImplDelMember3D1Ev=0x083d8c68 _ZN9CHBStringD1Ev=0x08077774 _ZN22CGMmeRipImplDelMember5D1Ev=0x083eea98 _ZTV10CMmeObject=0x094fd850 _ZTV11CMmeObject2=0x09501ed0 _ZTV11CMmeObject3=0x09502fac _ZTV11CMmeObject4=0x095e0360 _ZTV15CGMmeRipImplDel=0x094f9d54 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZN10CMmeObjectD0Ev=0x083e2594 _ZN11CMmeObject2D0Ev=0x083f093c _ZN11CMmeObject3D0Ev=0x083f6768 _ZN11CMmeObject4D0Ev=0x0874b39c _ZN15CGMmeRipImplDelD0Ev=0x083d8cdc _ZN15CMmeObjectBase0D2Ev=0x08f95740 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CMmeObject2Base0D2Ev=0x083ff870 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN16CMmeObject3Base0D2Ev=0x083ff870 _ZN16CMmeObject3Base1D2Ev=0x08402ff4 _ZN16CMmeObject3Base2D2Ev=0x08400f30 _ZN16CMmeObject4Base0D2Ev=0x09034c2c _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN18CMmeObject2Member0D1Ev=0x083f2134 _ZN18CMmeObject2Member1D1Ev=0x083f08d4 _ZN18CMmeObject3Member0D1Ev=0x08403344 _ZN18CMmeObject3Member1D1Ev=0x084011b8 _ZN18CMmeObject3Member2D1Ev=0x083fc264 _ZN18CMmeObject3Member3D1Ev=0x084073b4 _ZN20CGMmeRipImplDelBase0D2Ev=0x083d8c90 _ZN20CGMmeRipImplDelBase1D2Ev=0x083d8cb0 _ZN22CGMmeRipImplDelMember0D1Ev=0x083df038 _ZN22CGMmeRipImplDelMember1D1Ev=0x083eca54 _ZN22CGMmeRipImplDelMember2D1Ev=0x083d80ba _ZN22CGMmeRipImplDelMember3D1Ev=0x083d8c68 _ZN9CHBStringD1Ev=0x08077774 _ZN22CGMmeRipImplDelMember5D1Ev=0x083eea98 _ZTV10CMmeObject=0x094fd850 _ZTV11CMmeObject2=0x09501ed0 _ZTV11CMmeObject3=0x09502fac _ZTV11CMmeObject4=0x095e0360 _ZTV15CGMmeRipImplDel=0x094f9d54 _ZdlPv=0x0807e414 */
 #pragma interface
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CGMmeRipImplDelBase0 {
 public:
@@ -102,21 +103,14 @@ public:
     int m_pad[1];
 };
 
-class CMmeObjectMember0 {
-public:
-    ~CMmeObjectMember0();
-    int m_0;
-};
-
 class CMmeObject : public CMmeObjectBase0, public CHBTimerListener {
 public:
     virtual ~CMmeObject();
 private:
     int m_pad12;
-    CMmeObjectMember0 m_off28;
-    int m_pad1[3];
-    CMmeObjectMember0 m_off44;
-    int m_pad2[6];
+    CHBStringList m_off28;
+    CHBStringList m_off44;
+    int m_60[3];
     CHBTimer m_off72;
 };
 

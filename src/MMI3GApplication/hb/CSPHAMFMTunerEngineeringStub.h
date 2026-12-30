@@ -1,7 +1,7 @@
 #ifndef CSPHAMFMTUNERENGINEERINGSTUB_H
 #define CSPHAMFMTUNERENGINEERINGSTUB_H
 
-#include "CHBStubClient.h"
+#include "CHBStubBase.h"
 #include "CHBString.h"
 
 struct AMFMTunerEngineeringStubValueA {
@@ -121,7 +121,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_clients;
-    char m_20[88];
+    char m_52[56];
     AMFMTunerEngineeringStubAttributes m_attributes;
     int m_states[23];
 };

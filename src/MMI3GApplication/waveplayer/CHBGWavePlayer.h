@@ -6,6 +6,7 @@
 #include "CWaveSetUp.h"
 #include "CHBString.h"
 #include "CHBMutex.h"
+#include "CHBByteList.h"
 
 enum { PLAY_SILENCE, PLAY_ONCE, PLAY_LOOP_BEGIN, PLAY_LOOP_BODY, PLAY_LOOP_END, PLAY_END, PLAY_INIT };
 enum { INDEX_SYNTHESIZER = 255 };
@@ -179,18 +180,6 @@ public:
     int m_stopped;
     int m_synthesized;
     int m_continuous;
-};
-
-class CHBByteList {
-public:
-    CHBByteList();
-    ~CHBByteList();
-
-private:
-    unsigned char *m_data;
-    int m_count;
-    int m_capacity;
-    unsigned char m_default;
 };
 
 class CHBWavePlayerBase {

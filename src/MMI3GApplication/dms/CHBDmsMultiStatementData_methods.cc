@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN18CDmsMultiStatementC2Ei=0x083151b0 _ZN24CHBDmsMultiStatementDataC1ERK16CHBSqlStringList=0x08315258 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN18CDmsMultiStatementC2Ei=0x083151b0 _ZN24CHBDmsMultiStatementDataC1ERK13CHBStringList=0x08315258 */
+
+#include "CHBStringList.h"
+
 class CHBOutputStream;
 
 class CDmsMultiStatement {
@@ -9,20 +12,12 @@ public:
     char m_data0[36];
 };
 
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &other);
-    void clear() __asm__("FUN_0806e1c4");
-
-    char m_data0[16];
-};
-
 class CHBDmsMultiStatementData : public CDmsMultiStatement {
 public:
-    CHBDmsMultiStatementData(const CHBSqlStringList &hbSqlStringList);
+    CHBDmsMultiStatementData(const CHBStringList &hbSqlStringList);
     void release() __asm__("FUN_083155c4");
 
-    CHBSqlStringList m_36;
+    CHBStringList m_36;
     int m_52;
     int m_56;
     int m_60;
@@ -64,7 +59,7 @@ CHBOutputStream *query2(CHBOutputStream *stream, SData *data) __asm__("FUN_08315
 CHBOutputStream &operator<<(CHBOutputStream &stream, const long &value) __asm__("FUN_0806232e");
 CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned &value) __asm__("FUN_0805edb2");
 
-CHBDmsMultiStatementData::CHBDmsMultiStatementData(const CHBSqlStringList &hbSqlStringList)
+CHBDmsMultiStatementData::CHBDmsMultiStatementData(const CHBStringList &hbSqlStringList)
     : CDmsMultiStatement(10), m_36(hbSqlStringList), m_52(0), m_56(-1), m_60(-1)
 {
 }

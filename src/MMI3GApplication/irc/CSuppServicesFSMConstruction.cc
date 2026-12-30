@@ -1,14 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV35CSuppServicesFSMEventListenerObject=0x099e3bb0 _ZN35CSuppServicesFSMEventListenerObjectD1Ev=0x092182dc _ZN35CSuppServicesFSMEventListenerObjectD0Ev=0x092182f8 _ZdlPv=0x0807e414 _ZTV16CSuppServicesFSM=0x099e3c10 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN20CSuppServicesFSMDataD1Ev=0x0899b34c _ZN21CSuppServicesFSMData2D1Ev=0x0899b324 _ZN21CSuppServicesFSMData3D1Ev=0x0899b2fc _ZN7SList16D1Ev=0x084aae90 _ZN21CSuppServicesFSMData4D1Ev=0x0899b24c _ZN29CSuppServicesFSMEventListenerD2Ev=0x09218708 _ZN16CSuppServicesFSMD1Ev=0x09218874 _ZN16CSuppServicesFSMD0Ev=0x09218798 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV35CSuppServicesFSMEventListenerObject=0x099e3bb0 _ZN35CSuppServicesFSMEventListenerObjectD1Ev=0x092182dc _ZN35CSuppServicesFSMEventListenerObjectD0Ev=0x092182f8 _ZdlPv=0x0807e414 _ZTV16CSuppServicesFSM=0x099e3c10 _ZN20CPersistenceIntArrayD1Ev=0x080728e0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN20CSuppServicesFSMDataD1Ev=0x0899b34c _ZN21CSuppServicesFSMData2D1Ev=0x0899b324 _ZN21CSuppServicesFSMData3D1Ev=0x0899b2fc _ZN7SList16D1Ev=0x084aae90 _ZN21CSuppServicesFSMData4D1Ev=0x0899b24c _ZN29CSuppServicesFSMEventListenerD2Ev=0x09218708 _ZN16CSuppServicesFSMD1Ev=0x09218874 _ZN16CSuppServicesFSMD0Ev=0x09218798 */
 
 #pragma interface
 
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CPersistenceIntArray {
 public:
@@ -73,14 +68,12 @@ public:
     int m_164[3];
     CSuppServicesFSMData m_176;
     int m_180[3];
-    CHBSqlStringList m_192;
-    int m_196[3];
+    CHBStringList m_192;
     CPersistenceIntArray m_208;
     int m_212[3];
     CPersistenceIntArray m_224;
     int m_228[3];
-    CHBSqlStringList m_240;
-    int m_244[3];
+    CHBStringList m_240;
     CPersistenceIntArray m_256;
     int m_260[3];
     CPersistenceIntArray m_272;

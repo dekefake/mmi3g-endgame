@@ -1,14 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBStringListaSERKS_=0x080b1208 _ZN9CDmsValueaSERKS_=0x08330018 */
+/* asmtree-syms: _ZN9CDmsValueaSERKS_=0x08330018 */
 
 #include "CHBString.h"
-
-class CHBStringList {
-public:
-    CHBStringList &operator=(const CHBStringList &other);
-
-    int m_0[1];
-};
+#include "CHBStringList.h"
 
 class SDmsRecord {
 public:

@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN16CHBSqlStringListC1ERKS_=0x0806c508 _ZN20SApiAddressBookEntryC1ERKS_=0x08fccdbc _ZN5SDataC1ERKS_=0x0882dfbc _ZN9CHBStringC1ERKS_=0x08078b38 */
+/* asmtree-syms: _ZN15CCOMVersionListC1ERKS_=0x080bbb08 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN20SApiAddressBookEntryC1ERKS_=0x08fccdbc _ZN5SDataC1ERKS_=0x0882dfbc _ZN9CHBStringC1ERKS_=0x08078b38 */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    CHBSqlStringList(const CHBSqlStringList &other);
-
-    char m_data0[16];
-};
+#include "CHBStringList.h"
 
 class CCOMVersionList {
 public:
@@ -33,7 +27,7 @@ public:
     CHBString m_12;
     CHBString m_16;
     int m_20;
-    CHBSqlStringList m_24;
+    CHBStringList m_24;
     CCOMVersionList m_40;
     SData m_56;
 };

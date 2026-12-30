@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN12CChannelListD1Ev=0x0808588c _ZN11SDeviceInfoD1Ev=0x091945ac _ZN20CSPHMOSTInfoResponseD1Ev=0x09195b58 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN18CGTmcEventCodeListD1Ev=0x080624a4 _ZN11CHBByteListD1Ev=0x0808588c _ZN11SDeviceInfoD1Ev=0x091945ac _ZN20CSPHMOSTInfoResponseD1Ev=0x09195b58 */
 
-class CChannelList {
-public:
-    ~CChannelList();
-
-    int m_0;
-};
+#include "CHBByteList.h"
 
 class CGTmcEventCodeList {
 public:
@@ -30,8 +25,7 @@ private:
     int m_0[2];
     SDeviceInfo m_8;
     int m_12[3];
-    CChannelList m_24;
-    int m_28[3];
+    CHBByteList m_24;
     CGTmcEventCodeList m_40;
 };
 

@@ -2,14 +2,9 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN19CSGBTTelephonyProxyC1EPKcRK10CHBChannel=0x08fb78f8 _ZTV19CSGBTTelephonyProxy=0x09952308 _ZN13CHBStringListC1Ev=0x080642b0 _ZN12CHBProxyBaseC2EPKcRK10CHBChanneliPK12CHBProxyInfoPiS8_=0x080936c8 */
 
 #include "CHBProxyBase.h"
+#include "CHBStringList.h"
 
 const CHBProxyInfo *attributeInfo() __asm__("FUN_08fb77d4");
-
-struct CHBStringList {
-    CHBStringList();
-
-    int m_0[4];
-};
 
 class CSGBTTelephonyProxy : public CHBProxyBase {
 public:

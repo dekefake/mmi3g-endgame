@@ -1,8 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN14CNavStringListC1Ev=0x080642b0 _ZN14CNavStringListD1Ev=0x0804d4b0 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 */
+
+#include "CHBStringList.h"
 
 class CNavFileName;
-class CNavStringList;
 class CPNavUpdateCtrl;
 
 class CNavFileName {
@@ -10,18 +11,10 @@ public:
     int exists() __asm__("FUN_08589d00");
 };
 
-class CNavStringList {
-public:
-    CNavStringList();
-    ~CNavStringList();
-
-    int m_pad0[4];
-};
-
 class CPNavUpdateCtrl {
 public:
     int hasAciosDbIni() __asm__("FUN_0858ab0c");
-    void startWorkerThread(int, int, CNavStringList *) __asm__("FUN_0858cbd4");
+    void startWorkerThread(int, int, CHBStringList *) __asm__("FUN_0858cbd4");
     void readSignature(int) __asm__("FUN_0858d3ec");
 };
 
@@ -34,6 +27,6 @@ int CPNavUpdateCtrl::hasAciosDbIni()
 
 void CPNavUpdateCtrl::readSignature(int path)
 {
-    CNavStringList list;
+    CHBStringList list;
     startWorkerThread(7, path, &list);
 }

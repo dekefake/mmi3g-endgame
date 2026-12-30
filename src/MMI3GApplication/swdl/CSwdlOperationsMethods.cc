@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CSWDLVersionsC1Ev=0x08073e7c _ZN13CSWDLVersionsD1Ev=0x0804d504 _ZN16CSWDLDeviceNamesC1Ev=0x080642b0 _ZN16CSWDLDeviceNamesD1Ev=0x0804d4b0 _ZN16CSWDLDeviceTypesC1Ev=0x08085636 _ZN16CSWDLDeviceTypesD1Ev=0x0808588c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x09660750 .LC1=0x096607b0 */
+/* asmtree-syms: _ZN13CSWDLVersionsC1Ev=0x08073e7c _ZN13CSWDLVersionsD1Ev=0x0804d504 _ZN13CHBStringListC1Ev=0x080642b0 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN11CHBByteListD1Ev=0x0808588c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x09660750 .LC1=0x096607b0 */
 #include "CHBTrace.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 #pragma interface
 
@@ -14,8 +16,6 @@ class CSWDLDevCtrlSelection;
 class CSWDLDevice;
 class CSWDLDeviceList;
 class CSWDLDeviceManager;
-class CSWDLDeviceNames;
-class CSWDLDeviceTypes;
 class CSWDLSelection;
 class CSWDLSelectionState;
 class CSWDLVersions;
@@ -53,7 +53,7 @@ public:
 class CSWDLBthsClient {
 public:
     void requestDevices() __asm__("FUN_0883136c");
-    void readDevices(CSWDLDeviceNames &names, CSWDLDeviceTypes &types, CSWDLVersions &software, CSWDLVersions &hardware) __asm__("FUN_086b2b4c");
+    void readDevices(CHBStringList &names, CHBByteList &types, CSWDLVersions &software, CSWDLVersions &hardware) __asm__("FUN_086b2b4c");
     void finish(int result) __asm__("FUN_086b2bd4");
 };
 
@@ -92,22 +92,6 @@ public:
     static CSWDLDeviceManager *instance() __asm__("FUN_08681224");
     void clear() __asm__("FUN_08682e94");
     void add(CSWDLDevice *device) __asm__("FUN_08682ed8");
-};
-
-class CSWDLDeviceNames {
-public:
-    CSWDLDeviceNames();
-    ~CSWDLDeviceNames();
-
-    int m_0[4];
-};
-
-class CSWDLDeviceTypes {
-public:
-    CSWDLDeviceTypes();
-    ~CSWDLDeviceTypes();
-
-    int m_0[4];
 };
 
 class CSWDLVersions {
@@ -149,8 +133,8 @@ void CSWDLDevCtrlSelection::select(CSWDLDeviceList &devices)
 void CSWDLBthsClient::requestDevices()
 {
     CHBTrace trace(&traceCSWDLBthsClient);
-    CSWDLDeviceNames names;
-    CSWDLDeviceTypes types;
+    CHBStringList names;
+    CHBByteList types;
     CSWDLVersions software;
     CSWDLVersions hardware;
     trace.info("CSWDLBthsClient::unregisterBths: Calling CASWDLClient::setModuleInfo (0) <- delete module info");

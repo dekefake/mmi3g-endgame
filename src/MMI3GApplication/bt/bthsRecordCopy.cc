@@ -1,17 +1,12 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9X088303d0C1ERKS_=0x080bbb08 _ZN9L088303d0C1ERKS_=0x0806c508 _ZN9S088303d0C1ERKS_=0x088303d0 */
+/* asmtree-syms: _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9X088303d0C1ERKS_=0x080bbb08 _ZN13CHBStringListC1ERKS_=0x0806c508 _ZN9S088303d0C1ERKS_=0x088303d0 */
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 struct X088303d0 {
     X088303d0(const X088303d0 &o);
     ~X088303d0();
-    char m_d[16];
-};
-
-struct L088303d0 {
-    L088303d0(const L088303d0 &o);
-    ~L088303d0();
     char m_d[16];
 };
 
@@ -27,7 +22,7 @@ struct S088303d0 {
     CHBString m_s6;
     CHBString m_s7;
     X088303d0 m_x;
-    L088303d0 m_l;
+    CHBStringList m_l;
     X088303d0 m_y;
 };
 

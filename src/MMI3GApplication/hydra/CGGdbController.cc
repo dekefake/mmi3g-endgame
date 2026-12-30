@@ -342,12 +342,17 @@ void CGGdbController::getLayers(unsigned type, CHBList<CGLayerInfo> &layers)
     }
 }
 
+inline void appendStyle(CHBStringList &styles, const CHBString &style)
+{
+    styles.insert(styles.count(), 1, &style);
+}
+
 void CGGdbController::getStylesFromProperty(const CGGdbDatabaseReference &database, const char *property,
                                             CHBStringList &styles)
 {
     CGnTraceScope trace(&traceStyles);
     unsigned short size;
-    styles.clear();
+    styles.resize(0, CHBString());
     const char *data;
     if (database.get()->getProperty(property, &data, &size)) {
         const char *end = data + size;
@@ -360,7 +365,7 @@ void CGGdbController::getStylesFromProperty(const CGGdbDatabaseReference &databa
             }
             unsigned length = data - start;
             data++;
-            styles.append(CHBString(start, length));
+            appendStyle(styles, CHBString(start, length));
             GN_TRACE(&traceStyles, GnInfo, (textStyle, property, styles[styles.count() - 1].c_str()));
         }
     }

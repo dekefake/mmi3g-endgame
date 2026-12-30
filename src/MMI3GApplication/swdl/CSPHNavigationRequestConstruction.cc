@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN16CHBSqlStringListD1Ev=0x0804d4b0 _ZN8SABEntryD1Ev=0x085bd820 _ZN13CPoiValueListD1Ev=0x08574bf8 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN21CSPHNavigationRequestD1Ev=0x08717abc */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN13CHBStringListD1Ev=0x0804d4b0 _ZN8SABEntryD1Ev=0x085bd820 _ZN13CPoiValueListD1Ev=0x08574bf8 _ZN14CNaviContainerD1Ev=0x0855e270 _ZN13CatalogFieldQD1Ev=0x087091f4 _ZN15CNavRouteRecordD1Ev=0x08569dd8 _ZN21CSPHNavigationRequestD1Ev=0x08717abc */
 #include "CHBString.h"
-
-class CHBSqlStringList {
-public:
-    ~CHBSqlStringList();
-
-    int m_0;
-};
+#include "CHBStringList.h"
 
 class CNavRouteRecord {
 public:
@@ -71,8 +65,7 @@ private:
     int m_568[27];
     CNaviContainer m_676;
     int m_680[26];
-    CHBSqlStringList m_784;
-    int m_788[3];
+    CHBStringList m_784;
     CHBString m_800;
     CHBString m_804;
     int m_808[4];
@@ -92,8 +85,8 @@ private:
     int m_976[85];
     CHBString m_1316;
     int m_1320;
-    CHBSqlStringList m_1324;
-    int m_1328[4];
+    CHBStringList m_1324;
+    int m_1340;
     CHBString m_1344;
     int m_1348[3];
     CHBString m_1360;

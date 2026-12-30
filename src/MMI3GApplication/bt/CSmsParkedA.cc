@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN10CList88080C1Ev=0x080642b0 _ZN10CBase88080C2EPKc=0x09122888 _ZN9C08988080C1EPv=0x08988080 _ZTV9C08988080=0x096fc504 _ZN10CBase8cd2cC2Ev=0x08f7fd94 _ZN9C0898cd2cC1Ev=0x0898cd2c _ZTV9C0898cd2c=0x096fe7a0 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBStringListC1Ev=0x080642b0 _ZN10CBase88080C2EPKc=0x09122888 _ZN9C08988080C1EPv=0x08988080 _ZTV9C08988080=0x096fc504 _ZN10CBase8cd2cC2Ev=0x08f7fd94 _ZN9C0898cd2cC1Ev=0x0898cd2c _ZTV9C0898cd2c=0x096fe7a0 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 extern "C" int *F084ab2b8(void *, int) __asm__("FUN_084ab2b8");
 extern "C" int *F084ab284(void *, int) __asm__("FUN_084ab284");
@@ -98,12 +99,6 @@ public:
     CBase88080(const char *name);
 };
 
-struct CList88080 {
-    int m_d[4];
-    CList88080();
-    void clear() __asm__("FUN_0806e1c4");
-};
-
 extern const char msg_88080[] __asm__("s_096fc750");
 extern const CHBTraceInfo trace_88080 __asm__("d_09d06a50");
 extern "C" void F09122a70(void *, unsigned int, int) __asm__("FUN_09122a70");
@@ -114,8 +109,8 @@ public:
     C08988080(void *arg);
     void *m_1c;
     int m_20;
-    CList88080 m_24;
-    CList88080 m_34;
+    CHBStringList m_24;
+    CHBStringList m_34;
 };
 
 C08988080::C08988080(void *arg)

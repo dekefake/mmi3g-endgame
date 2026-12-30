@@ -1,15 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: memcpy=0x08049910 */
 
-struct CHBStubClient {
-    int m_0[2];
-    int m_8;
-};
-
-struct CHBStubClientList {
-    CHBStubClient &at(int index) __asm__("FUN_08060c80");
-    int m_0;
-};
+#include "CHBStubBase.h"
 
 struct SDARSTunerEngineeringStubValueA {
     SDARSTunerEngineeringStubValueA &operator=(const SDARSTunerEngineeringStubValueA &other) __asm__("FUN_091a2f08");
@@ -52,7 +44,7 @@ private:
 
     char m_0[16];
     CHBStubClientList m_16;
-    char m_20[88];
+    char m_52[56];
     SDARSTunerEngineeringStubAttributes m_108;
     int m_148[4];
 };

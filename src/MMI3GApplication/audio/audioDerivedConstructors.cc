@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/event */
 /* asmtree-syms: _ZN11CAudioBaseAC2Ei=0x08383a68 _ZN11CAudioBaseBC2Ei=0x0840a510 _ZN13CHBLogDevBaseC2Ev=0x08c6ed74 _ZN13CAudioMemberAC1Ev=0x0837044c _ZN13CAudioMemberBC1Ev=0x0837078c _ZN13CAudioMemberCC1Ev=0x08370ae4 _ZN13CAudioMemberDC1Ev=0x08370df8 _ZN14CMostRecord450C1Ev=0x08375160 _ZN13CAudioMemberFC1Ev=0x08374940 _ZN13CAudioMemberGC1Ev=0x08371240 _ZN13CAudioMemberHC1Ev=0x0837157c _ZN13CAudioMemberIC1Ev=0x08371888 _ZN13CAudioMemberJC1Ev=0x08371b1c _ZN13CAudioMemberKC1Ev=0x08371ee4 _ZN21CAmplifierPropertyd19C1Ev=0x08372220 _ZN13CAudioMemberMC1Ev=0x08372c80 _ZN13CAudioMemberNC1Ev=0x08372fb4 _ZN13CAudioMemberOC1Ev=0x08373228 _ZN13CAudioMemberPC1Ev=0x083734e0 _ZN13CAudioMemberQC1Ev=0x08373774 _ZN13CAudioMemberRC1Ev=0x08373a08 _ZN13CAudioMemberSC1Ev=0x08373cc0 _ZN13CAudioMemberTC1Ev=0x08373f7c _ZN14CMostRecordd20C1Ev=0x08374c38 _ZN13CAudioMemberVC1Ev=0x08374268 _ZN8CHBEventC2Ev=0x08075b40 _ZN13CAudioMemberWC1Ei=0x090e896c _ZTV12CStateUnused=0x094e2c2c _ZN12CStateUnusedC1Eii=0x08383bc4 _ZTV28CStatePendingResourceRequest=0x094e2c48 _ZN28CStatePendingResourceRequestC1Eii=0x08383c48 _ZTV15CStateConnected=0x094e2c64 _ZN15CStateConnectedC1Eii=0x08383ccc _ZTV26CStatePendingAudioSettings=0x094e2c80 _ZN26CStatePendingAudioSettingsC1Eii=0x08383d50 _ZTV14CStateFadedOut=0x094e2c9c _ZN14CStateFadedOutC1Eii=0x08383dd4 _ZTV19CStatePendingFadeIn=0x094e2cb8 _ZN19CStatePendingFadeInC1Eii=0x08383e58 _ZTV13CStateFadedIn=0x094e2cd4 _ZN13CStateFadedInC1Eii=0x08383edc _ZTV32CStatePendingChangeAudioSettings=0x094e2cf0 _ZN32CStatePendingChangeAudioSettingsC1Eii=0x08383f60 _ZTV20CStatePendingFadeOut=0x094e2d0c _ZN20CStatePendingFadeOutC1Eii=0x08383fe4 _ZTV13CStateStopped=0x094e2d28 _ZN13CStateStoppedC1Eii=0x08384068 _ZTV19CStatePendingReject=0x094e2d44 _ZN19CStatePendingRejectC1Eii=0x083840ec _ZTV26CTVHI01DevCtrlBTPhoneEvent=0x0950f310 _ZN26CTVHI01DevCtrlBTPhoneEventC1Ei=0x08424ad8 _ZTV20CMostRecordd20LogDev=0x094990a4 _ZN20CMostRecordd20LogDevC1Ei=0x08375f08 _ZTV44CSPHObexAuthenticationSARequestInternalEvent=0x099b8ac0 _ZN44CSPHObexAuthenticationSARequestInternalEventC1Ei=0x090e898c */
 #pragma interface
+
+#include "CHBEvent.h"
 
 class CAudioBaseA {
 public:
@@ -150,12 +152,6 @@ class CAudioMemberV {
 public:
     CAudioMemberV();
     char m_0;
-};
-
-class CHBEvent {
-public:
-    CHBEvent();
-    virtual ~CHBEvent();
 };
 
 class CAudioMemberW {
@@ -315,7 +311,6 @@ class CSPHObexAuthenticationSARequestInternalEvent : public CHBEvent {
 public:
     CSPHObexAuthenticationSARequestInternalEvent(int b);
     virtual ~CSPHObexAuthenticationSARequestInternalEvent();
-    char m_pad4[16];
     CAudioMemberW m_20;
 };
 

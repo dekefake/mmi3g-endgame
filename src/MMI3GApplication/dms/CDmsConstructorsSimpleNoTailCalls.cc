@@ -1,13 +1,13 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN10CHBVariantC1Ev=0x08328cc4 _ZN14CNavStringListC1Ev=0x080642b0 _ZN18CHBDmsSourceChangeC2Ev=0x0832fff8 _ZN19CHBDmsSourceRequestC1ER14CHBInputStream=0x08331748 _ZN25CHBDmsSourceRequestMemberC1Ev=0x083312c4 */
+/* asmtree-syms: _ZN10CHBVariantC1Ev=0x08328cc4 _ZN13CHBStringListC1Ev=0x080642b0 _ZN18CHBDmsSourceChangeC2Ev=0x0832fff8 _ZN19CHBDmsSourceRequestC1ER14CHBInputStream=0x08331748 _ZN25CHBDmsSourceRequestMemberC1Ev=0x083312c4 */
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CHBDmsSourceChange;
 class CHBDmsSourceRequest;
 class CHBDmsSourceRequestMember;
 class CHBInputStream;
 class CHBVariant;
-class CNavStringList;
 
 class CHBDmsSourceChange {
 public:
@@ -19,13 +19,6 @@ public:
 class CHBVariant {
 public:
     CHBVariant();
-
-    int m_0;
-};
-
-class CNavStringList {
-public:
-    CNavStringList();
 
     int m_0;
 };
@@ -47,8 +40,8 @@ public:
     CHBString m_20;
     CHBVariant m_24;
     int m_28;
-    CNavStringList m_32;
-    int m_36[4];
+    CHBStringList m_32;
+    int m_48;
     CHBString m_52;
     CHBString m_56;
     CHBString m_60;
@@ -59,9 +52,8 @@ public:
     int m_80[4];
     CHBVariant m_96;
     int m_100[2];
-    CNavStringList m_108;
-    int m_112[3];
-    CNavStringList m_124;
+    CHBStringList m_108;
+    CHBStringList m_124;
 };
 
 class CHBInputStream {

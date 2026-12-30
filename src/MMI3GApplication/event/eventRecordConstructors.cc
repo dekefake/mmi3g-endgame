@@ -1,16 +1,14 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN13CEventRecord1C1Ev=0x0810c73c _ZN19CEventRecord1Field1C1Ev=0x080642b0 _ZN19CEventRecord1Field2C1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord1Field4C1Ev=0x083397bc _ZN19CEventRecord1Field5C1Ev=0x0833b408 _ZN19CEventRecord1Field6C1Ev=0x0833d098 _ZN19CEventRecord1Field7C1Ev=0x0833eed4 _ZN19CEventRecord1Field8C1Ev=0x08340410 _ZN19CEventRecord1Field9C1Ev=0x08343ed8 _ZN13CEventRecord2C1Ei=0x0810d28c _ZN19CEventRecord2Field1C1Ev=0x080642b0 _ZN19CEventRecord2Field2C1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord2Field4C1Ev=0x083397bc _ZN19CEventRecord2Field5C1Ev=0x0833b408 _ZN19CEventRecord2Field6C1Ev=0x0833d098 _ZN19CEventRecord2Field7C1Ev=0x0833eed4 _ZN19CEventRecord2Field8C1Ev=0x08340410 _ZN19CEventRecord2Field9C1Ev=0x08343ed8 _ZN13CEventRecord3C1Ev=0x0817ba50 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord3Field2C1Ev=0x08131134 _ZN19CEventRecord3Field3C1Ev=0x08132e50 _ZN19CEventRecord3Field4C1Ev=0x0833d098 _ZN19CEventRecord3Field5C1Ev=0x0833eed4 _ZN19CEventRecord3Field6C1Ev=0x08340410 _ZN19CEventRecord3Field7C1Ev=0x08343ed8 _ZN19CEventRecord3Field8C1Ev=0x08345418 _ZN13CEventRecord4C1Ei=0x0817c364 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord4Field2C1Ev=0x08131134 _ZN19CEventRecord4Field3C1Ev=0x08132e50 _ZN19CEventRecord4Field4C1Ev=0x0833d098 _ZN19CEventRecord4Field5C1Ev=0x0833eed4 _ZN19CEventRecord4Field6C1Ev=0x08340410 _ZN19CEventRecord4Field7C1Ev=0x08343ed8 _ZN19CEventRecord4Field8C1Ev=0x08345418 _ZN13CEventRecord5C1Ei=0x0817ef5c _ZN19CEventRecord5Field1C1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord5Field3C1Ev=0x08156f44 _ZN19CEventRecord5Field4C1Ev=0x0833eed4 _ZN13CEventRecord6C1Ei=0x081da38c _ZN19CEventRecord6Field1C1Ev=0x080642b0 _ZN19CEventRecord6Field2C1Ev=0x08defd08 _ZN19CEventRecord6Field3C1Ev=0x08e3a9fc _ZN13CEventRecord7C1Ev=0x0832e458 _ZN19CEventRecord7Field1C1Ev=0x080642b0 _ZN19CEventRecord7Field2C1Ev=0x083159a0 _ZN19CEventRecord7Field3C1Ev=0x083162fc _ZN13CEventRecord8C1Ei=0x0832e690 _ZN19CEventRecord8Field1C1Ev=0x080642b0 _ZN19CEventRecord8Field2C1Ev=0x083159a0 _ZN19CEventRecord8Field3C1Ev=0x083162fc _ZN13CEventRecord9C1Ei=0x08397188 _ZN19CEventRecord9Field1C1Ev=0x08392b28 _ZN19CEventRecord9Field2C1Ev=0x08392b60 _ZN19CEventRecord9Field3C1Ev=0x08392bb6 _ZN19CEventRecord9Field4C1Ev=0x08392c04 _ZN19CEventRecord9Field5C1Ev=0x08392c48 _ZN19CEventRecord9Field6C1Ev=0x08392c8c _ZN19CEventRecord9Field7C1Ev=0x08392cc4 _ZN19CEventRecord9Field8C1Ev=0x08392d08 _ZN14CEventRecord10C1Ei=0x08448854 _ZN20CEventRecord10Field1C1Ev=0x08445d98 _ZN20CEventRecord10Field2C1Ev=0x08445f14 _ZN20CEventRecord10Field3C1Ev=0x08446000 _ZN20CEventRecord10Field4C1Ev=0x08446330 _ZN20CEventRecord10Field5C1Ev=0x08446828 _ZN20CEventRecord10Field6C1Ev=0x08f6ca14 _ZN20CEventRecord10Field7C1Ev=0x08f6ca2c _ZN20CEventRecord10Field8C1Ev=0x08f6cbb0 _ZN14CEventRecord11C1Ev=0x0845d950 _ZN20CEventRecord11Field1C1Ev=0x083e0760 _ZN20CEventRecord11Field2C1Ev=0x0845d930 _ZN14CEventRecord12C1Ei=0x0845dfb4 _ZN20CEventRecord12Field1C1Ev=0x083e0760 _ZN20CEventRecord12Field2C1Ev=0x0845d930 _ZN14CEventRecord13C1Ev=0x084673d0 _ZN20CEventRecord13Field1C1Ev=0x080642b0 _ZN20CEventRecord13Field2C1Ev=0x08c7a850 _ZN14CEventRecord14C1Ei=0x08469678 _ZN20CEventRecord14Field1C1Ev=0x083d0758 _ZN20CEventRecord14Field2C1Ev=0x083d07e8 _ZN14CEventRecord15C1Ei=0x08471cc0 _ZN20CEventRecord15Field1C1Ev=0x08073e7c _ZN20CEventRecord15Field2C1Ev=0x08085636 _ZN20CEventRecord15Field3C1Ev=0x08414084 _ZN20CEventRecord15Field4C1Ev=0x08414b24 _ZN20CEventRecord15Field5C1Ev=0x0846b924 _ZN20CEventRecord15Field6C1Ev=0x0846b9c0 _ZN20CEventRecord15Field7C1Ev=0x08f7e2e8 _ZN14CEventRecord16C1Ei=0x0848bc64 _ZN20CEventRecord16Field1C1Ev=0x0806244c _ZN20CEventRecord16Field2C1Ev=0x0847fc84 _ZN20CEventRecord16Field3C1Ev=0x0847fd40 _ZN20CEventRecord16Field4C1Ev=0x0848012c _ZN20CEventRecord16Field5C1Ev=0x08f6e750 _ZN14CEventRecord17C1Ev=0x084c9d70 _ZN20CEventRecord17Field1C1Ev=0x080642b0 _ZN20CEventRecord17Field2C1Ev=0x08099b5c _ZN20CEventRecord17Field3C1Ev=0x08498710 _ZN14CEventRecord18C1Ei=0x084ca5c0 _ZN20CEventRecord18Field1C1Ev=0x080642b0 _ZN20CEventRecord18Field2C1Ev=0x08099b5c _ZN20CEventRecord18Field3C1Ev=0x08498710 _ZN14CEventRecord19C1Ev=0x084ca8c4 _ZN20CEventRecord19Field1C1Ev=0x080642b0 _ZN14CEventRecord20C1Ei=0x084da738 _ZN20CEventRecord20Field1C1Ev=0x080642b0 _ZN20CEventRecord20Field2C1Ev=0x084a7360 _ZN20CEventRecord20Field3C1Ev=0x084a7bf0 _ZN20CEventRecord20Field4C1Ev=0x08f7bf24 _ZN20CEventRecord20Field5C1Ev=0x08f7c064 _ZN20CEventRecord20Field6C1Ev=0x08f7c134 _ZN20CEventRecord20Field7C1Ev=0x08f7c480 _ZN14CEventRecord21C1Ei=0x087186e8 _ZN20CEventRecord21Field1C1Ev=0x080642b0 _ZN20CEventRecord21Field2C1Ev=0x08569e24 _ZN20CEventRecord21Field3C1Ev=0x08574c50 _ZN20CEventRecord21Field4C1Ev=0x085bf2b0 _ZN20CEventRecord21Field5C1Ev=0x085cee00 _ZN20CEventRecord21Field6C1Ev=0x085cfef0 _ZN20CEventRecord21Field7C1Ev=0x0870920c _ZN14CEventRecord22C1Ei=0x08722490 _ZN20CEventRecord22Field1C1Ev=0x080642b0 _ZN20CEventRecord22Field2C1Ev=0x08073e7c _ZN20CEventRecord22Field3C1Ev=0x08085636 _ZN20CEventRecord22Field4C1Ev=0x08099b5c _ZN14CEventRecord23C1Ev=0x08727628 _ZN20CEventRecord23Field1C1Ev=0x080642b0 _ZN20CEventRecord23Field2C1Ev=0x0861cb5c _ZN20CEventRecord23Field3C1Ev=0x087253a0 _ZN14CEventRecord24C1Ei=0x08727a48 _ZN20CEventRecord24Field1C1Ev=0x080642b0 _ZN20CEventRecord24Field2C1Ev=0x0861cb5c _ZN20CEventRecord24Field3C1Ev=0x087253a0 _ZN14CEventRecord25C1Ev=0x0872d454 _ZN20CEventRecord25Field1C1Ev=0x080642b0 _ZN20CEventRecord25Field2C1Ev=0x08085636 _ZN20CEventRecord25Field3C1Ev=0x08099b5c _ZN20CEventRecord25Field4C1Ev=0x0860a714 _ZN20CEventRecord25Field5C1Ev=0x08728158 _ZN14CEventRecord26C1Ei=0x0872db74 _ZN20CEventRecord26Field1C1Ev=0x080642b0 _ZN20CEventRecord26Field2C1Ev=0x08085636 _ZN20CEventRecord26Field3C1Ev=0x08099b5c _ZN20CEventRecord26Field4C1Ev=0x0860a714 _ZN20CEventRecord26Field5C1Ev=0x08728158 _ZN14CEventRecord27C1Ev=0x0872e158 _ZN20CEventRecord27Field1C1Ev=0x08085636 _ZN20CEventRecord27Field2C1Ev=0x0835cd10 _ZN14CEventRecord28C1Ei=0x087301f0 _ZN20CEventRecord28Field1C1Ev=0x080642b0 _ZN20CEventRecord28Field2C1Ev=0x08623868 _ZN20CEventRecord28Field3C1Ev=0x08657eac _ZN20CEventRecord28Field4C1Ev=0x0872f788 _ZN14CEventRecord29C1Ei=0x08d26bfc _ZN20CEventRecord29Field1C1Ev=0x080bbd60 _ZN20CEventRecord29Field2C1Ev=0x0833fb94 _ZN14CEventRecord30C1Ev=0x08dd0e98 _ZN20CEventRecord30Field1C1Ev=0x080642b0 _ZN20CEventRecord30Field2C1Ev=0x08343ed8 _ZN14CEventRecord31C1Ei=0x08dd13a0 _ZN20CEventRecord31Field1C1Ev=0x080642b0 _ZN20CEventRecord31Field2C1Ev=0x08343ed8 _ZN14CEventRecord32C1Ev=0x08dd1810 _ZN20CEventRecord32Field1C1Ev=0x080642b0 _ZN20CEventRecord32Field2C1Ev=0x08343ed8 _ZN20CEventRecord32Field3C1Ev=0x08dd17c0 _ZN14CEventRecord33C1Ei=0x08dd1e14 _ZN20CEventRecord33Field1C1Ev=0x080642b0 _ZN20CEventRecord33Field2C1Ev=0x08343ed8 _ZN20CEventRecord33Field3C1Ev=0x08dd17c0 */
+/* asmtree-syms: _ZTV10CValueBase=0x09a31388 _ZN13CEventRecord1C1Ev=0x0810c73c _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CEventRecord1Field2C1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord1Field4C1Ev=0x083397bc _ZN19CEventRecord1Field5C1Ev=0x0833b408 _ZN19CEventRecord1Field6C1Ev=0x0833d098 _ZN19CEventRecord1Field7C1Ev=0x0833eed4 _ZN19CEventRecord1Field8C1Ev=0x08340410 _ZN19CEventRecord1Field9C1Ev=0x08343ed8 _ZN13CEventRecord2C1Ei=0x0810d28c _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CEventRecord2Field2C1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord2Field4C1Ev=0x083397bc _ZN19CEventRecord2Field5C1Ev=0x0833b408 _ZN19CEventRecord2Field6C1Ev=0x0833d098 _ZN19CEventRecord2Field7C1Ev=0x0833eed4 _ZN19CEventRecord2Field8C1Ev=0x08340410 _ZN19CEventRecord2Field9C1Ev=0x08343ed8 _ZN13CEventRecord3C1Ev=0x0817ba50 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord3Field2C1Ev=0x08131134 _ZN19CEventRecord3Field3C1Ev=0x08132e50 _ZN19CEventRecord3Field4C1Ev=0x0833d098 _ZN19CEventRecord3Field5C1Ev=0x0833eed4 _ZN19CEventRecord3Field6C1Ev=0x08340410 _ZN19CEventRecord3Field7C1Ev=0x08343ed8 _ZN19CEventRecord3Field8C1Ev=0x08345418 _ZN13CEventRecord4C1Ei=0x0817c364 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord4Field2C1Ev=0x08131134 _ZN19CEventRecord4Field3C1Ev=0x08132e50 _ZN19CEventRecord4Field4C1Ev=0x0833d098 _ZN19CEventRecord4Field5C1Ev=0x0833eed4 _ZN19CEventRecord4Field6C1Ev=0x08340410 _ZN19CEventRecord4Field7C1Ev=0x08343ed8 _ZN19CEventRecord4Field8C1Ev=0x08345418 _ZN13CEventRecord5C1Ei=0x0817ef5c _ZN19CEventRecord5Field1C1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN19CEventRecord5Field3C1Ev=0x08156f44 _ZN19CEventRecord5Field4C1Ev=0x0833eed4 _ZN13CEventRecord6C1Ei=0x081da38c _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CEventRecord6Field2C1Ev=0x08defd08 _ZN19CEventRecord6Field3C1Ev=0x08e3a9fc _ZN13CEventRecord7C1Ev=0x0832e458 _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CEventRecord7Field2C1Ev=0x083159a0 _ZN19CEventRecord7Field3C1Ev=0x083162fc _ZN13CEventRecord8C1Ei=0x0832e690 _ZN13CHBStringListC1Ev=0x080642b0 _ZN19CEventRecord8Field2C1Ev=0x083159a0 _ZN19CEventRecord8Field3C1Ev=0x083162fc _ZN13CEventRecord9C1Ei=0x08397188 _ZN19CEventRecord9Field1C1Ev=0x08392b28 _ZN19CEventRecord9Field2C1Ev=0x08392b60 _ZN19CEventRecord9Field3C1Ev=0x08392bb6 _ZN19CEventRecord9Field4C1Ev=0x08392c04 _ZN19CEventRecord9Field5C1Ev=0x08392c48 _ZN19CEventRecord9Field6C1Ev=0x08392c8c _ZN19CEventRecord9Field7C1Ev=0x08392cc4 _ZN19CEventRecord9Field8C1Ev=0x08392d08 _ZN14CEventRecord10C1Ei=0x08448854 _ZN20CEventRecord10Field1C1Ev=0x08445d98 _ZN20CEventRecord10Field2C1Ev=0x08445f14 _ZN20CEventRecord10Field3C1Ev=0x08446000 _ZN20CEventRecord10Field4C1Ev=0x08446330 _ZN20CEventRecord10Field5C1Ev=0x08446828 _ZN20CEventRecord10Field6C1Ev=0x08f6ca14 _ZN20CEventRecord10Field7C1Ev=0x08f6ca2c _ZN20CEventRecord10Field8C1Ev=0x08f6cbb0 _ZN14CEventRecord11C1Ev=0x0845d950 _ZN20CEventRecord11Field1C1Ev=0x083e0760 _ZN20CEventRecord11Field2C1Ev=0x0845d930 _ZN14CEventRecord12C1Ei=0x0845dfb4 _ZN20CEventRecord12Field1C1Ev=0x083e0760 _ZN20CEventRecord12Field2C1Ev=0x0845d930 _ZN14CEventRecord13C1Ev=0x084673d0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord13Field2C1Ev=0x08c7a850 _ZN14CEventRecord14C1Ei=0x08469678 _ZN20CEventRecord14Field1C1Ev=0x083d0758 _ZN20CEventRecord14Field2C1Ev=0x083d07e8 _ZN14CEventRecord15C1Ei=0x08471cc0 _ZN20CEventRecord15Field1C1Ev=0x08073e7c _ZN11CHBByteListC1Ev=0x08085636 _ZN20CEventRecord15Field3C1Ev=0x08414084 _ZN20CEventRecord15Field4C1Ev=0x08414b24 _ZN20CEventRecord15Field5C1Ev=0x0846b924 _ZN20CEventRecord15Field6C1Ev=0x0846b9c0 _ZN20CEventRecord15Field7C1Ev=0x08f7e2e8 _ZN14CEventRecord16C1Ei=0x0848bc64 _ZN20CEventRecord16Field1C1Ev=0x0806244c _ZN20CEventRecord16Field2C1Ev=0x0847fc84 _ZN20CEventRecord16Field3C1Ev=0x0847fd40 _ZN20CEventRecord16Field4C1Ev=0x0848012c _ZN20CEventRecord16Field5C1Ev=0x08f6e750 _ZN14CEventRecord17C1Ev=0x084c9d70 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord17Field2C1Ev=0x08099b5c _ZN20CEventRecord17Field3C1Ev=0x08498710 _ZN14CEventRecord18C1Ei=0x084ca5c0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord18Field2C1Ev=0x08099b5c _ZN20CEventRecord18Field3C1Ev=0x08498710 _ZN14CEventRecord19C1Ev=0x084ca8c4 _ZN13CHBStringListC1Ev=0x080642b0 _ZN14CEventRecord20C1Ei=0x084da738 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord20Field2C1Ev=0x084a7360 _ZN20CEventRecord20Field3C1Ev=0x084a7bf0 _ZN20CEventRecord20Field4C1Ev=0x08f7bf24 _ZN20CEventRecord20Field5C1Ev=0x08f7c064 _ZN20CEventRecord20Field6C1Ev=0x08f7c134 _ZN20CEventRecord20Field7C1Ev=0x08f7c480 _ZN14CEventRecord21C1Ei=0x087186e8 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord21Field2C1Ev=0x08569e24 _ZN20CEventRecord21Field3C1Ev=0x08574c50 _ZN20CEventRecord21Field4C1Ev=0x085bf2b0 _ZN20CEventRecord21Field5C1Ev=0x085cee00 _ZN20CEventRecord21Field6C1Ev=0x085cfef0 _ZN20CEventRecord21Field7C1Ev=0x0870920c _ZN14CEventRecord22C1Ei=0x08722490 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord22Field2C1Ev=0x08073e7c _ZN11CHBByteListC1Ev=0x08085636 _ZN20CEventRecord22Field4C1Ev=0x08099b5c _ZN14CEventRecord23C1Ev=0x08727628 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord23Field2C1Ev=0x0861cb5c _ZN20CEventRecord23Field3C1Ev=0x087253a0 _ZN14CEventRecord24C1Ei=0x08727a48 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord24Field2C1Ev=0x0861cb5c _ZN20CEventRecord24Field3C1Ev=0x087253a0 _ZN14CEventRecord25C1Ev=0x0872d454 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CEventRecord25Field3C1Ev=0x08099b5c _ZN20CEventRecord25Field4C1Ev=0x0860a714 _ZN20CEventRecord25Field5C1Ev=0x08728158 _ZN14CEventRecord26C1Ei=0x0872db74 _ZN13CHBStringListC1Ev=0x080642b0 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CEventRecord26Field3C1Ev=0x08099b5c _ZN20CEventRecord26Field4C1Ev=0x0860a714 _ZN20CEventRecord26Field5C1Ev=0x08728158 _ZN14CEventRecord27C1Ev=0x0872e158 _ZN11CHBByteListC1Ev=0x08085636 _ZN20CEventRecord27Field2C1Ev=0x0835cd10 _ZN14CEventRecord28C1Ei=0x087301f0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord28Field2C1Ev=0x08623868 _ZN20CEventRecord28Field3C1Ev=0x08657eac _ZN20CEventRecord28Field4C1Ev=0x0872f788 _ZN14CEventRecord29C1Ei=0x08d26bfc _ZN20CEventRecord29Field1C1Ev=0x080bbd60 _ZN20CEventRecord29Field2C1Ev=0x0833fb94 _ZN14CEventRecord30C1Ev=0x08dd0e98 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord30Field2C1Ev=0x08343ed8 _ZN14CEventRecord31C1Ei=0x08dd13a0 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord31Field2C1Ev=0x08343ed8 _ZN14CEventRecord32C1Ev=0x08dd1810 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord32Field2C1Ev=0x08343ed8 _ZN20CEventRecord32Field3C1Ev=0x08dd17c0 _ZN14CEventRecord33C1Ei=0x08dd1e14 _ZN13CHBStringListC1Ev=0x080642b0 _ZN20CEventRecord33Field2C1Ev=0x08343ed8 _ZN20CEventRecord33Field3C1Ev=0x08dd17c0 */
 #pragma interface
 
 #include "CHBMemoryStream.h"
+#include "CHBStringList.h"
+#include "CHBByteList.h"
 
 struct CValueBase {
     CValueBase() {}
     virtual ~CValueBase();
-};
-struct CEventRecord1Field1 {
-    CEventRecord1Field1();
-    char m_[16];
 };
 struct CEventRecord1Field2 {
     CEventRecord1Field2();
@@ -83,7 +81,7 @@ struct CEventRecord1 {
     CValueBase m_2120;
     CValueBase m_2124;
     CValueBase m_2128;
-    CEventRecord1Field1 m_2132;
+    CHBStringList m_2132;
     CValueBase m_2148;
     CValueBase m_2152;
     CValueBase m_2156;
@@ -96,10 +94,6 @@ CEventRecord1::CEventRecord1()
 {
 }
 
-struct CEventRecord2Field1 {
-    CEventRecord2Field1();
-    char m_[16];
-};
 struct CEventRecord2Field2 {
     CEventRecord2Field2();
     char m_[16];
@@ -172,7 +166,7 @@ struct CEventRecord2 {
     CValueBase m_2120;
     CValueBase m_2124;
     CValueBase m_2128;
-    CEventRecord2Field1 m_2132;
+    CHBStringList m_2132;
     CValueBase m_2148;
     CValueBase m_2152;
     CValueBase m_2156;
@@ -348,10 +342,6 @@ CEventRecord5::CEventRecord5(int a1)
     ctl0817ef5c(a1, this);
 }
 
-struct CEventRecord6Field1 {
-    CEventRecord6Field1();
-    char m_[16];
-};
 struct CEventRecord6Field2 {
     CEventRecord6Field2();
     char m_[16];
@@ -373,7 +363,7 @@ struct CEventRecord6 {
     CValueBase m_272;
     CValueBase m_276;
     CValueBase m_280;
-    CEventRecord6Field1 m_284;
+    CHBStringList m_284;
     CValueBase m_300;
     CValueBase m_304;
     CValueBase m_308;
@@ -384,10 +374,6 @@ CEventRecord6::CEventRecord6(int a1)
     ctl081da38c(a1, this);
 }
 
-struct CEventRecord7Field1 {
-    CEventRecord7Field1();
-    char m_[16];
-};
 struct CEventRecord7Field2 {
     CEventRecord7Field2();
     char m_[4];
@@ -398,8 +384,8 @@ struct CEventRecord7Field3 {
 };
 struct CEventRecord7 {
     CEventRecord7();
-    CEventRecord7Field1 m_0;
-    CEventRecord7Field1 m_16;
+    CHBStringList m_0;
+    CHBStringList m_16;
     char m_pad32[4];
     CEventRecord7Field2 m_36;
     CEventRecord7Field3 m_40;
@@ -415,10 +401,6 @@ CEventRecord7::CEventRecord7()
 {
 }
 
-struct CEventRecord8Field1 {
-    CEventRecord8Field1();
-    char m_[16];
-};
 struct CEventRecord8Field2 {
     CEventRecord8Field2();
     char m_[4];
@@ -430,8 +412,8 @@ struct CEventRecord8Field3 {
 int ctl0832e690(int, void *) __asm__("FUN_0832e5b8");
 struct CEventRecord8 {
     CEventRecord8(int a1);
-    CEventRecord8Field1 m_0;
-    CEventRecord8Field1 m_16;
+    CHBStringList m_0;
+    CHBStringList m_16;
     char m_pad32[4];
     CEventRecord8Field2 m_36;
     CEventRecord8Field3 m_40;
@@ -634,10 +616,6 @@ CEventRecord12::CEventRecord12(int a1)
     ctl0845dfb4(a1, this);
 }
 
-struct CEventRecord13Field1 {
-    CEventRecord13Field1();
-    char m_[16];
-};
 struct CEventRecord13Field2 {
     CEventRecord13Field2();
     char m_[4];
@@ -645,7 +623,7 @@ struct CEventRecord13Field2 {
 struct CEventRecord13 {
     CEventRecord13();
     char m_pad0[20];
-    CEventRecord13Field1 m_20;
+    CHBStringList m_20;
     CValueBase m_36;
     CValueBase m_40;
     char m_pad44[4];
@@ -689,10 +667,6 @@ struct CEventRecord15Field1 {
     CEventRecord15Field1();
     char m_[16];
 };
-struct CEventRecord15Field2 {
-    CEventRecord15Field2();
-    char m_[48];
-};
 struct CEventRecord15Field3 {
     CEventRecord15Field3();
     char m_[16];
@@ -716,7 +690,8 @@ struct CEventRecord15Field7 {
 int ctl08471cc0(int, void *) __asm__("FUN_08471994");
 struct CEventRecord15 {
     CEventRecord15(int a1);
-    CEventRecord15Field2 m_0;
+    CHBByteList m_0;
+    int m_16[8];
     CValueBase m_48;
     char m_pad52[12];
     CEventRecord15Field7 m_64;
@@ -779,10 +754,6 @@ CEventRecord16::CEventRecord16(int a1)
     ctl0848bc64(a1, this);
 }
 
-struct CEventRecord17Field1 {
-    CEventRecord17Field1();
-    char m_[16];
-};
 struct CEventRecord17Field2 {
     CEventRecord17Field2();
     char m_[16];
@@ -811,11 +782,11 @@ struct CEventRecord17 {
     CEventRecord17Field2 m_132;
     char m_pad148[12];
     CEventRecord17Field2 m_160;
-    CEventRecord17Field1 m_176;
-    CEventRecord17Field1 m_192;
+    CHBStringList m_176;
+    CHBStringList m_192;
     char m_pad208[4];
     CEventRecord17Field2 m_212;
-    CEventRecord17Field1 m_228;
+    CHBStringList m_228;
     char m_pad244[4];
     CEventRecord17Field3 m_248;
 };
@@ -824,10 +795,6 @@ CEventRecord17::CEventRecord17()
 {
 }
 
-struct CEventRecord18Field1 {
-    CEventRecord18Field1();
-    char m_[16];
-};
 struct CEventRecord18Field2 {
     CEventRecord18Field2();
     char m_[16];
@@ -857,11 +824,11 @@ struct CEventRecord18 {
     CEventRecord18Field2 m_132;
     char m_pad148[12];
     CEventRecord18Field2 m_160;
-    CEventRecord18Field1 m_176;
-    CEventRecord18Field1 m_192;
+    CHBStringList m_176;
+    CHBStringList m_192;
     char m_pad208[4];
     CEventRecord18Field2 m_212;
-    CEventRecord18Field1 m_228;
+    CHBStringList m_228;
     char m_pad244[4];
     CEventRecord18Field3 m_248;
 };
@@ -871,10 +838,6 @@ CEventRecord18::CEventRecord18(int a1)
     ctl084ca5c0(a1, this);
 }
 
-struct CEventRecord19Field1 {
-    CEventRecord19Field1();
-    char m_[16];
-};
 struct CEventRecord19 {
     CEventRecord19();
     char m_pad0[4];
@@ -888,9 +851,9 @@ struct CEventRecord19 {
     char m_pad32[4];
     CValueBase m_36;
     char m_pad40[12];
-    CEventRecord19Field1 m_52;
+    CHBStringList m_52;
     char m_pad68[8];
-    CEventRecord19Field1 m_76;
+    CHBStringList m_76;
     CValueBase m_92;
     CValueBase m_96;
 };
@@ -899,10 +862,6 @@ CEventRecord19::CEventRecord19()
 {
 }
 
-struct CEventRecord20Field1 {
-    CEventRecord20Field1();
-    char m_[36];
-};
 struct CEventRecord20Field2 {
     CEventRecord20Field2();
     char m_[16];
@@ -939,7 +898,8 @@ struct CEventRecord20 {
     CEventRecord20Field3 m_300;
     CEventRecord20Field5 m_340;
     char m_pad352[16];
-    CEventRecord20Field1 m_368;
+    CHBStringList m_368;
+    int m_384[5];
     CValueBase m_404;
     char m_pad408[8];
     CValueBase m_416;
@@ -955,10 +915,6 @@ CEventRecord20::CEventRecord20(int a1)
     ctl084da738(a1, this);
 }
 
-struct CEventRecord21Field1 {
-    CEventRecord21Field1();
-    char m_[16];
-};
 struct CEventRecord21Field2 {
     CEventRecord21Field2();
     char m_[144];
@@ -1004,7 +960,7 @@ struct CEventRecord21 {
     char m_pad668[8];
     CEventRecord21Field6 m_676;
     char m_pad780[4];
-    CEventRecord21Field1 m_784;
+    CHBStringList m_784;
     CValueBase m_800;
     CValueBase m_804;
     char m_pad808[16];
@@ -1022,7 +978,7 @@ struct CEventRecord21 {
     CEventRecord21Field4 m_972;
     CValueBase m_1316;
     char m_pad1320[4];
-    CEventRecord21Field1 m_1324;
+    CHBStringList m_1324;
     char m_pad1340[4];
     CValueBase m_1344;
     char m_pad1348[12];
@@ -1037,16 +993,8 @@ CEventRecord21::CEventRecord21(int a1)
     ctl087186e8(a1, this);
 }
 
-struct CEventRecord22Field1 {
-    CEventRecord22Field1();
-    char m_[16];
-};
 struct CEventRecord22Field2 {
     CEventRecord22Field2();
-    char m_[16];
-};
-struct CEventRecord22Field3 {
-    CEventRecord22Field3();
     char m_[16];
 };
 struct CEventRecord22Field4 {
@@ -1057,17 +1005,17 @@ int ctl08722490(int, void *) __asm__("FUN_08722308");
 struct CEventRecord22 {
     CEventRecord22(int a1);
     CValueBase m_0;
-    CEventRecord22Field1 m_4;
+    CHBStringList m_4;
     CEventRecord22Field4 m_20;
-    CEventRecord22Field1 m_36;
-    CEventRecord22Field3 m_52;
-    CEventRecord22Field1 m_68;
+    CHBStringList m_36;
+    CHBByteList m_52;
+    CHBStringList m_68;
     char m_pad84[4];
     CEventRecord22Field4 m_88;
-    CEventRecord22Field3 m_104;
+    CHBByteList m_104;
     char m_pad120[8];
     CEventRecord22Field2 m_128;
-    CEventRecord22Field1 m_144;
+    CHBStringList m_144;
     char m_pad160[24];
     CValueBase m_184;
     CValueBase m_188;
@@ -1080,10 +1028,6 @@ CEventRecord22::CEventRecord22(int a1)
     ctl08722490(a1, this);
 }
 
-struct CEventRecord23Field1 {
-    CEventRecord23Field1();
-    char m_[20];
-};
 struct CEventRecord23Field2 {
     CEventRecord23Field2();
     char m_[24];
@@ -1096,8 +1040,10 @@ struct CEventRecord23 {
     CEventRecord23();
     CEventRecord23Field3 m_0;
     CEventRecord23Field2 m_8;
-    CEventRecord23Field1 m_32;
-    CEventRecord23Field1 m_52;
+    CHBStringList m_32;
+    int m_48;
+    CHBStringList m_52;
+    int m_68;
     char m_pad72[8];
     CValueBase m_80;
     char m_pad84[8];
@@ -1112,10 +1058,6 @@ CEventRecord23::CEventRecord23()
 {
 }
 
-struct CEventRecord24Field1 {
-    CEventRecord24Field1();
-    char m_[20];
-};
 struct CEventRecord24Field2 {
     CEventRecord24Field2();
     char m_[24];
@@ -1129,8 +1071,10 @@ struct CEventRecord24 {
     CEventRecord24(int a1);
     CEventRecord24Field3 m_0;
     CEventRecord24Field2 m_8;
-    CEventRecord24Field1 m_32;
-    CEventRecord24Field1 m_52;
+    CHBStringList m_32;
+    int m_48;
+    CHBStringList m_52;
+    int m_68;
     char m_pad72[8];
     CValueBase m_80;
     char m_pad84[8];
@@ -1146,14 +1090,6 @@ CEventRecord24::CEventRecord24(int a1)
     ctl08727a48(a1, this);
 }
 
-struct CEventRecord25Field1 {
-    CEventRecord25Field1();
-    char m_[16];
-};
-struct CEventRecord25Field2 {
-    CEventRecord25Field2();
-    char m_[36];
-};
 struct CEventRecord25Field3 {
     CEventRecord25Field3();
     char m_[16];
@@ -1180,15 +1116,16 @@ struct CEventRecord25 {
     CValueBase m_172;
     char m_pad176[4];
     CValueBase m_180;
-    CEventRecord25Field1 m_184;
+    CHBStringList m_184;
     char m_pad200[12];
-    CEventRecord25Field1 m_212;
-    CEventRecord25Field1 m_228;
+    CHBStringList m_212;
+    CHBStringList m_228;
     char m_pad244[8];
     CValueBase m_252;
     char m_pad256[8];
     CValueBase m_264;
-    CEventRecord25Field2 m_268;
+    CHBByteList m_268;
+    int m_284[5];
     CValueBase m_304;
 };
 
@@ -1196,14 +1133,6 @@ CEventRecord25::CEventRecord25()
 {
 }
 
-struct CEventRecord26Field1 {
-    CEventRecord26Field1();
-    char m_[16];
-};
-struct CEventRecord26Field2 {
-    CEventRecord26Field2();
-    char m_[36];
-};
 struct CEventRecord26Field3 {
     CEventRecord26Field3();
     char m_[16];
@@ -1231,15 +1160,16 @@ struct CEventRecord26 {
     CValueBase m_172;
     char m_pad176[4];
     CValueBase m_180;
-    CEventRecord26Field1 m_184;
+    CHBStringList m_184;
     char m_pad200[12];
-    CEventRecord26Field1 m_212;
-    CEventRecord26Field1 m_228;
+    CHBStringList m_212;
+    CHBStringList m_228;
     char m_pad244[8];
     CValueBase m_252;
     char m_pad256[8];
     CValueBase m_264;
-    CEventRecord26Field2 m_268;
+    CHBByteList m_268;
+    int m_284[5];
     CValueBase m_304;
 };
 
@@ -1248,10 +1178,6 @@ CEventRecord26::CEventRecord26(int a1)
     ctl0872db74(a1, this);
 }
 
-struct CEventRecord27Field1 {
-    CEventRecord27Field1();
-    char m_[4];
-};
 struct CEventRecord27Field2 {
     CEventRecord27Field2();
     char m_[16];
@@ -1269,17 +1195,13 @@ struct CEventRecord27 {
     CValueBase m_48;
     CEventRecord27Field2 m_52;
     CValueBase m_68;
-    CEventRecord27Field1 m_72;
+    CHBByteList m_72;
 };
 
 CEventRecord27::CEventRecord27()
 {
 }
 
-struct CEventRecord28Field1 {
-    CEventRecord28Field1();
-    char m_[24];
-};
 struct CEventRecord28Field2 {
     CEventRecord28Field2();
     char m_[20];
@@ -1298,7 +1220,8 @@ struct CEventRecord28 {
     CEventRecord28Field3 m_0;
     CEventRecord28Field4 m_68;
     CEventRecord28Field2 m_128;
-    CEventRecord28Field1 m_148;
+    CHBStringList m_148;
+    int m_164[2];
     CValueBase m_172;
     CValueBase m_176;
     char m_pad180[8];
@@ -1332,10 +1255,6 @@ CEventRecord29::CEventRecord29(int a1)
     ctl08d26bfc(a1, this);
 }
 
-struct CEventRecord30Field1 {
-    CEventRecord30Field1();
-    char m_[16];
-};
 struct CEventRecord30Field2 {
     CEventRecord30Field2();
     char m_[36];
@@ -1344,8 +1263,8 @@ struct CEventRecord30 {
     CEventRecord30();
     char m_pad0[24];
     CEventRecord30Field2 m_24;
-    CEventRecord30Field1 m_60;
-    CEventRecord30Field1 m_76;
+    CHBStringList m_60;
+    CHBStringList m_76;
     char m_pad92[4];
     CValueBase m_96;
     CValueBase m_100;
@@ -1362,10 +1281,6 @@ CEventRecord30::CEventRecord30()
 {
 }
 
-struct CEventRecord31Field1 {
-    CEventRecord31Field1();
-    char m_[16];
-};
 struct CEventRecord31Field2 {
     CEventRecord31Field2();
     char m_[36];
@@ -1375,8 +1290,8 @@ struct CEventRecord31 {
     CEventRecord31(int a1);
     char m_pad0[24];
     CEventRecord31Field2 m_24;
-    CEventRecord31Field1 m_60;
-    CEventRecord31Field1 m_76;
+    CHBStringList m_60;
+    CHBStringList m_76;
     char m_pad92[4];
     CValueBase m_96;
     CValueBase m_100;
@@ -1394,10 +1309,6 @@ CEventRecord31::CEventRecord31(int a1)
     ctl08dd13a0(a1, this);
 }
 
-struct CEventRecord32Field1 {
-    CEventRecord32Field1();
-    char m_[16];
-};
 struct CEventRecord32Field2 {
     CEventRecord32Field2();
     char m_[36];
@@ -1423,7 +1334,7 @@ struct CEventRecord32 {
     CValueBase m_104;
     char m_pad108[4];
     CValueBase m_112;
-    CEventRecord32Field1 m_116;
+    CHBStringList m_116;
     CValueBase m_132;
     char m_pad136[4];
     CValueBase m_140;
@@ -1438,10 +1349,6 @@ CEventRecord32::CEventRecord32()
 {
 }
 
-struct CEventRecord33Field1 {
-    CEventRecord33Field1();
-    char m_[16];
-};
 struct CEventRecord33Field2 {
     CEventRecord33Field2();
     char m_[36];
@@ -1468,7 +1375,7 @@ struct CEventRecord33 {
     CValueBase m_104;
     char m_pad108[4];
     CValueBase m_112;
-    CEventRecord33Field1 m_116;
+    CHBStringList m_116;
     CValueBase m_132;
     char m_pad136[4];
     CValueBase m_140;

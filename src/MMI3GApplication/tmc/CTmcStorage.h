@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CTmcSource {
 public:
@@ -122,11 +123,6 @@ public:
 };
 
 class CTmcIdList;
-
-class CHBStringList {
-public:
-    void append(const CHBString &text) __asm__("FUN_08064d54");
-};
 
 class CTmcKeyList {
 public:
