@@ -132,7 +132,9 @@ struct H264Decoder {
     unsigned char *unknown_2e8;
     struct BufferPool *buffers;
     FrameState *frame;
-    unsigned char unknown_2f4[87];
+    unsigned char current[44];
+    void *current_motion;
+    unsigned char unknown_324[39];
     unsigned char buf_id;
     unsigned char num_buffers;
     unsigned char unknown_34d[3];
@@ -230,7 +232,7 @@ struct H264Decoder {
     int frame_type;
     unsigned short mb_count;
     unsigned char unknown_59e[2];
-    unsigned char *unknown_5a0;
+    struct ConcealBuffers *conceal;
     unsigned char unknown_5a4[8];
     int *unknown_5ac;
     unsigned char unknown_5b0[8];

@@ -1450,6 +1450,7 @@
 808f0484 h264mp_read_bit
 808f0518 h264mp_skip_bits
 808f0580 h264mp_cabac_init_engine
+808f05e0 h264mp_copy_rows
 808f1100 h264mp_release_current_buffer
 808f12b0 fn_808f12b0
 808f1668 fn_808f1668
@@ -1522,8 +1523,14 @@
 808fd378 h264mp_init_ref_bufs
 808fd4f0 h264mp_delete_lt_node
 808fd7c0 h264mp_delete_st_node_or_make_lt
-808fe8c4 fn_808fe8c4
+808fe380 h264mp_layout_conceal_buffers
+808fe614 h264mp_conceal_records
+808fe64c fn_808fe64c
+808fe664 h264mp_conceal_picture
+808fe8c4 h264mp_init_conceal_buffers
+808ff148 fn_808ff148
 808ff438 h264mp_advance_mb
+808ff820 fn_808ff820
 808fff24 h264mp_copy_plane
 809001d0 h264mp_abort_decode
 80900200 h264mp_decode_gaps_in_frame_num
@@ -1545,6 +1552,7 @@
 80902d00 h264mp_byte_aligned
 80902d20 h264mp_step_output_rows
 80903120 fn_80903120
+809083dc fn_809083dc
 809086e0 h264mp_ipcm_mb
 80908c38 h264mp_copy_pcm_mb
 80908d20 h264mp_bufapi_num_alloc

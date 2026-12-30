@@ -35,7 +35,7 @@ typedef struct {
 
 void *memset(void *target, int value, unsigned size);
 void fn_808fa258(H264Decoder *decoder, int size, unsigned char field_shift);
-void fn_808fe8c4(void *buffer, H264Decoder *decoder);
+void h264mp_init_conceal_buffers(void *buffer, H264Decoder *decoder);
 
 int h264mp_init_state(H264Decoder *decoder)
 {
@@ -61,7 +61,7 @@ int h264mp_init_state(H264Decoder *decoder)
     REQUEST(2, decoder->dpb->default_list[0][0], 64 * sizeof(PictureBuffer));
     REQUEST(3, decoder->dpb->default_list[1][0], 64 * sizeof(PictureBuffer));
     REQUEST(4, decoder->unknown_36c, *num_ref_frames * *num_ref_frames * 96);
-    REQUEST(5, decoder->unknown_5a0, 76);
+    REQUEST(5, decoder->conceal, 76);
     REQUEST(6, decoder->unknown_364, 12288);
     ALLOCATE(REQUEST_BUFFERS, 7);
     memset(decoder->slice_map, -1, ((decoder->pic_width >> 4) + 2) * ((decoder->pic_height >> 4) + 2));
@@ -96,7 +96,7 @@ int h264mp_init_state(H264Decoder *decoder)
     half = columns >> 1;
     if (half * 3 * 8 * 80 + columns * 192u + decoder->luma_stride + decoder->chroma_stride * 3 + 992 > (unsigned)MAX_BATCH_BYTES)
         h264mp_error(1, decoder);
-    fn_808fe8c4(decoder->unknown_e0, decoder);
+    h264mp_init_conceal_buffers(decoder->unknown_e0, decoder);
 
     memory = ALIGNED(decoder->memory->batch, 16);
     decoder->top_y[0] = (unsigned *)memory;
