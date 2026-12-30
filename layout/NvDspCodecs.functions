@@ -860,7 +860,7 @@
 809084c8 200 src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_h264mp_average_chroma 4.32 -o2 -ml3 -mt
 80908c38 cc src/NvDspCodecs/h264mp/pcm_mb_mp.c .text 4.32 -o2 -ml3 -mt
 80908d20 8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_num_alloc 4.32 -o2 -ml3 -mt
-80908d28 e4 src/NvDspCodecs/h264mp/bufapi_mp.c .gap=_h264mp_bufapi_init 4.32 -o2 -ml3 -mt
+80908d28 e4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_init 4.32 -o2 -ml3 -mt
 80908e0c 4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_moved 4.32 -o2 -ml3 -mt
 80908e10 2c src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_free 4.32 -o2 -ml3 -mt
 80908e3c b8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_version 4.32 -o2 -ml3 -mt

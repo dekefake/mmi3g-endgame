@@ -1366,6 +1366,7 @@
 8081c328 var_8081c328
 8081c430 mcbsp_md_port
 8081c4f8 mcbsp_md_fxns
+8081c7b0 h264mp_bufapi_params
 8081c7b8 var_8081c7b8
 8081c7f8 var_8081c7f8
 8081c80c var_8081c80c
