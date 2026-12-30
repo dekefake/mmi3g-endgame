@@ -34,29 +34,33 @@ void fn_807d9a00(void *channel, unsigned short lines);
 
 void h264mp_renumber_pending(H264Decoder *decoder)
 {
-    PocBufferId *map = (PocBufferId *)decoder->poc_buf_id_map;
-    PocBufferId sorted[MAX_REF_BUFS];
-    int count = decoder->num_pending;
-    int i, j, lowest, index = -1;
+    int j;
+    int i = 0;
+    int lowest;
+    int index = -1;
+    PocMapEntry sorted[MAX_BUFFER_IDS];
+    int k;
+    PocMapEntry *map = decoder->poc_buf_id_map;
 
-    for (i = 0; i < MAX_REF_BUFS; i++)
-        sorted[i].buf_id = -1;
-    for (i = 0; i < count; i++) {
+    for (k = 0; k < MAX_BUFFER_IDS; k++)
+        sorted[k][0] = -1;
+    for (; i < decoder->num_pending; i++) {
         lowest = 0x7fffffff;
-        for (j = 0; j < MAX_PENDING; j++) {
-            if (map[j].buf_id != -1 && map[j].poc < lowest) {
-                lowest = map[j].poc;
+        for (j = 0; j < MAX_BUFFER_IDS; j++) {
+            if (map[j][0] != -1 && map[j][1] < lowest) {
+                lowest = map[j][1];
                 index = j;
-                sorted[i].buf_id = map[j].buf_id;
-                sorted[i].poc = lowest;
+                sorted[i][0] = map[j][0];
+                sorted[i][1] = lowest;
             }
         }
-        map[index].buf_id = -1;
-        map[index].poc = 0x7fffffff;
+        map[index][0] = -1;
+        map[index][1] = 0x7fffffff;
     }
-    for (i = 0; i < count; i++) {
-        map[i].buf_id = sorted[i].buf_id;
-        map[i].poc = 0x80000000 + i;
+    lowest = 0x80000000;
+    for (i = 0; i < decoder->num_pending; i++) {
+        map[i][0] = sorted[i][0];
+        map[i][1] = lowest++;
     }
     decoder->poc_offset = 0;
 }

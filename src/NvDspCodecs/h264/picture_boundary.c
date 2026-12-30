@@ -33,15 +33,13 @@ void H264(renumber_pending)(H264Decoder *decoder)
     int i = 0;
     int lowest;
     int index = -1;
-    int count;
     int sorted[MAX_REF_BUFS][3];
     int k;
     int (*map)[3] = decoder->poc_buf_id_map;
 
     for (k = 0; k < MAX_REF_BUFS; k++)
         sorted[k][0] = -1;
-    count = decoder->num_pending;
-    for (; i < count; i++) {
+    for (; i < decoder->num_pending; i++) {
         lowest = 0x7fffffff;
         for (j = 0; j < MAX_PENDING; j++) {
             if (map[j][0] != -1 && map[j][1] < lowest) {
@@ -55,7 +53,7 @@ void H264(renumber_pending)(H264Decoder *decoder)
         map[index][1] = 0x7fffffff;
     }
     lowest = 0x80000000;
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < decoder->num_pending; i++) {
         map[i][0] = sorted[i][0];
         map[i][1] = lowest++;
     }
