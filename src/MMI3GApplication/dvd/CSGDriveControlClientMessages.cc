@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 #pragma interface
 
-struct CHBMessage {
-    enum { Response = 0x200, RequestError, Attribute, AttributeError, RequestRejected, RequestCancelled };
-
-    char m_0[24];
-    int m_type;
-    unsigned m_id;
-    int m_sequence;
-};
+#include "CHBMessage.h"
 
 extern const char sourceFile[] __asm__("s_0951b5e4");
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");

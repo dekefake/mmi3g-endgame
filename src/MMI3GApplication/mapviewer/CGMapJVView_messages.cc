@@ -5,15 +5,7 @@
 #include "CGArrayReader.h"
 #include "CGMapLaneRecommendation.h"
 #include "CHBTrace.h"
-
-struct CHBMessage {
-    int m_0[7];
-    const unsigned &id() const
-    {
-        return m_id;
-    }
-    unsigned m_id;
-};
+#include "CHBMessage.h"
 
 struct CGDistanceToManeuver {
     CGDistanceToManeuver(const CGDistanceToManeuver &other);

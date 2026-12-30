@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-defer-pop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/nav */
 /* asmtree-syms: _ZN31CSGRouteTreeExtensionClientBaseC2EPv=0x08dd1fe4 _ZN31CSGRouteTreeExtensionClientBaseD2Ev=0x08dd2050 _ZN31CSGRouteTreeExtensionClientBaseD1Ev=0x08dd20d0 _ZN31CSGRouteTreeExtensionClientBaseD0Ev=0x08dd2150 _ZThn16_N31CSGRouteTreeExtensionClientBaseD1Ev=0x08dd20c4 _ZThn16_N31CSGRouteTreeExtensionClientBaseD0Ev=0x08dd2144 _ZThn16_N31CSGRouteTreeExtensionClientBase7notify1Ev=0x08dd241c _ZThn16_N31CSGRouteTreeExtensionClientBase7notify2Ev=0x08dd2438 _ZTV31CSGRouteTreeExtensionClientBase=0x09852100 _ZN18CHBClient_08dd320cC2Ev=0x08dd320c _ZN18CHBClient_08dd320cD2Ev=0x08dd3230 _ZN20CHBListener_093d4d2cC2Ev=0x08071044 _ZN20CHBListener_093d4d2cD2Ev=0x0807105c _ZdlPv=0x0807e414 */
 #include "CSGRouteTreeExtensionClientBase.h"
-
-struct CHBMessage {
-    char m_0[24];
-    int m_type;
-    unsigned m_id;
-    int m_sequence;
-};
+#include "CHBMessage.h"
 
 extern const char sourceFile[] __asm__("s_0985219c");
 

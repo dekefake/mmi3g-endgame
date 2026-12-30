@@ -2,14 +2,7 @@
 /* asmtree-syms:  */
 #pragma interface
 
-struct CHBMessage {
-    enum { Response = 0x200, RequestError, Attribute, AttributeError, RequestRejected, RequestCancelled };
-
-    char m_0[24];
-    int m_type;
-    unsigned m_id;
-    int m_sequence;
-};
+#include "CHBMessage.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 

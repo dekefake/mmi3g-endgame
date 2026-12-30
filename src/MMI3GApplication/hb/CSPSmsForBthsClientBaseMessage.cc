@@ -1,12 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CSPSmsForBthsClientBase.h"
-
-struct CHBMessage {
-    int m_0[6];
-    int m_id;
-    int m_code;
-    int m_32;
-};
+#include "CHBMessage.h"
 
 extern const char sourceFile[] __asm__("s_096eaa18");
 
@@ -16,9 +10,9 @@ void CSPSmsForBthsClientBase::onMessage(CHBMessage *msg)
         hbAssertFailed(172, sourceFile);
         return;
     }
-    int id = msg->m_id;
-    int code = msg->m_code;
-    int status = msg->m_32;
+    int id = msg->m_type;
+    int code = msg->m_id;
+    int status = msg->m_sequence;
     m_24 = status;
     int value;
     switch (id) {

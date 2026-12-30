@@ -5,14 +5,7 @@
 #include "CHBString.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
-
-struct CHBMessage {
-    int m_0[6];
-    unsigned m_result;
-    unsigned m_id;
-
-    const unsigned &id() const { return m_id; }
-};
+#include "CHBMessage.h"
 
 class CAudioManagementClient {
 public:
@@ -796,7 +789,7 @@ void CGTelAudioHandler::onTelephonyMessage(const CHBMessage &message)
         case 0x80000002: {
             int state = m_telephony->dialState();
             int result = m_telephony->dialResult();
-            if (message.m_result == 0x200) {
+            if (message.m_type == 0x200) {
                 if (state == DataValid) {
                     if (result)
                         updateAudio();

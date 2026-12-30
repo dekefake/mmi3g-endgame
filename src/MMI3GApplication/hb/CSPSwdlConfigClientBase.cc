@@ -1,19 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN23CSPSwdlConfigClientBaseC2EPv=0x08607ddc _ZN23CSPSwdlConfigClientBaseD2Ev=0x08607e48 _ZN23CSPSwdlConfigClientBaseD1Ev=0x08607ec8 _ZN23CSPSwdlConfigClientBaseD0Ev=0x08607f48 _ZThn16_N23CSPSwdlConfigClientBaseD1Ev=0x08607ebc _ZThn16_N23CSPSwdlConfigClientBaseD0Ev=0x08607f3c _ZThn16_N23CSPSwdlConfigClientBase7notify1Ev=0x086080d4 _ZThn16_N23CSPSwdlConfigClientBase7notify2Ev=0x086080f0 _ZTV23CSPSwdlConfigClientBase=0x095a4eb0 _ZN18CHBClient_08608d14C2Ev=0x08608d14 _ZN18CHBClient_08608d14D2Ev=0x08608d38 _ZN20CHBListener_093d4d2cC2Ev=0x08071044 _ZN20CHBListener_093d4d2cD2Ev=0x0807105c _ZdlPv=0x0807e414 */
 #include "CSPSwdlConfigClientBase.h"
-
-class CHBMessage {
-public:
-    unsigned type() const { return m_type; }
-    unsigned id() const { return m_id; }
-    int sequence() const { return m_sequence; }
-
-private:
-    int m_0[6];
-    unsigned m_type;
-    unsigned m_id;
-    int m_sequence;
-};
+#include "CHBMessage.h"
 
 extern const char sourceFile[] __asm__("s_095a4f0c");
 
