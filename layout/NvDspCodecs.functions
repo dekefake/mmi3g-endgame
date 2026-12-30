@@ -796,7 +796,7 @@
 808fc4ec 388 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt
 808fc874 320 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_delete_gap_frm_mmco 4.32 -o2 -ml3 -mt
 808fcb94 ac src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_update_default_index_list 4.32 -o2 -ml3 -mt
-808fcc40 208 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_reset_ref_bufs 4.32 -o2 -ml3 -mt
+808fcc40 208 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_reset_ref_bufs 4.32 -o2 -ml3 -mt
 808fce48 f8 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_release_pics_in_dpb 4.32 -o2 -ml3 -mt
 808fcf40 1b8 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_insert_st_node 4.32 -o2 -ml3 -mt
 808fd0f8 280 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_insert_lt_node 4.32 -o2 -ml3 -mt
