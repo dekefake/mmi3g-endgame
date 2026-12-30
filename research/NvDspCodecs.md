@@ -322,6 +322,15 @@ left of AAC. `aac_fft` (0x80945c80) is a relative of TI's
 `DSP_fft16x32`: the second loop agrees in 42 of 43 instructions with DSPLIB 3.4 (`DSP_fft16x32_sa.sa`, BSD-3-Clause), but the image's first loop does one butterfly per pass
 with `pack2` and `packh2`, TI's two. DSPLIB 1.04b of 2003 is no closer: its assembly has 1,088 bytes for 896, its linear assembly and C match with none of 385 and 72 option sets. The compiler scheduled the image's (`rotl x,0` and `mvd` as moves, collapsed prologs): the source is linear assembly or C with intrinsics.
 
+The AAC-LC decoder descends from 3GPP TS 26.411 (fixed-point aacPlus, Coding Technologies, v6.0.0 of 2005): 20 of its 127 tables are in the image, the bit buffer has the same
+fields, `IcsReset` compiles to `aac_ics_init` byte for byte. It may be read, not republished: nothing of its text goes into the repo. Share of the instruction sequence that
+agrees for open functions: `aac_read_stereo_mask` 93% (`CJointStereo_Read`), `aac_skip_bits` 77% (`WindBitBufferBidirectional`), `aac_noise_read` 74% (`CPns_Read`),
+`aac_noise_apply` 55% (`CPns_Apply`), `aac_apply_intensity` 36%. The Huffman decoder, `aac_fft`, the state and interface functions have no counterpart there. None of its SBR
+and PS tables is in the image, which has AAC-LC only.
+
+Nothing useful for open functions: Helix, FAAD2 2.0, PacketVideo, x264-dsp, JM 7.3 to 10.2 (but the slice group map's inverted type 5 direction is JM's bug up to 9.2),
+BlueZ's 2009 SBC filters. Not compared: libhevc, google/libsbc, TI's SPRA654 and SPRA884A.
+
 `src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
 
