@@ -7,6 +7,8 @@
 #include "CGMapRestriction.h"
 #include "CGZoomCtrl.h"
 #include "CHBMemoryStream.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CGMapRgsCtrl;
 class CGISZoomCtrl;
@@ -264,39 +266,6 @@ struct CGMapObjectSelection;
 
 void collectObjects(CGMapPosInfoCollector *collector, const CGMapObjectSelection &selected, const CGMapObjectSelection &nearby) __asm__("FUN_08120608");
 
-struct CHBTimerEvent {
-    int m_data[5];
-    int m_timerId;
-};
-
-class CHBTimer;
-
-int timerOwns(int id, const CHBTimer *timer) __asm__("FUN_080949b0");
-
-class CHBTimerListener;
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    int isRunning() const { return m_id != 0; }
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-    char m_data[12];
-    int m_id;
-};
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void processTimerEvent(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_data[3];
-};
-
 struct CGMapManeuverView {
     CGMapManeuverView(const int &type, const int &view);
     ~CGMapManeuverView();
@@ -348,7 +317,7 @@ class CGMapCommandQueue : public CHBTimerListener {
 public:
     CGMapCommandQueue(CGMapViewerApp *app, int timeout);
     virtual ~CGMapCommandQueue();
-    virtual void processTimerEvent(const CHBTimerEvent &event) __asm__("FUN_0811e420");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_0811e420");
 
     void run() __asm__("FUN_0811a7e4");
     void processEvent(int type, int instance, int id) __asm__("FUN_0811a8c4");
@@ -709,7 +678,7 @@ public:
     void requestSetModeEx(const int &mode) __asm__("FUN_081191d4");
     void requestRouteDescriptors(const CHBList<CGMapRouteDescriptor> &descriptors) __asm__("FUN_08118fa8");
     void updateRouteDescriptor(CGMapRouteDescriptor descriptor) __asm__("FUN_08118f28");
-    void processTimerEvent(const CHBTimerEvent &event) __asm__("FUN_0811d850");
+    void processEvent(const CHBTimerEvent &event) __asm__("FUN_0811d850");
     int isManeuverShown(const CGMapManeuverInfo &maneuver) __asm__("FUN_0810f8d0");
     void updateManeuverViews(int isHidden) __asm__("FUN_0811cdbc");
     int announceSelection(CHBMemoryStream &stream) __asm__("FUN_0811db88");

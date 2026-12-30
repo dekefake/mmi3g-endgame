@@ -2,14 +2,7 @@
 
 #include "CHBRequestProxy.h"
 #include "CHBString.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct CSGObjectAccessDeviceRequestData {
     char m_0[8];
@@ -22,10 +15,10 @@ struct CSGObjectAccessDeviceRequestData {
     int m_storage;
     int m_mode;
     int m_storageMode;
-    CHBPairList m_storages;
+    CHBStringList m_storages;
     int m_count;
     char m_72[4];
-    CHBPairList m_entries;
+    CHBStringList m_entries;
 };
 
 struct CSGObjectAccessDeviceRequestMessage : public CHBRequestMessage {
@@ -38,9 +31,9 @@ class CSGObjectAccessDeviceProxyRequests : public CHBRequestProxy {
 public:
     int request23(const void *owner, const int &entry, const int &field, const CHBString &text, const int &mode)
         __asm__("FUN_084c8afc");
-    int request2b(const void *owner, const int &storage, const int &count, const CHBPairList &entries)
+    int request2b(const void *owner, const int &storage, const int &count, const CHBStringList &entries)
         __asm__("FUN_084c9060");
-    int request33(const void *owner, const int &mode, const int &storageMode, const CHBPairList &storages)
+    int request33(const void *owner, const int &mode, const int &storageMode, const CHBStringList &storages)
         __asm__("FUN_084c90d8");
 
 private:
@@ -62,7 +55,7 @@ int CSGObjectAccessDeviceProxyRequests::request23(const void *owner, const int &
 }
 
 int CSGObjectAccessDeviceProxyRequests::request2b(const void *owner, const int &storage, const int &count,
-                                                  const CHBPairList &entries)
+                                                  const CHBStringList &entries)
 {
     attach(0x8000002b, ++m_sequence, owner);
     CSGObjectAccessDeviceRequestMessage *message = createMessage(43);
@@ -75,7 +68,7 @@ int CSGObjectAccessDeviceProxyRequests::request2b(const void *owner, const int &
 }
 
 int CSGObjectAccessDeviceProxyRequests::request33(const void *owner, const int &mode, const int &storageMode,
-                                                  const CHBPairList &storages)
+                                                  const CHBStringList &storages)
 {
     attach(0x80000033, ++m_sequence, owner);
     CSGObjectAccessDeviceRequestMessage *message = createMessage(51);

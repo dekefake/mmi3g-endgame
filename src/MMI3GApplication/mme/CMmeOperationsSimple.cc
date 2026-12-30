@@ -3,6 +3,7 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBTimer.h"
+#include "CHBTraceCommand.h"
 
 class CBrowseResponder;
 class CBrowseResponderCount;
@@ -16,8 +17,6 @@ class CGMmeGlobalOnOffFSMResult;
 class CGMmeGlobalOnOffFSMResult2;
 class CGMmeMostDev;
 class CGMmePlaybackIf;
-class CHBTraceArg;
-class CHBTraceCommand;
 class CMMEDSyncAutoplay;
 class CMMEDSyncAutoplayItem;
 class CMediaDeviceList;
@@ -43,15 +42,6 @@ class CSyncSourceConnect;
 class CSyncSourceEvent;
 class SArm;
 class SSkipFolderRef;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-};
-
-class CHBTraceArg {
-public:
-};
 
 class CGMediaDetectorDevCtrl {
 public:

@@ -5,6 +5,7 @@
 
 #include "CMostSubSystem.h"
 #include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class Ctemicphoneapi {
 public:
@@ -479,24 +480,6 @@ struct CTelephoneFblock {
     CMostProperty mpyReject;
     char m_a8bc[660];
     CPhoneVersionProperty version;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isRunning() const { return m_handle != 0; }
-
-private:
-    int m_0[3];
-    int m_handle;
-};
-
-struct CHBTimerEvent {
-    int m_0[5];
-    int m_id;
 };
 
 struct CPhoneCall {

@@ -3,13 +3,6 @@
 
 #include "CHBMemoryStream.h"
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &) __asm__("FUN_0807d6b4");
-
-    int m_pad[6];
-};
-
 class CSinkConnection {
 public:
     CSinkConnection();

@@ -55,12 +55,7 @@ public:
     virtual ~CPersistencyFileIOObserver();
 };
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(CHBByteBuffer &) __asm__("FUN_0807d6b4");
-};
-
-class CHBByteStream : public CHBByteBuffer {
+class CHBByteStream : public CHBMemoryStream {
 public:
 };
 

@@ -5,6 +5,7 @@
 
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTimer.h"
 
 class CInterfaceVersion {
 public:
@@ -34,19 +35,6 @@ struct CHBNotificationData {
 struct CHBNotificationEvent : public CHBEventHeader, public CHBNotificationData {};
 
 class CHBTimerListener;
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int ms, int once) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isRunning() const { return m_id != 0; }
-
-private:
-    int m_0[3];
-    int m_id;
-};
 
 int operator==(int id, const CHBTimer &timer) __asm__("FUN_080949b0");
 

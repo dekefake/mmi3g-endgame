@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN15CHBFormatStringC1EPKcz=0x0806dd60 _ZN15CHBFormatStringD1Ev=0x0806da00 _ZN18CHBClient_0871a370C2Ev=0x0871a370 _ZTV18CBTPersistenceData=0x0964ccec _ZN18CBTPersistenceDataC1Ev=0x0880ab18 _ZN19CSPHPersistenceDataC1Ev=0x0835cd10 _ZN19CSPHPersistenceDataD1Ev=0x0835cd58 */
 #include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
+#include "CHBTraceCommand.h"
 
 enum { TRACE_DEBUG = 0x40 };
 enum { EVENT_PERSISTENCE = 0x200 };
@@ -19,14 +20,6 @@ enum {
     KEY_HFP_ALLOWED = 0x2063d,
     KEY_BT_ALLOWED = 0x2063f,
     KEY_DATASET_TEL_SETTINGS = 0x140023
-};
-
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-    void setResult(const CHBTraceArg &arg, const CHBString &value) __asm__("FUN_0807c2c4");
 };
 
 extern const CHBTraceInfo tracePersistentData __asm__("d_09cfbf78");

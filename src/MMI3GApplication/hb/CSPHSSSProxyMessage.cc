@@ -2,14 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 #include "CHBString.h"
 #include "CInterfaceVersion.h"
-
-class CHBBuffer {
-public:
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct SSSReplyMap {
     char m_0[28];
@@ -22,7 +15,7 @@ class SSSMessage {
 public:
     CInterfaceVersion interfaceVersion() const __asm__("FUN_0806e928");
     const int &v56() const { return m_56; }
-    const CHBBuffer &v60() const { return m_60; }
+    const CHBStringList &v60() const { return m_60; }
     const CHBString &v76() const { return m_76; }
     const int &v80() const { return m_80; }
 
@@ -32,7 +25,7 @@ public:
     int m_40;
     char m_44[12];
     int m_56;
-    CHBBuffer m_60;
+    CHBStringList m_60;
     CHBString m_76;
     int m_80;
 };
@@ -49,7 +42,7 @@ private:
     CInterfaceVersion m_36;
     char m_44[56];
     int m_100;
-    CHBBuffer m_104;
+    CHBStringList m_104;
     char m_120[16];
     CHBString m_136;
     int m_140;

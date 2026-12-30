@@ -1,12 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x094fe598 .LC1=0x09502910 */
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
 class CGMmeDvdStub;
 class CGMmeIf;
 class CGMmeIfData;
-class CHBTraceArg;
-class CHBTraceCommand;
 class CPMMEMediaRecorderPresCtrl;
 class CPlaylistEntryList;
 class CUsbSdcDevice;
@@ -64,15 +63,6 @@ public:
 
     int m_4[81];
     int m_328;
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
-};
-
-class CHBTraceArg {
-public:
 };
 
 class CPMMEMediaRecorderPresCtrl {

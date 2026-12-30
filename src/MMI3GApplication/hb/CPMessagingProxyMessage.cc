@@ -3,18 +3,11 @@
 
 #include "CInterfaceVersion.h"
 #include "CHBString.h"
+#include "CHBStringList.h"
 
 class CIntList {
 public:
     CIntList &operator=(const CIntList &other) __asm__("FUN_08086194");
-
-private:
-    int m_0[4];
-};
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
 
 private:
     int m_0[4];
@@ -62,12 +55,12 @@ struct MessagingAttributes {
     const CHBString &v172() const { return m_172; }
     const int &v176() const { return m_176; }
     const CHBString &v180() const { return m_180; }
-    const CHBPairList &v184() const { return m_184; }
+    const CHBStringList &v184() const { return m_184; }
     const int &v200() const { return m_200; }
     const int &v204() const { return m_204; }
     const char &v208() const { return m_208; }
-    const CHBPairList &v212() const { return m_212; }
-    const CHBPairList &v228() const { return m_228; }
+    const CHBStringList &v212() const { return m_212; }
+    const CHBStringList &v228() const { return m_228; }
     const int &v244() const { return m_244; }
     const int &v248() const { return m_248; }
     const CHBString &v252() const { return m_252; }
@@ -104,12 +97,12 @@ struct MessagingAttributes {
     CHBString m_172;
     int m_176;
     CHBString m_180;
-    CHBPairList m_184;
+    CHBStringList m_184;
     int m_200;
     int m_204;
     char m_208;
-    CHBPairList m_212;
-    CHBPairList m_228;
+    CHBStringList m_212;
+    CHBStringList m_228;
     int m_244;
     int m_248;
     CHBString m_252;
@@ -150,12 +143,12 @@ public:
     const CHBString &v228() const { return m_56.m_172; }
     const int &v232() const { return m_56.m_176; }
     const CHBString &v236() const { return m_56.m_180; }
-    const CHBPairList &v240() const { return m_56.m_184; }
+    const CHBStringList &v240() const { return m_56.m_184; }
     const int &v256() const { return m_56.m_200; }
     const int &v260() const { return m_56.m_204; }
     const char &v264() const { return m_56.m_208; }
-    const CHBPairList &v268() const { return m_56.m_212; }
-    const CHBPairList &v284() const { return m_56.m_228; }
+    const CHBStringList &v268() const { return m_56.m_212; }
+    const CHBStringList &v284() const { return m_56.m_228; }
     const int &v300() const { return m_56.m_244; }
     const int &v304() const { return m_56.m_248; }
     const CHBString &v308() const { return m_56.m_252; }
@@ -213,12 +206,12 @@ private:
     CHBString m_436;
     int m_440;
     CHBString m_444;
-    CHBPairList m_448;
+    CHBStringList m_448;
     int m_464;
     int m_468;
     char m_472;
-    CHBPairList m_476;
-    CHBPairList m_492;
+    CHBStringList m_476;
+    CHBStringList m_492;
     int m_508;
     int m_512;
     CHBString m_516;

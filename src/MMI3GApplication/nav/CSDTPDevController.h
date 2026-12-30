@@ -5,6 +5,7 @@
 
 #include "CNavDeviceCtrl.h"
 #include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CMoipDaemonStub {
 public:
@@ -41,25 +42,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer;
-
-struct CHBTimerEvent {
-    int m_0[5];
-    CHBTimer *m_timer;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    int operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-    void start(int milliseconds, int repeats) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
 };
 
 class CSDTPLogger {

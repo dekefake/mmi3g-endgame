@@ -6,6 +6,7 @@
 #include "CHBTrace.h"
 #include "CHBTimerListener.h"
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 void *operator new(unsigned size) throw();
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
@@ -180,15 +181,6 @@ public:
     int isEmpty() const __asm__("FUN_088c7df2");
 
     int m_bits;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int milliseconds, int once) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int m_0[4];
 };
 
 class CSPHDiagHMIAttribsImpl {

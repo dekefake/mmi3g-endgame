@@ -3,6 +3,7 @@
 #include "CHBTrace.h"
 #include "CBTDeviceAddress.h"
 #include "CHBStringList.h"
+#include "CHBTraceCommand.h"
 
 struct CBTLinkPolicy {
     CBTLinkPolicy();
@@ -29,13 +30,6 @@ public:
     int find(const int &role) const __asm__("FUN_08f8a1cc");
     int insert(const int &role, CSGBluetooth *const &proxy) __asm__("FUN_08f8a484");
     CSGBluetooth *const &valueAt(int i) const __asm__("FUN_08f89f8c");
-};
-
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, int &value) __asm__("FUN_0807c07c");
 };
 
 extern CTestProxyMap testProxies __asm__("d_09d77170");

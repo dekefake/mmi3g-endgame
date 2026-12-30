@@ -7,6 +7,7 @@
 #include "CHBString.h"
 #include "../gcf/CGScpApi.h"
 #include "CHBObject.h"
+#include "CHBTimer.h"
 
 typedef __SIZE_TYPE__ size_t;
 void *operator new(size_t size) throw();
@@ -38,19 +39,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isRunning() const { return m_handle != 0; }
-
-private:
-    int m_0[3];
-    int m_handle;
 };
 
 class CMostSession {

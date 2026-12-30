@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 #include "CHBProxy.h"
+#include "CHBMemoryStream.h"
 
 class CTMCFilterSettings {
 public:
@@ -18,19 +19,11 @@ private:
     int m_0[15];
 };
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
-};
-
 struct CSNCTMCTunerValues {
     int m_0;
     CTMCFilterSettings m_4;
     CTMCSourceSettings m_44;
-    CHBByteBuffer m_104;
+    CHBMemoryStream m_104;
     int m_128;
     unsigned short m_132;
 };
@@ -51,7 +44,7 @@ private:
     int m_100;
     CTMCFilterSettings m_104;
     CTMCSourceSettings m_144;
-    CHBByteBuffer m_204;
+    CHBMemoryStream m_204;
     int m_228;
     unsigned short m_232;
 };

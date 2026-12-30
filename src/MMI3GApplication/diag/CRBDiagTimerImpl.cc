@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: printf=0x08048fc4 _ZdlPv=0x0807e414 _ZN12CRBDiagTimer4ImplD1Ev=0x093ad154 _ZN12CRBDiagTimer4ImplD0Ev=0x093ad0d8 _ZN12CRBDiagTimer4Impl12timerExpiredEv=0x093acef4 _ZThn36_N12CRBDiagTimer4ImplD1Ev=0x093ad148 _ZThn36_N12CRBDiagTimer4ImplD0Ev=0x093ad0cc _ZThn36_N12CRBDiagTimer4Impl12timerExpiredEv=0x093acee8 _ZTVN12CRBDiagTimer4ImplE=0x09a252f0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN19CASWDLTimerListenerD2Ev=0x080857fc _ZN19CRBDiagAsyncSectionD2Ev=0x093ac884 */
+/* asmtree-syms: printf=0x08048fc4 _ZdlPv=0x0807e414 _ZN12CRBDiagTimer4ImplD1Ev=0x093ad154 _ZN12CRBDiagTimer4ImplD0Ev=0x093ad0d8 _ZN12CRBDiagTimer4Impl12timerExpiredEv=0x093acef4 _ZThn36_N12CRBDiagTimer4ImplD1Ev=0x093ad148 _ZThn36_N12CRBDiagTimer4ImplD0Ev=0x093ad0cc _ZThn36_N12CRBDiagTimer4Impl12timerExpiredEv=0x093acee8 _ZTVN12CRBDiagTimer4ImplE=0x09a252f0 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN16CHBTimerListenerD2Ev=0x080857fc _ZN19CRBDiagAsyncSectionD2Ev=0x093ac884 */
 #include "CRBDiagTimer.h"
 #include "diagLog.h"
 

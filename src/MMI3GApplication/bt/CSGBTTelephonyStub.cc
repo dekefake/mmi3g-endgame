@@ -1,25 +1,20 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN21CSGBTTelephonyMessagenwEj=0x0807e738 _ZN21CSGBTTelephonyMessageC1ERK10CHBProcessij=0x0846b35c */
 #include "CHBStubBase.h"
-
-struct CBTTelephonyAttribute2 {
-    bool operator==(const CBTTelephonyAttribute2 &other) const __asm__("FUN_081d7d04");
-    CBTTelephonyAttribute2 &operator=(const CBTTelephonyAttribute2 &v) __asm__("FUN_080b1208");
-    char m_0[16];
-};
+#include "CHBStringList.h"
 
 class CSGBTTelephonyPayload {
 public:
     void setAttribute0(const int &value) { m_attribute0 = value; }
     void setAttribute1(const int &value) { m_attribute1 = value; }
     void setAttribute3(const int &value) { m_attribute3 = value; }
-    void setAttribute2(const CBTTelephonyAttribute2 &value) { m_attribute2 = value; }
+    void setAttribute2(const CHBStringList &value) { m_attribute2 = value; }
 
 private:
     int m_attribute0;
     int m_attribute1;
     int m_attribute3;
-    CBTTelephonyAttribute2 m_attribute2;
+    CHBStringList m_attribute2;
 };
 
 class CSGBTTelephonyMessage : public CHBStubMessage {
@@ -36,14 +31,14 @@ class CSGBTTelephonyStub : public CHBStubBase {
 public:
     CSGBTTelephonyStub();
     void sendError(unsigned id) __asm__("FUN_0846abd4");
-    void setAttribute2(const CBTTelephonyAttribute2 &value) __asm__("FUN_0846adf8");
+    void setAttribute2(const CHBStringList &value) __asm__("FUN_0846adf8");
     void setAttribute3(int value) __asm__("FUN_0846ae54");
     void notifyAttribute(unsigned id) __asm__("FUN_0846aca4");
 
     const int &attribute0() const { return m_attribute0; }
     const int &attribute1() const { return m_attribute1; }
     const int &attribute3() const { return m_attribute3; }
-    const CBTTelephonyAttribute2 &attribute2() const { return m_attribute2; }
+    const CHBStringList &attribute2() const { return m_attribute2; }
 
 private:
     CSGBTTelephonyMessage *createAttributeMessage(const CHBStubClient &client) __asm__("FUN_0846aab8");
@@ -51,7 +46,7 @@ private:
     int m_attribute0;
     int m_attribute1;
     int m_attribute3;
-    CBTTelephonyAttribute2 m_attribute2;
+    CHBStringList m_attribute2;
     int m_attributeState[4];
 };
 
@@ -126,7 +121,7 @@ void CSGBTTelephonyStub::notifyAttribute(unsigned id)
     }
 }
 
-void CSGBTTelephonyStub::setAttribute2(const CBTTelephonyAttribute2 &value)
+void CSGBTTelephonyStub::setAttribute2(const CHBStringList &value)
 {
     if (m_attributeState[3] != 2 || !(m_attribute2 == value)) {
         m_attribute2 = value;

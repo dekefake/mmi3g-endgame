@@ -5,6 +5,7 @@
 #include "CHBTrace.h"
 #include "CTelList.h"
 #include "CPhonebookStorage.h"
+#include "CHBTimer.h"
 
 class CHBTimerListener {
 public:
@@ -14,19 +15,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int delay, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isRunning() const { return m_running != 0; }
-
-private:
-    int m_0[3];
-    int m_running;
 };
 
 enum TelCallState {

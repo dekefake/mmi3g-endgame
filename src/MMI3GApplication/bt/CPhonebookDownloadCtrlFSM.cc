@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf -Isrc/MMI3GApplication/bt */
-/* asmtree-syms: _ZN25CPhonebookDownloadCtrlFSMC1EP32CPhonebookDownloadCtrlFSMContext=0x0921d92c _ZN15CHBEventHandlerC2Ev=0x0808581c _ZN33CPhonebookDownloadCtrlFSMTriggersC2Ev=0x0921d7a4 _ZN8CHBTimerC1EP15CHBEventHandler=0x08094968 _ZN12CSimIdentityC1Ev=0x084be93c _ZN15CConnectionInfoC1Ev=0x09221914 _ZTV25CPhonebookDownloadCtrlFSM=0x099e4f74 */
+/* asmtree-syms: _ZN25CPhonebookDownloadCtrlFSMC1EP32CPhonebookDownloadCtrlFSMContext=0x0921d92c _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN33CPhonebookDownloadCtrlFSMTriggersC2Ev=0x0921d7a4 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN12CSimIdentityC1Ev=0x084be93c _ZN15CConnectionInfoC1Ev=0x09221914 _ZTV25CPhonebookDownloadCtrlFSM=0x099e4f74 */
 #include "CPhonebookDownloadCtrlFSM.h"
 
 CPhonebookDownloadCtrlFSM::CPhonebookDownloadCtrlFSM(CPhonebookDownloadCtrlFSMContext *context)

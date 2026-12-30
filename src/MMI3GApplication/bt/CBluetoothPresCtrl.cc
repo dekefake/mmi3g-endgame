@@ -283,7 +283,7 @@ void CBluetoothPresCtrl::onActivationStateUpdate(const int &state, const int &te
     CHBTrace trace(&traceOnActivationStateUpdate);
     if (telState == TEL_STATE_ACTIVE) {
         trace.info(msgActivationState, enumName(activationStateNames, state));
-        if (state != ACTIVATION_STATE_ACTIVATED && m_reconnectTimer.isActive()) {
+        if (state != ACTIVATION_STATE_ACTIVATED && m_reconnectTimer.isRunning()) {
             m_reconnectTimer.stop();
             handleReconnectIndicator(m_reconnect.indicator(), 0);
         }
@@ -305,7 +305,7 @@ void CBluetoothPresCtrl::handleReconnectIndicator(int indicator, int isTelConnec
     trace.info(msgHandleReconnectIndicator, indicator, isTelConnected ? strTrue : strFalse);
     register int update asm("r12");
     update = false;
-    if (m_reconnectTimer.isActive()) {
+    if (m_reconnectTimer.isRunning()) {
         int telState = m_telephonyBroker->telState;
         CTelActivationState state(m_telephonyBroker->activationState);
         trace.info(msgTelActivationState, enumName(activationStateNames, state.value));
@@ -2001,17 +2001,17 @@ void CBluetoothPresCtrl::logAllVars()
     trace.info(msgLogActiveServices, mActiveServices);
     trace.info(msgLogActiveCalls, mbActiveCalls ? strTrue : strFalse);
     trace.info(msgLogAccessibleMode, enumName(dsiAccessibleModeNames, m_accessibleMode));
-    trace.info(msgLogTimerAutoDiscoverable, m_timerAccessibleMode.isActive() ? strRunning : strIdle);
+    trace.info(msgLogTimerAutoDiscoverable, m_timerAccessibleMode.isRunning() ? strRunning : strIdle);
     trace.info(msgLogPasskey, mPasskeyResponse.btPasskey.c_str());
     trace.info(msgLogPasskeyAddress, mPasskeyResponse.btDeviceAddress.c_str());
     trace.info(msgLogAuthenticationResponse,
                enumName(authenticationResponseNames, mPasskeyResponse.btAuthenticationResponse));
-    trace.info(msgLogTimerPasskeyResponse, m_timerPasskeyResponse.isActive() ? strRunning : strIdle);
+    trace.info(msgLogTimerPasskeyResponse, m_timerPasskeyResponse.isRunning() ? strRunning : strIdle);
     trace.info(msgLogServiceUpgradeTaskID, mServiceUpgradeTaskID);
     trace.info(msgLogSelfConnectionStep, m_selfConnectionStep);
     trace.info(msgLogSelfConnectionAddress, m_selfConnectionAddress.c_str());
-    trace.info(msgLogTimerSelfConnection, m_timerSelfConnection.isActive() ? strRunning : strIdle);
-    trace.info(msgLogReconnect, m_reconnect.indicator(), m_reconnectTimer.isActive() ? strTrue : strFalse);
+    trace.info(msgLogTimerSelfConnection, m_timerSelfConnection.isRunning() ? strRunning : strIdle);
+    trace.info(msgLogReconnect, m_reconnect.indicator(), m_reconnectTimer.isRunning() ? strTrue : strFalse);
 }
 
 template <> CHBList<CBTTask *>::~CHBList();
@@ -4116,7 +4116,7 @@ void CBluetoothPresCtrl::SGBluetoothProcessEvent(const CSGEvent &event)
                 notifyAccessibleMode(3, 0, 0);
                 break;
             case DSI_AM_GENERAL_ACCESSIBLE:
-                if (m_timerAccessibleMode.isActive()) {
+                if (m_timerAccessibleMode.isRunning()) {
                     trace.info(msgSGAMAutoDiscoverable);
                     setAccessibleMode(AM_AUTO_DISCOVERABLE_FULL_ACCESSIBLE);
                 } else {
@@ -4128,7 +4128,7 @@ void CBluetoothPresCtrl::SGBluetoothProcessEvent(const CSGEvent &event)
             case DSI_AM_CONNECTABLE_ONLY:
                 trace.info(msgSGAMConnectableOnly);
                 setAccessibleMode(AM_CONNECTABLE_ONLY);
-                if (!m_timerAccessibleMode.isActive())
+                if (!m_timerAccessibleMode.isRunning())
                     notifyAccessibleMode(3, 0, 0);
                 break;
             default:
@@ -4178,7 +4178,7 @@ void CBluetoothPresCtrl::SGBluetoothProcessEvent(const CSGEvent &event)
                 m_reconnect.setTrustedDevices(mPairedDevices);
                 if (m_tasks.currentTaskType() == TASK_INQUIRY)
                     setDiscoveredElements();
-                int restart = m_timerPasskeyResponse.isActive() && m_selfConnectionAddress.isEmpty()
+                int restart = m_timerPasskeyResponse.isRunning() && m_selfConnectionAddress.isEmpty()
                               && result.device.getAddress() == m_pairing.address
                               && isConnected_2(m_pairing.address, CONNECTED_SERVICES);
                 if (restart) {

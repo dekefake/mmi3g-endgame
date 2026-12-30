@@ -2,12 +2,7 @@
 /* asmtree-syms: _ZN10CPart3d6d0C1ERKS_=0x0813d6d0 _ZN9CNavRouteC1ERKS_=0x0833ee94 _ZN17CNavIntersectionsC1ERKS_=0x08100a54 _ZN12SNavElement2C1ERKS_=0x0813d71c _ZN9CHBStringC1ERKS_=0x08078b38 _ZN16CGNavMetaDataMapC1ERKS_=0x08158914 _ZN13CNavSegmentIdC1ERKS_=0x083397d6 _ZN19SNavRouteMemoryCopyC1ERKS_=0x0817db40 */
 
 #include "CHBString.h"
-
-struct CHBByteBuffer {
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-    int m_data;
-};
+#include "CHBMemoryStream.h"
 
 struct CPart3d6d0 {
     CPart3d6d0(const CPart3d6d0 &other);
@@ -97,7 +92,7 @@ struct SNavBufferValue {
     int m_4;
     int m_8;
     long long m_12;
-    CHBByteBuffer m_20;
+    CHBMemoryStream m_20;
 };
 
 struct SNavElement2 {
@@ -165,7 +160,7 @@ struct SNavBufferValue2 {
     int m_4;
     int m_8;
     long long m_12;
-    CHBByteBuffer m_20;
+    CHBMemoryStream m_20;
 };
 
 struct CNavWayGuidance {

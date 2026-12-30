@@ -3,14 +3,7 @@
 
 #include "CHBProxy.h"
 #include "CHBString.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class CCallList {
 public:
@@ -91,7 +84,7 @@ public:
     const int &value644() const { return m_value644; }
     const int &value648() const { return m_value648; }
     const int &value652() const { return m_value652; }
-    const CHBPairList &pairs656() const { return m_pairs656; }
+    const CHBStringList &pairs656() const { return m_pairs656; }
     const int &callResult() const { return m_callResult; }
     const int &callReason() const { return m_callReason; }
     const int &value680() const { return m_value680; }
@@ -140,7 +133,7 @@ private:
     int m_value644;
     int m_value648;
     int m_value652;
-    CHBPairList m_pairs656;
+    CHBStringList m_pairs656;
     int m_callResult;
     int m_callReason;
     int m_value680;
@@ -203,7 +196,7 @@ private:
     int m_value644;
     int m_value648;
     int m_value652;
-    CHBPairList m_pairs656;
+    CHBStringList m_pairs656;
     int m_callResult;
     int m_callReason;
     int m_value680;

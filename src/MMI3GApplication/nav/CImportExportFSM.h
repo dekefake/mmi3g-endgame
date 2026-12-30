@@ -4,22 +4,7 @@
 #pragma interface
 #include "ImportExportAh.h"
 #include "CHBTimerListener.h"
-
-class CHBTimerEvent {
-public:
-    int m_data[5];
-    int m_timerId;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-
-private:
-    int m_data[4];
-};
-
-int operator==(int timerId, const CHBTimer &timer) __asm__("FUN_080949b0");
+#include "CHBTimer.h"
 
 class CImportExportFSMEvent;
 

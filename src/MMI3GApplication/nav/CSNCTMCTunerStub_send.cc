@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBStubBase.h"
+#include "CHBMemoryStream.h"
 
 class CTMCFilterSettings {
 public:
@@ -18,19 +19,11 @@ private:
     int m_0[15];
 };
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
-};
-
 struct CSNCTMCTunerAttributes {
     int m_state;
     CTMCFilterSettings m_filter;
     CTMCSourceSettings m_source;
-    CHBByteBuffer m_data;
+    CHBMemoryStream m_data;
     int m_settings;
     unsigned short m_status;
 };
@@ -56,7 +49,7 @@ private:
     const int &state() const { return m_attributes.m_state; }
     const CTMCFilterSettings &filter() const { return m_attributes.m_filter; }
     const CTMCSourceSettings &source() const { return m_attributes.m_source; }
-    const CHBByteBuffer &data() const { return m_attributes.m_data; }
+    const CHBMemoryStream &data() const { return m_attributes.m_data; }
     const int &settings() const { return m_attributes.m_settings; }
     const unsigned short &status() const { return m_attributes.m_status; }
 

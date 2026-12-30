@@ -4,37 +4,8 @@
 #pragma interface
 
 #include "CGMapStatistics.h"
-
-class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer(const CHBTimerEvent &event) = 0;
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
-
-private:
-    int m_0[4];
-};
-
-class CHBTimerEvent {
-public:
-    const CHBTimer &timer() const { return *m_timer; }
-
-private:
-    int m_0[5];
-    const CHBTimer *m_timer;
-};
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CGMapView;
 
@@ -47,7 +18,7 @@ class CGMapViewTestWrapper : public CHBTimerListener {
 public:
     CGMapViewTestWrapper(CGMapView *view);
     virtual ~CGMapViewTestWrapper();
-    virtual void onTimer(const CHBTimerEvent &event) __asm__("FUN_08d4d800");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_08d4d800");
     int doNextStep() __asm__("FUN_08d4f5a4");
     void testRouteGuide() __asm__("FUN_08d4e494");
     void testZoom() __asm__("FUN_08d4ea0c");

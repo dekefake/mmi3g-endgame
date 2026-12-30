@@ -1,15 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBStubBase.h"
-
-struct CHBBuffer {
-    CHBBuffer &operator=(const CHBBuffer &other) __asm__("FUN_080b1208");
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct SSSStubAttributes {
     int m_0;
-    CHBBuffer m_4;
+    CHBStringList m_4;
 };
 
 struct SSSStubMsg {
@@ -27,7 +23,7 @@ private:
     SSSStubMsg *createMessage(CHBStubClient &client) __asm__("FUN_091afa18");
     void send(int client, SSSStubMsg *msg) __asm__("FUN_0806ed8c");
     const int &v0() const { return m_108.m_0; }
-    const CHBBuffer &v4() const { return m_108.m_4; }
+    const CHBStringList &v4() const { return m_108.m_4; }
 
     char m_0[16];
     CHBStubClientList m_16;

@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CMediaQuery.h"
+#include "CHBTimer.h"
 
 struct SMedium {
     SMedium();
@@ -398,15 +399,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-
-private:
-    int m_0[4];
 };
 
 class CPMediaListCtrl : public CPMediaListModel,

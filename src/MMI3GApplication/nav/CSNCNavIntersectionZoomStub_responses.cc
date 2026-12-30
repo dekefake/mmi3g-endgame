@@ -2,17 +2,10 @@
 /* asmtree-syms: __movstrSI12_i4=0x0804d180 _ZN27SNavIntersectionZoomMessagenwEj=0x0807e738 _ZN27SNavIntersectionZoomMessageC1ERKijj=0x081dc91c */
 #include "CHBString.h"
 #include "CSNCNavStubMessage.h"
+#include "CHBMemoryStream.h"
 
 struct CProxyHandle {
     int m_0[3];
-};
-
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
 };
 
 class CSNCNavIntersectionZoomData {
@@ -23,7 +16,7 @@ public:
     int m_60;
     int m_64;
     int m_68;
-    CHBByteBuffer m_72;
+    CHBMemoryStream m_72;
 };
 
 struct SNavIntersectionZoomMessage {
@@ -38,12 +31,12 @@ struct SNavIntersectionZoomMessage {
 
 class CSNCNavIntersectionZoomStub : public CSNCNavStubBase {
 public:
-    void respondPicture(const CProxyHandle &client, const unsigned short &view, const CHBByteBuffer &buffer) __asm__("FUN_08e569cc");
-    void respondDescription(const CProxyHandle &client, const unsigned short &view, const CHBByteBuffer &buffer) __asm__("FUN_08e56a8c");
+    void respondPicture(const CProxyHandle &client, const unsigned short &view, const CHBMemoryStream &buffer) __asm__("FUN_08e569cc");
+    void respondDescription(const CProxyHandle &client, const unsigned short &view, const CHBMemoryStream &buffer) __asm__("FUN_08e56a8c");
     void respondView(const CProxyHandle &client, const unsigned short &view, const int &width, const int &height, const int &result) __asm__("FUN_08e56b4c");
 };
 
-void CSNCNavIntersectionZoomStub::respondPicture(const CProxyHandle &client, const unsigned short &view, const CHBByteBuffer &buffer)
+void CSNCNavIntersectionZoomStub::respondPicture(const CProxyHandle &client, const unsigned short &view, const CHBMemoryStream &buffer)
 {
     int target = findClient(0x80000002);
     if (target >= 0) {
@@ -57,7 +50,7 @@ void CSNCNavIntersectionZoomStub::respondPicture(const CProxyHandle &client, con
     }
 }
 
-void CSNCNavIntersectionZoomStub::respondDescription(const CProxyHandle &client, const unsigned short &view, const CHBByteBuffer &buffer)
+void CSNCNavIntersectionZoomStub::respondDescription(const CProxyHandle &client, const unsigned short &view, const CHBMemoryStream &buffer)
 {
     int target = findClient(0x80000001);
     if (target >= 0) {

@@ -3,6 +3,7 @@
 
 #include "CJobTable.h"
 #include "CRPMEvent.h"
+#include "CHBTimer.h"
 
 #pragma interface
 
@@ -210,16 +211,6 @@ public:
 private:
     CRPMTimerManager *m_manager;
     int m_id;
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
 };
 
 struct SRPMTimerEntry {

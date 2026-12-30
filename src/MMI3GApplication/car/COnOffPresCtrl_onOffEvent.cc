@@ -47,7 +47,7 @@ void processOnOffEvent(COnOffPresCtrl *self, const SOnOffEvent *e)
                     }
                     self->fsm.setBreakdown(1);
                 } else {
-                    if (systemState == SystemStateStartup && self->startupTimer.isActive()) {
+                    if (systemState == SystemStateStartup && self->startupTimer.isRunning()) {
                         trace.info(sStopStartupTimer);
                         self->startupTimer.stop();
                         startupTimerExpired();

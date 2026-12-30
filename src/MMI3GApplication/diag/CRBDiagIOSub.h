@@ -95,7 +95,7 @@ public:
         NoFunction = 0xffff
     };
 
-    class Impl : public CDiagClient, public CRBDiagAsyncSection, public CASWDLTimerListener {
+    class Impl : public CDiagClient, public CRBDiagAsyncSection, public CHBTimerListener {
     public:
         enum { AnyIndex = -99, Open = -1, SameType = -2 };
 

@@ -3,15 +3,9 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBWorkerThread.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
-
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-};
 
 class CDisplayManagementDevCtrlData {
 public:

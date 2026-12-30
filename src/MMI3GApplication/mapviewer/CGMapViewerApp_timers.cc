@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/mapviewer */
-/* asmtree-syms: _ZN7CHBListI15CGMapObjectInfoE6appendERKS0_=0x0811db6c _ZN7CHBListI15CGMapObjectInfoED1Ev=0x08112394 _ZN7CHBListI15CGMapObjectInfoEC1Ev=0x08112374 _ZN15CGMapObjectInfoC1ERK19CNavLocationDetails=0x08d677ec _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN19CNavLocationDetailsC1Ev=0x08345418 _ZN18CGMapPickedObjectsC1Ev=0x08d67d90 _ZN16CGMapGeoPositionC1ERK13CGMapPosition=0x08d6654c _ZN17CGMapManeuverInfoD1Ev=0x0833fb48 _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZN7CHBListIP22CGMapViewConfigurationEixEi=0x0805f3e4 _ZN18CGMapPickedObjectsD1Ev=0x08111804 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CNavLocationC1Ev=0x08343ed8 _ZN15CNavGeoPositionD1Ev=0x0834043a _ZN13CGNavDistanceD1Ev=0x0834557e _ZN11CGMap2DCtrl16showObjectStatesERK7CHBListI15CGMapObjectFlagE=0x081245a0 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CGISZoomCtrl13applySettingsEi=0x08125e58 _ZN11CGMap2DCtrl13applySettingsEi=0x0812367c _ZThn4292_N14CGMapViewerApp17processTimerEventERK13CHBTimerEvent=0x0811d840 */
+/* asmtree-syms: _ZN7CHBListI15CGMapObjectInfoE6appendERKS0_=0x0811db6c _ZN7CHBListI15CGMapObjectInfoED1Ev=0x08112394 _ZN7CHBListI15CGMapObjectInfoEC1Ev=0x08112374 _ZN15CGMapObjectInfoC1ERK19CNavLocationDetails=0x08d677ec _ZN19CNavLocationDetailsD1Ev=0x08112304 _ZN19CNavLocationDetailsC1Ev=0x08345418 _ZN18CGMapPickedObjectsC1Ev=0x08d67d90 _ZN16CGMapGeoPositionC1ERK13CGMapPosition=0x08d6654c _ZN17CGMapManeuverInfoD1Ev=0x0833fb48 _ZN15CGMapObjectInfoD1Ev=0x0811233c _ZN15CGMapObjectInfoC1Ev=0x08d67868 _ZN7CHBListIP22CGMapViewConfigurationEixEi=0x0805f3e4 _ZN18CGMapPickedObjectsD1Ev=0x08111804 _ZN12CNavLocationD1Ev=0x080ff20c _ZN12CNavLocationC1Ev=0x08343ed8 _ZN15CNavGeoPositionD1Ev=0x0834043a _ZN13CGNavDistanceD1Ev=0x0834557e _ZN11CGMap2DCtrl16showObjectStatesERK7CHBListI15CGMapObjectFlagE=0x081245a0 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CGISZoomCtrl13applySettingsEi=0x08125e58 _ZN11CGMap2DCtrl13applySettingsEi=0x0812367c _ZThn4292_N14CGMapViewerApp12processEventERK13CHBTimerEvent=0x0811d840 */
 #include "CGMapViewerApp.h"
 
 extern const CHBTraceInfo tiTimer __asm__("d_09a6cbf4");
@@ -76,15 +76,15 @@ int CGMapViewerApp::announceDestination(CHBMemoryStream &)
     return 1;
 }
 
-void CGMapViewerApp::processTimerEvent(const CHBTimerEvent &event)
+void CGMapViewerApp::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&tiTimer);
-    if (timerOwns(event.m_timerId, &m_timer)) {
+    if (*event.m_timer == m_timer) {
         if (trace.isEnabled(64))
             trace.debug(sTimerExpired);
         m_commands.processEvent(2, 0, 0xff001234);
     }
-    if (timerOwns(event.m_timerId, &m_routeTimer)) {
+    if (*event.m_timer == m_routeTimer) {
         bool isShown = m_position->distanceToManeuver().m_display[0] == 1 && isManeuverShown(m_position->maneuver()) == 1;
         if (isShown)
             updateManeuverViews(0);
@@ -92,6 +92,6 @@ void CGMapViewerApp::processTimerEvent(const CHBTimerEvent &event)
             updateManeuverViews(1);
         m_isRoutePending = 0;
     }
-    if (timerOwns(event.m_timerId, &m_updateTimer))
+    if (*event.m_timer == m_updateTimer)
         updateManeuverViews(1);
 }

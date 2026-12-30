@@ -1,6 +1,8 @@
 #ifndef CGMAPVIEWPORTCAMERA_H
 #define CGMAPVIEWPORTCAMERA_H
 
+#include "CHBTimer.h"
+
 struct CGMapViewportPosition {
     CGMapViewportPosition(const CGMapViewportPosition &other) : m_x(other.m_x), m_y(other.m_y) {}
     int operator==(const CGMapViewportPosition &other) const { return m_x == other.m_x && m_y == other.m_y; }
@@ -33,19 +35,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int milliseconds, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isRunning() const { return m_id != 0; }
-
-private:
-    int m_0[3];
-    int m_id;
 };
 
 #endif

@@ -3,6 +3,8 @@
 #pragma interface
 
 #include "CGMediaDetectorWorker.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 struct CMediaState {
     CMediaState();
@@ -37,27 +39,6 @@ public:
 private:
     int m_count;
     int m_4[7];
-};
-
-class CHBTimerHandler {
-public:
-    CHBTimerHandler();
-    virtual ~CHBTimerHandler();
-    virtual void onTimer();
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerHandler *handler);
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    void start(int interval, int isSingleShot) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
 };
 
 struct CMediaDetectorEvent {
@@ -121,12 +102,12 @@ enum { NO_THREAD = 0x7fff };
 class CGMediaDetectorDevCtrl : public CHBDevCtrl,
                                public CSGMediaDetectorStub,
                                public CMediaDetectorEventReceiver,
-                               public CHBTimerHandler {
+                               public CHBTimerListener {
 public:
     CGMediaDetectorDevCtrl(const CMediaDetectorConfig &config);
     virtual ~CGMediaDetectorDevCtrl();
     virtual void onEvent(const CMediaDetectorEvent &event) __asm__("FUN_083d15e4");
-    virtual void onTimer() __asm__("FUN_083d0cf8");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_083d0cf8");
 
 private:
     void startWorker() __asm__("FUN_083d0cb0");

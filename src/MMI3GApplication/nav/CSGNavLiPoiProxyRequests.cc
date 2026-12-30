@@ -2,14 +2,10 @@
 
 #include "CHBRequestProxy.h"
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 struct NavLiPoiValueA {
     NavLiPoiValueA &operator=(const NavLiPoiValueA &other) __asm__("FUN_0834498c");
-    char m_0[16];
-};
-
-struct NavLiPoiValueB {
-    NavLiPoiValueB &operator=(const NavLiPoiValueB &other) __asm__("FUN_0807d6b4");
     char m_0[16];
 };
 
@@ -39,12 +35,11 @@ struct CSGNavLiPoiRequestData {
     CHBString m_560;
     NavLiPoiValueC m_564;
     char m_580[80];
-    NavLiPoiValueB m_660;
-    char m_676[8];
+    CHBMemoryStream m_660;
     CHBString m_684;
     char m_688[164];
-    NavLiPoiValueB m_852;
-    char m_868[124];
+    CHBMemoryStream m_852;
+    char m_876[116];
     NavLiPoiValueC m_992;
 };
 
@@ -58,11 +53,11 @@ class CSGNavLiPoiProxy : public CHBRequestProxy {
 public:
     int requestETC_CreateMemoryPoint(const void *owner, const NavLiPoiValueA &value) __asm__("FUN_08175b9c");
     int requestETC_SendACLineCommand(const void *owner, const CHBString &value) __asm__("FUN_08175c04");
-    int request21(const void *owner, const NavLiPoiValueB &value) __asm__("FUN_08175e30");
+    int request21(const void *owner, const CHBMemoryStream &value) __asm__("FUN_08175e30");
     int requestLI_AddCharacter(const void *owner, const CHBString &value) __asm__("FUN_08175e98");
     int requestPOI_AddCharacter(const void *owner, const CHBString &value) __asm__("FUN_0817637c");
     int requestPOI_EnterByLD(const void *owner, const NavLiPoiValueA &value) __asm__("FUN_0817642c");
-    int request47(const void *owner, const NavLiPoiValueB &value) __asm__("FUN_0817695c");
+    int request47(const void *owner, const CHBMemoryStream &value) __asm__("FUN_0817695c");
     int requestRI_SetRouteOptions(const void *owner, const NavLiPoiValueC &value) __asm__("FUN_08176ea4");
     int requestRIC_AddRoute(const void *owner, const NavLiPoiValueD &value) __asm__("FUN_08176ff0");
     int requestRIC_AlterRouteOptions(const void *owner, const NavLiPoiValueC &value) __asm__("FUN_08177058");
@@ -94,7 +89,7 @@ int CSGNavLiPoiProxy::requestETC_SendACLineCommand(const void *owner, const CHBS
     return m_sequence;
 }
 
-int CSGNavLiPoiProxy::request21(const void *owner, const NavLiPoiValueB &value)
+int CSGNavLiPoiProxy::request21(const void *owner, const CHBMemoryStream &value)
 {
     attach(0x80000001, ++m_sequence, owner);
     CSGNavLiPoiRequest *message = createMessage(21);
@@ -134,7 +129,7 @@ int CSGNavLiPoiProxy::requestPOI_EnterByLD(const void *owner, const NavLiPoiValu
     return m_sequence;
 }
 
-int CSGNavLiPoiProxy::request47(const void *owner, const NavLiPoiValueB &value)
+int CSGNavLiPoiProxy::request47(const void *owner, const CHBMemoryStream &value)
 {
     attach(0x80000006, ++m_sequence, owner);
     CSGNavLiPoiRequest *message = createMessage(47);

@@ -1,14 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBString.h"
-
-class CHBPairList {
-public:
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-
-private:
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 class CStringList {
 public:
@@ -19,7 +12,7 @@ private:
 };
 
 struct NetworkAttributes {
-    const CHBPairList &v0() const { return m_0; }
+    const CHBStringList &v0() const { return m_0; }
     const CStringList &v16() const { return m_16; }
     const short &v32() const { return m_32; }
     const int &v36() const { return m_36; }
@@ -33,7 +26,7 @@ struct NetworkAttributes {
     const short &v80() const { return m_80; }
     const CStringList &v84() const { return m_84; }
     const CStringList &v100() const { return m_100; }
-    const CHBPairList &v116() const { return m_116; }
+    const CHBStringList &v116() const { return m_116; }
     const int &v132() const { return m_132; }
     const CHBString &v136() const { return m_136; }
     const CHBString &v140() const { return m_140; }
@@ -41,7 +34,7 @@ struct NetworkAttributes {
     const char &v148() const { return m_148; }
     const int &v152() const { return m_152; }
 
-    CHBPairList m_0;
+    CHBStringList m_0;
     CStringList m_16;
     short m_32;
     int m_36;
@@ -55,7 +48,7 @@ struct NetworkAttributes {
     short m_80;
     CStringList m_84;
     CStringList m_100;
-    CHBPairList m_116;
+    CHBStringList m_116;
     int m_132;
     CHBString m_136;
     CHBString m_140;
@@ -66,7 +59,7 @@ struct NetworkAttributes {
 
 class NetworkMessage {
 public:
-    const CHBPairList &v56() const { return m_56.m_0; }
+    const CHBStringList &v56() const { return m_56.m_0; }
     const CStringList &v72() const { return m_56.m_16; }
     const short &v88() const { return m_56.m_32; }
     const int &v92() const { return m_56.m_36; }
@@ -80,7 +73,7 @@ public:
     const short &v136() const { return m_56.m_80; }
     const CStringList &v140() const { return m_56.m_84; }
     const CStringList &v156() const { return m_56.m_100; }
-    const CHBPairList &v172() const { return m_56.m_116; }
+    const CHBStringList &v172() const { return m_56.m_116; }
     const int &v188() const { return m_56.m_132; }
     const CHBString &v192() const { return m_56.m_136; }
     const CHBString &v196() const { return m_56.m_140; }
@@ -106,7 +99,7 @@ private:
     void dispatch(unsigned id, unsigned request, unsigned type, int sequence) __asm__("FUN_08093a20");
 
     char m_0[184];
-    CHBPairList m_184;
+    CHBStringList m_184;
     CStringList m_200;
     short m_216;
     int m_220;
@@ -120,7 +113,7 @@ private:
     short m_264;
     CStringList m_268;
     CStringList m_284;
-    CHBPairList m_300;
+    CHBStringList m_300;
     int m_316;
     CHBString m_320;
     CHBString m_324;

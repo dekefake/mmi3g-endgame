@@ -1,8 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/bt */
-/* asmtree-syms: _ZN13CTelephonyFSMC1EP20CTelephonyFSMContext=0x092220d8 _ZN15CHBEventHandlerC2Ev=0x0808581c _ZN21CTelephonyFSMTriggersC2Ev=0x092220b4 _ZN8CHBTimerC1EP15CHBEventHandler=0x08094968 _ZN15CPhoneLockStateC1Ev=0x0922912c _ZTV13CTelephonyFSM=0x099e5b60 */
+/* asmtree-syms: _ZN13CTelephonyFSMC1EP20CTelephonyFSMContext=0x092220d8 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN21CTelephonyFSMTriggersC2Ev=0x092220b4 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN15CPhoneLockStateC1Ev=0x0922912c _ZTV13CTelephonyFSM=0x099e5b60 */
 #include "CTelephonyFSM.h"
 
-int hbTimerEquals(int id, const CHBTimer *timer) __asm__("FUN_080949b0");
 void hbErrorMsg(int line, const char *file, const char *msg) __asm__("FUN_0807eebc");
 extern const char sCTelephonyFSMCpp[] __asm__("s_099e6124");
 extern const char sCTelephonyFSMProcessEventConstCHBTimerEventReceivedInvalidTimer[] __asm__("s_099e6ed8");
@@ -87,28 +86,28 @@ CTelephonyFSM::CTelephonyFSM(CTelephonyFSMContext *context)
 
 void CTelephonyFSM::processEvent(const CHBTimerEvent &event)
 {
-    int timer = event.m_timer;
-    if (hbTimerEquals(timer, &m_noLockStateTimeout))
+    const CHBTimer &timer = *event.m_timer;
+    if (timer == m_noLockStateTimeout)
         onTimerNoLockStateTimeout();
-    else if (hbTimerEquals(timer, &m_noDeviceHardwareStatusTimeout))
+    else if (timer == m_noDeviceHardwareStatusTimeout)
         onTimerNoDeviceHardwareStatusTimeout();
-    else if (hbTimerEquals(timer, &m_noPINRetryCounterTimeout))
+    else if (timer == m_noPINRetryCounterTimeout)
         onTimerNoPINRetryCounterTimeout();
-    else if (hbTimerEquals(timer, &m_temperatureOutOfRangeRestart))
+    else if (timer == m_temperatureOutOfRangeRestart)
         onTimerTemperatureOutOfRangeRestart();
-    else if (hbTimerEquals(timer, &m_notifySIMRemoved))
+    else if (timer == m_notifySIMRemoved)
         onTimerNotifySIMRemoved();
-    else if (hbTimerEquals(timer, &m_noNADRestart))
+    else if (timer == m_noNADRestart)
         onTimerNoNADRestart();
-    else if (hbTimerEquals(timer, &m_forceAttachedNotFunc))
+    else if (timer == m_forceAttachedNotFunc)
         onTimerForceAttachedNotFunc();
-    else if (hbTimerEquals(timer, &m_noNADPowerStatusUpdate))
+    else if (timer == m_noNADPowerStatusUpdate)
         onTimerNoNADPowerStatusUpdate();
-    else if (hbTimerEquals(timer, &m_networkIdentifierTimeout))
+    else if (timer == m_networkIdentifierTimeout)
         onTimerNetworkIdentifierTimeout();
-    else if (hbTimerEquals(timer, &m_resetTimeout))
+    else if (timer == m_resetTimeout)
         onTimerResetTimeout();
-    else if (hbTimerEquals(timer, &m_persistencyRetryTimer))
+    else if (timer == m_persistencyRetryTimer)
         onTimerPersistencyRetryTimer();
     else
         hbErrorMsg(5015, sCTelephonyFSMCpp, sCTelephonyFSMProcessEventConstCHBTimerEventReceivedInvalidTimer);

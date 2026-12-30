@@ -4,10 +4,10 @@
 #include "CHBTrace.h"
 #include "CHBTimer.h"
 #include "CHBMemoryStream.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
 
-class CHBTraceArg;
 class CMapScrollValue;
 class CRoute;
 
@@ -92,11 +92,6 @@ public:
 
     int m_value;
     CHBString m_string;
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
 };
 
 class CPRouteTreeClientData {

@@ -2,10 +2,10 @@
 /* asmtree-syms: _ZN15CHBRecordColumnD2Ev=0x0805f374 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListC1Ev=0x08e34f98 _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZN22CNavRISegmentInfoEntryC1Ev=0x08e360cc _ZN17CNavRISegmentInfoD2Ev=0x08e36110 _ZTV21CNavRISegmentInfoList=0x0986906c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
-class CHBMemoryStream;
 class CNavExDevicePositioningData2;
 class CNavExDevicePositioningData;
 class CNavLanguageCode;
@@ -33,14 +33,7 @@ public:
     void setDeviceConfigurationInvalid() __asm__("FUN_08ddd368");
 };
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(CHBByteBuffer &) __asm__("FUN_0807d6b4");
-
-    int m_pad[6];
-};
-
-class CGpsTime : public CHBByteBuffer {
+class CGpsTime : public CHBMemoryStream {
 public:
     CGpsTime &operator=(CGpsTime &gpsTime) __asm__("FUN_08df096c");
 
@@ -253,7 +246,7 @@ void CGDeviceScannerControl::setDeviceConfigurationInvalid()
 CGpsTime &CGpsTime::operator=(CGpsTime &gpsTime)
 {
     if (this != &gpsTime) {
-        CHBByteBuffer::operator=(gpsTime);
+        CHBMemoryStream::operator=(gpsTime);
         m_value = gpsTime.m_value;
         m_value2 = gpsTime.m_value2;
         m_value3 = gpsTime.m_value3;

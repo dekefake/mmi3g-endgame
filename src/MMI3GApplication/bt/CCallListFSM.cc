@@ -1,8 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -Isrc/MMI3GApplication/gcf -Isrc/MMI3GApplication/bt */
-/* asmtree-syms: _ZN12CCallListFSMC1EP19CCallListFSMContext=0x0921aeb8 _ZN15CHBEventHandlerC2Ev=0x0808581c _ZN20CCallListFSMTriggersC2Ev=0x0921ad08 _ZN8CHBTimerC1EP15CHBEventHandler=0x08094968 _ZN13CReleaseCauseC1Ev=0x0921a7dc _ZTV12CCallListFSM=0x099e44a4 */
+/* asmtree-syms: _ZN12CCallListFSMC1EP19CCallListFSMContext=0x0921aeb8 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN20CCallListFSMTriggersC2Ev=0x0921ad08 _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN13CReleaseCauseC1Ev=0x0921a7dc _ZTV12CCallListFSM=0x099e44a4 */
 #include "CCallListFSM.h"
 
-int hbTimerEquals(int id, const CHBTimer *timer) __asm__("FUN_080949b0");
 void hbErrorMsg(int line, const char *file, const char *msg) __asm__("FUN_0807eebc");
 extern const char sCCallListFSMCpp[] __asm__("s_099e46b0");
 extern const char sCCallListFSMProcessEventConstCHBTimerEventReceivedInvalidTimer[] __asm__("s_099e4a44");
@@ -35,12 +34,12 @@ CCallListFSM::CCallListFSM(CCallListFSMContext *context)
 
 void CCallListFSM::processEvent(const CHBTimerEvent &event)
 {
-    int timer = event.m_timer;
-    if (hbTimerEquals(timer, &m_disconnectTimer))
+    const CHBTimer &timer = *event.m_timer;
+    if (timer == m_disconnectTimer)
         onTimerDisconnectTimeout();
-    else if (hbTimerEquals(timer, &m_releaseCauseTimer))
+    else if (timer == m_releaseCauseTimer)
         onTimerNoExtendedReleaseCauseUpdate();
-    else if (hbTimerEquals(timer, &m_nameResolutionTimer))
+    else if (timer == m_nameResolutionTimer)
         onTimerNameResolutionTimeout();
     else
         hbErrorMsg(1629, sCCallListFSMCpp, sCCallListFSMProcessEventConstCHBTimerEventReceivedInvalidTimer);

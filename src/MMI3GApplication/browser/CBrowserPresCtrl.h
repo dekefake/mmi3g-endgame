@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 struct SDownloadClient;
 
@@ -524,15 +525,6 @@ public:
 
 private:
     int m_0[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-
-private:
-    int m_0[4];
 };
 
 class CBrowserDownload {

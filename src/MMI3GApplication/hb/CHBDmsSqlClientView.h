@@ -5,6 +5,7 @@
 
 #include "CHBDmsStatementInfo.h"
 #include "CHBList.h"
+#include "CHBTimer.h"
 
 template <> CHBList<int>::CHBList(int capacity);
 template <> CHBList<int>::CHBList(const CHBList<int> &other);
@@ -274,11 +275,6 @@ private:
     int m_4[3];
 };
 
-struct CHBTimerEvent {
-    int m_0[5];
-    int m_timer;
-};
-
 class CHBTimerListener {
 public:
     CHBTimerListener();
@@ -288,18 +284,6 @@ public:
 private:
     int m_4[3];
 };
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int ms, int once) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
-};
-
-int timerOwns(int timer, const CHBTimer *owner) __asm__("FUN_080949b0");
 
 class CHBDmsViewClient : public CHBDmsFacadeBase, public CHBDmsView, public CHBTimerListener {
 public:

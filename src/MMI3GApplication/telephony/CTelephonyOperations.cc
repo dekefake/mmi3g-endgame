@@ -2,10 +2,9 @@
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 .LC0=0x0950c4f8 .LC1=0x0953ce84 .LC2=0x096ed500 .LC3=0x096f1944 .LC4=0x096f1b5c .LC5=0x096f56a0 .LC6=0x096f8d9c .LC7=0x096f8dcc .LC8=0x096f8fe8 .LC9=0x096f9030 .LC10=0x096f9078 .LC11=0x096f90c0 .LC12=0x097046b0 .LC13=0x097046d8 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
 class CGTelephonyDevCtrl;
-class CHBTraceArg;
-class CHBTraceCommand;
 class CPhonePart14;
 class CPhonePart2;
 class CPhonePart2Data;
@@ -170,15 +169,6 @@ public:
 class CPhonePresCtrl {
 public:
     void vf15c(CPhonePresCtrlData *phonePresCtrlData) __asm__("FUN_0897e068");
-};
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-};
-
-class CHBTraceArg {
-public:
 };
 
 class CTelephonyPresCtrlDebugMember {

@@ -389,7 +389,7 @@ void CBthsCradle::onIoctrlError()
     trace.error(msgStopTimer);
     mTimerCradle.stop();
     mTimerRunning = 0;
-    if (mTimerCradle.isActive())
+    if (mTimerCradle.isRunning())
         trace.error(msgStopStillRunning);
     mPassKey = strEmpty;
     if (mAutopairingState) {
@@ -427,7 +427,7 @@ int CBthsCradle::meassurementFsm()
         trace.error(msgFsmStopTimer);
         mTimerCradle.stop();
         mTimerRunning = 0;
-        if (mTimerCradle.isActive())
+        if (mTimerCradle.isRunning())
             trace.error(msgFsmStillRunning);
         trace.info(msgFsmCounts, mCradleCount, mBthsCount);
         for (i = 0; i < mCradleCountRequests.count(); i++) {

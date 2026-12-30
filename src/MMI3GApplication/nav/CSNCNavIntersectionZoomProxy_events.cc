@@ -1,17 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 __movstrSI12_i4=0x0804d180 */
 #include "CHBProxy.h"
+#include "CHBMemoryStream.h"
 
 struct CProxyHandle {
     int m_0[3];
-};
-
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0;
 };
 
 class CNavValue81db978 {
@@ -27,8 +20,7 @@ struct CSNCNavIntersectionZoomValues {
     const int &value64() const { return m_64; }
     const int &value68() const { return m_68; }
 
-    CHBByteBuffer m_0;
-    char m_pad4[20];
+    CHBMemoryStream m_0;
     CNavValue81db978 m_24;
     CProxyHandle m_44;
     unsigned short m_56;
@@ -36,7 +28,7 @@ struct CSNCNavIntersectionZoomValues {
     int m_60;
     int m_64;
     int m_68;
-    CHBByteBuffer m_72;
+    CHBMemoryStream m_72;
 };
 
 class CSNCNavIntersectionZoomEvent : public CHBProxyMessage {
@@ -52,8 +44,7 @@ public:
     void onMessage(const CSNCNavIntersectionZoomEvent &message) __asm__("FUN_081dc058");
 
 private:
-    CHBByteBuffer m_100;
-    char m_pad104[20];
+    CHBMemoryStream m_100;
     CNavValue81db978 m_124;
     char m_pad144[32];
     CProxyHandle m_176;
@@ -62,7 +53,7 @@ private:
     int m_192;
     int m_196;
     int m_200;
-    CHBByteBuffer m_204;
+    CHBMemoryStream m_204;
 };
 
 void CSNCNavIntersectionZoomProxy::onMessage(const CSNCNavIntersectionZoomEvent &message)

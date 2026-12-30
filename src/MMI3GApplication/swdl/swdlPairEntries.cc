@@ -2,6 +2,7 @@
 /* asmtree-syms: memcpy=0x08049910 __movstrSI12_i4=0x0804d180 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN11CSwdlStringC1ERKS_=0x08609b84 _ZN18CSwdlStringIntPairC2ERK9CHBStringRKi=0x0861da08 _ZN21CSwdlStringStatusPairC2ERK9CHBStringRKi=0x0861da48 _ZN22CSwdlSwdlStringIntPairC2ERK11CSwdlStringRKi=0x0864cff4 _ZN21CSwdlVersionEntryInitC2Ev=0x0861ca34 _ZN16CSwdlIntCharPairC2ERKiRKc=0x0865bea8 _ZN17CSwdlIntShortPairC2ERKiRKs=0x0865c06c _ZN22CSwdlCurrentDeviceCopyC2ERKS_=0x0865bb20 _ZN20CSwdlStringTuplePairC2ERK9CHBStringRK14CSwdlIntTriple=0x0860cf5c _ZN20CSwdlStringTupleCopyC2ERKS_=0x0860a510 */
 #include "CHBString.h"
 #include "CSwdlString.h"
+#include "CHBStringList.h"
 
 struct CSwdlHBStringField {
     CHBString m_str;
@@ -12,11 +13,6 @@ struct CSwdlIntTriple {
     int m_a;
     int m_b;
     int m_c;
-};
-
-struct CSwdlTripleValue {
-    char m_data[12];
-    CSwdlTripleValue &operator=(const CSwdlTripleValue &other) __asm__("FUN_080b1208");
 };
 
 struct CSwdlDeviceValue {
@@ -41,7 +37,7 @@ struct CSwdlStringTripleEntry {
 
 struct CSwdlStringValueEntry {
     CSwdlHBStringField m_key;
-    CSwdlTripleValue m_value;
+    CHBStringList m_value;
     CSwdlStringValueEntry &operator=(const CSwdlStringValueEntry &other) __asm__("FUN_0860f420");
 };
 

@@ -1,11 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
 #include "CHBStubBase.h"
-
-struct CHBPairList {
-    CHBPairList &operator=(const CHBPairList &other) __asm__("FUN_080b1208");
-    int m_0[4];
-};
+#include "CHBStringList.h"
 
 struct SessionStubFieldB {
     SessionStubFieldB &operator=(const SessionStubFieldB &other) __asm__("FUN_0861f1d8");
@@ -21,9 +17,9 @@ struct SessionStubAttributes {
     SessionStubFieldC m_0;
     SessionStubFieldB m_8;
     int m_28;
-    CHBPairList m_32;
+    CHBStringList m_32;
     int m_48;
-    CHBPairList m_52;
+    CHBStringList m_52;
 };
 
 struct SessionStubMsg {
@@ -43,9 +39,9 @@ private:
     const SessionStubFieldC &v0() const { return m_108.m_0; }
     const SessionStubFieldB &v8() const { return m_108.m_8; }
     const int &v28() const { return m_108.m_28; }
-    const CHBPairList &v32() const { return m_108.m_32; }
+    const CHBStringList &v32() const { return m_108.m_32; }
     const int &v48() const { return m_108.m_48; }
-    const CHBPairList &v52() const { return m_108.m_52; }
+    const CHBStringList &v52() const { return m_108.m_52; }
 
     char m_0[16];
     CHBStubClientList m_16;

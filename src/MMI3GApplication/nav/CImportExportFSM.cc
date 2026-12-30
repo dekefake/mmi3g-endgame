@@ -9,7 +9,7 @@ void hbFatalError(int line, const char *file, const char *text) __asm__("FUN_080
 
 void CImportExportFSM::processEvent(const CHBTimerEvent &event)
 {
-    if (event.m_timerId == m_timer)
+    if (*event.m_timer == m_timer)
         timeout();
     else
         hbFatalError(675, sImportExportFSMFile, sInvalidTimer);

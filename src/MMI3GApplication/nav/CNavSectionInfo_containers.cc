@@ -1,13 +1,10 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CNavContainerC1Ev=0x08e3ecec _ZN13CNavContainerD1Ev=0x08e3ed6c _ZN13CNavSignpostsC1Ei=0x08e34118 _ZN13CNavSignpostsD1Ev=0x08e34290 _ZN11CGSegmentIdC1Ev=0x081b030c _ZN11CGSegmentIdD1Ev=0x081b0388 */
 #pragma interface
 
-class CNavDataBuffer;
+#include "CHBMemoryStream.h"
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer &operator=(const CHBByteBuffer &other) __asm__("FUN_0807d6b4");
-};
+class CNavDataBuffer;
 
 class CNavContainer {
 public:
@@ -48,7 +45,7 @@ private:
 class CNavSectionInfo {
 public:
     int signposts(CNavSignposts &signposts) const __asm__("FUN_08e35628");
-    int icon(CHBByteBuffer &icon) const __asm__("FUN_08e356b8");
+    int icon(CHBMemoryStream &icon) const __asm__("FUN_08e356b8");
 
 private:
     int signpostContainer(CNavContainer &container) const __asm__("FUN_08e35610");
@@ -68,13 +65,13 @@ int CNavSectionInfo::signposts(CNavSignposts &signposts) const
     return result;
 }
 
-int CNavSectionInfo::icon(CHBByteBuffer &icon) const
+int CNavSectionInfo::icon(CHBMemoryStream &icon) const
 {
     CNavContainer container;
     int result = iconContainer(container);
     if (result) {
         if (container.size() > 0)
-            icon = (const CHBByteBuffer &)container.buffer(4);
+            icon = (const CHBMemoryStream &)container.buffer(4);
         else
             result = 0;
     }

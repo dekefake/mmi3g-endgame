@@ -6,6 +6,7 @@
 #include "CHBTrace.h"
 #include "CTelList.h"
 #include "CHBMutex.h"
+#include "CHBTimer.h"
 
 typedef CTelList<CHBString> CTTSStringList;
 
@@ -201,17 +202,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int delay, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
 };
 
 struct CTTSJob {

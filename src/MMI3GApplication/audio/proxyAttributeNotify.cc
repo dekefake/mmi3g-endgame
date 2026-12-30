@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
 #include "CInterfaceVersion.h"
+#include "CHBStringList.h"
 
 class ProxyBase {
 public:
@@ -466,10 +467,6 @@ void P0906f180::handleMessage(const N0906f180 &m)
 }
 
 extern EventMap0906f180 eventMap09087bd0 __asm__("d_09d7e520");
-struct L09087bd0 {
-    L09087bd0 &operator=(const L09087bd0 &o) __asm__("FUN_080b1208");
-    char m[16];
-};
 class N09087bd0 {
 public:
     const int &f64() const { return m_64; }
@@ -483,12 +480,12 @@ public:
     int m_56;
     StrA m_60;
     int m_64;
-    L09087bd0 m_68;
+    CHBStringList m_68;
     char m_84;
     StrA m_88;
     int m_92;
-    L09087bd0 m_96;
-    L09087bd0 m_112;
+    CHBStringList m_96;
+    CHBStringList m_112;
 };
 class P09087bd0 : public ProxyBase {
 public:
@@ -497,12 +494,12 @@ public:
     int m_136;
     StrA m_140;
     int m_144;
-    L09087bd0 m_148;
+    CHBStringList m_148;
     char m_164;
     StrA m_168;
     int m_172;
-    L09087bd0 m_176;
-    L09087bd0 m_192;
+    CHBStringList m_176;
+    CHBStringList m_192;
 };
 void P09087bd0::handleMessage(const N09087bd0 &m)
 {

@@ -6,6 +6,8 @@
 #include "CGTmcShmDevCtrl.h"
 #include "CTmcDataFSM.h"
 #include "CHBEventReceiver.h"
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CTmcMsgReceiver : public CHBEventReceiver {
 public:
@@ -14,29 +16,6 @@ public:
     virtual void onMessage();
     static void attach(CTmcMsgReceiver *receiver) __asm__("FUN_080e9990");
     static void detach(CTmcMsgReceiver *receiver) __asm__("FUN_080e99ac");
-};
-
-class CHBTimerEvent;
-
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer(CHBTimerEvent *event) = 0;
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
 };
 
 class CTmcMsgQueue {
@@ -62,7 +41,7 @@ public:
     CGTmcMsgQueueManager();
     virtual ~CGTmcMsgQueueManager();
     virtual void onMessage();
-    virtual void onTimer(CHBTimerEvent *event) __asm__("FUN_080ea9f4");
+    virtual void processEvent(const CHBTimerEvent &event) __asm__("FUN_080ea9f4");
     int initialize(CTmcDataFSM *fsm) __asm__("FUN_080eaaac");
     void requestContinue() __asm__("FUN_080e9bb4");
     void requestStop() __asm__("FUN_080e9c1c");

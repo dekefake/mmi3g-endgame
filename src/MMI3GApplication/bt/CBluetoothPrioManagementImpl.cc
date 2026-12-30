@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZdaPv=0x0807e79c _Znaj=0x0807e760 _ZdlPv=0x0807e414 _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN10C_099d3010C2Ev=0x0913b360 _ZN10C_099d3010D2Ev=0x0913b324 _ZN14C_0964f67c_160C2Ev=0x0808581c _ZN14C_0964f67c_160D2Ev=0x080857fc _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN7CHBListIiEC1Ei=0x0880ecf8 _ZN7CHBListIiED1Ev=0x0880ed28 _Z10hbListCopyIiEvPT_PKS0_i=0x0880ee70 _ZN7CHBListIiE7reserveEi=0x0880eec0 _ZN7CHBListIiE6resizeEiRKi=0x0880ef30 _ZN7CHBListIiEixEi=0x0880f090 _ZTV28CBluetoothPrioManagementImpl=0x0964f674 _ZN28CBluetoothPrioManagementImplC1EPv=0x0880ef9c _ZN28CBluetoothPrioManagementImplD1Ev=0x0880edf4 _ZN28CBluetoothPrioManagementImplD0Ev=0x0880ed60 _ZThn160_N28CBluetoothPrioManagementImpl12processEventERK8CSGEvent=0x0880e0e0 _ZThn160_N28CBluetoothPrioManagementImplD1Ev=0x0880ede4 _ZThn160_N28CBluetoothPrioManagementImplD0Ev=0x0880ed50 _ZN17CInterfaceVersionC1Ett=0x08084d62 */
 #include "CHBTrace.h"
 #include "CBluetoothPresCtrl.h"
+#include "CHBTraceCommand.h"
 
 enum { TRACE_DEBUG = 0x40 };
 enum {
@@ -14,13 +15,6 @@ enum { SIM_STATE_REPORTING_DISABLED = 0, SIM_STATE_REPORTING_ENABLED = 1, SIM_ST
 enum { SIM_REMOVED = 0, SIM_INSERTED = 1 };
 enum { SERVICE_TELEPHONY_HANDSET = 0x10 };
 enum { UPD_ID_TEL_POWER = 0xc0000000 };
-
-class CHBTraceArg;
-
-class CHBTraceCommand {
-public:
-    void getArg(const CHBTraceArg &arg, CHBString &value) __asm__("FUN_0807c09c");
-};
 
 extern const CHBTraceInfo traceCtor __asm__("d_09cfc1a4");
 extern const CHBTraceInfo traceCallback __asm__("d_09cfc198");

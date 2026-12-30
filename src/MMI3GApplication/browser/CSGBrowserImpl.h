@@ -6,6 +6,8 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBJobThread.h"
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
@@ -63,29 +65,6 @@ public:
 
 private:
     int m_0[10];
-};
-
-class CHBTimerHandler {
-public:
-    CHBTimerHandler();
-    virtual ~CHBTimerHandler();
-    virtual void onTimer() = 0;
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerHandler *handler);
-    ~CHBTimer();
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int isRunning() const { return m_id != 0; }
-
-private:
-    int m_0[3];
-    int m_id;
 };
 
 class CBrowserError {
@@ -526,7 +505,7 @@ class CSGBrowserImpl : public CSGBrowserInterface,
                        public CBrowserEventHandler<48>,
                        public CBrowserEventHandler<49>,
                        public CBrowserEventHandler<50>,
-                       public CHBTimerHandler {
+                       public CHBTimerListener {
 public:
     CSGBrowserImpl();
     virtual ~CSGBrowserImpl();

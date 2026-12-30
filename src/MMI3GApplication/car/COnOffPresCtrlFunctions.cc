@@ -2,10 +2,10 @@
 /* asmtree-syms: _ZN15CStreamMsgFieldC1Eii=0x0806c4e0 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBTraceCommand.h"
 
 #pragma interface
 
-class CHBTraceArg;
 class CPersistenceBroker;
 class CStreamMsgField;
 
@@ -76,12 +76,6 @@ public:
     int m_pad[5];
 };
 
-class CHBTraceCommand {
-public:
-    void getArg2(CHBTraceArg &, const int &) __asm__("FUN_0807c07c");
-    void getArg(CHBTraceArg &, CHBString &) __asm__("FUN_0807c09c");
-};
-
 extern COnOffPresCtrl *g_onOffPresCtrl __asm__("d_09a502d4");
 extern CHBTraceArg g_traceArg2 __asm__("d_09d01af8");
 extern CHBTraceCommand g_traceCommand2 __asm__("d_09d01b08");
@@ -128,7 +122,7 @@ int killThread()
 int traceVersion()
 {
     int value;
-    g_traceCommand2.getArg2(g_traceArg2, value);
+    g_traceCommand2.getArg(g_traceArg2, value);
     COnOffPresCtrl *onOffPresCtrl = g_onOffPresCtrl;
     if (onOffPresCtrl)
         onOffPresCtrl->traceVersion(value);
