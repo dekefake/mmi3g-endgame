@@ -1859,6 +1859,7 @@
 809465a8 aac_sfb_count
 809465b4 aac_sfb_offsets
 809465e8 aac_tns_max_bands
+80946620 aac_sqrt
 809468c0 aac_pulse_read
 809469e4 aac_pulse_apply
 80946b20 aac_get_bits

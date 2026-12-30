@@ -1032,6 +1032,7 @@
 80945938 164 src/NvDspCodecs/aac/aac_stereo.c .text=_aac_scale_intensity 4.32 -o2 -ml3 -mt
 80945a9c 1e4 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_apply_intensity 4.32 -o2 -ml3 -mt
 80946340 2d4 src/NvDspCodecs/aac/aac_ics.c .text 4.32 -o2 -ml3 -mt
+80946620 2a0 src/NvDspCodecs/aac/aac_sqrt.c .text 4.32 -o2 -ml3 -mt
 809468c0 260 src/NvDspCodecs/aac/aac_pulse.c .text 4.32 -o2 -ml3 -mt
 80946b20 c8 src/NvDspCodecs/aac/aac_get_bits.c .text 4.32 -o2 -ml3 -mt
 8096b260 1a8 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_read_dc 4.32 -o2 -ml3 -mi10
