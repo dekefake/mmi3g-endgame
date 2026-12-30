@@ -2408,10 +2408,14 @@ others have no Android Auto sensor in aasdk.
 ### Car name
 
 Service discovery names the car `Audi` with the model from the unit's coding. `AndroidAutoLink` decodes `SysConst`
-30 (platform: 3 B8, 4 Q5), 27 (body: 0 sedan, 1 Avant, 2 Cabriolet, 3 Coupé) and 49 (line: 1 S, 2 RS) into `A4`,
-`A4 Avant`, `A5 Cabriolet`, `A5 Coupé`, their S and RS models, `Q5` or `SQ5`, and sends it with the steering side as
-`CAR <0|1> <model>` (1: right-hand drive, `SysConst` 54) first thing when `aad` connects; the model is empty for body
-codes 4-6 and other platforms, which gives `MMI 3G`. The head unit model is `MMI 3G High`.
+30 (platform: 0 D3, 1 C6, 2 Q7, 3 B8, 4 Q5, 5 D4, 6 C7, 7 AB2, 8 AU250, 9 TT), 27 (body: 0 saloon, 1 Avant,
+2 Cabriolet, 3 Coupé, 4 Sportback, 5 allroad, 6 SUV) and 49 (line: 0 S line, 1 S, 2 RS, 3 standard) into `A4`,
+`A4 Avant`, `A4 allroad`, `A5 Cabriolet`, `A5 Coupé`, `A5 Sportback`, `A6`, `A6 Avant`, `A6 allroad`, `A7 Sportback`,
+`A8`, their S and RS models, `Q5`, `SQ5`, `Q7`, `TT`, `TTS` or `TT RS`. It sends the name with the steering side as
+`CAR <0|1> <model>` (1: right-hand drive, `SysConst` 54) first thing when `aad` connects. The model is empty, which
+gives `MMI 3G`, for AB2 and AU250 (cars not identified) and for a B8 with another body. The stock car screens have
+pictures for D3, C6, Q7, B8 and Q5 only. An unset platform reads 0 as well, so such a unit says `A8`. The head unit
+model is `MMI 3G High`.
 
 Field 6 of service discovery is the driver's position (0 left, 1 right, 2 centre, 3 unknown), not the "left-hand
 drive" bool of older aasdk definitions; the phone puts its sidebar on that side.

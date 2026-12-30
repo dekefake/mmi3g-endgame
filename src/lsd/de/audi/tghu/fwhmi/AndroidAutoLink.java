@@ -516,25 +516,58 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         int n = SysConst.getSysConst(30);
         int n2 = SysConst.getSysConst(27);
         int n3 = SysConst.getSysConst(49);
-        if (n == 4) {
-            return n3 == 1 ? "SQ5" : "Q5";
-        }
-        if (n != 3) {
-            return null;
-        }
         String string = n3 == 1 ? "S" : (n3 == 2 ? "RS" : "A");
-        switch (n2) {
-            case 0: {
-                return string + "4";
+        switch (n) {
+            case 0:
+            case 5: {
+                return n3 == 1 ? "S8" : "A8";
             }
-            case 1: {
-                return string + "4 Avant";
+            case 1:
+            case 6: {
+                switch (n2) {
+                    case 1: {
+                        return string + "6 Avant";
+                    }
+                    case 4: {
+                        return string + "7 Sportback";
+                    }
+                    case 5: {
+                        return "A6 allroad";
+                    }
+                }
+                return string + "6";
             }
             case 2: {
-                return string + "5 Cabriolet";
+                return "Q7";
             }
             case 3: {
-                return string + "5 Coup\u00e9";
+                switch (n2) {
+                    case 0: {
+                        return string + "4";
+                    }
+                    case 1: {
+                        return string + "4 Avant";
+                    }
+                    case 2: {
+                        return string + "5 Cabriolet";
+                    }
+                    case 3: {
+                        return string + "5 Coup\u00e9";
+                    }
+                    case 4: {
+                        return string + "5 Sportback";
+                    }
+                    case 5: {
+                        return "A4 allroad";
+                    }
+                }
+                return null;
+            }
+            case 4: {
+                return n3 == 1 ? "SQ5" : "Q5";
+            }
+            case 9: {
+                return n3 == 1 ? "TTS" : (n3 == 2 ? "TT RS" : "TT");
             }
         }
         return null;
