@@ -84,7 +84,7 @@ int h264bp_update_qp(H264Decoder *decoder, int qp_delta);
 int h264bp_init_deblock_params(DeblockInfo *deblock, const SliceHeader *slice, int available);
 int h264bp_cavlc_intra_4x4_modes(H264Decoder *decoder, unsigned char *use_predicted, unsigned char *modes);
 int h264bp_decode_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, int index, int mb_type);
-int h264bp_decode_i_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb);
+int h264bp_decode_i_mbs(H264Decoder *decoder, void *header, int first_mb);
 int h264bp_decode_p_mbs(H264Decoder *decoder, SliceHeader *slice, int first_mb);
 int h264bp_dec_ref_pic_marking(H264Decoder *decoder);
 int h264bp_ref_list_reordering(H264Decoder *decoder, int list);
