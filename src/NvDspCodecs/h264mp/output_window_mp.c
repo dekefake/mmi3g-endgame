@@ -96,8 +96,50 @@ void h264mp_set_right_part(WindowPart *part, MainOutputWindow *window, unsigned 
     }
 }
 
-void h264mp_set_left_part(void)
+void h264mp_set_left_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y, int columns, unsigned short extra)
 {
+    if (mb_y == window->first_mb_y)
+        part->y = window->top - mb_y * 16 + (mb_y != 0) * window->margin_y;
+    else
+        part->y = 0;
+    part->luma_x = window->left - batch * window->columns * 16 + window->margin_x;
+    part->chroma_x = (window->left >> 1) - batch * window->columns * 8 + window->chroma_margin_x;
+    if (batch == window->last_batch) {
+        part->luma_width = window->right - window->left;
+        part->chroma_width = (window->right >> 1) - (window->left >> 1);
+        part->copy_chroma = 1;
+        part->last_chroma = 1;
+    } else {
+        part->luma_width = columns * 16 - part->luma_x + extra * window->margin_x;
+        if (columns * 8 + extra * window->chroma_margin_x > part->chroma_x) {
+            part->chroma_width = columns * 8 - part->chroma_x + extra * window->chroma_margin_x;
+            part->copy_chroma = 1;
+            part->last_chroma = 1;
+        } else {
+            part->copy_chroma = 0;
+            part->last_chroma = 0;
+            window->chroma_pending = 1;
+        }
+    }
+    if (mb_y == window->first_mb_y)
+        part->height = window->mb_height - window->top + mb_y * 16 - window->margin_y;
+    else if (window->last_mb_y == mb_y)
+        part->height = window->bottom - mb_y * 16 + window->margin_y;
+    else
+        part->height = window->mb_height;
+    part->copy_luma = 1;
+    part->last_luma = 1;
+    part->last_chroma = 1;
+    part->luma_step = part->luma_width;
+    part->chroma_step = part->chroma_width;
+    if (window->left == 0 && columns * 16 + window->margin_x <= window->right) {
+        part->luma_width = columns * 16 + window->margin_x;
+        part->luma_x = window->margin_x;
+        part->chroma_x = window->chroma_margin_x;
+        part->chroma_width = columns * 8 + window->margin_x;
+        part->last_chroma = 0;
+        part->last_luma = 0;
+    }
 }
 
 void h264mp_set_bottom_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
