@@ -172,6 +172,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   A draft that is much too short lacks logic: read the image's branches before trying forms.
 - `_nassert` on the pointers' alignment and `#pragma MUST_ITERATE(64,,64)` with a `short` counter make 4.32 unroll by 4 and use `lddw`, without an `UNROLL` pragma.
   A result set at the end of a long `else`, not before its branches, saves a register and merges the return paths. `old = n; n++; if (c) n = old + 2;` keeps the add of 2.
+- `int n = pad * width;` in a local before the `if` keeps `(height - 1) * width - n` from being folded into `(height - 1 - pad) * width`.
+  `(unsigned char)(x >> 4)` gives one `extu`, `unsigned char b = 1 - flag; if (b)` a `sub`, `extu` and branch.
 - `(&slice->default_list_size)[1]` differs from a second scalar field. libavc's picture copy `ih264d_insert_pic_in_ref_pic_listx` is a function of its own in the image,
   but the list functions assign the struct directly.
 - `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
@@ -269,7 +271,7 @@ Words that differ of the function's length, best draft:
 | `h264mp_decode_gaps_in_frame_num` | 7 of 215 words: the offsets 1076 and 1284 in the other register of a pair; shares `frame_gap.c` with Baseline, which matches; 10 forms tried |
 | `h264mp_delete_st_node_or_make_lt`, `h264bp_delete_st_node_or_make_lt` | 63 of 239 words: the image loads `previous->frame_num` once in the search loop, ours twice; 40 loop forms tried |
 | `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once; 25 forms tried |
-| `h264mp_start_picture`, `h264mp_max_dpb_frames`, `h264bp_output_next` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms); 19 of 184, constants 128 and 1020 hoisted the other way round |
+| `h264mp_start_picture`, `h264mp_max_dpb_frames`, `h264bp_output_next` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms; unsigned operands look like a match in `dspmatch.py` but call `_divu`, the image `_divi`); 19 of 184, constants 128 and 1020 hoisted the other way round |
 | `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
 | `h264bp_strip_trailing_bits` | 5 of 43 words: the two `size >> 5` shifts feed the opposite branches; its source differs from Main's; 11 forms tried |
 | `h264mp_cabac_mvd_component` | 7 of 107 words differ (draft outside the tree) |
@@ -290,11 +292,12 @@ Words that differ of the function's length, best draft:
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count |
 | `h264mp_get_mb_info_cavlc_nonmbaff` | right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
 | 0x809cde60 (`mbaff_cross_pmbair`), 0x809ce210 (`fld_to_mbaff`) | drafts outside the tree: right length, the image keeps the decoder and the constants 129 and 1 on the B side (36 forms); the second differs only in `a21` and `a22`, which follow from the first |
+| 0x8095d760 (`ih264d_process_inter_mb`), 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808ff260, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 52 of 113 words (the last 74 match, the strides are loaded after the branch), 59 of 122 (as Baseline's 0x8092b040), 122 of 138, 94 of 121, 124 of 124, 205 of 206, 225 of 233 (the last 66 match, one word shifted) |
 | 0x808ff470 (row copy with strides) | draft outside the tree, 17 of 63 words; 486 type combinations and 265 `#line` values tried |
 | `h264mp_cabac_init_contexts` | 76 of 135 words at best, eleven places of the default contexts tried |
 | `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
 | `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | 98 and 29 of 146 words agree: zero and `state[3]` in `a5` and `a7`, load order of the direct block; the records on the A side in the image. 36 field orders and 250 declaration orders, 120 declaration orders tried. The image passes the copy struct by value, the callees read it through a pointer: an old-style definition or another prototype per file would explain it |
-| Main output window, 0x809062a0-0x80906d90 | top part 10 of 81 words (`margin_y` and `top` in `b8` and `b9` swapped; 840 forms, 68 `#line` values), draft outside the tree; the bottom part is 0x80906c68 (296 bytes, 59 of 75 aligned), so the gap at 0x809068e0 covers two functions; 0x809063e4, 0x80906548, 0x809066f0 only adapted from Baseline |
+| Main output window, 0x809062a0-0x80906d90 | top part 10 of 81 words (`margin_y` and `top` in `b8` and `b9` swapped; 840 forms, 68 `#line` values), draft outside the tree; the bottom part is 0x80906c68 (296 bytes, 59 of 75 aligned), so the gap at 0x809068e0 covers two functions; the middle part 25 of 89, registers of the B side only (32 store orders) |
 | 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
 | `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried |
 | `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
