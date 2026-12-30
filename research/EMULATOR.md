@@ -810,7 +810,8 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     `PowerManagerImpl`/`KbdHandlerDSI`/`FrameworkActionProxyImpl` display-button handling (`isB8orQ5`),
     `ToneTools.isVehicleQ5orB8`, the CAR screens' Q7 entries and SysConst 61 (display button). Unanswered, the
     value reads 0 (D3). The model answers 0x18 with 6 (B8, a corner-key car; its cluster answers `B8H`);
-    `-global mmi3g-fpga.car=b8|q5|d3|d4|c6|c7|q7|ab2|au250|tt` picks another. Nothing is persisted on the SH4
+    `-global mmi3g-fpga.car=b8|q5|d3|d4|c6|c7|q7|ab2|au250|tt` picks another, and
+    `-global mmi3g-fpga.rhd=on` answers 0x15 with 1 (right-hand drive, SysConst 54). Nothing is persisted on the SH4
     side to set: SysConstManager reads the coding from the IOC at every start.
   - Gateway car functions (`mmi3g_car.c`, nodes 0xD8, 0xD9, 0xDA on `gateway`): the SPHCar* DSI services start at
     about 46 s (the car: 18 s) and then Get and subscribe the functions their CDEF handlers parse. Kombi 0xD9:

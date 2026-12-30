@@ -59,6 +59,7 @@ struct MMI3GFPGAState {
     MMI3GFpgaGfx *gfx;
     MMI3GFpgaI2C *i2c[2];
     char *audio_dir, *audio_in, *ami, *ipod_audio, *aux_in, *car;
+    bool rhd;
     uint16_t devid;
 };
 
@@ -268,6 +269,7 @@ static void fpga_realize(PCIDevice *d, Error **errp)
                    "q7, ab2, au250 or tt", s->car);
         return;
     }
+    mmi3g_car_set_rhd(s->rhd);
     fpga_uarts_init(s);
     s->dma = mmi3g_pcidma_init(OBJECT(s), &s->bar, 0x1800, d,
                                fpga_irq_source(s, 3));
@@ -342,6 +344,7 @@ static const Property fpga_properties[] = {
     DEFINE_PROP_STRING("ipod-audio", MMI3GFPGAState, ipod_audio),
     DEFINE_PROP_STRING("aux-in", MMI3GFPGAState, aux_in),
     DEFINE_PROP_STRING("car", MMI3GFPGAState, car),
+    DEFINE_PROP_BOOL("rhd", MMI3GFPGAState, rhd, false),
     DEFINE_PROP_UINT16("devid", MMI3GFPGAState, devid, 0x9308),
 };
 
