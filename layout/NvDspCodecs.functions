@@ -820,6 +820,7 @@
 808fd378 178 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_init_ref_bufs 4.32 -o2 -ml3 -mt
 808fd4f0 2d0 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_delete_lt_node 4.32 -o2 -ml3 -mt
 808fd7c0 3c0 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt
+808fdb80 7f4 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_do_mmco_buffer 4.32 -o2 -ml3 -mt
 808fe380 574 src/NvDspCodecs/h264mp/conceal_mp.c .text 4.32 -o2 -ml3 -mt
 808ff148 118 src/NvDspCodecs/h264mp/conceal_dma_mp.c .text 4.32 -o2 -ml3 -mt
 808ff438 38 src/NvDspCodecs/h264mp/advance_mb_mp.c .text 4.32 -o2 -ml3 -mt
@@ -907,8 +908,8 @@
 80921020 214 src/NvDspCodecs/h264/dpb.c .text=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
 80921234 2c4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_lt_node 4.32 -o2 -ml3 -mt -mi10
 809214f8 38c src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
-80921884 838 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_do_mmco_buffer 4.32 -o2 -ml3 -mt -mi10
-809220bc 1c src/NvDspCodecs/h264/dpb.c .gap=_fn_809220bc 4.32 -o2 -ml3 -mt -mi10
+80921884 83c src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_buffer 4.32 -o2 -ml3 -mt -mi10
+809220c0 18 src/NvDspCodecs/h264/dpb.c .text=_fn_809220c0 4.32 -o2 -ml3 -mt -mi10
 809220d8 3f4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_layout_conceal_buffers 4.32 -o2 -ml3 -mt -mi10
 809224cc 60 src/NvDspCodecs/h264/dpb.c .text=_h264bp_conceal_records 4.32 -o2 -ml3 -mt -mi10
 8092252c 248 src/NvDspCodecs/h264/dpb.c .text=_h264bp_conceal_picture 4.32 -o2 -ml3 -mt -mi10

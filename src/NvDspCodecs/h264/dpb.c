@@ -25,6 +25,8 @@
 #include "h264_error.h"
 #ifndef H264_MAIN
 #include "h264_conceal.h"
+#else
+#include "h264_slice.h"
 #endif
 
 int H264(delete_gap_frm_sliding)(DpbManager *manager, int frame_num)
@@ -362,7 +364,7 @@ void H264(release_pics_in_dpb)(BufferPool *pool, unsigned char count)
     }
 }
 
-int H264(insert_st_node)(DpbManager *manager, PictureBuffer *picture, unsigned char buf_id, int frame_num)
+int H264(insert_st_node)(DpbManager *manager, PictureBuffer *picture, unsigned char buf_id, unsigned frame_num)
 {
     int i;
     DpbInfo *info = manager->dpb_info;
@@ -551,7 +553,8 @@ int H264(delete_lt_node)(DpbManager *manager, BufferPool *pool, unsigned lt_idx,
 void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int pic_num, unsigned lt_idx,
                                      unsigned char field)
 {
-    int i, min_frame_num;
+    int i;
+    int min_frame_num = 0x7fffffff;
     BufferStatus status;
     DpbInfo *next, *node, *previous;
     int frame_num = pic_num;
@@ -567,8 +570,9 @@ void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int 
     }
     next = manager->st_head;
     node = next;
-    if (node->frame_num != frame_num) {
-        min_frame_num = 0x7fffffff;
+    if (next->frame_num == frame_num) {
+        node = next;
+    } else {
         for (i = 1; i < manager->num_st_ref_bufs; i++) {
             previous = next->prev_short;
             if (previous->frame_num < min_frame_num) {
@@ -579,16 +583,15 @@ void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int 
                 break;
             next = previous;
         }
-        if (i == manager->num_st_ref_bufs) {
-            if (manager->num_gaps) {
-                unsigned char result = H264(delete_gap_frm_mmco)(manager, frame_num);
+        if (i == manager->num_st_ref_bufs && manager->num_gaps) {
+            unsigned char result = H264(delete_gap_frm_mmco)(manager, frame_num);
 
-                if (!result)
-                    return;
-                H264(error)(ERROR_DPB_MANAGER, manager->decoder);
-            } else
-                H264(error)(ERROR_DPB_MANAGER, manager->decoder);
-        } else
+            if (!result)
+                return;
+            H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+        } else if (i == manager->num_st_ref_bufs)
+            H264(error)(ERROR_DPB_MANAGER, manager->decoder);
+        else
             node = next->prev_short;
     }
     if (field) {
@@ -625,9 +628,8 @@ void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int 
     }
 }
 
-#ifndef H264_MAIN
 int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, BufferPool *pool, unsigned char num_ref_frames,
-                         int frame_num, unsigned short max_frame_num_mask, unsigned char nal_unit_type, PictureBuffer *picture,
+                         unsigned frame_num, unsigned short max_frame_num_mask, unsigned char nal_unit_type, PictureBuffer *picture,
                          unsigned char buf_id, unsigned char field)
 {
     DpbInfo *node;
@@ -645,12 +647,12 @@ int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, Buf
                 H264(error)(ERROR_DPB_MANAGER, manager->decoder);
             node = manager->st_head;
             if (manager->num_st_ref_bufs > 1) {
-                if (node->frame_num == frame_num)
+                if (node->frame_num == (int)frame_num)
                     expired = 0;
                 for (i = 1; i < manager->num_st_ref_bufs - 1; i++) {
                     if (node == NULL)
                         H264(error)(ERROR_DPB_MANAGER, manager->decoder);
-                    if (node->frame_num == frame_num)
+                    if (node->frame_num == (int)frame_num)
                         expired = 0;
                     node = node->prev_short;
                 }
@@ -672,7 +674,7 @@ int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, Buf
                 }
             } else if (manager->num_st_ref_bufs) {
                 release = H264(delete_gap_frm_sliding)(manager, node->frame_num);
-                if (node->frame_num != frame_num && release) {
+                if (node->frame_num != (int)frame_num && release) {
                     manager->num_st_ref_bufs--;
                     node->used_as_ref = UNUSED_FOR_REF;
                     node->top.reference_info = UNUSED_FOR_REF;
@@ -688,110 +690,129 @@ int H264(do_mmco_buffer)(struct RefPicMarking *marking, DpbManager *manager, Buf
             }
         }
     } else {
-        for (i = 0; i < marking->count; i++) {
-            int pic_num;
-            MmcoCommand *command = &marking->commands[i];
+        int mmco;
+        unsigned diff_pic_num;
+        int pic_num;
+        unsigned lt_idx;
+        int j;
+        MmcoCommand *command;
 
-            switch (command->operation) {
-            case 1:
-                pic_num = frame_num;
-                if (field)
-                    pic_num = 2 * pic_num + 1;
-                pic_num = pic_num - command->difference_of_pic_nums - 1;
-                if (manager->num_st_ref_bufs)
+        for (j = 0; j < marking->count; j++) {
+            command = &marking->commands[j];
+            mmco = command->operation;
+            switch (mmco) {
+            case 1: {
+                {
+                    unsigned cur_pic_num = frame_num;
+
+                    diff_pic_num = command->difference_of_pic_nums;
+                    if (field)
+                        cur_pic_num = cur_pic_num * 2 + 1;
+                    pic_num = cur_pic_num - (diff_pic_num + 1);
+                }
+                if (manager->num_st_ref_bufs > 0) {
                     H264(delete_st_node_or_make_lt)(manager, pool, pic_num, NO_LONG_TERM_INDEX, field);
-                else
+                } else {
                     H264(delete_gap_frm_mmco)(manager, pic_num);
+                }
                 break;
-            case 2:
-                if (H264(delete_lt_node)(manager, pool, command->long_term_idx, field, NULL))
+            }
+            case 2: {
+                lt_idx = command->long_term_idx;
+                if (H264(delete_lt_node)(manager, pool, lt_idx, field, 0))
                     H264(error)(ERROR_DPB_MANAGER, manager->decoder);
                 break;
-            case 3:
-                if (manager->num_st_ref_bufs) {
-                    pic_num = frame_num;
-                if (field)
-                    pic_num = 2 * pic_num + 1;
-                pic_num = pic_num - command->difference_of_pic_nums - 1;
-                    H264(delete_st_node_or_make_lt)(manager, pool, pic_num, command->long_term_idx, field);
+            }
+            case 3: {
+                {
+                    unsigned cur_pic_num = frame_num;
+
+                    diff_pic_num = command->difference_of_pic_nums;
+                    if (field)
+                        cur_pic_num = cur_pic_num * 2 + 1;
+                    pic_num = cur_pic_num - (diff_pic_num + 1);
+                }
+                lt_idx = command->long_term_idx;
+                if (manager->num_st_ref_bufs > 0) {
+                    H264(delete_st_node_or_make_lt)(manager, pool, pic_num, lt_idx, field);
                 }
                 break;
+            }
             case 4: {
-                int num_lt = manager->num_lt_ref_bufs;
-                unsigned max_idx = command->max_long_term_idx;
-                unsigned old_max = manager->max_long_term_idx_plus1;
+                unsigned char num_lt = manager->num_lt_ref_bufs;
 
-                if (num_lt != 0 && max_idx < old_max) {
-                    DpbInfo *previous = manager->lt_head;
-                    DpbInfo *next = previous->prev_long;
-                    int kept;
-                    int count;
+                lt_idx = command->max_long_term_idx;
+                if (lt_idx < manager->max_long_term_idx_plus1 && num_lt > 0) {
+                    DpbInfo *next;
 
-                    if (previous->lt_idx < max_idx) {
-                        kept = 1;
-                        for (count = num_lt; count > 1; count--) {
-                            if (next->lt_idx >= max_idx)
-                                break;
-                            previous = next;
-                            next = next->prev_long;
-                            kept++;
-                        }
-                        previous->prev_long = NULL;
-                    } else {
-                        kept = 0;
+                    next = manager->lt_head;
+                    node = next->prev_long;
+                    if (next->lt_idx >= lt_idx) {
+                        i = 0;
                         manager->lt_head = NULL;
-                    }
-                    if (kept < (int)num_lt) {
-                        manager->num_lt_ref_bufs = kept;
-                        if (kept == 0)
-                            next = previous;
-                        for (count = num_lt - kept; count; count--) {
-                            next->picture = NULL;
-                            next->lt_idx = NO_LONG_TERM_INDEX;
-                            next->used_as_ref = UNUSED_FOR_REF;
-                            next->top.reference_info = UNUSED_FOR_REF;
-                            next->bottom.reference_info = UNUSED_FOR_REF;
-                            pool->state->params->in->buf_id = next->buf_id;
-                            pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-                            previous = next;
-                            next = next->prev_long;
-                            previous->prev_long = NULL;
+                    } else {
+                        for (i = 1; i < num_lt; i++) {
+                            if (node->lt_idx >= lt_idx)
+                                break;
+                            next = node;
+                            node = node->prev_long;
                         }
+                        next->prev_long = NULL;
+                    }
+                    manager->num_lt_ref_bufs = i;
+                    if (i == 0)
+                        node = next;
+                    for (; i < num_lt; i++) {
+                        next = node;
+                        next->lt_idx = NO_LONG_TERM_INDEX;
+                        next->used_as_ref = UNUSED_FOR_REF;
+                        next->top.reference_info = UNUSED_FOR_REF;
+                        next->bottom.reference_info = UNUSED_FOR_REF;
+                        next->picture = NULL;
+                        pool->state->params->in->buf_id = next->buf_id;
+                        pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+                        node = next->prev_long;
+                        next->prev_long = NULL;
                     }
                 }
-                manager->max_long_term_idx_plus1 = max_idx;
+                manager->max_long_term_idx_plus1 = lt_idx;
                 break;
             }
             case 6: {
-                int long_term_idx = command->long_term_idx;
-
+                lt_idx = command->long_term_idx;
+#ifndef H264_MAIN
                 H264(sliding_window)(manager, pool, frame_num, num_ref_frames);
+#endif
                 H264(insert_st_node)(manager, picture, buf_id, frame_num);
-                H264(delete_st_node_or_make_lt)(manager, pool, frame_num, long_term_idx, field);
+                H264(delete_st_node_or_make_lt)(manager, pool, frame_num, lt_idx, field);
                 inserted = 1;
                 break;
             }
+            default:
+                break;
             }
-            if (command->operation == 5 || command->operation == 8) {
+            if (mmco == 5 || mmco == 8) {
                 H264(reset_ref_bufs)(manager, pool);
                 frame_num = 0;
             }
         }
     }
     if (!inserted) {
+#ifndef H264_MAIN
         H264(sliding_window)(manager, pool, frame_num, num_ref_frames);
+#endif
         H264(insert_st_node)(manager, picture, buf_id, frame_num);
     }
     return 0;
 }
 
-int fn_809220bc(int unused, unsigned value, int second, int third, int *out)
+#ifndef H264_MAIN
+void fn_809220c0(int first, unsigned value, int second, int third, int *out)
 {
-    out[0] = 0;
+    out[0] = first;
     out[1] = (unsigned short)value;
     out[2] = second;
     out[3] = third;
-    return 0;
 }
 
 #define SET_RECORD(n, bytes) (records[n].size = (bytes), records[n].alignment = 4, records[n].space = 2, records[n].attributes = 0)
