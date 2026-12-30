@@ -170,6 +170,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   Locals set after an early `return` choose the load registers by their order. `(mb_y != 0) * margin` gives `mpysu`.
 - A compare with an unsigned constant, `x == 5u`, is not shared with a later `x == 5`. An `unsigned short` stride assigned to an `unsigned` variable gives `mpyhlu` and `mpyu`.
   A draft that is much too short lacks logic: read the image's branches before trying forms.
+- `_nassert` on the pointers' alignment and `#pragma MUST_ITERATE(64,,64)` with a `short` counter make 4.32 unroll by 4 and use `lddw`, without an `UNROLL` pragma.
+  A result set at the end of a long `else`, not before its branches, saves a register and merges the return paths. `old = n; n++; if (c) n = old + 2;` keeps the add of 2.
 - `(&slice->default_list_size)[1]` differs from a second scalar field. libavc's picture copy `ih264d_insert_pic_in_ref_pic_listx` is a function of its own in the image,
   but the list functions assign the struct directly.
 - `cmpltu` with a negated conditional move is `a < b ? a : b`, `if (a > b) a = b` gives `cmpgtu`. An unsigned zero-trip test on `unsigned short` bounds means an
@@ -299,17 +301,16 @@ Words that differ of the function's length, best draft:
 | `h264mp_get_frame`, `h264mp_control`, `h264mp_alg_control` | early drafts, not worked on |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
-| `aac_alg_free` | 6 of 48 words (a store and a load swapped); the best other form has the image's schedule with object and instance in swapped registers |
+| `aac_alg_free` | 6 of 48 words (a store and a load swapped; `#line` 1 to 2000, six store orders, pointer forms tried); the best other form has the image's schedule with object and instance in swapped registers |
 | `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5` |
 | `aac_control`, `aac_process` | 99 of 199 differ (the image gives the shared `return -1` its own return sequence, ours does so only without the `size == 188` block of GETSTATUS: that block was written differently), 39 of 140 (a `state` local gives the right instructions but computes the tables address before the size check) |
 | `aac_read_audio_specific_config`, `aac_alg_alloc`, `aac_skip_bits` | 100 of 236 words (state, tables, error want `a10`, `a12`, `a13`; the image reloads `object_type`), 59 of 104, 27 of 39 (image 40 long; 700 forms of the helpers, 512 parameter and return types, 150 option sets) |
 | `aac_next_element` (0x80988ca0), `aac_state_move` | 91 of 232 differ (the image keeps `used` in its argument register and spills `element`, ours the reverse), 12 of 114 differ |
-| `aac_state_start`, `aac_alg_init`, `aac_state_open` | far off, 721 of 743 differ; 228 of 249; 91 of 100, image 105 long (three zero registers, stores 88, 100, 92, 104 like an unrolled loop; 60 statement orders tried) |
+| `aac_state_start`, `aac_alg_init`, `aac_state_open` | far off, 721 of 743 differ; right length, 159 of 233 differ without a `config` local (draft outside the tree: order of the stores among the checks of the 68-byte form, zero register); 91 of 102, image 105 long (three zero registers, stores 88, 100, 92, 104 like an unrolled loop; 60 statement orders tried) |
 | `aac_noise_read` | 4 of 66 words differ: `a3` and `a5` swapped for the constants 1012 and 90; 768 types and declaration orders, 3,024 forms of the field access, 204 `#line` values tried |
 | `aac_read_short_spectrum` | 31 of 230 differ, only callee-saved registers; scopes, libxaac's index form, counter types, `#line` and 1,500 combinations of `void *` tried |
 | `aac_apply_intensity`, `aac_read_stereo_mask` | 56 of 118 differ, only callee-saved registers; 81 of 114 the same without registers (112 long; the image keeps `groups` on the A side and the inner trip counter on the B side, ours the reverse, and saves `b12` too; 3,840 forms, 90 option sets). In `aac_apply_intensity` the image loads `tables->decode` in the delay slots of the codebook test, ours after the `used[band]` load; 576 scopes and orders tried |
-| `aac_read_scale_factor`, `aac_huffman_decode` | drafts outside the tree: 67 of 76 differ, image 78 long; 625 of 956 the same without registers (958 long, `tables` wants `a21`, branch 11 is 6 words too long; `short` parameters break `aac_read_long_spectrum`) |
-| `aac_window_overlap` | 1,556-byte unrolled, pipelined loop that saves `csr`; no draft |
+| `aac_read_scale_factor`, `aac_huffman_decode` | drafts outside the tree: right length, 65 of 78 differ: the image loads `tables->section` late and computes the index again in the `else`; right length, 785 of 956 the same without registers (802 in a draft of 961 words): `status = 0` at the end of the `else` merges the epilogue and puts `tables` in `a21`. A `short number` fixes the entry and breaks the branches |
 | AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
@@ -354,7 +355,9 @@ agrees for open functions: `aac_read_stereo_mask` 93% (`CJointStereo_Read`), `aa
 and PS tables is in the image, which has AAC-LC only.
 
 Nothing useful for open functions: Helix, FAAD2 2.0, PacketVideo, x264-dsp, JM 7.3 to 10.2 (but the slice group map's inverted type 5 direction is JM's bug up to 9.2),
-BlueZ's 2009 SBC filters. Not compared: libhevc, google/libsbc, TI's SPRA654 and SPRA884A.
+BlueZ's 2009 SBC filters. Google's libsbc is unrelated: circular buffers of 5 taps, 16-bit windows. Not compared: libhevc, TI's SPRA654 and SPRA884A.
+
+The 3G High firmware K0133 (US) and K0377 (China) has the same DSP image as K0257. The 3G+ one is another build (2,845,012 bytes).
 
 `src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
