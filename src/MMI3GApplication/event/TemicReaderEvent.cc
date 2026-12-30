@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN9CHBStringC1ERKS_=0x089ed1d8 _ZN9CHBStringD1Ev=0x08077774 _ZTV12CHBDataEventI9CHBStringE=0x09727b04 _ZN12CHBDataEventI9CHBStringEC2ERKS0_=0x089ed200 _ZN12CHBDataEventI9CHBStringED2Ev=0x089ed1a8 _ZN12CHBDataEventI9CHBStringED1Ev=0x089ed3c8 _ZN12CHBDataEventI9CHBStringED0Ev=0x089ed3f8 _ZTV16TemicReaderEvent=0x09727ae8 _ZN16TemicReaderEventC1ERK9CHBString=0x089ed238 _ZN16TemicReaderEventD1Ev=0x089ed494 _ZN16TemicReaderEventD0Ev=0x089ed4b4 _ZN16CHBInternalEventC2Ev=0x08075b40 _ZN16CHBInternalEventD2Ev=0x08075b64 */
 #include "CHBEvent.h"
 

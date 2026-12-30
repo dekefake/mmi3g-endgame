@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN14CNavRoadCursorC1Ev=0x0815d264 _ZN13CNavWayCursorC1Ev=0x0815d278 _ZN19CNavSelectionCursorC1Ev=0x0815d28c _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN13CNavSelectionD1Ev=0x0815d2c8 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN11CNavRequestD1Ev=0x0815d3ac _ZTV14CNavWayDetails=0x093cb020 _ZN10CNavGeoPosC1Ev=0x08340410 _ZN12CNavSignpostC1Ev=0x08340e70 _ZN17CGMapManeuverInfoC1Ev=0x0833fb94 _ZN14CNavWayDetailsC1Ev=0x0815d93c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN10SNavItem31C1Ev=0x0815ea10 _ZTV16CNavRequestQueue=0x09400018 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN20CNavRequestQueueDataC1Ev=0x0815ea28 _ZN16CNavRequestQueueC1EP8CGNavRTXi=0x0815ea48 */
+/* asmtree-syms: _ZN14CNavRoadCursorC1Ev=0x0815d264 _ZN13CNavWayCursorC1Ev=0x0815d278 _ZN19CNavSelectionCursorC1Ev=0x0815d28c _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN13CNavSelectionD1Ev=0x0815d2c8 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN11CNavRequestD1Ev=0x0815d3ac _ZTV14CNavWayDetails=0x093cb020 _ZN10CNavGeoPosC1Ev=0x08340410 _ZN12CNavSignpostC1Ev=0x08340e70 _ZN17CGMapManeuverInfoC1Ev=0x0833fb94 _ZN14CNavWayDetailsC1Ev=0x0815d93c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN10SNavItem31C1Ev=0x0815ea10 _ZTV16CNavRequestQueue=0x09400018 _ZN16CHBTimerListenerC2Ev=0x0808581c _ZN8CHBTimerC1EP16CHBTimerListener=0x08094968 _ZN20CNavRequestQueueDataC1Ev=0x0815ea28 _ZN16CNavRequestQueueC1EP8CGNavRTXi=0x0815ea48 */
 #include "CHBString.h"
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -22,14 +23,6 @@ public:
     int m_0;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    int m_0;
-};
-
 class CNavGeoPos {
 public:
     CNavGeoPos();
@@ -42,7 +35,7 @@ public:
     ~CNavRequest();
 
     int m_0[5];
-    CMostPayload m_20;
+    CHBMemoryStream m_20;
 };
 
 class CNavRequestQueueData {
@@ -127,7 +120,7 @@ public:
     SNavItem31();
 
     int m_0[5];
-    CMostPayload m_20;
+    CHBMemoryStream m_20;
 };
 
 CNavRoadCursor::CNavRoadCursor()

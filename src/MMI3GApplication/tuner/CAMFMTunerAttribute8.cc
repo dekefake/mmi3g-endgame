@@ -3,6 +3,9 @@
 #include "CHBString.h"
 #include "CHBTrace.h"
 #include "CHBTimer.h"
+#include "CHBMemoryStream.h"
+
+CHBInputStream &operator>>(CHBInputStream &stream, const unsigned char &value) __asm__("FUN_0805e960");
 
 class CTVStationData;
 
@@ -20,11 +23,6 @@ public:
     int m_value;
     int m_value2;
     int m_value3;
-};
-
-class CHBInputStream {
-public:
-    CHBInputStream &operator>>(const unsigned char &) __asm__("FUN_0805e960");
 };
 
 class CSWDataBuffer : public CHBInputStream {

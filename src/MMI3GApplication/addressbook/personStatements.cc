@@ -75,7 +75,7 @@ void insertAddress(const long long &personId, const CAddressbookAddress &address
     CHBMemoryStream stream;
     stream << navi.container();
     CHBBlobBuilder bytes(stream.size(), 1);
-    bytes.append(stream.data(), stream.size());
+    bytes.append((const char *)stream.data(), stream.size());
     CHBBlob blob = bytes.blob();
     value = blob;
     builder.add(value);

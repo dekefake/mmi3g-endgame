@@ -9,14 +9,14 @@ extern const char parameterErrorFormat[] __asm__("s_093d8e38");
 extern const char timerCountFormat[] __asm__("s_093d7ab8");
 extern const char highestTimerCountFormat[] __asm__("s_093d7aec");
 
-struct CMostPayload;
+struct CHBMemoryStream;
 
 class CHBParameter {
 public:
     virtual ~CHBParameter();
     virtual void slot2();
     virtual void slot3();
-    virtual int write(CMostPayload *payload);
+    virtual int write(CHBMemoryStream *payload);
 };
 
 class CHBParameterList {
@@ -43,7 +43,7 @@ private:
 
 class CHBMethod {
 public:
-    void write(CMostPayload *payload, const CHBParameterList *parameters) __asm__("FUN_0809ede8");
+    void write(CHBMemoryStream *payload, const CHBParameterList *parameters) __asm__("FUN_0809ede8");
 };
 
 extern CHBMutex timerMutex __asm__("d_09a6b89c");
@@ -76,7 +76,7 @@ int CHBEnumProperty::setValue(int value)
     return 1;
 }
 
-void CHBMethod::write(CMostPayload *payload, const CHBParameterList *parameters)
+void CHBMethod::write(CHBMemoryStream *payload, const CHBParameterList *parameters)
 {
     CHBTrace trace(&writeParametersTrace);
     for (int i = 0; i < parameters->count(); i++) {

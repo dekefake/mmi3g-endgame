@@ -7,6 +7,7 @@
 #include "CHBString.h"
 #include "CPersistencyFileCache.h"
 #include "CPersistencyTimer.h"
+#include "CHBIOStream.h"
 
 class CHBStream {
 public:
@@ -15,15 +16,6 @@ public:
     virtual void v3();
     virtual void v4();
     virtual int write(const unsigned char *data, unsigned size);
-};
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual int read(unsigned char *data, unsigned size);
 };
 
 class CHBByteStream : public CHBInputStream, public CHBStream {

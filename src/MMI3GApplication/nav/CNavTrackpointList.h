@@ -17,7 +17,7 @@ public:
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e31484");
     void clear() __asm__("FUN_08e31074");
     void set(int longitude, int latitude, int altitude, int timeHigh, int timeLow, unsigned short flags, int speed) __asm__("FUN_08e31048");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e313d4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e313d4");
     bool setLocation(const CNavLocationDescription &location) __asm__("FUN_08e311fc");
     void getLocation(CNavLocationDescription &location) const __asm__("FUN_08e312c4");
 
@@ -44,7 +44,7 @@ public:
     virtual bool read(int count, CNavDataBuffer &buffer) __asm__("FUN_08e308f0");
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e303b4");
     virtual bool write(int count, CNavDataBuffer &buffer) const __asm__("FUN_08e30364");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e30968");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e30968");
     int count() const __asm__("FUN_08e300c8");
     void clear() __asm__("FUN_08e305c0");
     const CNavTrackpoint &at(int index) const __asm__("FUN_08e30304");

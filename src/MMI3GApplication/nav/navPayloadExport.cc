@@ -2,9 +2,9 @@
 /* asmtree-syms: _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14CNavDataBufferD1Ev=0x08defea8 */
 #include "CNavDataBuffer.h"
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
-    virtual ~CMostPayload();
+    virtual ~CHBMemoryStream();
     virtual void v2();
     virtual void v3();
     virtual void v4();
@@ -21,7 +21,7 @@ public:
 enum { PAYLOAD_HEADER_SIZE = 32 };
 
 template <class T>
-static inline CMostPayload &exportObject(CMostPayload &payload, const T &object, int size)
+static inline CHBMemoryStream &exportObject(CHBMemoryStream &payload, const T &object, int size)
 {
     CNavDataBuffer buffer(size);
     object.write(buffer);
@@ -147,129 +147,129 @@ public:
     int count() const __asm__("FUN_08e3f3b0");
 };
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTrackpointList &object) __asm__("FUN_08e300e0");
-CMostPayload &operator<<(CMostPayload &payload, const CNavTrackpoint &object) __asm__("FUN_08e30fa4");
-CMostPayload &operator<<(CMostPayload &payload, const CNavLinkName &object) __asm__("FUN_08e314f0");
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripSegment &object) __asm__("FUN_08e31a18");
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripRoute &object) __asm__("FUN_08e31e68");
-CMostPayload &operator<<(CMostPayload &payload, const CNavSpeakerList &object) __asm__("FUN_08e3260c");
-CMostPayload &operator<<(CMostPayload &payload, const CNavSignPostList &object) __asm__("FUN_08e33574");
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripOrder &object) __asm__("FUN_08e34738");
-CMostPayload &operator<<(CMostPayload &payload, const CNavPosition &object) __asm__("FUN_08e38830");
-CMostPayload &operator<<(CMostPayload &payload, const CNavMetricSystemList &object) __asm__("FUN_08e38a68");
-CMostPayload &operator<<(CMostPayload &payload, const CNavLocationDescription &object) __asm__("FUN_08e3a5b4");
-CMostPayload &operator<<(CMostPayload &payload, const CNavSelectionOptionVector &object) __asm__("FUN_08e3b1d0");
-CMostPayload &operator<<(CMostPayload &payload, const CNavLanguageList &object) __asm__("FUN_08e3b7c8");
-CMostPayload &operator<<(CMostPayload &payload, const CNavLanguageCode &object) __asm__("FUN_08e3c1b0");
-CMostPayload &operator<<(CMostPayload &payload, const CNavDeviationInfo &object) __asm__("FUN_08e3c6f8");
-CMostPayload &operator<<(CMostPayload &payload, const CNavGpsTime &object) __asm__("FUN_08e3cc2c");
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripChangeList &object) __asm__("FUN_08e3d0d8");
-CMostPayload &operator<<(CMostPayload &payload, const CNavDeviationRequest &object) __asm__("FUN_08e3e3e0");
-CMostPayload &operator<<(CMostPayload &payload, const CNavDateTime &object) __asm__("FUN_08e3eaf8");
-CMostPayload &operator<<(CMostPayload &payload, const CNavContainer &object) __asm__("FUN_08e3f14c");
-CMostPayload &operator<<(CMostPayload &payload, const CNavCharacterSetList &object) __asm__("FUN_08e3f3c0");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTrackpointList &object) __asm__("FUN_08e300e0");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTrackpoint &object) __asm__("FUN_08e30fa4");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLinkName &object) __asm__("FUN_08e314f0");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripSegment &object) __asm__("FUN_08e31a18");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripRoute &object) __asm__("FUN_08e31e68");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavSpeakerList &object) __asm__("FUN_08e3260c");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavSignPostList &object) __asm__("FUN_08e33574");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripOrder &object) __asm__("FUN_08e34738");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavPosition &object) __asm__("FUN_08e38830");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavMetricSystemList &object) __asm__("FUN_08e38a68");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLocationDescription &object) __asm__("FUN_08e3a5b4");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavSelectionOptionVector &object) __asm__("FUN_08e3b1d0");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLanguageList &object) __asm__("FUN_08e3b7c8");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLanguageCode &object) __asm__("FUN_08e3c1b0");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavDeviationInfo &object) __asm__("FUN_08e3c6f8");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavGpsTime &object) __asm__("FUN_08e3cc2c");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripChangeList &object) __asm__("FUN_08e3d0d8");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavDeviationRequest &object) __asm__("FUN_08e3e3e0");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavDateTime &object) __asm__("FUN_08e3eaf8");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavContainer &object) __asm__("FUN_08e3f14c");
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavCharacterSetList &object) __asm__("FUN_08e3f3c0");
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTrackpointList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTrackpointList &object)
 {
     return exportObject(payload, object, object.count() * 32 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTrackpoint &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTrackpoint &object)
 {
     return exportObject(payload, object, 2 * PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavLinkName &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLinkName &object)
 {
     return exportObject(payload, object, PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripSegment &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripSegment &object)
 {
     return exportObject(payload, object, PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripRoute &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripRoute &object)
 {
     return exportObject(payload, object, object.count() * 32 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavSpeakerList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavSpeakerList &object)
 {
     return exportObject(payload, object, object.count() * 20 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavSignPostList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavSignPostList &object)
 {
     return exportObject(payload, object, object.count() * 36 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripOrder &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripOrder &object)
 {
     return exportObject(payload, object, object.count() * 2 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavPosition &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavPosition &object)
 {
     return exportObject(payload, object, PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavMetricSystemList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavMetricSystemList &object)
 {
     return exportObject(payload, object, object.count() + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavLocationDescription &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLocationDescription &object)
 {
     return exportObject(payload, object, object.count() * 32 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavSelectionOptionVector &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavSelectionOptionVector &object)
 {
     return exportObject(payload, object, object.count() * 4 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavLanguageList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLanguageList &object)
 {
     return exportObject(payload, object, object.count() * 32 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavLanguageCode &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavLanguageCode &object)
 {
     return exportObject(payload, object, PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavDeviationInfo &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavDeviationInfo &object)
 {
     return exportObject(payload, object, object.count() + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavGpsTime &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavGpsTime &object)
 {
     return exportObject(payload, object, PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavTripChangeList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavTripChangeList &object)
 {
     return exportObject(payload, object, object.count() * 12 + 16);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavDeviationRequest &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavDeviationRequest &object)
 {
     return exportObject(payload, object, object.count() * 32 + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavDateTime &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavDateTime &object)
 {
     return exportObject(payload, object, PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavContainer &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavContainer &object)
 {
     return exportObject(payload, object, object.count() + PAYLOAD_HEADER_SIZE);
 }
 
-CMostPayload &operator<<(CMostPayload &payload, const CNavCharacterSetList &object)
+CHBMemoryStream &operator<<(CHBMemoryStream &payload, const CNavCharacterSetList &object)
 {
     return exportObject(payload, object, object.count() + PAYLOAD_HEADER_SIZE);
 }

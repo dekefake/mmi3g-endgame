@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CGGenLogDevCtrl.h"
 
 extern const char connectErrorText[] __asm__("d_09980b98");
@@ -17,7 +17,7 @@ void CGGenLogDevCtrl::processConnectError(const CLogDevEvent &)
     trace.error(connectErrorText, m_address, m_sink);
     if (m_connect->isErrorPending()) {
         unsigned char code = m_connect->errorCode();
-        CMostPayload data = m_connect->errorData();
+        CHBMemoryStream data = m_connect->errorData();
         trace.error(connectCodeText, code);
         m_connect->clear();
         if (m_retries <= connectErrorRetries(code, data) || m_retries <= maxRetries(code, data)) {
@@ -48,7 +48,7 @@ void CGGenLogDevCtrl::processDisconnectError(const CLogDevEvent &)
     trace.error(disconnectErrorText, m_address, m_sink);
     if (m_disconnect->isErrorPending()) {
         unsigned char code = m_disconnect->errorCode();
-        CMostPayload data = m_disconnect->errorData();
+        CHBMemoryStream data = m_disconnect->errorData();
         trace.error(disconnectCodeText, code);
         m_disconnect->clear();
         if (m_retries <= disconnectErrorRetries(code, data) || m_retries <= maxRetries(code, data)) {

@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN17CInterfaceVersionD1Ev=0x08084da2 */
 
 #include "CInterfaceVersion.h"
+#include "CHBMemoryStream.h"
 
 class CHBString {
 public:
@@ -9,14 +10,6 @@ public:
 
 private:
     int m_0;
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
-
-private:
-    int m_0[6];
 };
 
 struct CPPersistencyAdminProxyAttributes {

@@ -1,8 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CPersistencyFileC1ERKS_=0x0851ad8c _ZN17CInterfaceVersionC1ERKS_=0x08084d7e _ZN17CPersistencyIdMapC2ERKS_=0x08c7b99c _ZN18CPersistencyJobMapC1ERKS_=0x0851aca0 _ZN20CPersistencyFileNameC1ERKS_=0x08519364 _ZN21CPersistencyStreamMapC1ERKS_=0x0851ad08 _ZN23CPersistencyFileContentC1ERKS_=0x0851ad44 _ZTV21CPersistencyStreamMap=0x0954d218 */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN16CPersistencyFileC1ERKS_=0x0851ad8c _ZN17CInterfaceVersionC1ERKS_=0x08084d7e _ZN17CPersistencyIdMapC2ERKS_=0x08c7b99c _ZN18CPersistencyJobMapC1ERKS_=0x0851aca0 _ZN20CPersistencyFileNameC1ERKS_=0x08519364 _ZN21CPersistencyStreamMapC1ERKS_=0x0851ad08 _ZN23CPersistencyFileContentC1ERKS_=0x0851ad44 _ZTV21CPersistencyStreamMap=0x0954d218 */
 #pragma interface
 
 #include "CInterfaceVersion.h"
+#include "CHBMemoryStream.h"
 
 class CPersistencyIdMap {
 public:
@@ -13,20 +14,12 @@ private:
     int m_4[17];
 };
 
-class CHBMessageStream {
-public:
-    CHBMessageStream(const CHBMessageStream &stream);
-
-private:
-    int m_0[6];
-};
-
 class CPersistencyStreamMap : public CPersistencyIdMap {
 public:
     CPersistencyStreamMap(const CPersistencyStreamMap &map);
 
 private:
-    CHBMessageStream m_stream;
+    CHBMemoryStream m_stream;
 };
 
 class CPersistencyJobMap {

@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "../object/CHBClient.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 
 class CDSIShellProxy : public CHBClient {
 public:
@@ -17,7 +17,7 @@ public:
     virtual ~CSPPersistenceEngineeringProxy();
 
     int m_100[3];
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 #endif

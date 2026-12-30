@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
+
+CHBInputStream &operator>>(CHBInputStream &stream, const unsigned char &value) __asm__("FUN_0805e960");
 
 class CTVPageListData;
 class CTunerPropertiesData2;
@@ -9,11 +12,6 @@ class CGEngineeringFSM {
 public:
     void requestType2(const int &, const signed char &) __asm__("FUN_0834fca0");
     void requestType(const int &, const signed char &) __asm__("FUN_08350ad0");
-};
-
-class CHBInputStream {
-public:
-    CHBInputStream &operator>>(const unsigned char &) __asm__("FUN_0805e960");
 };
 
 class CSWDataBuffer : public CHBInputStream {

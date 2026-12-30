@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN28CPersistencyDataSetIndexBaseaSERKS_=0x0851ab04 _ZN19CPersistencyJobList8copyFromERKS_=0x0851aca0 _ZN21CPersistencyFileCache7setUsedEii=0x0851b50c _ZN18CPersistencyFileIO26processTransactionResponseERK21CPersistencyFileIOJob=0x0851f6b0 _ZlsR9CHBStreamRK22CPersistencyFileHeader=0x08522038 _Z18debugPersistConnctv=0x088f2c80 _ZN12CIRCPresCtrl18requestWriteStringERKx=0x088f7940 _ZN12CIRCPresCtrl17requestReadStringERKx=0x088f79a4 _ZN12CIRCPresCtrl17requestWriteArrayERKx=0x088f7a34 _ZN12CIRCPresCtrl16requestReadArrayERKx=0x088f7a98 _ZN15CRACPresCtrlAux12sendBufferOkERKx=0x088fb528 _ZN15CRACPresCtrlAux15sendStringEmptyERKx=0x088fb660 _ZNK6ch_map4HASHEj=0x08c7b830 _ZN6ch_map10init_tableEj=0x08c7b8a0 _ZNK25SSGDriveControlAttribute2eqERKS_=0x08f6ff98 _ZN3LogC1EPK12CHBTraceInfo=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN9CHBStringD1Ev=0x08077774 _ZN7CIdListC1Ev=0x08099b5c _ZN7CIdListD1Ev=0x080728e0 _ZN28CPersistencyTransactionEventC1EiRK20CPersistencyResponse=0x085164c8 _ZN28CPersistencyTransactionEventD1Ev=0x085164e4 _ZN32CPersistenceNotificationConsumerC1Ev=0x088f2c3c */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 typedef unsigned int size_t;
 
@@ -78,12 +80,8 @@ void ch_map::init_table(unsigned T) {
     m_table->m_key = m_defaultKey;
 }
 
-struct CMostPayload {
-    CMostPayload &operator=(const CMostPayload &other) __asm__("FUN_0807d6b4");
-};
-
 class CPersistencyDataSetIndexBase : public ch_map {
-    CMostPayload m_payload;
+    CHBMemoryStream m_payload;
 public:
     CPersistencyDataSetIndexBase &operator=(const CPersistencyDataSetIndexBase &other);
 };

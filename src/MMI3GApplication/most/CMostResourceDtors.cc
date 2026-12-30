@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CTmcIdListD1Ev=0x0804d504 _ZN12CDTCPJobListD1Ev=0x0805f374 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN14CtemicscpMutexD1Ev=0x08084844 _ZN15CGGenLogDevCtrlD0Ev=0x0903d674 _ZN15CGGenLogDevCtrlD1Ev=0x0903d700 _ZN22CGGenLogDevCtrlMemberAD1Ev=0x0903d0ec _ZN25CHBCentralResourceManagerD0Ev=0x09047058 _ZN25CHBCentralResourceManagerD1Ev=0x0904710c _ZN26CGGenLogDevCtrlPrimaryBaseD2Ev=0x080b43a4 _ZN28CGGenLogDevCtrlSecondaryBaseD2Ev=0x08084bf8 _ZN29CtemicbluetoothmostdeviceCtrlD0Ev=0x089d9ebc _ZN29CtemicphonebookmostdeviceCtrlD0Ev=0x089db4dc _ZN32CHBCentralResourceManagerMemberAD1Ev=0x09046f74 _ZN32CHBCentralResourceManagerMemberBD1Ev=0x0904a9a0 _ZN32CHBCentralResourceManagerMemberCD1Ev=0x09047034 _ZN32CHBCentralResourceManagerMemberFD1Ev=0x0904b124 _ZN36CHBCentralResourceManagerQuinaryBaseD2Ev=0x09042820 _ZN40CtemicbluetoothmostdeviceCtrlPrimaryBaseD2Ev=0x089ed970 _ZN40CtemicphonebookmostdeviceCtrlPrimaryBaseD2Ev=0x089ed970 _ZTV15CGGenLogDevCtrl=0x099807fc _ZTV25CHBCentralResourceManager=0x099833ec _ZTV29CtemicbluetoothmostdeviceCtrl=0x09723754 _ZTV29CtemicphonebookmostdeviceCtrl=0x09724114 _ZTV27CtemicBluetoothEventHandler=0x097237e8 _ZN27CtemicBluetoothEventHandlerD1Ev=0x089d9e3c _ZTV23CtemicPhoneEventHandler=0x097255fc _ZN23CtemicPhoneEventHandlerD1Ev=0x089dfa08 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CTmcIdListD1Ev=0x0804d504 _ZN12CDTCPJobListD1Ev=0x0805f374 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN14CtemicscpMutexD1Ev=0x08084844 _ZN15CGGenLogDevCtrlD0Ev=0x0903d674 _ZN15CGGenLogDevCtrlD1Ev=0x0903d700 _ZN22CGGenLogDevCtrlMemberAD1Ev=0x0903d0ec _ZN25CHBCentralResourceManagerD0Ev=0x09047058 _ZN25CHBCentralResourceManagerD1Ev=0x0904710c _ZN26CGGenLogDevCtrlPrimaryBaseD2Ev=0x080b43a4 _ZN28CGGenLogDevCtrlSecondaryBaseD2Ev=0x08084bf8 _ZN29CtemicbluetoothmostdeviceCtrlD0Ev=0x089d9ebc _ZN29CtemicphonebookmostdeviceCtrlD0Ev=0x089db4dc _ZN32CHBCentralResourceManagerMemberAD1Ev=0x09046f74 _ZN32CHBCentralResourceManagerMemberBD1Ev=0x0904a9a0 _ZN32CHBCentralResourceManagerMemberCD1Ev=0x09047034 _ZN32CHBCentralResourceManagerMemberFD1Ev=0x0904b124 _ZN36CHBCentralResourceManagerQuinaryBaseD2Ev=0x09042820 _ZN40CtemicbluetoothmostdeviceCtrlPrimaryBaseD2Ev=0x089ed970 _ZN40CtemicphonebookmostdeviceCtrlPrimaryBaseD2Ev=0x089ed970 _ZTV15CGGenLogDevCtrl=0x099807fc _ZTV25CHBCentralResourceManager=0x099833ec _ZTV29CtemicbluetoothmostdeviceCtrl=0x09723754 _ZTV29CtemicphonebookmostdeviceCtrl=0x09724114 _ZTV27CtemicBluetoothEventHandler=0x097237e8 _ZN27CtemicBluetoothEventHandlerD1Ev=0x089d9e3c _ZTV23CtemicPhoneEventHandler=0x097255fc _ZN23CtemicPhoneEventHandlerD1Ev=0x089dfa08 _ZdlPv=0x0807e414 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 void detach_0808fecc(void *obj, void *p0) __asm__("FUN_0808fecc");
 class CtemicbluetoothmostdeviceCtrlPrimaryBase {
@@ -130,12 +132,6 @@ public:
     int m_data;
 };
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-    int m_data;
-};
-
 class CDTCPJobList {
 public:
     ~CDTCPJobList();
@@ -152,8 +148,8 @@ private:
     int m_padB[6];
     CGGenLogDevCtrlMemberA m_fieldB;
     int m_padC[12];
-    CMostPayload m_fieldC;
-    int m_padD[7];
+    CHBMemoryStream m_fieldC;
+    int m_padD[2];
     CDTCPJobList m_fieldD;
 };
 

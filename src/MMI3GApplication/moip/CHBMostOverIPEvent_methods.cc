@@ -1,5 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMoipMessageC1Ev=0x0808cd14 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN18CHBMostOverIPEventC1ERK12CMoipVersion=0x08df5898 _ZN18CHBMostOverIPEventC1ERK16CMoipSyncChannelRK16CHBMessageStream=0x08df591c memset=0x0804b7cc */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CMoipMessageC1Ev=0x0808cd14 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN18CHBMostOverIPEventC1ERK12CMoipVersion=0x08df5898 _ZN18CHBMostOverIPEventC1ERK16CMoipSyncChannelRK16CHBMessageStream=0x08df591c memset=0x0804b7cc */
+
+#include "CHBMemoryStream.h"
+
 class CMoipVersion;
 class CMoipSyncChannel;
 class CHBMessageStream;
@@ -13,14 +16,6 @@ public:
     char m_data0[44];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CHBMostOverIPEvent {
 public:
     CHBMostOverIPEvent(const CMoipVersion &moipVersion);
@@ -28,7 +23,7 @@ public:
 
     char m_unused0[16];
     CMoipMessage m_16;
-    CMostPayload m_60;
+    CHBMemoryStream m_60;
 };
 
 class SData {

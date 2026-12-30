@@ -1,27 +1,20 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN13CNavByteListAC1ERKS_=0x081d04c8 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16SLaneDescriptionC1ERKS_=0x081d07a8 _ZN17CGNavDevLaneInfosC1Ev=0x08e3c890 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN19CNavSpeechLanguagesC1Ei=0x08e3b8ac _ZN23CSNCNavSpeechOutputDataC1ER15CHBOutputStream=0x081cf28c _ZN23CSNCNavSpeechOutputDataC1Ev=0x081cf130 _ZN25CGNavDevAvailableSpeakersC1Ei=0x08e3274c _ZN27CSNCNavSpeechOutputStubDataC1Ev=0x081da55c _ZN6SData5C1ERK5SDataRK16CHBMessageStream=0x081c8f28 _ZN6SData6C2EPKS_=0x081d044c _ZN9CTurnListC1ERKS_=0x081cfe88 _ZTV13CNavByteListA=0x0986a054 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CNavByteListAC1ERKS_=0x081d04c8 _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16SLaneDescriptionC1ERKS_=0x081d07a8 _ZN17CGNavDevLaneInfosC1Ev=0x08e3c890 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN19CNavSpeechLanguagesC1Ei=0x08e3b8ac _ZN23CSNCNavSpeechOutputDataC1ER15CHBOutputStream=0x081cf28c _ZN23CSNCNavSpeechOutputDataC1Ev=0x081cf130 _ZN25CGNavDevAvailableSpeakersC1Ei=0x08e3274c _ZN27CSNCNavSpeechOutputStubDataC1Ev=0x081da55c _ZN6SData5C1ERK5SDataRK15CHBMemoryStream=0x081c8f28 _ZN6SData6C2EPKS_=0x081d044c _ZN9CTurnListC1ERKS_=0x081cfe88 _ZTV13CNavByteListA=0x0986a054 */
 #pragma interface
 
-class CHBOutputStream;
+#include "CHBMemoryStream.h"
+
 class SData;
 class CMostProperty;
 class SData2;
 
-class CHBMessageStream {
-public:
-    CHBMessageStream(const CHBMessageStream &other);
-    ~CHBMessageStream();
-
-    char m_data[4];
-};
-
 class SData5 {
 public:
-    SData5(const SData &data, const CHBMessageStream &hbMessageStream);
+    SData5(const SData &data, const CHBMemoryStream &hbMessageStream);
 
     signed char m_0;
     char m_unused1[3];
-    CHBMessageStream m_4;
+    CHBMemoryStream m_4;
 };
 
 class CSyncDeviceClient {
@@ -81,21 +74,13 @@ public:
     CGNavDevAvailableSpeakers m_88;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CTurnList {
 public:
     CTurnList(const CTurnList &other);
     CTurnList &operator=(const CTurnList &other) __asm__("FUN_081cfe5c");
 
     char m_unused0[4];
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 class SData6 {
@@ -184,7 +169,7 @@ public:
 SData3 *query(SData3 *object, SData4 *object2) __asm__("FUN_081d05ac");
 CHBOutputStream &operator<<(CHBOutputStream &stream, const CNavSpeechLanguages &value) __asm__("FUN_081cf1cc");
 
-SData5::SData5(const SData &data, const CHBMessageStream &hbMessageStream)
+SData5::SData5(const SData &data, const CHBMemoryStream &hbMessageStream)
     : m_0(data.m_0), m_4(hbMessageStream)
 {
 }

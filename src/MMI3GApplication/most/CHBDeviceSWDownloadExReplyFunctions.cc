@@ -2,6 +2,7 @@
 /* asmtree-syms: _ZN16CMostFunctionMapC1Ev=0x0808f360 _ZN16CMostFunctionMapD1Ev=0x0808f138 _ZN19CMostFunctionIdListC1Ei=0x0806b5d4 _ZN19CMostFunctionIdListD1Ev=0x080624a4 _ZN15CHBQueueAddressC1Eti=0x08073d1c _ZN16CHBThreadAddressC1Eii=0x08072668 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBIOStream.h"
 
 extern const unsigned short functionIdsKey __asm__("d_095e4fd0");
 extern const unsigned short notificationKey __asm__("d_095e4fce");
@@ -9,16 +10,6 @@ extern const unsigned char invalidOperation __asm__("d_095e4fcd");
 extern const unsigned char invalidLength __asm__("d_095e4fcc");
 
 int hbThreadId() __asm__("FUN_08083014");
-
-class CHBOutputStream {
-private:
-    int m_0;
-};
-
-class CHBInputStream {
-private:
-    int m_0;
-};
 
 class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
 public:

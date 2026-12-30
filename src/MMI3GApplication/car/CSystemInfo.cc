@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 __udivdi3_i4=0x0804c428 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 __udivdi3_i4=0x0804c428 */
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo tiPrintInfo __asm__("d_09d02314");
 extern const CHBTraceInfo tiCheckSyncState __asm__("d_09d02320");
@@ -23,13 +24,6 @@ unsigned long long hbClockTime(int id) __asm__("FUN_080807f0");
 struct CSPHPersistenceData {
     const char &at(int index) const __asm__("FUN_0832be04");
     int m_0[4];
-};
-
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-    int m_0[6];
 };
 
 struct CReceivedMap {
@@ -95,7 +89,7 @@ int CSystemInfo::isComplete()
 void CSystemInfo::setRelease(int id, const CSPHPersistenceData &data)
 {
     CHBTrace t(&tiSetSwReleaseLog);
-    CMostPayload payload;
+    CHBMemoryStream payload;
     char name[64];
     int length = data.at(7);
     if (length > 63)

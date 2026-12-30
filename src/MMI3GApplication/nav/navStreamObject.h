@@ -5,11 +5,11 @@
 
 #pragma interface
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class CHBByteReader {
 public:
-    CHBByteReader(const CMostPayload &payload);
+    CHBByteReader(const CHBMemoryStream &payload);
     ~CHBByteReader();
     void read(unsigned char &value) __asm__("FUN_08df0d28");
     void read(unsigned short &value) __asm__("FUN_08df0dec");

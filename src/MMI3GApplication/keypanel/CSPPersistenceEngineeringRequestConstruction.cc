@@ -1,13 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN32CSPPersistenceEngineeringRequestC1Ev=0x087074fc _ZN12CMostPayloadD1Ev=0x0807d524 _ZN32CSPPersistenceEngineeringRequestD1Ev=0x08707514 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN32CSPPersistenceEngineeringRequestC1Ev=0x087074fc _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN32CSPPersistenceEngineeringRequestD1Ev=0x08707514 */
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CSPPersistenceEngineeringRequest {
 public:
@@ -16,7 +10,7 @@ public:
 
 private:
     int m_0;
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 CSPPersistenceEngineeringRequest::CSPPersistenceEngineeringRequest()

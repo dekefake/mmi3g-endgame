@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN3LogC1EPv=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9L0842b944C1Ev=0x08429bd8 _ZN9L0842b944D1Ev=0x0805f374 _ZN9L08434394C1Ev=0x084331c0 _ZN9L08434394D1Ev=0x08431658 _ZN9L08434394aSERK9R08434394=0x08434320 _ZN9R08434394D1Ev=0x0807d524 _ZN9T0842adccC1Ev=0x084297b0 _ZN9T0842adccD1Ev=0x084297ce _ZN9L08434470C1Ev=0x084331c0 _ZN9L08434470D1Ev=0x08431658 _ZN9L08434470aSERK9R08434470=0x08434320 _ZN9R08434470D1Ev=0x0807d524 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN3LogC1EPv=0x08079758 _ZN3LogD1Ev=0x0807970c _ZN9L0842b944C1Ev=0x08429bd8 _ZN9L0842b944D1Ev=0x0805f374 _ZN9L08434394C1Ev=0x084331c0 _ZN9L08434394D1Ev=0x08431658 _ZN9L08434394aSERK15CHBMemoryStream=0x08434320 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN9T0842adccC1Ev=0x084297b0 _ZN9T0842adccD1Ev=0x084297ce _ZN9L08434470C1Ev=0x084331c0 _ZN9L08434470D1Ev=0x08431658 _ZN9L08434470aSERK15CHBMemoryStream=0x08434320 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
+
+#include "CHBMemoryStream.h"
 
 extern char d_09cdbef0[] __asm__("d_09cdbef0");
 struct Log {
@@ -143,10 +145,6 @@ int f08435fc0(S08435fc0 *self, E08435fc0 *e)
 
 extern char d_09cdbf9c[] __asm__("d_09cdbf9c");
 extern const char d_095169d8[] __asm__("d_095169d8");
-struct R08434394 {
-    ~R08434394();
-    char m[24];
-};
 struct E08434394 {
     int m_0;
     int m_4;
@@ -156,7 +154,7 @@ struct L08434394 {
     char m_pad[20];
     L08434394();
     ~L08434394();
-    L08434394 &operator=(const R08434394 &o);
+    L08434394 &operator=(const CHBMemoryStream &o);
     E08434394 *at(int i) __asm__("FUN_0843184c");
 };
 struct S08434394 {
@@ -164,7 +162,7 @@ struct S08434394 {
     unsigned char m_4;
     unsigned char m_5;
 };
-R08434394 query08434394(void *h, unsigned char a, unsigned char b, const int &n) __asm__("FUN_0842e4f0");
+CHBMemoryStream query08434394(void *h, unsigned char a, unsigned char b, const int &n) __asm__("FUN_0842e4f0");
 int f08434394(S08434394 *s) __asm__("FUN_08434394");
 int f08434394(S08434394 *s)
 {
@@ -358,10 +356,6 @@ void f0842bd88(S0842bd88 *self, int arg)
     }
 }
 
-struct R08434470 {
-    ~R08434470();
-    char m[24];
-};
 struct E08434470 {
     unsigned char m_0;
     int m_4;
@@ -371,7 +365,7 @@ struct L08434470 {
     char m_pad[20];
     L08434470();
     ~L08434470();
-    L08434470 &operator=(const R08434470 &o);
+    L08434470 &operator=(const CHBMemoryStream &o);
     E08434470 *at(int i) __asm__("FUN_0843184c");
 };
 struct S08434470 {
@@ -379,7 +373,7 @@ struct S08434470 {
     unsigned char m_4;
     unsigned char m_5;
 };
-R08434470 query08434470(void *h, unsigned char a, unsigned char b, const int &n) __asm__("FUN_0842e4f0");
+CHBMemoryStream query08434470(void *h, unsigned char a, unsigned char b, const int &n) __asm__("FUN_0842e4f0");
 int f08434470(S08434470 *s, unsigned char key) __asm__("FUN_08434470");
 int f08434470(S08434470 *s, unsigned char key)
 {

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CGSegmentIdD1Ev=0x081b0388 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN11CTripChangeD1Ev=0x08e3cec4 _ZN12CChannelListD1Ev=0x0808588c _ZN9CHBStringD1Ev=0x08077774 _ZN17CDeviationRequestD1Ev=0x08e3dfdc _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN18CNavTripDefinitionD1Ev=0x08e322b0 _ZN11CMostHandleD2Ev=0x08defd54 _ZN23CSNCNavRouteRequestDataD1Ev=0x081d5188 */
+/* asmtree-syms: _ZN11CGSegmentIdD1Ev=0x081b0388 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN11CTripChangeD1Ev=0x08e3cec4 _ZN12CChannelListD1Ev=0x0808588c _ZN9CHBStringD1Ev=0x08077774 _ZN17CDeviationRequestD1Ev=0x08e3dfdc _ZN13CNavTripStartD1Ev=0x08e3aab0 _ZN18CNavTripDefinitionD1Ev=0x08e322b0 _ZN11CMostHandleD2Ev=0x08defd54 _ZN23CSNCNavRouteRequestDataD1Ev=0x081d5188 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 class CChannelList {
 public:
@@ -28,13 +29,6 @@ public:
     ~CMostHandle();
 
     int m_0[3];
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
 };
 
 class CNavTripDefinition {
@@ -80,8 +74,7 @@ private:
     int m_2392[3];
     CTripChange m_2404;
     int m_2408[52];
-    CMostPayload m_2616;
-    int m_2620[5];
+    CHBMemoryStream m_2616;
     CGSegmentId m_2640;
 };
 

@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CLinearizerC1ER15CFeatureBuilder=0x08e5b2ac _ZN9CHBStringD1Ev=0x08077774 _ZN11CLinearizerD1Ev=0x08e5b2c4 _ZN14CGrammarHeaderC1Ev=0x08e5b834 _ZN18CGrammarReaderDataD1Ev=0x08e5cecc _ZN12CMostPayloadD1Ev=0x0807d524 _ZN14CGrammarReaderD1Ev=0x08e5cf08 _ZN19CFeatureBuilderBaseD2Ev=0x08e5a6f0 _ZN15CFeatureBuilderD1Ev=0x08e5da48 _ZN12CUnifyEngineC1Ev=0x08e5dd2c _ZN23CFeatureCounterIteratorC1EPK15CFeatureCounter=0x08e5dfb2 _ZN17CInterfaceVersionC1Ettt=0x08084d2c */
+/* asmtree-syms: _ZN11CLinearizerC1ER15CFeatureBuilder=0x08e5b2ac _ZN9CHBStringD1Ev=0x08077774 _ZN11CLinearizerD1Ev=0x08e5b2c4 _ZN14CGrammarHeaderC1Ev=0x08e5b834 _ZN18CGrammarReaderDataD1Ev=0x08e5cecc _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN14CGrammarReaderD1Ev=0x08e5cf08 _ZN19CFeatureBuilderBaseD2Ev=0x08e5a6f0 _ZN15CFeatureBuilderD1Ev=0x08e5da48 _ZN12CUnifyEngineC1Ev=0x08e5dd2c _ZN23CFeatureCounterIteratorC1EPK15CFeatureCounter=0x08e5dfb2 _ZN17CInterfaceVersionC1Ettt=0x08084d2c */
 #include "CHBString.h"
 #include "CInterfaceVersion.h"
+#include "CHBMemoryStream.h"
 
 class CFeatureCounter;
 
@@ -42,20 +43,12 @@ public:
     int m_0;
 };
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
-
 class CGrammarReader {
 public:
     ~CGrammarReader();
 
     int m_0[4];
-    CMostPayload m_16;
-    int m_20[5];
+    CHBMemoryStream m_16;
     CGrammarReaderData m_40;
 };
 

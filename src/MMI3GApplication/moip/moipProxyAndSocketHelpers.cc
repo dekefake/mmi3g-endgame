@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls -fno-builtin -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN12CMoipMessageaSERKS_=0x0808cde8 _ZN21CNavDevCtrlBaseConfigC1ERK9CHBString=0x0818217c _ZN14CSPNavFeatures9callback2EP15CHBWorkerRunner=0x0818337c _ZN20CHBMOSTOverIPManager18findProxyLogDeviceEhh=0x08185274 _ZN20CHBMOSTOverIPManager15findProxyDeviceEhh=0x081853b8 _ZN16CTcpClientSocket4initEiPKc=0x08c77584 _ZTV21CNavDevCtrlBaseConfig=0x09402864 _ZN14CConsoleClientC2Ev=0x08075388 _ZN9CHBStringC1EPKc=0x08078040 _ZN30CLogFuncPropUnclassifiedObjectC1EPvti=0x08186d88 _ZN30CLogFuncPropUnclassifiedObjectD1Ev=0x08186dac _ZN14CSocketAddressC1EiiPKc=0x086fbc14 _ZN14CSocketAddressD1Ev=0x086fbc68 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 
@@ -16,14 +18,9 @@ struct CHBMostOutMessage {
     CHBMostOutMessage &copyHeader(const CHBMostOutMessage &other) __asm__("FUN_0808d22c");
 };
 
-struct CMostPayload {
-    int m_data[6];
-    CMostPayload &operator=(const CMostPayload &other) __asm__("FUN_0807d6b4");
-};
-
 class CMoipMessage {
     CHBMostOutMessage m_hdr;
-    CMostPayload m_payload;
+    CHBMemoryStream m_payload;
     int m_36;
     int m_40;
 public:

@@ -2,12 +2,7 @@
 /* asmtree-syms: _ZN13CHBWaveStreamC1Ev=0x0854ec98 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZTV13CHBWaveStream=0x095591ac */
 #pragma interface
 
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-
-    int m_0[6];
-};
+#include "CHBMemoryStream.h"
 
 class CHBWaveStream {
 public:

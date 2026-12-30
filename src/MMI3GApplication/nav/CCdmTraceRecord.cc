@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN15CCdmTraceRecordC1EPKv=0x08e94d20 _ZN14SotLogTelegramD2Ev=0x08e94d88 _ZN19SSensorMessageEntryC1Ev=0x08eef3d8 _ZN18SSensorMessageItemC1Ev=0x08eef3f4 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ER15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN15CCdmTraceRecordC1EPKv=0x08e94d20 _ZN14SotLogTelegramD2Ev=0x08e94d88 _ZN19SSensorMessageEntryC1Ev=0x08eef3d8 _ZN18SSensorMessageItemC1Ev=0x08eef3f4 */
 #pragma interface
 
-class CMostPayload;
+class CHBMemoryStream;
 class CNavTraceChannel;
 
 class CHBLogdevStream {
@@ -17,7 +17,7 @@ public:
 
 class CHBByteReader : public CHBIStreamMOSTRead {
 public:
-    CHBByteReader(CMostPayload &);
+    CHBByteReader(CHBMemoryStream &);
     ~CHBByteReader();
     void read(const unsigned char &) __asm__("FUN_08df0d28");
 
@@ -145,14 +145,14 @@ void addNameToChecksum(const int &, const char *) __asm__("FUN_08e822a0");
 int calcChecksum(int, const void *, int) __asm__("FUN_08e83524");
 int handle(CCdmTraceRecord *, int) __asm__("FUN_08e94bd0");
 const char *getVersionEntry(unsigned, const int *) __asm__("FUN_09388060");
-int readStream(CNavKindDataData *navKindDataData, CMostPayload *mostPayload) __asm__("FUN_08e3d770");
+int readStream(CNavKindDataData *navKindDataData, CHBMemoryStream *mostPayload) __asm__("FUN_08e3d770");
 int calcSectionSeed(unsigned value) __asm__("FUN_08e822fc");
 void traceNavDbHeader(CNavTraceChannel &navTraceChannel, const void *value, int value2) __asm__("FUN_08e94e10");
 void traceComparison(CNavTraceChannel &navTraceChannel, const void *value, int value2, int value3) __asm__("FUN_08e94e64");
 void update(SSensorMessageListener *sensorMessageListener) __asm__("FUN_08eef460");
 void update2(SSensorMessageListener2 *sensorMessageListener2) __asm__("FUN_08eef498");
 
-int readStream(CNavKindDataData *navKindDataData, CMostPayload *mostPayload)
+int readStream(CNavKindDataData *navKindDataData, CHBMemoryStream *mostPayload)
 {
     navKindDataData->m_flag = 0;
     navKindDataData->m_logdevStream.empty();

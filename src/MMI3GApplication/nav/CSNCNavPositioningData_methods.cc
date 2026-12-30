@@ -1,7 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN11CGSegmentIdC1Ev=0x081b030c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CWgsPositionC1Ev=0x081d5bcc _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14SNavLocRawdataC1Ev=0x081d5a9c _ZN15SNavGpsAccuracyC1Ev=0x081d59d4 _ZN15SNavGpsPositionC1Ev=0x08e3ca5c _ZN16CNavRouteSectionC1Ev=0x081d2b1c _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN21CNavSelectionCriteriaC1Ev=0x08e3a9fc _ZN22CSNCNavPositioningDataC1ER15CHBOutputStream=0x081d73c4 _ZN22CSNCNavPositioningDataC1Ev=0x081d6fcc _ZN22SNavCarDisplayPositionC1Ev=0x081d5cdc _ZN22SNavPositionAttributesC1Ev=0x081d5c34 _ZN25CSNCNavPositioningRequestC1ER15CHBOutputStream=0x081d7944 _ZN25CSNCNavPositioningRequestC1Ev=0x081d788c */
-class CHBOutputStream;
-class CHBInputStream;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN11CGSegmentIdC1Ev=0x081b030c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN12CWgsPositionC1Ev=0x081d5bcc _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14SNavLocRawdataC1Ev=0x081d5a9c _ZN15SNavGpsAccuracyC1Ev=0x081d59d4 _ZN15SNavGpsPositionC1Ev=0x08e3ca5c _ZN16CNavRouteSectionC1Ev=0x081d2b1c _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN21CNavSelectionCriteriaC1Ev=0x08e3a9fc _ZN22CSNCNavPositioningDataC1ER15CHBOutputStream=0x081d73c4 _ZN22CSNCNavPositioningDataC1Ev=0x081d6fcc _ZN22SNavCarDisplayPositionC1Ev=0x081d5cdc _ZN22SNavPositionAttributesC1Ev=0x081d5c34 _ZN25CSNCNavPositioningRequestC1ER15CHBOutputStream=0x081d7944 _ZN25CSNCNavPositioningRequestC1Ev=0x081d788c */
+
+#include "CHBMemoryStream.h"
 
 class CManeuver {
 public:
@@ -191,14 +191,6 @@ public:
     char m_data0[68];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CSNCNavPositioningData {
 public:
     CSNCNavPositioningData();
@@ -213,7 +205,7 @@ public:
     CWgsPosition m_240;
     CHBMessageAddress m_256;
     CNavSelectionCriteria m_268;
-    CMostPayload m_336;
+    CHBMemoryStream m_336;
 };
 
 class CSNCNavPositioningRequest {
@@ -223,7 +215,7 @@ public:
 
     CWgsPosition m_0;
     CHBMessageAddress m_16;
-    CMostPayload m_28;
+    CHBMemoryStream m_28;
 };
 
 class CHBPairList {

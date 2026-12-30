@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZTV18CRoutingController=0x095da838 _ZN22CRoutingControllerBaseD2Ev=0x08fe6328 _ZN25CRoutingControllerBase364D2Ev=0x08fd1e34 _ZN25CRoutingControllerBase472D2Ev=0x0907f890 _ZN13CRoutingQueueD1Ev=0x0873ac70 _ZN13CRoutingTableD1Ev=0x0873f1ec _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN18CRoutingControllerD0Ev=0x0873ace0 _ZN18CRoutingControllerD1Ev=0x0873ae00 */
 
+#include "CHBMemoryStream.h"
+
 class CRoutingControllerRoot0 {
 public:
     virtual ~CRoutingControllerRoot0();
@@ -170,15 +172,6 @@ public:
 
 private:
     int m_0[42];
-};
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-    ~CHBMemoryStream();
-
-private:
-    int m_0[6];
 };
 
 class CRoutingController : public CRoutingControllerBase, public CRoutingControllerBase364, public CRoutingControllerBase472 {

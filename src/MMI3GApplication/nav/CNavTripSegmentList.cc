@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _ZN15CNavTripSegmentC1Ev=0x08e31aa0 _ZTV15CNavTripSegment=0x09868c04 _ZNK7CHBListI15CNavTripSegmentEixEi=0x08e31f8c _ZN7CHBListI15CNavTripSegmentEixEi=0x08e3207c _ZN7CHBListI15CNavTripSegmentE6appendERKS0_=0x08e32460 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _ZN15CNavTripSegmentC1Ev=0x08e31aa0 _ZTV15CNavTripSegment=0x09868c04 _ZNK7CHBListI15CNavTripSegmentEixEi=0x08e31f8c _ZN7CHBListI15CNavTripSegmentEixEi=0x08e3207c _ZN7CHBListI15CNavTripSegmentE6appendERKS0_=0x08e32460 */
 #include "CNavTripSegmentList.h"
 
 extern template struct CHBList<CNavTripSegment>;
@@ -47,7 +47,7 @@ CNavTripSegment &CNavTripSegment::operator=(const CNavTripSegment &other)
     return *this;
 }
 
-bool CNavTripSegment::readFromStream(const CMostPayload &payload)
+bool CNavTripSegment::readFromStream(const CHBMemoryStream &payload)
 {
     CHBTrace trace(&tripSegmentReadTrace);
     CHBByteReader reader(payload);
@@ -135,7 +135,7 @@ CNavTripSegment &CNavTripSegmentList::operator[](int index)
     return m_segments[index];
 }
 
-bool CNavTripSegmentList::readFromStream(const CMostPayload &payload)
+bool CNavTripSegmentList::readFromStream(const CHBMemoryStream &payload)
 {
     bool ok = true;
     clear();

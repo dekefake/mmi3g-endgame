@@ -12,10 +12,10 @@ private:
     int m_0[4];
 };
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
-    bool operator==(const CMostPayload &other) const __asm__("FUN_0807d8e4");
-    CMostPayload &operator=(const CMostPayload &other) __asm__("FUN_0807d6b4");
+    bool operator==(const CHBMemoryStream &other) const __asm__("FUN_0807d8e4");
+    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
 
 private:
     int m_0[4];
@@ -40,7 +40,7 @@ public:
     void setAttribute12(const int &value) __asm__("FUN_08477398");
     void setAttribute9(unsigned char value) __asm__("FUN_0847745c");
     void setAttribute7(const unsigned char &value) __asm__("FUN_084774c8");
-    void setAttribute13(const CMostPayload &value) __asm__("FUN_0847750c");
+    void setAttribute13(const CHBMemoryStream &value) __asm__("FUN_0847750c");
     void setAttribute6(unsigned char value) __asm__("FUN_0847756c");
     void setAttribute3(const int &value) __asm__("FUN_084775d8");
     void setAttribute2(int value) __asm__("FUN_08477618");
@@ -58,7 +58,7 @@ private:
     int m_attribute3;
     int m_200[7];
     unsigned char m_attribute6;
-    CMostPayload m_attribute13;
+    CHBMemoryStream m_attribute13;
     int m_248[2];
     unsigned char m_attribute7;
     int m_260[6];
@@ -160,7 +160,7 @@ void CTVHI01ServiceBase::setAttribute7(const unsigned char &value)
     }
 }
 
-void CTVHI01ServiceBase::setAttribute13(const CMostPayload &value)
+void CTVHI01ServiceBase::setAttribute13(const CHBMemoryStream &value)
 {
     if (m_attribute13State != ATTRIBUTE_VALID || !(m_attribute13 == value)) {
         m_attribute13 = value;

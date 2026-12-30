@@ -1,8 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CHddSmartLogC1Ev=0x08539984 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN17CHddDriveIdentityC1Ev=0x08539868 _ZN18CHddMgrIntBaseDataC1Ev=0x08539510 _ZN18CHddTimingSettingsC1Ev=0x08539918 _ZN19CHddMgrIntBaseData2C1Ev=0x08539a20 _ZN19CHddMgrIntResponse2C1ER15CHBOutputStream=0x0852dc20 _ZN20CEventRecord12Field5C1Ev=0x0852c178 _ZN25CSGPersistencyRequestDataC1Ev=0x08084d46 _ZN28CSGPersistencyClientRequest2C1ER15CHBOutputStream=0x0852859c _ZN28CSGPersistencyClientRequest2C1Ev=0x08528504 _ZN28CSGPersistencyClientResponseC1ERKS_=0x08528170 _ZN30CHddPartitionDetailsResultBaseC1Ev=0x0852c3f8 */
+/* asmtree-syms: _ZN12CHddSmartLogC1Ev=0x08539984 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CHddOperationC1Ev=0x08539424 _ZN15CHddTemperatureC1Ev=0x085393ac _ZN17CHddDriveIdentityC1Ev=0x08539868 _ZN18CHddMgrIntBaseDataC1Ev=0x08539510 _ZN18CHddTimingSettingsC1Ev=0x08539918 _ZN19CHddMgrIntBaseData2C1Ev=0x08539a20 _ZN19CHddMgrIntResponse2C1ER15CHBOutputStream=0x0852dc20 _ZN20CEventRecord12Field5C1Ev=0x0852c178 _ZN25CSGPersistencyRequestDataC1Ev=0x08084d46 _ZN28CSGPersistencyClientRequest2C1ER15CHBOutputStream=0x0852859c _ZN28CSGPersistencyClientRequest2C1Ev=0x08528504 _ZN28CSGPersistencyClientResponseC1ERKS_=0x08528170 _ZN30CHddPartitionDetailsResultBaseC1Ev=0x0852c3f8 */
 #include "CHBString.h"
-
-class CHBOutputStream;
+#include "CHBMemoryStream.h"
 
 class CSGPersistencyClientResponse {
 public:
@@ -20,14 +19,6 @@ public:
     char m_data0[6];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CSGPersistencyClientRequest {
 public:
     char m_data0[2];
@@ -40,7 +31,7 @@ public:
 
     CSGPersistencyClientRequest m_0;
     CSGPersistencyRequestData m_2;
-    CMostPayload m_8;
+    CHBMemoryStream m_8;
 };
 
 class CHddOperation {

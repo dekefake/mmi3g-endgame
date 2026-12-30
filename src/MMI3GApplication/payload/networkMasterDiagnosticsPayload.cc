@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR31ENetworkMasterDiagnosticsValue1=0x08dee53c _ZlsR15CHBOutputStreamRK31ENetworkMasterDiagnosticsValue1=0x08dee55a _ZrsR14CHBInputStreamR35CSGNetworkMasterDiagnosticsResponse=0x08dee578 _ZrsR14CHBInputStreamRi=0x0805e9d8 _ZrsR14CHBInputStreamRb=0x0805e960 _ZlsR15CHBOutputStreamRK35CSGNetworkMasterDiagnosticsResponse=0x08dee62c _ZlsR15CHBOutputStreamRKi=0x0805e9f6 _ZlsR15CHBOutputStreamRKb=0x0805e97e _ZrsR14CHBInputStreamR34CSGNetworkMasterDiagnosticsRequest=0x08dee978 _ZrsR14CHBInputStreamR9CHBString=0x0807809c _ZlsR15CHBOutputStreamRK34CSGNetworkMasterDiagnosticsRequest=0x08dee9bc _ZlsR15CHBOutputStreamRK9CHBString=0x08077954 */
 #include "networkMasterDiagnosticsPayload.h"
 

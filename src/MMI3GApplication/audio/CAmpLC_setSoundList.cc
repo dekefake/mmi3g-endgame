@@ -1,22 +1,15 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CHBMessageStreamD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
+
+CHBMemoryStream &operator>>(CHBMemoryStream &stream, unsigned char &value) __asm__("FUN_0805e960");
 
 extern const CHBTraceInfo traceAmpLCSoundList __asm__("d_09cd91b0");
 extern const char msgValidSoundModes[] __asm__("s_094985c0");
 extern const char msgSoundMode[] __asm__("s_094985f0");
 extern const char msgUnexpectedDatatype[] __asm__("s_09498600");
 extern const char msgUnexpectedPos[] __asm__("s_09498624");
-
-class CHBMessageStream {
-public:
-    CHBMessageStream(const CHBMessageStream &other);
-    ~CHBMessageStream();
-    CHBMessageStream &operator>>(unsigned char &value) __asm__("FUN_0805e960");
-
-private:
-    int m_0[6];
-};
 
 class CAmpShortProperty {
 public:
@@ -28,7 +21,7 @@ private:
 
 class CAmpStreamProperty {
 public:
-    const CHBMessageStream &value() const __asm__("FUN_0809baa4");
+    const CHBMemoryStream &value() const __asm__("FUN_0809baa4");
 };
 
 struct CAmplifierProxy {
@@ -77,7 +70,7 @@ void CAmpLC::setSoundList()
             CAmpProxyLink &proxyLink = m_proxyLink;
             unsigned short pos = proxyLink.m_proxy->m_soundListPos.get();
             if (pos == 0) {
-                CHBMessageStream stream(proxyLink.m_proxy->m_soundList.value());
+                CHBMemoryStream stream(proxyLink.m_proxy->m_soundList.value());
                 unsigned char type = 0;
                 unsigned char count = 0;
                 unsigned char mode = 0;

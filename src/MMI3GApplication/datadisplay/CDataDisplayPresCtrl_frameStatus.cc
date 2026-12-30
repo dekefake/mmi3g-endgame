@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CDDErrorInfoD1Ev=0x0807d524 _ZN15CDDVisibilitiesC1Ev=0x0917112c _ZN15CDDVisibilitiesD1Ev=0x0917115c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN15CDDVisibilitiesC1Ev=0x0917112c _ZN15CDDVisibilitiesD1Ev=0x0917115c */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceProcessStatusFrame __asm__("d_09d00f08");
 extern const char s_0969c838[] __asm__("s_0969c838");
@@ -20,11 +21,6 @@ extern const char s_0969c9b8[] __asm__("s_0969c9b8");
 extern const char s_0969c318[] __asm__("s_0969c318");
 extern const char s_0969c9e0[] __asm__("s_0969c9e0");
 extern const char s_0969ca10[] __asm__("s_0969ca10");
-
-struct CDDErrorInfo {
-    char m_0[24];
-    ~CDDErrorInfo();
-};
 
 struct CDDValue {
     int get() __asm__("FUN_0809d03c");
@@ -49,7 +45,7 @@ struct CDDFrameStatus {
     int setCommand(int cmd) __asm__("FUN_088bc304");
     int setError(int e) __asm__("FUN_08c5ae20");
     unsigned char getErrorCode() __asm__("FUN_080b40c0");
-    CDDErrorInfo getErrorInfo() __asm__("FUN_08409f6c");
+    CHBMemoryStream getErrorInfo() __asm__("FUN_08409f6c");
 };
 
 struct CDDModel {
@@ -121,7 +117,7 @@ public:
     void processGetTxBufferFreeElements() __asm__("FUN_088bd628");
     void hideAllFrames() __asm__("FUN_088c3298");
     void processToSendElements() __asm__("FUN_088c4c74");
-    void handleError(const unsigned char &code, const CDDErrorInfo &info) __asm__("FUN_088c3d88");
+    void handleError(const unsigned char &code, const CHBMemoryStream &info) __asm__("FUN_088c3d88");
     int isHideAllFramesPending() const { return m_hideAllFramesStep != 0; }
 
     char m_pad18[0x198 - 24];
@@ -242,7 +238,7 @@ void CDataDisplayPresCtrl::processStatusFrame(int error)
         trace.warning(s_0969ca10);
         CDDFrameStatus *err = m_model->frameStatus();
         unsigned char code = err->getErrorCode();
-        CDDErrorInfo info = err->getErrorInfo();
+        CHBMemoryStream info = err->getErrorInfo();
         handleError(code, info);
     }
 }

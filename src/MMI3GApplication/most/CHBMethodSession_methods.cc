@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16CHBMethodSessionC1Eii=0x08c66898 _ZN16CHBParameterListC1Ev=0x0809e100 _ZN16CHBParameterMaskC1Ev=0x0809b4a8 _ZN8CHBTimerC1Ei=0x08094968 _ZTV16CHBMethodSession=0x09803f34 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CHBMethodSessionC1Eii=0x08c66898 _ZN16CHBParameterListC1Ev=0x0809e100 _ZN16CHBParameterMaskC1Ev=0x0809b4a8 _ZN8CHBTimerC1Ei=0x08094968 _ZTV16CHBMethodSession=0x09803f34 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CHBParameterList {
 public:
@@ -26,14 +28,6 @@ public:
     char m_data0[16];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data0[24];
-};
-
 class CHBMethodSession {
 public:
     CHBMethodSession(int value, int value2);
@@ -56,11 +50,11 @@ public:
     CHBTimer m_188;
     int m_204;
     int m_208;
-    CMostPayload m_212;
+    CHBMemoryStream m_212;
     signed char m_236;
     signed char m_237;
     char m_unused238[2];
-    CMostPayload m_240;
+    CHBMemoryStream m_240;
     CHBTimer m_264;
     int m_280;
     int m_284;

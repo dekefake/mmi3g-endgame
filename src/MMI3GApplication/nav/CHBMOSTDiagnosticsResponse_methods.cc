@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CHBMprcEventC1Ev=0x08de9112 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN20CHBMostErrorCountersC1Ev=0x08deb7c6 _ZN20CHBUnansweredMessageC1Ev=0x08deb6d6 _ZN24CHBUnacknowledgedMessageC1Ev=0x08deb600 _ZN27CHBMOSTDiagnosticsResponse2C1ER15CHBOutputStream=0x08ded3d8 _ZN27CHBMOSTDiagnosticsResponse2C1Ev=0x08ded22c _ZN28CHBNetBlockDeviceInfoRequestC1Ev=0x08de90bc _ZN31CHBNetBlockInformationResponse2C1ER15CHBOutputStream=0x08deae20 */
-class CHBOutputStream;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CHBMprcEventC1Ev=0x08de9112 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN20CHBMostErrorCountersC1Ev=0x08deb7c6 _ZN20CHBUnansweredMessageC1Ev=0x08deb6d6 _ZN24CHBUnacknowledgedMessageC1Ev=0x08deb600 _ZN27CHBMOSTDiagnosticsResponse2C1ER15CHBOutputStream=0x08ded3d8 _ZN27CHBMOSTDiagnosticsResponse2C1Ev=0x08ded22c _ZN28CHBNetBlockDeviceInfoRequestC1Ev=0x08de90bc _ZN31CHBNetBlockInformationResponse2C1ER15CHBOutputStream=0x08deae20 */
+
+#include "CHBMemoryStream.h"
 
 class CHBNetBlockDeviceInfoRequest {
 public:
@@ -18,14 +19,6 @@ public:
     char m_data0[24];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CHBNetBlockInformationResponse {
 public:
     char m_data0[8];
@@ -38,7 +31,7 @@ public:
     CHBNetBlockInformationResponse m_0;
     CHBNetBlockDeviceInfoRequest m_8;
     CHBMprcEvent m_12;
-    CMostPayload m_36;
+    CHBMemoryStream m_36;
 };
 
 class CHBUnacknowledgedMessage {

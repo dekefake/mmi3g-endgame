@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN16CUnsignedIntListC1Ev=0x08073e7c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN11CHBByteListC1Ev=0x08085636 _ZN19CTmcMessageRequestsC1Ev=0x080d3984 _ZN14CTmcDataAnswerC1Ei=0x080f0dc4 _ZN9CKeyEventC1Ei=0x08707560 _ZN12CHBErrorDataC1Ev=0x08c7aa10 _ZN35CSGErrorMemoryCtrlNotificationEventC1Ei=0x0902d128 _ZN29CSGPersistencyAdminClientBaseC1Ei=0x0902f8dc _ZN28CSPHNavDiagInfoResponseEventC1Ei=0x09069ea4 _ZN28CSPHTmcEngineeringClientBaseC1Ei=0x0906cb90 */
+/* asmtree-syms: _ZN16CUnsignedIntListC1Ev=0x08073e7c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN11CHBByteListC1Ev=0x08085636 _ZN19CTmcMessageRequestsC1Ev=0x080d3984 _ZN14CTmcDataAnswerC1Ei=0x080f0dc4 _ZN9CKeyEventC1Ei=0x08707560 _ZN12CHBErrorDataC1Ev=0x08c7aa10 _ZN35CSGErrorMemoryCtrlNotificationEventC1Ei=0x0902d128 _ZN29CSGPersistencyAdminClientBaseC1Ei=0x0902f8dc _ZN28CSPHNavDiagInfoResponseEventC1Ei=0x09069ea4 _ZN28CSPHTmcEngineeringClientBaseC1Ei=0x0906cb90 */
+
+#include "CHBMemoryStream.h"
+
 class CTmcMessageRequests {
 public:
     CTmcMessageRequests();
@@ -13,17 +16,12 @@ public:
     CTmcMessageRequests m_tmcMessageRequests;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-};
-
 class CKeyEvent {
 public:
     CKeyEvent(int value);
 
     int m_pad;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CHBErrorData {

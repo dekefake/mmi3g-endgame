@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16CVideoStubAccessC1ERK9CHBStringi=0x0842cfec _ZN18CVideoFeatureEntryC1ERKS_=0x0842c7cc _ZN20CMapScrollMapperBaseC2Ev=0x08523768 _ZN6SData3C1EP16CVideoStubAccess=0x0842cf88 _ZN6SData4C1EP16CVideoStubAccess=0x0842cd84 _ZN6SData5C1EP16CVideoStubAccess=0x0842ccb8 _ZN6SData6C1EP16CVideoStubAccess=0x0842cbec _ZN6SData7C1EP16CVideoStubAccess=0x0842cb20 _ZN6SData8C1EP16CVideoStubAccess=0x0842ca54 _ZN6SData9C1EP16CVideoStubAccess=0x0842c988 _ZTV16CVideoStubAccess=0x09512b20 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CVideoStubAccessC1ERK9CHBStringi=0x0842cfec _ZN18CVideoFeatureEntryC1ERKS_=0x0842c7cc _ZN20CMapScrollMapperBaseC2Ev=0x08523768 _ZN6SData3C1EP16CVideoStubAccess=0x0842cf88 _ZN6SData4C1EP16CVideoStubAccess=0x0842cd84 _ZN6SData5C1EP16CVideoStubAccess=0x0842ccb8 _ZN6SData6C1EP16CVideoStubAccess=0x0842cbec _ZN6SData7C1EP16CVideoStubAccess=0x0842cb20 _ZN6SData8C1EP16CVideoStubAccess=0x0842ca54 _ZN6SData9C1EP16CVideoStubAccess=0x0842c988 _ZTV16CVideoStubAccess=0x09512b20 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CVideoStubAccess;
 class CHBString;
@@ -27,21 +29,13 @@ public:
     void init() __asm__("FUN_08427400");
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CVideoFeatureEntry {
 public:
     CVideoFeatureEntry(const CVideoFeatureEntry &other);
     CVideoFeatureEntry &operator=(const CVideoFeatureEntry &other) __asm__("FUN_0842c79c");
 
     char m_unused0[4];
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 class CMapScrollMapperBase {

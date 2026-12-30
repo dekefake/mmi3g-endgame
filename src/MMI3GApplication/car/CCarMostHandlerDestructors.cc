@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZdlPv=0x0807e414 _ZN19CCarMostHandlerBaseD2Ev=0x0885c68c _ZN16CHBMessageStreamD1Ev=0x0807d524 _ZN13CCarMostBaseBD2Ev=0x08865c2c _ZN13CCarMostBaseCD2Ev=0x08872460 _ZN13CCarMostBaseDD2Ev=0x08879a7c _ZTV28CCarDriverAssistanceListener=0x0966fe4c _ZN28CCarDriverAssistanceListenerD0Ev=0x08859708 _ZN28CCarDriverAssistanceListenerD1Ev=0x088597b4 _ZTV27CCarDriverAssistanceStorage=0x096713cc _ZN27CCarDriverAssistanceStorageD0Ev=0x0885be88 _ZN27CCarDriverAssistanceStorageD1Ev=0x0885bef8 _ZTV19CCarKombiBAPHandler=0x0967394c _ZN19CCarKombiBAPHandlerD0Ev=0x08863178 _ZN19CCarKombiBAPHandlerD1Ev=0x08863234 _ZTV20CCarKombiCDEFHandler=0x09672838 _ZN20CCarKombiCDEFHandlerD0Ev=0x088602e4 _ZN20CCarKombiCDEFHandlerD1Ev=0x088603c4 _ZTV27CCarParkingSystemBAPHandler=0x0967a2ec _ZN27CCarParkingSystemBAPHandlerD0Ev=0x0886fc78 _ZN27CCarParkingSystemBAPHandlerD1Ev=0x0886fd04 _ZTV28CCarParkingSystemCDEFHandler=0x09678fb0 _ZN28CCarParkingSystemCDEFHandlerD0Ev=0x0886e030 _ZN28CCarParkingSystemCDEFHandlerD1Ev=0x0886e0e0 _ZTV22CCarSideViewBAPHandler=0x09678678 _ZN22CCarSideViewBAPHandlerD0Ev=0x0886bfe8 _ZN22CCarSideViewBAPHandlerD1Ev=0x0886c054 _ZTV31CCarSuspensionControlBAPHandler=0x0967ebf4 _ZN31CCarSuspensionControlBAPHandlerD0Ev=0x08877854 _ZN31CCarSuspensionControlBAPHandlerD1Ev=0x088778d4 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZdlPv=0x0807e414 _ZN19CCarMostHandlerBaseD2Ev=0x0885c68c _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN13CCarMostBaseBD2Ev=0x08865c2c _ZN13CCarMostBaseCD2Ev=0x08872460 _ZN13CCarMostBaseDD2Ev=0x08879a7c _ZTV28CCarDriverAssistanceListener=0x0966fe4c _ZN28CCarDriverAssistanceListenerD0Ev=0x08859708 _ZN28CCarDriverAssistanceListenerD1Ev=0x088597b4 _ZTV27CCarDriverAssistanceStorage=0x096713cc _ZN27CCarDriverAssistanceStorageD0Ev=0x0885be88 _ZN27CCarDriverAssistanceStorageD1Ev=0x0885bef8 _ZTV19CCarKombiBAPHandler=0x0967394c _ZN19CCarKombiBAPHandlerD0Ev=0x08863178 _ZN19CCarKombiBAPHandlerD1Ev=0x08863234 _ZTV20CCarKombiCDEFHandler=0x09672838 _ZN20CCarKombiCDEFHandlerD0Ev=0x088602e4 _ZN20CCarKombiCDEFHandlerD1Ev=0x088603c4 _ZTV27CCarParkingSystemBAPHandler=0x0967a2ec _ZN27CCarParkingSystemBAPHandlerD0Ev=0x0886fc78 _ZN27CCarParkingSystemBAPHandlerD1Ev=0x0886fd04 _ZTV28CCarParkingSystemCDEFHandler=0x09678fb0 _ZN28CCarParkingSystemCDEFHandlerD0Ev=0x0886e030 _ZN28CCarParkingSystemCDEFHandlerD1Ev=0x0886e0e0 _ZTV22CCarSideViewBAPHandler=0x09678678 _ZN22CCarSideViewBAPHandlerD0Ev=0x0886bfe8 _ZN22CCarSideViewBAPHandlerD1Ev=0x0886c054 _ZTV31CCarSuspensionControlBAPHandler=0x0967ebf4 _ZN31CCarSuspensionControlBAPHandlerD0Ev=0x08877854 _ZN31CCarSuspensionControlBAPHandlerD1Ev=0x088778d4 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CHBLogFuncBase {
 public:
@@ -50,12 +52,6 @@ public:
     CHBLogFuncBase *prop34() __asm__("FUN_091f79ec");
 };
 
-class CHBMessageStream {
-public:
-    ~CHBMessageStream();
-    int m_0;
-};
-
 class CCarMostHandlerBase {
 public:
     virtual ~CCarMostHandlerBase();
@@ -93,7 +89,7 @@ public:
     virtual ~CCarDriverAssistanceListener();
     void cleanup() __asm__("FUN_088596a4");
     char m_pad32[48];
-    CHBMessageStream m_80;
+    CHBMemoryStream m_80;
 };
 
 class CCarDriverAssistanceStorage : public CCarMostHandlerBase {
@@ -107,7 +103,7 @@ public:
     virtual ~CCarKombiBAPHandler();
     void cleanup() __asm__("FUN_08863120");
     char m_pad32[20];
-    CHBMessageStream m_52;
+    CHBMemoryStream m_52;
 };
 
 class CCarKombiCDEFHandler : public CCarMostBaseB {

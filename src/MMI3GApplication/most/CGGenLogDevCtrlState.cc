@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN12CChannelListC1Ev=0x08085636 _ZN12CChannelListD1Ev=0x0808588c */
 #include "CGGenLogDevCtrl.h"
 
 extern const char readyText[] __asm__("d_09981098");
@@ -90,7 +90,7 @@ void CGGenLogDevCtrl::processDisconnected()
     m_sink = 0;
     m_connectClient = 0;
     m_connectPending = PENDING_NONE;
-    m_connection.m_channels = CMostPayload();
+    m_connection.m_channels = CHBMemoryStream();
     for (int i = 0; i < m_clients.count(); i++)
         m_clients.at(i)->disconnected(m_address);
 }

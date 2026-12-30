@@ -1,16 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV16CSNCTMCTunerStub=0x09409698 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CSNCTMCTunerStubDataC1Ev=0x081b2770 _ZN21CSNCTMCTunerStubData2C1Ev=0x081b2894 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16CSNCTMCTunerStubC2Ev=0x081b28b4 */
+/* asmtree-syms: _ZTV16CSNCTMCTunerStub=0x09409698 _ZN11CHBStubBaseC2EPKci=0x0806f134 _ZN20CSNCTMCTunerStubDataC1Ev=0x081b2770 _ZN21CSNCTMCTunerStubData2C1Ev=0x081b2894 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CSNCTMCTunerStubC2Ev=0x081b28b4 */
 
 #pragma interface
 
 #include "CHBStubBase.h"
-
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CSNCTMCTunerStubData {
 public:
@@ -37,8 +31,8 @@ private:
     int m_116[9];
     CSNCTMCTunerStubData2 m_152;
     int m_156[14];
-    CMostPayload m_212;
-    int m_216[7];
+    CHBMemoryStream m_212;
+    int m_236[2];
     int m_244;
     int m_248;
     int m_252;

@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CCarBAPHandlerBaseC2EP21DSICarClimateListener=0x0884dca4 _ZN8CVMValueC1Ei=0x0807dc60 _ZTV21CCarClimateBAPHandler=0x09669480 _ZN21CCarClimateBAPHandlerC1EP21DSICarClimateListener=0x0884d650 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN18CCarBAPHandlerBaseC2EP21DSICarClimateListener=0x0884dca4 _ZTV21CCarClimateBAPHandler=0x09669480 _ZN21CCarClimateBAPHandlerC1EP21DSICarClimateListener=0x0884d650 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceClimateBAPHandler __asm__("d_09cfdbec");
 extern const char sClimateBAPUsed[] __asm__("s_0966a394");
@@ -26,12 +27,6 @@ public:
     DSICarClimateListener *m_listener;
 };
 
-class CVMValue {
-public:
-    CVMValue(int type);
-    char m_pad[24];
-};
-
 class CCarClimateBAPHandler : public CCarBAPHandlerBase {
 public:
     CCarClimateBAPHandler(DSICarClimateListener *listener);
@@ -45,7 +40,7 @@ public:
     unsigned char m_37;
     int m_40;
     int m_44;
-    CVMValue m_value;
+    CHBMemoryStream m_value;
 };
 
 CCarClimateBAPHandler::CCarClimateBAPHandler(DSICarClimateListener *listener)

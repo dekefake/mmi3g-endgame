@@ -2,21 +2,15 @@
 /* asmtree-syms: _Znwj=0x0807e738 _ZN14CHBRemoteEventC2Ev=0x08076060 _ZN24CHBTerminateRequestEventC1ER14CHBInputStream=0x080922e8 _ZTV24CHBTerminateRequestEvent=0x093d77ac _ZN25CHBErrorNotificationEventC1ER14CHBInputStream=0x080926d4 _ZTV25CHBErrorNotificationEvent=0x093d7808 _ZN33CHBComponentLoadNotificationEventC1ER14CHBInputStream=0x08092ba0 _ZTV33CHBComponentLoadNotificationEvent=0x093d7864 _ZN14CHBRemoteEventC2ER14CHBInputStream=0x08076084 _ZN22CHBComponentLoadStatusC1Ev=0x08092a34 memset=0x0804b7cc */
 #pragma interface
 
+#include "CHBMemoryStream.h"
+
+CHBInputStream &operator>>(CHBInputStream &stream, unsigned short &value) __asm__("FUN_0805e99c");
+
 void *operator new(unsigned size) throw();
 
 extern "C" void *memset(void *memory, int value, unsigned size);
 
 enum { NO_THREAD = 0x7fff };
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual int read(void *data, unsigned size);
-    CHBInputStream &operator>>(unsigned short &value) __asm__("FUN_0805e99c");
-};
 
 class CHBRemoteEvent {
 public:

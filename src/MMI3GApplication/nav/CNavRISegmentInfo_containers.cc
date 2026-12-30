@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN13CNavContainerC1Ev=0x08e3ecec _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _Znwj=0x0807e738 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN18CNavLinkNumberListC1Ei=0x08e34118 _ZN18CNavLinkNumberListD1Ev=0x08e34290 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN13CNavContainerC1Ev=0x08e3ecec _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _Znwj=0x0807e738 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN17CNavRoadSegmentIdD1Ev=0x081b0388 _ZN18CNavLinkNumberListC1Ei=0x08e34118 _ZN18CNavLinkNumberListD1Ev=0x08e34290 */
 #include "CNavRISegmentInfoList.h"
 
 void *operator new(unsigned size) throw();
@@ -12,7 +12,7 @@ class CNavRoadSegmentId {
 public:
     CNavRoadSegmentId();
     ~CNavRoadSegmentId();
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_081b04b4");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_081b04b4");
     bool serialize(CNavDataBuffer &buffer) const __asm__("FUN_081b05d4");
 
 private:
@@ -24,7 +24,7 @@ public:
     CNavLinkNumberList(int capacity);
     ~CNavLinkNumberList();
     bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e3418c");
-    bool readFromStream(const CMostPayload &payload) __asm__("FUN_08e3445c");
+    bool readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e3445c");
 
 private:
     int m_0[10];
@@ -85,7 +85,7 @@ CNavRISegmentInfo &CNavRISegmentInfo::operator=(const CNavRISegmentInfo &other)
     return *this;
 }
 
-int CNavRISegmentInfo::readNumberPair(const CMostPayload &payload)
+int CNavRISegmentInfo::readNumberPair(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     reader.readCount(m_value);
@@ -107,7 +107,7 @@ int CNavRISegmentInfo::readNumberPair(const CMostPayload &payload)
     return ok;
 }
 
-int CNavRISegmentInfo::readColors(const CMostPayload &payload)
+int CNavRISegmentInfo::readColors(const CHBMemoryStream &payload)
 {
     int ok = 0;
     CHBByteReader reader(payload);
@@ -187,7 +187,7 @@ int CNavRISegmentInfo::writeNumberPair(CNavDataBuffer &buffer) const
     return ok;
 }
 
-bool CNavRISegmentInfo::readRoadSegment(const CMostPayload &payload)
+bool CNavRISegmentInfo::readRoadSegment(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     createContainer();
@@ -206,7 +206,7 @@ bool CNavRISegmentInfo::readRoadSegment(const CMostPayload &payload)
     return ok;
 }
 
-bool CNavRISegmentInfo::readLinkNumbers(const CMostPayload &payload)
+bool CNavRISegmentInfo::readLinkNumbers(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     createContainer();

@@ -1,19 +1,9 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c .LC0=0x09981c80 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceRPMDiagnostics __asm__("d_09d7da04");
-
-class CHBMemoryStream
-{
-public:
-    const unsigned char *data() const __asm__("FUN_0807d964");
-
-    unsigned size() const { return m_size; }
-
-    int m_0[4];
-    unsigned m_size;
-};
 
 class CHBRPMDiagnostics
 {

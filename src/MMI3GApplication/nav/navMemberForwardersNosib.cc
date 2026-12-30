@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-optimize-sibling-calls -fno-rerun-cse-after-loop */
 
-class CMostPayload {
+class CHBMemoryStream {
 public:
     void destroy(int b, int c, int d) __asm__("FUN_0807d524");
     char m_0;
@@ -12,7 +12,7 @@ public:
 
 private:
     int m_pad;
-    CMostPayload m_target;
+    CHBMemoryStream m_target;
 };
 
 void CNavNosibForwarder::destroy(int b, int c, int d)

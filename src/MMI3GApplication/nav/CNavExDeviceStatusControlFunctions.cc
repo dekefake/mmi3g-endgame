@@ -1,11 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN15CHBRecordColumnD2Ev=0x0805f374 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListC1Ev=0x08e34f98 _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZN22CNavRISegmentInfoEntryC1Ev=0x08e360cc _ZN17CNavRISegmentInfoD2Ev=0x08e36110 _ZTV21CNavRISegmentInfoList=0x0986906c */
+/* asmtree-syms: _ZN15CHBRecordColumnD2Ev=0x0805f374 _ZN14CNavRingIdListC1Ei=0x08072908 _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN13CHBByteReaderC1ER15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN21CNavRISegmentInfoListC1Ev=0x08e34f98 _ZN21CNavRISegmentInfoListD0Ev=0x08e35268 _ZN21CNavRISegmentInfoListD1Ev=0x08e352ec _ZN22CNavRISegmentInfoEntryC1Ev=0x08e360cc _ZN17CNavRISegmentInfoD2Ev=0x08e36110 _ZTV21CNavRISegmentInfoList=0x0986906c */
 #include "CHBString.h"
 #include "CHBTrace.h"
 
 #pragma interface
 
-class CMostPayload;
+class CHBMemoryStream;
 class CNavExDevicePositioningData2;
 class CNavExDevicePositioningData;
 class CNavLanguageCode;
@@ -162,7 +162,7 @@ public:
 
 class CHBByteReader {
 public:
-    CHBByteReader(CMostPayload &);
+    CHBByteReader(CHBMemoryStream &);
     ~CHBByteReader();
     void read(const unsigned short &) __asm__("FUN_08df0dec");
 
@@ -231,7 +231,7 @@ int handle17(CMostProperty *, unsigned char) __asm__("FUN_08dfa3a0");
 int handle18(CMostProperty *, unsigned char) __asm__("FUN_08dfa3f8");
 int handle19(CMostProperty *, unsigned char) __asm__("FUN_08dfa450");
 int handle20(CMostProperty *, unsigned char) __asm__("FUN_08dfa4a8");
-int setCountry(CNavLinkId *navLinkId, CMostPayload *mostPayload) __asm__("FUN_08e37ce0");
+int setCountry(CNavLinkId *navLinkId, CHBMemoryStream *mostPayload) __asm__("FUN_08e37ce0");
 
 void CHBDeviceScanner::onWaitAfterNCETimeout()
 {
@@ -354,7 +354,7 @@ int CNavRISegmentInfo::getWGS84(int &value, int &value2)
     return result;
 }
 
-int setCountry(CNavLinkId *navLinkId, CMostPayload *mostPayload)
+int setCountry(CNavLinkId *navLinkId, CHBMemoryStream *mostPayload)
 {
     CHBByteReader byteReader(*mostPayload);
     unsigned short value = 0;

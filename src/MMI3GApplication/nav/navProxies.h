@@ -19,7 +19,7 @@
 #include "../object/CHBUnansweredMessage.h"
 #include "../object/CMapTypeZoomList.h"
 #include "../object/CMapViewerFlags.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/CNavCharacterSets.h"
 #include "../object/CNavDataBuffer.h"
 #include "../object/CNavDateTime.h"
@@ -146,13 +146,13 @@ public:
     CNavTripDefinition m_navTripDefinition;
     CNavTripStart m_navTripStart;
     int m_2540;
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     CSNCNavRouteAttribute7 m_sncNavRouteAttribute7;
     CNavTripOrder m_navTripOrder;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
     int m_2672[2];
     CHBString m_string;
-    CMostPayload m_mostPayload3;
+    CHBMemoryStream m_mostPayload3;
     CGSegmentId m_segmentId;
 };
 
@@ -179,7 +179,7 @@ public:
     CMostHandle m_mostHandle;
     CNavTripStart m_navTripStart;
     int m_488[3];
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CLISelectionCriteria {
@@ -235,11 +235,11 @@ public:
     CSNCNavMapProxy();
     virtual ~CSNCNavMapProxy();
 
-    CMostPayload m_mostPayload1;
+    CHBMemoryStream m_mostPayload1;
     CSNCNavMapAttribute2 m_sncNavMapAttribute2;
     CMostHandle m_mostHandle;
     int m_188[4];
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload2;
 };
 
 class CSNCNavTrailMgtProxy : public CHBClient {
@@ -388,7 +388,7 @@ public:
 
     int m_100[3];
     CGNavRouteInfoVector m_navRouteInfoVector;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
     int m_288;
     CGNavMetaDataVector m_navMetaDataVector;
     CNavRoute m_navRoute;
@@ -434,7 +434,7 @@ public:
     int m_100[2];
     CHBNetBlockDeviceInfoRequest m_netBlockDeviceInfoRequest;
     CHBMprcEvent m_mprcEvent;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CHBMostErrorCounters {

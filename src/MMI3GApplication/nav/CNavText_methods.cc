@@ -1,8 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CGSegmentIdC1ERKS_=0x081b034c _ZN12CChannelListC1Ei=0x081b5dbc _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN20CSNCTMCTunerStubDataC1Ev=0x081b2770 _ZN21CSNCTMCTunerResponse2C1ER15CHBOutputStream=0x081b3854 _ZN21CSNCTMCTunerResponse2C1Ev=0x081b334c _ZN21CSNCTMCTunerStubData2C1Ev=0x081b2894 _ZN8CNavTextC1Eiii=0x081b0824 _ZN9CNavBaseKC1Ev=0x081b02f0 _ZTV11CGSegmentId=0x094091e8 _ZTV9CNavBaseK=0x094091e8 memcpy=0x08049910 */
+/* asmtree-syms: _ZN11CGSegmentIdC1ERKS_=0x081b034c _ZN12CChannelListC1Ei=0x081b5dbc _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN20CSNCTMCTunerStubDataC1Ev=0x081b2770 _ZN21CSNCTMCTunerResponse2C1ER15CHBOutputStream=0x081b3854 _ZN21CSNCTMCTunerResponse2C1Ev=0x081b334c _ZN21CSNCTMCTunerStubData2C1Ev=0x081b2894 _ZN8CNavTextC1Eiii=0x081b0824 _ZN9CNavBaseKC1Ev=0x081b02f0 _ZTV11CGSegmentId=0x094091e8 _ZTV9CNavBaseK=0x094091e8 memcpy=0x08049910 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
-class CHBOutputStream;
 class CSNCSDTPProxy;
 class SData;
 class SData2;
@@ -82,14 +82,6 @@ public:
     char m_data0[60];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class CSNCTMCTunerResponse {
 public:
     char m_data0[4];
@@ -103,7 +95,7 @@ public:
     CSNCTMCTunerResponse m_0;
     CSNCTMCTunerStubData m_4;
     CSNCTMCTunerStubData2 m_44;
-    CMostPayload m_104;
+    CHBMemoryStream m_104;
 };
 
 class CSDTPDevController {

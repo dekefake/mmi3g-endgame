@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -24,10 +25,6 @@ public:
     void set(CNavStateContainer *navStateContainer) __asm__("FUN_0805f270");
 
     int m_value;
-};
-
-class CHBInputStream {
-public:
 };
 
 class CNavStateContainer : public CHBInputStream {

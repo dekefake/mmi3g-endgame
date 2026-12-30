@@ -1,6 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN15CHBLogdevStreamC1Ei=0x08defe44 _ZN15CHBLogdevStreamD1Ev=0x08defea8 */
 
+#include "CHBMemoryStream.h"
+
 class CHBLogdevStream {
 public:
     CHBLogdevStream(int size = 32);
@@ -15,15 +17,6 @@ private:
 class CNavSegmentList {
 public:
     int serialize(CHBLogdevStream &stream) const __asm__("FUN_081b05d4");
-};
-
-class CHBOutputStream {
-public:
-    virtual ~CHBOutputStream();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual CHBOutputStream &write(const char *data, int size);
 };
 
 CHBOutputStream &operator<<(CHBOutputStream &stream, const CNavSegmentList &segments) __asm__("FUN_081b0660");

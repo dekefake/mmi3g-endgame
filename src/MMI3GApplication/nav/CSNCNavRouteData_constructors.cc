@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN12SNavTripInfoC1Ev=0x081d2bc8 _ZN13CNavTripOrderC1Ev=0x08e34890 _ZN13CNavTripStartC1Ev=0x08e3a9fc _ZN16CNavRouteSectionC1Ev=0x081d2b1c _ZN16CSNCNavRouteDataC1ER14CHBInputStream=0x081d4984 _ZN16CSNCNavRouteDataC1Ev=0x081d4648 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN18CNavTripDefinitionC1Ei=0x08e31f4c _ZN19SNavTripDestinationC1Ev=0x081d2a6c _ZrsR14CHBInputStreamR16CSNCNavRouteData=0x081d47c8 */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN12SNavTripInfoC1Ev=0x081d2bc8 _ZN13CNavTripOrderC1Ev=0x08e34890 _ZN13CNavTripStartC1Ev=0x08e3a9fc _ZN16CNavRouteSectionC1Ev=0x081d2b1c _ZN16CSNCNavRouteDataC1ER14CHBInputStream=0x081d4984 _ZN16CSNCNavRouteDataC1Ev=0x081d4648 _ZN17CNavRoadSegmentIdC1Ev=0x081b030c _ZN18CNavTripDefinitionC1Ei=0x08e31f4c _ZN19SNavTripDestinationC1Ev=0x081d2a6c _ZrsR14CHBInputStreamR16CSNCNavRouteData=0x081d47c8 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 class SNavTripDestination {
 public:
@@ -37,13 +38,6 @@ public:
     int m_0;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-
-    int m_0;
-};
-
 class CNavRouteSection {
 public:
     CNavRouteSection();
@@ -65,7 +59,6 @@ public:
     int m_0;
 };
 
-class CHBInputStream;
 class CSNCNavRouteData;
 
 CHBInputStream &operator>>(CHBInputStream &stream, CSNCNavRouteData &data);
@@ -86,17 +79,15 @@ private:
     int m_72[550];
     CNavTripStart m_2272;
     int m_2276[14];
-    CMostPayload m_2332;
-    int m_2336[5];
+    CHBMemoryStream m_2332;
     CNavRouteSection m_2356;
     int m_2360[8];
     CNavTripOrder m_2392;
     int m_2396[10];
-    CMostPayload m_2436;
-    int m_2440[7];
+    CHBMemoryStream m_2436;
+    int m_2460[2];
     CHBString m_2468;
-    CMostPayload m_2472;
-    int m_2476[5];
+    CHBMemoryStream m_2472;
     CNavRoadSegmentId m_2496;
 };
 

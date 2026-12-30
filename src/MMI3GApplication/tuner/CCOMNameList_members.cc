@@ -1,5 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN12CCOMNameListC1Ei=0x08445630 _ZN31CAMFMTunerEngineeringAttribute0C2Ev=0x08f6c864 _ZN6AMReqDC1ERKh=0x08f6c8f4 */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CPersistenceDataC1Ev=0x0835cd10 _ZN12CCOMNameListC1Ei=0x08445630 _ZN31CAMFMTunerEngineeringAttribute0C2Ev=0x08f6c864 _ZN6AMReqDC1ERKh=0x08f6c8f4 */
+
+#include "CHBMemoryStream.h"
+
 class CAMFMTunerEngineeringAttribute0 {
 public:
     CAMFMTunerEngineeringAttribute0();
@@ -19,11 +22,6 @@ public:
     CPersistenceData();
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-};
-
 class CCOMNameList : public CAMFMTunerEngineeringAttribute0 {
 public:
     CCOMNameList(int value);
@@ -32,7 +30,7 @@ public:
     int m_pad[3];
     CPersistenceData m_persistenceData;
     int m_pad2[3];
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 int handle(int, CCOMNameList *) __asm__("FUN_08445528");

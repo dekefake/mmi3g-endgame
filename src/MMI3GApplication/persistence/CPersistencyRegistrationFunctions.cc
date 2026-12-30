@@ -2,6 +2,9 @@
 /* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZdlPv=0x0807e414 _ZN25CPersistencySysCtrlConfigD1Ev=0x08513b64 _ZN25CPersistencySysCtrlConfigD0Ev=0x08513bd4 _ZN26CPersistencyFileIOObserverC1Ev=0x08518a68 _ZN26CPersistencyFileIOObserverD1Ev=0x08518aac _ZN25CPersistencyCacheIteratorC1Ev=0x08519000 _ZTV25CPersistencySysCtrlConfig=0x09548774 _ZTV26CPersistencyFileIOObserver=0x0954b484 */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
+
+CHBOutputStream &operator<<(CHBOutputStream &stream, const unsigned char &value) __asm__("FUN_0805e97e");
 
 #pragma interface
 
@@ -77,11 +80,6 @@ public:
     CPersistencyCacheIterator();
 
     int m_pad;
-};
-
-class CHBOutputStream {
-public:
-    CHBOutputStream &operator<<(const unsigned char &) __asm__("FUN_0805e97e");
 };
 
 class CHBStream : public CHBOutputStream {

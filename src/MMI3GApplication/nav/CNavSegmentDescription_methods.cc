@@ -3,7 +3,7 @@
 #include "CHBString.h"
 
 class CNavDataBuffer;
-class CMostPayload;
+class CHBMemoryStream;
 
 class CNavLanguageCode {
 public:
@@ -95,7 +95,7 @@ class CNavRISegmentInfoList {
 public:
     CNavRISegmentInfoList();
     ~CNavRISegmentInfoList();
-    int readFromStream(const CMostPayload &) __asm__("FUN_08e35cf0");
+    int readFromStream(const CHBMemoryStream &) __asm__("FUN_08e35cf0");
     int removeAll() __asm__("FUN_08e351a0");
 
     char m_data[4];
@@ -139,8 +139,8 @@ public:
 
 class CNavMapRouteDisplayInfo {
 public:
-    void invoke(const CMostPayload *) __asm__("FUN_08e39308");
-    int readFromStream2(const CMostPayload &payload) __asm__("FUN_08e39320");
+    void invoke(const CHBMemoryStream *) __asm__("FUN_08e39308");
+    int readFromStream2(const CHBMemoryStream &payload) __asm__("FUN_08e39320");
 
     char m_unused0[4];
     CNavRISegmentInfoList m_4;
@@ -281,7 +281,7 @@ int CNavLinkKey::kind2(CNavDataBuffer *navDataBuffer)
     return 1;
 }
 
-int CNavMapRouteDisplayInfo::readFromStream2(const CMostPayload &payload)
+int CNavMapRouteDisplayInfo::readFromStream2(const CHBMemoryStream &payload)
 {
     invoke(&payload);
     return m_4.readFromStream(payload);

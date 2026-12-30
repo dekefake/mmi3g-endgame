@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
-/* asmtree-syms: _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN12CMostPayloadD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #pragma interface
 
 class CHBByteStream {
@@ -25,10 +25,10 @@ private:
     CHBByteStream m_stream;
 };
 
-class CMostPayload : public CHBByteBuffer {
+class CHBMemoryStream : public CHBByteBuffer {
 public:
-    CMostPayload();
-    ~CMostPayload();
+    CHBMemoryStream();
+    ~CHBMemoryStream();
 };
 
 class CHBNetEvent {
@@ -49,7 +49,7 @@ void sendNetEvent(unsigned char type, int size, const void *data) __asm__("FUN_0
 
 void sendNetEvent(unsigned char type, int size, const void *data)
 {
-    CMostPayload payload;
+    CHBMemoryStream payload;
     CHBNetEvent *event = createNetEvent();
     event->m_type = type;
     if (size)

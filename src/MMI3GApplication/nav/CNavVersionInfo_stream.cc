@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN11CNavVersionC1Ev=0x08e317f4 _ZN11CNavVersionD1Ev=0x08e31874 _ZTV11CNavVersion=0x09868bdc */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN9CHBStringC1EPKc=0x08078040 _ZN9CHBStringD1Ev=0x08077774 _ZN11CNavVersionC1Ev=0x08e317f4 _ZN11CNavVersionD1Ev=0x08e31874 _ZTV11CNavVersion=0x09868bdc */
 #include "navStreamObject.h"
 
 extern const char noText[] __asm__("s_09868b90");
@@ -16,7 +16,7 @@ public:
     CNavVersion();
     virtual ~CNavVersion();
     virtual bool write(CNavDataBuffer &buffer) const __asm__("FUN_08e319c0");
-    int readFromStream(const CMostPayload &payload) __asm__("FUN_08e318dc");
+    int readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e318dc");
 
 private:
     int m_id;
@@ -30,7 +30,7 @@ public:
     virtual ~CNavVersionInfo();
     virtual void removeAll();
     virtual int addElement(const CNavVersion &version);
-    int readFromStream(const CMostPayload &payload) __asm__("FUN_08e31614");
+    int readFromStream(const CHBMemoryStream &payload) __asm__("FUN_08e31614");
 
 private:
     int m_4[15];
@@ -42,7 +42,7 @@ private:
     CNavVersion m_protocol;
 };
 
-int CNavVersionInfo::readFromStream(const CMostPayload &payload)
+int CNavVersionInfo::readFromStream(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     m_software.readFromStream(payload);
@@ -80,7 +80,7 @@ CNavVersion::CNavVersion() : m_id(0), m_kind(0)
     m_build = build;
 }
 
-int CNavVersion::readFromStream(const CMostPayload &payload)
+int CNavVersion::readFromStream(const CHBMemoryStream &payload)
 {
     int ok = 0;
     CHBByteReader reader(payload);

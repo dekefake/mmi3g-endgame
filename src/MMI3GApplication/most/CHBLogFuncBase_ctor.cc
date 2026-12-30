@@ -4,13 +4,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBTimer.h"
-
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-
-    int m_0[6];
-};
+#include "CHBMemoryStream.h"
 
 class CHBLogFuncPart192 {
 public:

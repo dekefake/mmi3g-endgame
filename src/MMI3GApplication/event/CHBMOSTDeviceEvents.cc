@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZdlPv=0x0807e414 _ZN22CHBServiceRequestEventD2Ev=0x0806fc44 _ZN22CHBServiceRequestEventC2ER14CHBInputStream=0x0806fbd4 _ZTV25CHBMOSTDeviceRequestEvent=0x093d6654 _ZN25CHBMOSTDeviceRequestEventD1Ev=0x08085410 _ZN25CHBMOSTDeviceRequestEventD0Ev=0x08085430 _ZN25CHBMOSTDeviceRequestEventC1ER14CHBInputStream=0x080853ec _ZN23CHBServiceResponseEventD2Ev=0x0806e894 _ZN23CHBServiceResponseEventC2Eiii=0x0806e630 _ZN23CHBServiceResponseEventC2EiRKS_=0x0806e6e0 _ZN23CHBServiceResponseEventC2ER14CHBInputStream=0x0806e81c _ZTV26CHBMOSTDeviceResponseEvent=0x093d6608 _ZN26CHBMOSTDeviceResponseEventD1Ev=0x080851dc _ZN26CHBMOSTDeviceResponseEventD0Ev=0x080851fc _ZN26CHBMOSTDeviceResponseEventC1Eiii=0x08085170 _ZN26CHBMOSTDeviceResponseEventC1EiRKS_=0x08085194 _ZN26CHBMOSTDeviceResponseEventC1ER14CHBInputStream=0x080851b8 */
 #include "CHBEvent.h"
 

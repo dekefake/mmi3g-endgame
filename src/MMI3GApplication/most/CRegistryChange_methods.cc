@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CMostBase3C1Ev=0x0808cf60 _ZN11CMostHeaderC1ERKS_=0x0808cd84 _ZN12CMoipMessageC1Ev=0x0808cd14 _ZN15CRegistryChangeC1ERKS_=0x080896d8 _ZN15SMostSortedMap4C1Ev=0x0808df94 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZN16CLogDevAdminDataC1Ev=0x0808dfac _ZN20CHBMostMessageHeaderC1ERK11CMostHeader=0x0808d1f0 _ZN21CHBMOSTServiceAddressC1Ev=0x08063a9c _ZN21CHBMostMessageHeader2C1ERK11CMostHeader=0x0808d1f0 _ZN26CHBServiceRequestEventBaseC2Ev=0x080737d0 _ZN6SData3C1Ei=0x0808dbb0 _ZN6SData4C1Ei=0x0808dc0c _ZTV10CMostBase3=0x093d3900 memcpy=0x08049910 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CMostBase3C1Ev=0x0808cf60 _ZN11CMostHeaderC1ERKS_=0x0808cd84 _ZN12CMoipMessageC1Ev=0x0808cd14 _ZN15CRegistryChangeC1ERKS_=0x080896d8 _ZN15SMostSortedMap4C1Ev=0x0808df94 _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZN16CLogDevAdminDataC1Ev=0x0808dfac _ZN20CHBMostMessageHeaderC1ERK11CMostHeader=0x0808d1f0 _ZN21CHBMOSTServiceAddressC1Ev=0x08063a9c _ZN21CHBMostMessageHeader2C1ERK11CMostHeader=0x0808d1f0 _ZN26CHBServiceRequestEventBaseC2Ev=0x080737d0 _ZN6SData3C1Ei=0x0808dbb0 _ZN6SData4C1Ei=0x0808dc0c _ZTV10CMostBase3=0x093d3900 memcpy=0x08049910 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CMostHeader;
 class SData;
@@ -29,21 +31,13 @@ public:
     char m_data0[10];
 };
 
-class CHBMessageStream {
-public:
-    CHBMessageStream(const CHBMessageStream &other);
-    ~CHBMessageStream();
-
-    char m_data0[24];
-};
-
 class CMostHeader {
 public:
     CMostHeader(const CMostHeader &other);
 
     CHBMostMessageHeader m_0;
     short m_10;
-    CHBMessageStream m_12;
+    CHBMemoryStream m_12;
     int m_36;
     int m_40;
 };

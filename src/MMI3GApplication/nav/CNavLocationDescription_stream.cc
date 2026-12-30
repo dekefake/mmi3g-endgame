@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN22CNavLocationDescriptorC1Ev=0x08e394b8 _ZN22CNavLocationDescriptorD1Ev=0x08e393e8 _ZN7CHBListI22CNavLocationDescriptorEixEi=0x08e3ac14 _ZN7CHBListI22CNavLocationDescriptorE6appendERKS0_=0x08e3af24 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN22CNavLocationDescriptorC1Ev=0x08e394b8 _ZN22CNavLocationDescriptorD1Ev=0x08e393e8 _ZN7CHBListI22CNavLocationDescriptorEixEi=0x08e3ac14 _ZN7CHBListI22CNavLocationDescriptorE6appendERKS0_=0x08e3af24 */
 #include "CNavRISegmentInfoList.h"
 
 extern const CHBTraceInfo descriptionDumpTrace __asm__("d_09d110b0");
@@ -64,7 +64,7 @@ CNavLocationDescriptor &CNavLocationDescription::operator[](int index)
     return m_descriptors[index];
 }
 
-bool CNavLocationDescription::readFromStream(const CMostPayload &payload)
+bool CNavLocationDescription::readFromStream(const CHBMemoryStream &payload)
 {
     bool isRead = true;
     clear();

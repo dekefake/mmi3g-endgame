@@ -1,19 +1,19 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -fno-optimize-sibling-calls */
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class CNavDataBuffer {
 public:
     void rewind() __asm__("FUN_08df0924");
     void readCount(int *count) __asm__("FUN_08df0424");
     void reset(int position) __asm__("FUN_08df0938");
-    int store(const CMostPayload &payload) __asm__("FUN_08deff94");
+    int store(const CHBMemoryStream &payload) __asm__("FUN_08deff94");
 };
 
 class CNavLocationDescriptionStream {
 public:
     void rewind() __asm__("FUN_08e3a308");
-    int parse(const CMostPayload &payload) __asm__("FUN_08e3a42c");
+    int parse(const CHBMemoryStream &payload) __asm__("FUN_08e3a42c");
 
 private:
     int m_0;
@@ -36,7 +36,7 @@ void CNavLocationDescriptionStream::rewind()
     }
 }
 
-int CNavLocationDescriptionStream::parse(const CMostPayload &payload)
+int CNavLocationDescriptionStream::parse(const CHBMemoryStream &payload)
 {
     m_buffer.reset(0);
     m_buffer.store(payload);

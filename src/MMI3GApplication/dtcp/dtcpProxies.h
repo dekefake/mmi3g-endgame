@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CDTCPJobStatus.h"
 #include "../object/CHBClient.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 #include "../object/Ctemicscpapi.h"
 
 class CGDTCPDebugProxy : public CHBClient {
@@ -19,7 +19,7 @@ public:
     virtual ~CGDTCPProxy();
 
     CDTCPJobStatus m_dtcpJobStatus;
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 class CSGDTCPSetupProxy : public CHBClient {
@@ -28,8 +28,8 @@ public:
     virtual ~CSGDTCPSetupProxy();
 
     int m_100[2];
-    CMostPayload m_mostPayload1;
-    CMostPayload m_mostPayload2;
+    CHBMemoryStream m_mostPayload1;
+    CHBMemoryStream m_mostPayload2;
 };
 
 class CSGTelephonyDeviceSWUpdateProxy : public CHBClient {

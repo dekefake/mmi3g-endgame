@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN12CNavLanguageC1Ev=0x08e3c238 _ZN12CNavLanguageD1Ev=0x08e3c2ac _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16CNavLanguageCodeC1Ehht=0x08e3bfe0 _ZTV16CNavLanguageCode=0x09869f30 _ZNK7CHBListI12CNavLanguageEixEi=0x08e3b924 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN9CHBStringD1Ev=0x08077774 _ZN12CNavLanguageC1Ev=0x08e3c238 _ZN12CNavLanguageD1Ev=0x08e3c2ac _ZN16CNavLanguageCodeC1Ev=0x08e3bfb4 _ZN16CNavLanguageCodeC1Ehht=0x08e3bfe0 _ZTV16CNavLanguageCode=0x09869f30 _ZNK7CHBListI12CNavLanguageEixEi=0x08e3b924 */
 #include "navStreamRecords.h"
 
 extern template struct CHBList<CNavLanguage>;
@@ -28,7 +28,7 @@ const CNavLanguage &CNavLanguageList::at(int index) const
     return m_languages[index];
 }
 
-bool CNavLanguageList::readFromStream(const CMostPayload &payload)
+bool CNavLanguageList::readFromStream(const CHBMemoryStream &payload)
 {
     CHBTrace trace(&languageListReadTrace);
     int count = 0;
@@ -69,7 +69,7 @@ bool CNavLanguageCode::write(CNavDataBuffer &buffer) const
     return true;
 }
 
-bool CNavLanguage::readFromStream(const CMostPayload &payload)
+bool CNavLanguage::readFromStream(const CHBMemoryStream &payload)
 {
     CHBByteReader reader(payload);
     CHBString name;

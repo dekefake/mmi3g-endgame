@@ -2,32 +2,7 @@
 /* asmtree-syms: _ZN15CHBTraceRequestC1ER14CHBInputStream=0x0807b634 _ZN15CHBMemoryStreamC1Ej=0x0807dc60 */
 #pragma interface
 
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual int read(void *data, int size);
-};
-
-class CHBOutputStream {
-public:
-    virtual ~CHBOutputStream();
-};
-
-class CHBMemoryStream : public CHBInputStream, public CHBOutputStream {
-public:
-    CHBMemoryStream(unsigned capacity);
-    ~CHBMemoryStream();
-    void append(CHBInputStream &stream, unsigned size) __asm__("FUN_0807db64");
-    unsigned size() const { return m_written; }
-
-private:
-    int m_8[2];
-    unsigned m_written;
-    int m_read;
-};
+#include "CHBMemoryStream.h"
 
 class CHBTraceRequest {
 public:

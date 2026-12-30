@@ -1,4 +1,4 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZrsR14CHBInputStreamR21SDTCPParamLoaderData1=0x08521d00 _ZlsR15CHBOutputStreamRK21SDTCPParamLoaderData1=0x08521d1e _ZlsR15CHBOutputStreamRK27CPersistencyDataSetPosition=0x08521fdc _ZlsR15CHBOutputStreamRKi=0x0805e9f6 _ZrsR14CHBInputStreamR22EDTCPParamLoaderValue1=0x085250e2 _ZlsR15CHBOutputStreamRK22EDTCPParamLoaderValue1=0x085250c4 _ZrsR14CHBInputStreamR26CSGDTCPParamLoaderResponse=0x08525150 _ZlsR15CHBOutputStreamRK26CSGDTCPParamLoaderResponse=0x08525100 */
 #include "dtcpParamLoaderPayload.h"
 

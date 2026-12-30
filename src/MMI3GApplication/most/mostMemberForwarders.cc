@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CMostPayload;
+class CHBMemoryStream;
 
 class CHBString;
 
@@ -21,7 +21,7 @@ private:
 
 class CNavExLogdevParameter {
 public:
-    const CMostPayload &payload() const __asm__("FUN_0809baa4");
+    const CHBMemoryStream &payload() const __asm__("FUN_0809baa4");
 
     char m_0;
 };
@@ -73,7 +73,7 @@ private:
 
 class CMostForwarder_37 {
 public:
-    const CMostPayload &invoke() __asm__("FUN_08e19bdc");
+    const CHBMemoryStream &invoke() __asm__("FUN_08e19bdc");
 
 private:
     int m_pad[89];
@@ -110,7 +110,7 @@ int CMostForwarder_30::invoke(int b, int c, int d)
     return m_target.invoke(b, c, d);
 }
 
-const CMostPayload &CMostForwarder_37::invoke()
+const CHBMemoryStream &CMostForwarder_37::invoke()
 {
     return m_target.payload();
 }

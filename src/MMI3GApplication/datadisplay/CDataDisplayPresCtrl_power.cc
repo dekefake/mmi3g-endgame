@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN12CDDErrorInfoD1Ev=0x0807d524 */
+/* asmtree-syms: _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN15CHBMemoryStreamD1Ev=0x0807d524 */
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 extern const CHBTraceInfo traceProcessStatusPower __asm__("d_09d00efc");
 extern const char s_0969ca38[] __asm__("s_0969ca38");
@@ -23,11 +24,6 @@ extern const char s_0969cc18[] __asm__("s_0969cc18");
 
 extern unsigned char g_ddPowerRetries __asm__("d_09a5029c");
 
-struct CDDErrorInfo {
-    char m_0[24];
-    ~CDDErrorInfo();
-};
-
 struct CDDValue {
     int get() __asm__("FUN_0809d03c");
 };
@@ -39,7 +35,7 @@ struct CDDPowerAttribute {
     CDDValue m_current;
 
     unsigned char getErrorCode() __asm__("FUN_080b40c0");
-    CDDErrorInfo getErrorInfo() __asm__("FUN_08409f6c");
+    CHBMemoryStream getErrorInfo() __asm__("FUN_08409f6c");
 };
 
 struct CDDModel {
@@ -78,7 +74,7 @@ public:
     void resetMembers() __asm__("FUN_088bfd2c");
     void startTimer(int id, int ms) __asm__("FUN_088bd5ac");
     void sendPowerRequest(const int &mode, int b) __asm__("FUN_088c03a0");
-    void handleError(const unsigned char &code, const CDDErrorInfo &info) __asm__("FUN_088c3d88");
+    void handleError(const unsigned char &code, const CHBMemoryStream &info) __asm__("FUN_088c3d88");
 
     char m_pad18[0x198 - 24];
     CDDModel *m_model;
@@ -169,7 +165,7 @@ void CDataDisplayPresCtrl::processStatusPower(int error)
         trace.warning(s_0969cc18);
         CDDPowerAttribute *err = m_model->power();
         unsigned char code = err->getErrorCode();
-        CDDErrorInfo info = err->getErrorInfo();
+        CHBMemoryStream info = err->getErrorInfo();
         handleError(code, info);
     }
 }

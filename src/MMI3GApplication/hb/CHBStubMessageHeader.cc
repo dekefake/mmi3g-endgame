@@ -3,17 +3,9 @@
 #pragma interface
 
 #include "CInterfaceVersion.h"
+#include "CHBMemoryStream.h"
 
 void *hbFill(void *to, int value, unsigned size) __asm__("FUN_0804b7cc");
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual int hasData(int timeout);
-    virtual void vf12();
-    virtual void vf16();
-    virtual int read(void *data, unsigned size);
-};
 
 struct CHBVersionNumbers {
     unsigned short m_major;

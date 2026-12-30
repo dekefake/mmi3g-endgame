@@ -1,9 +1,10 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZTV20CLogFuncMethodObject=0x09803f34 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN16CHBParameterMaskD1Ev=0x0809b4c4 _ZN16CHBParameterListD1Ev=0x0809e0c0 _ZN20CLogFuncMethodObjectD1Ev=0x08c66990 _ZN20CLogFuncMethodObjectD0Ev=0x08c66a48 _ZdlPv=0x0807e414 */
+/* asmtree-syms: _ZTV20CLogFuncMethodObject=0x09803f34 _ZN8CHBTimerD1Ev=0x08094ab4 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN16CHBParameterMaskD1Ev=0x0809b4c4 _ZN16CHBParameterListD1Ev=0x0809e0c0 _ZN20CLogFuncMethodObjectD1Ev=0x08c66990 _ZN20CLogFuncMethodObjectD0Ev=0x08c66a48 _ZdlPv=0x0807e414 */
 
 #pragma interface
 
 #include "CHBTimer.h"
+#include "CHBMemoryStream.h"
 
 class CHBParameterList {
 public:
@@ -15,13 +16,6 @@ public:
 class CHBParameterMask {
 public:
     ~CHBParameterMask();
-
-    int m_0;
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
 
     int m_0;
 };
@@ -53,10 +47,9 @@ private:
     CHBTimer m_172;
     CHBTimer m_188;
     int m_204[2];
-    CMostPayload m_212;
-    int m_216[6];
-    CMostPayload m_240;
-    int m_244[5];
+    CHBMemoryStream m_212;
+    int m_236;
+    CHBMemoryStream m_240;
     CHBTimer m_264;
     int m_280[2];
     CHBTimer m_288;

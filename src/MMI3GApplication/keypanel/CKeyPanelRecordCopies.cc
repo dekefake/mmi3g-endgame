@@ -1,13 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb -fno-optimize-sibling-calls */
 /* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN33CSPPersistenceEngineeringResponseC1ERKS_=0x08707118 _ZN9CKeyEventC1Ev=0x087078f4 _ZN13CEncoderEventC1Ev=0x0870794e _ZN20CSPHKeyPanelResponseC1ERKS_=0x08708a3c */
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-    CHBMemoryStream &operator=(const CHBMemoryStream &other) __asm__("FUN_0807d6b4");
 
-private:
-    int m_0[4];
-};
+#include "CHBMemoryStream.h"
 
 class CSPPersistenceEngineeringResponse {
 public:

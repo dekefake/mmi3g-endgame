@@ -2,19 +2,11 @@
 /* asmtree-syms: _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CHBParameterListC1Ev=0x0807b748 _ZN15CHBTraceMessageC1Eiij=0x08079f84 _ZN15CHBTraceMessageD1Ev=0x08079f68 _Znwj=0x0807e738 memset=0x0804b7cc */
 #pragma interface
 #include "CHBTraceStream.h"
+#include "CHBIOStream.h"
 
 extern "C" void *memset(void *to, int value, unsigned size);
 void *operator new(__SIZE_TYPE__ size) throw();
 int hbProcessId() __asm__("FUN_0808085c");
-
-class CHBInputStream {
-public:
-    virtual ~CHBInputStream();
-    virtual int hasData(int timeout);
-    virtual void vf12();
-    virtual void vf16();
-    virtual int read(void *data, unsigned size);
-};
 
 CHBInputStream &operator>>(CHBInputStream &stream, unsigned short &value) __asm__("FUN_0805e99c");
 CHBInputStream &operator>>(CHBInputStream &stream, int &value) __asm__("FUN_08062310");

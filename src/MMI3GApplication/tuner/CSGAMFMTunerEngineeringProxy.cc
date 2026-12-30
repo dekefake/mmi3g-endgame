@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV28CSGAMFMTunerEngineeringProxy=0x09951a48 _ZN28CSGAMFMTunerEngineeringProxyC1Eii=0x08fae724 _ZN27CAMFMTunerEngineeringStatusC1Ev=0x08f6c864 _ZN18CAMFMTunerSwitchesC1ERKh=0x08f6c8f4 _ZN19CSPHPersistenceDataC1Ev=0x0835cd10 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 */
+
+#include "CHBMemoryStream.h"
 
 void *operator new(unsigned size) throw();
 
@@ -36,14 +38,6 @@ private:
     int m_0[4];
 };
 
-class CHBMemoryStream {
-public:
-    CHBMemoryStream();
-
-private:
-    int m_0;
-};
-
 int *engineeringRequestMap() __asm__("FUN_08fae5ac");
 
 class CSGAMFMTunerEngineeringProxy : public CHBProxy {
@@ -70,7 +64,6 @@ private:
     int m_value240;
     CSPHPersistenceData m_data;
     CHBMemoryStream m_stream;
-    int m_reserved[5];
 };
 
 CSGAMFMTunerEngineeringProxy::CSGAMFMTunerEngineeringProxy(int client, int server)

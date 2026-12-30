@@ -1,15 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN18CNavServiceMessageC1ERKS_=0x08e49ff4 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN16CHBMessageStreamC1ERKS_=0x0807d454 _ZTV18CNavServiceMessage=0x0986c688 */
+/* asmtree-syms: _ZN18CNavServiceMessageC1ERKS_=0x08e49ff4 _ZN9CHBStringC1ERKS_=0x08078b38 _ZN15CHBMemoryStreamC1ERKS_=0x0807d454 _ZTV18CNavServiceMessage=0x0986c688 */
 #include "CHBString.h"
-
-class CHBMessageStream {
-public:
-    CHBMessageStream(const CHBMessageStream &other);
-    ~CHBMessageStream();
-
-private:
-    int m_0[6];
-};
+#include "CHBMemoryStream.h"
 
 class CNavServiceMessage {
 public:
@@ -21,7 +13,7 @@ private:
     unsigned short m_kind;
     CHBString m_name;
     int m_state;
-    CHBMessageStream m_data;
+    CHBMemoryStream m_data;
     int m_size;
 };
 

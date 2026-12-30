@@ -1,12 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMostPayloadD1Ev=0x0807d524 _ZN18CVideoFeatureEntryD1Ev=0x0842c784 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN18CVideoFeatureEntryD1Ev=0x0842c784 */
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
+#include "CHBMemoryStream.h"
 
 class CVideoFeatureEntry {
 public:
@@ -14,7 +9,7 @@ public:
 
 private:
     int m_0;
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 CVideoFeatureEntry::~CVideoFeatureEntry()

@@ -4,7 +4,7 @@
 #pragma interface
 #include "../object/CHBString.h"
 #include "../object/CHBWorkerThread.h"
-#include "../object/CMostPayload.h"
+#include "CHBMemoryStream.h"
 
 class CPersistencyTransactionConsumerBase {
 public:
@@ -36,7 +36,7 @@ public:
     virtual ~CPersistencyDataSet();
 
     int m_4[2];
-    CMostPayload m_mostPayload;
+    CHBMemoryStream m_mostPayload;
 };
 
 #endif

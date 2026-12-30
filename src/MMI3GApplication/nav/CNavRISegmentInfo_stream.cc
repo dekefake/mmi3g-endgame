@@ -1,5 +1,5 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN13CHBByteReaderC1ERK12CMostPayload=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CNavContainerC1Ev=0x08e3ecec _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _Znwj=0x0807e738 */
+/* asmtree-syms: _ZN13CHBByteReaderC1ERK15CHBMemoryStream=0x08df0cd0 _ZN13CHBByteReaderD1Ev=0x08df0cec _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN8CHBTraceD1Ev=0x0807970c _ZN13CNavContainerC1Ev=0x08e3ecec _ZN23CNavLocationDescriptionC1Ev=0x08e3a9fc _Znwj=0x0807e738 */
 #include "CNavRISegmentInfoList.h"
 
 extern const CHBTraceInfo readTrace __asm__("d_09d11058");
@@ -26,7 +26,7 @@ inline void CNavRISegmentInfo::createLocation()
         m_location = new CNavLocationDescription;
 }
 
-int CNavRISegmentInfo::readFromStream(const CMostPayload &payload)
+int CNavRISegmentInfo::readFromStream(const CHBMemoryStream &payload)
 {
     int ok = 1;
     CHBTrace trace(&readTrace);

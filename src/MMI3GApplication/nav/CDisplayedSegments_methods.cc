@@ -1,6 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN10CZoomImageC1ER15CHBOutputStream=0x081dc848 _ZN10CZoomImageC1Ev=0x081dc6a0 _ZN11CGSegmentIdC1Ev=0x081b030c _ZN11CHBByteListC1Ev=0x08085636 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN13CZoomPositionC1Ev=0x081db950 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14SNavNosibPartBC1Ev=0x081db9c8 _ZN15CWaypointFilterC1Ev=0x08e30a80 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN17CNavDeviationListC1Ev=0x08e3ecec _ZN18CDisplayedSegmentsC1ER15CHBOutputStream=0x081db168 _ZN18CDisplayedSegmentsC1Ev=0x081db018 _ZN19CNavGpsPositionDataC1Ev=0x08e38720 _ZN22CSNCNavTrailMgtRequestC1Ev=0x081de02c _ZN29CSNCNavMapRouteDisplayRequestC1ER15CHBOutputStream=0x081db7c0 _ZN29CSNCNavMapRouteDisplayRequestC1Ev=0x081db5f0 memcpy=0x08049910 */
-class CHBOutputStream;
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN10CZoomImageC1ER15CHBOutputStream=0x081dc848 _ZN10CZoomImageC1Ev=0x081dc6a0 _ZN11CGSegmentIdC1Ev=0x081b030c _ZN11CHBByteListC1Ev=0x08085636 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN13CZoomPositionC1Ev=0x081db950 _ZN14CNavDataBufferC1Ei=0x08defe44 _ZN14SNavNosibPartBC1Ev=0x081db9c8 _ZN15CWaypointFilterC1Ev=0x08e30a80 _ZN17CHBMessageAddressC1Ev=0x08defd08 _ZN17CNavDeviationListC1Ev=0x08e3ecec _ZN18CDisplayedSegmentsC1ER15CHBOutputStream=0x081db168 _ZN18CDisplayedSegmentsC1Ev=0x081db018 _ZN19CNavGpsPositionDataC1Ev=0x08e38720 _ZN22CSNCNavTrailMgtRequestC1Ev=0x081de02c _ZN29CSNCNavMapRouteDisplayRequestC1ER15CHBOutputStream=0x081db7c0 _ZN29CSNCNavMapRouteDisplayRequestC1Ev=0x081db5f0 memcpy=0x08049910 */
+
+#include "CHBMemoryStream.h"
 
 class CNavDataBuffer {
 public:
@@ -73,14 +74,6 @@ public:
     CNavGpsPositionData m_36;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data0[24];
-};
-
 class CZoomPosition {
 public:
     CZoomPosition();
@@ -94,11 +87,11 @@ public:
     CZoomImage();
     CZoomImage(CHBOutputStream &stream);
 
-    CMostPayload m_0;
+    CHBMemoryStream m_0;
     CZoomPosition m_24;
     CHBMessageAddress m_44;
     char m_unused56[16];
-    CMostPayload m_72;
+    CHBMemoryStream m_72;
 };
 
 class CWaypointFilter {
@@ -145,7 +138,7 @@ void *memcpy(void *dst, const void *src, unsigned size);
 
 CHBOutputStream &operator<<(CHBOutputStream &stream, const CNavDataBuffer &value) __asm__("FUN_081db10c");
 CHBOutputStream &operator<<(CHBOutputStream &stream, const CHBMessageAddress &value) __asm__("FUN_081db710");
-CHBOutputStream &operator<<(CHBOutputStream &stream, const CMostPayload &value) __asm__("FUN_081dc7c4");
+CHBOutputStream &operator<<(CHBOutputStream &stream, const CHBMemoryStream &value) __asm__("FUN_081dc7c4");
 
 CDisplayedSegments::CDisplayedSegments()
     : m_0(256), m_48(256)

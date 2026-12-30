@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN11CNavCountryC1Ev=0x08339182 _ZN18CGNavAppAttributeQD1Ev=0x08339198 _ZN12CNavTextInfoC1Ev=0x0833922a _ZN12CNavSignpostD1Ev=0x08052a70 _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CGNavAppVicinityD1Ev=0x08339df4 _ZN11CNavPoiInfoC1Ev=0x08339e90 _ZN18CGNavAppRouteTitleC1Ev=0x0833a4a4 _ZN9CHBStringD1Ev=0x08077774 _ZN18CGNavAppRouteTitleD1Ev=0x0833a4e0 _ZN10SNavItem73C1Ev=0x0833a6d0 _ZN20CGNavDevLanguageCodeC2Ev=0x0833a654 _ZN15CNavSpeakerDataC1Ev=0x0833a810 _ZN11CNavSpeakerC1Ev=0x0833a87c _ZN10CNavGeoPosD1Ev=0x0834043a _ZN6CGPoisD1Ev=0x08106e98 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN17CGMapManeuverInfoD1Ev=0x0833fb48 _ZN11CGSegmentIdD1Ev=0x081b0388 _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN12CNavMapStateC1Ev=0x0833c740 _ZN10CNavGeoPosC2Ev=0x08340410 _ZN12CNavPositionC1Ev=0x0833c870 _ZN15CNavGeoPositionC2ERKS_=0x08340424 _ZN19CNavVehiclePositionC1ERKS_=0x0833c894 _ZN10CNavGeoPosC1Ev=0x08340410 _ZN13CGNavDevValueC1Ev=0x0833ca18 _ZN13CGNavDevValueD1Ev=0x0833caf4 _ZTV15CNavRouteOption=0x0948bdb8 _ZN15CNavRouteOptionC1Ev=0x0833d098 */
+/* asmtree-syms: _ZN11CNavCountryC1Ev=0x08339182 _ZN18CGNavAppAttributeQD1Ev=0x08339198 _ZN12CNavTextInfoC1Ev=0x0833922a _ZN12CNavSignpostD1Ev=0x08052a70 _ZN12CNavLocationD1Ev=0x080ff20c _ZN16CGNavAppVicinityD1Ev=0x08339df4 _ZN11CNavPoiInfoC1Ev=0x08339e90 _ZN18CGNavAppRouteTitleC1Ev=0x0833a4a4 _ZN9CHBStringD1Ev=0x08077774 _ZN18CGNavAppRouteTitleD1Ev=0x0833a4e0 _ZN10SNavItem73C1Ev=0x0833a6d0 _ZN20CGNavDevLanguageCodeC2Ev=0x0833a654 _ZN15CNavSpeakerDataC1Ev=0x0833a810 _ZN11CNavSpeakerC1Ev=0x0833a87c _ZN10CNavGeoPosD1Ev=0x0834043a _ZN6CGPoisD1Ev=0x08106e98 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN17CGMapManeuverInfoD1Ev=0x0833fb48 _ZN11CGSegmentIdD1Ev=0x081b0388 _ZN14CGRouteSegmentD1Ev=0x0833b30c _ZN12CNavMapStateC1Ev=0x0833c740 _ZN10CNavGeoPosC2Ev=0x08340410 _ZN12CNavPositionC1Ev=0x0833c870 _ZN15CNavGeoPositionC2ERKS_=0x08340424 _ZN19CNavVehiclePositionC1ERKS_=0x0833c894 _ZN10CNavGeoPosC1Ev=0x08340410 _ZN13CGNavDevValueC1Ev=0x0833ca18 _ZN13CGNavDevValueD1Ev=0x0833caf4 _ZTV15CNavRouteOption=0x0948bdb8 _ZN15CNavRouteOptionC1Ev=0x0833d098 */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -104,13 +105,6 @@ public:
     int m_0;
 };
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
-
 class CGSegmentId {
 public:
     ~CGSegmentId();
@@ -146,8 +140,7 @@ public:
     CHBString m_188;
     CGMapManeuverInfo m_192;
     int m_196[5];
-    CMostPayload m_216;
-    int m_220[5];
+    CHBMemoryStream m_216;
     CNavSignpost m_240;
     int m_244[8];
     CGPois m_276;

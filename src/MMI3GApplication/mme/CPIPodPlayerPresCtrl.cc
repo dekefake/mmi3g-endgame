@@ -1,7 +1,8 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN20CMediaLauncherReaderC1Ei=0x085df3f4 _ZN11CPIPodPair3D1Ev=0x087ba7c0 _ZN11CPIPodPair3C1Ev=0x087bce9c */
+/* asmtree-syms: _ZN9CHBStringD1Ev=0x08077774 _ZN9CHBStringC1EPKc=0x08078040 _ZN8CHBTraceD1Ev=0x0807970c _ZN8CHBTraceC1EPK12CHBTraceInfo=0x08079758 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN20CMediaLauncherReaderC1Ei=0x085df3f4 _ZN11CPIPodPair3D1Ev=0x087ba7c0 _ZN11CPIPodPair3C1Ev=0x087bce9c */
 #include "CHBString.h"
 #include "CHBTrace.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -44,14 +45,6 @@ public:
 class CHddMgrIntRequestProxy {
 public:
     int requestDebug(const void *, const int &, CHBString &, int) __asm__("FUN_0852c044");
-};
-
-class CMostPayload {
-public:
-    ~CMostPayload();
-    CMostPayload();
-
-    int m_pad[6];
 };
 
 class CPIPodSkipFolderState {
@@ -212,7 +205,7 @@ void CPMMEMediaRecorderPresCtrl::releaseRWRightsOnProxy()
 void update(SLastModeData *lastModeData)
 {
     if (lastModeData->m_value)
-        CMostPayload mostPayload;
+        CHBMemoryStream mostPayload;
 }
 
 void setActive(CPIPodDetailInfoCtrlData *piPodDetailInfoCtrlData)
@@ -254,7 +247,7 @@ void CPMMERecPersistencyManager::onDataSetGeneralLastImportStatus_1_0Changed()
 void update3(CMediaDmsValuesChangedData *mediaDmsValuesChangedData)
 {
     if (mediaDmsValuesChangedData->m_value)
-        CMostPayload mostPayload;
+        CHBMemoryStream mostPayload;
 }
 
 void CPMMEDiagnoseHandler::processSlogWorkerEvent(int, CPMMEDiagnoseHandlerData *mmeDiagnoseHandlerData)

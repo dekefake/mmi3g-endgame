@@ -1,7 +1,9 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZTV21CCarClimateBAPHandler=0x09669480 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN18CCarBAPHandlerBaseD2Ev=0x0884dc80 _ZN21CCarClimateBAPHandlerD1Ev=0x08849580 _ZN21CCarClimateBAPHandlerD0Ev=0x08849608 _ZdlPv=0x0807e414 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZTV21CCarClimateBAPHandler=0x09669480 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN18CCarBAPHandlerBaseD2Ev=0x0884dc80 _ZN21CCarClimateBAPHandlerD1Ev=0x08849580 _ZN21CCarClimateBAPHandlerD0Ev=0x08849608 _ZdlPv=0x0807e414 */
 
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CCarClimateModel;
 
@@ -12,13 +14,6 @@ public:
     int m_4[4];
 };
 
-class CMostPayload {
-public:
-    ~CMostPayload();
-
-    int m_0;
-};
-
 class CCarClimateBAPHandler : public CCarBAPHandlerBase {
 public:
     virtual ~CCarClimateBAPHandler();
@@ -26,7 +21,7 @@ public:
 private:
     CCarClimateModel *m_20;
     int m_24[6];
-    CMostPayload m_48;
+    CHBMemoryStream m_48;
 };
 
 class CCarClimateModel {

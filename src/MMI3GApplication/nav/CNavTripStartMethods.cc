@@ -1,11 +1,11 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CMostPayload;
+class CHBMemoryStream;
 class CNavTripStart;
 
 class CNavLocationCriteria {
 public:
-    int parse(const CMostPayload &payload) __asm__("FUN_08e3b020");
+    int parse(const CHBMemoryStream &payload) __asm__("FUN_08e3b020");
 
     int m_0;
 };
@@ -19,7 +19,7 @@ public:
 
 class CNavTripStart : public CNavLocationCriteria {
 public:
-    int parse(const CMostPayload &payload) __asm__("FUN_08e3b0f8");
+    int parse(const CHBMemoryStream &payload) __asm__("FUN_08e3b0f8");
 };
 
 class CNavTripStarts : public CNavLocationDescriptionStream {
@@ -32,7 +32,7 @@ const CNavTripStart &CNavTripStarts::first()
     return next(1);
 }
 
-int CNavTripStart::parse(const CMostPayload &payload)
+int CNavTripStart::parse(const CHBMemoryStream &payload)
 {
     return CNavLocationCriteria::parse(payload);
 }

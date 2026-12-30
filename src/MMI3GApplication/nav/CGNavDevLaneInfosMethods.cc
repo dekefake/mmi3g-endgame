@@ -1,6 +1,6 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
 
-class CMostPayload;
+class CHBMemoryStream;
 class CNavDataBuffer;
 
 class CLaneList {
@@ -42,14 +42,14 @@ public:
 
 class CNavRouteOptions {
 public:
-    int parse(const CMostPayload &payload) __asm__("FUN_08e3cfb8");
+    int parse(const CHBMemoryStream &payload) __asm__("FUN_08e3cfb8");
 
     int m_0;
 };
 
 class CTripChange : public CNavRouteOptions {
 public:
-    int parse(const CMostPayload &payload) __asm__("FUN_08e3d060");
+    int parse(const CHBMemoryStream &payload) __asm__("FUN_08e3d060");
 };
 
 class SNavGpsPosition : public CNavGpsTime {
@@ -77,7 +77,7 @@ void CNavManeuverValue::vf08()
     doVf08();
 }
 
-int CTripChange::parse(const CMostPayload &payload)
+int CTripChange::parse(const CHBMemoryStream &payload)
 {
     return CNavRouteOptions::parse(payload);
 }

@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
-/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV17CSNCNavRouteProxy=0x0940ed7c _ZN17CSNCNavRouteProxyC1Eii=0x081d34b0 _ZN16CNavValue81d2a6cC1Ev=0x081d2a6c _ZN16CNavValue81d2bc8C1Ev=0x081d2bc8 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e31f4cC1Ei=0x08e31f4c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN13CHBByteBufferC1Ev=0x0807dd08 _ZN16CNavValue81d2b1cC1Ev=0x081d2b1c _ZN16CNavValue8e34890C1Ev=0x08e34890 _ZN16CNavValue81b030cC1Ev=0x081b030c */
+/* asmtree-syms: _Znwj=0x0807e738 _ZN8CHBProxyC2EiiiPiS0_S0_=0x080936c8 _ZTV17CSNCNavRouteProxy=0x0940ed7c _ZN17CSNCNavRouteProxyC1Eii=0x081d34b0 _ZN16CNavValue81d2a6cC1Ev=0x081d2a6c _ZN16CNavValue81d2bc8C1Ev=0x081d2bc8 _ZN12CProxyHandleC1Ev=0x08defd08 _ZN16CNavValue8e31f4cC1Ei=0x08e31f4c _ZN16CNavValue8e3a9fcC1Ev=0x08e3a9fc _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN16CNavValue81d2b1cC1Ev=0x081d2b1c _ZN16CNavValue8e34890C1Ev=0x08e34890 _ZN16CNavValue81b030cC1Ev=0x081b030c */
 #include "CHBString.h"
+#include "CHBMemoryStream.h"
 
 #pragma interface
 
@@ -55,14 +56,6 @@ private:
     int m_0[14];
 };
 
-class CHBByteBuffer {
-public:
-    CHBByteBuffer();
-
-private:
-    int m_0[6];
-};
-
 class CNavValue81d2b1c {
 public:
     CNavValue81d2b1c();
@@ -108,15 +101,15 @@ private:
     char m_pad344[2140];
     CNavValue8e3a9fc m_2484;
     char m_pad2540[4];
-    CHBByteBuffer m_2544;
+    CHBMemoryStream m_2544;
     CNavValue81d2b1c m_2568;
     char m_pad2592[12];
     CNavValue8e34890 m_2604;
     char m_pad2624[24];
-    CHBByteBuffer m_2648;
+    CHBMemoryStream m_2648;
     char m_pad2672[8];
     CHBString m_2680;
-    CHBByteBuffer m_2684;
+    CHBMemoryStream m_2684;
     CNavValue81b030c m_2708;
     int m_reserved[4];
 };

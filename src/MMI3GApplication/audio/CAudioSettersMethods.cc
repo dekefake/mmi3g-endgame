@@ -1,14 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBMemoryStream.h"
+
 class CAmpStreamProperty;
-class CHBMemoryStream;
-
-class CHBMemoryStream {
-public:
-    void reset() { m_20 = 0; }
-
-    int m_0[5];
-    int m_20;
-};
 
 class CAmpStreamProperty {
 public:
@@ -20,6 +14,6 @@ public:
 
 CHBMemoryStream *CAmpStreamProperty::value()
 {
-    m_12.reset();
+    m_12.rewind();
     return &m_12;
 }

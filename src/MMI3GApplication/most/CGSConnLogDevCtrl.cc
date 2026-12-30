@@ -29,7 +29,7 @@ int CGSConnLogDevCtrl::raiseSourceConnect(CSourceAllocateClient *client, unsigne
     return 1;
 }
 
-int CGSConnLogDevCtrl::connectSource(CSourceAllocateClient *client, unsigned source, const CMostPayload &channels, int net)
+int CGSConnLogDevCtrl::connectSource(CSourceAllocateClient *client, unsigned source, const CHBMemoryStream &channels, int net)
 {
     CHBTrace trace(&sourceConnectInfo);
     int result = 0;

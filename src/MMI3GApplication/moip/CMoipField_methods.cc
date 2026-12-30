@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN12CMoipMessageC1Ev=0x0808cd14 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN6SData2C1Ev=0x08df5798 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN12CMoipMessageC1Ev=0x0808cd14 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN6SData2C1Ev=0x08df5798 */
 #pragma interface
+
+#include "CHBMemoryStream.h"
 
 class CMoipMessage {
 public:
@@ -10,14 +12,6 @@ public:
     char m_data0[44];
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    char m_data[4];
-};
-
 class SData2 {
 public:
     SData2();
@@ -25,7 +19,7 @@ public:
     int m_0;
     char m_unused4[12];
     CMoipMessage m_16;
-    CMostPayload m_60;
+    CHBMemoryStream m_60;
 };
 
 class SData {

@@ -1,5 +1,7 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
-/* asmtree-syms: _ZN17SManeuverDistanceC1Ev=0x081cfb9c _ZN16SManeuverTriggerC1Ev=0x081cfbfe _ZN13SDistanceTimeD1Ev=0x081cfcac _ZN17CGNavDevLaneInfosC1Ev=0x08e3c890 _ZN16SLaneDescriptionC1Ev=0x081cfcbc _ZN17CGNavDevLaneInfosD1Ev=0x08e3c860 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN15SDistanceTimeExC1Ev=0x081cfcf4 _ZN17SRouteSummaryTimeC1Ev=0x081cfd48 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN12CMostPayloadC1Ev=0x0807dd08 _ZN20SSignpostDescriptionC1Ev=0x081cfe28 _ZN12CMostPayloadD1Ev=0x0807d524 _ZN9CTurnListD1Ev=0x081cfe44 _ZN19SManeuverDescriptorC1Ev=0x081cfeb8 _ZN19SManeuverDescriptorD1Ev=0x081cff00 */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+/* asmtree-syms: _ZN17SManeuverDistanceC1Ev=0x081cfb9c _ZN16SManeuverTriggerC1Ev=0x081cfbfe _ZN13SDistanceTimeD1Ev=0x081cfcac _ZN17CGNavDevLaneInfosC1Ev=0x08e3c890 _ZN16SLaneDescriptionC1Ev=0x081cfcbc _ZN17CGNavDevLaneInfosD1Ev=0x08e3c860 _ZN16SLaneDescriptionD1Ev=0x081cfcdc _ZN15SDistanceTimeExC1Ev=0x081cfcf4 _ZN17SRouteSummaryTimeC1Ev=0x081cfd48 _ZN13SRouteSummaryD1Ev=0x081cfe18 _ZN15CHBMemoryStreamC1Ev=0x0807dd08 _ZN20SSignpostDescriptionC1Ev=0x081cfe28 _ZN15CHBMemoryStreamD1Ev=0x0807d524 _ZN9CTurnListD1Ev=0x081cfe44 _ZN19SManeuverDescriptorC1Ev=0x081cfeb8 _ZN19SManeuverDescriptorD1Ev=0x081cff00 */
+
+#include "CHBMemoryStream.h"
 
 class CGNavDevLaneInfos {
 public:
@@ -9,20 +11,12 @@ public:
     int m_0;
 };
 
-class CMostPayload {
-public:
-    CMostPayload();
-    ~CMostPayload();
-
-    int m_0;
-};
-
 class CTurnList {
 public:
     ~CTurnList();
 
     int m_0;
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 class SDistanceTime {
@@ -58,7 +52,7 @@ public:
 
     signed char m_0;
     char m_1[3];
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 class SManeuverDistance {
@@ -98,7 +92,7 @@ public:
 
     short m_0;
     short m_2;
-    CMostPayload m_4;
+    CHBMemoryStream m_4;
 };
 
 SManeuverDistance::SManeuverDistance()

@@ -56,7 +56,7 @@ long long CAddressbookCommandHandler::calcHashcode(const CAddressbookEntry &entr
             trace.debug(s_096836f8, i, navi.type(), locationText(navi.container()).c_str());
         stream << locationText(navi.container());
     }
-    long long code = hashcode(stream.data(), stream.size(), 27);
+    long long code = hashcode((const char *)stream.data(), stream.size(), 27);
     if (trace.isEnabled(64))
         trace.debug(s_09683718, entry.description().c_str(), code);
     return code;
