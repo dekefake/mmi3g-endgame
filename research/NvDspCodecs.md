@@ -158,6 +158,12 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Tables of pointers: a plain `t[n] = X;` list in ascending order. Each `case` has its own locals, also its own loop counter. Stack objects are declared in
   address order. A caller-saved register that stays live across a call means that the callee is in the same file. An `int` flag can become 0 and -1, an
   `unsigned char` stays 0 and 1.
+- Line numbers can change 4.32's code at `-o2`: a function that matches alone but not in its file may need `#line N` before it (`dpb.c`, where Baseline and Main
+  need different ones) or fewer lines above it. Why is not known.
+- The operand order of a comparison is kept. Stores in the delay slots of a zero-trip branch are unconditional in the source.
+- `int` or `short` for a callee's parameter decides the caller's spills and stack size. Storing to a parameter instead of a new local can fix a register swap.
+- `*out++ = a; *out++ = b;` with the inputs stepped per pair gives `stndw` and a shorter prolog. A negated step in a local, `p[neg_step * k]`, keeps the multiply in
+  the loop. `_abs(x)` and `x < 0 ? -x : x` keep two `abs`. `status = 1; goto done;` gives the image's merged return blocks.
 - A loop whose pointer and counter registers are swapped wants its own counter, declared first. Interface functions use one local cast to the extended type, not a
   cast at each use. A field read through a second form of the expression is loaded again. `x * 512 + x * 256U` keeps two shifts, all signed becomes one multiply.
   `if (x == 1) a = 1; else a = 0;` gives two conditional stores, `?:` a compare.
@@ -242,9 +248,10 @@ Words that differ of the function's length, best draft:
 | `aac_core_start`, `aac_next_element` (0x80988ca0), `aac_state_move` | 55 of 121 (the image walks pointers), 175 of 232, 63 of 114 the same |
 | `aac_state_start`, `aac_alg_init`, `aac_state_open` | first drafts, far off; the last uses three zero registers and stores 88, 100, 92, 104 like an unrolled loop |
 | `aac_apply_mid_side`, `aac_noise_read`, `aac_noise_reset_correlated`, `aac_shift` | 87 of 92 (`a5` and `a7` swapped), 60 of 66 (1012 and 90 swap `a3` and `a5`), 20 of 22 (the image loads the pointer twice before the first store; 504 forms), 91 of 104 (about 3,000 forms) |
-| `aac_read_short_spectrum`, `aac_long_filterbank`, `aac_short_filterbank` | 227 of 230 and 248 of 266 without registers, 214 of 360 (320 bytes of stack in the image, 280 in ours) |
-| `aac_apply_intensity`, `aac_read_stereo_mask`, `aac_tns_filter`, `aac_dequantize`, `aac_pre_twiddle`, `aac_post_twiddle` | 113 of 121, 81 of 114, 114 of 231, 174 of 302, 54 of 117, 50 of 100 without registers |
-| `aac_read_scale_factor`, 0x80946620 (square root), `aac_huffman_decode`, the noise generator, `aac_noise_apply` | drafts outside the tree: 66 of 82, 138 of 168, 376 of 956, 205 of 208, about 90 of 215 without registers |
+| `aac_read_short_spectrum`, `aac_long_filterbank` | 227 of 230 and 248 of 266 without registers |
+| `aac_tns_filter`, `aac_dequantize` | 213 of 231 (`b7` and `b9` swapped, `a4`, `a5`, `a6` rotated in the last loop), 290 of 302 (`b24` and `b25` swapped: `fraction` and its `short` cast); all the same without registers. Declaration orders, operand orders, types and helper forms tried |
+| `aac_apply_intensity`, `aac_read_stereo_mask` | 113 of 121, 81 of 114 without registers (the image saves nine registers, ours also `b12`) |
+| `aac_read_scale_factor`, `aac_huffman_decode`, `aac_noise_apply` | drafts outside the tree: 66 of 82, 571 of 956 (962 long; the image has `windows << 8` in all five branches and 24 bytes of stack), 102 of 215 (225 long, `b10` and `b11` swapped) without registers |
 | AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
@@ -264,7 +271,8 @@ The stock firmware's slice groups of type 5 (0x8092a520) take the direction flag
 
 `h264bp_process` passes `decoder->slice` to 0x80927014, which uses it as a decoder: the image does so too, the reason is not known.
 
-`src/NvDspCodecs/h264/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice.
+`src/NvDspCodecs/h264/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
+its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
 
 `fn_8077c3e8`, 0x8077c9d8 and 0x80747680 stay assembly from the firmware file for good: they hold DTCP keys or copy them from tables.
 
