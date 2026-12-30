@@ -12,9 +12,9 @@ void h264mp_finish_picture(H264Decoder *decoder, int idr, int frame_num)
     MainSliceHeader *slice = decoder->slice;
 
     decoder->reference_marking_done = 1;
-    decoder->unknown_44 = 0xffff;
+    decoder->mb_x = 0xffff;
     decoder->picture_done = 1;
-    decoder->unknown_46 = 0;
+    decoder->mb_y = 0;
     {
         PictureState *picture = decoder->picture;
         if (picture->errors & 1) {
