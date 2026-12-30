@@ -2045,6 +2045,7 @@
 8099d760 h264bp_decode_i_mbs
 8099dbc0 h264bp_error
 8099dcf4 h264bp_decode_slice
+8099ea00 h264bp_start_of_picture
 8099f140 h264bp_release_current_buffer
 8099f234 h264bp_end_of_picture
 8099f528 fn_8099f528

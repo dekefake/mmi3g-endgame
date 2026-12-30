@@ -4,16 +4,18 @@
 #include "h264_decoder.h"
 
 typedef struct SliceHeader {
-    unsigned char unknown_0[16];
+    int unknown_0;
+    int delta_pic_order_cnt_bottom;
+    int delta_pic_order_cnt[2];
     int poc;
     int idr_pic_id;
-    unsigned short unknown_18;
+    unsigned short first_mb_in_slice;
     unsigned short frame_num;
     unsigned char unknown_1c;
     unsigned char field_pic_flag;
     unsigned char bottom_field_flag;
     unsigned char slice_type;
-    unsigned char unknown_20[4];
+    int pic_order_cnt_lsb;
     unsigned char qp;
     unsigned char disable_deblocking_filter_idc;
     signed char alpha_offset;
@@ -29,7 +31,7 @@ typedef struct SliceHeader {
     unsigned char unknown_35;
     unsigned char nal_ref_idc;
     unsigned char nal_unit_type;
-    unsigned char unknown_38;
+    unsigned char direct_8x8_inference_flag;
     unsigned char has_mmco5;
     unsigned char pic_order_cnt_type;
     unsigned char unknown_3b[37];
