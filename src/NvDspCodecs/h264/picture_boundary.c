@@ -173,35 +173,42 @@ void H264(wrap_frame_nums)(H264Decoder *decoder)
 
 void H264(output_next)(H264Decoder *decoder)
 {
+    int i;
     BufferPool *pool;
+    int (*map)[3] = (int (*)[3])decoder->poc_buf_id_map;
     BufferStatus status;
-    PocBufferId *map = decoder->poc_buf_id_map;
+    int lowest;
     signed char delay = decoder->output_delay;
-    int i, lowest, id = -1, index = -1;
+    int id;
+    int index;
 
+    lowest = 0x7fffffff;
+    id = -1;
+    index = -1;
     if (decoder->settings.max_output_delay)
         delay = decoder->settings.max_output_delay;
+    pool = decoder->buffers;
     if (decoder->num_pending >= delay) {
-        pool = decoder->buffers;
-        lowest = 0x7fffffff;
         for (i = 0; i < MAX_PENDING; i++) {
-            if (map[i].buf_id != -1 && map[i].buf_id != NO_BUFFER && map[i].poc < lowest) {
-                lowest = map[i].poc;
-                id = map[i].buf_id;
-                index = i;
+            if ((map[i][0] != -1) && (NO_BUFFER != decoder->poc_buf_id_map[i].buf_id)) {
+                if (map[i][1] < lowest) {
+                    lowest = map[i][1];
+                    id = map[i][0];
+                    index = i;
+                }
             }
         }
-        if (index != -1 && id != NO_BUFFER) {
+        if ((index != -1) && (NO_BUFFER != id)) {
             pool->state->params->in->buf_id = id;
             decoder->display_order++;
             pool->state->params->in->display_order = decoder->display_order;
             pool->fxns->control(pool, BUFFER_SET_DISPLAY_ORDER, &status);
             pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-            map[index].buf_id = -1;
-            map[index].poc = 0x7fffffff;
-            map[index].frame_num = 0;
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
             decoder->num_pending--;
-        } else if (id == NO_BUFFER) {
+        } else if (NO_BUFFER == id) {
             H264(error)(ERROR_FRAME_NUM_GAP, decoder);
         }
     }
@@ -209,35 +216,47 @@ void H264(output_next)(H264Decoder *decoder)
 
 void H264(flush_output)(H264Decoder *decoder)
 {
-    PocBufferId *map = decoder->poc_buf_id_map;
+    int i, j;
+    int lowest;
+    int id;
+    int index;
     BufferPool *pool;
     BufferStatus status;
-    int i, j, lowest, id = -1, index = -1;
+    int (*map)[3] = (int (*)[3])decoder->poc_buf_id_map;
 
+    lowest = 0x7fffffff;
+    id = -1;
+    index = -1;
     H264(release_gap_entries)(decoder);
     pool = decoder->buffers;
-    for (i = 0; i < decoder->num_pending; i++) {
+    for (j = 0; j < decoder->num_pending; j++) {
         lowest = 0x7fffffff;
-        for (j = 0; j < MAX_PENDING; j++) {
-            if (map[j].buf_id != -1 && map[j].poc < lowest) {
-                lowest = map[j].poc;
-                id = map[j].buf_id;
-                index = j;
+        for (i = 0; i < MAX_PENDING; i++) {
+            if (map[i][0] != -1) {
+                if (map[i][1] < lowest) {
+                    lowest = map[i][1];
+                    id = map[i][0];
+                    index = i;
+                }
             }
         }
-        if (id != NO_BUFFER) {
+        if (NO_BUFFER != id) {
             pool->state->params->in->buf_id = id;
             decoder->display_order++;
             pool->state->params->in->display_order = decoder->display_order;
             pool->fxns->control(pool, BUFFER_SET_DISPLAY_ORDER, &status);
             pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
+        } else {
+            map[index][0] = -1;
+            map[index][1] = 0x7fffffff;
+            map[index][2] = 0;
         }
-        map[index].buf_id = -1;
-        map[index].poc = 0x7fffffff;
-        map[index].frame_num = 0;
     }
     decoder->num_pending = 0;
-    decoder->poc_offset += decoder->max_poc + 1;
+    decoder->poc_offset = decoder->poc_offset + decoder->max_poc + 1;
     decoder->max_poc = 0;
 }
 
