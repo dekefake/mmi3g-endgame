@@ -566,6 +566,20 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
             case 4: {
                 return n3 == 1 ? "SQ5" : "Q5";
             }
+            case 7: {
+                switch (n2) {
+                    case 2: {
+                        return string + "3 Cabriolet";
+                    }
+                    case 4: {
+                        return string + "3 Sportback";
+                    }
+                }
+                return string + "3";
+            }
+            case 8: {
+                return (n3 == 1 ? "S1" : "A1") + (n2 == 4 ? " Sportback" : "");
+            }
             case 9: {
                 return n3 == 1 ? "TTS" : (n3 == 2 ? "TT RS" : "TT");
             }
