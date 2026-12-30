@@ -1464,6 +1464,7 @@
 808f5008 h264mp_idma2_get_channels
 808f5090 h264mp_idma2_get_channel_count
 808f5098 h264mp_idma2_change_channels
+808f510c fn_808f510c
 808f54a0 h264mp_version
 808f5558 h264mp_register_sections
 808f5678 h264mp_split_nal_units
@@ -1483,7 +1484,9 @@
 808f6b60 h264mp_parse_aud
 808f6bf4 h264mp_nal_stub
 808f6c00 h264mp_parse_sps
+808f75e0 h264mp_parse_sps_extension
 808f75e8 h264mp_parse_pps
+808f7a40 h264mp_finish_reference_marking
 808f7a54 h264mp_decode_nal
 808f7ce0 h264mp_map_frame_type
 808f7ecc h264mp_init_tables
@@ -1491,6 +1494,7 @@
 808f87d0 fn_808f87d0
 808fa068 h264mp_sps_changed
 808fa258 fn_808fa258
+808fb3a8 h264mp_mark_reference
 808fbd00 h264mp_delete_gap_frm_sliding
 808fc134 h264mp_sliding_window
 808fc4ec h264mp_do_mmco_for_gaps

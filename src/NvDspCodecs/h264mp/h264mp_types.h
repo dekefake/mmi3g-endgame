@@ -1,0 +1,132 @@
+#ifndef H264MP_TYPES_H
+#define H264MP_TYPES_H
+
+#include "../h264/h264_codec.h"
+#include "../h264/h264_decoder.h"
+
+enum {
+    MP_ERROR_QP_RANGE = 33,
+    MP_ERROR_REF_IDX_COUNT = 38,
+    MP_ERROR_BATCH_SIZE = 44,
+    MP_ERROR_INVALID_PARAMETER_SET = 51
+};
+
+typedef struct MainPictureParameterSet {
+    SequenceParameterSet *sps;
+    unsigned char unknown_4[8];
+    unsigned char pic_parameter_set_id;
+    unsigned char entropy_coding_mode_flag;
+    unsigned char num_slice_groups;
+    unsigned char pic_init_qp;
+    signed char chroma_qp_index_offset;
+    unsigned char unknown_11;
+    unsigned char constrained_intra_pred_flag;
+    unsigned char redundant_pic_cnt_present_flag;
+    unsigned char pic_order_present_flag;
+    unsigned char num_ref_idx_active[2];
+    unsigned char weighted_pred_flag;
+    unsigned char weighted_bipred_idc;
+    unsigned char pic_init_qs;
+    unsigned char deblocking_filter_control_present_flag;
+    unsigned char unknown_1b[9];
+    H264Decoder *decoder;
+    int top_field_order_cnt;
+    int bottom_field_order_cnt;
+    int pic_order_cnt;
+    unsigned char valid;
+    unsigned char unknown_35[3];
+} MainPictureParameterSet;
+
+typedef struct MainSliceHeader {
+    int delta_pic_order_cnt_bottom;
+    int delta_pic_order_cnt[2];
+    int poc;
+    int idr_pic_id;
+    unsigned short first_mb_in_slice;
+    unsigned short frame_num;
+    unsigned char unknown_18;
+    unsigned char field_pic_flag;
+    unsigned char bottom_field_flag;
+    unsigned char slice_type;
+    int pic_order_cnt_lsb;
+    unsigned char qp;
+    unsigned char disable_deblocking_filter_idc;
+    signed char alpha_offset;
+    signed char beta_offset;
+    unsigned char unknown_24;
+    unsigned char no_output_of_prior_pics_flag;
+    unsigned char long_term_reference_flag;
+    unsigned char num_ref_idx_active[2];
+    unsigned char unknown_29;
+    unsigned char num_ref_idx_override_flag;
+    unsigned char unknown_2b[5];
+    unsigned char redundant_pic_cnt;
+    unsigned char unknown_31;
+    unsigned char nal_ref_idc;
+    unsigned char nal_unit_type;
+    unsigned char direct_8x8_inference_flag;
+    unsigned char has_mmco5;
+    unsigned char pic_order_cnt_type;
+    unsigned char unknown_37[425];
+    H264Decoder *decoder;
+    unsigned char picture_released;
+    unsigned char unknown_1e5[3];
+} MainSliceHeader;
+
+typedef struct MainDeblockInfo {
+    unsigned char flags;
+    unsigned char qp;
+    unsigned char edges;
+    signed char alpha_offset;
+    signed char beta_offset;
+    unsigned char unknown_5[3];
+} MainDeblockInfo;
+
+typedef struct MainFrameState {
+    unsigned char *luma;
+    unsigned char *cb;
+    unsigned char *cr;
+    unsigned short width;
+    unsigned short height;
+    int display_order;
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+    unsigned short luma_rows;
+    unsigned short chroma_rows;
+    unsigned short luma_offset;
+    unsigned short chroma_offset;
+    unsigned char unknown_20;
+    unsigned char marking;
+    unsigned char unknown_22[38];
+    unsigned char unknown_48;
+    unsigned char unknown_49;
+    unsigned char unknown_4a[2];
+    int coding_types;
+    unsigned char pic_struct;
+    unsigned char unknown_51[3];
+} MainFrameState;
+
+typedef struct MainSetup {
+    unsigned char unknown_0[40];
+    MemoryParams memory;
+    Setup5 setup5;
+    Setup7 setup7;
+    NalSetup nal_setup;
+    OutputPlanes output;
+    unsigned char unknown_98[10];
+    unsigned char mid_frame;
+    unsigned char unknown_a3;
+} MainSetup;
+
+typedef struct MainDisplayState {
+    signed char display_from_pool;
+    signed char frame_ready;
+    unsigned char unknown_2[2];
+    MainFrameState *ready_frame;
+    MainFrameState output_frame;
+    unsigned char ready_buf_id;
+    unsigned char unknown_5d[3];
+    int output_format;
+} MainDisplayState;
+
+#endif
