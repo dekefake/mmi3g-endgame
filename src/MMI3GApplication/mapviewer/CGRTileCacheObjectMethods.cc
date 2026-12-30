@@ -1,4 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
+
+#include "CHBSemaphore.h"
 
 class SGRTileCacheObjectData {
 public:
@@ -13,20 +15,13 @@ public:
     SGRTileCacheObjectData m_36;
 };
 
-class CHBSemaphore {
-public:
-    void post() __asm__("FUN_08080678");
-
-    int m_0;
-};
-
 class CGRTileCacheWorker {
 public:
     void vf0c() __asm__("FUN_0931e100");
 
     int m_0[2];
     CHBSemaphore m_8;
-    int m_12[8];
+    int m_40;
     int m_44;
 };
 

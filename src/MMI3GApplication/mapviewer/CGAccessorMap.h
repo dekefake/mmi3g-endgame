@@ -4,15 +4,7 @@
 #pragma interface
 
 #include "CHBList.h"
-
-class CHBSemaphore {
-public:
-    int wait(int timeout) __asm__("FUN_080804bc");
-    void signal() __asm__("FUN_08080678");
-
-private:
-    int m_0[8];
-};
+#include "CHBSemaphore.h"
 
 struct CGSoarAttribute {
     int m_offset;

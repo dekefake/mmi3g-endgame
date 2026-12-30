@@ -4,26 +4,13 @@
 #pragma interface
 
 #include "CHBMutex.h"
+#include "CHBSemaphore.h"
 
 struct CHBChannel;
 struct CHBThreadInfo;
 class CHBRunnable;
 
 enum { INVALID_THREAD_ID = 0x7fff, CURRENT_THREAD_ID = 0xffff, INVALID_PULSE = 0x7fffffff };
-
-struct CHBSemaphoreData {
-    int m_0[8];
-};
-
-class CHBSemaphore {
-public:
-    void create(int count, int max, int shared) __asm__("FUN_08080380");
-    int wait(int timeout) __asm__("FUN_080804bc");
-    void post() __asm__("FUN_08080678");
-
-protected:
-    CHBSemaphoreData m_data;
-};
 
 class CHBEvent : public CHBSemaphore {
 public:

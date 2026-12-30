@@ -1,10 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 #pragma interface
 
-class CHBSemaphore {
-public:
-    int wait(int) __asm__("FUN_080804bc");
-};
+#include "CHBSemaphore.h"
 
 class CNavCoreWorkerThread {
 public:
@@ -18,7 +15,6 @@ public:
 
     int m_pad[3];
     CHBSemaphore m_semaphore;
-    int m_pad2[7];
     int m_value;
 };
 

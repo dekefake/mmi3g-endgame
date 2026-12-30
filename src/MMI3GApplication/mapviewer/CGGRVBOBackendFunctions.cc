@@ -1,6 +1,7 @@
 /* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN18SGGRLineStyleEntryC1ERKiS1_=0x092f0d6c _ZN18SGGRLineStyleEntryD1Ev=0x092f0d82 */
 #include "CHBString.h"
+#include "CHBSemaphore.h"
 
 #pragma interface
 
@@ -17,12 +18,6 @@ public:
 class CGSceneryImageManager {
 public:
     int createNextTexture() __asm__("FUN_09369b74");
-};
-
-class CHBSemaphore {
-public:
-    int wait(int) __asm__("FUN_080804bc");
-    void post() __asm__("FUN_08080678");
 };
 
 class CHBSemaphoreLock {

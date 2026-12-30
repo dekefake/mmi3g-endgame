@@ -1,6 +1,8 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 /* asmtree-syms: _ZN13CHBWorkerBaseC2Ev=0x08c78120 _ZN14CtemicscpMutexC1Eii=0x08084800 _ZN16CGTmcStreetTableC1Ev=0x0931bf28 _ZN18CGRTileCacheWorkerC1EP6SData2=0x0931e000 _ZN18CGTmcEventCodeListC1Ev=0x0806244c _ZN19CGTmcEventPointListC1Ev=0x08d12aa8 _ZTV18CGRTileCacheWorker=0x09a0db9c pthread_mutex_unlock=0x0804bd28 */
 #pragma interface
+
+#include "CHBSemaphore.h"
 
 class SData2;
 
@@ -60,13 +62,6 @@ public:
 class SData2 {
 public:
     int m_0;
-};
-
-class CHBSemaphore {
-public:
-    void post() __asm__("FUN_08080678");
-
-    char m_data[4];
 };
 
 class SData {

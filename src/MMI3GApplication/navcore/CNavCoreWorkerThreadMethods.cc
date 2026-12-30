@@ -1,11 +1,6 @@
-/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop */
+/* cflags: -gcc=3.4 -Os -fdelayed-branch -fno-crossjumping -fno-exceptions -fno-rtti -fno-strict-aliasing -fno-rerun-cse-after-loop -Isrc/MMI3GApplication/hb */
 
-class CHBSemaphore {
-public:
-    void post() __asm__("FUN_08080678");
-
-    int m_0;
-};
+#include "CHBSemaphore.h"
 
 class CNavCoreWorkerThread {
 public:
@@ -20,7 +15,6 @@ public:
 private:
     int m_4[3];
     CHBSemaphore m_resume;
-    int m_20[7];
     int m_48;
 };
 
