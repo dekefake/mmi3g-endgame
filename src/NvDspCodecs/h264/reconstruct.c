@@ -6,7 +6,7 @@ typedef struct {
 
 void decoder_dma_wait(void *channel);
 void h264bp_copy_pcm_mb(H264Decoder *decoder);
-void fn_809301a0(H264Decoder *decoder, MacroblockInfo *mb, unsigned char index);
+void h264bp_process_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, unsigned char index);
 void h264bp_inter_predict(H264Decoder *decoder, PredictionEntry *entry, MacroblockInfo *mb, unsigned char index);
 void h264bp_add_residual(H264Decoder *decoder, MacroblockInfo *mb, unsigned char index);
 void h264bp_store_mbs(H264Decoder *decoder, signed char count);
@@ -40,7 +40,7 @@ void h264bp_mb_run(H264Decoder *decoder, unsigned char count, unsigned char flag
                 decoder->pcm_index++;
             } else {
                 mb->mb_type = type - max_inter - 1;
-                fn_809301a0(decoder, mb, i);
+                h264bp_process_intra_mb(decoder, mb, i);
             }
         } else {
             decoder_dma_wait(channels[i]);
