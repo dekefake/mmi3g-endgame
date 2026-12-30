@@ -54,7 +54,7 @@ void h264bp_intra_16x16_chroma(unsigned char *left, int left_stride, int size, u
 void h264bp_idct4x4_add(short *coefficients, unsigned char *dst, int stride, int blocks_per_row, int use_mask,
                         int count, int mask);
 
-int fn_809301a0(H264Decoder *decoder, MacroblockInfo *mb, unsigned char mb_num)
+int h264bp_process_intra_mb(H264Decoder *decoder, MacroblockInfo *mb, unsigned char mb_num)
 {
     unsigned char mb_type = mb->mb_type;
     unsigned char available = mb->available;
