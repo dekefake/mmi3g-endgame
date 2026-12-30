@@ -1546,6 +1546,10 @@
 8091cbb4 h264bp_idma2_get_channel_count
 8091cbbc h264bp_idma2_change_channels
 8091cd10 fn_8091cd10
+8091d040 fn_8091d040
+8091d1d8 fn_8091d1d8
+8091d69c fn_8091d69c
+8091d970 fn_8091d970
 8091d980 h264bp_init
 8091def0 h264bp_map_frame_type
 8091df38 h264bp_frame_type_stub
@@ -1584,8 +1588,14 @@
 809224cc h264bp_conceal_records
 8092252c h264bp_conceal_picture
 80922774 h264bp_init_conceal_buffers
+809227c0 fn_809227c0
+80922a20 fn_80922a20
+80922c88 fn_80922c88
+809231ac fn_809231ac
+809232b8 fn_809232b8
 809234d4 h264bp_advance_mb
 8092350c h264bp_copy_rows
+80923568 fn_80923568
 80923838 h264bp_conceal_frame
 80924090 h264bp_copy_plane
 80924140 h264bp_abort_decode
@@ -1668,10 +1678,16 @@
 8092d068 h264bp_average_chroma
 8092d2b4 h264bp_bufapi_fxns
 8092d304 h264bp_bufapi_params
+8092d390 luma_4x4_block_scan
+8092d3a0 var_8092d3a0
+8092d3b0 var_8092d3b0
+8092d3c0 var_8092d3c0
+8092d3d0 var_8092d3d0
 8092db9c h264bp_buffer_count_error
 8092dd00 h264bp_mb_run h264bp_mb_load
 8092e000 h264bp_inter_predict
 8092e5e0 h264bp_copy_block
+8092e680 fn_8092e680
 8092e700 h264bp_mc_chroma
 8092e8c0 h264bp_mc_average_intermediate
 8092ea40 h264bp_mc_average
@@ -2218,6 +2234,9 @@
 809d25a0 h264mp_deblock_params
 809d2a60 h264mp_luma_dc_dequant
 809d2c60 h264mp_update_qp
+809d4bd8 var_809d4bd8
+809d4c20 var_809d4c20
+809d4fb0 var_809d4fb0
 809d6000 DEV_init
 809d6120 c_int00
 809d61e0 MEM_init
@@ -2257,6 +2276,7 @@
 809da7c0 ac3_clear_channels
 809da940 ac3_rematrix
 809daa00 ac3_skip_bits
+809dab00 var_809dab00
 809de554 fn_809de554
 809e37a0 wmapro_bits_append_partial
 809e38a4 wmapro_bits_peek_four

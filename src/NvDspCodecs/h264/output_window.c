@@ -59,20 +59,20 @@ void h264bp_set_middle_part(WindowPart *part, OutputWindow *window, unsigned sho
 
 void h264bp_set_right_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y)
 {
-    if (window->first_mb_y == mb_y)
-        part->y = window->top - mb_y * 16 + (mb_y ? 4 : 0);
-    else
+    if (window->first_mb_y != mb_y)
         part->y = 0;
+    else
+        part->y = window->top - mb_y * 16 + (mb_y ? 4 : 0);
     part->luma_x = 0;
     part->chroma_x = 0;
     part->luma_width = window->right - batch * window->columns * 16 + 4;
-    part->chroma_width = (window->right >> 1) - batch * window->columns * 8 + 4;
     if (window->first_mb_y == mb_y)
         part->height = mb_y * 16 - window->top + 12;
     else if (window->last_mb_y == mb_y)
         part->height = window->bottom - mb_y * 16 + 4;
     else
         part->height = 16;
+    part->chroma_width = (window->right >> 1) - batch * window->columns * 8 + 4;
     part->copy_luma = 1;
     part->copy_chroma = 1;
     part->luma_step = part->luma_width;
@@ -82,11 +82,11 @@ void h264bp_set_right_part(WindowPart *part, OutputWindow *window, unsigned shor
         part->last_chroma = 1;
     }
     if (window->chroma_pending == 1) {
-        window->chroma_pending = 0;
         part->last_chroma = 1;
         part->chroma_x = (window->left >> 1) - batch * window->columns * 8 + 4;
         part->chroma_width = part->chroma_width - part->chroma_x;
         part->chroma_step = part->chroma_width;
+        window->chroma_pending = 0;
     }
 }
 
