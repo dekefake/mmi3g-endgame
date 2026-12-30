@@ -48,8 +48,9 @@ The customer update (without the red menu) needs an `AudiUpdate.txt` and is not 
 
 ## Over the phone relay
 
-For quick iterations, `tools/mmi.sh flash [--no-reboot] [fw dir]` (default `out/build-hnav/fw`, after `make fw hnav`) updates
-the running unit through the phone relay (`DEBUGGING.md`), with no card and one restart:
+For quick iterations, `tools/mmi.sh flash [--no-reboot] [fw dir | release zip]` (default `out/build-hnav/fw`, after `make fw hnav`) updates
+the running unit through the phone relay (`DEBUGGING.md`), with no card and one restart. It takes an `HNav_endgame_*.zip`
+as it is, from a release, the nightly or a build run (`gh run download <run>`):
 
 1. ifs-root, when its `cksum` differs from `/mnt/persistence/endgame/ifs-root.cksum`: the image goes to the HDD
    (`/mnt/persistence/endgame`), `tools/mmi_flash.ksh` runs there in the background and writes it with

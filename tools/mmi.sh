@@ -6,7 +6,7 @@ host=${MMI_HOST:-}
 shell_port=${MMI_SHELL_PORT:-2333}
 xfer_port=${MMI_XFER_PORT:-2336}
 dir=$root/out/mmi
-usage="usage: mmi.sh shell | run '<command>' | mark <text> | log | pull <path>... | push <local>... <remote> | bench [MB] [remote dir] | flash [--no-reboot] [fw dir] | relay | serve [port] | adb
+usage="usage: mmi.sh shell | run '<command>' | mark <text> | log | pull <path>... | push <local>... <remote> | bench [MB] [remote dir] | flash [--no-reboot] [fw dir | release zip] | relay | serve [port] | adb
 MMI_HOST is the phone (found among the Wi-Fi neighbours by its open relay port when unset); MMI_SHELL_PORT/MMI_XFER_PORT the relay ports ($shell_port/$xfer_port).
 With adb forward from the laptop: MMI_HOST=localhost MMI_SHELL_PORT=2323 MMI_XFER_PORT=2326."
 
@@ -189,14 +189,32 @@ case ${1:-} in
             shift
         fi
         fw=${1:-$root/out/build-hnav/fw}
-        ifs=$fw/card/MU9308/ifs-root/41/default/ifs-root.ifs
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+        mu=MU9308
+        if [ -f "$fw" ]; then
+            mkdir "$tmp/card"
+            python3 -I - "$fw" "$tmp/card" "$mu/ifs-root/41/default/ifs-root.ifs" "$mu/efs-system/41/default/efs-system.efs" <<'EOF' || exit 1
+import sys
+import zipfile
+
+path, out, *names = sys.argv[1:]
+try:
+    with zipfile.ZipFile(path) as z:
+        for name in names:
+            z.extract(name, out)
+except (KeyError, zipfile.BadZipFile) as e:
+    sys.exit(f"{path}: not a 3G High release zip: {e}")
+EOF
+            python3 -I "$root/tools/efs_tree.py" "$tmp/card/$mu/efs-system/41/default/efs-system.efs" "$tmp/efs" > /dev/null
+            fw=$tmp
+        fi
+        ifs=$fw/card/$mu/ifs-root/41/default/ifs-root.ifs
         build=$fw/efs/efs.build
         stage=/mnt/persistence/endgame
         [ -f "$ifs" ] && [ -f "$build" ] || { echo "$fw: no make fw output" >&2; exit 1; }
         [ "$(head -c 4 "$ifs" | od -An -tx1 | tr -d ' \n')" = eb7eff00 ] || { echo "$ifs: not an IFS image" >&2; exit 1; }
         [ "$(stat -c %s "$ifs")" -le 50855936 ] || { echo "$ifs: larger than ifs-root" >&2; exit 1; }
-        tmp=$(mktemp -d)
-        trap 'rm -rf "$tmp"' EXIT
         changed=0
 
         cksum < "$ifs" > "$tmp/want"
