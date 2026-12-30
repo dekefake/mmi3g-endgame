@@ -5,27 +5,13 @@
 
 #include "CHBTrace.h"
 #include "CHBString.h"
-
-class CHBTimer;
-
-class CHBTimerEvent {
-public:
-    int m_0[5];
-    const CHBTimer *timer;
-};
+#include "CHBTimer.h"
+#include "CHBTimerListener.h"
 
 class CFSMEvent {
 public:
     int m_0[5];
     unsigned id;
-};
-
-class CHBTimerClient {
-public:
-    CHBTimerClient();
-    virtual ~CHBTimerClient();
-    virtual void processEvent(const CHBTimerEvent &event);
-    int m_4[3];
 };
 
 class CFSMEventClient {
@@ -35,19 +21,6 @@ public:
     virtual void processEvent(const CFSMEvent &event);
     void attach() __asm__("FUN_088ebca8");
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerClient *client);
-    ~CHBTimer();
-    int operator==(const CHBTimer &timer) const __asm__("FUN_080949b0");
-    int m_0;
-    int m_4;
-    void stop() __asm__("FUN_08094a38");
-    void start(int ms, int singleShot) __asm__("FUN_08094afc");
-    int m_nextFireTime;
-    int m_active;
 };
 
 class COnOffActions {
@@ -107,7 +80,7 @@ public:
     virtual void doShutdownLeave(const int &mode);
 };
 
-class CPOnOffFSM : public CHBTimerClient, public CFSMEventClient {
+class CPOnOffFSM : public CHBTimerListener, public CFSMEventClient {
 public:
     enum State {
         POnOff,

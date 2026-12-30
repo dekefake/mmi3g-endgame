@@ -5,6 +5,7 @@
 
 #include "CHBTimerListener.h"
 #include "CHBObject.h"
+#include "CHBTimer.h"
 
 struct CHBTraceInfo;
 
@@ -18,19 +19,6 @@ public:
     unsigned short m_major;
     unsigned short m_minor;
     unsigned short m_patch;
-};
-
-class CHBTimerEvent;
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int ms, int isCyclic) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
 };
 
 struct SHddRequestEvent;

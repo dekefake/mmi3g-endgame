@@ -11,26 +11,9 @@
 #include "CSPHBtPresCtrlClientBase.h"
 #include "CSPHBluetoothPrioManagementClientBase.h"
 #include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CInterfaceVersion;
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int ms, int once) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
-};
-
-int operator==(int id, const CHBTimer &timer) __asm__("FUN_080949b0");
-
-struct CHBTimerEvent {
-    int m_0[5];
-    int m_timerId;
-};
 
 class CSPHConManStub {
 public:

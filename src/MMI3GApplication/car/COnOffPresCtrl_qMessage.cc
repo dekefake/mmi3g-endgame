@@ -20,7 +20,7 @@ void processQMessageEvent(COnOffPresCtrl *self, const SOnOffEvent *e)
             CCarService *q = self->carService;
             if (q->state == 2) {
                 int message = q->message();
-                if (self->breakdownTimer.isActive()) {
+                if (self->breakdownTimer.isRunning()) {
                     self->breakdownTimer.stop();
                     traceTimerStop(7, 0, 0);
                 }

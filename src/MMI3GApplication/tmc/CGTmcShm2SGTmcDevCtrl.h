@@ -9,6 +9,7 @@
 #include "CTmcSharedMemory.h"
 #include "CTmcStorageIdUpdates.h"
 #include "CTmcStorage.h"
+#include "CHBTimer.h"
 
 class CTmcSourceHandle {
 public:
@@ -147,13 +148,6 @@ private:
     int m_4[10];
 };
 
-class CHBTimer;
-
-struct CHBTimerEvent {
-    int m_0[5];
-    CHBTimer *m_timer;
-};
-
 class CHBTimerListener {
 public:
     CHBTimerListener();
@@ -162,17 +156,6 @@ public:
 
 private:
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    int operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-    void start(int milliseconds, int isSingleShot) __asm__("FUN_08094afc");
-
-private:
-    int m_0[4];
 };
 
 class CTmcRequestHandles {

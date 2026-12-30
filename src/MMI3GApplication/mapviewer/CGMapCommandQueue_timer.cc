@@ -15,9 +15,9 @@ void CGMapCommandQueue::setArguments(const int &index, const CHBMemoryStream &ar
         m_commands[index].m_arguments = arguments;
 }
 
-void CGMapCommandQueue::processTimerEvent(const CHBTimerEvent &event)
+void CGMapCommandQueue::processEvent(const CHBTimerEvent &event)
 {
-    if (timerOwns(event.m_timerId, &m_timer)) {
+    if (*event.m_timer == m_timer) {
         if (m_commands.count() > 0)
             m_commands.remove(0, 0);
         run();

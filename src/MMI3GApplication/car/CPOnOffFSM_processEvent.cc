@@ -10,7 +10,7 @@ void hbFatalError(int line, const char *file, const char *text) __asm__("FUN_080
 
 void CPOnOffFSM::processEvent(const CHBTimerEvent &event)
 {
-    const CHBTimer *timer = event.timer;
+    const CHBTimer *timer = event.m_timer;
     if (*timer == m_persistenceTimer)
         onTimerPersistenceTimeOut();
     else if (*timer == m_finalShutdownTimer)

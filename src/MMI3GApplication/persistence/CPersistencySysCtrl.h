@@ -167,7 +167,7 @@ public:
     CPersistencySysCtrl(CPersistencySysCtrlConfig *config);
     virtual ~CPersistencySysCtrl();
     virtual void processEvent(const CPersistencyClientEvent *event);
-    virtual void processEvent(const CHBTimerEvent *event);
+    virtual void processEvent(const CHBTimerEvent &event);
     virtual void requestRegisterClient(const CHBString &roleName);
     virtual void requestUnregisterClient(const CHBString &roleName);
     virtual void requestStoreGeneralData(const CHBString &roleName, const unsigned char &setId,

@@ -5,12 +5,7 @@
 
 #include "CHBString.h"
 #include "CHBTrace.h"
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-};
+#include "CHBTimer.h"
 
 struct CUsbDeviceInfo {
     ~CUsbDeviceInfo();

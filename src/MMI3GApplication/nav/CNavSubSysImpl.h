@@ -5,10 +5,8 @@
 
 #include "CNavDeviceStatusControlCtrl.h"
 #include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
-class CHBTimer;
-
-int hbTimerEquals(int id, const CHBTimer *timer) __asm__("FUN_080949b0");
 int hbLoadDaemonInterface(const char *name) __asm__("FUN_08c558e4");
 int hbNotifyService(const char *name) __asm__("FUN_08085020");
 void setNavigationStartTime(int delay) __asm__("FUN_08df17a0");
@@ -59,22 +57,6 @@ public:
 
 private:
     int m_4[26];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int milliseconds, int repeats) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-
-private:
-    int m_0[4];
-};
-
-struct CHBTimerEvent {
-    int m_0[5];
-    int m_timer;
 };
 
 class CSNCPowerOnOffClient {

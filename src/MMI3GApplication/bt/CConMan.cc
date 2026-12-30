@@ -66,7 +66,7 @@ const char *conManEnumName(const CEnumName *table, int value)
 void CConMan::processEvent(const CHBTimerEvent &event)
 {
     CHBTrace trace(&traceProcessEvent);
-    if (event.m_timerId == mTimerSwitchHfp) {
+    if (*event.m_timer == mTimerSwitchHfp) {
         if (!mbSwitchHfp) {
             trace.error(unexpectedExpiryText);
         } else {

@@ -80,9 +80,9 @@ inline void CGMapStatistics::stop()
     m_elapsed = m_stopwatch.stop();
 }
 
-void CGMapViewTestWrapper::onTimer(const CHBTimerEvent &event)
+void CGMapViewTestWrapper::processEvent(const CHBTimerEvent &event)
 {
-    const CHBTimer &timer = event.timer();
+    const CHBTimer &timer = *event.m_timer;
     if (*m_routeTimer == timer) {
         CHBTrace trace(&traceOnTimer);
         if (m_view->isLoaded()) {

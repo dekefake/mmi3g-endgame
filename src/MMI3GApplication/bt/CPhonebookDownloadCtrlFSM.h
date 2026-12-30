@@ -3,25 +3,8 @@
 
 #pragma interface
 #include "CHBString.h"
-
-class CHBEventHandler {
-public:
-    CHBEventHandler();
-    virtual ~CHBEventHandler();
-    virtual void vf08();
-    virtual void vf0c();
-
-private:
-    int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBEventHandler *owner);
-
-private:
-    int m_0[4];
-};
+#include "CHBTimerListener.h"
+#include "CHBTimer.h"
 
 class CPhonebookDownloadCtrlFSMContext;
 
@@ -51,9 +34,10 @@ private:
     int m_4[3];
 };
 
-class CPhonebookDownloadCtrlFSM : public CHBEventHandler, public CPhonebookDownloadCtrlFSMTriggers {
+class CPhonebookDownloadCtrlFSM : public CHBTimerListener, public CPhonebookDownloadCtrlFSMTriggers {
 public:
     CPhonebookDownloadCtrlFSM(CPhonebookDownloadCtrlFSMContext *context);
+    virtual void vf0c();
 
 private:
     CPhonebookDownloadCtrlFSMContext *m_context;

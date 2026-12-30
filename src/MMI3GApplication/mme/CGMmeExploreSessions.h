@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 struct CExploreMetaList {
     int m_count;
@@ -44,11 +45,6 @@ struct CExploreItemList {
     int m_capacity;
     void *m_data;
     int m_default[11];
-};
-
-class CHBTimer {
-public:
-    ~CHBTimer();
 };
 
 struct CExploreSession {

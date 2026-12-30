@@ -152,7 +152,7 @@ unsigned CBTReconnect::postponeReconnect()
     unsigned taskID = 0;
     CHBTrace trace(&tracePostponeReconnect);
     if (mReconnectState == RECONNECT_RUN) {
-        if (mReconnectTimer.isActive()) {
+        if (mReconnectTimer.isRunning()) {
             trace.info(msgPostponeStop);
             mReconnectTimer.stop();
             startReconnectTimer(0);
@@ -270,7 +270,7 @@ void CBTReconnect::logAll()
 {
     CHBTrace trace(&traceLogAll);
     trace.info(msgLogState, reconnectStateName(mReconnectState));
-    trace.info(msgLogTimer, mReconnectTimer.isActive() ? strRunning : strIdle);
+    trace.info(msgLogTimer, mReconnectTimer.isRunning() ? strRunning : strIdle);
     trace.info(msgLogTaskID, mReconnectionTaskID);
     trace.info(msgLogAddress, m_address.c_str());
     trace.info(msgLogService, enumName(serviceTypeNames, m_service));

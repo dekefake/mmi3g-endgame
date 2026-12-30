@@ -5,6 +5,7 @@
 
 #include "CHBTrace.h"
 #include "CHBString.h"
+#include "CHBTimer.h"
 
 void hbAssertFailed(int line, const char *file) __asm__("FUN_08084cfc");
 extern const CHBTraceInfo traceDsi __asm__("d_09d01818");
@@ -62,18 +63,6 @@ public:
     virtual ~CHBTimerListener();
     virtual void onTimer();
     int m_4[3];
-};
-
-class CHBTimer {
-public:
-    CHBTimer(CHBTimerListener *listener);
-    ~CHBTimer();
-    void start(int milliseconds, int count) __asm__("FUN_08094afc");
-    void stop() __asm__("FUN_08094a38");
-    int operator==(const CHBTimer &other) const __asm__("FUN_080949b0");
-
-private:
-    int m_0[4];
 };
 
 struct CTimerMessage {

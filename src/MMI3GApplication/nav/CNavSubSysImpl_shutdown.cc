@@ -98,19 +98,19 @@ void CNavSubSysImpl::processEvent(const SNCUpdateEvent &event)
 
 void CNavSubSysImpl::processEvent(const CHBTimerEvent &event)
 {
-    if (hbTimerEquals(event.m_timer, &m_startTimer))
+    if (*event.m_timer == m_startTimer)
         traceShutdownStatus();
-    if (hbTimerEquals(event.m_timer, &m_shutdownTimer)) {
+    if (*event.m_timer == m_shutdownTimer) {
         traceText(2, statusTimeout);
         m_shutdownTimer.stop();
         setShutdownStatus(NAV_SHUTDOWN_TIMEOUT);
     }
-    if (hbTimerEquals(event.m_timer, &m_cancelTimer) && m_powerDownStatus) {
+    if (*event.m_timer == m_cancelTimer && m_powerDownStatus) {
         m_logger.error(2, cancelTimeout);
         m_cancelTimer.stop();
         requestCancelShutDown();
     }
-    if (hbTimerEquals(event.m_timer, &m_delayTimer)) {
+    if (*event.m_timer == m_delayTimer) {
         m_isDelaying = 0;
         if (m_delayedRequest) {
             if (m_delayedRequest == 1) {

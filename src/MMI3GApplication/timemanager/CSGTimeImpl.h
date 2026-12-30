@@ -7,6 +7,7 @@
 #include "CHBStubBase.h"
 #include "CGeneralTimeSettings.h"
 #include "CHBObject.h"
+#include "CHBTimerListener.h"
 
 typedef unsigned STime;
 
@@ -157,16 +158,6 @@ protected:
 
 class CHBTimerEvent;
 
-class CHBTimerListener {
-public:
-    CHBTimerListener();
-    virtual ~CHBTimerListener();
-    virtual void onTimer(CHBTimerEvent *event);
-
-private:
-    int m_4[3];
-};
-
 class CHBTimer {
 public:
     CHBTimer(CHBTimerListener *listener);
@@ -197,7 +188,7 @@ public:
     virtual void requestSetUTC(const STime &time, const int &quality) __asm__("FUN_085537f4");
     virtual void requestSetUserOffset(const short &minutes) __asm__("FUN_0855392c");
     virtual void onDataSetGeneralTimeSettings_3_0Changed();
-    virtual void onTimer(CHBTimerEvent *event);
+    virtual void processEvent(const CHBTimerEvent &event);
 
 private:
     void init()

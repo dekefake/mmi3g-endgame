@@ -4,18 +4,7 @@
 #pragma interface
 
 #include "CHBMOSTServiceAddress.h"
-
-class CHBTimer {
-public:
-    ~CHBTimer();
-    void stop() __asm__("FUN_08094a38");
-    void start(int interval, int count) __asm__("FUN_08094afc");
-    int isActive() const { return m_12 != 0; }
-
-private:
-    char m_0[12];
-    int m_12;
-};
+#include "CHBTimer.h"
 
 class CHBTimerListener {
 public:
