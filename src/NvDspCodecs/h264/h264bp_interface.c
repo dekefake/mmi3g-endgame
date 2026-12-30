@@ -154,7 +154,7 @@ int h264bp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
         if (!mid_frame)
             h264bp_decode_nal(decoder);
         else
-            fn_80927014(decoder->slice, out);
+            fn_80927014((H264Decoder *)decoder->slice, out);
         if (decoder->slice->picture_released == 1 & (decoder->nal_unit_type == 1 | decoder->nal_unit_type == 5)) {
             int types = decoder->frame->coding_types;
 
@@ -192,7 +192,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         result = 0;
         break;
     case 4:
-        *decoder->stop_flag = 1;
+        *decoder->partial_nal.running = 1;
         result = 0;
         break;
     case 5:
@@ -209,7 +209,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         result = 0;
         break;
     case 9:
-        decoder->setup9 = *(Setup7 *)(*args)->data;
+        decoder->nal_setup = *(NalSetup *)(*args)->data;
         result = 0;
         break;
     case 10:

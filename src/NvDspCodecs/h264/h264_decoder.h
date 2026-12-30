@@ -94,6 +94,12 @@ typedef struct {
 } Setup7;
 
 typedef struct {
+    int unknown_0;
+    unsigned (*extract)(unsigned *target, int *written, const unsigned char *data, unsigned size, int zeros, int unknown,
+                        unsigned char position, unsigned word, const unsigned char **next);
+} NalSetup;
+
+typedef struct {
     int unknown_0[2];
     unsigned short stride;
     unsigned char *planes[3];
@@ -133,7 +139,15 @@ typedef struct {
 typedef struct {
     unsigned *data;
     unsigned length;
+    int unknown_8[2];
+    int last;
 } NalBuffer;
+
+typedef struct {
+    unsigned length;
+    unsigned zeros;
+    int *running;
+} PartialNal;
 
 typedef struct {
     unsigned short width_in_mbs;
@@ -384,7 +398,7 @@ struct H264Decoder {
     MemoryParams memory;
     Setup5 setup5;
     Setup7 setup7;
-    Setup7 setup9;
+    NalSetup nal_setup;
     OutputPlanes output;
     unsigned char unknown_53c[10];
     unsigned char mid_frame;
@@ -396,9 +410,9 @@ struct H264Decoder {
     DisplayState display;
     int output_format;
     int frame_rate;
-    int unknown_5cc[2];
-    int *stop_flag;
-    unsigned char unknown_5d8[4];
+    PartialNal partial_nal;
+    unsigned char find_start;
+    unsigned char unknown_5d9[3];
     unsigned char num_ref_idx_active;
     unsigned char unknown_5dd[3];
     struct BlockMotion *motion;

@@ -875,7 +875,9 @@
 80926ce0 ac src/NvDspCodecs/h264/nal_units.c .gap=_h264bp_strip_trailing_bits 4.32 -o2 -ml3 -mt -mi10
 80926d8c f8 src/NvDspCodecs/h264/nal_units.c .gap=_h264bp_next_nal_unit 4.32 -o2 -ml3 -mt -mi10
 80926e84 28 src/NvDspCodecs/h264/nal_units.c .text=_h264bp_nal_unit_length 4.32 -o2 -ml3 -mt -mi10
-80926ec0 154 src/NvDspCodecs/h264/start_code.c .text 4.32 -o2 -ml3 -mt -mi10
+80926ec0 c4 src/NvDspCodecs/h264/start_code.c .text=_h264bp_trim_trailing_zeros 4.32 -o2 -ml3 -mt -mi10
+80926f84 90 src/NvDspCodecs/h264/start_code.c .text=_h264bp_find_start_code 4.32 -o2 -ml3 -mt -mi10
+80927014 468 src/NvDspCodecs/h264/start_code.c .gap=_fn_80927014 4.32 -o2 -ml3 -mt -mi10
 80927480 8 src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_num_alloc 4.32 -o2 -ml3 -mt -mi10
 80927488 118 src/NvDspCodecs/h264/bufapi.c .gap=_h264bp_bufapi_init 4.32 -o2 -ml3 -mt -mi10
 809275a0 4 src/NvDspCodecs/h264/bufapi.c .text=_h264bp_bufapi_moved 4.32 -o2 -ml3 -mt -mi10

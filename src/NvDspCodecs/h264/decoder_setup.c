@@ -57,9 +57,9 @@ void fn_8091d1d8(H264Decoder *decoder)
     decoder->picture->primary_pic_type = 255;
     decoder->mb_count = 0;
     decoder->batch_chroma_stride = 32;
-    *decoder->stop_flag = 1;
-    decoder->unknown_5cc[0] = 0;
-    decoder->unknown_5cc[1] = 0;
+    *decoder->partial_nal.running = 1;
+    decoder->partial_nal.length = 0;
+    decoder->partial_nal.zeros = 0;
     decoder->pcm_index = 0;
     decoder->batch_luma_stride = 64;
     decoder->mbs_per_batch = 4;
@@ -68,7 +68,7 @@ void fn_8091d1d8(H264Decoder *decoder)
     decoder->unknown_44c = 0;
     decoder->mb_y = 0;
     decoder->mb_x = 65535;
-    decoder->unknown_5d8[0] = 1;
+    decoder->find_start = 1;
     decoder->slice_type = 255;
     order = &decoder->previous_order;
     for (i = 0; i < 2; i++) {
