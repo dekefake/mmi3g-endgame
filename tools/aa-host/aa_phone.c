@@ -648,7 +648,22 @@ static void message(int ch, const uint8_t *m, size_t n)
 		pbw_str(&w, 4, "Emulator Phone");
 		send_pbw(CH_CONTROL, 0, 5, &w);
 	} else if (ch == CH_CONTROL && id == 6) {
-		say("service discovery response, %zu bytes", n);
+		pbr r, hr;
+		pbf f, hf;
+
+		pbr_init(&r, m, n);
+		while (pbr_next(&r, &f) > 0) {
+			if (f.field == 14)
+				say("display name %.*s", (int)f.len, (const char *)f.data);
+			if (f.field != 17)
+				continue;
+			pbr_init(&hr, f.data, f.len);
+			while (pbr_next(&hr, &hf) > 0)
+				if (hf.field == 1 || hf.field == 2)
+					say("car %s %.*s", hf.field == 1 ? "make" : "model", (int)hf.len, (const char *)hf.data);
+		}
+		pb_find_uint(m, n, 6, &v);
+		say("service discovery response, %zu bytes, driver position %d", n, (int)v);
 		open_channel(CH_MEDIA);
 		open_channel(CH_SPEECH);
 		open_channel(CH_SYSTEM);
@@ -704,7 +719,12 @@ static void message(int ch, const uint8_t *m, size_t n)
 		pb_find_uint(m, n, 1, &v);
 		video_focus(v == 1);
 	} else if (ch == CH_MIC && id == 0x8006) {
-		say("mic open response");
+		uint64_t session = 0;
+
+		v = 0;
+		pb_find_uint(m, n, 1, &v);
+		pb_find_uint(m, n, 2, &session);
+		say("mic open response, status %d, session %d", (int)v, (int)session);
 	} else if (ch == CH_MIC && id == 0 && n >= 8) {
 		mic_data(m + 8, n - 8);
 	} else {

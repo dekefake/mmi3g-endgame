@@ -2,6 +2,9 @@
 
 ## 2005
 
+- Android Auto detects left- or right-hand drive automatically
+- Android Auto gets the model name of every Audi with MMI 3G
+
 ## 2004
 
 - Volume pop-up from the 3G+, with a switch in SETUP MMI
