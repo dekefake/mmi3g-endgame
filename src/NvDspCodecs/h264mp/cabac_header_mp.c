@@ -104,7 +104,7 @@ void h264mp_cabac_ref_idx(const unsigned char num_part, const unsigned char b2, 
 short h264mp_cabac_mvd_component(Bitstream *bits, CabacEngine *cabac, CabacContext *ctx, unsigned short abs_left, unsigned short abs_top)
 {
     signed char k;
-    unsigned suf;
+    short suf;
     short mvd;
     unsigned short abs_mvd = abs_top + abs_left;
     unsigned ctx_inc = 1;
@@ -117,13 +117,18 @@ short h264mp_cabac_mvd_component(Bitstream *bits, CabacEngine *cabac, CabacConte
     ctx_inc |= 0x65430;
     prefix = h264mp_cabac_decode_bins(9, 5, ctx_inc, 1, ctx, bits, cabac);
     mvd = prefix;
-    if ((short)prefix == 9) {
+    if (mvd == 9) {
         k = h264mp_cabac_bypass(cabac, 1, bits->data, 32, bits->position, &bits->position);
-        suf = h264mp_cabac_bypass(cabac, 4, bits->data, (signed char)(k + 3), bits->position, &bits->position);
-        suf += ((1 << k) - 1) << 3;
-        mvd = (short)prefix + suf;
+        suf = (1 << k) - 1;
+        k = k + 3;
+        suf = suf << 3;
+        mvd += suf;
+        suf = h264mp_cabac_bypass(cabac, 4, bits->data, k, bits->position, &bits->position);
+        mvd += suf;
     }
-    if (mvd) {
+    if (!mvd)
+        return mvd;
+    else {
         if ((unsigned char)h264mp_cabac_bypass(cabac, 4, bits->data, 1, bits->position, &bits->position))
             mvd = -mvd;
     }

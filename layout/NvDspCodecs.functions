@@ -1120,13 +1120,7 @@
 80972dc0 8 src/NvDspCodecs/mp3dec/mp3dec_state_size.c .text:_mp3dec_state_size 4.32 -o2 -ml3
 80972f80 9c src/NvDspCodecs/mp3dec/mp3dec_header.c .text:_mp3dec_copy_header 4.32 -o2 -ml3
 8097d4e0 144 src/NvDspCodecs/h264mp/cabac_terminate_mp.c .gap=_h264mp_cabac_terminate 4.32 -o2 -ml3 -mt
-8097d640 260 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_sub_mb_type 4.32 -o2 -ml3 -mt
-8097d8a0 1d4 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_ref_idx 4.32 -o2 -ml3 -mt
-8097da74 1ac src/NvDspCodecs/h264mp/cabac_header_mp.c .gap=_h264mp_cabac_mvd_component 4.32 -o2 -ml3 -mt
-8097dc20 204 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_mvd 4.32 -o2 -ml3 -mt
-8097de24 13c src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_mb_qp_delta 4.32 -o2 -ml3 -mt
-8097df60 4b8 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_mb_type 4.32 -o2 -ml3 -mt
-8097e418 220 src/NvDspCodecs/h264mp/cabac_header_mp.c .text=_h264mp_cabac_coded_block_pattern 4.32 -o2 -ml3 -mt
+8097d640 ff8 src/NvDspCodecs/h264mp/cabac_header_mp.c .text 4.32 -o2 -ml3 -mt
 80980220 374 src/NvDspCodecs/h264mp/cabac_intra_mp.c .text 4.32 -o2 -ml3 -mt
 80980de0 b4 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_resync_marker_follows 4.32 -o2 -ml3 -mi10
 80983400 3c src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_restore_vector_row 4.32 -o2 -ml3 -mi10
