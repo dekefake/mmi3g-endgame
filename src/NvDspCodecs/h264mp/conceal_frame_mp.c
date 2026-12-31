@@ -50,8 +50,8 @@ void fn_808fe900(int index, unsigned short column, unsigned short row, unsigned 
     decoder_dma_start(dma, area->work.cr[index], frame->cr + (x * 8 + y * 8 * stride), columns * 8u >> 2);
 }
 
-void fn_808feacc(int index, unsigned short column, unsigned short row, unsigned columns, unsigned short rows,
-                 const FrameState *frame, int unused, ConcealBuffers *area, unsigned char field_pic_flag, void *dma)
+void fn_808feacc(int index, unsigned column, unsigned row, unsigned columns, unsigned short rows,
+                 const FrameState *frame, unsigned short unused, ConcealBuffers *area, unsigned char field_pic_flag, void *dma)
 {
     unsigned short x = column * 2;
     unsigned short y = row * 4;
@@ -168,8 +168,8 @@ void fn_808ff148(int index, unsigned short column, unsigned short row, int colum
     area->work.start_dma(dma);
 }
 
-void fn_808ff260(int index, unsigned short column, unsigned short row, unsigned char columns, unsigned char rows,
-                 unsigned short width, unsigned short height, const unsigned char *slice_map, PictureBuffer *reference,
+void fn_808ff260(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows,
+                 unsigned width, unsigned height, const unsigned char *slice_map, PictureBuffer *reference,
                  unsigned char num_references, MainConcealBuffers *area, unsigned char is_field, void **dma)
 {
     MainBlockMotion motion[4];
@@ -286,20 +286,30 @@ void fn_808ff820(unsigned width, unsigned height, const unsigned char *slice_map
     unsigned short blocks_y;
     short total;
     short i;
+    short last;
+    short last_pair;
+    short last_advance;
+    int width_remainder;
+    const unsigned char *map;
     unsigned char current = 0;
 
-    blocks_y = (height_in_mbs + 3) >> 2;
     area->work.start_dma = decoder->start_dma;
+    map = slice_map + width_in_mbs + 3;
+    blocks_x = (width_in_mbs + 1) >> 1;
     sizes_x[0] = 2;
     sizes_y[0] = 4;
-    columns[0] = 2;
-    rows[0] = 4;
     column[0] = 0;
-    row[0] = 0;
-    blocks_x = (width_in_mbs + 1) >> 1;
-    sizes_x[1] = (width >> 4) - (((width >> 4) + 1) & ~1) + 2;
-    sizes_y[1] = height_in_mbs - blocks_y * 4 + 4;
+    width_remainder = (width >> 4) - (((width >> 4) + 1) & ~1);
+    sizes_x[1] = width_remainder + 2;
+    blocks_y = (height_in_mbs + 3) >> 2;
     total = blocks_x * blocks_y;
+    sizes_y[1] = height_in_mbs - blocks_y * 4 + 4;
+    last_advance = total - 3;
+    row[0] = 0;
+    columns[0] = 2;
+    last_pair = total - 2;
+    last = total - 1;
+    rows[0] = 4;
     if (total >= 2) {
         column[1] = 0;
         row[1] = 0;
@@ -308,7 +318,7 @@ void fn_808ff820(unsigned width, unsigned height, const unsigned char *slice_map
         rows[1] = sizes_y[row[1] == blocks_y - 1];
     }
     fn_808feacc(0, column[0], row[0], columns[0], rows[0], frame, width_in_mbs, area, field_pic_flag, decoder->dma[5]);
-    fn_808ff260(0, column[0], row[0], columns[0], rows[0], width, height, slice_map + width_in_mbs + 3, reference, num_references, (MainConcealBuffers *)area, field_pic_flag, &decoder->dma[9]);
+    fn_808ff260(0, column[0], row[0], columns[0], rows[0], width, height, map, reference, num_references, (MainConcealBuffers *)area, field_pic_flag, &decoder->dma[9]);
     if (total > 2) {
         h264mp_advance_mb(&column[0], &row[0], blocks_x, 2);
         columns[0] = sizes_x[column[0] == blocks_x - 1];
@@ -327,17 +337,17 @@ void fn_808ff820(unsigned width, unsigned height, const unsigned char *slice_map
     for (i = 0; i < total; i++) {
         unsigned char next = 1 - current;
 
-        if (i < total - 1)
-            fn_808ff260(next, column[next], row[next], columns[next], rows[next], width, height, slice_map + width_in_mbs + 3, reference, num_references, (MainConcealBuffers *)area, field_pic_flag, &decoder->dma[9 + next * 8]);
-        if (i < total - 3) {
+        if (i < last)
+            fn_808ff260(next, column[next], row[next], columns[next], rows[next], width, height, map, reference, num_references, (MainConcealBuffers *)area, field_pic_flag, &decoder->dma[9 + next * 8]);
+        if (i < last_advance) {
             h264mp_advance_mb(&column[next], &row[next], blocks_x, 2);
             columns[next] = sizes_x[column[next] == blocks_x - 1];
             rows[next] = sizes_y[row[next] == blocks_y - 1];
         }
         decoder_dma_wait(decoder->dma[5 + current]);
-        fn_808ff56c(current, done_column[current], done_row[current], done_columns[current], done_rows[current], width, height, slice_map + width_in_mbs + 3, area, &decoder->dma[9 + current * 8]);
+        fn_808ff56c(current, done_column[current], done_row[current], done_columns[current], done_rows[current], width, height, map, area, &decoder->dma[9 + current * 8]);
         fn_808fe900(current, done_column[current], done_row[current], done_columns[current], done_rows[current], unknown_b8, frame, width_in_mbs, area, field_pic_flag, decoder->dma[4]);
-        if (i < total - 2) {
+        if (i < last_pair) {
             h264mp_advance_mb(&done_column[current], &done_row[current], blocks_x, 2);
             done_columns[current] = sizes_x[done_column[current] == blocks_x - 1];
             done_rows[current] = sizes_y[done_row[current] == blocks_y - 1];
@@ -346,7 +356,7 @@ void fn_808ff820(unsigned width, unsigned height, const unsigned char *slice_map
             decoder->start_dma(decoder->dma[4]);
             decoder_dma_wait(decoder->dma[4]);
         }
-        current = next;
+        current = 1 - current;
     }
     decoder_dma_wait(decoder->dma[4]);
 }
