@@ -554,10 +554,11 @@ void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int 
                                      unsigned char field)
 {
     int i;
-    int min_frame_num = 0x7fffffff;
     BufferStatus status;
-    DpbInfo *next, *node, *previous;
+    DpbInfo *next;
     int frame_num = pic_num;
+    DpbInfo *node;
+    int min_frame_num = 0x7fffffff;
     unsigned char deleted = 0;
     unsigned char reference_type = 0xff;
 
@@ -574,14 +575,13 @@ void H264(delete_st_node_or_make_lt)(DpbManager *manager, BufferPool *pool, int 
         node = next;
     } else {
         for (i = 1; i < manager->num_st_ref_bufs; i++) {
-            previous = next->prev_short;
-            if (previous->frame_num < min_frame_num) {
-                min_frame_num = previous->frame_num;
-                node = previous;
+            if (next->prev_short->frame_num < min_frame_num) {
+                min_frame_num = next->prev_short->frame_num;
+                node = next->prev_short;
             }
-            if (previous->frame_num == frame_num)
+            if (next->prev_short->frame_num == frame_num)
                 break;
-            next = previous;
+            next = next->prev_short;
         }
         if (i == manager->num_st_ref_bufs && manager->num_gaps) {
             unsigned char result = H264(delete_gap_frm_mmco)(manager, frame_num);

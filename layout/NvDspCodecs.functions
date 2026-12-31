@@ -919,7 +919,7 @@
 80920dbc 264 src/NvDspCodecs/h264/dpb.c .text=_h264bp_insert_lt_node 4.32 -o2 -ml3 -mt -mi10
 80921020 214 src/NvDspCodecs/h264/dpb.c .text=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
 80921234 2c4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_lt_node 4.32 -o2 -ml3 -mt -mi10
-809214f8 38c src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
+809214f8 38c src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
 80921884 83c src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_buffer 4.32 -o2 -ml3 -mt -mi10
 809220c0 18 src/NvDspCodecs/h264/dpb.c .text=_fn_809220c0 4.32 -o2 -ml3 -mt -mi10
 809220d8 3f4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_layout_conceal_buffers 4.32 -o2 -ml3 -mt -mi10
