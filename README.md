@@ -50,7 +50,12 @@ Not a conclusive list: not every report includes the head unit's part number, an
 | **MMI 3G endgame page** | ✅ | ✅ | ✅ | ✅ | A settings page of its own in SETUP MMI. |
 | **Unattended update** | ✅ | ✅ | ✅ | ✅ | No more waiting around to press OK; the update runs through and restarts by itself. |
 
-✅ included, ❌ not included. The 3G Basic, US and Chinese 3G High builds have only run in the emulator.
+```text
+✅ included
+❌ not included
+```
+
+The 3G Basic, US and Chinese 3G High builds have only run in the emulator.
 
 If the phone shows no PIN confirmation when pairing it as a media player, pair it as a hands-free telephone first.
 Bluetooth audio then connects too, and the hands-free connection can be turned off again.
