@@ -343,7 +343,6 @@ Words that differ of the function's length, best draft:
 | `h264mp_get_mb_info_cavlc_nonmbaff` | 82 of 114, right length, order of the last twenty stores open; adjacent swaps, `restrict` tried |
 | `h264mp_cavlc_run` | draft in `dsp-neon-main-mb`: 1 of 392, the operands of one `or` swapped; turning the C operands round moves the two loads too (every form of the condition, all options tried) |
 | 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`), `h264mp_cabac_terminate` | drafts in `dsp-neon-main-mb`: 4 of 199, the order of four `lddw` in the epilogue; 9 of 81, `cmpltu` for `cmpgtu` and `a4`-`a7`: the other comparison moves a shift |
-| `h264mp_parse_imb_cavlc` | draft in `dsp-neon-main-mb`: 99 of 380 at the right length, all in the MBAFF luma DC block 0x2b0-0x464 |
 | `h264mp_parse_bmb_non_direct_cabac`, 0x8097bee0 (`ih264d_parse_pmb_cabac`), `h264mp_cabac_run` | drafts in `dsp-neon-main-mb`: 153 of 377 (0x30-0x1e0 open, the image loads `sub_mb` again), 152 of 344, 194 of 417 |
 | `h264mp_parse_bmb_non_direct_cavlc`, 0x809998c0 (`ih264d_parse_pmb_cavlc`) | drafts in `dsp-neon-main-mb`: 301 of 432, 235 of 458, both with the image's frame |
 | 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`), 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | drafts in `dsp-neon-main-mb`: 223 of 550 with `unsigned cbp_t`, 413 of 420 |
