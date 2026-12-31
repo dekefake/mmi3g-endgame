@@ -898,7 +898,7 @@
 8091c9a0 d0 src/NvDspCodecs/h264/alg.c .text 4.32 -o2 -ml3 -mt -mi10
 8091ca80 5b8 src/NvDspCodecs/h264/dma.c .text 4.32 -o2 -ml3 -mt -mi10
 8091d040 198 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d040 4.32 -o2 -ml3 -mt -mi10
-8091d1d8 4c4 src/NvDspCodecs/h264/decoder_setup.c .gap=_fn_8091d1d8 4.32 -o2 -ml3 -mt -mi10
+8091d1d8 4c4 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d1d8 4.32 -o2 -ml3 -mt -mi10
 8091d69c 2d4 src/NvDspCodecs/h264/decoder_setup.c .text=_h264bp_init_tables 4.32 -o2 -ml3 -mt -mi10
 8091d970 10 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d970 4.32 -o2 -ml3 -mt -mi10
 8091d980 570 src/NvDspCodecs/h264/decoder_setup.c .gap=_h264bp_init 4.32 -o2 -ml3 -mt -mi10
