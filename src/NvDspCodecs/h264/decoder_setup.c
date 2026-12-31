@@ -6,7 +6,7 @@
 #include "h264_tables.h"
 
 #define MAX_PPS 256
-#define MAX_PENDING_IDS 36
+#define MAX_PENDING_IDS 32
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define BATCH_SIZE(n) \
     ((n) * 2880 + (n) * 416u + width * 16 + decoder->luma_stride + decoder->chroma_stride * 2 + 2715)
@@ -40,86 +40,86 @@ void fn_8091d040(H264Decoder *decoder)
 
 void fn_8091d1d8(H264Decoder *decoder)
 {
-    PictureParameterSet *pps = decoder->pps_table;
-    PocBufferId *entry;
-    PicOrder *order;
     int i;
+    PicOrder *prev_poc, *cur_poc;
+    PictureParameterSet *pps;
+    SliceHeader *slice;
+    void (**fns)(void);
 
+    pps = decoder->pps_table;
     for (i = 0; i < MAX_PPS; i++)
-        *(signed char *)&pps[i].pic_parameter_set_id = -1;
-    decoder->slice_map = NULL;
+        pps[i].pic_parameter_set_id = -1;
+    decoder->pps = NULL;
     decoder->mb_type_buffer = NULL;
     decoder->active_sps = NULL;
-    decoder->pps = NULL;
-    decoder->slice_done = 1;
-    decoder->reference_marking_done = 1;
+    decoder->slice_map = NULL;
     decoder->picture_started = 0;
+    decoder->reference_marking_done = 1;
+    decoder->slice_done = 1;
+    slice = decoder->slice;
     decoder->picture->errors = 2;
     decoder->picture->unknown_0 = 255;
-    decoder->picture->recovery_frame_num = -1;
+    decoder->picture->recovery_frame_num = 0xffffffffu;
     decoder->picture->frame_num = 0xffffff;
     decoder->picture->primary_pic_type = 255;
+    decoder->slice_type = 255;
+    decoder->mb_y = 0;
+    decoder->unknown_44c = 0;
+    decoder->max_poc = 0;
+    decoder->mb_x = 65535;
     decoder->mb_count = 0;
     decoder->batch_chroma_stride = 32;
-    *decoder->partial_nal.running = 1;
+    decoder->poc_offset = 0;
+    decoder->mbs_per_batch = 4;
+    decoder->batch_luma_stride = 64;
+    decoder->pcm_index = 0;
+    decoder->find_start = 1;
     decoder->partial_nal.length = 0;
     decoder->partial_nal.zeros = 0;
-    decoder->pcm_index = 0;
-    decoder->batch_luma_stride = 64;
-    decoder->mbs_per_batch = 4;
-    decoder->poc_offset = 0;
-    decoder->max_poc = 0;
-    decoder->unknown_44c = 0;
-    decoder->mb_y = 0;
-    decoder->mb_x = 65535;
-    decoder->find_start = 1;
-    decoder->slice_type = 255;
-    order = &decoder->previous_order;
-    for (i = 0; i < 2; i++) {
-        order->pic_order_cnt_lsb = 0;
-        order->pic_order_cnt_msb = 0;
-        order->delta_pic_order_cnt_bottom = 0;
-        order->delta_pic_order_cnt[0] = 0;
-        order->delta_pic_order_cnt[1] = 0;
-        order->frame_num_offset = 0;
-        order->has_mmco5 = 0;
-        order->bottom_field = 0;
-        order->unknown_1a = 0;
-        order->top_field_order_cnt = 0;
-        *(int *)order->unknown_20 = 0;
-        order++;
-    }
-    decoder->slice->frame_num = 0;
-    decoder->slice->has_mmco5 = 0;
-    entry = (PocBufferId *)decoder->poc_buf_id_map;
+    *decoder->partial_nal.running = 1;
+    prev_poc = &decoder->previous_order;
+    cur_poc = &decoder->order;
+    prev_poc->pic_order_cnt_lsb = cur_poc->pic_order_cnt_lsb = 0;
+    prev_poc->pic_order_cnt_msb = cur_poc->pic_order_cnt_msb = 0;
+    prev_poc->delta_pic_order_cnt_bottom = cur_poc->delta_pic_order_cnt_bottom = 0;
+    prev_poc->delta_pic_order_cnt[0] = cur_poc->delta_pic_order_cnt[0] = 0;
+    prev_poc->delta_pic_order_cnt[1] = cur_poc->delta_pic_order_cnt[1] = 0;
+    prev_poc->top_field_order_cnt = cur_poc->top_field_order_cnt = 0;
+    prev_poc->bottom_field_order_cnt = cur_poc->bottom_field_order_cnt = 0;
+    prev_poc->bottom_field = cur_poc->bottom_field = 0;
+    prev_poc->has_mmco5 = cur_poc->has_mmco5 = 0;
+    slice->has_mmco5 = 0;
+    prev_poc->frame_num_offset = cur_poc->frame_num_offset = 0;
+    prev_poc->unknown_1a = cur_poc->unknown_1a = 0;
+    slice->frame_num = 0;
     for (i = 0; i < MAX_PENDING_IDS; i++) {
-        entry->buf_id = -1;
-        entry->poc = 0x7fffffff;
-        entry->frame_num = 0;
-        entry++;
+        decoder->poc_buf_id_map[i][0] = -1;
+        decoder->poc_buf_id_map[i][1] = 0x7fffffff;
+        decoder->poc_buf_id_map[i][2] = 0;
     }
-    decoder->num_pending = 0;
     decoder->format.access_unit_end = 0;
+    decoder->num_pending = 0;
     decoder->format.one_reference = 255;
     decoder->format.pps = NULL;
     h264bp_init_ref_bufs(decoder->dpb);
-    decoder->copy_block = h264bp_copy_block;
-    decoder->unknown_484 = fn_8092e680;
+    fns = &decoder->unknown_484;
+    fns[0] = fn_8092e680;
+    fns[1] = (void (*)(void))h264bp_copy_block;
     pps = decoder->pps_table;
     for (i = 0; i < MAX_PPS; i++) {
         memset(pps->slice_group_map, 0, sizeof(pps->slice_group_map));
         pps->slice_group_map_ready = 1;
         pps++;
     }
-    decoder->luma_crop_offset = 0;
-    decoder->frame_rate = -1;
-    decoder->pic_struct = 255;
-    decoder->unknown_564 = 0;
     decoder->frame_type = 0;
+    decoder->unknown_564 = 0;
+    decoder->pic_struct = 255;
+    decoder->frame_rate = -1;
+    decoder->luma_crop_offset = 0;
+    decoder->chroma_crop_offset = 0;
+    decoder->display.ready_frame = NULL;
     decoder->display.display_from_pool = 0;
     decoder->display.frame_ready = 0;
-    decoder->display.ready_frame = NULL;
-    decoder->chroma_crop_offset = 0;
 }
 #endif
 

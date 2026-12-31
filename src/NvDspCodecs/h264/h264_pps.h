@@ -6,7 +6,7 @@
 typedef struct {
     SequenceParameterSet *sps;
     int slice_group_change_rate;
-    unsigned char pic_parameter_set_id;
+    signed char pic_parameter_set_id;
     unsigned char entropy_coding_mode_flag;
     unsigned char num_slice_groups;
     unsigned char pic_init_qp;

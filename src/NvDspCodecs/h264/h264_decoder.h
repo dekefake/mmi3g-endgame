@@ -25,8 +25,8 @@ typedef struct {
     unsigned char primary_pic_type;
     unsigned char errors;
     unsigned char unknown_3;
-    int recovery_frame_num;
-    int frame_num;
+    unsigned recovery_frame_num;
+    unsigned frame_num;
 } PictureState;
 
 struct SliceHeader;
@@ -202,7 +202,7 @@ typedef struct {
     unsigned char bottom_field;
     unsigned short unknown_1a;
     int top_field_order_cnt;
-    unsigned char unknown_20[4];
+    int bottom_field_order_cnt;
 } PicOrder;
 
 typedef struct {
@@ -393,7 +393,7 @@ struct H264Decoder {
     unsigned short mb_count;
     unsigned char unknown_446[2];
     struct BlockMotion *above_motion;
-    int unknown_44c;
+    unsigned unknown_44c;
     PictureState *picture;
     unsigned char one_reference;
     unsigned char batch_columns;
@@ -427,9 +427,9 @@ struct H264Decoder {
     unsigned char unknown_53c[10];
     unsigned char mid_frame;
     unsigned char unknown_547[21];
-    int frame_type;
+    unsigned frame_type;
     void *unknown_560;
-    int unknown_564;
+    unsigned unknown_564;
     struct ConcealBuffers *conceal;
     DisplayState display;
     int output_format;
