@@ -744,7 +744,7 @@
 80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
-808ec9a0 2a0 src/NvDspCodecs/h264mp/section_swap_mp.c .gap=_fn_808ec9a0 4.32 -o2 -ml3 -mt
+808ec9a0 2a0 src/NvDspCodecs/h264mp/section_swap_mp.c .text=_fn_808ec9a0 4.32 -o2 -ml3 -mt
 808ecc40 108 src/NvDspCodecs/h264mp/error_mp.c .text 4.32 -o2 -ml3 -mt
 808edd60 420 src/NvDspCodecs/h264mp/i_slice_data_mp.c .text 4.32 -o2 -ml3 -mt
 808ee180 a00 src/NvDspCodecs/h264mp/p_slice_data_mp.c .text 4.32 -o2 -ml3 -mt
