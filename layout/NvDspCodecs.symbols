@@ -1949,6 +1949,7 @@
 80953e68 mp3enc_codec_process
 80955be0 src_coeffs
 8095cf00 h264mp_inter_predict h264mp_mb_run h264mp_mb_load
+8095d760 h264mp_add_residual
 8095d940 h264mp_copy_block
 8095d9e0 h264mp_mc_bi_average
 8095db60 h264mp_mc_chroma
@@ -1961,6 +1962,9 @@
 8095ef20 h264mp_idct4x4_add
 8095f260 h264mp_intra_4x4
 8095f7a0 h264mp_intra_16x16_chroma
+80960260 h264mp_process_intra_mb
+809610a0 h264mp_reconstruct_mbs
+80961540 h264mp_store_mbs
 80961f60 h264mp_deblock_luma_strong_h
 80962260 h264mp_deblock_chroma_strong_h
 809624a0 h264mp_deblock_chroma_h
