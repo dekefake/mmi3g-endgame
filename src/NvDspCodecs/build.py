@@ -7,12 +7,14 @@ import ticoff
 import ticompile
 
 out = "NvDspCodecs.elf"
+outs = "improved/NvDspCodecs.elf"
 orig = "efs-system_41/etc/NvDspCodecs.elf"
 fw = "hnav"
 
 LAYOUT = "layout/NvDspCodecs.sections"
 UNITS = "layout/NvDspCodecs.units"
 FUNCTIONS = "layout/NvDspCodecs.functions"
+IMPROVED = "layout/NvDspCodecs.improved"
 SYMBOLS = "layout/NvDspCodecs.symbols"
 CC = "$GCC_TIC6X/bin/tic6x-elf-gcc -march=c64x -mlittle-endian -ffreestanding"
 
@@ -31,9 +33,9 @@ def included(source):
     return found
 
 
-def functions(b, needs, section):
+def functions(b, needs, section, compilers, lines, layout=FUNCTIONS, place="", define=""):
     listed, split, gaps = {}, set(), {}
-    for address, size, source, name, *flags in b.words(FUNCTIONS):
+    for address, size, source, name, *flags in lines:
         if name.startswith(".gap="):
             gaps[source] = gaps.get(source, "") + " %s=%s" % (name[len(".gap="):], size)
             continue
@@ -41,7 +43,6 @@ def functions(b, needs, section):
         if name.startswith(".text:"):
             split.add(source)
     headers = [path for path in b.files(b.folder) if path.endswith(".h")]
-    compilers = {}
     for source, (flags, names) in listed.items():
         stem = os.path.splitext(os.path.relpath(source, b.folder))[0]
         version, flags = ticompile.version(flags)
@@ -49,12 +50,12 @@ def functions(b, needs, section):
             package, link, _ = ticompile.COMPILERS[version]
             compilers[version] = b.run(link, "nix build --out-link $out .#" + package)
         cgt = compilers[version]
-        obj = b.run("ti/%s.obj" % stem, "$python tools/ticompile.py %s $in $out%s -- %s %s -i%s -i%s -i%s/include" % (
-            cgt, gaps.get(source, ""), ticompile.COMPILERS[version][2], " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt),
+        obj = b.run("%sti/%s.obj" % (place, stem), "$python tools/ticompile.py %s $in $out%s -- %s%s %s -i%s -i%s -i%s/include" % (
+            cgt, gaps.get(source, ""), ticompile.COMPILERS[version][2], define, " ".join(["-mo"] * (source in split) + flags), os.path.dirname(source), b.folder, cgt),
                     source, needs=[cgt, *headers, *included(source)])
         placed = [(section(address), name) for address, name in names if section(address)]
-        made = b.run(["units/%s.s" % name for _, name in placed],
-                     "$python tools/dspcoff.py %s %s $in $outdir/units" % (FUNCTIONS, source), obj, needs=[FUNCTIONS])
+        made = b.run(["%sunits/%s.s" % (place, name) for _, name in placed],
+                     "$python tools/dspcoff.py %s %s $in $outdir/%sunits" % (layout, source, place), obj, needs=layout.split("+"))
         for (part, _), path in zip(placed, made):
             needs[part].append(path)
 
@@ -68,13 +69,24 @@ def build(b):
 
     for address, _, source, *flags in b.words(UNITS):
         needs[section(int(address, 16))].append(unit(b, source, flags or ["-O2"]))
-    functions(b, needs, section)
+    compilers = {}
+    functions(b, needs, section, compilers, b.words(FUNCTIONS))
+    image(b, needs, FUNCTIONS)
 
-    *asm, script = b.run(["asm/%s.s" % name for name in needs] + ["asm/link.lds"],
-                         "$python tools/dspasm.py $in %s %s %s %s $outdir/asm" % (LAYOUT, UNITS, FUNCTIONS, SYMBOLS), b.firmware(orig),
-                         needs=[LAYOUT, UNITS, FUNCTIONS, SYMBOLS])
-    objects = [b.run("obj/%s.o" % name, "$BINUTILS_TIC6X/bin/tic6x-elf-as -march=c64x -mlittle-endian -mno-dsbt "
-                     "-I $outdir/units -o $out $in", source, needs=needs[name]) for name, source in zip(needs, asm)]
-    program = b.run("NvDspCodecs.linked", "$BINUTILS_TIC6X/bin/tic6x-elf-ld -EL -e 0 --no-warn-rwx-segments -T %s "
+    layout, changed = FUNCTIONS + "+" + IMPROVED, {words[2] for words in b.words(IMPROVED)}
+    improved = {name: list(units) for name, units in needs.items()}
+    functions(b, improved, section, compilers, [["%x" % address, "%x" % size, source, name, *flags] for address, size, source, name, flags
+                                                in ticoff.lines(layout) if source in changed], layout, "improved/", " -DIMPROVED")
+    image(b, improved, layout, "improved/")
+
+
+def image(b, needs, layout, place=""):
+    *asm, script = b.run(["%sasm/%s.s" % (place, name) for name in needs] + [place + "asm/link.lds"],
+                         "$python tools/dspasm.py $in %s %s %s %s $outdir/%sasm" % (LAYOUT, UNITS, layout, SYMBOLS, place), b.firmware(orig),
+                         needs=[LAYOUT, UNITS, *layout.split("+"), SYMBOLS])
+    objects = [b.run("%sobj/%s.o" % (place, name), "$BINUTILS_TIC6X/bin/tic6x-elf-as -march=c64x -mlittle-endian -mno-dsbt "
+                     "%s-I $outdir/units -o $out $in" % ("-I $outdir/%sunits " % place if place else ""), source, needs=needs[name])
+               for name, source in zip(needs, asm)]
+    program = b.run(place + "NvDspCodecs.linked", "$BINUTILS_TIC6X/bin/tic6x-elf-ld -EL -e 0 --no-warn-rwx-segments -T %s "
                     "-o $out $in" % script, *objects, needs=[script])
-    b.run(out, "$python tools/dspelf.py $in %s $out" % LAYOUT, program, needs=[LAYOUT])
+    b.run(place + out, "$python tools/dspelf.py $in %s $out" % LAYOUT, program, needs=[LAYOUT])

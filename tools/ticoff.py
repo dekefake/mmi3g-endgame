@@ -1,7 +1,7 @@
 import struct
 from collections import namedtuple
 
-Section = namedtuple("Section", "name size data relocs start", defaults=[0])
+Section = namedtuple("Section", "name size data relocs start globals", defaults=[0, ()])
 Reloc = namedtuple("Reloc", "offset kind symbol section addend")
 BRANCHES = [(0x7c, 0x10, 7, 21), (0x1ffc, 0x120, 16, 12), (0xffc, 0x20, 13, 10), (0x1ffc, 0x160, 16, 7)]
 NEAR = {2: "near8", 1: "near8", 3: "near8", 4: "near16", 0: "near16", 5: "near16", 6: "near32", 7: "near32"}
@@ -59,6 +59,12 @@ def read(path):
             local = names[number - 1] if number > 0 else None
             fixes.append(Reloc(offset, kind, name(symbol), local, addend))
         found.append(Section(title, size, blob, fixes))
+    index = 0
+    while index < symbols:
+        symbol, value, number, _, storage, extra = struct.unpack_from("<8sIhHBB", data, symtab + 18 * index)
+        if number > 0 and storage == 2 and name(symbol).startswith("_"):
+            found[number - 1] = found[number - 1]._replace(globals=(*found[number - 1].globals, (value, name(symbol)[1:])))
+        index += 1 + extra
     whole = next((s for s in found if s.name == ".text" and s.size), None)
     if whole:
         number, starts, index = names.index(".text") + 1, {}, 0
@@ -94,11 +100,25 @@ def moved(section, size, address):
     return found
 
 
-def lines(path):
+def read_lines(path):
     for line in open(path):
         if line.strip() and not line.startswith("#"):
             address, size, source, section, *flags = line.split()
             yield int(address, 16), int(size, 16), source, section, flags
+
+
+def lines(path):
+    stock, _, variant = path.partition("+")
+    changed = list(read_lines(variant)) if variant else []
+    replaced = {(source, section) for _, _, source, section, _ in changed}
+    kept = [line for line in read_lines(stock) if (line[2], line[3]) not in replaced]
+    return sorted(kept + changed, key=lambda line: line[0]) if variant else kept
+
+
+def changed(path):
+    stock, _, variant = path.partition("+")
+    same = {line[:4] for line in read_lines(stock)} if variant else set()
+    return {line[2:4] for line in read_lines(variant) if line[:4] not in same} if variant else set()
 
 
 def functions(path):

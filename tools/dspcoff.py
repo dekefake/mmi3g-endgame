@@ -23,9 +23,14 @@ def main():
         fixes = {r.offset: r for r in relocs}
         unit = ticoff.unit_name(source, name)
         lines = [unit + ":"]
+        marks = {}
+        if (source, name) in ticoff.changed(layout):
+            for at, label in sections[name].globals:
+                marks.setdefault(at, []).extend(["\t.global " + label, label + ":"])
         whole = size & ~3
         placed = ticoff.moved(sections[name]._replace(data=blob), whole, address)
         for at in range(0, whole, 4):
+            lines += marks.pop(at, [])
             word = placed[at // 4]
             if at in fixes:
                 fix = fixes.pop(at)
@@ -38,8 +43,8 @@ def main():
                 word = 0 if fix.kind == "abs32" else word
             lines.append("\t.word 0x%08x" % word)
         lines += ["\t.byte 0x%02x" % b for b in blob[whole:size]]
-        if fixes:
-            raise SystemExit("%s: %s: relocations past the end or unaligned" % (source, name))
+        if fixes or marks:
+            raise SystemExit("%s: %s: relocations or symbols past the end or unaligned" % (source, name))
         open("%s/%s.s" % (folder, unit), "w").write("\n".join(lines) + "\n")
 
 
