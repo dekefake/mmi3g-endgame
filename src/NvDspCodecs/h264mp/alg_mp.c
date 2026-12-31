@@ -129,15 +129,19 @@ int h264mp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
 {
     H264Decoder *decoder = handle->decoder;
     volatile int status;
-    unsigned char mid_frame = decoder->setup->mid_frame;
+    int mode = decoder->setup->mid_frame;
     int result;
+    int nal_unit_type;
 
     status = setjmp(decoder->error_env);
     if (status > 0) {
         result = status;
+        if (!mode)
+            out->bytes_consumed = decoder->bits->position >> 3;
     } else {
         status = 1;
-        if (!mid_frame) {
+        result = 0;
+        if (!mode) {
             if (*decoder->unknown_5ec == 1) {
                 out->bytes_consumed = 0;
                 return 0;
@@ -151,9 +155,10 @@ int h264mp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
         } else {
             fn_808f6620(decoder, in, out);
         }
-        if (((decoder->slice_done | !decoder->slice->field_pic_flag) != 0) &
-            (decoder->slice->picture_released == 1 &
-             (decoder->nal_unit_type == 1 | decoder->nal_unit_type == 5))) {
+        nal_unit_type = decoder->nal_unit_type;
+        mode = decoder->nal_unit_type;
+        if (((nal_unit_type == 5 | decoder->nal_unit_type == 1) & (decoder->slice->picture_released == 1)) &
+            ((!decoder->slice->field_pic_flag | decoder->slice_done) != 0)) {
             int types = ((MainFrameState *)decoder->frame)->coding_types;
 
             if (types & 4)
@@ -162,17 +167,12 @@ int h264mp_control(CodecHandle *handle, NalBuffer *in, DecodeResult *out)
                 out->frame_type = 1;
             else if (!(types & 1))
                 out->frame_type = -1;
-            else if (decoder->nal_unit_type == 5)
-                out->frame_type = 3;
             else
-                out->frame_type = 0;
+                out->frame_type = mode == 5 ? 3 : 0;
         } else {
             out->frame_type = -1;
         }
-        return 0;
     }
-    if (!mid_frame)
-        out->bytes_consumed = decoder->bits->position >> 3;
     return result;
 }
 
