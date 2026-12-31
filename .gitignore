@@ -2,5 +2,6 @@ out/
 .cache/
 firmware
 __pycache__/
+/stock
 /fw-*
 /orig

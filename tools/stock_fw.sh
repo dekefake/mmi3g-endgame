@@ -5,12 +5,12 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 usage='usage: stock_fw.sh <firmware> [speech <iso>]'
 . "$root/tools/fw.sh" "${1:?$usage}"
 export LC_ALL=C.UTF-8
-dir=${FW_DIR:-$HOME/mmi3g-firmware/original}
+dir=${FW_DIR:-$root/stock}
 archive=
 for f in "$dir/$FW_NAME".{zip,rar}; do
     [ ! -f "$f" ] || { archive=$f; break; }
 done
-[ -n "$archive" ] || { echo "no $FW_NAME.zip or $FW_NAME.rar in $dir; set FW_DIR (research/SOURCE.md: Setup)" >&2; exit 1; }
+[ -n "$archive" ] || { echo "no $FW_NAME.zip or $FW_NAME.rar in $dir; put it there or set FW_DIR (research/SOURCE.md: Setup)" >&2; exit 1; }
 
 meta=$(bsdtar -tf "$archive" | grep -E '(^|/)metainfo2\.txt$' | awk -F/ '!n || NF < n { n = NF; p = $0 } END { print p }')
 [ -n "$meta" ] || { echo "$archive: no metainfo2.txt" >&2; exit 1; }

@@ -40,7 +40,7 @@ The A5OC firmware threads for the [3G High](https://www.a5oc.com/threads/mmi-3g-
 and the [3G Basic](https://www.a5oc.com/threads/mmi-3g-basic-navigation-5-35-2-and-firmware-updates-currently-2022-2023.113473/)
 have the EU ones. The archive has the update's `metainfo2.txt` at its top or in one folder; its own checksum does not matter, the files inside are checked.
 
-The folder is `~/mmi3g-firmware/original`, or `FW_DIR=<dir>`, and is only read. The first build that needs the update unpacks it with
+The folder is `stock/` in the repo (ignored by git), a symlink there or `FW_DIR=<dir>`, and is only read. The first build that needs the update unpacks it with
 `tools/stock_fw.sh <fw>` into `fw-<fw>/`: `metainfo2.txt` and the main unit's folders, checked against `layout/<fw>.fw.sha256`, and what
 only the emulator reads (`sss/general`, EU's `efs-persist.efs`), checked against `layout/<fw>.extra.sha256`. `FW_PKG=<dir>` points at an
 unpacked copy instead. `make firmware hnav-eu` unpacks
@@ -317,4 +317,4 @@ buildfile syntax, and the staging tree's `ifs.fixups` restores the few bytes mki
 | `PLAN.md`, `research/<binary>.md` | Open work, and notes on the binaries still partly in asm |
 | `FLASHING.md` | Flashing a built card to the car |
 | `sdcard/` | Tools run from the SD card (showScreen), built like `src/` |
-| `fw-<fw>/`, `firmware/`, `orig/`, `out/`, `.cache/` | Stock update, its unpacked images, SD-card originals, build output, fetched sources (ignored) |
+| `stock/`, `fw-<fw>/`, `firmware/`, `orig/`, `out/`, `.cache/` | Stock update archives, the unpacked update, its unpacked images, SD-card originals, build output, fetched sources (ignored) |
