@@ -9,19 +9,55 @@
 
 #include "harness.h"
 
+static bool surveyed(Dsp *d, uint32_t addr, bool write, uint64_t *value)
+{
+    unsigned i;
+
+    if (!d->survey) {
+        return false;
+    }
+    for (i = 0; i < d->nio && d->io[i].addr != addr; i++) {
+    }
+    if (i == DSP_SURVEY) {
+        return true;
+    }
+    if (i == d->nio) {
+        d->io[d->nio++] = (DspIo){ .addr = addr, .pc = d->cpu.pc, .cycle = d->cpu.cycle };
+    }
+    if (write) {
+        d->io[i].writes++;
+        d->io[i].value = (uint32_t)*value;
+    } else {
+        d->io[i].reads++;
+        *value = d->io[i].value;
+        for (unsigned k = 0; k < d->nzero; k++) {
+            if (addr - d->zero[k][0] < d->zero[k][1]) {
+                *value = 0;
+            }
+        }
+    }
+    return true;
+}
+
 static uint64_t bus_read(void *opaque, uint32_t addr, unsigned size)
 {
     Dsp *d = opaque;
 
-    c64x_fail(&d->cpu, "read of %u bytes at %08x, which is not memory", size, addr);
-    return 0;
+    uint64_t value = 0;
+
+    if (!surveyed(d, addr, false, &value)) {
+        c64x_fail(&d->cpu, "read of %u bytes at %08x, which is not memory", size, addr);
+    }
+    return value;
 }
 
 static void bus_write(void *opaque, uint32_t addr, unsigned size, uint64_t value)
 {
     Dsp *d = opaque;
 
-    c64x_fail(&d->cpu, "write of %u bytes (%llx) at %08x, which is not memory", size, (unsigned long long)value, addr);
+    if (!surveyed(d, addr, true, &value)) {
+        c64x_fail(&d->cpu, "write of %u bytes (%llx) at %08x, which is not memory", size, (unsigned long long)value, addr);
+    }
 }
 
 static void bus_trace(void *opaque, C64xCpu *c, uint32_t pc)
@@ -309,6 +345,19 @@ void dsp_stub_dat(Dsp *d, uint32_t copy, uint32_t copy2d, uint32_t wait, uint32_
 
 uint64_t dsp_dat_transfers(Dsp *d) { return d->dat_transfers; }
 uint64_t dsp_dat_bytes(Dsp *d) { return d->dat_bytes; }
+
+void dsp_survey(Dsp *d, int on) { d->survey = on; }
+
+void dsp_survey_zero(Dsp *d, uint32_t base, uint32_t size)
+{
+    if (d->nzero < 8) {
+        d->zero[d->nzero][0] = base;
+        d->zero[d->nzero++][1] = size;
+    }
+}
+
+unsigned dsp_io_count(Dsp *d) { return d->nio; }
+const DspIo *dsp_io(Dsp *d, unsigned i) { return &d->io[i]; }
 
 uint32_t dsp_reg(Dsp *d, unsigned reg) { return d->cpu.r[reg]; }
 void dsp_set_reg(Dsp *d, unsigned reg, uint32_t value) { d->cpu.r[reg] = value; }

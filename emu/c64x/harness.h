@@ -14,7 +14,13 @@
 #define DSP_STACK_TOP 0x81fffff0u
 #define DSP_RETURN 0xfffffe00u
 
+#define DSP_SURVEY 1024
+
 typedef struct Dsp Dsp;
+typedef struct {
+    uint32_t addr, pc, reads, writes, value;
+    uint64_t cycle;
+} DspIo;
 typedef uint32_t DspStub(Dsp *d, void *opaque);
 
 struct Dsp {
@@ -29,6 +35,11 @@ struct Dsp {
     } stubs[256];
     unsigned nstubs;
     uint64_t dat_transfers, dat_bytes;
+    int survey;
+    unsigned nzero;
+    uint32_t zero[8][2];
+    unsigned nio;
+    DspIo io[DSP_SURVEY];
     char error[320];
 };
 
@@ -42,6 +53,12 @@ void dsp_stub(Dsp *d, uint32_t address, DspStub *fn, void *opaque, uint32_t valu
 void dsp_stub_dat(Dsp *d, uint32_t copy, uint32_t copy2d, uint32_t wait, uint32_t busy);
 uint64_t dsp_dat_transfers(Dsp *d);
 uint64_t dsp_dat_bytes(Dsp *d);
+/* With the survey on, an address outside memory holds what was written to it (0 at first) and is counted, instead of stopping. */
+void dsp_survey(Dsp *d, int on);
+/* Registers of the survey that always read 0, as an operation that is done at once does. */
+void dsp_survey_zero(Dsp *d, uint32_t base, uint32_t size);
+unsigned dsp_io_count(Dsp *d);
+const DspIo *dsp_io(Dsp *d, unsigned i);
 uint8_t *dsp_ptr(Dsp *d, uint32_t address, uint32_t size);
 uint32_t dsp_reg(Dsp *d, unsigned reg);
 void dsp_set_reg(Dsp *d, unsigned reg, uint32_t value);
