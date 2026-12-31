@@ -60,5 +60,7 @@ extern int mcbsp_md_create_chan(McbspChannel **chan, McbspPort *device, char *na
 extern int mcbsp_md_delete_chan(McbspChannel *chan);
 extern int mcbsp_md_submit_chan(McbspChannel *chan, IOM_Packet *packet);
 extern void mcbsp_md_init(void);
+extern far void mcbsp_link_idle(EDMA_Handle edma, EDMA_Handle table);
+extern far void mcbsp_link_active(EDMA_Handle edma, EDMA_Handle table);
 
 #endif

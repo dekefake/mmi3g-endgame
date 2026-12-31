@@ -15,6 +15,14 @@
     for (i = 0; i < RESET_DELAY; i++) { \
     }
 
+#ifdef IMPROVED
+#define MCBSP_LINK_IDLE mcbsp_link_idle
+#define MCBSP_LINK_ACTIVE mcbsp_link_active
+#else
+#define MCBSP_LINK_IDLE EDMA_link
+#define MCBSP_LINK_ACTIVE EDMA_link
+#endif
+
 enum { FREE_NOTHING_ALLOCATED = 1, FREE_TCC, FREE_LOOP_TABLE, FREE_TABLES, FREE_ALL };
 
 McbspPort mcbsp_md_port;
@@ -62,7 +70,7 @@ static void mcbsp_receive_done(int tcc)
 
     if (channel->tcc == tcc && channel->in_use != 0) {
         if (EDMA_PARAM(channel->edma, EDMA_DST) == LOOP_RECEIVE && channel->submit_count > 1) {
-            EDMA_link(channel->edma, channel->tables[channel->read_index]);
+            MCBSP_LINK_IDLE(channel->edma, channel->tables[channel->read_index]);
         } else {
             mcbsp_complete_packet(channel, CHANNEL_RCV);
         }
@@ -75,7 +83,7 @@ static void mcbsp_transmit_done(int tcc)
 
     if (channel->tcc == tcc && channel->in_use != 0) {
         if (EDMA_PARAM(channel->edma, EDMA_SRC) == LOOP_TRANSMIT && channel->submit_count > 1) {
-            EDMA_link(channel->edma, channel->tables[channel->read_index]);
+            MCBSP_LINK_IDLE(channel->edma, channel->tables[channel->read_index]);
         } else {
             mcbsp_complete_packet(channel, CHANNEL_XMT);
         }
@@ -99,7 +107,7 @@ static void mcbsp_load_packet(McbspChannel *channel, IOM_Packet *packet)
     EDMA_FIELD_SET(EDMA_PARAM(table, EDMA_CNT), EDMA_CNT_FRMCNT,
                    elements / EDMA_FIELD_GET(EDMA_PARAM(table, EDMA_CNT), EDMA_CNT_ELECNT) - 1);
     EDMA_link(table, channel->loop_table);
-    EDMA_link(channel->edma, table);
+    MCBSP_LINK_ACTIVE(channel->edma, table);
     if (channel->submit_count > 0) {
         EDMA_link(channel->last_table, table);
     }
