@@ -831,9 +831,9 @@
 808fd7c0 3c0 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt
 808fdb80 7f4 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_do_mmco_buffer 4.32 -o2 -ml3 -mt
 808fe380 574 src/NvDspCodecs/h264mp/conceal_mp.c .text 4.32 -o2 -ml3 -mt
-808ff148 118 src/NvDspCodecs/h264mp/conceal_dma_mp.c .text 4.32 -o2 -ml3 -mt
-808ff438 38 src/NvDspCodecs/h264mp/advance_mb_mp.c .text 4.32 -o2 -ml3 -mt
-808fff24 a4 src/NvDspCodecs/h264mp/copy_plane_mp.c .text 4.32 -o2 -ml3 -mt
+808ff148 118 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text:_fn_808ff148 4.32 -o2 -ml3 -mt
+808ff438 38 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text:_h264mp_advance_mb 4.32 -o2 -ml3 -mt
+808fff24 a4 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text:_h264mp_copy_plane 4.32 -o2 -ml3 -mt
 809001d0 24 src/NvDspCodecs/h264mp/abort_decode_mp.c .text 4.32 -o2 -ml3 -mt
 80900200 360 src/NvDspCodecs/h264mp/frame_gap_mp.c .gap=_h264mp_decode_gaps_in_frame_num 4.32 -o2 -ml3 -mt
 80900560 43c src/NvDspCodecs/h264mp/memory_arena.c .text 4.32 -o2 -ml3 -mt
