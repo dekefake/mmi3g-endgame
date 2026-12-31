@@ -164,7 +164,7 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     if (!decoder->reference_marking_done) {
         new_picture = h264bp_is_new_picture(frame_num, nal_ref_idc, &order, &decoder->order, slice, poc_type, nal_unit_type, idr_pic_id, 0, 0);
         if ((new_picture && decoder->mb_count) || (redundant_pic_cnt && decoder->mb_count >= sps->total_mbs)) {
-            if (!h264bp_sps_changed(&decoder->format, sps)) {
+            if (!h264bp_sps_changed(&decoder->format, sps, decoder)) {
                 if (decoder->mb_count < sps->max_mb_addr + 1) {
                     h264bp_conceal_picture(decoder);
                     h264bp_end_of_picture(decoder);

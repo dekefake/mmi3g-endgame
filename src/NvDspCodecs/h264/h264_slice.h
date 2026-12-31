@@ -62,11 +62,7 @@ typedef struct RefPicMarking {
     MmcoCommand commands[8];
 } RefPicMarking;
 
-#ifdef H264_MAIN
 int H264(sps_changed)(const SequenceFormat *format, const SequenceParameterSet *sps, H264Decoder *decoder);
-#else
-int H264(sps_changed)(const SequenceFormat *format, const SequenceParameterSet *sps);
-#endif
 int H264(map_frame_type)(int type);
 void H264(advance_mb)(unsigned short *mb_x, unsigned short *mb_y, int width, int count);
 int H264(find_start_code)(const unsigned char *data, unsigned size, int *start, int *length);

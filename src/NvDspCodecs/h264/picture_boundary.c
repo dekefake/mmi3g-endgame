@@ -82,11 +82,7 @@ int H264(frames_for_level)(int level)
 }
 #endif
 
-#ifdef H264_MAIN
 int H264(sps_changed)(const SequenceFormat *format, const SequenceParameterSet *sps, H264Decoder *decoder)
-#else
-int H264(sps_changed)(const SequenceFormat *format, const SequenceParameterSet *sps)
-#endif
 {
     return format->width_in_mbs != sps->width_in_mbs || format->level_idc != sps->level_idc ||
            format->profile_idc != sps->profile_idc || sps->height_in_mbs != format->height_in_mbs ||
