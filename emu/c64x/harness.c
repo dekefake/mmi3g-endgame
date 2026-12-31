@@ -399,3 +399,6 @@ void dsp_set_creg(Dsp *d, unsigned reg, uint32_t value) { d->cpu.cr[reg] = value
 uint32_t dsp_pc(Dsp *d) { return d->cpu.pc; }
 void dsp_raise_irq(Dsp *d, unsigned line) { c64x_raise_irq(&d->cpu, line); }
 void dsp_invalidate(Dsp *d, uint32_t address, uint32_t size) { c64x_invalidate(&d->cpu, address, size); }
+
+/* heat below 0: the interpreter alone. */
+void dsp_translate(Dsp *d, int heat) { c64x_translate(&d->cpu, heat >= 0, heat < 0 ? 0 : (unsigned)heat); }

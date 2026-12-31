@@ -62,6 +62,8 @@ typedef struct C64xBus {
 #define C64X_MAX_RAM 4
 #define C64X_MAX_PACKET 8
 #define C64X_SHADOWS (2 * C64X_MAX_PACKET)
+/* Room behind the registers for the translator's values in flight. */
+#define C64X_SCRATCH 1024
 
 typedef struct C64xRam {
     uint32_t base, size;
@@ -79,7 +81,7 @@ typedef struct C64xPending {
 } C64xPending;
 
 struct C64xCpu {
-    uint32_t r[C64X_NREGS + C64X_SHADOWS + 1];
+    uint32_t r[C64X_NREGS + C64X_SHADOWS + 1 + C64X_SCRATCH];
     uint32_t cr[C64X_NCREGS];
     uint32_t pc;
     uint64_t cycle;
@@ -109,6 +111,12 @@ struct C64xCpu {
     uint8_t *arena;
     size_t arena_used, arena_size;
     struct C64xArena *arenas;
+    struct C64xTranslator *translator;
+    struct {
+        uint64_t end, insns;
+        int64_t left;
+        uint32_t kind, target;
+    } leave;
 
     struct {
         uint32_t pc;
@@ -132,6 +140,11 @@ void c64x_invalidate(C64xCpu *c, uint32_t addr, uint32_t size);
 /* Interrupt lines 1 (NMI) and 4-15: an edge sets the flag. Safe from another thread. */
 void c64x_raise_irq(C64xCpu *c, unsigned line);
 C64xStop c64x_run(C64xCpu *c, uint64_t cycles);
+/*
+ * On x86-64 hosts code that was entered `heat` times is translated; the interpreter runs the rest, and all of
+ * it on other hosts, in the checking mode and while tracing. The results are the same.
+ */
+void c64x_translate(C64xCpu *c, bool on, unsigned heat);
 /* Ends the run in progress, or the next one, early with C64X_STOP_CYCLES. Safe from another thread. */
 void c64x_stop(C64xCpu *c);
 /* Lets results that are still in flight (loads, multiplies) land, as the cycles of an interrupt entry do. */

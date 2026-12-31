@@ -34,7 +34,8 @@ def reg(name):
 
 
 class Dsp:
-    def __init__(self, build, elf=None, check=True):
+    def __init__(self, build, elf=None, check=True, heat=None):
+        """heat: entries before code is translated, below 0 for the interpreter alone; the checking mode never translates."""
         lib = self.lib = ctypes.CDLL(os.path.join(build, "libc64x.so"))
         lib.dsp_new.restype = ctypes.c_void_p
         lib.dsp_new.argtypes = [ctypes.c_char_p, ctypes.c_int]
@@ -59,6 +60,9 @@ class Dsp:
         lib.dsp_raise_irq.argtypes = [ctypes.c_void_p, ctypes.c_uint]
         lib.dsp_invalidate.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
         self.d = lib.dsp_new(elf.encode() if elf else None, int(check))
+        if heat is not None:
+            lib.dsp_translate.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            lib.dsp_translate(self.d, heat)
         self.names = symbols() if elf else {}
         self.keep = []
         self.heap = HEAP

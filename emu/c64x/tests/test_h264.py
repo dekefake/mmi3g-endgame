@@ -188,7 +188,7 @@ def run(build, elf):
     if largest:
         per_frame, rate = largest
         scale = 800 * 480 / (720 * 480)
-        print("  800x480 at 30 pictures/s, scaled from 720x480 by area: %.0f MHz of DSP; this interpreter gives %.0f MHz" % (
+        print("  800x480 at 30 pictures/s, scaled from 720x480 by area: %.0f MHz of DSP; this host gives %.0f MHz" % (
             per_frame * scale * 30 / 1e6, rate / 1e6))
     print("h264: %d streams, %d fail" % (len(CASES), len(FAILURES)))
     return len(FAILURES)
