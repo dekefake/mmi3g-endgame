@@ -28,6 +28,9 @@ import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
 
 public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerListener {
+    public static final String NAME = "Android Auto / CarPlay";
+    private static final String ANDROID_AUTO = "Android Auto";
+    private static volatile String phone = ANDROID_AUTO;
     static final int PORT = 37001;
     static final int TERMINAL = 0;
     static final int MEDIA = 2;
@@ -693,11 +696,25 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         this.log("aad disconnected");
     }
 
+    public static String phone() {
+        return phone;
+    }
+
+    public static String name() {
+        PhoneLink link = instance;
+        return link != null && link.session ? phone : NAME;
+    }
+
+    static boolean isName(String string) {
+        return string.equals(NAME) || string.equals(ANDROID_AUTO) || string.equals(phone);
+    }
+
     private void clientEnd() {
         PhoneLink.later(new Runnable(){
 
             public void run() {
                 PhoneLink.this.sessionEnd();
+                phone = ANDROID_AUTO;
             }
         });
         this.amReleaseAll();
@@ -763,6 +780,8 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
             this.show();
         } else if (string.equals("HIDE")) {
             this.hide();
+        } else if (string.startsWith("PHONE ")) {
+            phone = string.substring(6);
         } else if (string.startsWith("FAULT ")) {
             this.fault = true;
             PhoneLinkWait.fault(string.substring(6));

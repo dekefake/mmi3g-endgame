@@ -237,7 +237,7 @@ public class PhoneLinkClusterScreen extends CombiScreen {
                 combiTextElement.dirty = true;
             }
             CombiTextElement combiTextElement = combiElementBank.getTextElementAt(13);
-            combiTextElement.text = title != null ? title : (PhoneLinkClusterScreen.bluetooth() ? "Bluetooth" : "Android Auto");
+            combiTextElement.text = title != null ? title : (PhoneLinkClusterScreen.bluetooth() ? "Bluetooth" : PhoneLink.name());
             combiTextElement.dirty = true;
             CombiCursorBarElement combiCursorBarElement = combiElementBank.getCursorBarElement();
             combiCursorBarElement.position = cursor - top;
@@ -253,7 +253,7 @@ public class PhoneLinkClusterScreen extends CombiScreen {
         protected void updateText() {
             super.updateText();
             boolean bl = PhoneLinkClusterScreen.bluetooth();
-            if (this.text == null || !bl && this.text.equals("Android Auto")) {
+            if (this.text == null || !bl && PhoneLink.isName(this.text)) {
                 this.text = "";
             }
             PhoneLink.note("cluster list header '" + this.text + "'" + (bl ? " (Bluetooth)" : " (Android Auto)"));

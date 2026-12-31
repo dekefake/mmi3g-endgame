@@ -26,7 +26,7 @@ SIGINT and SIGHUP and takes them in one thread: it answers every pending and new
 before this), a dying `aad` blocked in io-media while io-media's reader waited on `aad`'s dead resource manager, and the
 whole media side hung until reboot (car 2026-12-14/15).
 
-On/off: SETUP MMI > MMI 3G endgame has an "Android Auto" checkbox (model 110199, on by default). Unchecked, the HMI
+On/off: SETUP MMI > MMI 3G endgame has an "Android Auto / CarPlay" checkbox (model 110199, on by default). Unchecked, the HMI
 creates `/HBpersistence/aa_off` and sends `QUIT` on the control socket, which `aad` takes as SIGTERM (the shutdown
 above); the `PSSBSSProcess.sh` loop does not start `aad` while the file exists, and the HMI answers any `aad` that
 connects anyway with `QUIT` and ignores its `SESSION 1`, `SHOW` and `SRC 1`. adblink runs either way. Checked, the
@@ -1058,7 +1058,7 @@ Pull `/tmp/aad.log`, `/tmp/aa-hmi.log` and `iom_dbg.txt` afterwards.
 The MME database must be the one the flash creates (the new slot row). Pull `/tmp/aad.log`, `/tmp/aa-hmi.log` and
 `/fs/tmpfs/iom_dbg.txt` afterwards.
 
-1. Boot without the phone: the source list (MEDIA, source softkey) is as before, with a grey Android Auto row.
+1. Boot without the phone: the source list (MEDIA, source softkey) is as before, with a grey "Android Auto / CarPlay" row.
    `aad.log` has `player: serving /dev/aad/player, read for 48000 Hz 2 ch PCM as the phone sends it`. Radio, SD,
    Jukebox and Bluetooth audio play and switch as before.
 2. Connect the phone with the radio playing: `player: available`; within a few seconds the "Android Auto" row
@@ -2161,7 +2161,7 @@ The pieces:
 - Cluster and status line come from the stock pages, fed by the media application's models. With source 12
   active the media application has the audio focus and the cluster's audio source choice is 1, so the cluster
   state machine shows its media pages and the navigation page with the media header by itself. Title line: the
-  track name label, "Android Auto" while there is no title. Subtitle line: the artist, shown through the stock
+  track name label, the phone's name (`PhoneLink.name()`) while there is no title. Subtitle line: the artist, shown through the stock
   folder line (subtitle choice 13, `folderNameLabel`, folder symbol 32, the one the stock uses for an artist
   category). Progress: the stock audio status pages (190010, 190014-190016, 190075, 190085, 190086) carry one
   more widget, `CombiProgressBar` (`hmi/view/combi`, the shape of the stock `CombiReceptionStrength`), bound to the
@@ -2229,7 +2229,7 @@ tree from every node received, all as `[media]` lines.
 
 Cluster: `PhoneLinkClusterScreen` (combi screen 190097, a free ID in `CombiScreenFactory`; list frame, logical
 widget 2, style 2) writes its four lines (text elements 1-4), the line under the top line (13: the browser folder,
-else "Android Auto" or "Bluetooth" by the source model 20167) and the cursor bar into `CombiElementBank` itself;
+else `PhoneLink.name()` or "Bluetooth" by the source model 20167) and the cursor bar into `CombiElementBank` itself;
 the top line (9) is a `CombiLabel` bound to the media application's track name label (20172). The rows are not a
 `CombiList` on a list model: the phone's browser is a tree fetched piece by piece on request, and a list model for
 it (window requests, list handles) is not written. It stands in for the stock media list pages (190006, 190007,

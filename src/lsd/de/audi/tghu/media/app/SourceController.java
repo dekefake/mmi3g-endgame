@@ -641,7 +641,7 @@ public class SourceController
                 break;
             }
             case 12: {
-                this.mediaPlayer.modelBank.sourceLabel.setText("Android Auto");
+                this.mediaPlayer.modelBank.sourceLabel.setText(PhoneLink.name());
                 break;
             }
             default: {
@@ -927,7 +927,7 @@ public class SourceController
                 break;
             }
             case 12: {
-                this.mediaPlayer.modelBank.sourceLabel.setText("Android Auto");
+                this.mediaPlayer.modelBank.sourceLabel.setText(PhoneLink.name());
                 break;
             }
             default:
@@ -1454,7 +1454,7 @@ public class SourceController
                     this.mediaCtrl.addChanger(externalSource3);
                     break;
                 case 12:
-                    final ExternalSource externalSource4 = new ExternalSource(this.mediaPlayer, n, "Android Auto", 9);
+                    final ExternalSource externalSource4 = new ExternalSource(this.mediaPlayer, n, PhoneLink.NAME, 9);
                     mediaSource = externalSource4;
                     this.sourceList[n] = externalSource4;
                     this.mediaCtrl.addChanger(externalSource4);

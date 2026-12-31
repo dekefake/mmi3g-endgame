@@ -801,6 +801,7 @@ static int hmi_connect(void)
 	pthread_mutex_lock(&g.hmi_lock);
 	g.hmi_fd = s;
 	pthread_mutex_unlock(&g.hmi_lock);
+	hmi_say("PHONE CarPlay\n");
 	return s;
 }
 

@@ -48,9 +48,12 @@ directory> <img>`, then `change sd0 <img> raw` on the monitor; the image and the
 does nothing else until an iPhone (05ac:12a8 or 05ac:12ac) is there and the unit has started. Then it serves
 `/dev/aad/video.264` and `/dev/aad/player` in front of `aad`'s and connects to the HMI, which parks the idle `aad`
 (ANDROID-AUTO.md, "Two drivers on one phone"). When the iPhone is gone for 5 s it exits, which gives all of it back, and
-is started again. `aad` has no part in this. The HMI, MME and io-media still call the source and the screen Android Auto,
-and the "Android Auto" checkbox turns both off. `/tmp/cpd.hold` keeps `cpd` from starting. Logs: `/tmp/cpd.log`, the run
+is started again. `aad` has no part in this. `/tmp/cpd.hold` keeps `cpd` from starting. Logs: `/tmp/cpd.log`, the run
 before it `/tmp/cpd.last.log`.
+
+`cpd` sends `PHONE CarPlay` when it connects, and the source is called that until it leaves; without it
+the name is "Android Auto". With no phone the row in the source list is a grey "Android Auto / CarPlay". The checkbox of
+that name turns both off. The icon is Android Auto's, and the MME and io-media still say Android Auto.
 
 Without a usable identity `cpd` sends `FAULT <text>|<hint>` and the HMI shows it on the placeholder screen, without the
 spinner, until the iPhone is unplugged. It is not a session: the MMI's keys keep their own functions, and Back or a push
@@ -111,6 +114,8 @@ Checked on 2026-12-31 in the emulator (HNav EU), with emulated devices:
   unplugged; `aad` then connects again. Card installed, device replugged, no restart: `cpd` loads the identity, serves
   the feed and the player, sends the CarPlay mode request and gives up after 30 s, as that device does not answer it.
 - Android Auto with picture before and after that.
+- The source list: grey "Android Auto / CarPlay" without a phone, "Android Auto" with one, "CarPlay" when an `aad` changed
+  for the test sends `PHONE CarPlay`.
 
 On the host: `tools/cp-host.sh`, `tools/aa-host.sh all test`, `tools/sm-host.sh`.
 
