@@ -851,7 +851,7 @@
 80905100 5c0 src/NvDspCodecs/h264mp/default_list_fill_mp.c .text 4.32 -o2 -ml3 -mt
 8090617c 108 src/NvDspCodecs/h264mp/copy_420_to_422_mp.c .text 4.32 -o2 -ml3 -mt
 809062a0 144 src/NvDspCodecs/h264mp/output_window_mp.c .gap=_h264mp_set_top_part 4.32 -o2 -ml3 -mt
-809063e4 164 src/NvDspCodecs/h264mp/output_window_mp.c .gap=_h264mp_set_middle_part 4.32 -o2 -ml3 -mt
+809063e4 164 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_middle_part 4.32 -o2 -ml3 -mt
 80906548 1a8 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_right_part 4.32 -o2 -ml3 -mt
 809066f0 1f0 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_left_part 4.32 -o2 -ml3 -mt
 809068e0 4b0 src/NvDspCodecs/h264mp/output_window_mp.c .gap=_h264mp_set_bottom_part 4.32 -o2 -ml3 -mt

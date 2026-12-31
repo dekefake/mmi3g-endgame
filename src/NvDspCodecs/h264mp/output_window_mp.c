@@ -45,13 +45,13 @@ void h264mp_set_middle_part(WindowPart *part, MainOutputWindow *window, unsigned
         part->y = 0;
         part->luma_x = 0;
         part->chroma_x = 0;
+        part->height = window->mb_height;
         part->last_luma = 1;
         part->last_chroma = 1;
-        part->height = window->mb_height;
     }
+    part->luma_step = columns * 16;
     part->copy_luma = 1;
     part->copy_chroma = 1;
-    part->luma_step = columns * 16;
     part->chroma_step = columns * 8;
     if (window->chroma_pending == 1) {
         part->y = 0;
