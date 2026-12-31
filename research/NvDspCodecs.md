@@ -34,6 +34,18 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   replaces. `x >= LIMIT` with the limit in a header gives the stock compare for 46 and the same one with 51.
 - A folder `improved/units` left from a longer `NvDspCodecs.improved` shadows `units`: delete `improved/` after removing
   lines from the list.
+- Without TI's compilers the improved image is made from the firmware's file and `src/NvDspCodecs/patches.txt`
+  (`tools/dsp_patch.py`): the changed bytes of the firmware's load records, the added records (`+address`) and the hash of the
+  image they apply to. `build.py` takes that way when an installer listed in `nix/toolchains.nix` is not in the nix store.
+  With the compilers the image is built from the sources and `improved/patches.ok` fails when the patch file gives another
+  image: make it again with `tools/dsp_patch.py --make <firmware's elf> <built improved elf> src/NvDspCodecs/patches.txt`
+  and commit it with the change. The file holds compiled code only, c64avc's (GPL-3.0) with the helpers TI's linker took
+  from `rts6400.lib` included.
+- The compilers, to build it from the sources (TI login and export form, then `nix store add` as `nix/toolchains.nix` says):
+  5.1.0 at https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_5.1.0_setup_linux_x86.bin&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/5.1.0
+  and 4.32 at https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_4.32_setup_win32.exe&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/4.32
+  (TI's list of all versions: https://software-dl.ti.com/codegen/non-esd/downloads/download_archive.htm). The stock image
+  needs both; no version TI gives out without a login makes code for the C64x (8.x is for the C64x+ and later, ELF only).
 
 ## Picture over PCI instead of the video port
 
@@ -670,4 +682,5 @@ carry LAME's notice, with the LGPL text in `src/NvDspCodecs/mp3enc/LICENSE`; add
 **CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
 5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.
 
-TI's compiler, sources and libraries are under TI's licence and stay out of the repo.
+TI's compiler, sources and libraries are under TI's licence and stay out of the repo; `src/NvDspCodecs/patches.txt` has the few
+run-time helpers linked into c64avc as compiled code.

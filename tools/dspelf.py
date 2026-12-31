@@ -71,6 +71,10 @@ def main():
             raise SystemExit("%s: %x+%x overlaps a load record" % (path, address, len(blob)))
         code += struct.pack("<II", address, len(blob)) + blob
         taken.append((address, address + len(blob)))
+    write(output, code)
+
+
+def write(output, code):
     table, names = symbols(len(code))
     info = 0x34 + len(code)
     shstrtab = info + len(INFO)

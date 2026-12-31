@@ -6,8 +6,9 @@ sys.path.insert(0, "tools")
 import ticoff
 import ticompile
 
+TI = ticompile.installed()
 out = "NvDspCodecs.elf"
-outs = "improved/NvDspCodecs.elf"
+outs = "improved/NvDspCodecs.elf" + " improved/patches.ok" * TI
 orig = "efs-system_41/etc/NvDspCodecs.elf"
 fw = "hnav"
 
@@ -79,12 +80,18 @@ def build(b):
     compilers = {}
     functions(b, needs, section, compilers, b.words(FUNCTIONS))
     image(b, needs, FUNCTIONS)
+    patches = b.source("patches.txt")
+    if not TI:
+        b.run("improved/" + out, "$python tools/dsp_patch.py $in %s $out" % patches, b.firmware(orig), needs=[patches])
+        return
 
     layout, changed = FUNCTIONS + "+" + IMPROVED, {words[2] for words in b.words(IMPROVED)}
     improved = {name: list(units) for name, units in needs.items()}
     functions(b, improved, section, compilers, [["%x" % address, "%x" % size, source, name, *flags] for address, size, source, name, flags
                                                 in ticoff.lines(layout) if source in changed], layout, "improved/", " -DIMPROVED")
-    image(b, improved, layout, "improved/", [pcipic, lambda b, program: c64avc(b, program, compilers["5.1.0"])])
+    built = image(b, improved, layout, "improved/", [pcipic, lambda b, program: c64avc(b, program, compilers["5.1.0"])])
+    b.run("improved/patches.ok", "$python tools/dsp_patch.py --check %s $in %s $out" % (b.firmware(orig), patches), built,
+          needs=[b.firmware(orig), patches])
 
 
 def c64avc(b, program, cgt):
@@ -120,4 +127,4 @@ def image(b, needs, layout, place="", added=()):
     program = b.run(place + "NvDspCodecs.linked", "$BINUTILS_TIC6X/bin/tic6x-elf-ld -EL -e 0 --no-warn-rwx-segments -T %s "
                     "-o $out $in" % script, *objects, needs=[script])
     more = [add(b, program) for add in added]
-    b.run(place + out, "$python tools/dspelf.py %s %s $out %s" % (program, LAYOUT, " ".join(more)), program, *more, needs=[LAYOUT])
+    return b.run(place + out, "$python tools/dspelf.py %s %s $out %s" % (program, LAYOUT, " ".join(more)), program, *more, needs=[LAYOUT])

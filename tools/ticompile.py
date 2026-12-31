@@ -9,6 +9,14 @@ import tempfile
 COMPILERS = {"5.1.0": ("ti-cgt-c6000", "cgt", "-mv6400 -g --mem_model:data=far"), "4.32": ("ti-cgt-c6000-4-32", "cgt-4.32", "-mv6400")}
 
 
+def installed():
+    text = open("nix/toolchains.nix").read()
+    found = re.findall(r'name = "(ti_cgt_c6000_[^"]+)";\s*sha256 = "(\w+)";', text)
+    paths = [subprocess.run(["nix-store", "--print-fixed-path", "sha256", digest, name], capture_output=True, text=True).stdout.strip()
+             for name, digest in found]
+    return bool(paths) and all(path and os.path.exists(path) for path in paths)
+
+
 def version(flags):
     chosen = [flag for flag in flags if flag in COMPILERS]
     return chosen[0] if chosen else "5.1.0", [flag for flag in flags if flag not in COMPILERS]
