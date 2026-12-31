@@ -627,7 +627,7 @@
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
 807d0420 18c src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_control 4.32 -o3 -ml3
-807d0760 1a0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_alloc 4.32 -o2 -ml3 -mt -ms3 -mo
+807d0760 1a0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_alloc 4.32 -o2 -ml3 -mt -ms3 -mo
 807d1120 170 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_init 4.32 -o3 -ml3
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
 807d2720 138 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
