@@ -5,9 +5,9 @@ one zip per unit:
 
 | Unit | Variant | Firmware it needs | Zip |
 | --- | --- | --- | --- |
-| 3G High EU | 9307, 9308 | HNav_EU_K0257_6_D1 | `HNav_endgame_<version>.zip` |
+| 3G High EU | 9307, 9308 | HNav_EU_K0257_6_D1 | `HNav_EU_endgame_<version>.zip` |
 | 3G High US | 9307, 9308 | HNav_US_K0133_3_D1 | `HNav_US_endgame_<version>.zip` |
-| 3G Basic | 9303, 9304 | BNav_EU_K0260_1_D1 | `BNav_endgame_<version>.zip` |
+| 3G Basic | 9303, 9304 | BNav_EU_K0260_1_D1 | `BNav_EU_endgame_<version>.zip` |
 
 The unit shows its variant in the red engineering menu (hold SETUP + RETURN): Version → VersionMU, "HW version MU",
 column Variant. The EU and US 3G High have the same variants; the stock firmware's train version in the same menu
@@ -56,7 +56,7 @@ Keep the ignition on for the whole update, with a battery charger connected if y
 2. Insert the SD card into slot 1.
 3. Hold SETUP + RETURN to open the red engineering menu.
 4. Select Update → SD1 → Standard. The release shows under the name of its zip, such as
-   `HNav_endgame_<version>`, with `ifs-root` and `efs-system` selected.
+   `HNav_EU_endgame_<version>`, with `ifs-root` and `efs-system` selected.
 5. Select Start download. The unit restarts into the update.
 6. If it shows "Unable to read Metainfo, Errorcode 0", press Retry.
 7. Wait while the unit flashes and restarts by itself. Do not switch it off or remove the card.
