@@ -49,6 +49,28 @@ ifs-root, ifs-emg and efs-system into `firmware/` and checks every file against 
 that reads the firmware (a binary still partly in asm, the Java) runs it when `firmware/` is missing. Binaries fully
 in source build and verify without it.
 
+### TI's DSP compilers (optional)
+
+nVidia's functions in `NvDspCodecs.elf` are built with TI's C6000 compiler 5.1.0, which is not in the repo either. Log in to TI,
+fill in the [export form](https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_5.1.0_setup_linux_x86.bin&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/5.1.0)
+and add the file to the Nix store once:
+
+```sh
+nix store add --mode flat --name ti_cgt_c6000_5.1.0_setup_linux_x86.bin ti_cgt_c6000_5.1.0_setup_linux_x86.bin
+```
+
+The build installs it without asking, so add it only if you accept TI's licence, which the file shows when you run it.
+
+The codecs in the same file are built with 4.32, which TI has for Windows only ([export form](https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_4.32_setup_win32.exe&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/4.32)). The build unpacks it without
+running the installer; its licence is `license.txt` in the file (`7z x`):
+
+```sh
+nix store add --mode flat --name ti_cgt_c6000_4.32_setup_win32.exe ti_cgt_c6000_4.32_setup_win32.exe
+```
+
+Only `NvDspCodecs` uses these two. If either is missing, the build says so and makes the image from the stock file and
+`src/NvDspCodecs/patches.txt` instead, the same image byte for byte (CI builds it this way).
+
 ### MMI 3G Basic (BNav)
 
 `make bnav-eu` builds the same components against the BNav_EU_K0260_1_D1 update for the MMI 3G Basic (MU9304) instead.
