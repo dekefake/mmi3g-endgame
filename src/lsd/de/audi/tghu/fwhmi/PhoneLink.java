@@ -60,6 +60,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
     private volatile Socket client;
     private final Vector parked = new Vector();
     private volatile boolean session;
+    private volatile boolean fault;
     private volatile boolean browse = true;
     private volatile boolean listWanted;
     private boolean entered;
@@ -406,6 +407,8 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         PhoneLink link = instance;
         if (link != null && link.session) {
             link.send(string);
+        } else if (link != null && link.fault && string.startsWith("K P ")) {
+            link.hide();
         }
     }
 
@@ -429,7 +432,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         PhoneLink link = instance;
         if (link != null) {
             link.send("SHOWN " + (bl ? 1 : 0));
-            if (bl && !link.session) {
+            if (bl && !link.session && !link.fault) {
                 link.log("Android Auto's screen without a session, leaving it (SM event " + SMEvent.ANDROID_AUTO_END + ")");
                 link.fire(SMEvent.ANDROID_AUTO_END);
             }
@@ -740,6 +743,8 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         }
         if (string.equals("SESSION 1")) {
             this.session = true;
+            this.fault = false;
+            PhoneLinkWait.fault(null);
             this.browse = true;
             this.listWanted = false;
         } else if (string.equals("VIDEO 1")) {
@@ -758,6 +763,10 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
             this.show();
         } else if (string.equals("HIDE")) {
             this.hide();
+        } else if (string.startsWith("FAULT ")) {
+            this.fault = true;
+            PhoneLinkWait.fault(string.substring(6));
+            this.show();
         }
     }
 
@@ -984,7 +993,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
     }
 
     private void show() {
-        if (!this.session || this.entered) {
+        if (!this.session && !this.fault || this.entered) {
             return;
         }
         this.log("showing Android Auto (SM event " + SMEvent.ANDROID_AUTO_SHOW + ")");
@@ -1005,6 +1014,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         SourceController.phoneAwaited(false);
         boolean bl = this.session;
         this.session = false;
+        this.fault = false;
         this.litKey = 0;
         PhoneLinkScreen.ended();
         this.browse = true;
@@ -1015,6 +1025,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         AndroidAutoClusterScreen.reset();
         this.navEnd();
         AndroidAutoClusterScreen.refresh();
+        PhoneLinkWait.fault(null);
         if (bl || this.entered) {
             this.log("session over" + (this.entered ? ", leaving Android Auto (SM event " + SMEvent.ANDROID_AUTO_END + ")" : ""));
         }

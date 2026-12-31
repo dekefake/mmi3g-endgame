@@ -60,7 +60,8 @@ The 3G Basic, US and Chinese 3G High builds have only run in the emulator.
 If the phone shows no PIN confirmation when pairing it as a media player, pair it as a hands-free telephone first.
 Bluetooth audio then connects too, and the hands-free connection can be turned off again.
 
-The deep dives live in `research/`: `ANDROID-AUTO.md` for Android Auto, `A2DP.md` for Bluetooth audio,
+The deep dives live in `research/`: `ANDROID-AUTO.md` for Android Auto, `CARPLAY.md` for the unfinished CarPlay,
+`A2DP.md` for Bluetooth audio,
 `CLUSTER.md` for what the cluster can show, `NAV-MAPS.md` for the maps switch,
 `GPS-TIME.md` for the clock.
 

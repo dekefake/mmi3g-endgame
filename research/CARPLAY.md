@@ -1,0 +1,119 @@
+# CarPlay
+
+Wired CarPlay on the MMI 3G High: the iPhone on the car's USB, its picture through the same video path as Android Auto.
+Written on 2026-12-31, never run with an iPhone or in a car. What was checked is under "State".
+
+| Path | Contents |
+|---|---|
+| `src/cpd` | `cpd`, the in-car daemon: the MMI's side (picture, sound, keys, source, position) around `cpl`'s protocol code |
+| `src/aad` | Shared with Android Auto: video feed, io-media control, player, audio, audio focus, GPS records |
+| `tools/cp_deps.sh` | Fetches pinned [bmw-cic-mmi](https://github.com/wdijahah/bmw-cic-mmi) (`cpl`), lwIP and Monocypher into `.cache/` |
+| `tools/cp-host.sh` | Host tests of `avcc.c`, `nmea.c` and `voice.c` |
+
+```sh
+nix develop -c make hnav-eu cpd   # out/build-hnav-eu/cpd/cpd
+tools/cp-host.sh
+```
+
+## What is needed
+
+- An identity. The iPhone starts CarPlay only with an accessory that signs a challenge with a key Apple certified:
+  `/HBpersistence/carplay/certificate.p7b` and `/HBpersistence/carplay/identity.pk8` (PKCS#8 DER, unencrypted, P-256).
+  None is included, in the repository, a release or a log, and none can be made: a self-signed one passes `cpd`'s own
+  check and the phone refuses it. The firmware has no use for its iPod authentication here: `iofs-ipod.so` has the
+  code, but the start command has no `acp` option and nothing of it can sign for CarPlay.
+- An H.264 High decoder. iPhones send High profile; the DSP image on `main` decodes Baseline and Main only. The High
+  decoder is separate work. `cpd` passes the stream on unchanged and logs its profile and level.
+
+## Installing the identity
+
+```sh
+nix develop -c make hnav-eu showScreen
+nix develop -c tools/identity_card.sh <card directory>
+```
+
+builds an SD card without any identity in it; CI does the same and releases it as `CarPlay_identity_card.zip`, with
+`tools/carplay_identity.txt` as its README.txt. Put `certificate.p7b` and `identity.pk8` next to its `copie_scr.sh` and
+insert it while the MMI runs: the unit's script launcher starts about a minute after power-on and only sees cards that
+come later. `tools/carplay_identity.sh` lets `cpd -t` check the files first (a P-256 key that fits the certificate; only
+the phone can tell whether Apple certified it), copies them to `/HBpersistence/carplay`, compares checksums and shows
+"Installed", "Files missing", "Files not valid" or "Not installed" (log `/tmp/carplay_identity.log`). Files already on
+the unit stay when it fails. `cpd` reads the identity when an iPhone is plugged in, so no restart is needed; an iPhone
+that was already there has to be replugged. Delete the two files from the card afterwards. In the emulator: `emu/mksd.sh <card
+directory> <img>`, then `change sd0 <img> raw` on the monitor; the image and the flash under `out/` contain the key.
+
+## How it starts
+
+`PSSBSSProcess.sh` keeps `cpd` running next to `aad` and `adblink`. It watches the USB port, which takes nothing, and
+does nothing else until an iPhone (05ac:12a8 or 05ac:12ac) is there and the unit has started. Then it serves
+`/dev/aad/video.264` and `/dev/aad/player` in front of `aad`'s and connects to the HMI, which parks the idle `aad`
+(ANDROID-AUTO.md, "Two drivers on one phone"). When the iPhone is gone for 5 s it exits, which gives all of it back, and
+is started again. `aad` has no part in this. The HMI, MME and io-media still call the source and the screen Android Auto,
+and the "Android Auto" checkbox turns both off. `/tmp/cpd.hold` keeps `cpd` from starting. Logs: `/tmp/cpd.log`, the run
+before it `/tmp/cpd.last.log`.
+
+Without a usable identity `cpd` sends `FAULT <text>|<hint>` and the HMI shows it on the placeholder screen, without the
+spinner, until the iPhone is unplugged. It is not a session: the MMI's keys keep their own functions, and Back or a push
+of the knob leaves the screen until the next plug-in.
+
+A wireless Android Auto adapter that poses as 05ac:12a8 at first is taken for an iPhone until it changes its ID.
+
+Per session (`session()` in `main.c`):
+
+1. AirPlay receiver on lwIP (`airplay_start`), then USB (`usb_iphone_open`): the vendor request for CarPlay mode, the
+   configuration with usbmux and NCM, pairing (the phone asks to trust the unit once; records in
+   `/HBpersistence/carplay`), the `carkit` service, IPv6 over NCM.
+2. iAP2 on `carkit`: identification, authentication with the identity, start of CarPlay, now playing, position.
+3. The phone connects to AirPlay. At `active`: `SESSION 1`, `SHOW`, the player and the audio focus.
+
+A failed start is tried again after 30 s, after "Don't Trust" only when the phone was unplugged.
+
+## Mapping
+
+| CarPlay | MMI |
+|---|---|
+| Screen 110, H.264 | avcC to SPS/PPS, each picture behind aad's timestamp SEI, into the feed; 800x480, 30 fps offered |
+| Stream 102, stream 100 `media` | 48 kHz stereo into the player, as Android Auto's media |
+| Stream 100 (other), 101 | 16 kHz mono into the speech output; a prompt during a call or Siri is mixed into it |
+| Microphone | The car's, resampled to the phone's rate, 20 ms packets (1416 bytes at most) |
+| Knob, push, joystick | Knob device: wheel, select, tilt |
+| BACK, top-left soft key, push-to-talk | Back, home, Siri |
+| NAV, MEDIA | `requestUI` `maps:`, `nowplaying:` |
+| MME play, pause, next, previous | Media keys. Leaving the source pauses the phone |
+| `SHOWN 0` | After 1 s the unit takes the main screen, so the phone stops the picture; `SHOWN 1` gives it back |
+| `LIGHT`, `CAR` | Night mode, driver's side |
+| flexgps | GPGGA and GPRMC once a second while the phone asks; nothing until the receiver has the time |
+
+Silence does not count as sound: a stream of zeros neither selects the source nor holds the audio focus, except in a
+call or Siri.
+
+## What is left out of cpl
+
+- Its USB recovery (`usb_recover_qnx.c`) resets the BMW's EHCI controller through its registers and restarts `io-usb`.
+  `src/cpd/usb_recover.c` answers "not known" instead, so a hung link needs the phone replugged.
+- Its DSP, display and audio code, which are for the BMW's hardware.
+- CarPlay over Wi-Fi, screen mirroring's decoder, Opus and AAC: not offered to the phone.
+- Turn arrows in the cluster: iAP2 can send route guidance, `cpd` does not ask for it yet.
+
+## Licences
+
+`cpl` is GPL-3.0 except `cpl/src/dsp` (PolyForm Noncommercial), which is not used. lwIP is BSD, Monocypher BSD or CC0,
+Mbed TLS Apache-2.0 or GPL-2.0-or-later. `cpd` as a program is therefore under the GPL-3.0; `aad` contains none of it.
+
+## State
+
+Checked on 2026-12-31 in the emulator (HNav EU), with emulated devices:
+
+- `aad`, `adblink` and `cpd` idle together. A USB stick mounts and all three leave it alone. An MTP phone is asked for
+  AOA by `aad` only.
+- The identity card: missing, invalid and valid files, each with its screen.
+- A device with an iPhone's ID and no identity on the unit: the HMI parks `aad` and shows the error until it is
+  unplugged; `aad` then connects again. Card installed, device replugged, no restart: `cpd` loads the identity, serves
+  the feed and the player, sends the CarPlay mode request and gives up after 30 s, as that device does not answer it.
+- Android Auto with picture before and after that.
+
+On the host: `tools/cp-host.sh`, `tools/aa-host.sh all test`, `tools/sm-host.sh`.
+
+Not checked: anything past the CarPlay mode request (pairing, iAP2, authentication, AirPlay, picture, sound, keys), a
+real iPhone, the car, keys on the error screen, and the CI job for the identity card. `USB-DEVICES-TEST.md` is the plan
+for real devices.

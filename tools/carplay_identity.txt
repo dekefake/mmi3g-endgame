@@ -1,0 +1,38 @@
+CarPlay identity card for the MMI 3G High with mmi3g-endgame
+
+An iPhone starts CarPlay only with a unit that has an accessory identity: a
+certificate and the key that belongs to it. mmi3g-endgame does not include one
+and cannot make one. This card puts yours on the unit.
+
+You need
+  certificate.p7b   the accessory certificate (PKCS#7, DER)
+  identity.pk8      its private key (PKCS#8, DER, P-256, not encrypted)
+  an SD card, FAT32
+  mmi3g-endgame with CarPlay already installed on the unit
+
+What to do
+  1. Copy everything from this zip to the top level of the empty SD card.
+  2. Copy your two files next to it. The names must be exactly as above. The
+     card then has:
+       README.txt
+       copie_scr.sh
+       certificate.p7b
+       identity.pk8
+       bin/
+       lib/
+  3. Switch the MMI on and wait two minutes. A card that is already in the
+     slot when the MMI starts is not read.
+  4. Insert the card and wait for the message:
+       Installed        done
+       Files missing    a file is not on the card or has another name
+       Files not valid  the key is damaged or does not fit the certificate
+       Not installed    this firmware has no CarPlay, or copying failed
+  5. Remove the card and delete certificate.p7b and identity.pk8 from it.
+  6. Plug in the iPhone, unlock it and tap "Trust". If it was plugged in
+     already, unplug it and plug it in again. The MMI needs no restart.
+
+"Installed" means that the two files fit together. Whether Apple accepts them
+shows only when an iPhone is plugged in.
+
+Keep identity.pk8 to yourself: do not post it, or a copy of this card with it.
+To replace the identity, use the card again with the new files.
