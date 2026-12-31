@@ -2156,6 +2156,8 @@
 80997d60 mpeg2_mc_copy_average
 80998400 mpeg2_decode_slices
 80998900 h264mp_cavlc_run h264mp_cavlc_load
+80998f20 h264mp_parse_bmb_non_direct_cavlc
+809995f0 h264mp_parse_bmb_cavlc
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099ab40 h264mp_cavlc_residual_block

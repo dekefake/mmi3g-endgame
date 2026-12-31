@@ -68,7 +68,8 @@ struct H264Decoder {
     const short (*level_scale)[8];
     const short *luma_scale;
     const short *chroma_scale;
-    unsigned char unknown_3c[8];
+    int left_luma_counts;
+    int left_chroma_counts;
     unsigned short mb_x;
     unsigned short mb_y;
     unsigned short luma_stride;
@@ -122,7 +123,12 @@ struct H264Decoder {
     unsigned char unknown_f8[8];
     const void *cavlc_tables[6];
     const struct CodecTables *tables;
-    unsigned char unknown_11c[40];
+    int chroma_counts[2];
+    int saved_left_luma_counts[2];
+    int saved_left_chroma_counts[2];
+    int top_left_luma_counts;
+    unsigned char unknown_138[8];
+    int top_left_chroma_counts;
     CabacContext *ctx_table;
     CabacContext *ctx_mb_type;
     CabacContext *ctx_mb_skip;
