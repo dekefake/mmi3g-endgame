@@ -15,7 +15,7 @@ import fi.hybrid.hwg.Composite;
 import fi.hybrid.hwg.Font;
 import fi.hybrid.hwg.TextElement;
 
-class AndroidAutoWait extends AbstractWidget implements TimerListener {
+class PhoneLinkWait extends AbstractWidget implements TimerListener {
     static final int W = 800;
     static final int H = 480;
     static final int RED = 0xFFFF0000;
@@ -31,7 +31,7 @@ class AndroidAutoWait extends AbstractWidget implements TimerListener {
     static final int TICK_MS = 80;
     private static SolidPaint red;
     private static SolidPaint dim;
-    private final Timer timer = new Timer("AndroidAutoWait", TICK_MS, false, new TimerSyncer(this));
+    private final Timer timer = new Timer("PhoneLinkWait", TICK_MS, false, new TimerSyncer(this));
     private Bitmap back;
     private Bitmap face;
     private Bitmap arc;
@@ -42,7 +42,7 @@ class AndroidAutoWait extends AbstractWidget implements TimerListener {
     private float angle;
     private boolean spinning;
 
-    AndroidAutoWait() {
+    PhoneLinkWait() {
         this.setBounds(0, 0, W, H);
         this.setDepth(25);
     }

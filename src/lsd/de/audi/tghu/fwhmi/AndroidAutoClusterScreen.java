@@ -46,8 +46,8 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     public void connected(boolean bl) {
         super.connected(bl);
         shown = this;
-        AndroidAutoLink.clusterShown(true);
-        AndroidAutoLink.clusterList();
+        PhoneLink.clusterShown(true);
+        PhoneLink.clusterList();
         this.paint();
     }
 
@@ -63,7 +63,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     static void refresh() {
         AndroidAutoClusterScreen screen = shown;
         if (screen != null) {
-            AndroidAutoLink.clusterList();
+            PhoneLink.clusterList();
             screen.paint();
         }
     }
@@ -72,7 +72,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
         if (shown == this) {
             shown = null;
         }
-        AndroidAutoLink.clusterShown(false);
+        PhoneLink.clusterShown(false);
         super.disconnecting();
     }
 
@@ -163,7 +163,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
         if (n <= 0) {
             n = 1;
         }
-        AndroidAutoLink.clusterKey("turn " + wheelButtonEvent.getKeyCode() + " " + wheelButtonEvent.getDirection() + " " + n);
+        PhoneLink.clusterKey("turn " + wheelButtonEvent.getKeyCode() + " " + wheelButtonEvent.getDirection() + " " + n);
         String string = null;
         synchronized (AndroidAutoClusterScreen.class) {
             cursor += wheelButtonEvent.getDirection() == 0 ? -n : n;
@@ -179,14 +179,14 @@ public class AndroidAutoClusterScreen extends CombiScreen {
             }
         }
         if (string != null) {
-            AndroidAutoLink.post(string);
+            PhoneLink.post(string);
         }
         wheelButtonEvent.consume();
         this.paint();
     }
 
     public void keyPressed(KeyEvent keyEvent) {
-        AndroidAutoLink.clusterKey("press " + keyEvent.getKeyCode());
+        PhoneLink.clusterKey("press " + keyEvent.getKeyCode());
         String string = null;
         synchronized (AndroidAutoClusterScreen.class) {
             if (cursor < items.size()) {
@@ -194,7 +194,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
                 if (stringArray[0].equals("D")) {
                     Framework.getPowerManager().displayButtonTyped();
                 } else if (stringArray[0].equals("N") || stringArray[0].equals("P")) {
-                    AndroidAutoLink.skip(stringArray[0].equals("N"));
+                    PhoneLink.skip(stringArray[0].equals("N"));
                 } else if (stringArray[0].equals("U")) {
                     String string2 = stack.isEmpty() ? "" : (String)stack.lastElement();
                     if (!stack.isEmpty()) {
@@ -212,7 +212,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
             }
         }
         if (string != null) {
-            AndroidAutoLink.post(string);
+            PhoneLink.post(string);
         }
         keyEvent.consume();
     }
@@ -256,7 +256,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
             if (this.text == null || !bl && this.text.equals("Android Auto")) {
                 this.text = "";
             }
-            AndroidAutoLink.note("cluster list header '" + this.text + "'" + (bl ? " (Bluetooth)" : " (Android Auto)"));
+            PhoneLink.note("cluster list header '" + this.text + "'" + (bl ? " (Bluetooth)" : " (Android Auto)"));
         }
     }
 }

@@ -7,7 +7,7 @@ knob as Android Auto rotary input. Moved here from the separate `mmi3g-aa` proje
 | Path | Contents |
 |---|---|
 | `src/aad` | `aad` (in-car daemon) and `iomplay` (io-media test player); the protocol core `aa.c`/`pb.c` is portable C |
-| `src/lsd/de/audi/tghu/fwhmi/AndroidAutoLink.java` | In the HMI: control socket on `127.0.0.1:37001`, display context switching, which keys Android Auto takes |
+| `src/lsd/de/audi/tghu/fwhmi/PhoneLink.java` | In the HMI: control socket on `127.0.0.1:37001`, display context switching, which keys Android Auto takes |
 | `tools/aa-host` | The same core on the laptop: `aa-host` (libusb or TCP), `aa_loop` (phone simulator self-test), `adbfwd` (adblink's adb core and `-f` on libusb) |
 | `tools/aa_deps.sh` | Fetches pinned mbedTLS 3.6.7 and aasdk (head unit certificate) into `.cache/`, patches `x509.c` |
 
@@ -62,7 +62,7 @@ Timestamps: every phone video message that holds a picture goes into the feed be
 (payload type 5, UUID `AADtsMMI3Gh264!!`, then the phone's microsecond timestamp as eight 7-bit groups with the top bit
 set, so no start code emulation). The `-d` dump holds the phone's bytes without it.
 
-Screen: Android Auto is an HMI screen, `AndroidAutoScreen` (system module, screen ID 37, built by
+Screen: Android Auto is an HMI screen, `PhoneLinkScreen` (system module, screen ID 37, built by
 `SystemScreenFactory`). Its `DisplayControllerWidget` returns display context 6 (`CONTEXT_DVD_VIDEO`, displayable 25
 only). On every repaint `HWGManager.handleContextSwitch` switches the display to the current screen's context, so the
 video shows exactly while this screen is current: popups (rear camera context 11, parking sensors, calls) cover it and
@@ -71,7 +71,7 @@ the HMI returns to it when they close. Popins (the climate panel's temperature, 
 screen as it is, so in context 6 they were not visible. While a popin is shown, screen 37 uses context 5
 (`CONTEXT_HMI_DVD_VIDEO`, 16 over 25, as the stock video settings screen), where the HMI layer is transparent except
 for the popin; `FwHMI` switches when a popin is shown and when its hide animation ends. Until the session's first
-picture is on the screen, screen 37 also uses context 5 and `AndroidAutoWait` covers the HMI layer: black, a dim ring
+picture is on the screen, screen 37 also uses context 5 and `PhoneLinkWait` covers the HMI layer: black, a dim ring
 with a red arc turning every 80 ms around a phone outline, "Connecting to phone..." in red and "Unlock the phone if
 it asks" in grey, in the HMI's own font. io-media creates `/fs/tmpfs/aa_picture` when it hands the first stamped
 picture of a graph to the capture layer (`aa_lat_cap`), `aad` turns that into `VIDEO 1` (sent again when the HMI
@@ -174,12 +174,12 @@ the audio (SM event 1085)`) and goes on in `audioTaken` when media has the focus
 focus, source 12 gets its connection`).
 
 Key light: on entry of 137, on 1080 while it is active and after each of the two audio actions while it is active.
-A short press of NAV or MED lights that key (`AndroidAutoLink.litKey`), and it stays lit over Android Auto, also after
+A short press of NAV or MED lights that key (`PhoneLink.litKey`), and it stays lit over Android Auto, also after
 a stock screen in between, until the other key, HOME (9) or the session end. Without such a key MED is lit when media
 has the audio, else the key of the active application (`activeApplicationChoice`). The phone does not report which app
 is in front, so an app opened with the knob, the launcher or by voice does not move the light.
 
-Keys. `KeyEventDistributor.keyPressed` runs on the event thread. During a session `AndroidAutoLink.pressed` keeps
+Keys. `KeyEventDistributor.keyPressed` runs on the event thread. During a session `PhoneLink.pressed` keeps
 the `KeyEvent` of MED or NAV and starts a stock `Timer` (0.8 s, through `TimerSyncer`, so it fires on the event
 thread too). The release before that is Android Auto's key (`key <n>: Android Auto's key[, Android Auto comes to the
 front]`: SM event 1080, `K P`/`K R` to the phone, and for MED `SourceController.mediaKey`). The timer hands the kept
@@ -324,7 +324,7 @@ The design that follows from it:
 - The MMI has no phone driver on this port: `vdev-medialaunch` runs with `-I usbpfs`, so no MTP client starts, and the
   iPod driver that runs is on the AMI's serial line.
 - An idle `aad` holds nothing another phone daemon needs. Its player answers `ENOENT` without a session, and the HMI
-  (`AndroidAutoLink`) takes the newest connection on port 37001: the one before is parked, its lines are ignored, and it
+  (`PhoneLink`) takes the newest connection on port 37001: the one before is parked, its lines are ignored, and it
   is closed when the newer one ends, so its daemon connects again and announces its state as after an HMI restart.
 - Loop protection: after a switch, no other device is switched for 5 s (60 s after three such tries) unless the accessory asked for service
   discovery (`aoa: the accessory runs Android Auto, no hold-off`) or stayed 30 s (`aoa: accessory devno <n> stayed
@@ -494,7 +494,7 @@ Knob turns (second desk pass, 2026-12-15): nothing on the head unit holds a turn
 | Stage | ms | Basis |
 |---|---|---|
 | Panel and IOC to the HMI event | 0-100, 50 on average | turns sit on the same 100 ms grid as presses (65 `key T` lines of car-1214/1215: one phase per run, 40-79 ms modulo 100 for 62 of them, and gaps of 100 or 200 ms within a turn), a faster turn arrives as one event with a click count (8 of the 65); the stock screens get the same events |
-| HMI: event queue, `KeyEventDistributor`, `AndroidAutoScreen.keyTurned`, socket write | 1-3 expected | the thread and call path of the stock rotary widgets; no timer, no acceleration, no merging, and the write does not wait for `aad`'s reply byte. Logged now: `ms in the HMI` |
+| HMI: event queue, `KeyEventDistributor`, `PhoneLinkScreen.keyTurned`, socket write | 1-3 expected | the thread and call path of the stock rotary widgets; no timer, no acceleration, no merging, and the write does not wait for `aad`'s reply byte. Logged now: `ms in the HMI` |
 | `aad`: line, session lock, one TLS record, one `send` | under 1, a few behind a video chunk | `TCP_NODELAY`; the lock is shared with the receive loop for one 16 KB chunk at most. Logged now: `sent in` |
 | adblink and USB | 1-5 | forwards on receipt, no flush timer; a write waits for the phone's OKAY of the one before (a video ack, 30 a second) |
 | Phone: rotary event to the first changed picture | not known, 60 assumed | the phone sends a picture every 33 ms also when nothing changes (10-11 bytes). Logged now: `key: changed picture after` |
@@ -1758,7 +1758,7 @@ Guidance shares 116/117 with the stock navigation (`navi/app/audio/AudioState`):
 it did not request, acknowledges a stop as well, and releases the connection on a pause. A stock prompt while an
 Android Auto prompt holds `navi` cannot open the device (SSSProcess logs it); prompts are short, so this is left as is.
 
-HMI (`AndroidAutoLink`): proxies audio management for `aad` (lines below) and releases whatever `aad` requested when
+HMI (`PhoneLink`): proxies audio management for `aad` (lines below) and releases whatever `aad` requested when
 it disconnects. Audio management itself answers within 0.2-0.5 s.
 
 | `aad` → HMI | DSI call | HMI → `aad` | DSI callback |
@@ -1882,7 +1882,7 @@ The pieces:
   `player.c` marks the stream ended and replies 0 bytes to any parked read (kept across unrelated `open()` calls until
   `PLAYER_PLAY`, reader start `0x5fd`, or a new session), and devctl `0x5fc` ends reads on the caller's own OCB so
   io-media's `nv_demux_stop`/close always unblocks a parked reader immediately.
-- MED selects the source: a short MED during a session (`AndroidAutoLink.media`) also asks the media application
+- MED selects the source: a short MED during a session (`PhoneLink.media`) also asks the media application
   for source 12 (`SourceController.mediaKey`): `source: MED pressed:
   source <n> -> 12`, the tuner keeps the audio until the source is ready to play as above, then media takes it,
   MED is lit while Android Auto is in front, and MME's play makes `aad` give the phone the focus and
@@ -1986,7 +1986,7 @@ The pieces:
   (`bulk`, `run_session`, the pumps, the forward thread, kill and reap of its shells), `aad` (session loop and
   end, `recv_cb`, the player and video feed resource managers, command thread, audio output
   and microphone threads, DSP meter, ch5, HMI link, focus, mixer route), io-media (player poller, status
-  thread, flush, player filter), the HMI (`AndroidAutoLink` threads, `SESSION 0`, cluster lines and screens,
+  thread, flush, player filter), the HMI (`PhoneLink` threads, `SESSION 0`, cluster lines and screens,
   `navEnd`, `ClusterService.setExternalGuidance`, `showScreen` hook, `leaveSource`, the audio handover). `aad` runs its
   session thread (receive, TLS, demux), audio output and mic threads at 16 (`AUDIO_PRIO`), and libusbdi's callback
   thread too (`evtprio`); the rest stays at its start priority. Its resource manager threads work at their client's
@@ -2239,7 +2239,7 @@ it the way it picks those: `CombiSMM` state 9 (the media list) chooses its child
 screen 190097 (`CombiSMM.initStreamList`), and the stock mediator that re-enters state 9 when the content type
 changes (`ChangeMediator`, event 20043) also watches the source model, so a source change while the list is up
 picks again. `FwHMI.showScreen` is the stock code again. The page decides what it lists when it connects
-(`AndroidAutoLink.clusterList`: `cluster list: media browser` or `cluster list: skip list` in `/tmp/aa-hmi.log`).
+(`PhoneLink.clusterList`: `cluster list: media browser` or `cluster list: skip list` in `/tmp/aa-hmi.log`).
 The `AAB` and `NAV` lines from `aad`, the page's keys and its painting all run on the HMI's event thread.
 `tools/sm-host.sh` also runs the cluster state machine on the laptop
 (`CombiTest`: 200000 random events and source changes; the page is 190097 exactly while the source is 11 or 12).
@@ -2418,7 +2418,7 @@ others have no Android Auto sensor in aasdk.
 
 Service discovery names the car `Audi` with the model from the unit's coding, in `headunit_info` (17) and as
 `Audi <model>` in `display_name` (14). Fields 2-5 and 7-10 repeat it for older phones; Google's current definition
-marks them deprecated. `session_configuration` (13) replaces the old `hide_clock` (12). `AndroidAutoLink` decodes
+marks them deprecated. `session_configuration` (13) replaces the old `hide_clock` (12). `PhoneLink` decodes
 `SysConst` 30 (platform: 0 D3, 1 C6, 2 Q7, 3 B8, 4 Q5, 5 D4, 6 C7, 7 AB2 which is the A3 8P, 8 AU250, AU210
 in the engineering menu, which is the A1 8X, 9 TT), 27 (body: 0 saloon, 1 Avant, 2 Cabriolet, 3 Coupé, 4
 Sportback, 5 allroad, 6 SUV) and 49 (line: 0 S line, 1 S, 2 RS, 3 standard) into `A1`, `A1 Sportback`, `A3`,
@@ -2438,7 +2438,7 @@ In the car logs up to 2026-12-28 the HMI connected 0.05 to 0.6 s after `aad star
 
 ### Sensors
 
-`AndroidAutoLink` forwards car data to `aad` on the control socket; `aad` keeps the last values and hands them to each
+`PhoneLink` forwards car data to `aad` on the control socket; `aad` keeps the last values and hands them to each
 new session. Service discovery advertises driving status and night always, and location, speed, lights, low fuel and gear once
 `aad` has a source for them (the GPS device or channel 5 opened, or a line received).
 
@@ -2547,7 +2547,7 @@ one again. Car 1126, standing still: `NAVSTATUS 2`, `NAVSTATUS 1` and no `NAVTUR
 `13,192 Linnu tee`), so the cluster stayed on the audio page and MODE cycled past navigation.
 Media status (0x8001 state, 0x8003 song, artist, album, duration) is only logged.
 
-`AndroidAutoLink` feeds `navi/app/guidance/ClusterService`, the class the stock navigation fills the cluster through
+`PhoneLink` feeds `navi/app/guidance/ClusterService`, the class the stock navigation fills the cluster through
 (`DSIDataDisplay` frame 3 via `CombiDriver`): `updateTurnToStreet`, `updateCurrentStreet`, `updateRGIString`,
 `updateTravelParameters` (ETA = `SysApp.getCurrentTime()` + seconds, as `NavInfoListener.refreshETA`) and
 `updateDistanceToNextManeuver` (split out of `refreshDistanceToNextManeuver`). `setExternalGuidance` lets status 1 or 3
