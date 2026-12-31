@@ -261,6 +261,11 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Pass an expression (`chroma_blocks >> 4`) instead of updating the variable first; see how matched functions call the same helper.
 - To find the cause of a swap, score only the bad region and try every single edit, also ones that change the meaning.
 - The order of `case` blocks has no effect; `||` and `|` give different operand order; clamps are nested `?:`.
+- `restrict` on `col_info` (and on `parse_mb_data`, `cur_mb_info` where they are written through) decided all four P and B macroblock parsers of Main.
+- A callee in the same C file, also in another section, tells the compiler which registers survive: 0x8097f278 leaves out the copy of `decoder` to `a4`
+  only with 0x809d2860 in its file, and too large to be inlined.
+- `const int` for `unsigned` as an index swaps base and index in byte table loads (`*+base[idx]` for `*+idx[base]`).
+- In the CAVLC parsers `position = bits->position` is loaded again only before the first `READ_LOCAL_SE()` of a block.
 - Search several structural choices together: 0x808fa258 went from 109 differing words to 0 that way, where single changes had failed.
   Continue from the best source, not from random ones, and score a long function one window at a time.
 - Compare the call targets with the image before a search: the masked score hides a wrong callee.
@@ -353,10 +358,11 @@ Words that differ of the function's length, best draft:
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count; 2,500 more forms |
 | 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`) | draft in `dsp-opus-stuck-2`: 4 of 199, the order of four `lddw` in the epilogue (8 with the right epilogue); 8,700 more forms of split declarations and restore orders |
-| `h264mp_parse_bmb_non_direct_cabac`, 0x8097bee0 (`ih264d_parse_pmb_cabac`), `h264mp_cabac_run` | drafts in `dsp-neon-main-mb`: 153 of 377 (0x30-0x1e0 open, the image loads `sub_mb` again), 152 of 344, 194 of 417 |
-| `h264mp_parse_bmb_non_direct_cavlc`, 0x809998c0 (`ih264d_parse_pmb_cavlc`) | drafts in `dsp-neon-main-mb`: 301 of 432, 235 of 458, both with the image's frame |
-| 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`), 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | drafts in `dsp-neon-main-mb`: 223 of 550 with `unsigned cbp_t`, 413 of 420 |
-| 0x809d2860 (`ih264d_get_mbaff_neighbours`), 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | drafts in `dsp-neon-main-mb`: 103 of 125, 187 of 215 |
+| 0x8097bee0 (`ih264d_parse_pmb_cabac`) | draft in `dsp-neon-main-mb-2`: 31 of 344, 5 of 7 regions match: 0x20c-0x2b8 (`a3`/`a4` between `mb_num` and `mb_parth`), 0x3f4-0x464 (a store passes a load because of `restrict` on `cur_mb_info`); all `restrict` subsets and 120 store orders tried |
+| `h264mp_cabac_run` | drafts in `dsp-neon-main-mb-2` (241 of 418) and `dsp-neon-main-mb` (194 of 417): the branchless `end_of_row` lets the compiler sink `cur_mb_addr++` into the loop end and predicate the other two increments, the image keeps all three unconditional |
+| 0x809998c0 (`ih264d_parse_pmb_cavlc`) | draft in `dsp-neon-main-mb-2`: 171 of 458, the first 96 words match; the image loads `*top_left_sub_mb_indx++` next to the first `READ_LOCAL_SE()` call and spills it |
+| 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`), 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | drafts in `dsp-neon-main-mb-2`: 223 of 550 with `unsigned cbp_t` (`unsigned char` matches 0x1c8-0x238 but is a word longer at 0x240), 210 of 420 with 0x809d2860 in the same file (ours moves `top_mb_ptr` by one, spill slots rotated) |
+| 0x809d2860 (`ih264d_get_mbaff_neighbours`), 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | 112 of 125 (`dsp-neon-main-mb-2`, `mvk 76` three times in the image, two in ours), 187 of 215 (`dsp-neon-main-mb`, separate addresses for `ref_top0` and `ref_top1`) |
 | 0x809caf80, `h264mp_intra_run`, `h264mp_inter_run`, `h264mp_luma_run`, `h264mp_chroma_run` (DMA around the kernels, 11,900 bytes), 0x809cd870 (`ih264d_compute_bs_mbaff`) | compiled C, not drafted |
 | 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | `h264mp_cabac_init_contexts` | draft in `dsp-opus-setup`: 27 of 135, registers and one epilogue pair; 7,800 forms, prototypes, `restrict`, names, line numbers |
