@@ -1149,7 +1149,7 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
   INTRQ or interrupt-rate anomaly, and the first partition did not finish within the 1200 s timeout. Given a fifth argument, an ISO image, a second boot copies its `tts` and
   `recog` trees to `/mnt/sss` (remounted read-write once hddmgr has mounted it, `/mnt/sss/.boot`); `emu/run.sh`
   passes `speech.iso` from `tools/stock_fw.sh <fw> speech`, which takes the update's own `sss/tts <lang>/0/default` and
-  `recog <lang>/0/default` (metainfo destinations `/mnt/sss/tts/<lang>`, `/mnt/sss/recog/<lang>`): for EU TTS for de_DE,
+  `recog <lang>/0/default` (metainfo destinations `/mnt/sss/tts/<lang>`, `/mnt/sss/recog/<lang>`): EU has TTS for de_DE,
   en_GB, en_SA, es_ES, fr_FR, it_IT, nl_NL, pt_PT and ru_RU, recognition for all but ru_RU, no en_US.
   SSSProcess (`default.cfg`) reads them from there; the car's slog shows `/mnt/sss/tts available` right after
   the mount. Without them SSSProcess reports no language and the HMI's SDSManager stays in state 0, which the
