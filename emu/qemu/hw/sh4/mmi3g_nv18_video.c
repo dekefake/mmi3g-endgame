@@ -140,9 +140,14 @@ static void dsp_stamp(uint8_t *p, uint32_t pts, uint32_t serial,
     }
 }
 
+static bool dsp_input(NV18Video *v)
+{
+    return reg(v, PCRTC_GPIO_EXT) & GPIO_VCAP_DSP;
+}
+
 static void video_fill(NV18Video *v, unsigned i)
 {
-    bool dsp = reg(v, PCRTC_GPIO_EXT) & GPIO_VCAP_DSP;
+    bool dsp = dsp_input(v);
     const char *cam = dsp ? NULL : adv7180_camera(v->decoder);
     const MMI3GPicture *pic = dsp ? mmi3g_dm642_picture() : NULL;
     uint32_t line = MIN(reg(v, PME_LINE_BYTES), LINE_MAX);
@@ -228,7 +233,8 @@ static void video_field(void *opaque)
         return;
     }
     timer_mod(v->timer, v->due);
-    if (!((me ^ su) & ME_OWNER(i))) {
+    if (!((me ^ su) & ME_OWNER(i)) ||
+        (dsp_input(v) && !mmi3g_dm642_video())) {
         return;
     }
     video_fill(v, i);
