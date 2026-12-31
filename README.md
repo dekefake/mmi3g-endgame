@@ -3,17 +3,18 @@
 Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 
 > [!WARNING]
-> Only tested on the 3G High head units [listed below](#tested-head-units), all on HNav_EU_K0257_6_D1. Don't install it
-> on any other unit or firmware for now. The 3G Basic and US 3G High builds have only run in the emulator.
+> Before you install this, the unit must already be on the latest firmware listed for it below.
 
 | Unit | Latest firmware | A4 B8 | A5 B8 | A6 C6 | A8 D3 | Q5 8R | Q7 4L |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **3G Basic** | BNav_EU_K0260_1_D1 | ⏳ | ⏳ | ⏳ | ❌ | ⏳ | ⏳ |
+| ⚠️ **3G Basic** | BNav_EU_K0260_1_D1 | ⏳ | ⏳ | ⏳ | ❌ | ⏳ | ⏳ |
 | **3G High EU** | HNav_EU_K0257_6_D1 | ✅ | ✅ | ✅ | ⏳ | ✅ | ⏳ |
-| **3G High US** | HNav_US_K0133_3_D1 | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| ⚠️ **3G High US** | HNav_US_K0133_3_D1 | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | **3G+** | HN+_EU_AU3G_K0942_3 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ✅ tested, ⏳ untested, ❌ not supported.
+
+⚠️ Not tested on a real unit yet, only in the emulator.
 
 ### Tested head units
 
