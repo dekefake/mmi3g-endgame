@@ -1460,6 +1460,7 @@
 808f0518 h264mp_skip_bits
 808f0580 h264mp_cabac_init_engine
 808f05e0 h264mp_copy_rows
+808f06d0 fn_808f06d0
 808f1100 h264mp_release_current_buffer
 808f12b0 fn_808f12b0
 808f1668 fn_808f1668
