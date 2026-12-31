@@ -1,0 +1,25 @@
+add after import de.audi.tghu.development.renderer.ScreenRenderer
++import de.audi.tghu.development.EngineeringException;
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+edit SlideShowScreen/initialize()
+-    public void initialize() throws Exception {
++    public void initialize() throws DSINonFatalException, DSIFatalException {
+edit SlideShowScreen/keyPressed(KeyEvent)
+-        LogMan.log(9, "KeyEvent in SlideShowScreen: " + keyEvent.getKeyCode());
++        LogMan.log("KeyEvent in SlideShowScreen: " + keyEvent.getKeyCode());
+@@
+-                LogMan.log(9, "showPreviousImage()");
++                LogMan.log("showPreviousImage()");
+@@
+-                LogMan.log(9, "showNextImage()");
++                LogMan.log("showNextImage()");
+edit SlideShowScreen/keyTurned(WheelButtonEvent)
+-        LogMan.log(9, "KeyTurned in SlideShowScreen: " + wheelButtonEvent.getClickCount() + " times " + string);
++        LogMan.log("KeyTurned in SlideShowScreen: " + wheelButtonEvent.getClickCount() + " times " + string);
+edit SlideShowScreen/SlideShowScreenModel/enter()
+-        public void enter() throws Exception {
++        public void enter() throws EngineeringException, DSINonFatalException, DSIFatalException {
+edit SlideShowScreen/SlideShowScreenModel/leave()
+-        public void leave() throws Exception {
++        public void leave() throws DSINonFatalException, DSIFatalException {

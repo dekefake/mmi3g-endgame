@@ -14,6 +14,7 @@ DISK = 40 * GIB
 PRIMARY = [(79, 2 * GIB), (77, 16 * GIB), (187, 2 * GIB)]
 LOGICAL = [(78, 16 * GIB), (187, 1 * GIB), (187, 1 * GIB)]
 DEVICES = ["hd0t79", "hd0t77", "hd0t187", "hd0t78", "hd0t187.1", "hd0t187.2"]
+IFS_ROOT = 0x780000
 
 
 def entry(ptype, start, count):
@@ -70,6 +71,13 @@ def bdaddr(flash):
         return f.read(6).hex()
 
 
+def boot(ifs, flash):
+    with open(ifs, "rb") as f, open(flash, "rb") as g:
+        g.seek(IFS_ROOT)
+        data = f.read()
+        return [] if g.read(len(data)) == data else ["-kernel", ifs]
+
+
 def first_boot(cmd, flash, disk):
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     out = [b""]
@@ -77,7 +85,7 @@ def first_boot(cmd, flash, disk):
         wait(proc, out, b"# ", 300)
         script = ["waitfor /mnt/efs-persist 60", "mount -u /mnt/efs-persist"]
         if disk:
-            script += ["waitfor /dev/hd0t187.2 60"] + [f"mkqnx6fs -q /dev/{d}" for d in DEVICES]
+            script += [f"waitfor /dev/{DEVICES[-1]} 60"] + [f"mkqnx6fs -q /dev/{d}" for d in DEVICES]
         script += ["/usr/bin/adb_prep.sh", "waitfor /mnt/efs-persist/oadb_simuCS.dbf 300", "sleep 5",
                    "slay -f PSSBSSProcess", f"echo {bdaddr(flash)} > /mnt/efs-persist/bdaddr.txt", "sleep 5",
                    "mount -ur /mnt/efs-persist"]
@@ -91,7 +99,8 @@ def first_boot(cmd, flash, disk):
 
 
 def format_partitions(qemu, ifs, flash, path):
-    first_boot([qemu, "-M", "mmi3g", "-kernel", ifs,
+    first_boot([qemu, "-M", "mmi3g", *boot(ifs, flash),
+                "-global", "mmi3g-fpga.region=" + os.environ.get("FW_REGION", "0"),
                 "-drive", f"if=pflash,format=raw,file={flash}",
                 "-drive", f"if=ide,bus=1,unit=1,format=raw,file={path}",
                 "-display", "none", "-monitor", "none", "-serial", "null", "-serial", "stdio",
@@ -107,7 +116,8 @@ def basic(qemu, flash):
 
 
 def copy_speech(qemu, ifs, flash, path, speech):
-    cmd = [qemu, "-M", "mmi3g", "-kernel", ifs,
+    cmd = [qemu, "-M", "mmi3g", *boot(ifs, flash),
+           "-global", "mmi3g-fpga.region=" + os.environ.get("FW_REGION", "0"),
            "-drive", f"if=pflash,format=raw,file={flash}",
            "-drive", f"if=ide,bus=0,unit=0,media=cdrom,file={speech}",
            "-drive", f"if=ide,bus=1,unit=1,format=raw,file={path}",
@@ -131,6 +141,11 @@ def main():
     if sys.argv[1] == "--basic":
         basic(*sys.argv[2:4])
         return
+    if sys.argv[1] == "--extra":
+        for i in range(int(sys.argv[2])):
+            LOGICAL.append((187, 1 * GIB))
+            DEVICES.append("hd0t187.%d" % (3 + i))
+        del sys.argv[1:3]
     qemu, ifs, flash, path = sys.argv[1:5]
     partition(path + ".tmp")
     format_partitions(qemu, ifs, flash, path + ".tmp")

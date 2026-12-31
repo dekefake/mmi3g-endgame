@@ -37,7 +37,7 @@ public class RollingFileAppender extends FileAppender
     public void activateOptions(final Properties properties) {
         super.activateOptions(properties);
         this.setMaxFileSize(properties.getProperty("maxFileSize"));
-        this.setMaxBackupIndex(AppenderSkeleton.toInt(properties.getProperty("maxBackupIndex"), 1));
+        this.setMaxBackupIndex(toInt(properties.getProperty("maxBackupIndex"), 1));
     }
     
     public int getMaxBackupIndex() {
@@ -51,40 +51,40 @@ public class RollingFileAppender extends FileAppender
     public void rollOver() {
         File target;
         File file;
-        TraceServerLog.debug("rolling over count=" + ((CountingQuietWriter)super.qw).getCount());
+        TraceServerLog.debug("rolling over count=" + ((CountingQuietWriter)this.qw).getCount());
         TraceServerLog.debug("maxBackupIndex=" + this.maxBackupIndex);
         if (this.maxBackupIndex > 0) {
-            file = new File(super.fileName + '.' + this.maxBackupIndex);
+            file = new File(this.fileName + '.' + this.maxBackupIndex);
             if (file.exists()) {
                 file.delete();
             }
             for (int i = this.maxBackupIndex - 1; i >= 1; --i) {
-                file = new File(super.fileName + "." + i);
+                file = new File(this.fileName + "." + i);
                 if (file.exists()) {
-                    target = new File(super.fileName + '.' + (i + 1));
+                    target = new File(this.fileName + '.' + (i + 1));
                     TraceServerLog.debug("Renaming file " + file + " to " + target);
                     file.renameTo(target);
                 }
             }
-            target = new File(super.fileName + "." + 1);
+            target = new File(this.fileName + "." + 1);
             this.closeFile();
-            file = new File(super.fileName);
+            file = new File(this.fileName);
             TraceServerLog.debug("Renaming file " + file + " to " + target);
             file.renameTo(target);
         }
         try {
-            this.setFile(super.fileName, false, super.bufferedIO, super.bufferSize);
+            this.setFile(this.fileName, false, this.bufferedIO, this.bufferSize);
         }
         catch (final IOException ex) {
-            TraceServerLog.error("setFile(" + super.fileName + ", false) call failed.", ex);
+            TraceServerLog.error("setFile(" + this.fileName + ", false) call failed.", ex);
         }
     }
     
     public synchronized void setFile(final String pathname, final boolean b, final boolean b2, final int n) throws IOException {
-        super.setFile(pathname, b, super.bufferedIO, super.bufferSize);
+        super.setFile(pathname, b, this.bufferedIO, this.bufferSize);
         if (b) {
             final File f = new File(pathname);
-            ((CountingQuietWriter)super.qw).setCount(f.length());
+            ((CountingQuietWriter)this.qw).setCount(f.length());
         }
     }
     
@@ -101,12 +101,12 @@ public class RollingFileAppender extends FileAppender
     }
     
     protected void setQWForFiles(final Writer writer) {
-        super.qw = new CountingQuietWriter(writer, super.errorHandler);
+        this.qw = new CountingQuietWriter(writer, this.errorHandler);
     }
     
     protected void subAppend(final ITraceEvent traceEvent) {
         super.subAppend(traceEvent);
-        if (super.fileName != null && ((CountingQuietWriter)super.qw).getCount() >= this.maxFileSize) {
+        if (this.fileName != null && ((CountingQuietWriter)this.qw).getCount() >= this.maxFileSize) {
             this.rollOver();
         }
     }
@@ -152,21 +152,21 @@ public class RollingFileAppender extends FileAppender
         
         public void write(final char[] array, final int n, final int n2) {
             try {
-                super.out.write(array, n, n2);
+                this.out.write(array, n, n2);
                 this.count += n2;
             }
             catch (final IOException ex) {
-                super.errorHandler.error("Write failure.", ex, 1);
+                this.errorHandler.error("Write failure.", ex, 1);
             }
         }
         
         public void write(final String str) {
             try {
-                super.out.write(str);
+                this.out.write(str);
                 this.count += str.length();
             }
             catch (final IOException ex) {
-                super.errorHandler.error("Write failure.", ex, 1);
+                this.errorHandler.error("Write failure.", ex, 1);
             }
         }
         

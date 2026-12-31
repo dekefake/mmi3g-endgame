@@ -1,0 +1,72 @@
+drop import org.dsi.ifc.amfmtuner.HDPSDInfo =5496150b
+drop import org.dsi.ifc.amfmtuner.AdditionalStationInfo =052e2f08
+drop import com.harmanbecker.dsi.amfmtuner.AdditionalStationInfoImpl =494a0ae3
+drop import com.harmanbecker.dsi.amfmtuner.HDPSDInfoImpl =0d3edc4a
+drop DSIAMFMTunerListenerImpl/updateAdditionalStationInfo(DSIStream) =7ffc1409
+drop DSIAMFMTunerListenerImpl/updateHDMode(DSIStream) =9b09e96f
+drop DSIAMFMTunerListenerImpl/updateHDPSDInfo(DSIStream) =680aa5cb
+edit DSIAMFMTunerListenerImpl/updateStationListMW(DSIStream)
+-        int[] elementIntArray_;
+-        int[] elementIntArray = elementIntArray_ = dsiStream.getElementIntArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiamfmTunerListener.updateStationListMW(elementIntArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateStationListMW' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiamfmTunerListener.updateStationListMW(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateStationListMW' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIAMFMTunerListenerImpl/updateStationListLW(DSIStream)
+-        int[] elementIntArray_;
+-        int[] elementIntArray = elementIntArray_ = dsiStream.getElementIntArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiamfmTunerListener.updateStationListLW(elementIntArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateStationListLW' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiamfmTunerListener.updateStationListLW(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateStationListLW' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIAMFMTunerListenerImpl/processNotification(DSIStream)
+-                case 11: {
+-                    this.updateAdditionalStationInfo(dsiStream);
+-                    break;
+-                }
+-                case 12: {
+-                    this.updateHDMode(dsiStream);
+-                    break;
+-                }
+-                case 13: {
+-                    this.updateHDPSDInfo(dsiStream);
+-                    break;
+-                }

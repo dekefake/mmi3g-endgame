@@ -1,0 +1,41 @@
+drop ComfortProcessor/isB8Q5 =e71f7f5f
+edit ComfortProcessor/ComfortProcessor(CarMenus)
+-        if (carMenus.carCodingOptionVehicleModelLine == 4 || carMenus.carCodingOptionVehicleModelLine == 3) {
+-            carMenus.logChannel.log(1000000, "ComfortProcessor: isB8Q5 = TRUE");
+-            this.isB8Q5 = true;
+-        } else {
+-            carMenus.logChannel.log(1000000, "ComfortProcessor: isB8Q5 = FALSE");
+-        }
+@@
+-        carMenus.modelBank.carSystemLockRearLockChoice.setChoiceListener(this);
+@@
+-        if (this.isB8Q5) {
+-            carMenus.modelBank.carSystemLockHatchAvailableChoice.setValue(0);
+-            carMenus.modelBank.carSystemLockRearLockAvailableChoice.setValue(1);
+-        } else {
+@@
+-            carMenus.modelBank.carSystemLockRearLockAvailableChoice.setValue(0);
+-        }
+edit ComfortProcessor/itemSelected(int, int, int)
+-                    }
+-                    break;
+-                }
+-                case 60255: {
+-                    this.carMenus.lcDSIComfort.log(1000000, 393535, n2 == 0 ? false : true);
+-                    this.carMenus.dsiCarComfort.setDoorLockingHeckLock(n2 == 0 ? false : true);
+-                    if (SIMULATION) {
+-                        this.carMenus.modelBank.carSystemLockRearLockChoice.setValue(n2);
+edit ComfortProcessor/updateDoorLockingMenuEntryStates()
+-        if (this.isB8Q5) {
+-            this.setCapabilityState(this.carMenus.modelBank.carSystemLockRearLockAvailableChoice, this.lastDoorLockingCapabilities.getHeckLock());
+-        } else {
+@@
+             this.setCapabilityState(this.carMenus.modelBank.carSystemLockHatchAvailableChoice, this.lastDoorLockingCapabilities.getHeckLock());
+-        }
+edit ComfortProcessor/updateDoorLockingHeckLock(boolean, int)
+-        if (this.isB8Q5) {
+-            this.carMenus.modelBank.carSystemLockRearLockChoice.setValue(bl ? 1 : 0);
+-        } else {
+@@
+         }
+-    }

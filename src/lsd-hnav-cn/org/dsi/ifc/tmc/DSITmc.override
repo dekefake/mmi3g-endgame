@@ -1,0 +1,7 @@
+drop DSITmc/TMC_DEACTIVATED =af397d4d
+replace DSITmc/VERSION_MINOR =77ad0200
++    public static final int VERSION_MINOR = 1;
+replace DSITmc/GENERATOR_MINOR =e10cfaa3
++    public static final int GENERATOR_MINOR = 137;
+replace DSITmc/GENERATOR_PATCH =a579db41
++    public static final int GENERATOR_PATCH = 11;

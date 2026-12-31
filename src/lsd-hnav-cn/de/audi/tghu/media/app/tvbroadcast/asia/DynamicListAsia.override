@@ -1,0 +1,76 @@
+add after import org.dsi.ifc.tvtuner.ServiceInfo
++import de.audi.atip.hmi.combi.CombiUtils;
++import de.audi.atip.hmi.model.TextListCell;
++import de.audi.tghu.media.app.ATIPServices;
++import de.audi.tghu.media.app.tvbroadcast.asia.TVAsia;
+drop DynamicListAsia/activeServiceID =05d730b5
+drop DynamicListAsia/fill(ServiceInfo[]) =60b28991
+add after DynamicListAsia/DynamicListAsia(TVContent)
++    protected void fillWorker(ServiceInfo[] serviceInfoArray) {
++        super.fillWorker(serviceInfoArray);
++        this.updateTVTypeColumn();
++        this.replaceNonDisplayableStations();
++        this.tv.combi.updateLabels();
++    }
+replace DynamicListAsia/updateSelectedService(ProgramInfo) =8d3f4f35
++    protected boolean updateSelectedService(ProgramInfo programInfo) {
++        this.tv.logger.main.log(10000000, "DynamicListAsia.updateSelectedService()");
++        this.casInfo = programInfo.casInfo;
++        boolean bl = super.updateSelectedService(programInfo.serviceInfo);
++        if (bl) {
++            this.replaceNonDisplayableStations();
++        }
++        this.updateTVTypeColumn();
++        return bl;
++    }
+add after DynamicListAsia/updateSelectedService(ProgramInfo)
++    protected void languageChanged() {
++        this.tv.logger.main.log(10000000, "DynamicListAsia.languageChanged()");
++        this.replaceNonDisplayableStations();
++        this.flushModelGroup("DynamicListAsia.languageChanged()");
++    }
+replace DynamicListAsia/updateTVTypeColumn() =7baed80f
++    private void updateTVTypeColumn() {
++        int n2 = this.list.getSelected();
++        if (n2 == -1) {
++            this.tv.logger.main.log(1000000, "DynamicListAsia.updateTVTypeColumn() --> No selected entry found!");
++            return;
++        }
++        this.tv.logger.main.log(10000000, "DynamicListAsia.updateTVTypeColumn() --> selected entry:%1", (long)n2);
++        for (int i = 0, n3 = this.list.getLength(); i < n3; ++i) {
++            ServiceInfo serviceInfo = this.getService(i);
++            int n4 = TVUtil.convertToHMIType(serviceInfo.tvtype);
++            IntegerListCell integerListCell = new IntegerListCell(n4);
++            this.list.setCell(i, 1, integerListCell);
++            this.list.setCell(i, 3, integerListCell);
++            this.list.setCell(i, 2, DynamicList.CELL_LLD_NO_ICONS);
++        }
++        int n = this.getCASTVType();
++        if (n == 4) {
++            n = this.getReceptionTVType();
++        }
++        if (n != 4) {
++            this.tv.logger.main.log(10000000, "DynamicListAsia.updateTVTypeColumn() --> selected entry:%1, hmiTvType:%2", (long)n2, (long)n);
++            IntegerListCell integerListCell = new IntegerListCell(n);
++            this.list.setCell(n2, 1, integerListCell);
++            this.list.setCell(n2, 3, integerListCell);
++            this.list.setCell(n2, 2, DynamicList.CELL_LLD_ICONS);
++        }
++        this.flushModelGroup("DynamicListAsia.updateTVTypeColumn()");
++    }
+add after DynamicListAsia/getReceptionTVType()
++    private void replaceNonDisplayableStations() {
++        int i = 0;
++        int n = this.list.getLength();
++        while (i < n) {
++            String string = ((TextListCell)this.list.getCell(i, 0)).getText();
++            if (!CombiUtils.isDisplayable(string)) {
++                string = ATIPServices.getHMIService().getText(7028);
++            }
++            if (TVAsia.REGION_CHINA) {
++                string = new StringBuffer(40).append(i + 1).append('-').append(string).toString();
++            }
++            this.list.setCell(i, 4, new TextListCell(string));
++            ++i;
++        }
++    }

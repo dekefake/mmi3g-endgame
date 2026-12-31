@@ -1,0 +1,4 @@
+edit MemoryList/updateSelectedService(ServiceInfo)
+-            super.updateSelectedService(serviceInfo);
++            int n = this.getIndex(serviceInfo);
++            this.list.setSelected(n);

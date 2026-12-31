@@ -104,11 +104,18 @@ int io_close_ocb(resmgr_context_t *ctp, void *reserved, buffer_ocb_t *ocb)
     attr = &ocb->attr->attr;
     iofunc_attr_lock(attr);
     ret = iofunc_ocb_detach(ctp, (iofunc_ocb_t *)ocb);
+#ifdef OLD_MULTICORED
+    if (attr->mount != NULL && attr->mount->funcs != NULL && attr->mount->funcs->nfuncs >= 2 &&
+        attr->mount->funcs->ocb_free != NULL) {
+#else
     if (attr->mount != NULL && attr->mount->funcs != NULL && attr->mount->funcs->nfuncs >= 2) {
         if (attr->mount->funcs->ocb_free != NULL)
+#endif
             attr->mount->funcs->ocb_free((iofunc_ocb_t *)ocb);
+#ifndef OLD_MULTICORED
         else
             iofunc_ocb_free((iofunc_ocb_t *)ocb);
+#endif
     } else {
         iofunc_ocb_free((iofunc_ocb_t *)ocb);
     }

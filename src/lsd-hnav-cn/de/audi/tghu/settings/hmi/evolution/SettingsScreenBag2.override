@@ -1,0 +1,9 @@
+edit SettingsScreenBag2/bluetoothBondingDevices(SettingsScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117146);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117145);
+edit SettingsScreenBag2/bluetoothBondingCodeDisp(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117147);
++        multilineLabelWidget.setTextId(117146);
+edit SettingsScreenBag2/bluetoothBondingCodeError(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117148);
++        multilineLabelWidget.setTextId(117147);

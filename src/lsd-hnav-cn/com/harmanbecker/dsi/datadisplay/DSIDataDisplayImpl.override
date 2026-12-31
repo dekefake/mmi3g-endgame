@@ -1,0 +1,9 @@
+edit DSIDataDisplayImpl/setManeuver(short[])
+-        dSIStream.addElement(sArray);
++        dSIStream.addElement(sArray.length);
++        for (int i = 0; i < sArray.length; ++i) {
++            dSIStream.addElement(sArray[i]);
++        }
+edit DSIDataDisplayImpl/getServiceAdapterVersion()
+-        return "5.0G1.138.3";
++        return "5.0G1.137.11";

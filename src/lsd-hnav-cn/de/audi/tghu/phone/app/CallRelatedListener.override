@@ -1,0 +1,4 @@
+edit CallRelatedListener/dialMailboxNumber(SpellerModelApp)
+-        this.hmi.log((int)10000000, (String)"dialMailboxNumber: dialMailboxNumber=%1, aborting SDS session!", (Object)string);
+-        PhoneSDSProxy.getInstance().getSDSHandler().silentAbort();
++        this.hmi.log(10000000, 197391, (Object)string);

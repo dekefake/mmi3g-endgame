@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 __asm__(".set vt_DspMon, _ZTV6DspMon + 8");
 struct dbg {
     char pad[0x38];
@@ -245,7 +247,7 @@ void nv_encoder_on_buffer(struct nv_encoder *e, struct buffer *b)
         if (n > 0)
             off += n;
         else if (n == 0 || (n == -1 && *__get_errno_ptr() != 11)) {
-            nv_lock(e->tr->mutex, "&iom_graph->event_mutex", src_file, 883);
+            nv_lock(e->tr->mutex, "&iom_graph->event_mutex", src_file, LINE(883));
             e->tr->a.flags |= 0x2000;
             iom_emit_event(e->tr->owner, 8, 0, 0);
             nv_unlock(e->tr->mutex, "&iom_graph->event_mutex");
@@ -266,7 +268,7 @@ void nv_encoder_stop(struct nv_encoder *e)
         unlink(e->tr->a.path);
         e->tr->a.flags &= ~0x800;
     } else {
-        nv_lock(e->tr->file_mutex, "&iom_graph->gr_mutex", src_file, 904);
+        nv_lock(e->tr->file_mutex, "&iom_graph->gr_mutex", src_file, LINE(904));
         e->tr->a.flags |= 0x8000;
         nv_unlock(e->tr->file_mutex, "&iom_graph->gr_mutex");
     }

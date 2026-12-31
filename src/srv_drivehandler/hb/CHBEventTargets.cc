@@ -15,7 +15,7 @@ struct CHBEventTarget {
 extern template void CHBList<CHBEventTarget>::insert(int index, int n, const CHBEventTarget *values);
 template <> void CHBList<CHBEventTarget>::remove(int first, int last)
 {
-    if (!hbListCheckRemove(this, first, last, 779))
+    if (!hbListCheckRemove(this, first, last, HBLIST_LINE(779, 757)))
         return;
     int i = last + 1;
     int j = first;

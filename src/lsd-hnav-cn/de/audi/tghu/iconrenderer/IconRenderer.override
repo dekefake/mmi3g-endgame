@@ -1,0 +1,9 @@
+drop IconRenderer/fileForPOIIcon(String) =9f92aea2
+drop IconRenderer/fileForRoadClassIcon(String) =04aa6d64
+drop IconRenderer/fileForRoadIcon(String, TextRenderingInfo) =016f5211
+drop IconRenderer/fileForTMCEventIcon(String) =a78e6c9b
+drop IconRenderer/fileForTargetIcon(String) =0f5d05dd
+drop IconRenderer/fileForTrafficRegulationIcon(String) =4a909ba4
+drop IconRenderer/resourceIdForRoadClassIcon(int) =7befa69f
+drop IconRenderer/resourceIdForTargetIcon(int) =5a1147cb
+drop IconRenderer/resourceIdForTrafficRegulationIcon(int) =57ead4de

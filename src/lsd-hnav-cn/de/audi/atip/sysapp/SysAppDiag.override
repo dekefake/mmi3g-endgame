@@ -1,0 +1,2 @@
+edit SysAppDiag/processCommand(String, Object)
+-                    boolean bl4 = false;

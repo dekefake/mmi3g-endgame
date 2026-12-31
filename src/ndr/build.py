@@ -29,11 +29,12 @@ def build(b):
                                              sizes="sdk15.sizes")
 
     b.header("crcTable.inc", "$python -I src/ndr/crcTable_gen.py > $out", needs=["src/ndr/crcTable_gen.py"])
+    extra = "-ffunction-sections" + (" -DNDR_2009" if b.fw == "hnav-cn" else "")
     paths = {b.stem(path): path for path in b.sources()}
     objects = []
     for name in UNITS:
         path = paths[name]
-        asm = b.harman(path, "cs/%s.s" % name, extra="-ffunction-sections", default=FLAGS, gcc="sjlj")
+        asm = b.harman(path, "cs/%s.s" % name, extra=extra, default=FLAGS, gcc="sjlj")
         named = b.changed(name + ".s", "$python -I tools/symnames.py 0x0808ad0c %s $in $out" % path, asm,
                           needs=paths.values())
         objects.append(b.assemble(named, name + ".o", "--isa=sh4"))

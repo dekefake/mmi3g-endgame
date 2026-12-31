@@ -1,0 +1,96 @@
+edit BluetoothSetupListener/keyTyped(int)
+-            case 110048: {
++            case 110048:
+@@
+-            }
+-            case 110071: {
++            case 110071:
+@@
+-            }
+-            case 110019: {
++            case 110019:
+@@
+-            }
+-            case 110144: {
++            case 110144:
+@@
+-            }
+-            case 110058: {
++            case 110058:
+@@
+-            }
+-            case 110059: {
++            case 110059:
+@@
+-            }
+-            case 110040: {
++            case 110040:
+@@
+-            }
+-            case 110012: {
++            case 110012:
+@@
+-            }
+-            case 110009: {
++            case 110009:
+@@
+-            }
+-            case 110022: {
++            case 110022:
+@@
+-            }
+-            case 110023: {
++            case 110023:
+@@
+-            }
+-            case 110021: {
++            case 110021:
+@@
+-            }
+-            case 110066: {
++            case 110066:
+@@
+-            }
+-            case 110067: {
++            case 110067:
+@@
+-            }
+-            case 110008: {
++            case 110008:
+@@
+-            }
+-            case 110063: {
++            case 110063:
+@@
+-            }
+-            case 110054: {
++            case 110054:
+@@
+-            }
+-            case 110003: {
++            case 110003:
+@@
+-            }
+-            case 110065: {
++            case 110065:
+@@
+-            }
+-            case 110068: {
++            case 110068:
+@@
+-            }
+-            case 110055: {
++            case 110055:
+@@
+                 break;
+-            }
+             case 110056:
+@@
+                     DisconnectAudioSourceCommand.createDisconnectAudioSourceCmd(this.btApp, this.btApp.getCurrentDeviceAddress(), this.logger);
+-                    break;
++                } else {
++                    if (n2 == 2) {
++                        this.btApp.getOPPReconnectHandler().disconnectHFPProfileByHMI(this.btApp.getCurrentDeviceAddress());
+@@
+                 DisconnectCommand.createDisconnectCmd(this.btApp, this.btApp.getCurrentDeviceAddress(), n2, this.logger);
++                }

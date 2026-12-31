@@ -1,0 +1,139 @@
+drop ErrorManager/commands =decb23ce
+drop ErrorManager/replaceOldErrlogs =7ff4d95c
+drop ErrorManager/registerCommand(DumpInfoProvider) =e8e7c999
+drop ErrorManager/dumpProvider(DumpInfoProvider, String, ZipOutputStream, PrintStream) =e9dab538
+drop ErrorManager/dump(String, boolean) =0bf2962a
+drop ErrorManager/isErrorDump(String) =67a8f63d
+drop ErrorManager/class CmdInfoProvider =b082b1c4
+add after ErrorManager/discardWhenLimitExceeded
++    private boolean isProduction;
+edit ErrorManager/ErrorManager()
+-        this.commands = new ArrayList();
+@@
+-        this.replaceOldErrlogs = false;
+-        final String property = System.getProperty("ERROR_DUMP_MAX");
+-        final String property2 = System.getProperty("ERROR_DUMP_MAX_EXCEEDED");
++        this.isProduction = true;
++        String property = System.getProperty("ERROR_DUMP_MAX");
++        String property2 = System.getProperty("ERROR_DUMP_MAX_EXCEEDED");
++        String property3 = System.getProperty("ReleaseLabel");
+@@
+-            final String property3 = System.getProperty("os.name");
+-            if (property3 != null && property3.toLowerCase().indexOf("qnx") >= 0) {
++            String property4 = System.getProperty("os.name");
++            if (property4 == null || property4.toLowerCase().indexOf("win") == -1) {
+@@
+-        if (property2 != null) {
+-            if (property2.equals("stdout")) {
++        if (property2 != null && property2.equals("stdout")) {
+@@
+-            }
+-            if (property2.equals("replace")) {
+-                this.replaceOldErrlogs = true;
+-            }
+@@
+-        if (this.replaceOldErrlogs) {
+-            this.log.log(1000000, "New error dumps replace older ones");
+-        }
+-        else {
+-            this.log.log(1000000, "Oldest error dumps are kept");
++        if (property3 != null) {
++            this.isProduction = property3.endsWith("P");
+@@
+         this.registerDumpInfoProvider(new BundleInfoProvider());
++        if (!this.isProduction && Framework.isQNX()) {
++            this.registerDumpInfoProvider(new HbhogsInfoProvider());
++            this.registerDumpInfoProvider(new PidinInfoProvider());
++        }
+add after ErrorManager/unregisterDumpInfoProvider(DumpInfoProvider)
++    public void dump(String string) throws IOException {
++        FileOutputStream fileOutputStream = null;
++        ZipOutputStream zipOutputStream = null;
++        PrintStream printStream = null;
++        try {
++            fileOutputStream = new FileOutputStream(string, false);
++            zipOutputStream = new ZipOutputStream(fileOutputStream);
++            printStream = new PrintStream(zipOutputStream);
++            this.log.log(10000, 2031829, (Object)string);
++            for (int i = 0; i < this.sources.size(); ++i) {
++                boolean bl = false;
++                try {
++                    DumpInfoProvider dumpInfoProvider = (DumpInfoProvider)this.sources.get(i);
++                    this.log.log(10000, 2031830, (Object)dumpInfoProvider.getName());
++                    zipOutputStream.putNextEntry(new ZipEntry(dumpInfoProvider.getName() + ".txt"));
++                    bl = true;
++                    dumpInfoProvider.dump(printStream, string);
++                }
++                catch (Exception exception) {
++                    this.log.log(10000, 2031831, (Throwable)exception);
++                }
++                finally {
++                    printStream.flush();
++                    if (bl) {
++                        zipOutputStream.closeEntry();
++                    }
++                }
++            }
++        }
++        finally {
++            if (printStream != null) {
++                printStream.close();
++            }
++            if (zipOutputStream != null) {
++                try {
++                    zipOutputStream.close();
++                }
++                catch (IOException iOException) {
++                    this.log.log(100000000, 2031832, (Throwable)iOException);
++                }
++            }
++            if (fileOutputStream != null) {
++                try {
++                    fileOutputStream.close();
++                }
++                catch (IOException iOException) {
++                    this.log.log(100000000, 2031833, (Throwable)iOException);
++                }
++            }
++        }
++    }
+replace ErrorManager/countDumpsInErrlog() =fb173f39
++    private int countDumpsInErrlog() {
++        int n = 0;
++        final String[] list = new File(this.dumpdir).list();
++        for (int i = 0; i < list.length; ++i) {
++            if (list[i].startsWith("error_") && list[i].endsWith(".zip")) {
++                ++n;
++            }
++        }
++        return n;
++    }
+edit ErrorManager/handleError(Incident)
+-                this.dump(this.dumpdir + "error_" + this.sessionId + "-" + this.getSessionDumpCount() + ".zip", incident.needsReset() || incident.needsShutdown());
+-            }
+-            else if (this.discardWhenLimitExceeded) {
++                this.dump(this.dumpdir + "error_" + this.sessionId + "-" + this.getSessionDumpCount() + ".zip");
++            } else if (this.discardWhenLimitExceeded) {
+add after ErrorManager/class BlackBoxProvider
++    static class PidinInfoProvider
++    implements DumpInfoProvider {
++        PidinInfoProvider() {
++        }
++        public void dump(PrintStream printStream, String string) {
++            CommandLineExecuter.executeCommand("pidin", new PrintStream[]{System.out, printStream});
++        }
++        public String getName() {
++            return "Pidin";
++        }
++}
++    static class HbhogsInfoProvider
++    implements DumpInfoProvider {
++        HbhogsInfoProvider() {
++        }
++        public void dump(PrintStream printStream, String string) {
++            CommandLineExecuter.executeCommand("hbhogs", new PrintStream[]{System.out, printStream});
++        }
++        public String getName() {
++            return "HBhogs";
++        }
++}

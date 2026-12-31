@@ -1,0 +1,53 @@
+replace ChoiceParser/parseElement(String[], TokenReaderIFC) =4262e525
++    public ScreenElementModel parseElement(String[] array, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        ChoiceModel choiceModel = null;
++        if (array[0].toLowerCase().equals("choice")) {
++            choiceModel = new ChoiceModel();
++            try {
++                while (tokenReaderIFC.ready()) {
++                    tokenReaderIFC.mark();
++                    String[] tokens = tokenReaderIFC.readTokens();
++                    if (tokens.length > 0) {
++                        if (tokens[0].equals("value")) {
++                            if (tokens.length != 4) {
++                                throw new ParseException("wrong number of arguments for value");
++                            }
++                            try {
++                                choiceModel.setKeyValue(this.getDataSource(tokens[1]), Integer.decode(tokens[2]).intValue(), Long.decode(tokens[3]).longValue());
++                            }
++                            catch (final NumberFormatException ex) {
++                                throw new ParseException("VALUE param not a number");
++                            }
++                        } else if (!(!tokens[0].equals("label"))) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for LABEL");
++                            }
++                            choiceModel.setLabel(tokens[1]);
++                        } else if (tokens[0].equals("poll")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for POLL");
++                            }
++                            try {
++                                choiceModel.setRefreshInterval(Integer.decode(tokens[1]).intValue());
++                            }
++                            catch (final NumberFormatException ex2) {
++                                throw new ParseException("POLL not a number");
++                            }
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
++                        }
++                    }
++                }
++            }
++            catch (final IOException ex3) {
++                throw new ParseException("Could not read the next TokenLine!");
++            }
++            if (!choiceModel.areRequiredFieldsSet()) {
++                throw new ParseException("required CHOICE elements missing");
++            }
++        } else {
++            throw new ParseException("Wrong parser used: ChoiceParser!");
++        }
++        return choiceModel;
++    }

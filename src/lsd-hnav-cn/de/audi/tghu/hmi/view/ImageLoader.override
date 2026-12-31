@@ -1,0 +1,3 @@
+edit ImageLoader/getRessourceIconViaPath(String, boolean, int)
+-        if (bl) {
++        if (bl && bitmap != this.emptyImage && bitmap != this.errorImage) {

@@ -31,6 +31,7 @@ bool CGIrcLogBase::writeLogToFile(UInt8 instanceID)
             printLog("#file '%s':\n", file.getBuffer());
         }
         CGIrcFileIOStream storage;
+#ifndef OLD_IRC
         if (isEmpty())
         {
             if (isModified())
@@ -40,6 +41,7 @@ bool CGIrcLogBase::writeLogToFile(UInt8 instanceID)
             bRet = true;
         }
         else
+#endif
         {
             if (storage.open(file.getBuffer(), CGIrcFileIOStream::OF_Write, false))
             {

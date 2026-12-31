@@ -1,0 +1,29 @@
+add after import org.dsi.ifc.tvtuner.DSITVTuner
++import de.audi.tghu.media.app.tvbroadcast.VolumelockHandler;
++import de.audi.tghu.media.app.tvbroadcast.asia.TVCombiAsia;
+drop TVContent/resetDisplaySettings() =346d096f
+add after TVContent/functionWheel
++    final VolumelockHandler volumelockHandler;
+replace TVContent/mediaPlayer =834c28d1
++    public final MediaPlayer mediaPlayer;
+add after TVContent/videoTextController
++    public final TVCombiAsia combi;
+edit TVContent/TVContent(MediaPlayer)
+         this.videoTextController = new VideoTextController(this);
++        this.volumelockHandler = new VolumelockHandler(this);
++        this.combi = new TVCombiAsia(this);
+add after TVContent/sdsSearchStation(int)
++    public void resetDisplaySettings(byte by) {
++        this.logger.main.log(10000000, "TVContent.resetDisplaySettings()");
++        this.mediaPlayer.getDisplayManager().setActiveVideoContext(by);
++        this.dsi.setVideoFormat(2);
++    }
+replace TVContent/updateVolumelock() =77c69133
++    public void updateVolumelock() {
++        this.volumelockHandler.updateVolumelock();
++    }
+edit TVContent/languageChanged(int, String)
+     public void languageChanged(int n, String string) {
++        this.logger.main.log(1000000, "TVContent.languageChanged(%2, %1)", (Object)string, (long)n);
++        this.combi.updateLabels();
++        this.dynamicList.languageChanged();

@@ -51,7 +51,7 @@ int CSPProfMgrAdbClientBase::vf14() { return hbNotSupported(); }
 int CSPProfMgrAdbClientBase::vf15() { return hbNotSupported(); }
 int CSPProfMgrAdbClientBase::vf16() { return hbNotSupported(); }
 int CSPProfMgrAdbClientBase::vf17() { return hbNotSupported(); }
-#ifndef HNAV_US
+#ifndef OLD_ADDRESSBOOK_API
 int CSPProfMgrAdbClientBase::vf18() { return hbNotSupported(); }
 int CSPProfMgrAdbClientBase::vf19() { return hbNotSupported(); }
 #endif

@@ -42,7 +42,9 @@ public:
     virtual CHBString const getFile(UInt8 instanceID) const = 0;
     virtual bool isModified() const = 0;
     virtual void clearModified() = 0;
+#ifndef OLD_IRC
     virtual bool isEmpty() const = 0;
+#endif
     UInt16 getFunctionID() const;
     EDevIrcLogTypeID getLogID() const;
     virtual void dumpState() = 0;

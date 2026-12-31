@@ -1,0 +1,9 @@
+edit LanguageProgressManager/indicatePopUp(int, String, byte, int, int, String)
+-        if (n == 8 || n == 5) {
++        if (n == 8) {
++            return;
++        }
++        if (n == 5) {
+@@
+-        }
+-        if (n == 8) {

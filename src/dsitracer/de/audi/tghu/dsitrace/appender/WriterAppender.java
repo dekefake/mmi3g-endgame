@@ -35,7 +35,7 @@ extends AppenderSkeleton {
     }
 
     public void activateOptions(Properties properties) {
-        this.setImmediateFlush(AppenderSkeleton.toBoolean(properties.getProperty("immediateFlush"), true));
+        this.setImmediateFlush(toBoolean(properties.getProperty("immediateFlush"), true));
         this.setEncoding(properties.getProperty("encoding"));
     }
 

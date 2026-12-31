@@ -3,8 +3,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "conn.h"
 #include "mc_log.h"
+
+#ifdef OLD_MULTICORED
+#define FILL_ROOM(room) ((room) > 0)
+#else
+#define FILL_ROOM(room) 1
+#endif
 #include "sbuff.h"
 
 int multicons_init(conn_t *conn, multicons_t *mc);
@@ -18,7 +25,11 @@ int multicons_putc(conn_t *conn, char c, char channel);
 int multicons_switch(multicons_t *mc, char channel, buffer_t *buf);
 multifile_t *multifile_init(multifile_t *mf);
 int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf);
+#ifdef OLD_MULTICORED
+int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf, int *rest);
+#else
 int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf);
+#endif
 int conn_demux(conn_t *conn, const char *data, int size);
 void multicons_set_state(multicons_t *mc, unsigned int level);
 int notify_channel(conn_t *conn, int channel, void *ocb);
@@ -91,8 +102,7 @@ buffer_t *multicons_input_buffer(conn_t *conn)
     }
     if (buf != NULL) {
         pthread_mutex_lock(&buf->mutex);
-        return buf;
-    }
+    } else {
     buf = sbuff_init(NULL, 0x400);
     if (buf == NULL) {
         MC_DEBUG(0, 0x40, "FAILED to allocate input buffer for channel %08x\n", conn->multicons->in_channel << 24);
@@ -108,7 +118,7 @@ buffer_t *multicons_input_buffer(conn_t *conn)
     }
     if (conn->multicons->channels[conn->multicons->in_channel].buffer == NULL)
         conn->multicons->channels[conn->multicons->in_channel].buffer = buf;
-    conn->multicons->channels[conn->multicons->in_channel].count++;
+    conn->multicons->channels[conn->multicons->in_channel].count++;}
     return buf;
 }
 
@@ -282,8 +292,7 @@ int multicons_putc(conn_t *conn, char c, char channel)
     multicons_t *mc;
     int n = 0;
 
-    if (conn == NULL || (mc = conn->multicons) == NULL)
-        return 1;
+    if (conn != NULL && (mc = conn->multicons) != NULL) {
     if (channel > 0) {
         if (channel == '!' || channel == '#') {
             mc->out_command = channel;
@@ -302,7 +311,7 @@ int multicons_putc(conn_t *conn, char c, char channel)
             return conn_write(conn, mc->out, n + 1);
         }
     }
-    conn_write(conn, &c, 1);
+    conn_write(conn, &c, 1);}
     return 1;
 }
 
@@ -347,14 +356,19 @@ multifile_t *multifile_init(multifile_t *mf)
 
 int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf)
 {
+#ifndef OLD_MULTICORED
     int room = buf->size - buf->used;
+#endif
     int n = 0;
     int out = 0;
     int esc = 0;
+#ifdef OLD_MULTICORED
+    int room = buf->size - buf->used;
+#endif
     char c;
     char *dst = buf->data;
 
-    if (mc != NULL) {
+    if (mc != NULL) { if (FILL_ROOM(room)) {
         if (size <= room)
             room = size;
         for (; room - esc > n; mc->escaped = 0) {
@@ -380,10 +394,88 @@ int multicons_fill(multicons_t *mc, const char *data, int size, buffer_t *buf)
         out += n;
         buf->used += out;
         mc->escaped = 0;
-    }
+    }}
     return out - esc;
 }
 
+#ifdef OLD_MULTICORED
+int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf, int *rest)
+{
+    unsigned int n = 0;
+    multicons_t *mc;
+    multifile_t *mf;
+    int len;
+    int written;
+
+    if (data == NULL || buf == NULL || size <= 0 || conn == NULL)
+        return 0;
+    mc = conn->multicons;
+    if (mc != NULL) {
+        mf = conn->multifile;
+        if (mf != NULL) {
+            while (n < size) {
+                switch (mf->state) {
+                case 0:
+                    mf->channel = data[n++];
+                    mf->state = 1;
+                    mf->offset = 0;
+                    *rest = -1;
+                    break;
+                case 1:
+                    mf->length = (unsigned char)data[n++];
+                    mf->state = 2;
+                    *rest = mf->length;
+                    break;
+                case 2:
+                    len = mf->length - mf->offset > size - n ? size - n : mf->length - mf->offset;
+                    if (len < 0) {
+                        mc_print(0, "ERROR in multi file state machine, resetting...\n");
+                        delay(10);
+                        mf->state = 0;
+                        *rest = -2;
+                        return size;
+                    }
+                    if (conn->buffers->out->first->used == 0)
+                        conn->buffers->out->first->channel = mf->channel;
+                    if (multicons_switch(mc, mf->channel, buf) == 0) {
+goto full;
+                    }
+                    written = multicons_fill(mc, data + n, len, buf);
+                    if (written <= 0) {
+                        *rest = len - written;
+                        return n;
+                    }
+                    n += written;
+                    mf->offset += written;
+                    if (mf->offset > mf->length) {
+                        mc_print(0, "ERROR in multi file state machine, resetting...\n");
+                        delay(250);
+                        mf->state = 0;
+                        *rest = -2;
+                        return size;
+                    }
+                    if (written < len) {
+                        *rest = len - written;
+                        return n;
+                    }
+                    if (mf->offset == mf->length)
+                        mf->state = 0;
+                    break;
+                default:
+                    mf->state = 0;
+                    break;
+                }
+            }
+            *rest = mf->length - mf->offset;
+            return n;
+        }
+    }
+    return 0;
+full:
+    *rest = len;
+    return n;
+}
+#else
 int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf)
 {
     unsigned int n = 0;
@@ -433,6 +525,7 @@ int multifile_receive(conn_t *conn, const char *data, int size, buffer_t *buf)
     }
     return 0;
 }
+#endif
 
 static inline int channel_valid(unsigned char c)
 {
@@ -486,7 +579,7 @@ int conn_demux(conn_t *conn, const char *data, int size)
                 mc->f28 = 0;
                 mc->nbytes++;
                 p++;
-                break;
+                continue;
             default:
                 if (channel_valid(*p)) {
                     multicons_flush(conn, start);
@@ -497,6 +590,8 @@ int conn_demux(conn_t *conn, const char *data, int size)
                 } else {
                     mc->f28 = 0;
                     mc->f38++;
+                    start = ++p;
+                    continue;
                 }
                 start = ++p;
                 continue;
@@ -512,6 +607,9 @@ int conn_demux(conn_t *conn, const char *data, int size)
             switch (*p) {
             case '*':
                 multicons_putc(conn, '#', '!');
+                mc->f28 = 0;
+                start = ++p;
+                continue;
             case '#':
                 mc->f28 = 0;
                 start = ++p;
@@ -528,43 +626,36 @@ int conn_demux(conn_t *conn, const char *data, int size)
                     multicons_putc(conn, *p, '#');
                 else
                     mc->f1c = *p;
-                mc->f28 = 0;
                 break;
             case 'a':
                 if (mc->state & 1) {
                     mc->state ^= 1;
                     multicons_set_level(conn);
                 }
-                mc->f28 = 0;
                 break;
             case 'b':
                 if (mc->state & 2) {
                     mc->state ^= 2;
                     multicons_set_level(conn);
                 }
-                mc->f28 = 0;
                 break;
             case 'c':
                 if (mc->state & 4) {
                     mc->state ^= 4;
                     multicons_set_level(conn);
                 }
-                mc->f28 = 0;
                 break;
             case 'A':
                 mc->state |= 1;
                 multicons_set_level(conn);
-                mc->f28 = 0;
                 break;
             case 'B':
                 mc->state |= 2;
                 multicons_set_level(conn);
-                mc->f28 = 0;
                 break;
             case 'C':
                 mc->state |= 4;
                 multicons_set_level(conn);
-                mc->f28 = 0;
                 break;
             case 'D':
             case 'E':
@@ -572,12 +663,9 @@ int conn_demux(conn_t *conn, const char *data, int size)
             case 'G':
             case 'H':
                 fprintf(stderr, "invalid debuglevel switch %c\n", *p);
-                mc->f28 = 0;
-                break;
-            default:
-                mc->f28 = 0;
                 break;
             }
+            mc->f28 = 0;
         }
         if (mc->f28 == 2) {
             mc->digits++;
@@ -588,7 +676,9 @@ int conn_demux(conn_t *conn, const char *data, int size)
                 continue;
             }
             mc->number = mc->number * 10 + *p - '0';
-            if (mc->digits > 2) {
+            if (mc->digits <= 2) {
+                p++;
+            } else {
                 c = mc->number;
                 if ((unsigned int)mc->number > 0xff) {
                     fprintf(stderr, "multicored: wrong number value in state DS_NUMBER\n");
@@ -598,8 +688,6 @@ int conn_demux(conn_t *conn, const char *data, int size)
                     multicons_flush(conn, &c);
                 }
                 start = ++p;
-            } else {
-                p++;
             }
         } else {
             mc->f28 = 0;

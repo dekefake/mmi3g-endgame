@@ -1,0 +1,266 @@
+drop PhoneScreenFactory/evaluateTelMemMainScreenDeleteCallListsGreyOutIfAllEmptyCondition() =8e17275e
+drop PhoneScreenFactory/evaluateTelMemMainScreenDeleteCallListsEOLNADpresentCondition() =3b924304
+drop PhoneScreenFactory/evaluateTelSetupCallMainScreenThreeWayChoiceHidefornonnarCondition() =5287ee84
+drop PhoneScreenFactory/evaluateTelSetupPhoneCallVolumeScreenVolumeDisableCondition() =217a77ad
+drop PhoneScreenFactory/evaluateTelSetupPhoneMainScreenTelCallVolumeGreyOutCondition() =fc169243
+drop PhoneScreenFactory/executeConditiontelSetupPhoneCallVolumeScreen(int, HMIView[]) =44376667
+replace PhoneScreenFactory/SIZE =70a80fc6
++    private static final int SIZE = 310;
+edit PhoneScreenFactory/PhoneScreenFactory()
+-        super(3, 311);
++        super(3, 310);
+edit PhoneScreenFactory/createScreen(int)
+-            case 30216: {
++            case 30216: {
+@@
+-            case 30310: {
+-                return PhoneScreenBag12.telSetupPhoneCallVolume(this);
+-            }
+edit PhoneScreenFactory/getRefWidget(int)
+             case 32: {
++                LabelWidget labelWidget = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(37074, PhoneScreenFactory.getPaintArray(1));
++                labelWidget.setVisible(false);
++                PhoneScreenFactory.refWidgets[33] = labelWidget;
++                LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(37039, PhoneScreenFactory.getPaintArray(1));
++                PhoneScreenFactory.refWidgets[34] = labelWidget2;
++                SoftKeyWidgetEvolution softKeyWidgetEvolution = CommonWidgetTemplatesEvolution.createEvolutionSKNE(new int[]{-1, 8031, 8032, -1, 8033, -1, 8034, 8035, -1, 8036});
++                softKeyWidgetEvolution.add(labelWidget);
++                softKeyWidgetEvolution.add(labelWidget2);
++                abstractWidget = softKeyWidgetEvolution;
++                break;
++            }
++            case 35: {
+@@
+-                PhoneScreenFactory.refWidgets[33] = imageCellWidget;
++                PhoneScreenFactory.refWidgets[36] = imageCellWidget;
+@@
+-                PhoneScreenFactory.refWidgets[34] = choiceLabelCellWidget;
++                PhoneScreenFactory.refWidgets[37] = choiceLabelCellWidget;
+@@
+-                PhoneScreenFactory.refWidgets[35] = progressWidgetEvolution;
++                PhoneScreenFactory.refWidgets[38] = progressWidgetEvolution;
+@@
+-            case 36: {
++            case 39: {
+@@
+-                PhoneScreenFactory.refWidgets[37] = labelWidget;
++                PhoneScreenFactory.refWidgets[40] = labelWidget;
+@@
+-            case 38: {
++            case 41: {
+@@
+-                PhoneScreenFactory.refWidgets[39] = labelWidget;
++                PhoneScreenFactory.refWidgets[42] = labelWidget;
+@@
+-            case 40: {
++            case 43: {
+@@
+-            case 41: {
++            case 44: {
+@@
+-            case 42: {
++            case 45: {
+@@
+-                PhoneScreenFactory.refWidgets[43] = labelWidget;
++                PhoneScreenFactory.refWidgets[46] = labelWidget;
+@@
+-            case 44: {
++            case 47: {
+@@
+-            case 45: {
++            case 48: {
+@@
+-                PhoneScreenFactory.refWidgets[46] = labelWidget;
++                PhoneScreenFactory.refWidgets[49] = labelWidget;
+@@
+-            case 47: {
++            case 50: {
+@@
+-            case 48: {
++            case 51: {
+@@
+-            case 49: {
++            case 52: {
+@@
+-            case 50: {
++            case 53: {
+@@
+-            case 51: {
++            case 54: {
+@@
+-            case 52: {
++            case 55: {
+@@
+-                PhoneScreenFactory.refWidgets[53] = choiceLabelWidget;
++                PhoneScreenFactory.refWidgets[56] = choiceLabelWidget;
+add after PhoneScreenFactory/evaluateTelConnectedSingleScreenNameHide45Condition()
++    private static boolean evaluateTelDialingSingleScreenSkNELabelEOLNADpresentandnotJPandHFPCondition() {
++        try {
++            return (SysConst.getSysConst(52) != 7 || SysConst.getSysConst(56) != 0) && SysConst.getSysConst(56) == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateTelDialingSingleScreenSkNELabelJPDTMFenableCondition() {
++        try {
++            return SysConst.getSysConst(52) == 7 && SysConst.getSysConst(56) == 0;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition() {
++        try {
++            return !(SysConst.getSysConst(56) != 0 && ((ChoiceModel)PhoneScreenFactory.getModel(30338)).getValue() == 1 && ((ChoiceModel)PhoneScreenFactory.getModel(30353)).getValue() != 0 || SysConst.getSysConst(52) == 7 && SysConst.getSysConst(56) == 0);
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+add after PhoneScreenFactory/evaluateTelMemMainScreenDialedNumbersGreyout8Condition()
++    private static boolean evaluateTelMemMainScreenDeleteCallListsGreyOutIfAllEmptyCondition() {
++        try {
++            return ((ChoiceModel)PhoneScreenFactory.getModel(30111)).getValue() == 0 && ((ChoiceModel)PhoneScreenFactory.getModel(30105)).getValue() == 0 && ((ChoiceModel)PhoneScreenFactory.getModel(30108)).getValue() == 0;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+add after PhoneScreenFactory/evaluateTelSetupCallMainScreenCallInfoEOLNADpresentCondition()
++    private static boolean evaluateTelSetupCallMainScreenAutoRedialHideForChinaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateTelSetupCallMainScreenThreeWayChoiceHidefornonnarANDnonAsiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 1 || SysConst.getSysConst(29) == 3;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit PhoneScreenFactory/executeCondition(int, int, HMIView[])
+-            case 30216: {
++            case 30216: {
+@@
+-            case 30310: {
+-                this.executeConditiontelSetupPhoneCallVolumeScreen(n, hMIViewArray);
+-                break;
+-            }
+edit PhoneScreenFactory/executeConditiontelBuildConnCCScreen(int, HMIView[])
+-                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelMemMainScreenSkNELabelEOLNADpresentCondition());
+-                ((SoftKeyWidgetEvolution)hMIViewArray[1]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelDialingSingleScreenSkNELabelEOLNADpresentandnotJPandHFPCondition());
++                ((LabelWidget)hMIViewArray[1]).setVisible(PhoneScreenFactory.evaluateTelDialingSingleScreenSkNELabelJPDTMFenableCondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[2]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+@@
+             case 30338: {
+-                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+@@
+             case 30353: {
+-                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+edit PhoneScreenFactory/executeConditiontelBuildConnMp2Screen(int, HMIView[])
+-                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelMemMainScreenSkNELabelEOLNADpresentCondition());
+-                ((SoftKeyWidgetEvolution)hMIViewArray[1]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelDialingSingleScreenSkNELabelEOLNADpresentandnotJPandHFPCondition());
++                ((LabelWidget)hMIViewArray[1]).setVisible(PhoneScreenFactory.evaluateTelDialingSingleScreenSkNELabelJPDTMFenableCondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[2]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+@@
+             case 30338: {
+-                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+@@
+             case 30353: {
+-                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+edit PhoneScreenFactory/executeConditiontelDialingSingleScreen(int, HMIView[])
+-                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelMemMainScreenSkNELabelEOLNADpresentCondition());
+-                ((SoftKeyWidgetEvolution)hMIViewArray[1]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelDialingSingleScreenSkNELabelEOLNADpresentandnotJPandHFPCondition());
++                ((LabelWidget)hMIViewArray[1]).setVisible(PhoneScreenFactory.evaluateTelDialingSingleScreenSkNELabelJPDTMFenableCondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[2]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+@@
+             case 30338: {
+-                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+@@
+             case 30353: {
+-                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelMemMainScreenSkNEGreyoutSKNECondition());
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!PhoneScreenFactory.evaluateTelDialingSingleScreenSkNEGreyoutSKNECondition());
+edit PhoneScreenFactory/executeConditiontelMemMainScreen(int, HMIView[])
+-                ((SubmenuWidget)hMIViewArray[2]).setVisible(PhoneScreenFactory.evaluateTelMemMainScreenDeleteCallListsEOLNADpresentCondition());
+edit PhoneScreenFactory/executeConditiontelSetupCallMainScreen(int, HMIView[])
+-                ((ComboBoxWidget)hMIViewArray[3]).setVisible(PhoneScreenFactory.evaluateTelSetupCallMainScreenThreeWayChoiceHidefornonnarCondition());
+-                ((SubmenuWidget)hMIViewArray[4]).setVisible(PhoneScreenFactory.evaluateTelSetupCallMainScreenOwnNumberSendingEOLNADpresentCondition());
+-                ((SubmenuWidget)hMIViewArray[5]).setVisible(PhoneScreenFactory.evaluateTelSetupCallMainScreenCallWaitingEOLNADpresentCondition());
++                ((ComboBoxWidget)hMIViewArray[3]).setVisible(!PhoneScreenFactory.evaluateTelSetupCallMainScreenAutoRedialHideForChinaCondition());
++                ((ComboBoxWidget)hMIViewArray[4]).setVisible(PhoneScreenFactory.evaluateTelSetupCallMainScreenThreeWayChoiceHidefornonnarANDnonAsiaCondition());
++                ((SubmenuWidget)hMIViewArray[5]).setVisible(PhoneScreenFactory.evaluateTelSetupCallMainScreenOwnNumberSendingEOLNADpresentCondition());
++                ((SubmenuWidget)hMIViewArray[6]).setVisible(PhoneScreenFactory.evaluateTelSetupCallMainScreenCallWaitingEOLNADpresentCondition());
+replace PhoneScreenFactory/executeConditiontelSetupPhoneMainScreen(int, HMIView[]) =78c4c811
++    public void executeConditiontelSetupPhoneMainScreen(final int n, final HMIView[] array) {
++        switch (n) {
++            case -1: {
++                ((LabelWidget)array[0]).setVisible(evaluateTelSetupPhoneMainScreenSkSELabelEOLBluetoothpresentCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateTelSetupPhoneMainScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                ((CheckBoxWidget)array[2]).setVisible(evaluateTelSetupPhoneMainScreenShutDownDelayHideIfNoNadAvailableCondition());
++                ((SubmenuWidget)array[3]).setVisible(evaluateTelSetupPhoneMainScreenIdNummerHideIfNoNadCondition());
++                ((SubmenuWidget)array[4]).setVisible(evaluateTelSetupPhoneMainScreenRingToneEOLNADpresentCondition());
++                break;
++            }
++            case 61: {
++                ((SoftKeyWidgetEvolution)array[0]).setEnabled(evaluateTelSetupPhoneMainScreenSkNEAppSettingsInitializedCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateTelSetupPhoneMainScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                ((SoftKeyWidgetEvolution)array[2]).setEnabled(evaluateTelSetupPhoneMainScreenSkSWAppSettingsInitializedCondition());
++                ((SoftKeyWidgetEvolution)array[3]).setEnabled(!evaluateTelSetupPhoneMainScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 65: {
++                ((TemperatureCellWidget)array[0]).setVisible(evaluateTelMemMainScreenTemperatureCellTemperatureVisibleCondition());
++                break;
++            }
++            case 79: {
++                ((LabelWidget)array[0]).setVisible(!evaluateTelSetupPhoneMainScreenSkNWLabelTimeSettingsSoftleyhideCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateTelSetupPhoneMainScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 86: {
++                if (evaluateTelMemMainScreenTemperatureCellTemperatureShowHighCondition()) {
++                    ((TemperatureCellWidget)array[0]).setFormat(2);
++                }
++                if (evaluateTelMemMainScreenTemperatureCellTemperatureShowLowCondition()) {
++                    ((TemperatureCellWidget)array[1]).setFormat(1);
++                }
++                if (evaluateTelMemMainScreenTemperatureCellTemperatureShowValueCondition()) {
++                    ((TemperatureCellWidget)array[2]).setFormat(0);
++                    break;
++                }
++                break;
++            }
++            case 30338: {
++                ((SubmenuWidget)array[0]).setEnabled(!evaluateTelSetupPhoneMainScreenRingToneGreyoutCondition());
++                break;
++            }
++            case 100026: {
++                ((SubmenuWidget)array[0]).setEnabled(!evaluateTelSetupPhoneMainScreenTelVolumeGreyOutCondition());
++                break;
++            }
++            default:
++        }
++    }
+edit PhoneScreenFactory/executeConditiontelTempOffScreen(int, HMIView[])
+-                ((LabelWidget)hMIViewArray[0]).setVisible(!PhoneScreenFactory.evaluateTelPinWrongScreenSkSELabelHide101Condition());
+-                ((SoftKeyWidgetEvolution)hMIViewArray[1]).setEnabled(!PhoneScreenFactory.evaluateTelPinWrongScreenSkSEHideFOrSmalBasicCondition());
+-                ((LabelWidget)hMIViewArray[2]).setVisible(PhoneScreenFactory.evaluateTelInitWaitScreenSkNELabelEOLNADpresentCondition());
++                ((LabelWidget)hMIViewArray[0]).setVisible(PhoneScreenFactory.evaluateTelNwmScanScreenSkSELabelHideWithoutNADCondition());
++                ((LabelWidget)hMIViewArray[1]).setVisible(PhoneScreenFactory.evaluateTelInitWaitScreenSkNELabelEOLNADpresentCondition());
+edit PhoneScreenFactory/static {}
+-        refWidgets = new AbstractWidget[54];
++        refWidgets = new AbstractWidget[57];

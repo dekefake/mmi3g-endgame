@@ -1,0 +1,24 @@
+drop EngineeringApp/startMemPollTimer() =51b40650
+replace EngineeringApp/popupRemoved(int) =3a0871f1
++    public void popupRemoved(int n) {
++        if (n == 130001 && !hmiActive) {
++            Framework.getHMIService().showPopup(130001);
++            progressPopUpVisible = false;
++        }
++    }
+replace EngineeringApp/popupVisible(int) =808e4efa
++    public void popupVisible(int n) {
++        if (n == 130001) {
++            progressPopUpVisible = true;
++        }
++    }
+edit EngineeringApp/processMessage(int)
+-        if (n == 46) {
++        if (n == 46 && !Boolean.getBoolean("production.release")) {
++            EngineeringApp.modelPool.engShowDeveloperMenuChoice.setValue(1);
+@@
+-            this.startMemPollTimer();
++            if (this.memPollTimer == null) {
++                this.memPollTimer = new Timer("MemoryPollTimer", 5000L, false, this);
++            }
++            this.memPollTimer.restart();

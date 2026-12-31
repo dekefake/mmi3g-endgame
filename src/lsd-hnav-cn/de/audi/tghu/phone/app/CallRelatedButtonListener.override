@@ -1,0 +1,10 @@
+replace CallRelatedButtonListener/handleHangup(String, String, short) =4c0a2010
++    private void handleHangup(final String s, final String s2, final short n) {
++        this.hmi.log(10000000, 197271, s, s2, new Integer(n));
++        String string3 = ADBPhoneUtils.getDisplayName(s, s2);
++        String string4 = PhoneUtils.getDisplayNumber(s, s2);
++        ModelAccess.setDisconnectingNameModel(string3);
++        ModelAccess.setDisconnectingNumberModel(string4);
++        ModelAccess.setDisconnectingNameModelCombi(PhoneUtils.isAsiaVariant() ? s2 : string3);
++        PhoneApplication.getInstance().hangup(n);
++    }

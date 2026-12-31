@@ -1,0 +1,5 @@
+edit PhoneHMIApplication/setLanguage(int)
+         PhoneApplication.getInstance().setLanguage(string);
++        ModelAccess.updateNetworkSelectedModel();
++        ModelAccess.updateNetworkSelectionList();
++        ModelAccess.updateProviderNameModel();

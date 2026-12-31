@@ -1,0 +1,28 @@
+add after import java.io.UnsupportedEncodingException
++import java.io.BufferedReader;
+drop LineReader/getLastReadLine() =b53863f6
+replace LineReader/reader =0cbec561
++    private BufferedReader reader;
+add after LineReader/reader
++    private int lineCounter;
+edit LineReader/prepareReader(File)
+-        this.reader = new LineNumberReader(this.inputStreamReader);
++        this.reader = new BufferedReader(this.inputStreamReader);
++        this.lineCounter = 0;
+edit LineReader/readln()
+         String string = this.reader.readLine();
++        ++this.lineCounter;
+add after LineReader/readln()
++    public int getLinesRead() {
++        return this.lineCounter;
++    }
+edit LineReader/getFileName()
+-        return this.file.getName();
++        return this.file.getAbsolutePath();
+add after LineReader/getFileName()
++    public void mark() throws IOException {
++        this.reader.mark(255);
++    }
++    public void reset() throws IOException {
++        this.reader.reset();
++    }

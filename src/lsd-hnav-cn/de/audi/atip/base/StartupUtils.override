@@ -1,0 +1,53 @@
+drop StartupUtils/waitForCombiSMM() =9105fb4e
+drop StartupUtils/waitForSystemSMM() =7fd6668a
+replace StartupUtils/readySMModules =92d8c365
++    boolean[] readySMModules;
+edit StartupUtils/StartupUtils()
+-        this.readySMModules = new boolean[4][32];
++        this.readySMModules = new boolean[32];
+add after StartupUtils/initJDSIActivator()
++    private AppStateManager getAppStateManager() {
++        return AppStateManager.getInstance();
++    }
+edit StartupUtils/smModuleRegistered(int, int)
+             this.logStartup.log(10000000, 2031803, n, n2);
++            final AppStatus appStatusByModuleId = this.getAppStateManager().getAppStatusByModuleId(n2);
++            if (appStatusByModuleId != null) {
+@@
+-                this.readySMModules[n][n2] = true;
++                    appStatusByModuleId.setSMState(2);
++                    this.readySMModules[n2] = true;
+@@
+             }
+         }
+     }
++    }
+edit StartupUtils/smModuleUnregistered(int, int)
+             this.logStartup.log(10000000, 2031804, n, n2);
++            final AppStatus appStatusByModuleId = this.getAppStateManager().getAppStatusByModuleId(n2);
++            if (appStatusByModuleId != null) {
+@@
+-                this.readySMModules[n][n2] = false;
++                    appStatusByModuleId.setSMState(0);
++                    this.readySMModules[n2] = false;
+@@
+             }
+         }
+     }
++    }
+edit StartupUtils/isSMModuleRegistered(int, int)
+-        if (n >= 0 && n < 4 && n2 >= 0 && n2 < 32) {
+-            return this.readySMModules[n][n2];
++        AppStatus appStatus;
++        if (n >= 0 && n < 4 && n2 >= 0 && n2 < 32 && (appStatus = this.getAppStateManager().getAppStatusByModuleId(n2)) != null) {
++            return appStatus.isSMModuleRegistered();
+replace StartupUtils/applicationFailed(String) =fb08d4d8
++    void applicationFailed(final String s) {
++        this.logStartup.log(1000000, 2031807, s);
++        SysApp.getInstance().applicationFailed(s);
++    }
+replace StartupUtils/applicationStarted(String) =06a2fb0a
++    void applicationStarted(final String s) {
++        this.logStartup.log(1000000, 2031808, s);
++        SysApp.getInstance().applicationStarted(s);
++    }

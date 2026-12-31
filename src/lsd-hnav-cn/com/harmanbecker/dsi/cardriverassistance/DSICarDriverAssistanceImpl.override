@@ -1,0 +1,37 @@
+drop DSICarDriverAssistanceImpl/ET_MKECAPABILITIES =75a75aeb
+drop DSICarDriverAssistanceImpl/setHCASteeringWheelVibration(boolean) =2c514b44
+drop DSICarDriverAssistanceImpl/setHCASteeringWheelIntervention(int) =86cb6915
+drop DSICarDriverAssistanceImpl/setMKESystemOnOff(boolean) =8be7212c
+edit DSICarDriverAssistanceImpl/setSWASystem(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1005, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1003, n2);
+edit DSICarDriverAssistanceImpl/setSWABrightness(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1006, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1004, n2);
+edit DSICarDriverAssistanceImpl/setSWAWarningTime(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1007, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1005, n2);
+edit DSICarDriverAssistanceImpl/setSWAFrequence(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1008, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1006, n2);
+edit DSICarDriverAssistanceImpl/setACCGongVolume(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1009, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1007, n2);
+edit DSICarDriverAssistanceImpl/setACCTimeGap(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1010, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1008, n2);
+edit DSICarDriverAssistanceImpl/setACCDrivingProgram(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1011, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1009, n2);
+edit DSICarDriverAssistanceImpl/setAWVSystem(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1012, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1010, n2);
+edit DSICarDriverAssistanceImpl/setAWVWarning(int)
+-        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1013, n2);
++        dSIStream.init((short)53, this.getInstanceNumber(), (short)3, (short)1011, n2);
+edit DSICarDriverAssistanceImpl/getServiceAdapterVersion()
+-        return "3.0G1.138.3";
++        return "2.0G1.137.11";
+edit DSICarDriverAssistanceImpl/getAllAttributes()
+-            short[] sArray = new short[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
++            short[] sArray = new short[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};

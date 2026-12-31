@@ -35,6 +35,10 @@ firmware file: the DSP image and the CSS keys stay there for good (`research/io-
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 
+## multicored and MMI3GEmergencyApp (CN only)
+
+The Chinese firmware has older versions. What has no matching C yet comes from the firmware file through `tools/stockasm.py`; the lists
+are in `research/multicored.md` and `research/MMI3GEmergencyApp.md`.
 
 ## Out of scope
 

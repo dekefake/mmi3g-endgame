@@ -1,0 +1,3 @@
+edit DSIAudioManagementImpl/getServiceAdapterVersion()
+-        return "8.1G1.138.3";
++        return "8.1G1.137.11";

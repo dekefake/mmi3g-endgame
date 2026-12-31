@@ -1,0 +1,3 @@
+drop IDABTuner/selectServiceAndHighlight(int, TunerObjectContainer) =aff45a91
+add after IDABTuner/selectService(int, long, int, short, int)
++    public void selectServiceAndHighlight(int var1, long var2, int var4, short var5, int var6);

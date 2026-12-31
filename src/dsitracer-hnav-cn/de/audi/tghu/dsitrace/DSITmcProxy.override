@@ -1,0 +1,47 @@
+add after import de.audi.tghu.dsitrace.TransportUtils
++import de.audi.tghu.dsitrace.IExtensionPointRegistry;
++import de.audi.tghu.dsitrace.ILifecycleOwner;
++import de.audi.tghu.dsitrace.IRunnableExtension;
++import de.audi.tghu.dsitrace.extension.EmulatorExtension;
+add after import java.util.Dictionary
++import org.dsi.ifc.base.DSIBase;
+add after import org.dsi.ifc.tmc.DSITmc
++import org.osgi.framework.BundleContext;
+edit class DSITmcProxy
+-implements DSITmc {
++implements DSITmc,
++ILifecycleOwner {
+add first DSITmcProxy
++    private EmulatorExtension yyEmulator;
+edit DSITmcProxy/DSITmcProxy(ITraceRegistry, int, Object, Dictionary)
+         this.yySetTypeName(org.dsi.ifc.tmc.DSITmc.class.getName());
++        this.yyConfigureFilterService(object, n, "DSITmcEx");
+add after DSITmcProxy/phonemesForTmcMsg(int)
++    protected void yyConfigureFilterService(Object object, int n, String string) {
++        try {
++            if (this.yyRegistry instanceof IExtensionPointRegistry) {
++                IRunnableExtension iRunnableExtension = ((IExtensionPointRegistry)((Object)this.yyRegistry)).getExtension(string, de.audi.tghu.dsitrace.extension.EmulatorExtension.class);
++                if (iRunnableExtension != null) {
++                    EmulatorExtension emulatorExtension = (EmulatorExtension)iRunnableExtension;
++                    DSIBase dSIBase = emulatorExtension.getFilterService(n, (DSIBase)object);
++                    if (dSIBase != null) {
++                        this.yyDestService = dSIBase;
++                        this.yyEmulator = emulatorExtension;
++                    }
++                }
++            }
++        }
++        catch (Exception exception) {
++            // empty catch block
++        }
++    }
++    public void start(BundleContext bundleContext) throws Exception {
++        if (this.yyEmulator != null) {
++            this.yyEmulator.start(bundleContext);
++        }
++    }
++    public void stop(BundleContext bundleContext) throws Exception {
++        if (this.yyEmulator != null) {
++            this.yyEmulator.stop(bundleContext);
++        }
++    }

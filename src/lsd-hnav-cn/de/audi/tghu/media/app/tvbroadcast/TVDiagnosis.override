@@ -1,0 +1,77 @@
+add after TVDiagnosis/CMD_TV_TYPE
++    public static final String CMD_CONTENT_GROUP_INFOBAR = "tv.content.group.infobar";
++    public static final String CMD_CONTENT_GROUP_EPG = "tv.content.group.epg";
+add after TVDiagnosis/CMD_AUTOSTORE_RUNNING
++    public static final String CMD_TERMINAL_MODE = "tv.terminal.mode";
+edit TVDiagnosis/processCommand(String, Object)
+                 this.cmdEPGDetails();
++            } else if (string.equals(CMD_CONTENT_GROUP_INFOBAR)) {
++                this.cmdContentGroupInfobar(object);
++            } else if (string.equals(CMD_CONTENT_GROUP_EPG)) {
++                this.cmdContentGroupEPG(object);
++            } else if (string.equals(CMD_TERMINAL_MODE)) {
++                this.getDSITVTunerListener().updateTerminalMode(this.toInteger(object), 1);
+edit TVDiagnosis/cmdEWSList()
+-        eWSInfoArray[2].areaCodeList = new short[]{845, 1445};
++        eWSInfoArray[2].areaCodeList = new short[]{(short)Integer.parseInt("001101001101", 2), (short)Integer.parseInt("010110100101", 2), (short)Integer.parseInt("011100101010", 2), (short)Integer.parseInt("100011010101", 2), (short)Integer.parseInt("011010011001", 2), (short)Integer.parseInt("010101010011", 2), (short)Integer.parseInt("000101101011", 2), (short)Integer.parseInt("010101101100", 2), (short)Integer.parseInt("101110011000", 2), (short)Integer.parseInt("001101110010", 2)};
+add after TVDiagnosis/cmdEPGList()
++    private void cmdContentGroupEPG(Object object) {
++        int n = this.toInteger(object);
++        EPGFullInfo ePGFullInfo = this.getEPGFullInfo(n);
++        ePGFullInfo.NowProgramInfo.shortInfo.programInfo = "_123456789_123456789_123456789__";
++        this.getDSITVTunerListener().updateEPGDetailData(ePGFullInfo, 1);
++    }
+replace TVDiagnosis/cmdEPGDetails() =1df52cc7
++    private void cmdEPGDetails() {
++        EPGFullInfo ePGFullInfo = this.getEPGFullInfo(9);
++        this.getDSITVTunerListener().updateEPGDetailData((EPGFullInfo)ePGFullInfo, (int)1);
++    }
+edit TVDiagnosis/cmdUpdateServiceList(Object)
+-        int n = this.toInteger((Object)object);
++        int n = this.toInteger(object, 10);
+@@
+-            serviceInfoArray[i] = new ServiceInfo((String)("Service " + i), (long)((long)(-i)), (int)1, (int)0);
++            serviceInfoArray[i] = new ServiceInfo("Service " + i, -i, 13, 0);
+add after TVDiagnosis/cmdTVType(Object)
++    private void cmdContentGroupInfobar(Object object) {
++        ProgramInfo programInfo = new ProgramInfo();
++        programInfo.contentGroup = this.toInteger(object);
++        programInfo.serviceInfo = this.getTVContent().storage.getTunedService();
++        this.getDSITVTunerListener().updateSelectedService(programInfo, 1);
++    }
+add after TVDiagnosis/getDSITVTunerListener()
++    private EPGFullInfo getEPGFullInfo(final int n) {
++        final EPGFullInfo epgFullInfo = new EPGFullInfo();
++        epgFullInfo.NowProgramInfo = new EPGFullProgramInfo();
++        epgFullInfo.NowProgramInfo.shortInfo = new EPGShortProgramInfo();
++        epgFullInfo.NowProgramInfo.shortInfo.programInfo = "Linux-Kernel 2.6.25 ver\u00f6ffentlicht - Nach knapp zw\u00f6lf Wochen Entwicklungszeit hat Linus Torvalds heute";
++        epgFullInfo.NowProgramInfo.shortInfo.startTime = new Time((short)16, (short)30);
++        epgFullInfo.NowProgramInfo.shortInfo.endTime = new Time((short)17, (short)45);
++        epgFullInfo.NowProgramInfo.contentGroup = n;
++        epgFullInfo.NowProgramInfo.epgPage1 = "Nach knapp zw\u00f6lf Wochen Entwicklungszeit hat Linus Torvalds heute die Linux-Version 2.6.25 freigegeben. Sie bringt wie jede neue Version der Hauptenticklungslinie einige Verbesserungen an Hardware-Unterst\u00fctzung und Infrastruktur, f\u00fcr die die Entwickler ";
++        epgFullInfo.NowProgramInfo.epgPage2 = "\u00fcber eine Millionen des knapp neun Millionen Zeilen umfassenden Linux-Quellcodes ver\u00e4nderten. So verbesserten die Kernel-Hacker die bereits mit 2.6.24 \u00fcberarbeitete WLAN-Unterst\u00fctzung weiter und integrierten erneut einige weitere Treiber f\u00fcr ";
++        epgFullInfo.NowProgramInfo.epgPage3 = "verschiedene WLAN-Hardware \u0096 darunter den f\u00fcr Atheros-WLAN-Chips geeigneten Madwifi-Nachfolger Ath5k. Auch f\u00fcr Realtime-Umgebungen gab es wieder einige Verbesserungen \u0096 unter anderem an dem noch jungen und mit Programmen und deren Threads jonglierenden ";
++        epgFullInfo.NowProgramInfo.epgPage4 = "Completely Fair Scheduler (CFS). Erheblich fortgeschritten ist auch die Entwicklung des seit einigen Monaten zu Test- und Entwicklungszwecken integrierten Ext4-Dateisystems. Erstmals dabei ist hingegen das Sicherheitsframework Smack, ...";
++        System.out.println((int)epgFullInfo.NowProgramInfo.epgPage1.charAt(0));
++        System.out.println((int)epgFullInfo.NowProgramInfo.epgPage1.charAt(1));
++        epgFullInfo.NextProgramInfo = new EPGFullProgramInfo();
++        epgFullInfo.NextProgramInfo.shortInfo = new EPGShortProgramInfo();
++        epgFullInfo.NextProgramInfo.shortInfo.programInfo = "Big Blue \u00fcbertrifft die Erwartungen";
++        epgFullInfo.NextProgramInfo.shortInfo.startTime = new Time((short)17, (short)45);
++        epgFullInfo.NextProgramInfo.shortInfo.endTime = new Time((short)19, (short)0);
++        epgFullInfo.NextProgramInfo.contentGroup = n;
++        epgFullInfo.NextProgramInfo.epgPage1 = "Die Erwartungen waren hoch. Anders als bei j\u00fcngeren Unternehmen rechneten die Anleger bei dem zum Systemdienstleister gewandelten B\u00fcromaschinen-Veteranen IBM mit einem starken Ergebnis mit Umsatzwachstum und deutlich gestiegenem Gewinn. Von der Sorge, ";
++        epgFullInfo.NextProgramInfo.epgPage2 = "die US-Finanzkrise k\u00f6nne auf die IT-Branche durchschlagen, war bei IBM keine Spur. Die Wall Street erwartete Gro\u00dfes von Big Blue: Der Gewinn pro Aktie werde bei Ums\u00e4tzen um 23,7 Milliarden US-Dollar um mindestens 20 Prozent auf 1,45 bis 1,50 US-Dollar ";
++        epgFullInfo.NextProgramInfo.epgPage3 = "anziehen, darin waren sich die Analysten einig. IBM hat die Finanzauguren trotz der hohen Erwartungen \u00fcberraschen k\u00f6nnen. Im Vergleich zum Vorjahresabschnitt konnte IBM im ersten Quartal 2008 seinen Umsatz von 22,03 Milliarden US-Dollar um 11 Prozent auf ";
++        epgFullInfo.NextProgramInfo.epgPage4 = "24,5 Milliarden US-Dollar (15,4 Milliarden Euro) steigern, teilte das Unternehmen am heutigen Mittwochabend nach B\u00f6rsenschluss in Armonk (US-Bundesstaat New York) mit. Der Nettogewinn wuchs um 26 Prozent von 1,84 auf 2,32 Milliarden US-Dollar ...";
++        return epgFullInfo;
++    }
+add after TVDiagnosis/toInteger(Object)
++    private int toInteger(final Object o, final int n) {
++        try {
++            return Integer.valueOf(((String)o).trim()).intValue();
++        }
++        catch (final Exception ex) {
++            return n;
++        }
++    }

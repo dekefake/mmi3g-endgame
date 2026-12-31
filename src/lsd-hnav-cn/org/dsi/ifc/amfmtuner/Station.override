@@ -1,0 +1,22 @@
+drop Station/hd =3c36baf2
+drop Station/Station(String, long, int, short, short, int, boolean, boolean, boolean, boolean, boolean, boolean) =24b895ee
+drop Station/isHd() =4132b889
+edit Station/Station()
+-        this.hd = false;
+add after Station/Station()
++    public Station(String string, long l, int n, short s, short s2, int n2, boolean bl, boolean bl2, boolean bl3, boolean bl4, boolean bl5) {
++        this.name = string;
++        this.frequency = l;
++        this.pi = n;
++        this.receptionQuality = s;
++        this.ptyCode = s2;
++        this.waveband = n2;
++        this.rds = bl;
++        this.tp = bl2;
++        this.ta = bl3;
++        this.tmc = bl4;
++        this.scrollingPS = bl5;
++    }
+edit Station/toString()
+-        stringWriter.write(",");
+-        stringWriter.write(String.valueOf(this.hd));

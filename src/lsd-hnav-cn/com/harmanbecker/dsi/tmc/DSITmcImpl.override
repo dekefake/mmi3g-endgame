@@ -1,0 +1,21 @@
+edit DSITmcImpl/setTmcWindowOne(long, int, int[])
+-        dSIStream.addElement(nArray);
++        dSIStream.addElement(nArray.length);
++        for (int i = 0; i < nArray.length; ++i) {
++            dSIStream.addElement(nArray[i]);
++        }
+edit DSITmcImpl/setTmcWindowTwo(long, int, int[])
+-        dSIStream.addElement(nArray);
++        dSIStream.addElement(nArray.length);
++        for (int i = 0; i < nArray.length; ++i) {
++            dSIStream.addElement(nArray[i]);
++        }
+edit DSITmcImpl/setTmcWindowThree(long, int, int[])
+-        dSIStream.addElement(nArray);
++        dSIStream.addElement(nArray.length);
++        for (int i = 0; i < nArray.length; ++i) {
++            dSIStream.addElement(nArray[i]);
++        }
+edit DSITmcImpl/getServiceAdapterVersion()
+-        return "9.2G1.138.3";
++        return "9.1G1.137.11";

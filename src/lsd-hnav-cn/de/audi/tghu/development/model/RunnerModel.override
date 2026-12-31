@@ -1,0 +1,11 @@
+replace RunnerModel/jobRunner =7b4062b9
++    private static JobRunner jobRunner;
+edit RunnerModel/RunnerModel(JobRunner)
+-        this.jobRunner = jobRunner;
++        RunnerModel.jobRunner = jobRunner;
+edit RunnerModel/performAction()
+-        Job job = this.jobRunner.createJob(this.getLabel());
++        Job job = jobRunner.createJob(this.getLabel());
+@@
+-            this.jobRunner.asyncExec(job);
++            jobRunner.asyncExec(job);

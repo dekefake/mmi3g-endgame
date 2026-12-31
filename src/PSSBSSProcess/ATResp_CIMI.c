@@ -15,7 +15,7 @@ void ATResp_CIMI(struct GRemoteCtrl *grc)
     int len;
 
     StarRec_PAL_strncpy(simId, grc->data.simId, 40);
-#ifdef HNAV_US
+#ifdef OLD_SERVICES
     if (grc->cfg.fcc < 200)
         simId[15] = 0;
 #endif

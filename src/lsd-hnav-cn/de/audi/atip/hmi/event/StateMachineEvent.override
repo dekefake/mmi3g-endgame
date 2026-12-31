@@ -1,0 +1,3 @@
+edit StateMachineEvent/toString()
+-        return "de.audi.atip.hmi.event.StateMachineEvent: [" + this.getPosted() + "] StateMachineID = " + this.getStateMachineID() + " SMEventID = " + this.getSMEventID();
++        return "StateMachineEvent: StateMachineID = " + this.getStateMachineID() + " SMEventID = " + this.getSMEventID();

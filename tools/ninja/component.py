@@ -12,16 +12,17 @@ from placing import Placed
 from runtime import ABS, CRT, Runtime
 from sss import SpeechLibrary
 
-ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17",
+ENVIRONMENT = ["ANT_1_6_5_SRC", "BINUTILS_2_13_2_1", "BINUTILS_2_15", "BINUTILS_2_16_1", "BINUTILS_2_17", "BINUTILS_2_18",
                "COMMONS_CODEC_1_3_SRC", "GCC_2_95_3", "GCC_2_95_3_QNX_NTO", "GCC_2_95_QNX_SRC",
                "GCC_3_3_QNX", "GCC_3_3_QNX_SRC", "GCC_3_4_4", "GCC_3_4_4_SJLJ", "GCC_3_4_4_SRC", "OPENQNX",
-               "QNX_INCLUDE", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
+               "JDT_3_1_0", "QNX_INCLUDE", "SUN_JDK_1_4_2", "SUN_JDK_1_5_0"]
 PROGRAMS = {"python": "python3", "objcopy": "sh4-unknown-linux-gnu-objcopy", "nm": "sh4-unknown-linux-gnu-nm",
             "java": "java"}
 VARIABLES = {
     "as": "$BINUTILS_2_16_1/gas/as-new -little",
     "ar": "$BINUTILS_2_16_1/binutils/ar",
     "java_env": "ANT_1_6_5_SRC=$ANT_1_6_5_SRC COMMONS_CODEC_1_3_SRC=$COMMONS_CODEC_1_3_SRC "
+                "JDT_3_1_0=$JDT_3_1_0 "
                 "SUN_JDK_1_4_2=$SUN_JDK_1_4_2 SUN_JDK_1_5_0=$SUN_JDK_1_5_0 PATH=\"$$(dirname $java):$$PATH\"",
 }
 COMPILERS = {"2.95": "GCC_2_95_3", "nto2.95": "GCC_2_95_3_QNX_NTO", "q3.3": "GCC_3_3_QNX",
@@ -67,6 +68,8 @@ def declare(ninja):
         ninja.variable(name, value)
     for name, (command, settings) in RULES.items():
         ninja.rule(name, command, **settings)
+    ninja.rule("translate", "$python -I tools/fwmap.py apply $map . $name $tree $tree.sources", keep=True,
+               restat="1", description="translate $tree", rspfile="$tree.sources", rspfile_content="$in")
 
 
 def python_tool(path):
@@ -160,6 +163,9 @@ class Component(Runtime, Harman, Placed, CxxRuntime, OpenQNX, Pinned, SpeechLibr
         if extra:
             flags += " " + extra
         return self.edge("cc", output, [source], order_only=self.headers, xgcc=xgcc(gcc or self.gcc), flags=flags)
+
+    def checkout(self):
+        return ("/cygdrive/f/MOPf_Asia/SH4", r"F:\MOPf_Asia\SH4") if self.fw == "hnav-cn" else ("/cygdrive/q", "Q:\\")
 
     def compile_at(self, source, output, cwd, path, put, flags, options="", edit=""):
         source = self.source(source)

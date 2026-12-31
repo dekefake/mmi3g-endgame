@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct nv_item {
     char pad[12];
     unsigned flags;
@@ -113,7 +115,7 @@ int nv_track_reset_speed(struct nv_track *t)
     int r = 0;
 
     TRACE(0, fmt_s, "DCMD STOP() processed");
-    if (nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2404) == 0) {
+    if (nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(2404)) == 0) {
         if (t->count != 1)
             r = nv_track_flush(t, 1);
         t->pos.speed = 1000;
@@ -128,7 +130,7 @@ void *nv_track_thread(void *arg)
     struct nv_event ev;
 
     TRACE(0, "%.8s  (( %d )) \nSTOPIT THREAD ADDED to graph %p\n", arg);
-    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 2417);
+    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, LINE(2417));
     while ((t->state & 26) == 0) {
         TRACE(0, "%.8s  (( %d )) \ngraph %p SLEEPING \n", arg);
         nv_wait(dsp_cond, msg_dsp_cond, dsp_mutex, msg_dsp_mutex);
@@ -136,10 +138,10 @@ void *nv_track_thread(void *arg)
     }
     nv_unlock(dsp_mutex, msg_dsp_mutex);
     if (t->state & 16) {
-        nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2426);
+        nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(2426));
         nv_unlock(t->ptm_mutex, msg_ptm_mutex);
         t->state &= ~16;
-        nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 2429);
+        nv_lock(dsp_mutex, msg_dsp_mutex, src_file, LINE(2429));
         if (t->state & 2) {
             t->state &= ~2;
             memset(&ev, 0, 16);
@@ -174,7 +176,7 @@ void *nv_track_thread(void *arg)
     nv_unlock(dsp_mutex, msg_dsp_mutex);
     TRACE(0, "%.8s  (( %d )) graph %p is going to stop\n", arg);
     TRACE(0, fmt_s, "stopit: pre stop mutex lock");
-    if (nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2469) == 0) {
+    if (nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(2469)) == 0) {
         if (t->count != 1) {
             TRACE(0, fmt_s, "stopping");
             nv_track_flush(t, 0);
@@ -184,7 +186,7 @@ void *nv_track_thread(void *arg)
         t->state &= ~8;
         if (t->state & 2) {
             TRACE(0, fmt_s, "in DSP_ABORT");
-            nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 2479);
+            nv_lock(dsp_mutex, msg_dsp_mutex, src_file, LINE(2479));
             if (NV->dsp_users > 0 && --NV->dsp_users == 0) {
                 TRACE(0, "%.8s  (( %d )) terming player count at 0 kicking... %d (%p)\n", DBG->dsp_users, DBG);
                 pthread_cond_broadcast(dsp_cond);
@@ -202,7 +204,7 @@ void *nv_track_thread(void *arg)
 
 void nv_track_term(struct nv_track *t)
 {
-    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 2496);
+    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, LINE(2496));
     TRACE(0, fmt_s, "Aborting stop thread");
     t->state |= 16;
     pthread_cond_broadcast(dsp_cond);
@@ -211,7 +213,7 @@ void nv_track_term(struct nv_track *t)
 
 void nv_track_close(struct nv_track *t)
 {
-    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 2504);
+    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, LINE(2504));
     TRACE(0, fmt_s, "Player abort!!");
     t->state |= 8;
     pthread_cond_broadcast(dsp_cond);
@@ -223,7 +225,7 @@ void nv_term_all(void)
     struct nv_node *n = NV->iolist;
 
     TRACE(0, fmt_s, "handle_dsp_abort");
-    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, 2514);
+    nv_lock(dsp_mutex, msg_dsp_mutex, src_file, LINE(2514));
     while (n) {
         if (n->it->active && (n->it->flags & 32)) {
             n->it->flags |= 2;

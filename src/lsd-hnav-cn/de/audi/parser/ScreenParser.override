@@ -1,0 +1,110 @@
+drop ScreenParser/reader =848ee1ed
+drop ScreenParser/ScreenParser() =d6060483
+drop ScreenParser/init(File) =d6119405
+drop ScreenParser/parserLog(String) =725e5d91
+drop ScreenParser/parserLog(String, int) =3cef2712
+replace ScreenParser/BASE_DIR =e854677b
++    private static final String BASE_DIR = "/mnt/flash/efs1/engdefs";
+edit ScreenParser/init()
+-            LogMan.log((String)("\nParser finished -> " + this.screenTable.size() + " screens parsed"));
+replace ScreenParser/start(String[], String) =c868d6af
++    private void start(String[] stringArray, String s) throws ParseException {
++        for (int i = 0; i < stringArray.length; ++i) {
++            String s2 = stringArray[i];
++            TokenReaderIFC tokenReader = null;
++            try {
++                tokenReader = new TokenReader(s + File.separator + s2);
++            }
++            catch (final FileNotFoundException ex) {
++                LogMan.log("File not found: " + s + File.separator + s2);
++                continue;
++            }
++            catch (final UnsupportedEncodingException ex2) {
++                LogMan.log("Unsupported Encoding in File: " + s + File.separator + s2);
++                continue;
++            }
++            if (tokenReader != null) {
++                try {
++                    while (tokenReader.ready()) {
++                        String[] stringArray2 = tokenReader.readTokens();
++                        if (stringArray2.length > 0) {
++                            try {
++                                ScreenElementModel screenElementModel = this.parseTokens(stringArray2, tokenReader);
++                                if (screenElementModel != null) {
++                                    this.currentScreen.addElement(screenElementModel);
++                                }
++                            }
++                            catch (Throwable throwable) {
++                                LogMan.log("Error in ScreenParser.start() on parseTokens (" + tokenReader.getFileName() + ")", throwable);
++                            }
++                        }
++                    }
++                }
++                catch (IOException iOException) {
++                    LogMan.log("Could not read line!");
++                }
++            }
++        }
++        this.linkScreens();
++    }
+replace ScreenParser/parseTokens(String[], TokenReaderIFC) =8108b937
++    private ScreenElementModel parseTokens(String[] stringArray, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        String string = stringArray[0];
++        ScreenElementModel screenElementModel = null;
++        if (stringArray[0].equals("screen")) {
++            if (stringArray.length == 3) {
++                String string2 = stringArray[1].toLowerCase();
++                String string3 = stringArray[2].toLowerCase();
++                try {
++                    if (string2.equals("main")) {
++                        this.currentScreen = new ScreenModel(0);
++                        this.currentScreen.setScreenName(string2);
++                        Integer n = new Integer(0);
++                        this.screenTable.put(n, this.currentScreen);
++                        this.screenNames.put(string2, n);
++                    } else {
++                        this.currentScreen = new ScreenModel(this.runningScreenId);
++                        this.currentScreen.setScreenName(string2);
++                        Integer n = new Integer(this.runningScreenId);
++                        this.screenTable.put(n, this.currentScreen);
++                        this.screenNames.put(string2, n);
++                        this.prepareLink(string2, string3, this.runningScreenId);
++                        ++this.runningScreenId;
++                    }
++                }
++                catch (NumberFormatException numberFormatException) {
++                    LogMan.log("screen id not a number");
++                }
++            } else {
++                LogMan.log("wrong number of arguments for SCREEN");
++            }
++        } else {
++            try {
++                string = "de.audi.parser.element." + string.substring(0, 1).toUpperCase() + string.substring(1).toLowerCase() + "Parser";
++                Class clazz = Class.forName(string);
++                ElementParserIFC elementParserIFC = (ElementParserIFC)clazz.newInstance();
++                screenElementModel = elementParserIFC.parseElement(stringArray, tokenReaderIFC);
++            }
++            catch (ClassNotFoundException classNotFoundException) {
++                LogMan.log("Element " + string + " not defined! (" + tokenReaderIFC.getFileName() + ")");
++            }
++            catch (InstantiationException instantiationException) {
++                LogMan.log("Element " + string + " cannot be instanciated!");
++            }
++            catch (IllegalAccessException illegalAccessException) {
++                LogMan.log("Element " + string + " cannot be accessed!");
++            }
++        }
++        return screenElementModel;
++    }
+edit ScreenParser/linkScreens()
+-        String string;
+-        Vector vector;
+-        int i;
+@@
+-            string = (String)enumeration.nextElement();
+-            vector = (Vector)this.screenLinkingTable.get((Object)string);
+-            for (i = 0; i < vector.size(); ++i) {
++            String string = (String)enumeration.nextElement();
++            Vector vector = (Vector)this.screenLinkingTable.get((Object)string);
++            for (int i = 0; i < vector.size(); ++i) {

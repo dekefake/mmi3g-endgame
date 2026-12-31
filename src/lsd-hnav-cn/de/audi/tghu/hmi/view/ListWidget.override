@@ -1,0 +1,104 @@
+edit ListWidget/keyPressed(KeyEvent, int)
+     public void keyPressed(KeyEvent keyEvent, int n) {
++        listLogCh.log(10000000, "ListWidget#keyPressed is called");
+@@
+-            AbstractWidget.logChannelEvent.log(10000000, "ListWidget#keyPressed itemSelected( %1 ) called", (long)n);
+@@
+             if (this.model != null) {
++                listLogCh.log(10000000, "ListWidget#keyPressed itemSelected( %1 ) called", (long)n);
+edit ListWidget/keyReleased(KeyEvent, int)
+-        AbstractWidget.logChannelEvent.log(10000000, "ListWidget#keyReleased itemReleased( %1 ) called", (long)n);
++        listLogCh.log(10000000, "ListWidget#keyReleased is called");
+@@
+             if (this.model != null) {
++                listLogCh.log(10000000, "ListWidget#keyReleased itemReleased( %1 ) called", (long)n);
+replace ListWidget/processModelUpdateEvent(ModelUpdateEvent) =7c54a7bd
++    public void processModelUpdateEvent(ModelUpdateEvent modelUpdateEvent) {
++        listLogCh.log(10000000, "ListWidget#processModelUpdateEvent received: updateEventType: %1 ", (long)modelUpdateEvent.getUpdateType());
++        if (this.isVisible()) {
++            block0:
++            switch (modelUpdateEvent.getModelType()) {
++                case 4:
++                case 10:
++                case 12: {
++                    switch (modelUpdateEvent.getUpdateType()) {
++                        case 1: {
++                            this.selectionChanged(modelUpdateEvent.getHints());
++                            break;
++                        }
++                        case 8:
++                        case 10: {
++                            if (!this.isScrollAnimationRunning()) {
++                                if (this.currentRows != this.getListModelLength()) {
++                                    listLogCh.log(1000000, "ListWidget#processModelUpdateEvent currentRows != actualListRowLength - calling contentChanged");
++                                    this.contentChanged(modelUpdateEvent.getHints());
++                                    break;
++                                }
++                                this.setRow(modelUpdateEvent.getClientData1());
++                                break;
++                            } else {
++                                break block0;
++                            }
++                        }
++                        case 7: {
++                            this.addRow(modelUpdateEvent.getClientData1());
++                            break;
++                        }
++                        case 9: {
++                            this.removeRow(modelUpdateEvent.getClientData1());
++                            break;
++                        }
++                        case 5: {
++                            this.dimensionChanged(modelUpdateEvent.getHints());
++                            break;
++                        }
++                        case 6:
++                        case 16: {
++                            this.contentChanged(modelUpdateEvent.getHints());
++                            break;
++                        }
++                        case 2:
++                        case 12:
++                        case 15: {
++                            listLogCh.log(10000000, "ListWidget#processModelUpdateEvent event: %1 received - do nothing", (long)modelUpdateEvent.getUpdateType());
++                            break;
++                        }
++                        default: {
++                            listLogCh.log(10000, "ListWidget#processModelUpdateEvent unknown updateType: %1", (long)modelUpdateEvent.getUpdateType());
++                            break;
++                        }
++                    }
++                    break;
++                }
++                default: {
++                    listLogCh.log(10000, "ListWidget#processModelUpdateEvent unknown model type: %1", (long)modelUpdateEvent.getModelType());
++                }
++            }
++        }
++    }
+edit ListWidget/afterPaint(RedrawContext)
+-        int n = this.toolTipLine - this.lineOffset;
+-        if (this.isInvalid() && this.toolTipLine != -1 && 0 <= n && n < this.cellWidgetTable.length) {
+-            this.toolTip.showListToolTip(this.model, this.cellWidgetTable[n], this.toolTipLine, this.toolTipCursorPos, this.visibleRowsPerPage, this.y + (this.toolTipCursorPos - this.pageLine) * this.terminal.getLayout().getRowOverall());
++        if (this.isInvalid() && this.toolTipLine != -1 && this.toolTipLine - this.lineOffset < this.cellWidgetTable.length) {
++            this.toolTip.showListToolTip(this.model, this.cellWidgetTable[this.toolTipLine - this.lineOffset], this.toolTipLine, this.toolTipCursorPos, this.visibleRowsPerPage, this.y + (this.toolTipCursorPos - this.pageLine) * this.terminal.getLayout().getRowOverall());
+edit ListWidget/contentChanged(int)
+     protected void contentChanged(int n) {
++        listLogCh.log(10000000, "ListWidget#contentChanged model is: %1", (Object)this.model);
+replace ListWidget/showToolTip(int, int, boolean) =17e3540c
++    public void showToolTip(int n, int n2, boolean bl) {
++        listLogCh.log(10000000, "ListWidget#showTooltip itemline: %1, cursorPos: %2 ", (long)n, (long)n2);
++        listLogCh.log(10000000, "ListWidget#showTooltip show: %1, isInvalid: %2 ", bl, this.isInvalid());
++        if (this.toolTip != null) {
++            if (bl) {
++                this.toolTipLine = n;
++                this.toolTipCursorPos = n2;
++                if (!this.isInvalid()) {
++                    this.toolTip.showListToolTip(this.model, this.cellWidgetTable[this.toolTipLine - this.lineOffset], this.toolTipLine, this.toolTipCursorPos, this.visibleRowsPerPage, this.y + (this.toolTipCursorPos - this.pageLine) * this.terminal.getLayout().getRowOverall());
++                }
++            } else {
++                this.toolTipLine = this.toolTipCursorPos = -1;
++                this.toolTip.hide(this.model);
++            }
++        }
++    }

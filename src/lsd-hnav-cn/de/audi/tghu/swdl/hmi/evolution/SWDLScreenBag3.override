@@ -1,0 +1,3 @@
+edit SWDLScreenBag3/swdlSettingsChooseMedia(SWDLScreenFactory)
+-        checkBoxWidget.setLabelId(177178);
++        checkBoxWidget.setLabelId(177177);

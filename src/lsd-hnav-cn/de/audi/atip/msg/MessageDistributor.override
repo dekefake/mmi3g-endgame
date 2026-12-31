@@ -1,0 +1,2 @@
+add after MessageDistributor/LANGUAGE_CHANGED_HMI_ONLY
++    public static final int UPDATE_ENGINEERING_MENU_STATE_ASIA = 48;

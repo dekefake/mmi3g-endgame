@@ -1,0 +1,169 @@
+edit AddressBookScreenBag5/adrSpellerAsiaJP(AddressBookScreenFactory)
+-        ListWidget listWidget = new ListWidget(393, 228, 260, 150);
++        ListWidget listWidget = new ListWidget(393, 229, 260, 150);
+edit AddressBookScreenBag5/adrSpellerAsiaCN(AddressBookScreenFactory)
+         labelWidget.setTextId(77031);
++        labelWidget.setFonts(FontFactory.getFonts(0));
+@@
+         spellerRendererChinaEvolution.setSubmitTextIDs(new int[]{77233, 77234});
++        spellerRendererChinaEvolution.add(labelWidget);
+@@
+-        fishcanWidgetEvolution.add(labelWidget);
+edit AddressBookScreenBag5/adrDetailEditNamePhonetic(AddressBookScreenFactory)
+         choiceLabelWidget.setContent(new int[]{77238, 77239});
++        choiceLabelWidget.setAlignment(1, 5);
+@@
+         choiceLabelWidget.setHighlighted(true);
++        choiceLabelWidget.setFonts(FontFactory.getFonts(0));
+@@
+-        spellerRendererJapanEvolution.setSubmitTextIDs(new int[]{77236, 77237});
++        spellerRendererJapanEvolution.setSubmitTextIDs(new int[]{77028, 77237});
+edit AddressBookScreenBag5/adrDetailEditNameAsiaCN(AddressBookScreenFactory)
+-        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(2, 100, 60, 600, 362);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(0, 100, 60, 600, 362);
+edit AddressBookScreenBag5/adrDetailEditNameAsiaJP(AddressBookScreenFactory)
+-        ListWidget listWidget2 = new ListWidget(393, 228, 260, 150);
++        ListWidget listWidget2 = new ListWidget(393, 229, 260, 150);
+edit AddressBookScreenBag5/adrEditFormTelEditMainJP(AddressBookScreenFactory)
+-        LabelWidget labelWidget2 = new LabelWidget(394, 234, 256, 131);
+-        labelWidget2.setAlignment(1, 5);
+-        labelWidget2.setTextId(77235);
+-        labelWidget2.setMultiline(true);
+@@
+-        spellerRendererJapanEvolution.setUsageInformation(labelWidget2);
+edit AddressBookScreenBag5/adrImportSpellerCN(AddressBookScreenFactory)
+         labelWidget.setTextId(77148);
++        labelWidget.setFonts(FontFactory.getFonts(0));
+@@
+         spellerRendererChinaEvolution.setSubmitTextIDs(new int[]{77233, 77234});
++        spellerRendererChinaEvolution.add(labelWidget);
+@@
+-        fishcanWidgetEvolution.add(labelWidget);
+edit AddressBookScreenBag5/adrImportSpellerJP(AddressBookScreenFactory)
+-        ListWidget listWidget = new ListWidget(393, 228, 260, 150);
++        ListWidget listWidget = new ListWidget(393, 229, 260, 150);
+edit AddressBookScreenBag5/adrExportSpellerCN(AddressBookScreenFactory)
+         labelWidget.setTextId(77148);
++        labelWidget.setFonts(FontFactory.getFonts(0));
+@@
+         spellerRendererChinaEvolution.setSubmitTextIDs(new int[]{77233, 77234});
++        spellerRendererChinaEvolution.add(labelWidget);
+@@
+         ListWidget listWidget = new ListWidget(393, 193, 260, 200);
++        listWidget.setBitmaps(new int[]{8075, 8076, 8077});
+@@
+-        fishcanWidgetEvolution.add(labelWidget);
+edit AddressBookScreenBag5/adrExportSpellerJP(AddressBookScreenFactory)
+-        ListWidget listWidget = new ListWidget(393, 228, 260, 150);
++        ListWidget listWidget = new ListWidget(393, 229, 260, 150);
++        listWidget.setBitmaps(new int[]{8075, 8076, 8077});
+edit AddressBookScreenBag5/adrSetupNameCN(AddressBookScreenFactory)
+         labelWidget.setTextId(77119);
++        labelWidget.setFonts(FontFactory.getFonts(0));
+@@
+         spellerRendererChinaEvolution.setSubmitTextIDs(new int[]{77233, 77234});
++        spellerRendererChinaEvolution.add(labelWidget);
+@@
+-        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(2, 100, 60, 600, 362);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(0, 100, 60, 600, 362);
+@@
+-        fishcanWidgetEvolution.add(labelWidget);
+edit AddressBookScreenBag5/adrSetupNameJP(AddressBookScreenFactory)
+-        spellerRendererJapanEvolution.setSubmitTextIDs(new int[]{77236, 77237});
++        spellerRendererJapanEvolution.setSubmitTextIDs(new int[]{77028, 77237});
+@@
+-        ListWidget listWidget2 = new ListWidget(393, 228, 260, 150);
++        ListWidget listWidget2 = new ListWidget(393, 229, 260, 150);
+edit AddressBookScreenBag5/adrDetailEditNameNumberAsiaCN(AddressBookScreenFactory)
+-        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(2, 100, 60, 600, 362);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(0, 100, 60, 600, 362);
+edit AddressBookScreenBag5/adrDetailEditNameNumberAsiaJP(AddressBookScreenFactory)
+-        ListWidget listWidget2 = new ListWidget(393, 228, 260, 150);
++        ListWidget listWidget2 = new ListWidget(393, 229, 260, 150);
+add after AddressBookScreenBag5/adrDetailEditNameNumberAsiaJP(AddressBookScreenFactory)
++    public static Screen adrSetupDeleteOPP1(AddressBookScreenFactory addressBookScreenFactory) {
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(77097);
++        labelWidget.setFonts(FontFactory.getFonts(1));
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(77241);
++        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 129, 115, 271);
++        cursorBarWidgetEvolution.setBitmaps(new int[]{8073, 8074, -1});
++        MultilineLabelWidget multilineLabelWidget = new MultilineLabelWidget();
++        multilineLabelWidget.setTextId(77242);
++        multilineLabelWidget.setFixedNumberOfRows(3);
++        ActionWidget actionWidget = new ActionWidget();
++        actionWidget.setLabelId0(77033);
++        actionWidget.setModelID(70212);
++        ActionWidget actionWidget2 = new ActionWidget();
++        actionWidget2.setLabelId0(77034);
++        actionWidget2.setEvent(70165);
++        MenuWidget menuWidget = new MenuWidget(59, 142, 594, 271);
++        menuWidget.setToolTipTime(10000);
++        menuWidget.setCursorInitPos(4);
++        menuWidget.add(cursorBarWidgetEvolution);
++        menuWidget.add(multilineLabelWidget);
++        menuWidget.add(actionWidget);
++        menuWidget.add(actionWidget2);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
++        fishcanWidgetEvolution.setBitmaps(new int[]{8010, 8011, 8012});
++        fishcanWidgetEvolution.add(labelWidget2);
++        fishcanWidgetEvolution.add(menuWidget);
++        AbstractWidget abstractWidget = AddressBookScreenFactory.getRefWidget(0);
++        AbstractWidget abstractWidget2 = AddressBookScreenFactory.getRefWidget(38);
++        AbstractWidget abstractWidget3 = AddressBookScreenFactory.getRefWidget(40);
++        AbstractWidget abstractWidget4 = AddressBookScreenFactory.getRefWidget(41);
++        AbstractWidget abstractWidget5 = AddressBookScreenFactory.getRefWidget(43);
++        ScreenWidget screenWidget = CommonWidgetTemplates.createDefaultScreen(70116, addressBookScreenFactory, FontFactory.getFonts(0), AddressBookScreenFactory.getPaintArray(0));
++        screenWidget.setViews(new HMIView[]{actionWidget, AddressBookScreenFactory.refWidgets[1], AddressBookScreenFactory.refWidgets[2], AddressBookScreenFactory.refWidgets[3], AddressBookScreenFactory.refWidgets[4], AddressBookScreenFactory.refWidgets[5], AddressBookScreenFactory.refWidgets[6], AddressBookScreenFactory.refWidgets[7], AddressBookScreenFactory.refWidgets[8], AddressBookScreenFactory.refWidgets[9], AddressBookScreenFactory.refWidgets[10], AddressBookScreenFactory.refWidgets[11], AddressBookScreenFactory.refWidgets[12], AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[14]});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{AddressBookScreenFactory.refWidgets[42], AddressBookScreenFactory.refWidgets[41]}, {AddressBookScreenFactory.refWidgets[43], AddressBookScreenFactory.refWidgets[41], AddressBookScreenFactory.refWidgets[40], AddressBookScreenFactory.refWidgets[39], AddressBookScreenFactory.refWidgets[38]}, {AddressBookScreenFactory.refWidgets[13]}, {AddressBookScreenFactory.refWidgets[39], AddressBookScreenFactory.refWidgets[39], AddressBookScreenFactory.refWidgets[38]}, {AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13]}});
++        screenWidget.setReplacementWidgets(new int[]{68}, new AbstractWidget[]{AddressBookScreenFactory.getRefWidget(12)});
++        screenWidget.add(labelWidget);
++        screenWidget.add(fishcanWidgetEvolution);
++        screenWidget.add(abstractWidget);
++        screenWidget.add(abstractWidget2);
++        screenWidget.add(abstractWidget3);
++        screenWidget.add(abstractWidget4);
++        screenWidget.add(abstractWidget5);
++        return screenWidget;
++    }
++    public static Screen adrSetupDeleteOPP2(AddressBookScreenFactory addressBookScreenFactory) {
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(77097);
++        labelWidget.setFonts(FontFactory.getFonts(1));
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(77241);
++        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 129, 115, 271);
++        cursorBarWidgetEvolution.setBitmaps(new int[]{8073, 8074, -1});
++        MultilineLabelWidget multilineLabelWidget = new MultilineLabelWidget();
++        multilineLabelWidget.setTextId(77243);
++        multilineLabelWidget.setFixedNumberOfRows(5);
++        MenuWidget menuWidget = new MenuWidget(59, 142, 594, 271);
++        menuWidget.notifyFocused(true);
++        menuWidget.setToolTipTime(10000);
++        menuWidget.setCursorInitPos(5);
++        menuWidget.add(cursorBarWidgetEvolution);
++        menuWidget.add(multilineLabelWidget);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
++        fishcanWidgetEvolution.setBitmaps(new int[]{8010, 8011, 8012});
++        fishcanWidgetEvolution.add(labelWidget2);
++        fishcanWidgetEvolution.add(menuWidget);
++        AbstractWidget abstractWidget = AddressBookScreenFactory.getRefWidget(0);
++        AbstractWidget abstractWidget2 = AddressBookScreenFactory.getRefWidget(38);
++        AbstractWidget abstractWidget3 = AddressBookScreenFactory.getRefWidget(40);
++        AbstractWidget abstractWidget4 = AddressBookScreenFactory.getRefWidget(41);
++        AbstractWidget abstractWidget5 = AddressBookScreenFactory.getRefWidget(43);
++        ScreenWidget screenWidget = new ScreenWidget(70117);
++        screenWidget.setScreenFactory(addressBookScreenFactory);
++        screenWidget.setKeyCode(1);
++        screenWidget.setEvent(1037);
++        screenWidget.setFonts(FontFactory.getFonts(0));
++        screenWidget.setPaints(AddressBookScreenFactory.getPaintArray(0));
++        screenWidget.setViews(new HMIView[]{AddressBookScreenFactory.refWidgets[1], AddressBookScreenFactory.refWidgets[2], AddressBookScreenFactory.refWidgets[3], AddressBookScreenFactory.refWidgets[4], AddressBookScreenFactory.refWidgets[5], AddressBookScreenFactory.refWidgets[6], AddressBookScreenFactory.refWidgets[7], AddressBookScreenFactory.refWidgets[8], AddressBookScreenFactory.refWidgets[9], AddressBookScreenFactory.refWidgets[10], AddressBookScreenFactory.refWidgets[11], AddressBookScreenFactory.refWidgets[12], AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[14]});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{AddressBookScreenFactory.refWidgets[42], AddressBookScreenFactory.refWidgets[41]}, {AddressBookScreenFactory.refWidgets[43], AddressBookScreenFactory.refWidgets[41], AddressBookScreenFactory.refWidgets[40], AddressBookScreenFactory.refWidgets[39], AddressBookScreenFactory.refWidgets[38]}, {AddressBookScreenFactory.refWidgets[13]}, {AddressBookScreenFactory.refWidgets[39], AddressBookScreenFactory.refWidgets[39], AddressBookScreenFactory.refWidgets[38]}, {AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13]}});
++        screenWidget.setReplacementWidgets(new int[]{68}, new AbstractWidget[]{AddressBookScreenFactory.getRefWidget(12)});
++        screenWidget.add(labelWidget);
++        screenWidget.add(fishcanWidgetEvolution);
++        screenWidget.add(abstractWidget);
++        screenWidget.add(abstractWidget2);
++        screenWidget.add(abstractWidget3);
++        screenWidget.add(abstractWidget4);
++        screenWidget.add(abstractWidget5);
++        return screenWidget;
++    }

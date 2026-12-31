@@ -1,0 +1,12 @@
+drop StationImpl/StationImpl(String, long, int, short, short, int, boolean, boolean, boolean, boolean, boolean, boolean) =bd5709ef
+add after StationImpl/StationImpl()
++    public StationImpl(String string, long l, int n, short s, short s2, int n2, boolean bl, boolean bl2, boolean bl3, boolean bl4, boolean bl5) {
++        super(string, l, n, s, s2, n2, bl, bl2, bl3, bl4, bl5);
++    }
+edit StationImpl/StationImpl(Station)
+-        super(station.name, station.frequency, station.pi, station.receptionQuality, station.ptyCode, station.waveband, station.rds, station.tp, station.ta, station.tmc, station.scrollingPS, station.hd);
++        super(station.name, station.frequency, station.pi, station.receptionQuality, station.ptyCode, station.waveband, station.rds, station.tp, station.ta, station.tmc, station.scrollingPS);
+edit StationImpl/decodePayload(DataInputStream)
+-        this.hd = dataInputStream.readBoolean();
+edit StationImpl/encodePayload(DataOutputStream)
+-        dataOutputStream.writeBoolean(this.hd);

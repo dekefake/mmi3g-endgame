@@ -1,0 +1,48 @@
+add after import org.dsi.ifc.telephone.CallInformation
++import de.audi.atip.base.Framework;
++import de.audi.atip.sysapp.SysConst;
+edit PhoneUtils/privatize(String)
+         }
++        if (ModelAccess.getModels().privateModeChoice.getValue() == 0) {
+         return "********";
+     }
++        return string;
++    }
+replace PhoneUtils/updateConferenceMembers(CallInformation[], boolean) =860ca0c5
++    public static void updateConferenceMembers(CallInformation[] callInformationArray, boolean bl) {
++        ListModelApp listModelApp = ModelAccess.getModels().conferenceMembersList;
++        listModelApp.clear();
++        if (callInformationArray == null) {
++            System.err.println("PhoneUtils#updateConferenceMembers: No CC members available, clearing list!");
++            return;
++        }
++        listModelApp.setMaxColumns(3);
++        ListCell[] listCellArray = new ListCell[3];
++        int n = callInformationArray.length;
++        for (int i = 0; i < n; ++i) {
++            CallInformation callInformation = callInformationArray[i];
++            if (PhoneUtils.isConferenceCall(callInformation)) {
++                String string = callInformation.getTelRemName();
++                String string2 = callInformation.getTelRemNumber();
++                String string3 = ADBPhoneUtils.getDisplayName(string, string2);
++                listCellArray[0] = new TextListCell(PhoneUtils.privatize(string3));
++                listCellArray[1] = new TextListCell(string2);
++                listCellArray[2] = new IntegerListCell(bl ? 1 : 0);
++                listModelApp.addRow(listCellArray);
++            } else {
++                continue;
++            }
++        }
++    }
+add after PhoneUtils/getDisplayNumber(String, String)
++    public static String getCombiNumberAsia(String string) {
++        if (string == null || string.equals("")) {
++            return Framework.getHMIService().getText(37015);
++        }
++        return string;
++    }
+add after PhoneUtils/isInvalidNumber(String)
++    public static boolean isAsiaVariant() {
++        int n = SysConst.getSysConst(29);
++        return n == 2 || n == 3 || n == 4;
++    }

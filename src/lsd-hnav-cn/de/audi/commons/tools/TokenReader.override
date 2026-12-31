@@ -1,0 +1,11 @@
+drop TokenReader/tokens =86e1982b
+drop TokenReader/reReadLastLine =f65f092a
+drop TokenReader/getToken(int) =4568d917
+drop TokenReader/setReReadLastLine() =36353cb3
+drop TokenReader/getCurrentLine() =5775968c
+replace TokenReader/readTokens() =7ca72197
++    public String[] readTokens() throws IOException {
++        String string = super.readln();
++        String[] stringArray = Utils.tokenizeLine(string);
++        return stringArray;
++    }

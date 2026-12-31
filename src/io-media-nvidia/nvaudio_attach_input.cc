@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: _ZN6nv_uniC1EPKci=0x080b60a0 _ZN6nv_uniD1Ev=0x08062e08 __gxx_personality_sj0=0x08045c24 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -120,8 +122,8 @@ int attach_input(struct nv_graph *gr, const char *name, long long input)
     TRACE(0, fmt_trace, nvaudio_attach_input_attach_input);
     memset(err, 0, sizeof err);
     err[0] = 0x80002;
-    nv_lock(gr->stop_mutex, str_stop_mutex, src_file, 0x9f0);
-    nv_lock(gr->gr_mutex, str_gr_mutex, src_file, 0x9f1);
+    nv_lock(gr->stop_mutex, str_stop_mutex, src_file, LINE(2544));
+    nv_lock(gr->gr_mutex, str_gr_mutex, src_file, LINE(2545));
     gr->flags &= ~4;
     url = strdup(name);
     nv_path_squash(url);

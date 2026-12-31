@@ -1,0 +1,7 @@
+drop DSITIMTuner/ATTR_TIMRECORDINGSETTINGS =cd5eaacd
+replace DSITIMTuner/VERSION_MINOR =ae7881e9
++    public static final int VERSION_MINOR = 2;
+replace DSITIMTuner/GENERATOR_MINOR =e10cfaa3
++    public static final int GENERATOR_MINOR = 137;
+replace DSITIMTuner/GENERATOR_PATCH =a579db41
++    public static final int GENERATOR_PATCH = 11;

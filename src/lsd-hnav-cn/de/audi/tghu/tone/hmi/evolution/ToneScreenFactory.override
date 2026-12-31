@@ -1,0 +1,3 @@
+edit ToneScreenFactory/evaluateToneVolMainScreenTrafficInvisibleCondition()
+-            return ((RangeModel)ToneScreenFactory.getModel(100025)).getStatus() == 2 || SysConst.getSysConst(29) == 1 || SysConst.getSysConst(52) == 7;
++            return ((RangeModel)ToneScreenFactory.getModel(100025)).getStatus() == 2 || SysConst.getSysConst(29) == 1 || SysConst.getSysConst(52) == 7 || SysConst.getSysConst(52) == 8;

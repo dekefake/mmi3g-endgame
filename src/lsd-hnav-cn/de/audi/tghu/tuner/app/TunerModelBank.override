@@ -1,0 +1,44 @@
+drop TunerModelBank/COMBI_H_D_STATUS_LABEL =9600bc38
+drop TunerModelBank/HD_AVAILABLE_CHOICE =7461e0ca
+drop TunerModelBank/HD_NAME_EXTENSION_LABEL =66af28bb
+drop TunerModelBank/HD_RECEPTION_STATE_CHOICE =35a417b9
+drop TunerModelBank/MEMORY_LIST_STATION_TOOLTIP =3491f862
+drop TunerModelBank/TUN_HD_STATIONLIST_TOOLTIP =85372dff
+drop TunerModelBank/TUN_SETUP_H_D_STATION_INFO_CHOICE =0e5c4d5e
+drop TunerModelBank/TUN_SETUP_H_D_STATUS_CHOICE =839a6410
+drop TunerModelBank/combiHDStatusLabel =14cf3265
+drop TunerModelBank/hdAvailableChoice =40b4c2df
+drop TunerModelBank/hdNameExtensionLabel =2ad54554
+drop TunerModelBank/hdReceptionStateChoice =f46b3bd8
+drop TunerModelBank/memoryListStationTooltip =cb9f208b
+drop TunerModelBank/tunHdStationlistTooltip =5c41273e
+drop TunerModelBank/tunSetupHDStationInfoChoice =cf387676
+drop TunerModelBank/tunSetupHDStatusChoice =50a258f2
+add after TunerModelBank/SCAN_MODE_LABEL
++    public static final int SDARS_AVAILABLE_CHOICE = 10074;
+add after TunerModelBank/TUN_FUNC_D_A_B_INFO_SPEED_CHOICE
++    public static final int TUN_FUNC_RETURN_BUTTON = 10166;
+add after TunerModelBank/scanModeLabel
++    public ChoiceModelApp sdarsAvailableChoice = new ChoiceModel(10074);
+add after TunerModelBank/tunFuncDABInfoSpeedChoice
++    public ButtonModelApp tunFuncReturnButton = new ButtonModel(10166, 121);
+edit TunerModelBank/TunerModelBank()
+-        super(1, 174, 149);
++        super(1, 167, 143);
+@@
+-        this.models[171] = (HMIModel)((Object)this.combiHDStatusLabel);
+@@
+-        this.models[166] = (HMIModel)((Object)this.hdAvailableChoice);
+-        this.models[169] = (HMIModel)((Object)this.hdNameExtensionLabel);
+-        this.models[170] = (HMIModel)((Object)this.hdReceptionStateChoice);
+@@
+-        this.models[172] = (HMIModel)((Object)this.memoryListStationTooltip);
+@@
+         this.models[72] = (HMIModel)((Object)this.scanModeLabel);
++        this.models[74] = (HMIModel)((Object)this.sdarsAvailableChoice);
+@@
+-        this.models[173] = (HMIModel)((Object)this.tunHdStationlistTooltip);
++        this.models[166] = (HMIModel)((Object)this.tunFuncReturnButton);
+@@
+-        this.models[168] = (HMIModel)((Object)this.tunSetupHDStationInfoChoice);
+-        this.models[167] = (HMIModel)((Object)this.tunSetupHDStatusChoice);

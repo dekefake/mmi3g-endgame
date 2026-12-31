@@ -1,0 +1,8 @@
+drop import org.dsi.ifc.timtuner.TIMRecordingSettings =a509d323
+drop import com.harmanbecker.dsi.timtuner.TIMRecordingSettingsImpl =c437192b
+drop DSITIMTunerListenerImpl/updateTIMRecordingSettings(DSIStream) =e8147c49
+edit DSITIMTunerListenerImpl/processNotification(DSIStream)
+-                case 6: {
+-                    this.updateTIMRecordingSettings(dsiStream);
+-                    break;
+-                }

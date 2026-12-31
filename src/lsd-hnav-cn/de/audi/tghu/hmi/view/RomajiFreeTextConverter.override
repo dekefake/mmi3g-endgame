@@ -1,0 +1,165 @@
+replace RomajiFreeTextConverter/STRING_ALL_CHARS =d8b67912
++    private static final String STRING_ALL_CHARS = "abcdefghijklmnopqrstuvwxyz\u30fc";
+edit RomajiFreeTextConverter/convertRomajis(String, String[])
+                                 break block0;
+                             }
+                             case 'E': {
+-                                string3 = "\u3079";
++                                string3 = "\u3067";
+                                 break block0;
+                             }
+                             case 'H': {
+-                                string3 = "\u3073";
++                                if (n > 2) {
++                                    switch (string.charAt(2)) {
++                                        case 'A': {
++                                            string3 = "\u3067\u3083";
++                                            break block0;
++                                        }
++                                        case 'E': {
++                                            string3 = "\u3067\u3047";
++                                            break block0;
++                                        }
++                                        case 'I': {
++                                            string3 = "\u3067\u3043";
++                                            break block0;
++                                        }
++                                        case 'O': {
++                                            string3 = "\u3067\u3087";
++                                            break block0;
++                                        }
++                                        case 'U': {
++                                            string3 = "\u3067\u3085";
++                                            break block0;
++                                        }
++                                    }
++                                    AbstractWidget.logChannel.log(10000, "SpellerControllerJapan#getValidRomajis unknown character sequence entered: %1", (Object)string);
++                                    break block0;
++                                }
++                                string2 = STRING_AEIOU;
+@@
+                             case 'I': {
+-                                string3 = "\u3075\u3047";
++                                string3 = "\u3075\u3043";
+@@
+                             }
+                             case 'W': {
+-                                if (n > 3) {
+-                                    switch (string.charAt(3)) {
++                                if (n > 2) {
++                                    switch (string.charAt(2)) {
+                                         case 'A': {
+                                             string3 = "\u3050\u3041";
+@@
+                                             string3 = "\u3057\u3083";
+                                             break block0;
+                                         }
+                                         case 'E': {
+-                                            string3 = "\u304f\u3047";
++                                            string3 = "\u3057\u3047";
+                                             break block0;
+                                         }
+                                         case 'I': {
+-                                            string3 = "\u304f\u3043";
++                                            string3 = "\u3057";
+                                             break block0;
+                                         }
+                                         case 'O': {
+-                                            string3 = "\u304f\u3049";
++                                            string3 = "\u3057\u3087";
+                                             break block0;
+                                         }
+                                         case 'U': {
+-                                            string3 = "\u304f\u3045";
++                                            string3 = "\u3057\u3085";
+                                             break block0;
+                                         }
+                                     }
+                                     AbstractWidget.logChannel.log(10000, "SpellerControllerJapan#getValidRomajis unknown character sequence entered: %1", (Object)string);
+                                     break block0;
+                                 }
+                                 string2 = STRING_AEIOU;
+                                 break block0;
+                             }
+                             case 'I': {
+@@
+                             case 'S': {
+                                 if (n > 2) {
+                                     switch (string.charAt(2)) {
+                                         case 'A': {
+-                                            string3 = "\u3063\u3041";
++                                            string3 = "\u3064\u3041";
+                                             break block0;
+                                         }
+                                         case 'E': {
+-                                            string3 = "\u3063\u3047";
++                                            string3 = "\u3064\u3047";
+                                             break block0;
+                                         }
+                                         case 'I': {
+-                                            string3 = "\u3063\u3043";
++                                            string3 = "\u3064\u3043";
+                                             break block0;
+                                         }
+                                         case 'O': {
+-                                            string3 = "\u3063\u3049";
++                                            string3 = "\u3064\u3049";
+                                             break block0;
+                                         }
+                                         case 'U': {
+-                                            string3 = "\u3063";
++                                            string3 = "\u3064";
+                                             break block0;
+                                         }
+                                     }
+@@
+                                 break block0;
+                             }
+                             case 'U': {
+-                                string3 = "\u3063";
++                                string3 = "\u3064";
+                                 break block0;
+                             }
+                             case 'W': {
+@@
+                             case 'I': {
+-                                string3 = "\u3046\u3047";
++                                string3 = "\u3046\u3043";
+@@
+                                     string2 = STRING_AEIOU;
+                                     break block0;
+                                 }
+                                 case 'I': {
+-                                    string3 = "\u3063\u3073";
++                                    string3 = "\u3063\u3046\u3043";
+                                     break block0;
+                                 }
+                                 case 'O': {
+@@
+                                     }
+                                     AbstractWidget.logChannel.log(10000, "SpellerControllerJapan#getValidRomajis unknown character sequence entered: %1", (Object)string);
+                                     break block0;
+                                 }
+-                                string2 = STRING_AEIOUY;
++                                string2 = "ae";
+                                 break block0;
+                             }
+                             case 'N': {
+                                 string3 = "\u3093";
+@@
+                                                 }
+                                                 AbstractWidget.logChannel.log(10000, "SpellerControllerJapan#getValidRomajis unknown character sequence entered: %1", (Object)string);
+                                                 break block0;
+                                             }
+-                                            string2 = STRING_AEIOUY;
++                                            string2 = "ae";
+                                             break block0;
+                                         }
+                                         case 'N': {
+                                             string3 = "\u3063\u3093";
+@@
+-                                string2 = "abeiknotuy";
++                                string2 = "aeiknotuy";
+@@
+-                    string2 = "abeiknotuxy";
++                    string2 = "aeiknotuxy";

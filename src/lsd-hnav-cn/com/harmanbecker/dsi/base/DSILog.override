@@ -1,0 +1,34 @@
+replace DSILog/traceLevels =2d2570eb
++    int[] traceLevels = new int[]{64, 2, 32, 64, 64};
+replace DSILog/trace =0c2a3d1c
++    private Tracer trace = null;
+add after DSILog/logServer
++    boolean[] validLogLevels = new boolean[]{false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, false, false, false, true, true, false, false, false, false, true};
+edit DSILog/DSILog()
+-        this.traceLevels = new int[] { 64, 2, 32, 64, 64 };
+-        this.trace = null;
+@@
+-            catch (final IllegalArgumentException ex) {
++            catch (IllegalArgumentException illegalArgumentException) {
+@@
+-                System.err.println(((Throwable)ex).getMessage());
++                System.err.println(((Throwable)illegalArgumentException).getMessage());
+@@
+-        final String propertyLogPort = JDSIProperties.getPropertyLogPort();
++        String string = JDSIProperties.getPropertyLogPort();
+@@
+-        if (null != propertyLogPort && 0 < propertyLogPort.length()) {
+-            this.logServer = this.openLogServer(propertyLogPort);
++        if (null != string && 0 < string.length()) {
++            this.logServer = this.openLogServer(string);
+replace DSILog/isValidLogLevel(int) =45ce5c0c
++    private boolean isValidLogLevel(int n) {
++        boolean bl = false;
++        try {
++            bl = this.validLogLevels[5 * n + this.logLevel];
++        }
++        catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
++            System.err.print("E");
++        }
++        return bl;
++    }

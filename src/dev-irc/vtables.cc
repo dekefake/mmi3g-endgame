@@ -292,7 +292,7 @@ extern const Vtable<4> vtable_E0804801c __asm__("d_0806feac") = {
     }
 };
 
-#ifndef HNAV_US
+#ifndef NO_EXCEPTION_RU
 extern const Vtable<4> vtable_E08051cbc __asm__("d_0807004c") = {
     0, 0, {
         FUN_0806255c, FUN_080625d0, FUN_08052f3c, FUN_08052f5c
@@ -312,10 +312,19 @@ extern const Vtable<3> vtable_08071988 __asm__("d_08071980") = {
     }
 };
 
-extern const Vtable<12> vtable_CGIrcLogBase __asm__("d_08071994") = {
+#ifdef OLD_IRC
+#define IRC_LOG_SLOTS 11
+#else
+#define IRC_LOG_SLOTS 12
+#endif
+
+extern const Vtable<IRC_LOG_SLOTS> vtable_CGIrcLogBase __asm__("d_08071994") = {
     0, 0, {
         __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual,
-        __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual,
+        __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual, __cxa_pure_virtual,
+#ifndef OLD_IRC
+        __cxa_pure_virtual,
+#endif
         FUN_08061d5c, FUN_08061d2c
     }
 };

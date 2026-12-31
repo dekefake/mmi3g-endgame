@@ -1,0 +1,21 @@
+edit AddressBookScreenBag1/adrCapacity(AddressBookScreenFactory)
+-        LabelWidget labelWidget2 = new LabelWidget(144, 141, 506, 45);
++        LabelWidget labelWidget2 = new LabelWidget(144, 146, 506, 45);
+@@
+-        ContainerCellWidget containerCellWidget = new ContainerCellWidget(144, 191, 506, 45);
++        ContainerCellWidget containerCellWidget = new ContainerCellWidget(144, 196, 506, 45);
+@@
+-        ContainerCellWidget containerCellWidget2 = new ContainerCellWidget(144, 241, 506, 45);
++        ContainerCellWidget containerCellWidget2 = new ContainerCellWidget(144, 246, 506, 45);
+@@
+-        LabelWidget labelWidget3 = new LabelWidget(144, 291, 506, 45);
++        LabelWidget labelWidget3 = new LabelWidget(144, 296, 506, 45);
+@@
+-        ContainerCellWidget containerCellWidget3 = new ContainerCellWidget(144, 341, 506, 45);
++        ContainerCellWidget containerCellWidget3 = new ContainerCellWidget(144, 346, 506, 45);
+edit AddressBookScreenBag1/adrEditForm(AddressBookScreenFactory)
+-        textfieldWidgetEvolution5.setLabelId0(77054);
++        textfieldWidgetEvolution5.setLabelId0(77021);
+edit AddressBookScreenBag1/adrEditFormTelDetail(AddressBookScreenFactory)
+-        textfieldWidgetEvolution.setLabelId0(77047);
++        textfieldWidgetEvolution.setLabelId0(77064);

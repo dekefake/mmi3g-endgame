@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Split GCC -ffunction-sections assembly of FUN_xxxxxxxx functions into one file per function (c_xxxxxxxx.s), each
 hidden unless the exports list names it, so every function links as its own object. References to the FUN_ address
-of an import's PLT entry or of an export, and to the d_ address of an imported object, use that name. An optional map of 'symbol address' lines first renames
+of an import's PLT entry or of an export, to the d_ address of an imported object and to the s_ address of an exported
+string, use that name. An optional map of 'symbol address' lines first renames
 symbols GCC names itself (constructors, destructors, thunks, vtables) to their FUN_/d_ address; a .rodata run whose
 .LC literals are all in the map is dropped, its firmware copy is used; functions left
 without an address are dropped as unused. A weak one below the source's first own function is the link's copy from an
@@ -17,13 +18,19 @@ import os
 import re
 import sys
 
+DATA = 0x093caf60
 SEC = re.compile(r"^\t\.section\t\.(?:text|gnu\.linkonce\.t)\.([^,]+),|^\.section\t\.(FUN_[0-9a-f]{8}),")
 REF = re.compile(r"\bFUN_([0-9a-f]{8})\b")
 DREF = re.compile(r"\bd_([0-9a-f]{8})\b")
+SREF = re.compile(r"\bs_([0-9a-f]{8})\b")
 VAR = re.compile(r"^(?:\t\.global\td_\w+\n)?(\t\.section\t\.(data|bss)\.d_([0-9a-f]{8}),[^\n]*\n"
                  r"(?:(?!\t\.(?:section|text|global|weak|local|comm|ident)\b).*\n)*)", re.M)
 WEAKVAR = re.compile(r"^\t\.weak\t(d_[0-9a-f]{8})\n\t\.section\t\.gnu\.linkonce\.[bd]\.\1,[^\n]*\n"
                      r"(?:(?!\t\.(?:section|text|global|weak|local|comm|ident)\b).*\n)*", re.M)
+
+
+def is_code(address, data):
+    return address < data or 0xf0000000 <= address < 0xf0000000 + DATA
 
 
 def drop_bound_literals(text, syms):
@@ -35,7 +42,7 @@ def drop_bound_literals(text, syms):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith(("--data=", "--lits=", "--objend=", "--sections=", "--weak=", "--thunks"))]
-    data = int(next((a[7:] for a in sys.argv[1:] if a.startswith("--data=")), "0x093caf60"), 16)
+    data = int(next((a[7:] for a in sys.argv[1:] if a.startswith("--data=")), "%x" % DATA), 16)
     lits = next((a[7:] for a in sys.argv[1:] if a.startswith("--lits=")), None)
     objend = next((a[9:] for a in sys.argv[1:] if a.startswith("--objend=")), None)
     objend = set(open(objend).read().split()) if objend else set()
@@ -48,7 +55,7 @@ def main():
     if len(args) > 4:
         for line in open(args[4]):
             k, a = line.split()
-            syms[k] = ("FUN_%08x" if int(a, 16) < data else "d_%08x") % int(a, 16)
+            syms[k] = ("FUN_%08x" if is_code(int(a, 16), data) else "d_%08x") % int(a, 16)
             if k.startswith("_ZThn"):
                 thunks.add(syms[k])
     exported = set(open(exports).read().split())
@@ -111,6 +118,7 @@ def main():
             continue
         elif funcs:
             line = REF.sub(lambda r: named.get(r.group(1), r.group(0)), line)
+            line = SREF.sub(lambda r: named.get(r.group(1), r.group(0)), line)
             funcs[-1][1].append(DREF.sub(lambda r: imported.get(r.group(1), r.group(0)), line))
         elif not line.startswith("\t.file"):
             head.append(line)

@@ -1,0 +1,4 @@
+edit AppSettings/setCurrentModelValues()
+-        Framework.getSysApp();
+-        long l = SysApp.getCurrentTime();
++        long l = Framework.getSysApp().getCurrentTime();

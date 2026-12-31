@@ -1,0 +1,6 @@
+add after FullScreenObserver/FullScreenObserver(TVContent)
++    void updateCASState(int n) {
++        if (n != 0) {
++            this.leaveFullScreenMode();
++        }
++    }

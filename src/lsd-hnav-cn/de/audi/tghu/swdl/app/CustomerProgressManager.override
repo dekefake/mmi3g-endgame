@@ -1,0 +1,3 @@
+edit CustomerProgressManager/indicatePopUp(int, String, byte, int, int, String)
+-                this.showErrorScreen(Utilities.formatMessage(this.getI18nText(177198), new String[]{string, this.getUpdateNameLabel().getText(), Integer.toString(n2), Integer.toString(n3)}));
++                this.showErrorScreen(Utilities.formatMessage(this.getI18nText(177199), new String[]{string, PopupHandler.getFileErrorText(n2), Integer.toString(n2), Integer.toString(n3)}));

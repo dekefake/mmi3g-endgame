@@ -146,7 +146,7 @@ public class TraceActivator implements BundleActivator, ITraceRegistry, IExtensi
             final String s = (String)propertyNames.nextElement();
             printWriter.print(s);
             printWriter.print('=');
-            final String s2 = (String)((Hashtable)properties).get(s);
+            final String s2 = (String)properties.get(s);
             printWriter.println(s2);
         }
     }

@@ -1,0 +1,254 @@
+drop SpellerControllerChina/checkUniqueMatch() =f7c00155
+drop SpellerControllerChina/ensureValidCirclePosition() =ab0ea5a4
+replace SpellerControllerChina/editMode =f8d1fffd
++    public int editMode = -1;
+edit SpellerControllerChina/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+-    public void connected(HMITerminalImpl hMITerminalImpl, AbstractScreenFactory abstractScreenFactory, boolean bl) {
++    public void connected(HMITerminalImpl hmiTerminalImpl, AbstractScreenFactory abstractScreenFactory, boolean b) {
+@@
+-        super.connected(hMITerminalImpl, abstractScreenFactory, bl);
++        super.connected(hmiTerminalImpl, abstractScreenFactory, b);
+@@
+-                    if (bl) {
++                    if (b) {
+@@
+                         this.enteredChars.append(matchspellerModelGUI.getText());
+                         this.setTextFieldCursorPosition(this.enteredChars.length());
++                    } else {
++                        this.circlePosition = this.controlSet.getLength();
++                    }
++                    if (b) {
++                        this.resetPreviewListFocus();
+                         break;
+                     }
+-                    this.circlePosition = this.controlSet.getLength();
+                     break;
+                 default:
+@@
+             this.initializeSpellerType();
++            this.switchToMode(this.spellerMode);
+edit SpellerControllerChina/initializeSpellerType()
+                 this.processMatching();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+@@
+                 this.processMatchingZipPhone();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+@@
+                 this.processMatchingHouseNumber();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+edit SpellerControllerChina/initializePhoneCharacterSet()
+-        String string = "0123456789*#";
++        String string = "0123456789+*#";
+edit SpellerControllerChina/handleKeyMovedMatrixList(JoystickEvent)
+         ISpellerController.spellerLogCh.log(10000000, "SpellerControllerChina#handleKeyMovedMatrixList focusOnMatrix: %1 eventDirection: %2", this.focusOnMatrix, (long)joystickEvent.getDirection());
++        if (this.spellerMode == 1) {
++            if (this.matrixList != null) {
++                this.focusOnMatrix = true;
++            } else {
++                ISpellerController.spellerLogCh.log(10000, "SpellerControllerChina#handleKeyMovedMatrixList spellerMode is MODE_KANJI_CONV but matrixList is null: %1", (Object)this.matrixList);
++            }
++        }
+@@
+-        } else if (joystickEvent.getDirection() == 6) {
++        } else if (this.spelledInPinYin.length() > 0 && joystickEvent.getDirection() == 6) {
+edit SpellerControllerChina/handleKeyMovedPreviewList(JoystickEvent)
+-                if (this.previewList.isOnScreen() && this.focusedPreviewListRow < this.matchCount - 1) {
+-                    if (this.focusedPreviewListRow + 1 < this.previewList.getVisibleRowsPerPage()) {
++                final int n = (this.previewList.getNumberOfRows() <= this.previewList.getVisibleRowsPerPage()) ? this.previewList.getNumberOfRows() : this.previewList.getVisibleRowsPerPage();
++                if (this.previewList.isOnScreen() && this.focusedPreviewListRow < n) {
++                    if (this.focusedPreviewListRow + 1 < n) {
+@@
+-                        this.exitPressed();
+edit SpellerControllerChina/processModelUpdateEvent(ModelUpdateEvent)
+-                this.checkUniqueMatch();
+@@
+                 if (this.locked == 0) {
++                    final int currentCharacterSet = this.currentCharacterSet;
+@@
+                             this.processMatching();
+                             this.refreshView();
+-                            break block0;
++                            this.ensureValidCirclePosition(this.currentCharacterSet != currentCharacterSet);
++                            break;
+                         }
+@@
+                             this.processMatchingZipPhone();
+                             this.refreshView();
+-                            break block0;
++                            this.ensureValidCirclePosition(this.currentCharacterSet != currentCharacterSet);
++                            break;
+                         }
+@@
+                             this.processMatchingHouseNumber();
+                             this.refreshView();
+-                            break block0;
++                            this.ensureValidCirclePosition(this.currentCharacterSet != currentCharacterSet);
++                            break;
+                         }
++                        default:
+                     }
+edit SpellerControllerChina/processMatching()
+         this.characterSet.processMatching(this.validChars, MATCH_SPELLER_MATCH_SETS);
++        if (!(this.currentCharacterSet == 1 && this.characterSet.isMatchOnSet(1) || this.currentCharacterSet == 8 && this.characterSet.isMatchOnSet(8))) {
+@@
+         }
+     }
++    }
+replace SpellerControllerChina/processMatchingHouseNumber() =7ca68aff
++    private void processMatchingHouseNumber() {
++        this.characterSet.processMatching(this.validChars, HOUSE_NUMBER_SPELLER_MATCH_SETS);
++        if (!(this.currentCharacterSet == 64 && this.characterSet.isMatchOnSet(64) || this.currentCharacterSet == 2 && this.characterSet.isMatchOnSet(2))) {
++            if (this.characterSet.isMatchOnSet(64)) {
++                this.currentCharacterSet = 64;
++            } else {
++                ISpellerController.spellerLogCh.log(1000000, "SpellerControllerChina#processMatchingHouseNumber no match found - don't change set");
++            }
++        }
++    }
+edit SpellerControllerChina/pressedControl(int, boolean)
+                 this.pinYinCharSet();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+@@
+                 this.charsetToggle();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+edit SpellerControllerChina/charsetToggle()
+                 this.removeSpelledInPinYin();
++                this.updateMatrix();
++                this.controlSet.setExitType(0);
+@@
+             }
++            case 10: {
++                if ((this.currentCharacterSet & 2) != 0) {
++                    if (this.characterSet.isMatchOnSet(64)) {
++                        this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                        break;
++                    }
++                    ISpellerController.spellerLogCh.log(10000, "SpellerControllerChina#charsetToogle (match speller) control must not be enabled (focusable) if no match on this set: %1", 64L);
++                    break;
++                }
++                if ((this.currentCharacterSet & 0x40) != 0) {
++                    if (this.characterSet.isMatchOnSet(2)) {
++                        this.currentCharacterMainSet = this.currentCharacterSet = 2;
++                        break;
++                    }
++                    ISpellerController.spellerLogCh.log(10000, "SpellerControllerChina#charsetToogle (match speller) control must not be enabled (focusable) if no match on this set: %1", 2L);
++                    break;
++                }
++                ISpellerController.spellerLogCh.log(10000, "SpellerControllerChina#charsetToogle (match speller) invalid main set: %1", (long)this.currentCharacterMainSet);
++                this.currentCharacterMainSet = this.currentCharacterSet = 2;
++                break;
++            }
+             case 1: 
+@@
+-            case 9: 
+-            case 10: {
++            case 9: {
+edit SpellerControllerChina/pinYinCharSet()
+             case 0: {
+                 this.currentCharacterSet = 1;
+-                this.currentCharacterMainSet = 2;
++                this.currentCharacterMainSet = 8;
+                 break;
+edit SpellerControllerChina/refreshView()
+                 this.refreshViewTextSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewPinSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewPhoneSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewBluetoothSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewImportSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewIPSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewPasswordSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewDTMFSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+-        this.ensureValidCirclePosition();
+add after SpellerControllerChina/refreshView()
++    private void ensureValidCirclePosition(final boolean b) {
++        final int length = this.controlSet.getLength();
++        final int circlePosition = this.characterSet.getLength() + length - 1;
++        if (this.circlePosition > circlePosition) {
++            this.circlePosition = circlePosition;
++        }
++        boolean b2 = false;
++        if (this.circlePosition < length) {
++            if (!this.controlSet.isPositionEnabled(this.circlePosition)) {
++                this.incPosition(1);
++                if (this.oldCirclePosition != this.circlePosition) {
++                    this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++                    b2 = true;
++                }
++            }
++        }
++        else if (!this.characterSet.isPositionEnabled(this.circlePosition - length)) {
++            int circlePosition2 = this.characterSet.getNearestCharacterPosition(this.circlePosition - length);
++            if (circlePosition2 != -1) {
++                this.oldCirclePosition = this.circlePosition;
++                this.circlePosition = circlePosition2 + length;
++                this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++                b2 = true;
++            }
++            else {
++                if (this.controlSet.isEnabled(6)) {
++                    circlePosition2 = this.controlSet.getPositionOfControl(6);
++                }
++                else {
++                    for (int i = 0; i < length; ++i) {
++                        if (this.controlSet.isPositionEnabled(i)) {
++                            circlePosition2 = i;
++                            break;
++                        }
++                    }
++                }
++                if (circlePosition2 != -1) {
++                    this.oldCirclePosition = this.circlePosition;
++                    this.circlePosition = circlePosition2;
++                    this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++                    b2 = true;
++                }
++            }
++        }
++        if (b && !b2) {
++            this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++        }
++    }
+edit SpellerControllerChina/refreshViewTextSpeller()
+-        this.controlSet.setEnabled(4, n2 < this.textFieldMaxLength && n == 0);
++        this.controlSet.setEnabled(4, n2 < this.textFieldMaxLength && n == 0 && this.textFieldCursorPosition > 0);
+edit SpellerControllerChina/refreshViewMatchSpeller()
+             } else if ((this.currentCharacterSet & 0xF8) != 0) {
+-                this.controlSet.setEnabled(5, false);
++                this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(6));
+@@
+-                this.controlSet.setEnabled(5, false);
+-                this.controlSet.setEnabled(3, this.characterSet.isMatchOnSet(3));
++                this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(248));
++                this.controlSet.setEnabled(3, this.characterSet.isMatchOnSet(1));
+edit SpellerControllerChina/resetPreviewListFocus()
+     private void resetPreviewListFocus() {
++        if (this.previewList != null) {
+@@
+     }
++    }

@@ -1,4 +1,5 @@
 /* asmtree-syms: _ZN15CHBTraceArgListD1Ev=0x08061d04 _ZdlPv=0x0806a364 _ZN15CHBTraceCommandC1EPFivEPKcS3_=0x080696c8 _ZN15CHBTraceCommandD1Ev=0x08069708 _ZN23CHBTraceCommandRegistryC1Ev=0x08069534 _Znwj=0x0806a470 */
+#include "hbListLine.h"
 #include "CHBString.h"
 #include "CHBTraceStream.h"
 
@@ -136,7 +137,7 @@ void CHBTraceCommandRegistry::remove(CHBTraceCommand *cmd)
 
 const CHBTraceArg *&CHBTraceArgList::operator[](int index)
 {
-    if (hbListCheckIndex(this, index, 851))
+    if (hbListCheckIndex(this, index, HBLIST_LINE(851, 829)))
         return m_data[index];
     return m_default;
 }

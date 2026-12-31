@@ -1,0 +1,3 @@
+edit DSITunerAnnouncementImpl/getServiceAdapterVersion()
+-        return "1.0G1.138.3";
++        return "1.0G1.137.11";

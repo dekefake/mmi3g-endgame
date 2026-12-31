@@ -26,7 +26,7 @@ template class CGIrcLog<E08047ef4>;
 template class CGIrcLog<E08046e1c>;
 template class CGIrcLog<E080483d4>;
 template class CGIrcLog<E08046eb0>;
-#ifndef HNAV_US
+#ifndef NO_EXCEPTION_RU
 template class CGIrcLog<E08051cbc>;
 #endif
 template class CGIrcLog<E0804840c>;

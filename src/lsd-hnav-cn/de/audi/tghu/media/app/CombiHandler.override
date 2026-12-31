@@ -1,0 +1,118 @@
+replace CombiHandler/updateTitleLines() =37d3a39e
++    public void updateTitleLines() {
++        ChoiceModelApp choiceModelApp;
++        int n2;
++        choiceModelApp = this.mediaPlayer.modelBank.activeMediaChoice;
++        n2 = 0;
++        if (choiceModelApp.getValue() >= 0 && choiceModelApp.getStatus() == 1) {
++            switch (this.mediaPlayer.contentMgr.getActiveContentType()) {
++                case 4:
++                    String string = this.mediaPlayer.modelBank.videoChapterNumberLabel.getText();
++                    if (string != null && string.length() > 0) {
++                        n2 = 14;
++                        break;
++                    }
++                    n2 = this.getActiveSourceTitle();
++                    break;
++                case 1: {
++                    String string2;
++                    int n = this.mediaPlayer.sourceCtrl.getActiveSourceType();
++                    if (this.mediaPlayer.modelBank.mp3TrackDisplaySettingChoice.getValue() == 1 || n == 6 || n == 9) {
++                        string2 = this.mediaPlayer.modelBank.combiTrackNameLabel.getText();
++                        n2 = 13;
++                    } else {
++                        string2 = this.mediaPlayer.modelBank.combiDataFilenameLabel.getText();
++                        n2 = 17;
++                    }
++                    if (string2 == null || string2.length() == 0 || string2.equals("---")) {
++                        n2 = this.getActiveSourceTitle();
++                        break;
++                    }
++                    break;
++                }
++                default:
++                    String string2 = this.mediaPlayer.modelBank.combiTrackNameLabel.getText();
++                    if (string2 != null && string2.length() > 0 && !string2.equals("---")) {
++                        n2 = 13;
++                        break;
++                    }
++                    n2 = this.getActiveSourceTitle();
++                    break;
++            }
++        } else {
++            n2 = this.getActiveSourceTitle();
++        }
++        int n3 = 0;
++        switch (choiceModelApp.getStatus()) {
++            case 0: {
++                n3 = 2;
++                break;
++            }
++            case 1: {
++                if (this.mediaPlayer.sourceCtrl.getActiveSourceType() == 7) {
++                    n3 = 14;
++                    break;
++                }
++                if (choiceModelApp.getValue() < 0) {
++                    if (this.mediaPlayer.sourceCtrl.getActiveSourceType() == 9 || this.mediaPlayer.sourceCtrl.getActiveSourceType() == 10 || this.mediaPlayer.sourceCtrl.getActiveSourceType() == 11) {
++                        n3 = 7;
++                        break;
++                    }
++                    n3 = 1;
++                    break;
++                }
++                switch (this.mediaPlayer.contentMgr.getActiveContentType()) {
++                    case 6:
++                    case 7: {
++                        n3 = 0;
++                        break;
++                    }
++                    default:
++                        boolean bl2 = this.mediaPlayer.contentMgr.getActiveContentType() != 1 || this.mediaPlayer.modelBank.folderDepthChoice.getValue() == 0;
++                        int n = this.mediaPlayer.modelBank.mixChoice.getValue() == 1 ? 1 : 0;
++                        boolean bl3 = this.mediaPlayer.modelBank.repeatSettingChoice.getValue() != 0;
++                        boolean bl = this.mediaPlayer.modelBank.dataPlayingPlaylistChoice.getValue() == 1;
++                        if (n != 0) {
++                            if (bl3 && !bl) {
++                                n3 = bl2 ? 12 : 17;
++                                break;
++                            }
++                            n3 = bl2 ? 10 : 15;
++                            break;
++                        }
++                        if (bl3 && !bl) {
++                            n3 = bl2 ? 11 : 16;
++                            break;
++                        }
++                        n3 = bl2 ? 9 : 13;
++                        break;
++                }
++                break;
++            }
++            case 12: {
++                n3 = 3;
++                break;
++            }
++            case 11: {
++                n3 = 8;
++                break;
++            }
++            case 10: {
++                n3 = 7;
++                break;
++            }
++            case 16: {
++                n3 = 5;
++                break;
++            }
++            case 14:
++            case 15: {
++                n3 = 4;
++                break;
++            }
++            default:
++        }
++        this.sysModelBank.combiMediaTitleChoice.setValue(n2);
++        this.sysModelBank.combiMediaSubtitleChoice.setValue(n3);
++        this.titleLineGroup.flush();
++    }

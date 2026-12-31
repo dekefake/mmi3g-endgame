@@ -222,7 +222,7 @@ implements IServiceDelegateConfigurator {
             Version.isCompatible(this.compatibleDSIList);
         }
         this.table = new Maptable();
-        Enumeration enumeration = ((Hashtable)properties).keys();
+        Enumeration enumeration = properties.keys();
         while (enumeration.hasMoreElements()) {
             String string = (String)enumeration.nextElement();
             if (string.startsWith("org.dsi.ifc.")) {

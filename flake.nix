@@ -27,6 +27,7 @@
             BINUTILS_2_15 = tc.binutils-2_15;
             BINUTILS_2_16_1 = tc.binutils-2_16_1;
             BINUTILS_2_17 = tc.binutils-2_17;
+            BINUTILS_2_18 = tc.binutils-2_18;
             GCC_2_95_3 = tc.gcc-2_95_3;
             GCC_2_95_3_QNX_NTO = tc.gcc-2_95_3-qnx-nto;
             GCC_2_95_QNX_SRC = tc.gcc-2_95-qnx-src;
@@ -41,6 +42,7 @@
             QNX_HWI = tc.qnx-hwi;
             SUN_JDK_1_4_2 = tc.sun-jdk-1_4_2;
             SUN_JDK_1_5_0 = tc.sun-jdk-1_5_0;
+            JDT_3_1_0 = tc.jdt-3_1_0;
             ANT_1_6_5_SRC = tc.ant-1_6_5-src;
             COMMONS_CODEC_1_3_SRC = tc.commons-codec-1_3-src;
           };

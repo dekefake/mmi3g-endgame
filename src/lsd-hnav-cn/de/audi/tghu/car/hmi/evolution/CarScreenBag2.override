@@ -1,0 +1,30 @@
+edit CarScreenBag2/carSystemCabinLightC6(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67031);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67030);
+edit CarScreenBag2/carSystemExtlightSel(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67030);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67029);
+edit CarScreenBag2/carSystemExtlightCome(CarScreenFactory)
+-        labelWidget3.setTextId(67042);
++        labelWidget3.setTextId(67097);
+@@
+-        labelWidget4.setTextId(67101);
++        labelWidget4.setTextId(67098);
+@@
+-        labelWidget6.setTextId(67042);
++        labelWidget6.setTextId(67099);
+edit CarScreenBag2/carSystemWindowMain(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67033);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67032);
+edit CarScreenBag2/carACSetupEkbtMain(CarScreenFactory)
+-        comboBoxWidget2.setContent(new int[]{67042, 67043});
++        comboBoxWidget2.setContent(new int[]{67107, 67108});
+edit CarScreenBag2/carSystemInstrMain(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67029);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67028);
+edit CarScreenBag2/carSystemInstrVLevel(CarScreenFactory)
+-        labelWidget3.setTextId(67042);
++        labelWidget3.setTextId(67097);
+@@
+-        labelWidget6.setTextId(67042);
++        labelWidget6.setTextId(67097);

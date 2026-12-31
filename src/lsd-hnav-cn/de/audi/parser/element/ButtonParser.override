@@ -1,0 +1,53 @@
+replace ButtonParser/parseElement(String[], TokenReaderIFC) =1ec766db
++    public ScreenElementModel parseElement(String[] array, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        ButtonModel buttonModel = null;
++        if (array[0].toLowerCase().equals("button")) {
++            buttonModel = new ButtonModel();
++            try {
++                while (tokenReaderIFC.ready()) {
++                    tokenReaderIFC.mark();
++                    String[] tokens = tokenReaderIFC.readTokens();
++                    if (tokens.length > 0) {
++                        if (tokens[0].toLowerCase().equals("value")) {
++                            if (tokens.length != 5) {
++                                throw new ParseException("wrong number of arguments for value");
++                            }
++                            try {
++                                buttonModel.setKeyValue(this.getDataSource(tokens[1]), Integer.decode(tokens[2]).intValue(), Long.decode(tokens[3]).longValue(), tokens[4]);
++                            }
++                            catch (final NumberFormatException ex) {
++                                throw new ParseException("NAMESPACE or KEY param not a number");
++                            }
++                        } else if (!(!tokens[0].equals("label"))) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for LABEL");
++                            }
++                            buttonModel.setLabel(tokens[1]);
++                        } else if (tokens[0].equals("poll")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for POLL");
++                            }
++                            try {
++                                buttonModel.setRefreshInterval(Integer.decode(tokens[1]).intValue());
++                            }
++                            catch (final NumberFormatException ex2) {
++                                throw new ParseException("POLL not a number");
++                            }
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
++                        }
++                    }
++                }
++            }
++            catch (final IOException ex3) {
++                throw new ParseException("Could not read the next TokenLine!");
++            }
++            if (!buttonModel.areRequiredFieldsSet()) {
++                throw new ParseException("required BUTTON elements missing");
++            }
++        } else {
++            throw new ParseException("Wrong parser used: ButtonParser!");
++        }
++        return buttonModel;
++    }

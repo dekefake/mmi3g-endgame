@@ -1,0 +1,5 @@
+edit FileComparator/equals()
+             int n;
++            while (this.fis1.available() > 0 && this.fis2.available() > 0) {
+@@
+-            while (this.fis1.available() > 0 && this.fis2.available() > 0) {

@@ -1,0 +1,11 @@
+drop TraceServerLog/VERBOSE =27289408
+drop TraceServerLog/verbose(String) =99723105
+drop TraceServerLog/verbose(String, PrintStream) =de715151
+drop TraceServerLog/static {} =70d9fd9d
+add after TraceServerLog/WARN_PREFIX
++    static {
++        String string = System.getProperty(DEBUG_KEY, null);
++        if (string != null) {
++            debugEnabled = TraceServerLog.toBoolean(string, true);
++        }
++    }

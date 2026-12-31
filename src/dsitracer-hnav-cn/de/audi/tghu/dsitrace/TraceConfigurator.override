@@ -1,0 +1,98 @@
+drop TraceConfigurator/PROP_KEY_TRACE_PROXY_ID =e108c978
+drop TraceConfigurator/TRUE =58ce9591
+drop TraceConfigurator/FALSE =2e3e0656
+drop TraceConfigurator/OPTION_TRACE_STATS =fcbe14e6
+drop TraceConfigurator/OPTION_ASYNC_TRANSPORT_APPENDER =03327d49
+drop TraceConfigurator/options =0bdf05ac
+drop TraceConfigurator/configFileProperties =2559a729
+drop TraceConfigurator/DEACTIVATED =2b38fb1f
+drop TraceConfigurator/PROXY_IDGEN =8ed2958d
+drop TraceConfigurator/getConfig() =3fb92167
+drop TraceConfigurator/doInitOptions(Properties) =1e8d86f5
+add after TraceConfigurator/printConfig
++    private boolean registerExtensionPointAsService = true;
+edit TraceConfigurator/initConfigurator()
+-        long l = -1L;
+-        if (TraceServerLog.VERBOSE) {
+-            l = System.currentTimeMillis();
+-        }
++        String string = null;
+@@
+-            Properties properties = this.getConfig();
++            Properties properties = this.loadConfig();
+@@
+-            bl = DEACTIVATED;
++            string = properties.getProperty(CONFIG_USE_APPENDER, EMPTY_STRING);
++            string = string.trim();
++            bl = string == null || string.length() == 0;
+@@
+-            String string = "Trace deactivated.";
+-            this.log(string);
+-            throw new IllegalStateException(string);
++            String string2 = "Trace deactivated.";
++            this.log(string2);
++            throw new IllegalStateException(string2);
+@@
+-        if (TraceServerLog.VERBOSE) {
+-            long l2 = System.currentTimeMillis() - l;
+-            TraceServerLog.verbose("DSITracer (TraceConfigurator) configured in " + l2 + " ms.");
+         }
+-    }
+edit TraceConfigurator/loadConfig()
+-        long l = -1L;
+-        if (TraceServerLog.VERBOSE) {
+-            l = System.currentTimeMillis();
+-        }
+@@
+-                if (TraceServerLog.VERBOSE) {
+-                    long l2 = System.currentTimeMillis() - l;
+-                    TraceServerLog.verbose("configuration loaded in " + l2 + " ms.");
+-                }
+@@
+-            if (string.equalsIgnoreCase(NO_DELEGATE)) {
+-                DEACTIVATED = true;
+-                return properties;
+-            }
+@@
+             catch (Exception exception) {
++                string = null;
+                 this.logError("Reading traceConfig from " + string + " failed", exception);
+@@
+-                string = null;
+@@
+-        if (TraceServerLog.VERBOSE) {
+-            long l3 = System.currentTimeMillis() - l;
+-            TraceServerLog.verbose("configuration loaded in " + l3 + " ms.");
+-        }
+edit TraceConfigurator/doConfigureCore(Properties)
+-        String string2 = properties.getProperty(CONFIG_USE_APPENDER, EMPTY_STRING);
+-        string2 = string2.trim();
+-        DEACTIVATED = string2 == null || string2.length() == 0;
+@@
+         this.printConfig = TraceConfigurator.toBoolean(properties.getProperty(CONFIG_PRINT_CONFIGURATION), true);
++        this.registerExtensionPointAsService = TraceConfigurator.toBoolean(properties.getProperty(OPTION_EXTENSION_POINT_SERVICE), true);
+edit TraceConfigurator/getAllAppenders()
+-        if (DEACTIVATED) {
+-            return null;
+-        }
+@@
+-                Properties properties = this.getConfig();
++                Properties properties = this.loadConfig();
+@@
+-                this.doInitOptions(properties);
+edit TraceConfigurator/getBooleanOption(String)
+-        if (this.options != null) {
+-            return TraceConfigurator.toBoolean(this.options.getProperty(string), false);
++        if (OPTION_EXTENSION_POINT_SERVICE.equals(string)) {
++            return this.registerExtensionPointAsService;
+edit TraceConfigurator/toBoolean(String, boolean)
+-        if (TRUE.equalsIgnoreCase(string2)) {
++        if ("true".equalsIgnoreCase(string2)) {
+@@
+-        if (FALSE.equalsIgnoreCase(string2)) {
++        if ("false".equalsIgnoreCase(string2)) {
+edit TraceConfigurator/isActive(String, String, Dictionary, boolean)
+-                dictionary.put(PROP_KEY_TRACE_PROXY_ID, Integer.toString(PROXY_IDGEN.newID()));
+edit TraceConfigurator/startExtensions(IExtensionPointRegistry)
+-                Properties properties = this.getConfig();
++                Properties properties = this.loadConfig();

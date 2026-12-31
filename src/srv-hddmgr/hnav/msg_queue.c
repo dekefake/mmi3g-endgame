@@ -7,6 +7,12 @@
 
 #define QUEUE_BLOCKED 1
 
+#ifdef OLD_HDDMGR
+#define TIMEOUT_CLEAR()
+#else
+#define TIMEOUT_CLEAR() TimerTimeout_r(CLOCK_MONOTONIC, 0, NULL, NULL, NULL)
+#endif
+
 int hddMgrQueueInit(void *queue, int count, int arg, int timeout)
 {
     msg_queue_t *q = queue;
@@ -62,7 +68,7 @@ int hddMgrQueueQuery(void *queue, int what, int *value)
     timeout = q->timeout;
     TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_MUTEX, NULL, &timeout, NULL);
     ret = pthread_mutex_lock(&q->mutex);
-    TimerTimeout_r(CLOCK_MONOTONIC, 0, NULL, NULL, NULL);
+    TIMEOUT_CLEAR();
     if (ret != EOK)
         return ret;
     switch (what) {
@@ -102,7 +108,7 @@ int hddMgrQueueBlock(void *queue, int block)
     timeout = q->timeout;
     TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_MUTEX, NULL, &timeout, NULL);
     ret = pthread_mutex_lock(&q->mutex);
-    TimerTimeout_r(CLOCK_MONOTONIC, 0, NULL, NULL, NULL);
+    TIMEOUT_CLEAR();
     if (ret != EOK)
         return ret;
     if (block)
@@ -128,7 +134,7 @@ int hddMgrQueuePut(void *queue, void *msg, int size, int type)
     timeout = q->timeout;
     TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_MUTEX, NULL, &timeout, NULL);
     ret = pthread_mutex_lock(&q->mutex);
-    TimerTimeout_r(CLOCK_MONOTONIC, 0, NULL, NULL, NULL);
+    TIMEOUT_CLEAR();
     if (ret == EOK) {
         if (q->count >= q->size) {
             ret = ENOMEM;
@@ -229,7 +235,7 @@ int hddMgrQueueForEach(void *queue, void *arg, int (*func)(void *, void *, int, 
     timeout = q->timeout;
     TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_MUTEX, NULL, &timeout, NULL);
     ret = pthread_mutex_lock(&q->mutex);
-    TimerTimeout_r(CLOCK_MONOTONIC, 0, NULL, NULL, NULL);
+    TIMEOUT_CLEAR();
     if (ret == EOK) {
         if (q->directSize == 0 || (ret = func(arg, q->directMsg, q->directSize, &q->directType)) == EOK) {
             n = q->count;

@@ -1,0 +1,3 @@
+drop ITunerDABGUIHandler/setActiveTunerObject(TunerObjectContainer, boolean) =015fa36a
+add after ITunerDABGUIHandler/getDabDataHandler()
++    public void setActiveTunerObject(TunerObjectContainer var1);

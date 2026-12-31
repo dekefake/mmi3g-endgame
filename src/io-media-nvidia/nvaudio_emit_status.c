@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -45,7 +47,7 @@ void nvaudio_emit_status(struct graph *g)
     ev.track = g->track;
     ev.speed = g->speed;
     ev.state = g->state;
-    mutex_lock_dbg(g->event_mutex, nvaudio_emit_status_gr_event_mutex, src_file, 474);
+    mutex_lock_dbg(g->event_mutex, nvaudio_emit_status_gr_event_mutex, src_file, LINE(474));
     if (DBG->verbose > 0)
         printf("%.8s  (( %d )) Emitting IOM_EV_STATUS with playstate = %s, speed = %d\n", ctime((*DBG_TIME = time(0), DBG_TIME)) + 11, pthread_self(),
                g->state == 1 ? "STOPPED" : g->state == 4 ? "PLAYING" : g->state == 2 ? "PAUSED" : "IDLE",

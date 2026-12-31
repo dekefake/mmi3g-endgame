@@ -1,0 +1,93 @@
+add after import java.util.Observer
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+replace ScreenRenderer/VERSION =68d85138
++    private static final String VERSION = "0.8g";
+edit ScreenRenderer/ScreenRenderer()
+                         ScreenRenderer.this.enterConsoleScreen(true);
+                     }
+-                    catch (Exception exception) {
+-                        exception.printStackTrace();
++                    catch (DSINonFatalException dSINonFatalException) {
++                        dSINonFatalException.printStackTrace();
++                    }
++                    catch (DSIFatalException dSIFatalException) {
++                        dSIFatalException.printStackTrace();
+                     }
+@@
+                         ScreenRenderer.this.enterConsoleScreen(false);
+                     }
+-                    catch (Exception exception) {
+-                        exception.printStackTrace();
++                    catch (DSINonFatalException dSINonFatalException) {
++                        dSINonFatalException.printStackTrace();
++                    }
++                    catch (DSIFatalException dSIFatalException) {
++                        dSIFatalException.printStackTrace();
+                     }
+@@
+                     ScreenRenderer.this.enterScreen(n);
+                 }
+-                catch (Exception exception) {
+-                    exception.printStackTrace();
++                catch (DSINonFatalException dSINonFatalException) {
++                    dSINonFatalException.printStackTrace();
++                }
++                catch (DSIFatalException dSIFatalException) {
++                    dSIFatalException.printStackTrace();
+                 }
+edit ScreenRenderer/initialize()
+-    public void initialize() throws Exception {
++    public void initialize() throws DSINonFatalException, DSIFatalException {
+edit ScreenRenderer/changeScreen(ScreenModel)
+                         break;
+-                    }
++                    } else {
+                     TableColumnModel[] tableColumnModelArray = tableModel.getColumns();
+@@
+                         arrayList.add(tableRowWidget);
++                        }
+edit ScreenRenderer/enterConsoleScreen(boolean)
+-    public void enterConsoleScreen(boolean bl) throws Exception {
++    public void enterConsoleScreen(boolean bl) throws DSINonFatalException, DSIFatalException {
+edit ScreenRenderer/enterJobScreen(JobModel, RunnerModel[])
+-    public void enterJobScreen(JobModel jobModel, RunnerModel[] runnerModelArray) throws Exception {
++    public void enterJobScreen(JobModel jobModel, RunnerModel[] runnerModelArray) throws DSINonFatalException, DSIFatalException {
+@@
+-            catch (Exception exception) {
+-                this.createErrorScreen("on enterScreen", exception);
++            catch (EngineeringException engineeringException) {
++                this.createErrorScreen("on enterScreen", engineeringException);
+edit ScreenRenderer/enterSlideShowScreen(SlideShowModel)
+-    public void enterSlideShowScreen(SlideShowModel slideShowModel) throws Exception {
++    public void enterSlideShowScreen(SlideShowModel slideShowModel) throws DSINonFatalException, DSIFatalException {
+edit ScreenRenderer/enterScreen(int)
+-    public void enterScreen(int n) throws Exception {
++    public void enterScreen(int n) throws DSINonFatalException, DSIFatalException {
+edit ScreenRenderer/leaveScreen()
+-    public void leaveScreen() throws Exception {
++    public void leaveScreen() throws DSINonFatalException, DSIFatalException {
+edit ScreenRenderer/renderTitle(HWGManager, Graphics, Graphics2D)
+-            string = string + " (0.8k) - " + string2 + "(" + this.currentScreen.screenId + ">" + ResMan.getInstance().getSizeHWG() + ":" + ResMan.getInstance().getSizeA2DG() + ":" + ResMan.getInstance().getSizeComposites() + ")";
++            string = string + " (0.8g) - " + string2 + "(" + this.currentScreen.screenId + ">" + ResMan.getInstance().getSizeHWG() + ":" + ResMan.getInstance().getSizeA2DG() + ":" + ResMan.getInstance().getSizeComposites() + ")";
+edit ScreenRenderer/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+-                    catch (final Exception ex) {
+-                        ex.printStackTrace();
++                    catch (DSINonFatalException dSINonFatalException) {
++                        dSINonFatalException.printStackTrace();
++                    }
++                    catch (DSIFatalException dSIFatalException) {
++                        dSIFatalException.printStackTrace();
+edit ScreenRenderer/createFatalError(RedrawContext, Throwable)
+-            StringTokenizer stringTokenizer;
+@@
+-                stringTokenizer = new StringTokenizer(string2, "\n");
++                StringTokenizer stringTokenizer = new StringTokenizer(string2, "\n");
+edit ScreenRenderer/keyPressed(KeyEvent)
+-        LogMan.log(9, "KeyEvent in ScreenRenderer: " + keyEvent.getKeyCode());
+-        LogMan.log(9, "CurrentScreen: " + this.currentScreen.screenId);
++        LogMan.log("KeyEvent in ScreenRenderer: " + keyEvent.getKeyCode());
++        LogMan.log("CurrentScreen: " + this.currentScreen.screenId);
+edit ScreenRenderer/triggerRepaint()
+     public void triggerRepaint() {
++        LogMan.log("repaint trigger - TODO: implementation!");

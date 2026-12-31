@@ -13,6 +13,9 @@ time_t getTimestamp(void)
 
 time_t loadTimestamp(void)
 {
+#ifdef OLD_HDDMGR
+    return timestamp = time(NULL);
+#else
     struct timespec ts;
 
     if (clock_gettime(CLOCK_MONOTONIC, &ts) == -1)
@@ -20,6 +23,7 @@ time_t loadTimestamp(void)
     else
         timestamp = ts.tv_sec;
     return timestamp;
+#endif
 }
 
 void hddMgrLogError(int minor, const char *fmt, ...)

@@ -1,0 +1,8 @@
+edit JDSIManager/JDSIManager(IDSIActivator)
+-        this.streamFactory = new DSIStreamFactory();
++        this.streamFactory = new DSIStreamFactory(this);
+edit JDSIManager/close()
+-        if (null != this.log) {
+@@
+             this.log = null;
+-        }

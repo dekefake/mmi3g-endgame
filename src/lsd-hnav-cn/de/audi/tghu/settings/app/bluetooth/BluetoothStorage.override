@@ -1,0 +1,11 @@
+drop BluetoothStorage/DEFAULT_DISCOVERABILITY_EU =6cbd3695
+drop BluetoothStorage/DEFAULT_DISCOVERABILITY_NAR =96bcb871
+drop BluetoothStorage/getDefaultDiscoverability(LogChannel) =3b473381
+add after BluetoothStorage/SPEED_THRESHOLD_DISABLE_ENABLE
++    private static final int DEFAULT = 2;
+edit BluetoothStorage/getDiscoverabilityActive()
+-            int n = this.storage.getInt(AUTO_DISCOVERABLE, BluetoothStorage.getDefaultDiscoverability(this.logCh));
++            int n = this.storage.getInt(AUTO_DISCOVERABLE, 2);
+@@
+-            return BluetoothStorage.getDefaultDiscoverability(this.logCh);
++            return 2;

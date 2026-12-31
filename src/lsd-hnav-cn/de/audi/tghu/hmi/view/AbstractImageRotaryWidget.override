@@ -1,0 +1,38 @@
+edit AbstractImageRotaryWidget/computeTargetAngle(int)
+-        System.out.println("old: " + n + ", new: " + this.selectedIndex);
+edit AbstractImageRotaryWidget/keyTurned(WheelButtonEvent)
+-        if (this.hasState(36) && wheelButtonEvent.getKeyCode() == 42) {
++        if (this.hasState(36) && wheelButtonEvent.getKeyCode() == 17) {
+edit AbstractImageRotaryWidget/decWheelPosition(int)
+-        AbstractWidget.logChannel.log(10000000, "AbstractImageRotaryWidget#decWheelPosition focusedPosition before: %1", this.focusedPosition);
++        AbstractWidget.logChannel.log(10000000, "AbstractImageRotaryWidget.decWheelPosition focusedPosition before: %1", this.focusedPosition);
++        AbstractWidget.logChannel.log(10000000, "AbstractImageRotaryWidget.decWheelPosition selectedIndex: %1", this.selectedIndex);
+@@
+-        int focusedPosition = this.focusedPosition;
++        int selectedIndex = this.selectedIndex;
+@@
+-                if (focusedPosition <= 0) {
+-                    focusedPosition = n3;
++                if (selectedIndex <= 0) {
++                    selectedIndex = n3;
+@@
+-                --focusedPosition;
++                --selectedIndex;
+@@
+-            this.focusedPosition = focusedPosition;
++            this.focusedPosition = selectedIndex;
+edit AbstractImageRotaryWidget/incWheelPosition(int)
+-        AbstractWidget.logChannel.log(10000000, "AbstractImageRotaryWidget#incWheelPosition focusedPosition before: %1", this.focusedPosition);
++        AbstractWidget.logChannel.log(10000000, "AbstractImageRotaryWidget.incWheelPosition focusedPosition before: %1", this.focusedPosition);
++        AbstractWidget.logChannel.log(10000000, "AbstractImageRotaryWidget.incWheelPosition selectedIndex: %1", this.selectedIndex);
+@@
+-        int focusedPosition = this.focusedPosition;
++        int selectedIndex = this.selectedIndex;
+@@
+-                if (++focusedPosition >= n3) {
+-                    focusedPosition %= n3;
++                if (++selectedIndex >= n3) {
++                    selectedIndex %= n3;
+@@
+-            this.focusedPosition = focusedPosition;
++            this.focusedPosition = selectedIndex;

@@ -22,6 +22,9 @@ typedef struct mc_session {
 
 typedef struct resmgr_ctl {
     int f0;
+#ifdef OLD_MULTICORED
+    int f4;
+#endif
     int pid;
     int f8;
     pthread_cond_t cond;
@@ -30,6 +33,9 @@ typedef struct resmgr_ctl {
     int f20;
     int f24;
     int f28;
+#ifdef OLD_MULTICORED
+    int f30;
+#endif
     int f2c[2];
     conn_t *conns[4];
     int nconns;
@@ -73,13 +79,13 @@ conn_t *resmgr_connection_init(int port, void *poll, int quiet)
 {
     conn_t *conn;
 
-    conn = malloc(0x108);
+    conn = malloc(sizeof(*conn));
     MC_DEBUG(2, 1, "resmgr_connection_init(%d, 0x%08x, %d)\n", port, poll, quiet);
     if (conn == NULL) {
         mc_print(0, "malloc() FAILED in resmgr_connection_init(): %s\n", strerror(errno));
         exit(-1);
     }
-    memset(conn, 0, 0x108);
+    memset(conn, 0, sizeof(*conn));
     conn->file_state = 1;
     conn->desc = (conn_desc_t *)init_mc_session(NULL, 2, 0);
     conn->poll = poll;
@@ -112,6 +118,9 @@ resmgr_ctl_t *resmgr_ctl_init(resmgr_ctl_t *ctl, void *poll)
     ctl->flags = 0x1000;
     ctl->f20 = 0;
     ctl->f28 = 0;
+#ifdef OLD_MULTICORED
+    ctl->f30 = 0;
+#endif
     for (; i < 4; i++)
         ctl->conns[i] = NULL;
     ctl->conns[0] = resmgr_connection_init(851, poll, 0);

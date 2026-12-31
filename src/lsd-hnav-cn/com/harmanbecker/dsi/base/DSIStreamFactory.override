@@ -1,0 +1,57 @@
+drop DSIStreamFactory/MAXSIZE_BYTEARRAY =f5018b52
+drop DSIStreamFactory/MEMMODE_UNDEFINED =e992da7d
+drop DSIStreamFactory/MEMMODE_CLASSIC =b56ec8d9
+drop DSIStreamFactory/MEMMODE_KICKLARGE =5d34d45e
+drop DSIStreamFactory/MEMMODE_NOPOOLING =f6eb9f1f
+drop DSIStreamFactory/memMode =6f3e824e
+drop DSIStreamFactory/memSize =881a0359
+drop DSIStreamFactory/DSIStreamFactory() =71adc688
+drop DSIStreamFactory/isMemModeClassic() =b435a41e
+drop DSIStreamFactory/isMemModeKickLarge() =1cc3673d
+drop DSIStreamFactory/isMemModeNoPooling() =90c714a6
+drop DSIStreamFactory/setMemMode(int) =0a8e4555
+drop DSIStreamFactory/setMemSize(int) =e7507d43
+drop DSIStreamFactory/setMemModeClassic() =f58c15d5
+drop DSIStreamFactory/setMemModeKickLarge(int) =ab8f84a7
+drop DSIStreamFactory/setMemModeNoPooling() =f45f80c7
+drop DSIStreamFactory/loadMemMode() =975640a7
+add after DSIStreamFactory/ADD_COUNT
++    DSIManager manager;
++    public DSIStreamFactory(final DSIManager manager) {
++        this.freeStreams = new ArrayList();
++        this.usedStreams = new ArrayList();
++        this.manager = manager;
++    }
+replace DSIStreamFactory/getStream() =9c760275
++    /*
++     * WARNING - Removed try catching itself - possible behaviour change.
++     */
++    public DSIStream getStream() {
++        DSIStream dSIStream = null;
++        synchronized (this.freeStreams) {
++            if (this.freeStreams.isEmpty()) {
++                this.refill(10);
++                if (this.freeStreams.isEmpty()) {
++                    DSILog.getInstance().ERROR("DSIStreamFactory: cannot alloc DSIStream");
++                    return null;
++                }
++            }
++            dSIStream = (DSIStream)this.freeStreams.remove(0);
++            this.usedStreams.add(dSIStream);
++        }
++        dSIStream.setTimeStamp(System.currentTimeMillis());
++        return dSIStream;
++    }
+edit DSIStreamFactory/getNumberOfFreeStreams()
+-    private int getNumberOfFreeStreams() {
++    public int getNumberOfFreeStreams() {
+edit DSIStreamFactory/getNumberOfUsedStreams()
+-    private int getNumberOfUsedStreams() {
++    public int getNumberOfUsedStreams() {
+replace DSIStreamFactory/dispose(DSIStream) =70dfe2fe
++    public void dispose(final DSIStream dsiStream) {
++        synchronized (this.freeStreams) {
++            this.usedStreams.remove(dsiStream);
++            this.freeStreams.add(dsiStream);
++        }
++    }

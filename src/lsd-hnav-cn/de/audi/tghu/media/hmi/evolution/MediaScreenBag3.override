@@ -1,0 +1,198 @@
+add after import de.audi.tghu.media.hmi.evolution.MediaScreenFactory
++import de.audi.tghu.hmi.view.SubmenuWidget;
+drop MediaScreenBag3/mediaMvImportRun2(MediaScreenFactory) =d08d89a5
+drop MediaScreenBag3/mediaAuxSetupLevel(MediaScreenFactory) =cc47a196
+drop MediaScreenBag3/mediaMvDeleteAbort(MediaScreenFactory) =b2eed194
+add first MediaScreenBag3
++    public static Screen mediaMvComprVidFunc(MediaScreenFactory mediaScreenFactory) {
++        ChoiceLabelWidget choiceLabelWidget = new ChoiceLabelWidget(155, 66, 490, 50);
++        choiceLabelWidget.setContent(new int[]{27088, 27088});
++        choiceLabelWidget.setAlignment(2, 5);
++        choiceLabelWidget.setHighlighted(true);
++        choiceLabelWidget.setModelID(20150);
++        choiceLabelWidget.setReplacementIDs(new int[]{20036, 20042});
++        choiceLabelWidget.setDepth(0);
++        ButtonWidget buttonWidget = new ButtonWidget(368, 139, 66, 50);
++        buttonWidget.setBitmaps(new int[]{-1, 28007, 28008, 28009, 28010});
++        buttonWidget.setModelID(20040);
++        ButtonWidget buttonWidget2 = new ButtonWidget(425, 147, 66, 66);
++        buttonWidget2.setBitmaps(new int[]{-1, 28097, 28098, 28099, 28100});
++        buttonWidget2.setModelID(20147);
++        ButtonWidget buttonWidget3 = new ButtonWidget(461, 190, 66, 66);
++        buttonWidget3.setBitmaps(new int[]{-1, 28101, 28102, 28103, 28104});
++        buttonWidget3.setModelID(20141);
++        ButtonWidget buttonWidget4 = new ButtonWidget(439, 256, 66, 96);
++        buttonWidget4.setBitmaps(new int[]{-1, 28137, 28138, 28139, 28140});
++        buttonWidget4.setModelID(20139);
++        ButtonWidget buttonWidget5 = new ButtonWidget(346, 318, 110, 66);
++        buttonWidget5.setBitmaps(new int[]{-1, 28109, 28110, 28111, 28112});
++        buttonWidget5.setModelID(20228);
++        buttonWidget5.setEvent(20037);
++        ButtonWidget buttonWidget6 = new ButtonWidget(286, 256, 66, 96);
++        buttonWidget6.setBitmaps(new int[]{-1, 28023, 28024, 28025, 28026});
++        buttonWidget6.setEvent(20098);
++        buttonWidget6.setEnabled(false);
++        ButtonWidget buttonWidget7 = new ButtonWidget(285, 190, 66, 66);
++        buttonWidget7.setBitmaps(new int[]{-1, 28117, 28118, 28119, 28120});
++        buttonWidget7.setModelID(20143);
++        ButtonWidget buttonWidget8 = new ButtonWidget(310, 147, 66, 66);
++        buttonWidget8.setBitmaps(new int[]{-1, 28121, 28122, 28123, 28124});
++        buttonWidget8.setModelID(20146);
++        ChoiceLabelWidget choiceLabelWidget2 = new ChoiceLabelWidget(255, 385, 290, 30);
++        choiceLabelWidget2.setContent(new int[]{27276, 27277, 27063, 27278, 27066, 27279, 27280, 27281, 27282});
++        choiceLabelWidget2.setAlignment(2, 4);
++        choiceLabelWidget2.setPaints(MediaScreenFactory.getPaintArray(2));
++        choiceLabelWidget2.setFonts(FontFactory.getFonts(1));
++        choiceLabelWidget2.setDepth(0);
++        FunctionWheelWidgetEvolution functionWheelWidgetEvolution = new FunctionWheelWidgetEvolution(9, 143, 130, 515, 250);
++        functionWheelWidgetEvolution.setPaints(MediaScreenFactory.getPaintArray(6));
++        functionWheelWidgetEvolution.add(buttonWidget);
++        functionWheelWidgetEvolution.add(buttonWidget2);
++        functionWheelWidgetEvolution.add(buttonWidget3);
++        functionWheelWidgetEvolution.add(buttonWidget4);
++        functionWheelWidgetEvolution.add(buttonWidget5);
++        functionWheelWidgetEvolution.add(buttonWidget6);
++        functionWheelWidgetEvolution.add(buttonWidget7);
++        functionWheelWidgetEvolution.add(buttonWidget8);
++        functionWheelWidgetEvolution.setTooltip(choiceLabelWidget2);
++        LabelWidget labelWidget = new LabelWidget(337, 253, 127, 30);
++        labelWidget.setAlignment(2, 5);
++        labelWidget.setPaints(MediaScreenFactory.getPaintArray(2));
++        labelWidget.setFonts(FontFactory.getFonts(2));
++        labelWidget.setModelID(20237);
++        DecoratorWidget decoratorWidget = new DecoratorWidget(255, 114, 276, 269);
++        decoratorWidget.setBitmaps(new int[]{8554, -1, -1, -1});
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
++        fishcanWidgetEvolution.setBitmaps(new int[]{8121, 8122, 8123});
++        fishcanWidgetEvolution.add(choiceLabelWidget);
++        fishcanWidgetEvolution.add(functionWheelWidgetEvolution);
++        fishcanWidgetEvolution.add(labelWidget);
++        fishcanWidgetEvolution.add(decoratorWidget);
++        AbstractWidget abstractWidget = MediaScreenFactory.getRefWidget(4);
++        AbstractWidget abstractWidget2 = MediaScreenFactory.getRefWidget(0);
++        AbstractWidget abstractWidget3 = MediaScreenFactory.getRefWidget(5);
++        AbstractWidget abstractWidget4 = MediaScreenFactory.getRefWidget(3);
++        AbstractWidget abstractWidget5 = MediaScreenFactory.getRefWidget(6);
++        AbstractWidget abstractWidget6 = MediaScreenFactory.getRefWidget(12);
++        DisplayControllerWidget displayControllerWidget = new DisplayControllerWidget();
++        displayControllerWidget.setMaxOpacities(new int[][]{{25, 30}, {26, 30}});
++        displayControllerWidget.setModelID(20130);
++        ScreenWidget screenWidget = new ScreenWidget(20058);
++        screenWidget.setScreenFactory(mediaScreenFactory);
++        screenWidget.setDefaultSK(10);
++        screenWidget.setScreenType(3);
++        screenWidget.setFonts(FontFactory.getFonts(0));
++        screenWidget.setPaints(MediaScreenFactory.getPaintArray(0));
++        screenWidget.setViews(new HMIView[]{choiceLabelWidget, buttonWidget, buttonWidget2, buttonWidget3, buttonWidget4, buttonWidget5, buttonWidget7, buttonWidget8, labelWidget, MediaScreenFactory.refWidgets[7], MediaScreenFactory.refWidgets[8], MediaScreenFactory.refWidgets[10], MediaScreenFactory.refWidgets[11], MediaScreenFactory.refWidgets[13], MediaScreenFactory.refWidgets[14], MediaScreenFactory.refWidgets[15], MediaScreenFactory.refWidgets[16], MediaScreenFactory.refWidgets[17], MediaScreenFactory.refWidgets[18], MediaScreenFactory.refWidgets[19], MediaScreenFactory.refWidgets[20], MediaScreenFactory.refWidgets[21], MediaScreenFactory.refWidgets[22], MediaScreenFactory.refWidgets[23], MediaScreenFactory.refWidgets[24], MediaScreenFactory.refWidgets[25], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[27], displayControllerWidget});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 72, 86, 272, 20003, 20030, 20031, 20041, 20054, 20295, 20350}, new AbstractWidget[][]{{MediaScreenFactory.refWidgets[1], MediaScreenFactory.refWidgets[0]}, {MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[11]}, {MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[8], buttonWidget4}, {buttonWidget8, buttonWidget7, buttonWidget6, buttonWidget5, buttonWidget4, buttonWidget3, buttonWidget2, buttonWidget}, {MediaScreenFactory.refWidgets[10], MediaScreenFactory.refWidgets[8], MediaScreenFactory.refWidgets[2], MediaScreenFactory.refWidgets[1], MediaScreenFactory.refWidgets[0]}, {buttonWidget8, buttonWidget7, buttonWidget6, buttonWidget5, buttonWidget4, buttonWidget3, buttonWidget2, buttonWidget}, {buttonWidget6}, {MediaScreenFactory.refWidgets[0]}, {MediaScreenFactory.refWidgets[10]}, {MediaScreenFactory.refWidgets[9], MediaScreenFactory.refWidgets[8]}});
++        screenWidget.setReplacementWidgets(new int[]{68, 20036, 20042}, new AbstractWidget[]{MediaScreenFactory.getRefWidget(23), choiceLabelWidget, choiceLabelWidget});
++        screenWidget.add(fishcanWidgetEvolution);
++        screenWidget.add(abstractWidget);
++        screenWidget.add(abstractWidget2);
++        screenWidget.add(abstractWidget3);
++        screenWidget.add(abstractWidget4);
++        screenWidget.add(abstractWidget5);
++        screenWidget.add(abstractWidget6);
++        screenWidget.setDisplayController(displayControllerWidget);
++        return screenWidget;
++    }
++    public static Screen dvdChildlockMain(MediaScreenFactory mediaScreenFactory) {
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(27271);
++        labelWidget.setFonts(FontFactory.getFonts(3));
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27275);
++        labelWidget2.setPaints(MediaScreenFactory.getPaintArray(1));
++        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 129, 115, 271);
++        cursorBarWidgetEvolution.setBitmaps(new int[]{8127, 8128, -1});
++        SubmenuWidget submenuWidget = new SubmenuWidget();
++        submenuWidget.setLabelId(27283);
++        submenuWidget.setBitmaps(new int[]{-1, 8139, 8103, 8104});
++        submenuWidget.setEvent(20060);
++        SubmenuWidget submenuWidget2 = new SubmenuWidget();
++        submenuWidget2.setLabelId(27284);
++        submenuWidget2.setBitmaps(new int[]{-1, 8139, 8103, 8104});
++        submenuWidget2.setModelID(20240);
++        MenuWidget menuWidget = new MenuWidget(59, 142, 594, 271);
++        menuWidget.setToolTipTime(10000);
++        menuWidget.add(cursorBarWidgetEvolution);
++        menuWidget.add(submenuWidget);
++        menuWidget.add(submenuWidget2);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
++        fishcanWidgetEvolution.setBitmaps(new int[]{8121, 8122, 8123});
++        fishcanWidgetEvolution.add(labelWidget2);
++        fishcanWidgetEvolution.add(menuWidget);
++        AbstractWidget abstractWidget = MediaScreenFactory.getRefWidget(34);
++        AbstractWidget abstractWidget2 = MediaScreenFactory.getRefWidget(33);
++        AbstractWidget abstractWidget3 = MediaScreenFactory.getRefWidget(30);
++        AbstractWidget abstractWidget4 = MediaScreenFactory.getRefWidget(32);
++        AbstractWidget abstractWidget5 = MediaScreenFactory.getRefWidget(12);
++        ScreenWidget screenWidget = CommonWidgetTemplates.createDefaultScreen(20059, mediaScreenFactory, FontFactory.getFonts(0), MediaScreenFactory.getPaintArray(0));
++        screenWidget.setViews(new HMIView[]{submenuWidget2, MediaScreenFactory.refWidgets[13], MediaScreenFactory.refWidgets[14], MediaScreenFactory.refWidgets[15], MediaScreenFactory.refWidgets[16], MediaScreenFactory.refWidgets[17], MediaScreenFactory.refWidgets[18], MediaScreenFactory.refWidgets[19], MediaScreenFactory.refWidgets[20], MediaScreenFactory.refWidgets[21], MediaScreenFactory.refWidgets[22], MediaScreenFactory.refWidgets[23], MediaScreenFactory.refWidgets[24], MediaScreenFactory.refWidgets[25], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[27]});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{MediaScreenFactory.refWidgets[35], MediaScreenFactory.refWidgets[34]}, {MediaScreenFactory.refWidgets[32], MediaScreenFactory.refWidgets[30], MediaScreenFactory.refWidgets[33], MediaScreenFactory.refWidgets[34]}, {MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[31], MediaScreenFactory.refWidgets[30]}, {MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26]}});
++        screenWidget.setReplacementWidgets(new int[]{68}, new AbstractWidget[]{MediaScreenFactory.getRefWidget(23)});
++        screenWidget.add(labelWidget);
++        screenWidget.add(fishcanWidgetEvolution);
++        screenWidget.add(abstractWidget);
++        screenWidget.add(abstractWidget2);
++        screenWidget.add(abstractWidget3);
++        screenWidget.add(abstractWidget4);
++        screenWidget.add(abstractWidget5);
++        return screenWidget;
++    }
+edit MediaScreenBag3/mediaMvImportRun3(MediaScreenFactory)
+         screenWidget.setDefaultSK(9);
++        screenWidget.setKeyCode(1);
++        screenWidget.setEvent(1037);
+edit MediaScreenBag3/mediaTvFuncEpgMain(MediaScreenFactory)
+-        ListLineDescription listLineDescription2 = new ListLineDescription();
+-        listLineDescription2.evaluationDirection = 0;
+-        listLineDescription2.cellTypes = new int[]{1, 1, 1};
+-        listLineDescription2.cellAttributes = new int[][]{{-1, 0, 25, 0, -1, 1, 0, 0}, {25, 0, 151, 0, -1, 1, 0, 0}, {177, 0, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription2.cellSpaces = new int[]{10, 10, 10};
+-        listLineDescription2.setLabelIndex(new int[]{0});
+-        listLineDescription2.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription2.setColumnMapping(new int[]{-1, 1, 2});
+-        ListLineDescription listLineDescription3 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1}, new int[][]{{-1, 1, -1, 1, -1, 1, 0, 0}}, new int[]{10}, null, null, CommonWidgetTemplates.getDefault1ColListLineAlignment(), new int[]{0});
++        ListLineDescription listLineDescription2 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1}, new int[][]{{25, 0, 151, 0, -1, 1, 0, 0}, {177, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10}, null, null, CommonWidgetTemplates.getDefault2ColListLineAlignment(), new int[]{1, 2});
++        ListLineDescription listLineDescription3 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1}, CommonWidgetTemplates.getDefault1ColListLineCellAttributes(), new int[]{10}, null, null, CommonWidgetTemplates.getDefault1ColListLineAlignment(), new int[]{0});
+@@
+-        menuWidget.setCursorMergeTime(10000000L);
+edit MediaScreenBag3/mediaTvFuncEpgStation(MediaScreenFactory)
+         cursorBarWidgetEvolution.setBitmaps(new int[]{8127, 8128, -1});
++        MultilineLabelWidget multilineLabelWidget = new MultilineLabelWidget();
++        multilineLabelWidget.setAutoWrap(true);
++        multilineLabelWidget.setModelID(20371);
+@@
+-        listWidget.setLabelData(new int[]{27308, 27309, 27310, 27311, 27312, 27313, 27314, 27315, 27316, 27317, 27318, 27109});
++        listWidget.setLabelData(new int[]{27310, 27121, 27122, 27311, 27124, 27125, 27126, 27127, 27128, 27312, 27130, 27131});
+@@
+-        MultilineLabelWidget multilineLabelWidget = new MultilineLabelWidget();
+-        multilineLabelWidget.setAutoWrap(true);
+-        multilineLabelWidget.setModelID(20096);
++        MultilineLabelWidget multilineLabelWidget2 = new MultilineLabelWidget();
++        multilineLabelWidget2.setAutoWrap(true);
++        multilineLabelWidget2.setModelID(20096);
+@@
+         menuWidget.add(cursorBarWidgetEvolution);
++        menuWidget.add(multilineLabelWidget);
+@@
+-        menuWidget.add(multilineLabelWidget);
++        menuWidget.add(multilineLabelWidget2);
+@@
+-        screenWidget.setViews(new HMIView[]{buttonWidget, listWidget, multilineLabelWidget, labelWidget, MediaScreenFactory.refWidgets[13], MediaScreenFactory.refWidgets[14], MediaScreenFactory.refWidgets[15], MediaScreenFactory.refWidgets[16], MediaScreenFactory.refWidgets[17], MediaScreenFactory.refWidgets[18], MediaScreenFactory.refWidgets[19], MediaScreenFactory.refWidgets[20], MediaScreenFactory.refWidgets[21], MediaScreenFactory.refWidgets[22], MediaScreenFactory.refWidgets[23], MediaScreenFactory.refWidgets[24], MediaScreenFactory.refWidgets[25], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[27], progressWidgetEvolution});
++        screenWidget.setViews(new HMIView[]{buttonWidget, multilineLabelWidget, listWidget, multilineLabelWidget2, labelWidget, MediaScreenFactory.refWidgets[13], MediaScreenFactory.refWidgets[14], MediaScreenFactory.refWidgets[15], MediaScreenFactory.refWidgets[16], MediaScreenFactory.refWidgets[17], MediaScreenFactory.refWidgets[18], MediaScreenFactory.refWidgets[19], MediaScreenFactory.refWidgets[20], MediaScreenFactory.refWidgets[21], MediaScreenFactory.refWidgets[22], MediaScreenFactory.refWidgets[23], MediaScreenFactory.refWidgets[24], MediaScreenFactory.refWidgets[25], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[27], progressWidgetEvolution});
+edit MediaScreenBag3/mediaMvDvdSetupChildlockPassInputErr2(MediaScreenFactory)
+-        ScreenWidget screenWidget = CommonWidgetTemplates.createDefaultScreen(20070, mediaScreenFactory, FontFactory.getFonts(0), MediaScreenFactory.getPaintArray(0));
++        ScreenWidget screenWidget = new ScreenWidget(20070);
++        screenWidget.setScreenFactory(mediaScreenFactory);
++        screenWidget.setKeyCode(1);
++        screenWidget.setEvent(1037);
++        screenWidget.setFonts(FontFactory.getFonts(0));
++        screenWidget.setPaints(MediaScreenFactory.getPaintArray(0));
+edit MediaScreenBag3/mediaMvDvdSetupChildlockPassInputErr1(MediaScreenFactory)
+-        ScreenWidget screenWidget = CommonWidgetTemplates.createDefaultScreen(20071, mediaScreenFactory, FontFactory.getFonts(0), MediaScreenFactory.getPaintArray(0));
++        ScreenWidget screenWidget = new ScreenWidget(20071);
++        screenWidget.setScreenFactory(mediaScreenFactory);
++        screenWidget.setKeyCode(1);
++        screenWidget.setEvent(1037);
++        screenWidget.setFonts(FontFactory.getFonts(0));
++        screenWidget.setPaints(MediaScreenFactory.getPaintArray(0));

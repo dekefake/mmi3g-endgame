@@ -57,7 +57,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(activationStateStruct.telFeat));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(activationStateStruct.telHFPVersion));
+        buffer.append(encodeBase64(activationStateStruct.telHFPVersion));
         buffer.append("}");
     }
 
@@ -88,7 +88,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(cFData1.telCFCondition));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(cFData1.telCFNumber));
+        buffer.append(encodeBase64(cFData1.telCFNumber));
         buffer.append(":");
         buffer.append(Short.toString(cFData1.telClass));
         buffer.append(":");
@@ -125,7 +125,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(cFData2.telCFCondition));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(cFData2.telCFNumber));
+        buffer.append(encodeBase64(cFData2.telCFNumber));
         buffer.append(":");
         buffer.append(Short.toString(cFData2.telClass));
         buffer.append(":");
@@ -222,9 +222,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(callInformation.telMpty));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(callInformation.telRemName));
+        buffer.append(encodeBase64(callInformation.telRemName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(callInformation.telRemNumber));
+        buffer.append(encodeBase64(callInformation.telRemNumber));
         buffer.append(":");
         buffer.append(Short.toString(callInformation.telNumType));
         buffer.append(":");
@@ -259,7 +259,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(fACData1.telFacility));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(fACData1.telFACPwd));
+        buffer.append(encodeBase64(fACData1.telFACPwd));
         buffer.append(":");
         buffer.append(Short.toString(fACData1.telClass));
         buffer.append("}");
@@ -377,15 +377,15 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.telephone.NetworkIdentifiers.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkIdentifiers.iMSI));
+        buffer.append(encodeBase64(networkIdentifiers.iMSI));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkIdentifiers.sIMID));
+        buffer.append(encodeBase64(networkIdentifiers.sIMID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkIdentifiers.nAD_IMEI));
+        buffer.append(encodeBase64(networkIdentifiers.nAD_IMEI));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkIdentifiers.mE_IMEI));
+        buffer.append(encodeBase64(networkIdentifiers.mE_IMEI));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkIdentifiers.mE_BDADDR));
+        buffer.append(encodeBase64(networkIdentifiers.mE_BDADDR));
         buffer.append(":");
         buffer.append(Integer.toString(networkIdentifiers.telNetIdAvail_IMSI));
         buffer.append(":");
@@ -422,9 +422,9 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.telephone.NetworkProvider.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkProvider.telLongProviderName));
+        buffer.append(encodeBase64(networkProvider.telLongProviderName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkProvider.telNumProviderName));
+        buffer.append(encodeBase64(networkProvider.telNumProviderName));
         buffer.append(":");
         buffer.append(Integer.toString(networkProvider.telProviderState));
         buffer.append("}");
@@ -453,9 +453,9 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.telephone.NetworkProviderName.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkProviderName.telLongProviderName));
+        buffer.append(encodeBase64(networkProviderName.telLongProviderName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(networkProviderName.telNumProviderName));
+        buffer.append(encodeBase64(networkProviderName.telNumProviderName));
         buffer.append(":");
         buffer.append(Integer.toString(networkProviderName.telRegMode));
         buffer.append("}");
@@ -486,9 +486,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(registerStateStruct.telRegisterState));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(registerStateStruct.telLongProviderName));
+        buffer.append(encodeBase64(registerStateStruct.telLongProviderName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(registerStateStruct.telNumProviderName));
+        buffer.append(encodeBase64(registerStateStruct.telNumProviderName));
         buffer.append(":");
         buffer.append(Integer.toString(registerStateStruct.telRegMode));
         buffer.append("}");
@@ -519,7 +519,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(serviceCodeTypeStruct.telDialNumberType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(serviceCodeTypeStruct.telServiceCode));
+        buffer.append(encodeBase64(serviceCodeTypeStruct.telServiceCode));
         buffer.append(":");
         buffer.append(Integer.toString(serviceCodeTypeStruct.telServiceCodeRequestType));
         buffer.append("}");
@@ -560,7 +560,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(suppServiceResponseStruct.telServiceStat));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(suppServiceResponseStruct.telResponseText));
+        buffer.append(encodeBase64(suppServiceResponseStruct.telResponseText));
         buffer.append("}");
     }
 

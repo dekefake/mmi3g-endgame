@@ -1,0 +1,117 @@
+replace DABDataServiceHandler/DABDataServiceHandler() =b949f816
++    DABDataServiceHandler() {
++        AbstractTuner.modelPool.funcDABInfoServiceList.setMaxRows(50);
++        AbstractTuner.modelPool.funcDABInfoServiceList.setMaxColumns(4);
++    }
+edit DABDataServiceHandler/itemSelectedOnInfoList(int)
+-        AbstractTuner.getModelPool().funcDABInfoServiceList.getRow(n, listCellArray);
++        AbstractTuner.modelPool.funcDABInfoServiceList.getRow(n, listCellArray);
+@@
+-                AbstractTuner.getModelPool().tunFuncDABInfoBWSScreenContextChoice.setValue(1);
++                AbstractTuner.modelPool.tunFuncDABInfoBWSScreenContextChoice.setValue(1);
+@@
+-                AbstractTuner.getModelPool().tunFuncDABInfoBWSScreenContextChoice.setValue(0);
++                AbstractTuner.modelPool.tunFuncDABInfoBWSScreenContextChoice.setValue(0);
+@@
+-            AbstractTuner.getModelPool().urlLabel.setText(string);
+-            AbstractTuner.getModelPool().tunFuncDABInfoBWSContentAvailableChoice.setValue(1);
+-            AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
+-            AbstractTuner.getModelPool().tunFuncDABInfoBWSContentAvailableChoice.setStatus(1);
+-            AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
+-            AbstractTuner.getModelPool().funcDABInfoServiceList.fireEvent(0);
++            AbstractTuner.modelPool.urlLabel.setText(string);
++            AbstractTuner.modelPool.tunFuncDABInfoBWSContentAvailableChoice.setValue(1);
++            AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
++            AbstractTuner.modelPool.tunFuncDABInfoBWSContentAvailableChoice.setStatus(1);
++            AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
++            AbstractTuner.modelPool.funcDABInfoServiceList.fireEvent(0);
+@@
+-            AbstractTuner.getModelPool().tunFuncDABInfoBWSContentAvailableChoice.setValue(1);
+-            AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
+-            AbstractTuner.getModelPool().tunFuncDABInfoBWSContentAvailableChoice.setStatus(0);
+-            AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(0);
+-            AbstractTuner.getModelPool().funcDABInfoServiceList.fireEvent(0);
++            AbstractTuner.modelPool.tunFuncDABInfoBWSContentAvailableChoice.setValue(1);
++            AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
++            AbstractTuner.modelPool.tunFuncDABInfoBWSContentAvailableChoice.setStatus(0);
++            AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(0);
++            AbstractTuner.modelPool.funcDABInfoServiceList.fireEvent(0);
+edit DABDataServiceHandler/loadUrl(String)
+-        AbstractTuner.getModelPool().urlLabel.setText(string);
+-        AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
+-        AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
+-        AbstractTuner.getModelPool().funcDABInfoServiceList.fireEvent(0);
++        AbstractTuner.modelPool.urlLabel.setText(string);
++        AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
++        AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
++        AbstractTuner.modelPool.funcDABInfoServiceList.fireEvent(0);
+edit DABDataServiceHandler/setDataServiceList(DataServiceInfo[])
+-            AbstractTuner.getModelPool().funcDABInfoServiceList.setStatus(0);
++            AbstractTuner.modelPool.funcDABInfoServiceList.setStatus(0);
+@@
+-        AbstractTuner.getModelPool().funcDABInfoListProgressChoice.setStatus(1);
+-        logChannel.log(10000000, 65848, (long)dataServiceInfoArray.length);
++        AbstractTuner.modelPool.funcDABInfoListProgressChoice.setStatus(1);
++        DABDataServiceHandler.logChannel.log(10000000, 65848, dataServiceInfoArray.length);
+@@
+-        if (AbstractTuner.getModelPool().tunerEnableSOP2FeaturesChoice.getValue() == 1) {
+-            AbstractTuner.getModelPool().funcDABInfoServiceList.beginTransaction();
+-            AbstractTuner.getModelPool().funcDABInfoServiceList.clear();
++        if (AbstractTuner.modelPool.tunerEnableSOP2FeaturesChoice.getValue() == 1) {
++            AbstractTuner.modelPool.funcDABInfoServiceList.beginTransaction();
++            AbstractTuner.modelPool.funcDABInfoServiceList.clear();
+@@
+-                AbstractTuner.getModelPool().funcDABInfoServiceList.addRow(listCellArray);
++                AbstractTuner.modelPool.funcDABInfoServiceList.addRow(listCellArray);
+@@
+-                            AbstractTuner.getModelPool().urlLabel.setText(this.activeDataService.URL);
++                            AbstractTuner.modelPool.urlLabel.setText(this.activeDataService.URL);
+@@
+-                        } else {
+-                            AbstractTuner.getModelPool().funcDABInfoListProgressChoice.setStatus(0);
+-                            logChannel.log(10000000, 65850, (Object)dataServiceInfoArray[n].URL);
++                        }
++                        else {
++                            AbstractTuner.modelPool.funcDABInfoListProgressChoice.setStatus(0);
++                            DABDataServiceHandler.logChannel.log(10000000, 65850, dataServiceInfoArray[n].URL);
+@@
+-            AbstractTuner.getModelPool().funcDABInfoServiceList.endTransaction();
+-        } else {
++            AbstractTuner.modelPool.funcDABInfoServiceList.endTransaction();
++        }
++        else {
+@@
+-            if (this.lastEnsID != DABTuner.getActiveService().EnsID || this.lastEnsECC != DABTuner.getActiveService().EnsECC || this.lastSID != DABTuner.getActiveService().SID || this.lastSCIDI != DABTuner.getActiveComponent().SCIDI) {
+-                this.lastEnsID = DABTuner.getActiveService().EnsID;
+-                this.lastEnsECC = DABTuner.getActiveService().EnsECC;
+-                this.lastSID = DABTuner.getActiveService().SID;
+-                this.lastSCIDI = DABTuner.getActiveComponent().SCIDI;
++            if (this.lastEnsID != DABTuner.activeService.EnsID || this.lastEnsECC != DABTuner.activeService.EnsECC || this.lastSID != DABTuner.activeService.SID || this.lastSCIDI != DABTuner.activeComponent.SCIDI) {
++                this.lastEnsID = DABTuner.activeService.EnsID;
++                this.lastEnsECC = DABTuner.activeService.EnsECC;
++                this.lastSID = DABTuner.activeService.SID;
++                this.lastSCIDI = DABTuner.activeComponent.SCIDI;
+@@
+-            if (dataServiceInfoArray[0].EnsID != this.lastEnsID || dataServiceInfoArray[0].EnsECC != this.lastEnsECC || dataServiceInfoArray[0].SID != this.lastSID) {
+-                logChannel.log(100000, "dataServiceList doesn't belong to active service");
+-                return;
+-            }
+-            if (this.lastSCIDI > 0 && dataServiceInfoArray[0].SCIDI != this.lastSCIDI) {
+-                logChannel.log(100000, "dataServiceList doesn't belong to active secondary service");
++            if (dataServiceInfoArray[0].EnsID != this.lastEnsID || dataServiceInfoArray[0].EnsECC != this.lastEnsECC || dataServiceInfoArray[0].SID != this.lastSID || dataServiceInfoArray[0].SCIDI != this.lastSCIDI) {
++                DABDataServiceHandler.logChannel.log(100000, "dataServiceList doesn't belong to active service");
+@@
+-            AbstractTuner.getModelPool().tunFuncDABInfoBWSScreenContextChoice.setValue(0);
++            AbstractTuner.modelPool.tunFuncDABInfoBWSScreenContextChoice.setValue(0);
+@@
+-                AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(0);
+-                AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
+-                AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(0);
+-                logChannel.log(10000000, 65844);
++                AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(0);
++                AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(1);
++                AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(0);
++                DABDataServiceHandler.logChannel.log(10000000, 65844);
+@@
+-        AbstractTuner.getModelPool().funcDABInfoServiceList.setStatus(1);
++        AbstractTuner.modelPool.funcDABInfoServiceList.setStatus(1);

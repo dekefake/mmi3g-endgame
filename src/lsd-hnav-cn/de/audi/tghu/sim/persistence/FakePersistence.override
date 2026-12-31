@@ -1,0 +1,56 @@
+edit FakePersistence/readInt(int, long)
+-                break block;
+-            }
+-            if (object instanceof Boolean) {
++            } else if (object instanceof Boolean) {
+@@
+                     this.listener.readInt((int)n, (long)l, (int)n3, (int)0);
+                 }
+-                break block;
++            } else {
++                this.listener.readInt((int)n, (long)l, (int)-1, (int)5);
+             }
+@@
+-            this.listener.readInt((int)n, (long)l, (int)-1, (int)5);
+replace FakePersistence/readString(int, long) =a99d5507
++    public void readString(int n, long l) throws DSINonFatalException, DSIFatalException {
++        Hashtable hashtable = (Hashtable)htSpaces.get(new Integer(n));
++        if (hashtable != null) {
++            Object object = hashtable.get(new Long(l));
++            if (object == null) {
++                this.listener.readString(n, l, null, 2);
++                return;
++            }
++            if (object instanceof String) {
++                String string = (String)object;
++                if (this.listener != null) {
++                    this.listener.readString(n, l, string, 0);
++                }
++            } else {
++                this.listener.readString(n, l, null, 5);
++            }
++        } else {
++            this.listener.readString(n, l, null, 1);
++        }
++    }
+replace FakePersistence/readArray(int, long) =6ec8a286
++    public void readArray(int n, long l) throws DSINonFatalException, DSIFatalException {
++        Hashtable hashtable = (Hashtable)htSpaces.get(new Integer(n));
++        if (hashtable != null) {
++            Object object = hashtable.get(new Long(l));
++            if (object == null) {
++                this.listener.readArray(n, l, null, 2);
++                return;
++            }
++            if (object instanceof int[]) {
++                int[] nArray = (int[])object;
++                if (this.listener != null) {
++                    this.listener.readArray(n, l, nArray, 0);
++                }
++            } else {
++                this.listener.readArray(n, l, null, 5);
++            }
++        } else {
++            this.listener.readArray(n, l, null, 1);
++        }
++    }

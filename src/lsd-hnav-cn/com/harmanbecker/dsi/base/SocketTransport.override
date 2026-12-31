@@ -1,0 +1,3 @@
+edit SocketTransport/open()
+-                throw new DSINonFatalException("cannot create socket connection to service adapter server '" + this.host + ":" + this.port + "'!");
++                throw new DSINonFatalException("cannot create socket connection to service adapter server!");

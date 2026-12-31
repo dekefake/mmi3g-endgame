@@ -16,6 +16,35 @@ static inline bool isInterrupted(Int32 error)
     return error == EINTR || error == EAGAIN;
 }
 
+#ifdef OLD_HMI
+#define RETRY(type, call, condition, name)                                            \
+    CHBTraceScope scope(gRetryTraceScopeDef);                                         \
+    type result = 0;                                                                  \
+    Int32 count = 0;                                                                  \
+    errno = 0;                                                                        \
+    do                                                                                \
+    {                                                                                 \
+        if (count > 0 && count % 25 == 0)                                             \
+        {                                                                             \
+            sleepMs(10);                                                              \
+        }                                                                             \
+        if (count > 0 && count % 50 == 0)                                             \
+        {                                                                             \
+            scope.sendFormattedMessage("EINTR retry %d for %s", count, name);         \
+        }                                                                             \
+        ++count;                                                                      \
+        result = call;                                                                \
+    } while (isInterrupted(errno) && count < 1000);                                   \
+    if (count > 1 && count < 1000)                                                    \
+    {                                                                                 \
+        scope.sendFormattedMessage("Handled EINTR or EAGAIN");                        \
+    }                                                                                 \
+    if (count > 999)                                                                  \
+    {                                                                                 \
+        scope.sendFormattedMessage("Gave up handling EINTR or EAGAIN");               \
+    }                                                                                 \
+    return result
+#else
 #define RETRY(type, call, condition, name)                                            \
     CHBTraceScope scope(gRetryTraceScopeDef);                                         \
     Int32 count = 0;                                                                  \
@@ -48,6 +77,7 @@ static inline bool isInterrupted(Int32 error)
     }                                                                                 \
     errno = error;                                                                    \
     return result
+#endif
 
 FILE* retryOpenFile(char const* pPath, char const* pMode)
 {
@@ -95,10 +125,12 @@ Int32 retryChmod(char const* pPath, mode_t mode)
     RETRY(Int32, chmod(pPath, mode), result == -1, "chmod");
 }
 
+#ifndef OLD_HMI
 Int32 retryStat(char const* pPath, struct stat* pStatus)
 {
     RETRY(Int32, stat(pPath, pStatus), result == -1, "stat");
 }
+#endif
 
 Int32 retryTell(Int32 handle)
 {

@@ -1,0 +1,4 @@
+replace DSIMapViewer/GENERATOR_MINOR =e10cfaa3
++    public static final int GENERATOR_MINOR = 137;
+replace DSIMapViewer/GENERATOR_PATCH =a579db41
++    public static final int GENERATOR_PATCH = 11;

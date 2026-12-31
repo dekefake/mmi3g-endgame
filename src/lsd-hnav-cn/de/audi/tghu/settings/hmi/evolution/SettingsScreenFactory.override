@@ -1,0 +1,47 @@
+drop SettingsScreenFactory/evaluateSettingsUnitsScreenDistanceHide105Condition() =0aaa0396
+drop SettingsScreenFactory/evaluateSettingsUnitsScreenDistanceGreyOut13Condition() =2d71a3c2
+drop SettingsScreenFactory/evaluateSettingsUnitsScreenSpeedHide106Condition() =047aad48
+drop SettingsScreenFactory/evaluateSettingsUnitsScreenSpeedGreyOut14Condition() =054de2a7
+add after SettingsScreenFactory/evaluateSettingsTimeScreenDateFormatHide4Condition()
++    private static boolean evaluateSettingsUnitsScreenSpeedHideCondition() {
++        try {
++            return ((ChoiceModel)SettingsScreenFactory.getModel(110136)).getValue() == 0 || SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateSettingsUnitsScreenSpeedGreyOut14Condition() {
++        try {
++            return ((ChoiceModel)SettingsScreenFactory.getModel(110136)).getStatus() == 0;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateSettingsUnitsScreenDistanceHideCondition() {
++        try {
++            return ((ChoiceModel)SettingsScreenFactory.getModel(110132)).getValue() == 0 || SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateSettingsUnitsScreenDistanceGreyOut13Condition() {
++        try {
++            return ((ChoiceModel)SettingsScreenFactory.getModel(110132)).getStatus() == 0;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit SettingsScreenFactory/executeConditionsettingsUnitsScreen(int, HMIView[])
+                 ((SoftKeyWidgetEvolution)hMIViewArray[1]).setEnabled(SettingsScreenFactory.evaluateSettingsMainScreenSkSEEOLBluetoothpresentCondition());
++                ((ComboBoxWidget)hMIViewArray[2]).setVisible(!SettingsScreenFactory.evaluateSettingsUnitsScreenSpeedHideCondition());
++                ((ComboBoxWidget)hMIViewArray[3]).setVisible(!SettingsScreenFactory.evaluateSettingsUnitsScreenDistanceHideCondition());
+@@
+-                ((ComboBoxWidget)hMIViewArray[1]).setVisible(!SettingsScreenFactory.evaluateSettingsUnitsScreenDistanceHide105Condition());
++                ((ComboBoxWidget)hMIViewArray[1]).setVisible(!SettingsScreenFactory.evaluateSettingsUnitsScreenDistanceHideCondition());
+@@
+-                ((ComboBoxWidget)hMIViewArray[1]).setVisible(!SettingsScreenFactory.evaluateSettingsUnitsScreenSpeedHide106Condition());
++                ((ComboBoxWidget)hMIViewArray[1]).setVisible(!SettingsScreenFactory.evaluateSettingsUnitsScreenSpeedHideCondition());

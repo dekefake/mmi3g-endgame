@@ -1,0 +1,6 @@
+drop import de.audi.tghu.tone.app.Showroom =2a371c3b
+drop ToneAppFull/showroom =fbec26e0
+drop ToneAppFull/phoneCallVolumeEntered() =50c1a5c4
+drop ToneAppFull/phoneCallVolumeLeft() =b2d6caef
+edit ToneAppFull/ToneAppFull(ToneAppBase)
+-        this.showroom = new Showroom(this);

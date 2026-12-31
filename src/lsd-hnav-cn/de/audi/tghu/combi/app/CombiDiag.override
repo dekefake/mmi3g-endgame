@@ -1,0 +1,45 @@
+add after CombiDiag/COMMAND_SET_TESTSCREEN
++    public static final String COMMAND_MFL_RIGHT_ROLLER_UP = "MFL Right Roller Up";
++    public static final String COMMAND_MFL_RIGHT_ROLLER_DOWN = "MFL Right Roller Down";
++    public static final String COMMAND_MFL_RIGHT_ROLLER_ENTER = "MFL Right Roller Enter";
+replace CombiDiag/commandsStrings =9eed132c
++    private String[] commandsStrings = new String[]{"Reset Driver", "MFL Up", "MFL Down", "MFL Enter", "MFL Mode", "TF Liste orange", "TF Liste gr\u00fcn", "TF Status 1", "TF Status 2", "TF Navi", "TF Hide Naviframe", "TF Hide Listframe", "SDS-Model setzen", "TA-Model setzen", "DEBUG-MODE", "Set sign set version", "Sonderzeichen anzeigen", "Sonderzeichen SDS anzeigen", "Sonderzeichen in Liste", "Testmodel setzen", "Testscreen setzen", "MFL Right Roller Up", "MFL Right Roller Down", "MFL Right Roller Enter"};
+edit CombiDiag/processCommand(String, Object)
+             KeyEvent keyEvent2 = new KeyEvent((ATIPEventListener)IRootWindowImpl.getInstance((int)1), (int)10402, (int)19);
++            EventQueue.getEventSink().postEvent((ATIPEvent)keyEvent2);
++            return 0;
++        }
++        if (string.equals((Object)COMMAND_MFL_RIGHT_ROLLER_DOWN)) {
++            WheelButtonEvent wheelButtonEvent;
++            int n2 = 1;
++            if (object != null) {
++                try {
++                    n2 = Integer.parseInt((String)((String)object));
++                }
++                catch (NumberFormatException numberFormatException) {
++                    System.err.println((Object)numberFormatException);
++                }
++            }
++            wheelButtonEvent = new WheelButtonEvent((ATIPEventListener)IRootWindowImpl.getInstance((int)1), (int)10403, (long)0L, (int)21, (int)1, (int)n2);
++            EventQueue.getEventSink().postEvent((ATIPEvent)wheelButtonEvent);
++            return 0;
++        }
++        if (string.equals((Object)COMMAND_MFL_RIGHT_ROLLER_UP)) {
++            WheelButtonEvent wheelButtonEvent;
++            int n3 = 1;
++            if (object != null) {
++                try {
++                    n3 = Integer.parseInt((String)((String)object));
++                }
++                catch (NumberFormatException numberFormatException) {
++                    System.err.println((Object)numberFormatException);
++                }
++            }
++            wheelButtonEvent = new WheelButtonEvent((ATIPEventListener)IRootWindowImpl.getInstance((int)1), (int)10403, (long)0L, (int)21, (int)0, (int)n3);
++            EventQueue.getEventSink().postEvent((ATIPEvent)wheelButtonEvent);
++            return 0;
++        }
++        if (string.equals((Object)COMMAND_MFL_RIGHT_ROLLER_ENTER)) {
++            KeyEvent keyEvent = new KeyEvent((ATIPEventListener)IRootWindowImpl.getInstance((int)1), (int)10401, (int)21);
++            EventQueue.getEventSink().postEvent((ATIPEvent)keyEvent);
++            KeyEvent keyEvent2 = new KeyEvent((ATIPEventListener)IRootWindowImpl.getInstance((int)1), (int)10402, (int)21);

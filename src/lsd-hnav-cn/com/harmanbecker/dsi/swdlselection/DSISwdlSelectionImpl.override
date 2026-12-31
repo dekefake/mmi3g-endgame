@@ -1,0 +1,21 @@
+edit DSISwdlSelectionImpl/encryptFile(String, String, byte[])
+-        dSIStream.addElement(byArray);
++        dSIStream.addElement(byArray.length);
++        for (int i = 0; i < byArray.length; ++i) {
++            dSIStream.addElement(byArray[i]);
++        }
+edit DSISwdlSelectionImpl/checkSignature(String, short[], int, long)
+-        dSIStream.addElement(sArray);
++        dSIStream.addElement(sArray.length);
++        for (int i = 0; i < sArray.length; ++i) {
++            dSIStream.addElement(sArray[i]);
++        }
+edit DSISwdlSelectionImpl/decryptFile(String, String, byte[])
+-        dSIStream.addElement(byArray);
++        dSIStream.addElement(byArray.length);
++        for (int i = 0; i < byArray.length; ++i) {
++            dSIStream.addElement(byArray[i]);
++        }
+edit DSISwdlSelectionImpl/getServiceAdapterVersion()
+-        return "2.7G1.138.3";
++        return "2.7G1.137.11";

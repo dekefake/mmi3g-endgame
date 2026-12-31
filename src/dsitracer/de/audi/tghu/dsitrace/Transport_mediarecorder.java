@@ -225,9 +225,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(listEntry.entryID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(listEntry.filename));
+        buffer.append(encodeBase64(listEntry.filename));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(listEntry.title));
+        buffer.append(encodeBase64(listEntry.title));
         buffer.append(":");
         buffer.append(Integer.toString(listEntry.contentType));
         buffer.append(":");
@@ -266,9 +266,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(mediaInfo.mediaType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(mediaInfo.uniqueMediaID));
+        buffer.append(encodeBase64(mediaInfo.uniqueMediaID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(mediaInfo.name));
+        buffer.append(encodeBase64(mediaInfo.name));
         buffer.append(":");
         buffer.append(Integer.toString(mediaInfo.flags));
         buffer.append("}");

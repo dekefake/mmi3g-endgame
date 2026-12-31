@@ -10,6 +10,12 @@ int hddMgrPulseCount = 0;
 
 static const char *const incorrectStep = "Incorrect state step in state: %s";
 
+#ifdef OLD_HDDMGR
+#define TERMINATE_TEXT "TERMINATE: starting termination."
+#else
+#define TERMINATE_TEXT "TERMINATE: in progress ..."
+#endif
+
 #define FSM_ENTER(fsm, s)                                                                                              \
     (fsm)->state = (s);                                                                                                \
     (fsm)->step = 0;                                                                                                   \
@@ -28,6 +34,9 @@ int hddMgrFsmInit(void *arg, void *table)
     smart_info_t *smart;
     int ret;
     unsigned recovery;
+#ifdef OLD_HDDMGR
+    unsigned loaded;
+#endif
 
     if (fsm == NULL || data == NULL)
         return -1;
@@ -87,26 +96,41 @@ int hddMgrFsmInit(void *arg, void *table)
     }
     fsm->state = FSM_NONE;
     fsm->step = 0;
+#ifdef OLD_HDDMGR
+    fsm->next = 0;
+    fsm->events = 0;
+    fsm->conditions = 0;
+    fsm->detachCond = 0;
+    fsm->reportState = 0;
+#else
     fsm->conditions = 0;
     fsm->detachCond = 0;
     fsm->reportState = 0;
     fsm->next = 0;
     fsm->events = 0;
+#endif
     fsm->timestamp = getTimestamp();
     fsm->reportNext = 0;
     fsm->lastConditions = 0;
     fsm->timeLeft = 0;
+#ifndef OLD_HDDMGR
     fsm->diagCond = 0;
+#endif
     fsm->tempCond = 0;
     fsm->tempPending = 0;
     fsm->heightCond = 0;
     fsm->heightPending = 0;
     fsm->tempFiltered = 0;
     fsm->heightFiltered = 0;
+#ifdef OLD_HDDMGR
+    fsm->diagCond = 0;
+#endif
     fsm->tempTime = getTimestamp();
     fsm->heightTime = getTimestamp();
+#ifndef OLD_HDDMGR
     hddMgrLogInfo(0, "Persistency is loaded [ h: %d, t: %d, boot: %s, debug: %s ]", data->height, data->temperature,
                   data->request == 1 ? "w/o HDD" : "Normal", hddMgrFsmStateName(data->debugMode));
+#endif
     fsm->temp = data->temperature;
     fsm->tempGradient = 0;
     fsm->gradientInterval = hddMgrCfg.tempPollInterval * fsm->temps.size;
@@ -153,10 +177,25 @@ int hddMgrFsmInit(void *arg, void *table)
     fsm->checkMask = 0;
     fsm->eepromRead = fsm->debugMode != 0;
     fsm->checksDone = 0;
+#ifndef OLD_HDDMGR
     recovery = 0;
+#endif
     memset(&hddMgrCheckCtl, 0, sizeof(hddMgrCheckCtl));
+#ifdef OLD_HDDMGR
+    hddMgrCheckCtl.f0 = 0;
+    hddMgrCheckCtl.stop = hddMgrCfg.flags & 0x40 ? 0 : 1;
+    hddMgrCheckCtl.state = 0;
+    hddMgrCheckCtl.f12[0] = 0;
+    hddMgrCheckCtl.f12[1] = 0;
+    hddMgrCheckCtl.f12[2] = 0;
+    hddMgrCheckCtl.f12[3] = 0;
+    hddMgrCheckCtl.f12[4] = 0;
+    hddMgrCheckCtl.f12[5] = 0;
+    hddMgrCheckCtl.f36 = 0;
+#else
     hddMgrCheckCtl.stop = hddMgrCfg.flags & 0x40 ? 0 : 1;
     hddMgrCheckCtl.state = recovery;
+#endif
     ret = pthread_mutex_init(&hddMgrCheckCtl.mutex, NULL);
     if (ret != EOK) {
         hddMgrLogError(0, "Can't initialize mutex.");
@@ -166,6 +205,15 @@ int hddMgrFsmInit(void *arg, void *table)
     fsmTimerSet(fsm, TIMER_DIAGNOSTICS, 0);
     fsmTimerSet(fsm, TIMER_HEIGHT, hddMgrCfg.heightLoadTimeout);
     fsmCheckLimits(fsm, 3);
+#ifdef OLD_HDDMGR
+    recovery = 0;
+    fsm->recovery = 0;
+    loaded = 0;
+    if (fsm->heightCond & COND_DETACH)
+        loaded = COND_HEIGHT_LOADED;
+    fsm->recovery = recovery | loaded;
+    fsm->recovery |= fsm->tempCond & COND_DETACH ? COND_TEMP_POLLED : 0;
+#else
     fsm->tempFiltered = fsm->tempCond;
     fsm->heightFiltered = fsm->heightCond;
     fsm->recovery = recovery;
@@ -175,6 +223,7 @@ int hddMgrFsmInit(void *arg, void *table)
     fsm->recovery |= fsm->heightFiltered & COND_DETACH ? COND_HEIGHT_LOADED : 0;
     fsm->recovery |= fsm->tempFiltered & COND_DETACH ? COND_TEMP_POLLED : 0;
     fsmPollConditions(10, fsm);
+#endif
     return EOK;
 }
 
@@ -185,6 +234,57 @@ int fsmAttachDelay(fsm_t *fsm, unsigned timer)
     return 1;
 }
 
+#ifdef OLD_HDDMGR
+unsigned fsmAttachedEvent(fsm_t *fsm)
+{
+    unsigned events = 0;
+
+    if (fsm == NULL)
+        return 0;
+    if ((fsm->conditions & 0x1b) == 0 || (fsm->conditions & (COND_TEMP_UNAVAILABLE | COND_HEIGHT_UNAVAILABLE)) ==
+                                             (COND_TEMP_UNAVAILABLE | COND_HEIGHT_UNAVAILABLE))
+        events = EVENT_ATTACHED;
+    return events;
+}
+
+unsigned fsmIdleEvent(fsm_t *fsm)
+{
+    unsigned events = 0;
+
+    if (fsm == NULL)
+        return 0;
+    if (hddMgrCfg.flags & 1) {
+        switch (fsm->state) {
+        case FSM_ATTACHED:
+        case FSM_IDLE:
+            events = EVENT_IDLE;
+        }
+    }
+    return events;
+}
+
+unsigned fsmDetachedEvent(fsm_t *fsm)
+{
+    unsigned events = 0;
+
+    if (fsm == NULL)
+        return 0;
+    if (fsm->holdDetached)
+        events = EVENT_DETACHED;
+    return events;
+}
+
+unsigned fsmMalfunctionEvent(fsm_t *fsm)
+{
+    unsigned events = 0;
+
+    if (fsm == NULL)
+        return 0;
+    if (fsm->commCond & COND_COMM_MASK)
+        events = EVENT_MALFUNCTION;
+    return events;
+}
+#else
 unsigned fsmEvaluate(fsm_t *fsm)
 {
     unsigned events = 0;
@@ -216,6 +316,7 @@ unsigned fsmEvaluate(fsm_t *fsm)
         events |= EVENT_MALFUNCTION;
     return events;
 }
+#endif
 
 int fsmDefault(fsm_t *fsm)
 {
@@ -275,19 +376,27 @@ int fsmStateInit(fsm_t *fsm)
                 hddMgrLogError(0, "Launching the disk checking thread failed with <%s>", strerror(ret));
             else
                 hddMgrLogInfo(0, "Launched the disk checking thread...", strerror(ret));
+#ifndef OLD_HDDMGR
         } else {
             hddMgrCheckCtl.state = 6;
+#endif
         }
         fsm->step++;
     case 3:
         value = helperGetDiskChecksState(&hddMgrCheckCtl);
         ret = fsmSetCheckCondition(value, fsm);
         FSM_REPORT(fsm, fsm->state, 0);
+#ifdef OLD_HDDMGR
+        if (value >= 1 && value <= 5)
+#else
         if (value <= 5)
+#endif
             break;
         fsm->step++;
     case 4:
+#ifndef OLD_HDDMGR
         fsm->mounted = hddMgrCheckCtl.f40 != 0;
+#endif
         fsm->checksDone = 1;
         value = helperGetArg(&hddMgrCheckCtl);
         if (value != fsm->checkMask) {
@@ -333,12 +442,14 @@ int fsmStateGoAttached(fsm_t *fsm)
         fsm->step++;
     case 1:
         if (fsm->mounted == 0) {
+#ifndef OLD_HDDMGR
             count = -1;
             ret = hddMgrWaitForPartitions(hddMgrCfg.partitionsTimeout, &count);
             if (count == -1)
                 hddMgrLogError(0, "Waiting for partitions failed with <%s>", strerror(ret));
             else if (count > 0)
                 hddMgrLogError(0, "Waiting for <%d> partitions timed out.", count);
+#endif
             mask = 0;
             err = hddMgrMountPartitions(0, &count, &mask);
             if (err == EOK) {
@@ -406,7 +517,7 @@ int fsmStateAttached(fsm_t *fsm)
         if (fsm->events & EVENT_MALFUNCTION) {
             hddMgrLogInfo(0, "ATTACHED: Switch to HDD_MALFUNCTION.");
             FSM_ENTER(fsm, FSM_GO_HDD_MALFUNCTION);
-        } else if (fsm->events & EVENT_REINIT) {
+        } else if FSM_REINIT(fsm) {
             hddMgrLogInfo(0, "ATTACHED: Switch to INIT.");
             FSM_ENTER(fsm, FSM_INIT);
         } else if (fsm->events & EVENT_IDLE) {
@@ -564,7 +675,11 @@ int fsmStateGoDetached(fsm_t *fsm)
             hddMgrLogInfo(0, "Failed putting drive to STANDBY mode, error <%s>", strerror(ret));
         fsm->powerMode = hddMgrCfg.powerModes[2];
         fsm->step++;
+#ifdef OLD_HDDMGR
+    case 3:
+#else
     case 2:
+#endif
         FSM_ENTER(fsm, FSM_DETACHED);
         FSM_REPORT(fsm, FSM_DETACHED, 0);
     }
@@ -584,19 +699,21 @@ int fsmStateDetached(fsm_t *fsm)
     case 0:
         fsm->next = 0;
         fsm->step++;
+#ifndef OLD_HDDMGR
         fsm->holdDetached = 0;
+#endif
     case 1:
-        if ((fsm->events & EVENT_MALFUNCTION) && (fsm->events & EVENT_RECOVERED)) {
+        if ((fsm->events & EVENT_MALFUNCTION) && FSM_RECOVERED(fsm)) {
             hddMgrLogInfo(0, "DETACHED: Switch to HDD_MALFUNCTION.");
             fsm->next = FSM_GO_HDD_MALFUNCTION;
             fsm->step = 3;
             fsm->again++;
-        } else if ((fsm->events & EVENT_REINIT) && (fsm->events & EVENT_RECOVERED)) {
+        } else if (FSM_REINIT(fsm) && FSM_RECOVERED(fsm)) {
             hddMgrLogInfo(0, "DETACHED: Switch to INIT.");
             fsm->next = FSM_INIT;
             fsm->step = 3;
             fsm->again++;
-        } else if (fsm->events & EVENT_RECOVERED) {
+        } else if FSM_RECOVERED(fsm) {
             hddMgrLogInfo(0, "DETACHED: Switch to ATTACHED.");
             ret = fsmTimerSet(fsm, TIMER_STATE, fsmAttachDelay(fsm, 0));
             fsm->next = FSM_GO_ATTACHED;
@@ -606,7 +723,7 @@ int fsmStateDetached(fsm_t *fsm)
         }
         FSM_REPORT(fsm, FSM_DETACHED, fsm->next);
     case 2:
-        if ((fsm->events & EVENT_MALFUNCTION) && (fsm->events & EVENT_RECOVERED)) {
+        if ((fsm->events & EVENT_MALFUNCTION) && FSM_RECOVERED(fsm)) {
             hddMgrLogInfo(0, "DETACHED: Switch to HDD_MALFUNCTION posted.");
             fsm->next = FSM_GO_HDD_MALFUNCTION;
             fsm->step = 3;
@@ -633,7 +750,7 @@ int fsmStateTerminate(fsm_t *fsm)
         hddMgrLogError(0, incorrectStep, hddMgrFsmStateName(fsm->state));
         fsm->step = 0;
     case 0:
-        hddMgrLogInfo(0, "TERMINATE: in progress ...");
+        hddMgrLogInfo(0, TERMINATE_TEXT);
         hddMgrSetAccess(5, 5, 5, 0);
         fsm->retries = 0;
         fsm->step++;
@@ -668,7 +785,9 @@ int fsmStateTerminate(fsm_t *fsm)
     case 5:
         mask = 0;
         ret = hddMgrUnmountPartitions(NULL, &mask);
+#ifndef OLD_HDDMGR
         fsm->mounted = 0;
+#endif
         mask = ~mask & fsm->checkMask;
         if (mask != fsm->checkMask) {
             fsm->checkMask = mask;
@@ -681,11 +800,16 @@ int fsmStateTerminate(fsm_t *fsm)
         fsm->step++;
     case 6:
         if (hddMgrDaemon) {
+#ifdef OLD_HDDMGR
+            if (eideSetPowerMode(&hddMgrEide, 3) != EOK)
+                hddMgrLogInfo(0, "TERMINATE: failed to park the drive");
+#else
             mask = 3;
             if (eideSetPowerMode(&hddMgrEide, mask) != EOK)
                 hddMgrLogInfo(0, "TERMINATE: failed drive parking");
             else
                 hddMgrLogInfo(0, "TERMINATE: parked the drive by %s mode.", eidePowerModeName(mask));
+#endif
         }
         ret = eideClose(&hddMgrEide);
         hddMgrLogInfo(0, "TERMINATE: finished.");
@@ -761,10 +885,13 @@ int fsmStateMalfunction(fsm_t *fsm)
     case 1:
         if (fsm->events & EVENT_MALFUNCTION)
             break;
+#ifndef OLD_HDDMGR
         if (fsm->events & EVENT_DETACHED) {
             hddMgrLogInfo(0, "HDD_MALFUNCTION: Switch to DETACHED.");
             fsm->state = FSM_GO_DETACHED;
-        } else if ((fsm->events & EVENT_REINIT) && (fsm->events & EVENT_ATTACHED)) {
+        } else
+#endif
+        if (FSM_REINIT(fsm) && (fsm->events & EVENT_ATTACHED)) {
             hddMgrLogInfo(0, "HDD_MALFUNCTION: Switch to INIT.");
             fsm->state = FSM_INIT;
         } else if (fsm->events & EVENT_ATTACHED) {
@@ -938,7 +1065,11 @@ int hddMgrFsmRun(void *arg)
             fsm->changes++;
             fsm->again++;
         }
+#ifdef OLD_HDDMGR
+        fsm->events = fsmAttachedEvent(fsm) | fsmIdleEvent(fsm) | fsmDetachedEvent(fsm) | fsmMalfunctionEvent(fsm);
+#else
         fsm->events = fsmEvaluate(fsm);
+#endif
         switch (fsm->state) {
         default:
             if (fsm->debugMode == 0)

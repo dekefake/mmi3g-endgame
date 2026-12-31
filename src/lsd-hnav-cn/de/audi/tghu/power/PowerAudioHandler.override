@@ -1,0 +1,12 @@
+drop PowerAudioHandler/muteAfterAMAvailable() =10e6828a
+edit PowerAudioHandler/updateAMAvailable(boolean)
+-            this.muteAfterAMAvailable();
++            int n = PowerManagerImpl.getCurrentPowerState();
++            if (n == 3 || n == 5 || n == 0 || n == -1) {
++                this.mute();
++            } else {
++                this.demute();
+@@
+         }
+     }
++    }

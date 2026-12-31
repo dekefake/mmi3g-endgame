@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -120,7 +122,9 @@ void *nv_copier(void *arg) __asm__("FUN_08056620");
 void *nv_copier(void *arg)
 {
     struct nv_track *t = (struct nv_track *)arg;
+#ifndef OLD_NVAUDIO
     struct nv_src *d = t->src;
+#endif
     char buf[0x10000];
     struct nv_stat st;
     unsigned long long total = 0;
@@ -128,12 +132,22 @@ void *nv_copier(void *arg)
     int n;
     int nread;
     int off;
+#ifndef OLD_NVAUDIO
     int prio;
+#endif
     struct nv_sched_param param;
+#ifndef OLD_NVAUDIO
     struct nv_sched_param param_hi;
+#endif
     char *p;
     char *name;
 
+#ifdef OLD_NVAUDIO
+    memset(&ev, 0, 16);
+    TRACE(0, fmt_s, nvaudio_track_copy_copier);
+    param.sched_priority = t->src->prio;
+    pthread_setschedparam(pthread_self(), 2, &param);
+#else
     TRACE(0, fmt_s, nvaudio_track_copy_copier);
     memset(&ev, 0, 16);
     if (d->copy_prio <= 0)
@@ -143,6 +157,7 @@ void *nv_copier(void *arg)
     param.sched_priority = prio;
     param_hi.sched_priority = d->prio;
     pthread_setschedparam(pthread_self(), 2, &param_hi);
+#endif
     if (t->target != 0 && (t->fd = open(t->path, 0)) >= 0) {
         TRACE(0, nvaudio_track_copy_source, t->path);
         if (fstat(t->fd, &st) == 0 && (t->size = st.st_size) != 0) {
@@ -178,7 +193,9 @@ void *nv_copier(void *arg)
                     if ((stat(t->target, &st) != 0 || st.st_size != (int)t->size)
                         && (t->target_fd = open(t->target, 0x301, 0666)) >= 0) {
                         TRACE(0, "%.8s  (( %d )) target open: %s\n", t->target);
+#ifndef OLD_NVAUDIO
                         pthread_setschedparam(pthread_self(), 2, &param);
+#endif
                         while ((t->flags & 0x100) && (nread = read(t->fd, buf, 0x10000)) > 0) {
                             off = 0;
                             do {
@@ -200,12 +217,16 @@ void *nv_copier(void *arg)
                                     t->flags &= ~0x100;
                                     break;
                                 }
+#ifndef OLD_NVAUDIO
                                 pthread_setschedparam(pthread_self(), 2, &param_hi);
                                 sched_yield();
                                 pthread_setschedparam(pthread_self(), 2, &param);
+#endif
                             } while (nread - off > 0);
                         }
+#ifndef OLD_NVAUDIO
                         pthread_setschedparam(pthread_self(), 2, &param_hi);
+#endif
                         close(t->target_fd);
                     } else if (st.st_size != 0) {
                         TRACE(0, "%.8s  (( %d )) target %s already exists, import successful without having to copy :-)\n", t->target);
@@ -233,13 +254,13 @@ void *nv_copier(void *arg)
         ev.count = 1;
         ev.err = errno;
     }
-    nv_lock(t->gr_mutex, msg_gr_mutex, src_file, 1617);
+    nv_lock(t->gr_mutex, msg_gr_mutex, src_file, LINE(1617));
     if (!(t->flags & 0x100) || nread < 0) {
         TRACE(0, fmt_s, "copy terminated with error");
         if (t->target_fd != -1)
             unlink(t->target);
         if (!(t->flags & 0x200)) {
-            nv_lock(t->mutex, msg_track_mutex, src_file, 1624);
+            nv_lock(t->mutex, msg_track_mutex, src_file, LINE(1624));
             t->flags |= 0x2000;
             t->copy_done = 1;
             nv_emit(t->owner, 8, &ev, 16);
@@ -251,7 +272,7 @@ void *nv_copier(void *arg)
     t->flags &= ~0x100;
     t->copy_done = 1;
     nv_unlock(t->gr_mutex, msg_gr_mutex);
-    nv_lock(t->mutex, msg_track_mutex, src_file, 1636);
+    nv_lock(t->mutex, msg_track_mutex, src_file, LINE(1636));
     nv_emit(t->owner, 5, &t->start, 8);
     nv_unlock(t->mutex, msg_track_mutex);
     nvaudio_emit_status(t);

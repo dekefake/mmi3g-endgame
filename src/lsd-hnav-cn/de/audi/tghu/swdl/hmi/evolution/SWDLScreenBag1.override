@@ -1,0 +1,77 @@
+edit SWDLScreenBag1/swdlReadReleaseInfo(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
++        softKeyWidgetEvolution2.setEnabled(false);
+edit SWDLScreenBag1/swdlErrRelease(SWDLScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(177208);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(177207);
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
++        softKeyWidgetEvolution2.setEnabled(false);
+edit SWDLScreenBag1/swdlReadMetaInfo(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
++        softKeyWidgetEvolution2.setEnabled(false);
+edit SWDLScreenBag1/swdlErrMeta(SWDLScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(177208);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(177207);
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
++        softKeyWidgetEvolution2.setEnabled(false);
+edit SWDLScreenBag1/swdlSelectRelease(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
++        softKeyWidgetEvolution2.setEnabled(false);
+edit SWDLScreenBag1/swdlSelectUpdate(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
++        softKeyWidgetEvolution2.setEnabled(false);
+edit SWDLScreenBag1/swdlSelectComp(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+edit SWDLScreenBag1/swdlSelectModule(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+edit SWDLScreenBag1/swdlSelectLang(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+edit SWDLScreenBag1/swdlSelectAppBl(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+edit SWDLScreenBag1/swdlStartAbortDownload(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+edit SWDLScreenBag1/swdlListIncompDev(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+edit SWDLScreenBag1/swdlInconsistentUpdate(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);

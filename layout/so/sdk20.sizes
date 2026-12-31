@@ -1,0 +1,9 @@
+__divdi3_i4 104
+__udivdi3_i4 52
+_Sin 700
+dispatch_destroy 256
+exp 292
+fclose 380
+snd_pcm_plugin_params 1220
+snd_pcm_plugin_status 252
+sqrt 364

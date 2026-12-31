@@ -57,7 +57,7 @@ rar (version 1079; the older base in its disc dirs `1/` and `2/` is not used), c
 `layout/bnav.fw.sha256`. `make firmware bnav` unpacks it into `firmware/3gb-k0260/` and checks it against
 `layout/bnav.firmware.sha256`; builds go to `out/build-bnav/`.
 
-Each firmware is described by `layout/<fw>.fw` (`hnav`, `hnav-us` and `bnav`): its tree under `firmware/`, main
+Each firmware is described by `layout/<fw>.fw` (`hnav`, `hnav-us`, `hnav-cn` and `bnav`): its tree under `firmware/`, main
 unit, package, sums files and build parameters. `layout/<fw>.place` holds where mkifs placed each ifs-root ELF file
 (`tools/fw_place.py`), which the last step of a build reads for `--paddr`/`--size`. Components a
 firmware does not ship, that still differ on it or that are not set up for it yet (dsitracer) name theirs in
@@ -78,7 +78,7 @@ nix store add --mode flat --name hnav-us-k0133_3.rar 8R0906961CP.rar
 
 `fw-hnav-us/` links to `nix build .#fw-k0133`; its `metainfo2.txt` lists the main unit only, as the other modules of the update are not in it. `make firmware hnav-us` unpacks it into `firmware/3gh-us-k0133/`, builds
 go to `out/build-hnav-us/`. `research/3G-HIGH-US.md` says what differs from the EU firmware. Small differences are
-`#ifdef HNAV_US` in the shared source, larger ones are files in `src/<name>/hnav-us/`. `PSSBSSProcess` links the same
+`#ifdef`s in the shared source, named after what differs (`NO_EXCEPTION_RU`), larger ones are files in `src/<name>/hnav-us/`. `PSSBSSProcess` links the same
 objects in another order (`src/PSSBSSProcess/hnav-us/order.txt`). No Java class comes from the image: `src/lsd-hnav-us/`
 holds the classes only US has as `.java` files, and for a class it shares with the EU only what differs:
 
@@ -98,6 +98,18 @@ holds the classes only US has as `.java` files, and for a class it shares with t
 The build stops when a named member is gone, an edit no longer matches the shared class, or a dropped or replaced member
 changed there (the checksum is of the shared text): bring the change over, then set the new checksum. To write an override, edit a full copy of the class and run
 `tools/java_override.py make <shared.java> <copy.java> <class path> src/lsd-hnav-us/ids.txt`.
+
+### Chinese 3G High (HNav CN)
+
+`make hnav-cn` builds the HNav_CN_K0377 update for Chinese MMI 3G High units (MU9307/MU9308). `research/3G-HIGH-CN.md` says what
+differs. The sources are arranged as for the US, with `src/<name>/hnav-cn/`, `layout/<name>.hnav-cn.*` and:
+
+- `src/lsd-hnav-cn/`: as `src/lsd-hnav-us/`, plus `rewrites.txt`, `<class path prefix>`, pattern and replacement separated by
+  tabs, applied to every line taken from the shared class before the ids are shifted. The Harman classes are compiled with
+  javac 1.4.2 like the rest, not 1.5.
+- `src/dsitracer-hnav-cn/`: the same for `DSITracer.jar`, which CN compiled with the Eclipse compiler (JDT 3.1.0).
+- `layout/<name>.hnav-cn.stock`: the functions and data of `multicored` and `MMI3GEmergencyApp` that are not in C yet.
+  `tools/stockasm.py` reads them from the firmware file at build time.
 
 ### One HMI source, several address maps
 
@@ -144,7 +156,7 @@ make fw hnav           # the firmware update, in out/build-hnav/fw/card/
 | `qnx-<name>` | a helper program from `qnx/<name>/`, built by `tools/ninja/helpers.py` |
 | `list`, `clean` | the targets; remove `out/build-hnav/` |
 
-Every target needs a firmware name, `hnav`, `hnav-us` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
+Every target needs a firmware name, `hnav`, `hnav-us`, `hnav-cn` or `bnav`: `make fw hnav`, `make verify bnav` (or `FW=bnav`; MMI 3G Basic
 (BNav) above). Two firmwares can be named together, `make hnav bnav <targets>`, or built by two makes at the same time;
 two makes for the same firmware in one checkout are not supported. `BUILD_JOBS=3` caps the jobs of the whole run.
 

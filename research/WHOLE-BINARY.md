@@ -6003,6 +6003,13 @@ addresses to the other's, so one set of sources and layouts builds both (`resear
 - A zero word in front of an object's `.rodata` can be link padding: an object that holds a 64-bit constant aligns its section to 8.
   If adding such an object moves everything behind it by 4, start the `.link` section after the padding word.
 
+- A program with an older version of some functions: compile what matches and take the rest from the firmware file at build time.
+  `tools/stockasm.py` splices single functions into compiled assembly or writes whole objects from a `.stock` layout.
+- Two imports in the same hash bucket get their PLT slots in the order of the first object's symbol table. `GLOB_DAT` relocations in
+  a program mean that it links a static library built as PIC. An additional section index in `.dynsym` means `-z nocombreloc`.
+- `ld` orders commons by the hash of their names, so a wrong name moves a variable.
+- An older class shows in the size of its vtables first: compare those before the functions.
+
 ### Dropping the last units (io-media-generic)
 
 - Once objects cover all of `.text` and `.data`, link the `link_order.py` output without its `units/` entries. What the units still

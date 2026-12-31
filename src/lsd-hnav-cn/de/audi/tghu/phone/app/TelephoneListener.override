@@ -1,0 +1,21 @@
+edit TelephoneListener/updateCallList(CallInformation[], int)
+-        phoneApplication.setCallRelatedActionInProgress(false);
+-        this.csHandler.updateCallState(callInformationArray, this.ccID);
++        this.csHandler.setCallModels(callInformationArray, this.ccID);
++        this.csHandler.updateCallState(callInformationArray);
+edit TelephoneListener/updateTelMode(int, int)
+                 ModelAccess.setTelModeModel(2);
+-                ringtoneHandler.setDefaultRingtone(false);
+edit TelephoneListener/responseAcceptCall(int)
+         phoneApplication.setAccepting(true);
++        phoneApplication.setCallRelatedActionInProgress(false);
+edit TelephoneListener/updateNetworkProviders(NetworkProvider[], int)
+         int n3 = networkProviderArray2.length;
++        String string = null;
++        String string2 = null;
+@@
+-            listCellArray[0] = new TextListCell(networkProvider.getTelLongProviderName());
++            string = networkProvider.getTelLongProviderName();
++            string2 = ModelAccess.getCustomProviderString(string);
++            this.phone.log(100000, "responseNetworkRegistration: Provider name='%1', custom provider name='%2'.", (Object)string, (Object)string2);
++            listCellArray[0] = new TextListCell(string2);

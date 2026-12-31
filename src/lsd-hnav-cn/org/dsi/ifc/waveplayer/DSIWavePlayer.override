@@ -1,0 +1,7 @@
+drop DSIWavePlayer/PLAYERSTATE_NO_AM =102c92a5
+replace DSIWavePlayer/VERSION_MINOR =77ad0200
++    public static final int VERSION_MINOR = 1;
+replace DSIWavePlayer/GENERATOR_MINOR =e10cfaa3
++    public static final int GENERATOR_MINOR = 137;
+replace DSIWavePlayer/GENERATOR_PATCH =a579db41
++    public static final int GENERATOR_PATCH = 11;

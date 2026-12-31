@@ -1,0 +1,37 @@
+add after PhoneModelBank/PROVIDER_NAME_LABEL
++    public static final int PROVIDER_NAME_H_U_LABEL = 30380;
+add after PhoneModelBank/TEL_BT_SEARCH_MOBILES_BUTTON
++    public static final int TEL_COMBI_ACTIVE_NAME_LABEL = 30375;
+add after PhoneModelBank/TEL_COMBI_DIALED_LIST
++    public static final int TEL_COMBI_DIALING_NAME_LABEL = 30376;
++    public static final int TEL_COMBI_DISCONNECTING_NAME_LABEL = 30377;
++    public static final int TEL_COMBI_INCOMING_NAME_LABEL = 30378;
+add after PhoneModelBank/TEL_COMBI_MISSED_LIST
++    public static final int TEL_COMBI_ON_HOLD_NAME_LABEL = 30379;
+add after PhoneModelBank/providerNameLabel
++    public LabelModelApp providerNameHULabel = new LabelModel(30380);
+add after PhoneModelBank/telBtSearchMobilesButton
++    public LabelModelApp telCombiActiveNameLabel = new LabelModel(30375);
+add after PhoneModelBank/telCombiDialedList
++    public LabelModelApp telCombiDialingNameLabel = new LabelModel(30376);
++    public LabelModelApp telCombiDisconnectingNameLabel = new LabelModel(30377);
++    public LabelModelApp telCombiIncomingNameLabel = new LabelModel(30378);
+add after PhoneModelBank/telCombiMissedList
++    public LabelModelApp telCombiOnHoldNameLabel = new LabelModel(30379);
+edit PhoneModelBank/PhoneModelBank()
+-        super(3, 369, 344);
++        super(3, 381, 350);
+@@
+         this.models[216] = (HMIModel)((Object)this.providerNameLabel);
++        this.models[380] = (HMIModel)((Object)this.providerNameHULabel);
+@@
+         this.models[301] = (HMIModel)((Object)this.telBtSearchMobilesButton);
++        this.models[375] = (HMIModel)((Object)this.telCombiActiveNameLabel);
+@@
+         this.models[302] = (HMIModel)((Object)this.telCombiDialedList);
++        this.models[376] = (HMIModel)((Object)this.telCombiDialingNameLabel);
++        this.models[377] = (HMIModel)((Object)this.telCombiDisconnectingNameLabel);
++        this.models[378] = (HMIModel)((Object)this.telCombiIncomingNameLabel);
+@@
+         this.models[303] = (HMIModel)((Object)this.telCombiMissedList);
++        this.models[379] = (HMIModel)((Object)this.telCombiOnHoldNameLabel);

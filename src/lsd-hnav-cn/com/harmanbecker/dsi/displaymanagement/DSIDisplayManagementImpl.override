@@ -1,0 +1,3 @@
+edit DSIDisplayManagementImpl/getServiceAdapterVersion()
+-        return "9.6G1.138.3";
++        return "9.6G1.137.11";

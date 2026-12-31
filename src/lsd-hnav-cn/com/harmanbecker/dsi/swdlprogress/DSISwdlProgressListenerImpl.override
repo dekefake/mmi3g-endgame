@@ -1,0 +1,52 @@
+edit DSISwdlProgressListenerImpl/updateLostDevices(DSIStream)
+-        String[] elementStringArray_;
+-        String[] elementStringArray = elementStringArray_ = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiSwdlProgressListener.updateLostDevices(elementStringArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateLostDevices' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiSwdlProgressListener.updateLostDevices(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateLostDevices' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSISwdlProgressListenerImpl/updateActiveDevices(DSIStream)
+-        String[] elementStringArray_;
+-        String[] elementStringArray = elementStringArray_ = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiSwdlProgressListener.updateActiveDevices(elementStringArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateActiveDevices' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiSwdlProgressListener.updateActiveDevices(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateActiveDevices' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {

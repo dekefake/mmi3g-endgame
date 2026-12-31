@@ -1,0 +1,463 @@
+drop DABTuner/selectServiceAndHighlight(int, TunerObjectContainer) =551d1ab0
+drop DABTuner/setActiveService(ServiceInfo) =a335d7a1
+drop DABTuner/getActiveService() =c839d0cc
+drop DABTuner/setBufferedService(ServiceInfo) =4141b885
+drop DABTuner/getBufferedService() =a5d7d6ad
+drop DABTuner/setActiveEnsemble(EnsembleInfo) =fcf8fe1c
+drop DABTuner/getActiveEnsemble() =a4831bd1
+drop DABTuner/setBufferedEnsemble(EnsembleInfo) =306ffa0f
+drop DABTuner/getBufferedEnsemble() =a44b01a5
+drop DABTuner/setActiveComponent(ComponentInfo) =edc69aa0
+drop DABTuner/getActiveComponent() =750a1279
+drop DABTuner/setBufferedComponent(ComponentInfo) =10586ba2
+drop DABTuner/getBufferedComponent() =df8c2e9c
+drop DABTuner/getIgnoreSyncState() =a8b03406
+drop DABTuner/setIgnoreSyncState(boolean) =6075b92f
+replace DABTuner/activeService =7b088efd
++    public static ServiceInfo activeService;
+replace DABTuner/bufferedService =732db2ca
++    public static ServiceInfo bufferedService;
+replace DABTuner/activeEnsemble =4e5a46f1
++    public static EnsembleInfo activeEnsemble;
+replace DABTuner/bufferedEnsemble =64650b39
++    public static EnsembleInfo bufferedEnsemble;
+replace DABTuner/activeComponent =9f6226b9
++    public static ComponentInfo activeComponent;
+replace DABTuner/bufferedComponent =7c117533
++    public static ComponentInfo bufferedComponent;
+replace DABTuner/curSyncState =1d976140
++    private int curSyncState = 0;
+replace DABTuner/logTunerDabDSI =9bb7d33c
++    private LogChannel logTunerDabDSI;
+edit DABTuner/DABTuner(int)
+-        AppTuner.getInstance();
++        if (AbstractTuner.appTuner == null) {
++            AbstractTuner.appTuner = AppTuner.getInstance();
++        }
++        this.logTunerDabDSI = Utilities.getLogChannel("App.Tuner.DAB.DSI");
+@@
+-        AbstractTuner.getModelPool().funcDABTextChoice.setStatus(0);
++        AbstractTuner.modelPool.funcDABTextChoice.setStatus(0);
+edit DABTuner/getInstance()
+-                AbstractTuner.getModelPool().dabAvailableChoice.setValue(1);
++                AbstractTuner.modelPool.dabAvailableChoice.setValue(1);
+edit DABTuner/dabSelected()
+-        if (getActiveComponent() != null && getActiveComponent().SID != 0L && getActiveComponent().EnsID != 0) {
+-            text = getActiveComponent().FullName;
+-            text2 = getActiveComponent().ShortName;
++        if (DABTuner.activeComponent != null && DABTuner.activeComponent.SID != 0L && DABTuner.activeComponent.EnsID != 0) {
++            text = DABTuner.activeComponent.FullName;
++            text2 = DABTuner.activeComponent.ShortName;
+@@
+         if (text == null) {
+-            if (getActiveService() == null) {
++            if (DABTuner.activeService == null) {
+@@
+-                text = getActiveService().getFullName();
++                text = DABTuner.activeService.getFullName();
+@@
+         if (text2 == null) {
+-            if (getActiveService() == null) {
++            if (DABTuner.activeService == null) {
+@@
+-                text2 = getActiveService().getShortName();
++                text2 = DABTuner.activeService.getShortName();
+@@
+-            DABTuner.logTunerDabDSI.log(1000000, 65858);
++            this.logTunerDabDSI.log(1000000, 65858);
+@@
+-            DABTuner.logTunerDabDSI.log(10000000, 65859, text);
++            this.logTunerDabDSI.log(10000000, 65859, text);
+@@
+-            DABTuner.logTunerDabDSI.log(1000000, "No active service, set emptystrig for combiStationName");
++            this.logTunerDabDSI.log(1000000, "No active service, set emptystrig for combiStationName");
+@@
+-            DABTuner.logTunerDabDSI.log(10000000, "dabSelected: setCombiStationName to %1", text2);
++            this.logTunerDabDSI.log(10000000, 65859, text2);
+@@
+-        AbstractTuner.getModelPool().dabStationNameLabel.setText(text);
+-        if (AbstractTuner.getBandState().getActiveTuner() == 5) {
+-            AbstractTuner.getModelPool().combiStationNameLabel.setText(text2);
++        AbstractTuner.modelPool.dabStationNameLabel.setText(text);
++        if (AbstractTuner.bandState.getActiveTuner() == 5) {
++            AbstractTuner.modelPool.combiStationNameLabel.setText(text2);
+@@
+-        AbstractTuner.getModelPool().moveCursorReplacementChoice.setValue(5);
+-        TunerAudioMgmt.getInstance().requestAudioChannel(26);
+-        TunerAudioMgmt.getInstance().demute();
+-        if (TunerStatus.scanModeIsActive) {
+-            AbstractTuner.getModelPool().scanModeLabel.setText(" Scan");
++        AbstractTuner.modelPool.moveCursorReplacementChoice.setValue(5);
++        AbstractTuner.audio.requestAudioChannel(26);
++        AbstractTuner.audio.demute();
++        if (TunerStatus.scanModeActive) {
++            AbstractTuner.modelPool.scanModeLabel.setText(" Scan");
+@@
+-        AbstractTuner.getMemoryState().unblockList();
+-        if (getActiveService() != null) {
+-            AbstractTuner.getMemoryState().highlightInMemoryList(getActiveService(), true);
++        AbstractTuner.memoryState.unblockList();
++        if (DABTuner.activeService != null) {
++            AbstractTuner.memoryState.highlightInMemoryList(DABTuner.activeService, true);
+edit DABTuner/deinit()
+-        DABTuner.setActiveService(null);
++        activeService = null;
+replace DABTuner/init() =0ecc4b3c
++    public void init() {
++        if (TunerStatus.activeScreen == 10024) {
++            this.setComponentUsage(true);
++        }
++        this.setComponentUsage(false);
++        Object[] objectArray = AbstractTuner.storage.loadLastDABService();
++        activeService = (ServiceInfo)objectArray[0];
++        activeEnsemble = (EnsembleInfo)objectArray[1];
++        DABStationListHandler dABStationListHandler = this.guiHandler.getDabListHandler();
++        if (!DABTuner.activeEnsemble.FullName.equals("")) {
++            dABStationListHandler.setDummyEnsembleName(DABTuner.activeEnsemble.EnsID, new String[]{DABTuner.activeEnsemble.FullName, DABTuner.activeEnsemble.ShortName});
++        }
++        if (!DABTuner.activeService.FullName.equals("")) {
++            dABStationListHandler.setDummyServiceName(DABTuner.activeService.EnsID, new String[]{DABTuner.activeService.FullName, DABTuner.activeService.ShortName});
++        }
++        dABStationListHandler.setEnsembles(new EnsembleInfo[]{activeEnsemble});
++        dABStationListHandler.setServices(new ServiceInfo[]{activeService});
++        dABStationListHandler.setComponents(new ComponentInfo[0]);
++        activeComponent = new ComponentInfo();
++        DABTuner.activeComponent.EnsID = -1;
++        bufferedComponent = activeComponent;
++        this.updateSelectedEnsemble(activeEnsemble, 1);
++        this.updateSelectedService(activeService, 1);
++        TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(0, activeService, 0, 0);
++        this.guiHandler.setActiveTunerObject(tunerObjectContainer);
++        this.guiHandler.flushModelGroup();
++        int[] nArray = AbstractTuner.storage.loadDABSetup();
++        this.guiHandler.itemSelected(10129, nArray[0], 0);
++        this.guiHandler.itemSelected(10130, nArray[1], 0);
++        if (activeService != null) {
++            if (DABTuner.activeService.SID != 0L) {
++                AbstractTuner.logTunerMain.log(1000000, 65860);
++                this.selectService(2, DABTuner.activeService.SID, DABTuner.activeService.EnsID, DABTuner.activeService.EnsECC, 0);
++            } else {
++                AbstractTuner.logTunerMain.log(1000000, 65861);
++            }
++        } else {
++            AbstractTuner.logTunerMain.log(1000000, 65862);
++        }
++        try {
++            this.logTunerDabDSI.log(10000000, 65863);
++            this.dabDsi.setNotification(this.attributes, (DSIListener)this);
++        }
++        catch (DSIFatalException dSIFatalException) {
++            this.logTunerDabDSI.log(1000, "DSIFatalException occured!", (Throwable)dSIFatalException);
++        }
++        catch (DSINonFatalException dSINonFatalException) {
++            this.logTunerDabDSI.log(1000, "DSINonFatalException occured!", (Throwable)dSINonFatalException);
++        }
++    }
+edit DABTuner/seekStation(int)
+-                AbstractTuner.getModelPool().funcDABInfoServiceList.setStatus(0);
+-                AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue(-1);
+-                AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
++                AbstractTuner.modelPool.funcDABInfoServiceList.setStatus(0);
++                AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(-1);
++                AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
+@@
+-        TunerAudioMgmt.getInstance().demute();
++        AbstractTuner.audio.demute();
+replace DABTuner/updateComponentList(ComponentInfo[], int) =756440ca
++    public void updateComponentList(ComponentInfo[] componentInfoArray, int n) {
++        if (n != 1) {
++            this.logTunerDabDSI.log(1000000, 65867);
++            return;
++        }
++        this.logTunerDabDSI.log(10000000, 65868, (long)componentInfoArray.length);
++        if (this.logTunerDabDSI.getCurrentLogThreshold() == 100000000) {
++            for (int i = 0; i < componentInfoArray.length; ++i) {
++                if (componentInfoArray[i] == null) continue;
++                this.logTunerDabDSI.log(10000000, 65869, (Object)componentInfoArray[i], (long)i);
++            }
++        }
++        this.guiHandler.getDabListHandler().setComponents(componentInfoArray);
++    }
+edit DABTuner/updateEnsembleList(EnsembleInfo[], int)
+-        logTunerDabDSI.log(10000000, 65873, (long)ensembleInfoArray.length);
+-        if (logTunerDabDSI.getCurrentLogThreshold() == 100000000) {
++        this.logTunerDabDSI.log(10000000, 65873, (long)ensembleInfoArray.length);
++        if (ensembleInfoArray.length == 0) {
++            this.logTunerDabDSI.log(10000000, 65874, (Object)activeEnsemble);
++            ensembleInfoArray = new EnsembleInfo[]{activeEnsemble};
++        }
++        if (this.logTunerDabDSI.getCurrentLogThreshold() == 100000000) {
+replace DABTuner/updateLinkingSwitchStatus(int, int) =5373e41d
++    public void updateLinkingSwitchStatus(int n, int n2) {
++        if (n2 != 1) {
++            this.logTunerDabDSI.log(1000000, 65878);
++            return;
++        }
++        this.logTunerDabDSI.log(10000000, 65879, (long)n);
++        AbstractTuner.modelPool.tunSetupDABStationTraceChoice.setValue(n == 3 ? 0 : 1);
++        AbstractTuner.storage.storeDABSetup();
++    }
+replace DABTuner/updateRadioText(RadioText, int) =d5419521
++    public void updateRadioText(RadioText radioText, int n) {
++        if (n != 1) {
++            this.logTunerDabDSI.log(1000000, 65882);
++            return;
++        }
++        radioText.Text = radioText.Text.trim();
++        if (radioText.Text.equals("")) {
++            this.logTunerDabDSI.log(10000000, 65883, (Object)radioText);
++            return;
++        }
++        if ((long)radioText.SID == DABTuner.activeService.SID) {
++            this.logTunerDabDSI.log(10000000, 65884, (Object)radioText);
++            String string = DABTuner.replaceTextDAB(radioText.getText());
++            AbstractTuner.modelPool.funcDABTextLabel.setText(string);
++            AbstractTuner.modelPool.funcDABTextChoice.setValue(1);
++            AbstractTuner.modelPool.funcDABTextChoice.setStatus(1);
++        } else {
++            this.logTunerDabDSI.log(10000000, 65885, (Object)radioText);
++        }
++    }
+edit DABTuner/updateSelectedComponent(ComponentInfo, int)
+-        if (!this.selectOrSeekRunning && !this.guiHandler.getDabListHandler().isListBlocked()) {
++        if (!this.selectOrSeekRunning || !this.guiHandler.getDabListHandler().isListBlocked()) {
+@@
+-            this.guiHandler.setActiveTunerObject(tunerObjectContainer, true);
++            this.guiHandler.setActiveTunerObject(tunerObjectContainer);
+@@
+-        DABTuner.setBufferedComponent(componentInfo);
++        bufferedComponent = componentInfo;
+edit DABTuner/updateSelectedEnsemble(EnsembleInfo, int)
+-        logTunerDabDSI.log(1000000, 65890, (Object)ensembleInfo);
+-        DABTuner.setActiveEnsemble(ensembleInfo);
++        this.logTunerDabDSI.log(1000000, 65890, (Object)ensembleInfo);
++        activeEnsemble = ensembleInfo;
+@@
+-        AbstractTuner.getModelPool().dabEnsembleNameLabel.setText(ensembleInfo.ShortName);
++        AbstractTuner.modelPool.dabEnsembleNameLabel.setText(ensembleInfo.ShortName);
+@@
+         }
++        bufferedEnsemble = ensembleInfo;
+     }
+replace DABTuner/updateSelectedService(ServiceInfo, int) =42e7503b
++    public void updateSelectedService(final ServiceInfo serviceInfo, final int n) {
++        if (n != 1) {
++            this.logTunerDabDSI.log(1000000, 65891);
++            return;
++        }
++        this.logTunerDabDSI.log(1000000, 65892, (Object)serviceInfo);
++        if (activeService != null && DABTuner.activeService.SID == serviceInfo.SID && DABTuner.activeService.FullName.trim().equals("")) {
++            serviceInfo.FullName = DABTuner.activeService.FullName;
++            serviceInfo.ShortName = DABTuner.activeService.ShortName;
++        }
++        if (!this.selectOrSeekRunning && !this.guiHandler.getDabListHandler().isListBlocked()) {
++            final TunerObjectContainer tunerObjectContainer = new TunerObjectContainer();
++            tunerObjectContainer.type = 0;
++            tunerObjectContainer.object = serviceInfo;
++            this.guiHandler.setActiveTunerObject(tunerObjectContainer);
++            this.guiHandler.flushModelGroup();
++        }
++        bufferedService = serviceInfo;
++    }
+replace DABTuner/updateServiceList(ServiceInfo[], int) =c7d62414
++    public void updateServiceList(ServiceInfo[] serviceInfoArray, int n) {
++        if (n != 1) {
++            this.logTunerDabDSI.log(1000000, 65893);
++            return;
++        }
++        this.logTunerDabDSI.log(10000000, 65894, (long)serviceInfoArray.length);
++        if (serviceInfoArray.length == 0) {
++            this.logTunerDabDSI.log(10000000, 65895, (Object)activeService);
++            serviceInfoArray = new ServiceInfo[]{activeService};
++        }
++        if (this.logTunerDabDSI.getCurrentLogThreshold() == 100000000) {
++            for (int i = 0; i < serviceInfoArray.length; ++i) {
++                if (serviceInfoArray[i] == null) continue;
++                this.logTunerDabDSI.log(10000000, 65896, (Object)serviceInfoArray[i], (long)i);
++            }
++        }
++        this.guiHandler.getDabListHandler().setServices(serviceInfoArray);
++    }
+replace DABTuner/setSyncState(int) =90c4d7e2
++    private synchronized void setSyncState(int n) {
++        this.updateVolumelock();
++        this.guiHandler.getDabListHandler().setSyncState(n);
++    }
+edit DABTuner/selectService(int, long, int, short, int)
+-        AbstractTuner.getModelPool().funcDABInfoServiceList.setStatus(0);
+-        AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue(-1);
+-        AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
++        AbstractTuner.modelPool.funcDABInfoServiceList.setStatus(0);
++        AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(-1);
++        AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(1);
+@@
+-        TunerAudioMgmt.getInstance().demute(5);
++        AbstractTuner.audio.demute(5);
+edit DABTuner/updateSelectedFrequency(FrequencyInfo, int)
+-        AbstractTuner.getModelPool().dabFrequencyLabel.setText(frequencyInfo.getLabel());
++        AbstractTuner.modelPool.dabFrequencyLabel.setText(frequencyInfo.getLabel());
+replace DABTuner/updateFrequencyTableSwitchStatus(int, int) =04f6e92b
++    public void updateFrequencyTableSwitchStatus(int n, int n2) {
++        if (n2 == 1) {
++            this.logTunerDabDSI.log(1000000, 65908, (long)n);
++            if (n == 4) {
++                AbstractTuner.modelPool.tunSetupDABLBandChoice.setValue(1);
++            } else if (n == 2) {
++                AbstractTuner.modelPool.tunSetupDABLBandChoice.setValue(0);
++            }
++            AbstractTuner.storage.storeDABSetup();
++        }
++    }
+replace DABTuner/selectServiceStatus(int) =ae71562d
++    public void selectServiceStatus(int n) {
++        this.logTunerDabDSI.log(1000000, 65909, (long)n);
++        if (n != 1) {
++            if (TunerStatus.scanModeActive) {
++                AbstractTuner.appTuner.scanNms(TunerConfiguration.getTimeIntervallScanMode());
++            }
++            this.setSelectSeekState(false);
++            this.ignoreSyncState = false;
++            this.setSyncState(this.curSyncState);
++            if (!this.guiHandler.getDabListHandler().isListBlocked()) {
++                TunerObjectContainer tunerObjectContainer = this.getActiveObject();
++                this.guiHandler.setActiveTunerObject(tunerObjectContainer);
++                this.guiHandler.flushModelGroup();
++            }
++            if (bufferedDataServiceList != null) {
++                this.logTunerDabDSI.log(1000000, "use bufferedDataServiceList");
++                this.guiHandler.getDabDataHandler().setDataServiceList(bufferedDataServiceList);
++                bufferedDataServiceList = null;
++            }
++        } else {
++            this.setSelectSeekState(true);
++            this.ignoreSyncState = true;
++        }
++    }
+replace DABTuner/getActiveObject() =37ad4e27
++    private TunerObjectContainer getActiveObject() {
++        final TunerObjectContainer tunerObjectContainer = new TunerObjectContainer();
++        if (DABTuner.bufferedComponent != null && DABTuner.bufferedComponent.EnsID != 0) {
++            tunerObjectContainer.type = 1;
++            tunerObjectContainer.object = DABTuner.bufferedComponent;
++        }
++        if (tunerObjectContainer.type == -1) {
++            tunerObjectContainer.type = 0;
++            if (DABTuner.bufferedService == null) {
++                tunerObjectContainer.object = DABTuner.activeService;
++            }
++            else {
++                tunerObjectContainer.object = DABTuner.bufferedService;
++            }
++        }
++        return tunerObjectContainer;
++    }
+edit DABTuner/seekServiceStatus(int)
+         } else if (n == 3 || n == 4) {
+-            if (TunerStatus.scanModeIsActive) {
+-                AppTuner.getInstance().scanNms(TunerConfiguration.getTimeIntervallScanMode());
++            if (TunerStatus.scanModeActive) {
++                AbstractTuner.appTuner.scanNms(TunerConfiguration.getTimeIntervallScanMode());
+@@
+-                this.guiHandler.setActiveTunerObject(tunerObjectContainer, true);
++                this.guiHandler.setActiveTunerObject(tunerObjectContainer);
+@@
+         } else {
+-            if (TunerStatus.scanModeIsActive) {
+-                AppTuner.getInstance().scanNms(TunerConfiguration.getTimeIntervallScanMode());
++            if (TunerStatus.scanModeActive) {
++                AbstractTuner.appTuner.scanNms(TunerConfiguration.getTimeIntervallScanMode());
+edit DABTuner/selectNextService(int, boolean, boolean)
+-        if (TunerStatus.scanModeIsActive) {
++        if (TunerStatus.scanModeActive) {
+@@
+-                    AppTuner.getInstance().setScanMode(false);
++                    AbstractTuner.appTuner.setScanMode(false);
+edit DABTuner/updateDetectedDevice(int, int)
+-            DABTuner.logTunerDabDSI.log(1000000, 65914);
++            this.logTunerDabDSI.log(1000000, 65914);
+@@
+-                if (AbstractTuner.getBandState().getActiveTuner() == 5) {
+-                    this.guiHandler.occupyCommonModels();
+-                }
+@@
+-                    AbstractTuner.getModelPool().dabAvailableChoice.setValue(1);
+-                    AbstractTuner.getModelPool().dabAvailableChoice.setStatus(1);
+-                    AbstractTuner.getModelPool().dabDoubleTunerChoice.setValue(1);
+-                    AbstractTuner.getBandState().addToBandList(5);
++                    AbstractTuner.modelPool.dabAvailableChoice.setValue(1);
++                    AbstractTuner.modelPool.dabAvailableChoice.setStatus(1);
++                    AbstractTuner.modelPool.dabDoubleTunerChoice.setValue(1);
++                    AbstractTuner.bandState.addToBandList(5);
+@@
+-                    if (getActiveService() != null) {
+-                        if (getActiveService().SID != 0L) {
++                    if (DABTuner.activeService != null) {
++                        if (DABTuner.activeService.SID != 0L) {
+@@
+-                            this.selectService(2, getActiveService().SID, getActiveService().EnsID, getActiveService().EnsECC, 0);
++                            this.selectService(2, DABTuner.activeService.SID, DABTuner.activeService.EnsID, DABTuner.activeService.EnsECC, 0);
+@@
+-                AbstractTuner.getModelPool().dabAvailableChoice.setValue(0);
++                AbstractTuner.modelPool.dabAvailableChoice.setValue(0);
+@@
+-                for (int length = AbstractTuner.getModelPool().combiBandList.getLength(), i = 0; i < length; ++i) {
+-                    if (((IntegerListCell)AbstractTuner.getModelPool().combiBandList.getCell(i, 0)).getValue() == 5) {
+-                        AbstractTuner.getModelPool().combiBandList.removeRow(i);
++                for (int length = AbstractTuner.modelPool.combiBandList.getLength(), i = 0; i < length; ++i) {
++                    if (((IntegerListCell)AbstractTuner.modelPool.combiBandList.getCell(i, 0)).getValue() == 5) {
++                        AbstractTuner.modelPool.combiBandList.removeRow(i);
+replace DABTuner/fireTimer(Timer) =469d37d6
++    public void fireTimer(Timer timer) {
++        if (timer.equals(this.radioTextTimer) && AbstractTuner.modelPool.funcDABTextChoice.getStatus() == 0) {
++            AbstractTuner.modelPool.funcDABTextChoice.setValue(-2);
++            AbstractTuner.modelPool.funcDABTextChoice.setStatus(1);
++        }
++    }
+edit DABTuner/getNameOfCurrentService()
+-        if (DABTuner.getActiveService() != null) {
+-            return DABTuner.getActiveService().FullName;
++        if (activeService != null) {
++            return DABTuner.activeService.FullName;
+edit DABTuner/setComponentUsage(boolean)
+-            DABTuner.logTunerDabDSI.log(1000000, 65813, n);
++            this.logTunerDabDSI.log(1000000, 65813, n);
+@@
+-            DABTuner.logTunerDabDSI.log(1000, "DSINonFatalException occured!", ex);
++            this.logTunerDabDSI.log(1000, "DSINonFatalException occured!", ex);
+@@
+-            DABTuner.logTunerDabDSI.log(1000, "DSIFatalException occured!", ex2);
++            this.logTunerDabDSI.log(1000, "DSIFatalException occured!", ex2);
+add after DABTuner/getCurLinkState()
++    public void selectServiceAndHighlight(int n, long l, int n2, short s, int n3) {
++        DABStationListHandler dABStationListHandler = this.guiHandler.getDabListHandler();
++        TunerObjectContainer tunerObjectContainer = new TunerObjectContainer();
++        if (n == 2) {
++            tunerObjectContainer.type = 0;
++            tunerObjectContainer.object = new ServiceInfo(n2, s, l, 255, "", "", new byte[0]);
++            this.guiHandler.setActiveTunerObject(tunerObjectContainer);
++        } else if (n == 3) {
++            tunerObjectContainer.type = 1;
++            tunerObjectContainer.object = new ComponentInfo(n2, s, l, n3, 255, "", "", false);
++            dABStationListHandler.setComponentValues((ComponentInfo)tunerObjectContainer.object);
++        } else {
++            return;
++        }
++        dABStationListHandler.highlightItem(tunerObjectContainer, true);
++        this.selectService(n, l, n2, s, n3);
++    }
+replace DABTuner/updateVolumelock() =5d06ffe1
++    public void updateVolumelock() {
++        AbstractTuner.logTunerAudio.log(10000000, "DABTuner.updateVolumelock() --> selectOrSeekActive: %1", this.selectOrSeekRunning);
++        AbstractTuner.logTunerAudio.log(10000000, "DABTuner.updateVolumelock() --> dabDetected:%1, curSyncState:%2, curLinkState:%3", (Object)String.valueOf(this.dabDetected), (long)this.curSyncState, (long)this.curLinkState);
++        if (!this.dabDetected) {
++            AbstractTuner.audio.lockVolume(5);
++        } else if (this.selectOrSeekRunning) {
++            AbstractTuner.audio.lockVolume(5);
++        } else if (this.curSyncState != 4 && this.curLinkState == 1) {
++            AbstractTuner.audio.lockVolume(5);
++        } else {
++            AbstractTuner.audio.unlockVolume(5);
++        }
++    }
+edit DABTuner/static {}
+-        logTunerDabDSI = Utilities.getLogChannel("App.Tuner.DAB.DSI");

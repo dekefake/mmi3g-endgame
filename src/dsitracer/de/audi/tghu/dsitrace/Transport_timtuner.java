@@ -58,7 +58,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.timtuner.TIMMessage.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(tIMMessage.name));
+        buffer.append(encodeBase64(tIMMessage.name));
         buffer.append(":");
         buffer.append(Short.toString(tIMMessage.messageID));
         buffer.append(":");
@@ -105,7 +105,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(tIMRecordingSettings.numOfRecTimers));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(tIMRecordingSettings.enableRecAfterShutdown));
+        buffer.append(encodeBoolean(tIMRecordingSettings.enableRecAfterShutdown));
         buffer.append("}");
     }
 
@@ -167,7 +167,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(tIMTimer.timerHour));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(tIMTimer.timerActive));
+        buffer.append(encodeBoolean(tIMTimer.timerActive));
         buffer.append("}");
     }
 

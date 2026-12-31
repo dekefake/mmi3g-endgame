@@ -1,0 +1,18 @@
+drop import de.audi.tghu.development.manager.LogListener =7840a115
+drop LogMan/resDebugLevel =490b73a3
+drop LogMan/devAppDebugLevel =d755122b
+drop LogMan/eisDebugLevel =05cceaa9
+drop LogMan/modelDebugLevel =202f2f39
+drop LogMan/parserDebugLevel =3b1ce465
+drop LogMan/renderDebugLevel =66d1f5f1
+drop LogMan/simulationDebugLevel =2733d0fc
+drop LogMan/repaintDebugLevel =5cd55f2c
+drop LogMan/exportDebugLevel =57187afc
+drop LogMan/keylistenerDebugLevel =a72585cc
+drop LogMan/logLevelState =075d5f7e
+drop LogMan/listenerList =c6e2c43e
+drop LogMan/addListener(LogListener) =861dd810
+drop LogMan/log(int, String) =5ab40834
+drop LogMan/informListeners(String) =53ccc6fd
+edit LogMan/log(String)
+-                LogMan.informListeners(string);

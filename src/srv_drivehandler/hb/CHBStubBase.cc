@@ -91,7 +91,11 @@ void CHBStubBase::removeClients(const CHBProcess &process, unsigned *ids, int &c
         CHBStubClientList &list = m_clients;
         if (list.at(i).m_process == process) {
             if (count < capacity) {
+#ifdef OLD_STUB_IDS
+                ids[i] = list.at(i).m_id;
+#else
                 ids[count] = list.at(i).m_id;
+#endif
                 count++;
             }
             list.remove(i, i);

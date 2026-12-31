@@ -92,7 +92,7 @@ def split(args, flags, syms, tmp, stem):
     os.mkdir(tmp + "/o")
     with open(tmp + "/syms", "w") as f:
         f.writelines("%s %08x\n" % pair for pair in syms)
-    sys.argv = ["splitfuncs.py", "--weak=%s/weak" % tmp, "--sections=" + " ".join(args.section), *["--thunks"] * flags.thunks,
+    sys.argv = ["splitfuncs.py", "--weak=%s/weak" % tmp, "--sections=" + " ".join(args.section), "--data=%08x" % args.data, *["--thunks"] * flags.thunks,
                 asm, tmp + "/o", args.exports, args.names, tmp + "/syms"]
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
@@ -112,7 +112,7 @@ def single(args, flags, syms, tmp):
     for symbol, address in syms:
         if ADDRESS.fullmatch(symbol):
             continue
-        label = "%s_%08x" % ("FUN" if address < args.data else "d", address)
+        label = "%s_%08x" % ("FUN" if splitfuncs.is_code(address, args.data) else "d", address)
         if label in first:
             sets.append("\t.set %s, %s\n" % (symbol, first[label]))
         else:

@@ -1,0 +1,151 @@
+edit DSIMapViewerListenerImpl/updateViewConfiguredList(DSIStream)
+-        short[] elementShortArray_;
+-        short[] elementShortArray = elementShortArray_ = dsiStream.getElementShortArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final short[] array = new short[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementShort();
++            }
++        }
++        final short[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiMapViewerListener.updateViewConfiguredList(elementShortArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateViewConfiguredList' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiMapViewerListener.updateViewConfiguredList(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateViewConfiguredList' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIMapViewerListenerImpl/updateViewVisible(DSIStream)
+-        boolean[] elementBooleanArray_;
+-        boolean[] elementBooleanArray = elementBooleanArray_ = dsiStream.getElementBooleanArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final boolean[] array = new boolean[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementBoolean();
++            }
++        }
++        final boolean[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiMapViewerListener.updateViewVisible(elementBooleanArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateViewVisible' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiMapViewerListener.updateViewVisible(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateViewVisible' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIMapViewerListenerImpl/updateViewFreeze(DSIStream)
+-        boolean[] elementBooleanArray_;
+-        boolean[] elementBooleanArray = elementBooleanArray_ = dsiStream.getElementBooleanArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final boolean[] array = new boolean[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementBoolean();
++            }
++        }
++        final boolean[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiMapViewerListener.updateViewFreeze(elementBooleanArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateViewFreeze' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiMapViewerListener.updateViewFreeze(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateViewFreeze' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIMapViewerListenerImpl/updateZoomList(DSIStream)
+-        float[] elementFloatArray_;
+-        float[] elementFloatArray = elementFloatArray_ = dsiStream.getElementFloatArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final float[] array = new float[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementFloat();
++            }
++        }
++        final float[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiMapViewerListener.updateZoomList(elementFloatArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateZoomList' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiMapViewerListener.updateZoomList(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateZoomList' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIMapViewerListenerImpl/updateManoeuvreViewsAvailable(DSIStream)
+-        short[] elementShortArray_;
+-        short[] elementShortArray = elementShortArray_ = dsiStream.getElementShortArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final short[] array = new short[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementShort();
++            }
++        }
++        final short[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiMapViewerListener.updateManoeuvreViewsAvailable(elementShortArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateManoeuvreViewsAvailable' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiMapViewerListener.updateManoeuvreViewsAvailable(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateManoeuvreViewsAvailable' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSIMapViewerListenerImpl/configureFlags(DSIStream)
+-        final long[] elementLongArray = dsiStream.getElementLongArray();
++        final int elementInt = dsiStream.getElementInt();
++        final long[] array = new long[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementLong();
++            }
++        }
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int j = 0; j < super.listeners.size(); ++j) {
+@@
+-                dsiMapViewerListener = (DSIMapViewerListener)super.listeners.get(i);
++                dsiMapViewerListener = (DSIMapViewerListener)super.listeners.get(j);
+@@
+-                        dsiMapViewerListener.configureFlags(elementLongArray);
++                        dsiMapViewerListener.configureFlags(array);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);

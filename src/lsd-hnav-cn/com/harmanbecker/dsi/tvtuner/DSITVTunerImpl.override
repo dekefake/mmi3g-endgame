@@ -1,0 +1,9 @@
+edit DSITVTunerImpl/setNormAreaSubList(int[])
+-        dSIStream.addElement(nArray);
++        dSIStream.addElement(nArray.length);
++        for (int i = 0; i < nArray.length; ++i) {
++            dSIStream.addElement(nArray[i]);
++        }
+edit DSITVTunerImpl/getServiceAdapterVersion()
+-        return "5.2G1.138.3";
++        return "5.2G1.137.11";

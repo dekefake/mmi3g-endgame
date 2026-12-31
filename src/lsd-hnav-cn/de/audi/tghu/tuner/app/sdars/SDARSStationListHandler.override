@@ -1,0 +1,80 @@
+drop SDARSStationListHandler/unblockList(boolean) =c427b630
+edit SDARSStationListHandler/paintCategoryList(CategoryInfo[], StationInfo[])
+-        ListModelApp listModelApp = AbstractTuner.getModelPool().tunSelectSatCategoryOverList;
++        ListModelApp listModelApp = AbstractTuner.modelPool.tunSelectSatCategoryOverList;
+@@
+-        AbstractTuner.getModelPool().tunSetupSDARCategoryList.clear();
++        AbstractTuner.modelPool.tunSetupSDARCategoryList.clear();
+@@
+-                AbstractTuner.getModelPool().tunSetupSDARCategoryList.addRow(listCellArray);
++                AbstractTuner.modelPool.tunSetupSDARCategoryList.addRow(listCellArray);
++            } else {
++                continue;
+edit SDARSStationListHandler/setSdarsStationList(StationInfo[], boolean)
+-        ListModelApp listModelApp = AbstractTuner.getModelPool().sdarsStationList;
++        ListModelApp listModelApp = AbstractTuner.modelPool.sdarsStationList;
+@@
+-                    listModelApp = AbstractTuner.getModelPool().sdarsStationList;
++                    listModelApp = AbstractTuner.modelPool.sdarsStationList;
+@@
+-                    listModelApp = AbstractTuner.getModelPool().combiSDARSStationList;
++                    listModelApp = AbstractTuner.modelPool.combiSDARSStationList;
+edit SDARSStationListHandler/clearCatFilterList()
+-        AbstractTuner.getModelPool().tunSetupSDARCategoryList.clear();
++        AbstractTuner.modelPool.tunSetupSDARCategoryList.clear();
+@@
+-                AbstractTuner.getModelPool().tunSetupSDARCategoryList.addRow(listCellArray);
++                AbstractTuner.modelPool.tunSetupSDARCategoryList.addRow(listCellArray);
+edit SDARSStationListHandler/uncheckAllFilters()
+-        ListModelApp listModelApp = AbstractTuner.getModelPool().tunSetupSDARCategoryList;
++        ListModelApp listModelApp = AbstractTuner.modelPool.tunSetupSDARCategoryList;
+edit SDARSStationListHandler/activateCatFilter(boolean)
+-            AbstractTuner.getModelPool().tunSetupSDARCategoryDeactivateChoice.setValue(0);
+-            AbstractTuner.getModelPool().tunSetupSDARCategoryDeactivateFilterChoice.setValue(1);
+-            AbstractTuner.getModelPool().categoryFilterDeactivateChoice.setValue(1);
++            AbstractTuner.modelPool.tunSetupSDARCategoryDeactivateChoice.setValue(0);
++            AbstractTuner.modelPool.tunSetupSDARCategoryDeactivateFilterChoice.setValue(1);
++            AbstractTuner.modelPool.categoryFilterDeactivateChoice.setValue(1);
+@@
+-            AbstractTuner.getModelPool().tunSetupSDARCategoryDeactivateChoice.setValue(1);
+-            AbstractTuner.getModelPool().tunSetupSDARCategoryDeactivateFilterChoice.setValue(0);
+-            AbstractTuner.getModelPool().categoryFilterDeactivateChoice.setValue(0);
++            AbstractTuner.modelPool.tunSetupSDARCategoryDeactivateChoice.setValue(1);
++            AbstractTuner.modelPool.tunSetupSDARCategoryDeactivateFilterChoice.setValue(0);
++            AbstractTuner.modelPool.categoryFilterDeactivateChoice.setValue(0);
+edit SDARSStationListHandler/getActiveSortAlgo()
+-                if (this.algoCatStName == null) {
++                if (this.algoStName == null) {
+add after SDARSStationListHandler/resortStationList()
++    public void unblockList() {
++    }
+edit SDARSStationListHandler/getNextServiceFromList(int, boolean)
+-        int n2 = AbstractTuner.getModelPool().sdarsStationList.getSelected();
++        int n2 = AbstractTuner.modelPool.sdarsStationList.getSelected();
+@@
+-                    if (n2 == AbstractTuner.getModelPool().sdarsStationList.getLength() - 1) {
++                    if (n2 == AbstractTuner.modelPool.sdarsStationList.getLength() - 1) {
+@@
+-                        n2 = AbstractTuner.getModelPool().sdarsStationList.getLength() - 1;
++                        n2 = AbstractTuner.modelPool.sdarsStationList.getLength() - 1;
+@@
+-            stationInfo = (StationInfo)((ObjectListCell)AbstractTuner.getModelPool().sdarsStationList.getCell((int)n2, (int)5)).value;
+-            if (!bl || stationInfo.Subsription == 2 || n2 < 0 || n2 > AbstractTuner.getModelPool().sdarsStationList.getLength() - 1) {
++            stationInfo = (StationInfo)((ObjectListCell)AbstractTuner.modelPool.sdarsStationList.getCell((int)n2, (int)5)).value;
++            if (!bl || stationInfo.Subsription == 2 || n2 < 0 || n2 > AbstractTuner.modelPool.sdarsStationList.getLength() - 1) {
+edit SDARSStationListHandler/setLinking(boolean)
+-            AbstractTuner.getModelPool().sdarsStationList.beginTransaction();
+-            for (int length = AbstractTuner.getModelPool().sdarsStationList.getLength(), i = 0; i < length; ++i) {
+-                final TextListCell textListCell = (TextListCell)AbstractTuner.getModelPool().sdarsStationList.getCell(i, 2);
++            AbstractTuner.modelPool.sdarsStationList.beginTransaction();
++            int n = AbstractTuner.modelPool.sdarsStationList.getLength();
++            for (int i = 0; i < n; ++i) {
++                TextListCell textListCell = (TextListCell)AbstractTuner.modelPool.sdarsStationList.getCell(i, 2);
+@@
+-                AbstractTuner.getModelPool().sdarsStationList.setCell(i, 2, textListCell);
++                AbstractTuner.modelPool.sdarsStationList.setCell(i, 2, textListCell);
+@@
+-            AbstractTuner.getModelPool().sdarsStationList.addHint(4);
+-            AbstractTuner.getModelPool().sdarsStationList.endTransaction();
++            AbstractTuner.modelPool.sdarsStationList.addHint(4);
++            AbstractTuner.modelPool.sdarsStationList.endTransaction();

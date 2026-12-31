@@ -1,0 +1,53 @@
+drop import de.audi.tghu.dsitrace.TraceStats =cd64fe67
+drop ExternallyControlExtension/STATS_DUMP =a68b3b33
+drop ExternallyControlExtension/DECIMAL_FORMATS =aba281c8
+drop ExternallyControlExtension/TIME_FORMAT =d1816c4b
+drop ExternallyControlExtension/SIZE_FORMAT =b3e3c3c6
+drop ExternallyControlExtension/MINUTE_SECONDS =fc6ffc0b
+drop ExternallyControlExtension/LIMITS =091145dd
+drop ExternallyControlExtension/THRESHOLD_MILLIS =f07fe01d
+drop ExternallyControlExtension/MINUTES_PART =5fdd49a6
+drop ExternallyControlExtension/SECONDS_PART =ab9b2a25
+drop ExternallyControlExtension/MINUTES_FORMAT =89e7a92a
+drop ExternallyControlExtension/SECONDS_FORMAT =ae3bc8c7
+drop ExternallyControlExtension/formatElapsedTime(long) =c8c530d6
+drop ExternallyControlExtension/formatTime(long) =8405723d
+drop ExternallyControlExtension/formatTime(float) =f5813dab
+drop ExternallyControlExtension/formatSize(long) =4fefc369
+drop ExternallyControlExtension/dumpTraceStats(DataOutputStream) =ef796f98
+replace ExternallyControlExtension/MAX_BLOCK_SIZE =60150c19
++    private static final int MAX_BLOCK_SIZE = 16384;
+replace ExternallyControlExtension/CHUNK =4762fcde
++    public static final int CHUNK = 10240;
+replace ExternallyControlExtension/writeBlockwise(DataOutputStream, char[], int, int) =080a734e
++    public static void writeBlockwise(final DataOutputStream dataOutputStream, final char[] array, final int n, final int n2) throws IOException {
++        final int i = n / 16384;
++        final int n3 = n % 16384;
++        for (int j = 0; j < i; ++j) {
++            dataOutputStream.writeUTF("# buffer:" + n2 + ":" + j + ":size=" + 16384 + "\n");
++            dataOutputStream.writeUTF(new String(array, j * 16384, 16384));
++            dataOutputStream.flush();
++        }
++        dataOutputStream.writeUTF("# buffer:" + n2 + ":" + i + ":size=" + n3 + "\n");
++        dataOutputStream.writeUTF(new String(array, i * 16384, n3));
++        dataOutputStream.flush();
++    }
+edit ExternallyControlExtension/transferBytes(InputStream, long, OutputStream, boolean)
+-        final byte[] array = new byte[8192];
++        final byte[] array = new byte[10240];
+@@
+-            final int len = (int)Math.min(8192L, n - n2);
++            final int len = (int)Math.min(10240L, n - n2);
+replace ExternallyControlExtension/static {} =410afaa8
++    static {
++        SUPPORTED_COMMANDS = new String[] { "RegistryDump", "Mark", "VersionDump", "FileGet", "FilePut", "ScopesSet", "UserFunction" };
++    }
+edit ExternallyControlExtension/HUPNode/run()
+-                else if ("StatsDump".equals(utf)) {
+-                    if (this.er.dumpTraceStats(this.dos)) {
+-                        this.sendOK();
+-                    }
+-                    else {
+-                        this.sendFail();
+-                    }
+-                }

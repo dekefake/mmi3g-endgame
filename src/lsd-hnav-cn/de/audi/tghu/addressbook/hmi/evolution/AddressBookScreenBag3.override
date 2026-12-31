@@ -1,0 +1,16 @@
+edit AddressBookScreenBag3/adrEditNavMain(AddressBookScreenFactory)
+-        screenWidget.setConditionWidgets(new int[]{-1, 33, 65, 86, 70086, 70088, 70141, 70145}, new AbstractWidget[][]{{AddressBookScreenFactory.refWidgets[27], AddressBookScreenFactory.refWidgets[25], submenuWidget}, {submenuWidget2, submenuWidget}, {AddressBookScreenFactory.refWidgets[13]}, {AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13]}, {submenuWidget3, submenuWidget}, {submenuWidget2, checkBoxWidget}, {checkBoxWidget}, {AddressBookScreenFactory.refWidgets[20]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 70086, 70088, 70141, 70145}, new AbstractWidget[][]{{AddressBookScreenFactory.refWidgets[27], AddressBookScreenFactory.refWidgets[25], submenuWidget}, {AddressBookScreenFactory.refWidgets[13]}, {AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13], AddressBookScreenFactory.refWidgets[13]}, {submenuWidget3, submenuWidget}, {submenuWidget2, checkBoxWidget}, {checkBoxWidget}, {AddressBookScreenFactory.refWidgets[20]}});
+edit AddressBookScreenBag3/adrNavMain(AddressBookScreenFactory)
+-        multilineLabelWidget2.setAutoWrap(true);
+@@
+-        multilineLabelWidget3.setAutoWrap(true);
+edit AddressBookScreenBag3/adrExportBtReport(AddressBookScreenFactory)
+-        LabelWidget labelWidget2 = new LabelWidget(144, 141, 506, 45);
++        LabelWidget labelWidget2 = new LabelWidget(144, 146, 506, 45);
+@@
+-        ChoiceLabelWidget choiceLabelWidget = new ChoiceLabelWidget(144, 191, 506, 45);
++        ChoiceLabelWidget choiceLabelWidget = new ChoiceLabelWidget(144, 196, 506, 45);
+@@
+-        LabelWidget labelWidget3 = new LabelWidget(144, 291, 506, 95);
++        LabelWidget labelWidget3 = new LabelWidget(144, 296, 506, 95);

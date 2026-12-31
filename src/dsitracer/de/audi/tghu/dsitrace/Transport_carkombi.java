@@ -45,13 +45,13 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carkombi.InspectionReset.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(inspectionReset.distOilReset));
+        buffer.append(encodeBoolean(inspectionReset.distOilReset));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(inspectionReset.timeOilReset));
+        buffer.append(encodeBoolean(inspectionReset.timeOilReset));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(inspectionReset.inspectionDistanceReset));
+        buffer.append(encodeBoolean(inspectionReset.inspectionDistanceReset));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(inspectionReset.inspectionTimeReset));
+        buffer.append(encodeBoolean(inspectionReset.inspectionTimeReset));
         buffer.append("}");
     }
 
@@ -168,7 +168,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carkombi.SBCWarningSpeed.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBCWarningSpeed.speedWarningState));
+        buffer.append(encodeBoolean(sBCWarningSpeed.speedWarningState));
         buffer.append(":");
         buffer.append(Integer.toString(sBCWarningSpeed.speedWarningUnit));
         buffer.append(":");
@@ -199,37 +199,37 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carkombi.SBordComputerDisplayData.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.averageConsumption1));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.averageConsumption1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.averageSpeed1));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.averageSpeed1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.displayDistance1));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.displayDistance1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.drivingTime1));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.drivingTime1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.averageConsumption2));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.averageConsumption2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.averageSpeed2));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.averageSpeed2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.displayDistance2));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.displayDistance2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.drivingTime2));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.drivingTime2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.actualConsumption1));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.actualConsumption1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.cruisingRange1));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.cruisingRange1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.actualConsumption2));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.actualConsumption2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.cruisingRange2));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.cruisingRange2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.bCLevel));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.bCLevel));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.displayOilTemp));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.displayOilTemp));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.displayDigSpeed));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.displayDigSpeed));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sBordComputerDisplayData.displayStopWatch));
+        buffer.append(encodeBoolean(sBordComputerDisplayData.displayStopWatch));
         buffer.append("}");
     }
 
@@ -289,17 +289,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(sClockModus.clockSource));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockModus.quarzAvailable));
+        buffer.append(encodeBoolean(sClockModus.quarzAvailable));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockModus.quarzOk));
+        buffer.append(encodeBoolean(sClockModus.quarzOk));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockModus.radioClockAvailable));
+        buffer.append(encodeBoolean(sClockModus.radioClockAvailable));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockModus.radioReceiveOk));
+        buffer.append(encodeBoolean(sClockModus.radioReceiveOk));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockModus.gPSClockAvailable));
+        buffer.append(encodeBoolean(sClockModus.gPSClockAvailable));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockModus.gPSClockReceiveOk));
+        buffer.append(encodeBoolean(sClockModus.gPSClockReceiveOk));
         buffer.append("}");
     }
 
@@ -334,7 +334,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(sClockTime.timeZone));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClockTime.summerTime));
+        buffer.append(encodeBoolean(sClockTime.summerTime));
         buffer.append("}");
     }
 
@@ -396,29 +396,29 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carkombi.SResetBCParam.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.drivingDistance1));
+        buffer.append(encodeBoolean(sResetBCParam.drivingDistance1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.currentConsumption1));
+        buffer.append(encodeBoolean(sResetBCParam.currentConsumption1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.averageConsumption1));
+        buffer.append(encodeBoolean(sResetBCParam.averageConsumption1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.averageSpeed1));
+        buffer.append(encodeBoolean(sResetBCParam.averageSpeed1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.displayDistance1));
+        buffer.append(encodeBoolean(sResetBCParam.displayDistance1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.drivingTime1));
+        buffer.append(encodeBoolean(sResetBCParam.drivingTime1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.averageConsumption2));
+        buffer.append(encodeBoolean(sResetBCParam.averageConsumption2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.averageSpeed2));
+        buffer.append(encodeBoolean(sResetBCParam.averageSpeed2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.displayDistance2));
+        buffer.append(encodeBoolean(sResetBCParam.displayDistance2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.drivingTime2));
+        buffer.append(encodeBoolean(sResetBCParam.drivingTime2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.drivingDistance2));
+        buffer.append(encodeBoolean(sResetBCParam.drivingDistance2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sResetBCParam.currentConsumption2));
+        buffer.append(encodeBoolean(sResetBCParam.currentConsumption2));
         buffer.append("}");
     }
 
@@ -455,7 +455,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(sSIACapabilities.oilReset));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sSIACapabilities.sIAType));
+        buffer.append(encodeBoolean(sSIACapabilities.sIAType));
         buffer.append("}");
     }
 

@@ -72,32 +72,32 @@ public class FileAppender extends WriterAppender
     
     public void activateOptions(final Properties properties) {
         super.activateOptions(properties);
-        this.setAppend(AppenderSkeleton.toBoolean(properties.getProperty("append"), true));
-        this.setBufferedIO(AppenderSkeleton.toBoolean(properties.getProperty("bufferedIO"), false));
-        this.setBufferSize(AppenderSkeleton.toInt(properties.getProperty("bufferSize"), 8192));
-        this.setPessimisticFileStream(AppenderSkeleton.toBoolean(properties.getProperty("pessimisticIO"), false));
+        this.setAppend(toBoolean(properties.getProperty("append"), true));
+        this.setBufferedIO(toBoolean(properties.getProperty("bufferedIO"), false));
+        this.setBufferSize(toInt(properties.getProperty("bufferSize"), 8192));
+        this.setPessimisticFileStream(toBoolean(properties.getProperty("pessimisticIO"), false));
         this.setFile(properties.getProperty("file"));
         if (this.fileName != null) {
             try {
                 this.setFile(this.fileName, this.fileAppend, this.bufferedIO, this.bufferSize);
             }
             catch (final IOException ex) {
-                super.errorHandler.error("setFile(" + this.fileName + "," + this.fileAppend + ") call failed.", ex, 4);
+                this.errorHandler.error("setFile(" + this.fileName + "," + this.fileAppend + ") call failed.", ex, 4);
             }
         }
         else {
-            TraceServerLog.warn("File option not set for appender [" + super.name + "].");
+            TraceServerLog.warn("File option not set for appender [" + this.name + "].");
             TraceServerLog.warn("Are you using FileAppender instead of ConsoleAppender?");
         }
     }
     
     protected void closeFile() {
-        if (super.qw != null) {
+        if (this.qw != null) {
             try {
-                super.qw.close();
+                this.qw.close();
             }
             catch (final IOException ex) {
-                TraceServerLog.error("Could not close " + super.qw, ex);
+                TraceServerLog.error("Could not close " + this.qw, ex);
             }
         }
     }
@@ -117,7 +117,7 @@ public class FileAppender extends WriterAppender
     public void setBufferedIO(final boolean bufferedIO) {
         this.bufferedIO = bufferedIO;
         if (bufferedIO) {
-            super.immediateFlush = false;
+            this.immediateFlush = false;
         }
     }
     
@@ -152,7 +152,7 @@ public class FileAppender extends WriterAppender
     }
     
     protected void setQWForFiles(final Writer writer) {
-        super.qw = new QuietWriter(writer, super.errorHandler);
+        this.qw = new QuietWriter(writer, this.errorHandler);
     }
     
     protected void reset() {
@@ -162,15 +162,15 @@ public class FileAppender extends WriterAppender
     }
     
     protected void writeHeader() {
-        super.qw.write(FileAppender.HEADER_PREFIX + Version.asString() + "\n");
-        super.qw.write(FileAppender.HEADER_PREFIX + Version.getDSIIntegrationInfo() + "\n");
+        this.qw.write(FileAppender.HEADER_PREFIX + Version.asString() + "\n");
+        this.qw.write(FileAppender.HEADER_PREFIX + Version.getDSIIntegrationInfo() + "\n");
         final String[] versionInfo = Version.getVersionInfo();
         if (versionInfo != null) {
             for (int i = 0; i < versionInfo.length; ++i) {
-                super.qw.write(FileAppender.HEADER_PREFIX + versionInfo[i] + "\n");
+                this.qw.write(FileAppender.HEADER_PREFIX + versionInfo[i] + "\n");
             }
         }
-        super.qw.flush();
+        this.qw.flush();
     }
     
     public void setPessimisticFileStream(final boolean usePessimistic) {

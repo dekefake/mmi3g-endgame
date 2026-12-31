@@ -6,7 +6,7 @@ extern void hgLogInfo(int level, const char *msg);
 
 void HWGPlatform_checkLibraryVersion(void *ctx, HGJString *s)
 {
-    const char *v = "20081127";
+    const char *v = VERSION;
     char *j;
 
     printf("Audi-2D native library version: %s\n", v);

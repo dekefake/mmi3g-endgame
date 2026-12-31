@@ -65,7 +65,9 @@ public:
     virtual void vf94();
     virtual void vf98();
     virtual void vf9c();
+#ifndef OLD_HMI
     virtual void vfa0();
+#endif
 
     int m_48;
     int m_52;

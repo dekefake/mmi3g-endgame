@@ -1,0 +1,14 @@
+add after import de.audi.atip.interapp.CallListEntry
++import de.audi.atip.hmi.combi.CombiUtils;
+edit ADBPhoneUtils/fillCallStackLists(ListModelApp, ListModelApp, CallListEntry[], boolean)
+-    public static void fillCallStackLists(ListModelApp listModelApp, ListModelApp listModelApp2, CallListEntry[] callListEntryArray, boolean bl) {
++    private static void fillCallStackLists(ListModelApp listModelApp, ListModelApp listModelApp2, CallListEntry[] callListEntryArray, boolean bl) {
+@@
+-            if (listModelApp2 != null && string != null && !string.equals("")) {
+-                listModelApp2.addRow(new ListCell[]{integerListCell, textListCell, textListCell2});
++            if (!(listModelApp2 == null || string == null || string.equals(""))) {
++                TextListCell textListCell5 = new TextListCell(CombiUtils.isDisplayable(string3) ? string3 : string);
++                listModelApp2.addRow(new ListCell[]{integerListCell, textListCell5, textListCell2});
+edit ADBPhoneUtils/getDisplayName(String, String)
+-                return Framework.getHMIService().getText(37011);
++                return Framework.getHMIService().getText(37015);

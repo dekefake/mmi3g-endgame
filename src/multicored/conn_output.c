@@ -59,6 +59,9 @@ int conn_write(conn_t *conn, const void *data, int size)
                 }
                 conn->last_write = mc_time_ms();
                 off += n;
+#ifdef OLD_MULTICORED
+                conn->sent += n;
+#endif
             }
             if (conn->events & 0x2000)
                 conn->events ^= 0x2000;
@@ -80,7 +83,7 @@ void conn_write_version(conn_t *conn)
     buf[0] = 0xe5;
     buf[1] = 'I';
     mc_timestamp(buf + 2, &len);
-    len += snprintf(buf + len, sizeof(buf) - len, "version %d.%d.%s", 4, 1, "d");
+    len += snprintf(buf + len, sizeof(buf) - len, "version %d.%d.%s", 4, MINOR_VERSION, "d");
     for (; i < mc_state.nconns; i++) {
         len += snprintf(buf + len, sizeof(buf) - len, ", conn %d: used buffs %d", i, mc_state.conns[i]->used);
         if (mc_state.conns[i]->overrun_in == 1)
@@ -108,6 +111,12 @@ int conn_trigger(conn_t *conn, int events)
                 mc_state.flags ^= 0x1000;
                 conn_write_version(conn);
             }
+#ifdef OLD_MULTICORED
+            if (close_message_length != 0) {
+                conn_write(conn, close_message, close_message_length);
+                close_message_length = 0;
+            }
+#endif
         } else {
             conn->events |= 0x2000;
             if (conn->state == 4 && !(conn->flags & 8))

@@ -23,7 +23,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.swdlprogress.DeviceOverviewProgress.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(deviceOverviewProgress.fileName));
+        buffer.append(encodeBase64(deviceOverviewProgress.fileName));
         buffer.append(":");
         buffer.append(Byte.toString(deviceOverviewProgress.progress));
         buffer.append("}");

@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -97,7 +99,7 @@ int nv_track_play(struct nv_track *t)
         nv_dev_event(t, 0x20002, "Track still playing");
         return -1;
     }
-    nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2879);
+    nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(2879));
     t->b.flags &= ~0xa0000;
     free(t->a.next_path);
     t->a.next_path = 0;
@@ -113,7 +115,7 @@ int nv_track_play(struct nv_track *t)
 int nv_track_get_times(struct nv_track *t, struct nv_times *out)
 {
     TRACE(3, fmt_s, "nVAudio_get_time");
-    nv_lock(t->file_mutex, msg_file_mutex, src_file, 2894);
+    nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(2894));
     *out = t->pos.times;
     TRACE(3, "%.8s  (( %d )) returning time with track_id of %lld\n", out->start);
     nv_unlock(t->file_mutex, msg_file_mutex);
@@ -124,7 +126,7 @@ int nv_track_get_times(struct nv_track *t, struct nv_times *out)
 int nv_track_get_status(struct nv_track *t, struct nv_status *st)
 {
     TRACE(0, fmt_s, "nVAudio_get_status");
-    nv_lock(t->file_mutex, msg_file_mutex, src_file, 2904);
+    nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(2904));
     st->start = t->pos.times.start;
     st->speed = t->pos.speed;
     if (t->a.flags & 0x2000)

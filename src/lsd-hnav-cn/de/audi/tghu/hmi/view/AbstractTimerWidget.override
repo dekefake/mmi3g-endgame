@@ -1,0 +1,5 @@
+edit AbstractTimerWidget/correctDateValues()
+-        } else if (this.calendar.get(1) > 2037) {
+-            this.calendar.set(1, 2037);
++        } else if (this.calendar.get(1) > 2099) {
++            this.calendar.set(1, 2099);

@@ -1,0 +1,132 @@
+drop CarCodingEEPROM/HW_VARIANT_BASIC_BT =7d96a2a6
+drop CarCodingEEPROM/APP_DEAKTIVATION_SDS_MASK =5b4b7a52
+drop CarCodingEEPROM/APP_DEAKTIVATION_NAV_MASK =6234a091
+drop CarCodingEEPROM/APP_DEACTIVATION_PATH =081044aa
+drop CarCodingEEPROM/appDeaktivation =74fca960
+drop CarCodingEEPROM/getEOLFlagNav() =427a4884
+replace CarCodingEEPROM/HW_VARIANT_BASIC_EU =c7b80d14
++    private final int HW_VARIANT_BASIC_EU;
+add after CarCodingEEPROM/HW_VARIANT_BASIC_EU
++    private final int HW_VARIANT_BASIC_BT_EU;
+replace CarCodingEEPROM/HW_VARIANT_BASIC_BT_NAV =537bc79d
++    private final int HW_VARIANT_BASIC_BT_NAV;
+replace CarCodingEEPROM/HW_VARIANT_BASIC_BT_NAV_PHONE =8c6add02
++    private final int HW_VARIANT_BASIC_BT_NAV_PHONE;
+replace CarCodingEEPROM/HW_VARIANT_HIGH_NAV_PHONE =9e39235e
++    private final int HW_VARIANT_HIGH_NAV_PHONE;
+replace CarCodingEEPROM/HWVersionAddress =fa682477
++    private static final int[] HWVersionAddress;
+replace CarCodingEEPROM/SteeringWheelDerivatAddress =a82109e6
++    private static final int[] SteeringWheelDerivatAddress;
+replace CarCodingEEPROM/ConfigurationLineAddress =8462894a
++    private static final int[] ConfigurationLineAddress;
+replace CarCodingEEPROM/VehicleModelLineAddress =55834fe1
++    private static final int[] VehicleModelLineAddress;
+replace CarCodingEEPROM/VehicleDerivatAddress =ada02f04
++    private static final int[] VehicleDerivatAddress;
+replace CarCodingEEPROM/MFL_PRESENT_PATH =2d6c1ecc
++    private static final int[] MFL_PRESENT_PATH;
+replace CarCodingEEPROM/hfpActivationAddress =d08dc022
++    private static final int[] hfpActivationAddress;
+replace CarCodingEEPROM/AMI_ACTIVATION_PATH =c3753656
++    private static final int[] AMI_ACTIVATION_PATH;
+replace CarCodingEEPROM/MEDIA_IMPORT_RIPPING_PATH =46a6e6b6
++    private static final int[] MEDIA_IMPORT_RIPPING_PATH;
+replace CarCodingEEPROM/MEDIA_APT_IMPORT_RIPPING_PATH =c31161bf
++    private static final int[] MEDIA_APT_IMPORT_RIPPING_PATH;
+add after CarCodingEEPROM/MEDIA_APT_IMPORT_RIPPING_PATH
++    private static final int[] PERSIST_DATASET_SDS_SETTING_PATH;
+replace CarCodingEEPROM/highNoNad =1ac1e583
++    private boolean highNoNad;
+replace CarCodingEEPROM/SteeringWheelDerivat =7ac6ef60
++    private int SteeringWheelDerivat;
+replace CarCodingEEPROM/ConfigurationLine =54af933c
++    private int ConfigurationLine;
+replace CarCodingEEPROM/VehicleModelLine =c9524abb
++    private int VehicleModelLine;
+replace CarCodingEEPROM/VehicleDerivat =012d5f9a
++    private int VehicleDerivat;
+replace CarCodingEEPROM/HWVariant =fe94bc8a
++    private byte[] HWVariant;
+replace CarCodingEEPROM/MFL =7b7ec0c2
++    private int MFL;
+replace CarCodingEEPROM/hfpActivation =40d24a63
++    private int hfpActivation;
+add after CarCodingEEPROM/hfpActivation
++    private int SDS;
+replace CarCodingEEPROM/amiFlags =45be2dfb
++    private int amiFlags;
+replace CarCodingEEPROM/mediaImportFlags =88d0c823
++    private int mediaImportFlags;
+replace CarCodingEEPROM/mediaAPTImportFlags =73af5321
++    private int mediaAPTImportFlags;
+replace CarCodingEEPROM/CarCodingEEPROM(LogChannel) =4edbe807
++    CarCodingEEPROM(final LogChannel log) {
++        this.HW_VARIANT_BASIC_EU = 85;
++        this.HW_VARIANT_BASIC_BT_EU = 86;
++        this.HW_VARIANT_BASIC_BT_NAV = 87;
++        this.HW_VARIANT_BASIC_BT_NAV_PHONE = 88;
++        this.HW_VARIANT_HIGH_NAV_PHONE = 92;
++        this.highNoNad = false;
++        this.SteeringWheelDerivat = -1;
++        this.ConfigurationLine = -1;
++        this.VehicleModelLine = -1;
++        this.VehicleDerivat = -1;
++        this.HWVariant = new byte[] { 0, 93, 10 };
++        this.MFL = -1;
++        this.hfpActivation = -1;
++        this.SDS = -1;
++        this.amiFlags = 0;
++        this.mediaImportFlags = 0;
++        this.mediaAPTImportFlags = 0;
++        this.log = log;
++        this.sm = Framework.getStorageManager();
++        try {
++            this.SteeringWheelDerivat = this.sm.getInt(CarCodingEEPROM.SteeringWheelDerivatAddress, -1);
++            this.ConfigurationLine = this.sm.getInt(CarCodingEEPROM.ConfigurationLineAddress, -1);
++            this.VehicleModelLine = this.sm.getInt(CarCodingEEPROM.VehicleModelLineAddress, -1);
++            this.VehicleDerivat = this.sm.getInt(CarCodingEEPROM.VehicleDerivatAddress, -1);
++            this.HWVariant = this.sm.getByteArray(CarCodingEEPROM.HWVersionAddress, this.HWVariant);
++            this.MFL = this.sm.getInt(CarCodingEEPROM.MFL_PRESENT_PATH, -1);
++            this.hfpActivation = this.readPhoneFlags();
++            this.SDS = this.sm.getInt(CarCodingEEPROM.PERSIST_DATASET_SDS_SETTING_PATH, 0);
++            this.amiFlags = this.readAMIFlags();
++            this.mediaImportFlags = this.readMediaImportFlags();
++            this.mediaAPTImportFlags = this.readMediaAPTImportFlags(this.mediaImportFlags);
++        }
++        catch (final Exception ex) {
++            ex.printStackTrace();
++            Framework.getErrorManager().handleError(ex, "Reading car coding options failed! Cannot access SysConst!", 0, 3, 1);
++        }
++    }
+edit CarCodingEEPROM/getEOLFlagHWVersion()
+-                if (SysConst.getSysConst(52) == 3) {
+-                    System.out.println("\n#########\n# BASIC BT NAR\n#########");
+-                    return 3;
+-                }
+replace CarCodingEEPROM/getEOLFlagSDS() =8c2a489c
++    int getEOLFlagSDS() {
++        switch (this.SDS) {
++            case 1: {
++                return 0;
++            }
++            case 0: {
++                return 1;
++            }
++        }
++        return -1;
++    }
+add after CarCodingEEPROM/getMediaAPTImportFlags()
++    static {
++        HWVersionAddress = new int[] { 3, 0, 0, 0, 0, 0, 0, 18 };
++        SteeringWheelDerivatAddress = new int[] { 3, 0, 0, 0, 0, 0, 16, 2 };
++        ConfigurationLineAddress = new int[] { 3, 0, 0, 0, 0, 0, 16, 4 };
++        VehicleModelLineAddress = new int[] { 3, 0, 0, 0, 0, 0, 16, 6 };
++        VehicleDerivatAddress = new int[] { 3, 0, 0, 0, 0, 0, 16, 8 };
++        MFL_PRESENT_PATH = new int[] { 3, 0, 0, 0, 0, 0, 16, 48 };
++        hfpActivationAddress = new int[] { 3, 0, 0, 0, 0, 0, 20, 35 };
++        AMI_ACTIVATION_PATH = new int[] { 3, 0, 0, 0, 0, 0, 20, 40 };
++        MEDIA_IMPORT_RIPPING_PATH = new int[] { 3, 0, 0, 0, 0, 0, 20, 37 };
++        MEDIA_APT_IMPORT_RIPPING_PATH = new int[] { 3, 0, 0, 0, 0, 0, 17, 13 };
++        PERSIST_DATASET_SDS_SETTING_PATH = new int[] { 3, 0, 0, 0, 0, 0, 20, 50 };
++    }

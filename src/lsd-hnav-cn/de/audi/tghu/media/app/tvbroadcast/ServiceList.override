@@ -1,0 +1,23 @@
+drop ServiceList/updateSelectedService(ServiceInfo) =d2188a6c
+add after ServiceList/longPressedTimer
++    private int casState = 0;
+add after ServiceList/getServiceObjectColumn()
++    public void updateCasState(int n) {
++        this.casState = n;
++    }
+edit ServiceList/getIndex(ServiceInfo)
+-    int getIndex(ServiceInfo serviceInfo) {
++    public int getIndex(ServiceInfo serviceInfo) {
+replace ServiceList/switchToFullScreen() =26615c7b
++    void switchToFullScreen() {
++        if (this.casState == 0) {
++            this.tv.logger.main.log(10000000, 132191);
++            this.tv.modelBank.tvSwichScreenChoice.setValue(0);
++            this.list.fireEvent(0);
++        } else {
++            this.tv.logger.main.log(1000000, "ServiceList.switchToFullScreen() --> CAS state %1 isn't OK!", (long)this.casState);
++        }
++    }
+add after ServiceList/abortTransaction()
++    protected void languageChanged() {
++    }

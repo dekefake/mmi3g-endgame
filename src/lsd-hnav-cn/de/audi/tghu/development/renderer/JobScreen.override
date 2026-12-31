@@ -1,0 +1,13 @@
+add after import de.audi.tghu.development.renderer.ScreenRenderer
++import de.audi.tghu.development.EngineeringException;
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+edit JobScreen/initialize(JobModel, RunnerModel[])
+-    public void initialize(JobModel jobModel, RunnerModel[] runnerModelArray) throws Exception {
++    public void initialize(JobModel jobModel, RunnerModel[] runnerModelArray) throws DSINonFatalException, DSIFatalException {
+edit JobScreen/JobScreenModel/enter()
+-        public void enter() throws Exception {
++        public void enter() throws EngineeringException, DSINonFatalException, DSIFatalException {
+edit JobScreen/JobScreenModel/leave()
+-        public void leave() throws Exception {
++        public void leave() throws DSINonFatalException, DSIFatalException {

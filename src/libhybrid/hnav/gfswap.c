@@ -1,6 +1,6 @@
 #include "egl.h"
 
-extern int hgfTargetBind(HGFDisplay *d, HGFTarget *t);
+extern int hgfTargetBind(HGFDisplay *d, HGFTarget *t OUT_OF_MEMORY_PARAM);
 
 static __inline__ __attribute__((always_inline)) int
 hgfMakeCurrentImpl(HGFContext *c, HGFDisplay *d, HGFTarget *t)
@@ -35,7 +35,7 @@ int hgfMakeCurrent(HGFDisplay *d, HGFTarget *t, HGFContext *c)
     return hgfMakeCurrentImpl(c, d, t);
 }
 
-int hgfSwap(HGFDisplay *d, HGFTarget *t)
+int hgfSwap(HGFDisplay *d, HGFTarget *t OUT_OF_MEMORY_PARAM)
 {
     HGFDisplay *disp = d;
     HGFTarget *tgt = t;
@@ -45,7 +45,7 @@ int hgfSwap(HGFDisplay *d, HGFTarget *t)
         eglWaitGL();
     r = hgfSurfaceSync(tgt->src);
     if (r == 0)
-        r = hgfTargetBind(disp, tgt);
+        r = hgfTargetBind(disp, tgt OUT_OF_MEMORY_ARG);
     if (r != 0) {
         disp->p->error = r;
         return 0;

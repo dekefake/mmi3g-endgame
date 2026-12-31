@@ -73,11 +73,14 @@ int ircCopyLogFiles(int type, int from, int to)
                 else {
                     CGIrcFileIOStream source;
                     CGIrcFileIOStream target;
+#ifndef OLD_IRC
                     if (!source.exists(sourceName.c_str())) {
                         if (ircTraceLevel > 3)
                             ircTrace("copyLogFiles: source %s does not exist\n", sourceName.c_str());
                         target.remove(targetName.c_str());
-                    } else if (!source.open(sourceName.c_str(), CGIrcFileIOStream::Read, 0)) {
+                    } else
+#endif
+                    if (!source.open(sourceName.c_str(), CGIrcFileIOStream::Read, 0)) {
                         if (ircTraceLevel > 0)
                             ircError("copyLogFiles: OpenError %d on %s\n", errno, sourceName.c_str());
                     } else {
@@ -222,11 +225,14 @@ int CGIrcLogBase::store(int index)
         if (ircTraceLevel > 3)
             ircTrace("#file '%s':\n", file.c_str());
         CGIrcFileIOStream stream;
+#ifndef OLD_IRC
         if (isEmpty()) {
             if (changed())
                 stream.remove(file.c_str());
             ok = 1;
-        } else {
+        } else
+#endif
+        {
             if (stream.open(file.c_str(), CGIrcFileIOStream::Write, 0)) {
                 if (ircTraceLevel > 3)
                     ircTrace("    open! writing...\n");

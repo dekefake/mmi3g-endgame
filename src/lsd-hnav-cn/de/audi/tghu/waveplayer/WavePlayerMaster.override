@@ -1,0 +1,4 @@
+edit WavePlayerMaster/DSIWavePlayerListenerImpl/updateAudioRequest(int, int)
+-                        break;
+-                    case 4:
+-                        string = "PLAYERSTATE_NO_AM";

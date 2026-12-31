@@ -132,11 +132,11 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carparkingsystem.RVCInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rVCInfo.trailerHitched));
+        buffer.append(encodeBoolean(rVCInfo.trailerHitched));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rVCInfo.trunkOpen));
+        buffer.append(encodeBoolean(rVCInfo.trunkOpen));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rVCInfo.speedToHigh));
+        buffer.append(encodeBoolean(rVCInfo.speedToHigh));
         buffer.append("}");
     }
 

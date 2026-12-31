@@ -1,0 +1,3 @@
+edit DSISwdlProgressImpl/getServiceAdapterVersion()
+-        return "1.2G1.138.3";
++        return "1.2G1.137.11";

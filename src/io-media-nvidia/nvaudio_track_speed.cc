@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -145,8 +147,8 @@ int nv_track_set_speed(struct nv_track *t, int speed, int apply)
 
     memset(&ev, 0, 16);
     TRACE(0, "%.8s  (( %d )) nVAudio_set_play_speed to %d\n", speed);
-    nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 2930);
-    nv_lock(t->file_mutex, msg_file_mutex, src_file, 2931);
+    nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(2930));
+    nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(2931));
     if (t->count > 1 && t->pos.speed != speed) {
         st = (t->pos.speed != 0 && speed == 1000) ? t->pos.len * 90 + 1 : 0;
         nv_unlock(t->file_mutex, msg_file_mutex);
@@ -179,7 +181,7 @@ int nv_track_set_speed(struct nv_track *t, int speed, int apply)
                 hr = t->graph->cdda->set_position(st);
         }
         if (nv_failed(hr)) {
-            nv_lock(t->file_mutex, msg_file_mutex, src_file, 2967);
+            nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(2967));
             t->a.flags |= 0x2000;
             ev.code = nv_map_error(t, hr);
             nv_emit(t->owner, 8, &ev, 16);
@@ -188,7 +190,7 @@ int nv_track_set_speed(struct nv_track *t, int speed, int apply)
             nv_track_close(t);
             return -1;
         }
-        nv_lock(t->file_mutex, msg_file_mutex, src_file, 2976);
+        nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(2976));
         if (t->count > 1) {
             if (speed == 0) {
                 t->count = 2;

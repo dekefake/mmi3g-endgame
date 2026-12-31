@@ -1,0 +1,11 @@
+drop TVAsia/browseListUpdater =dc57514f
+add after TVAsia/REGION_ASIA
++    public static final int TV_DEBUG_MODE_ON = 1;
++    public static final int TV_DEBUG_MODE_OFF = 0;
++    public final Autostore autostore;
+edit TVAsia/TVAsia(TVContent)
+-        this.browseListUpdater = new Autostore(this);
++        this.autostore = new Autostore(this);
+@@
+-        this.mmb.tvDebugModeChoice.setValue(1);
++        this.mmb.tvDebugModeChoice.setValue(tVContent.storage.getTVDebugMode());

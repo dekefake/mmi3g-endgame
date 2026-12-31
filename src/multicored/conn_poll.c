@@ -1,11 +1,15 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <netinet/in.h>
+#include <stdio.h>
 #include <string.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include "conn.h"
 
+#ifdef OLD_MULTICORED
+int close_message_length;
+#endif
 int mc_nodelay;
 #include "mc_log.h"
 
@@ -142,7 +146,12 @@ int cb_activate(mc_config_t *config, conn_socket_t *sock)
         sock->flags |= 2;
         conn->sock = sock;
         conn->events ^= 0x8000;
+#ifdef OLD_MULTICORED
+        conn->connect_time = conn->last_receive = mc_time_ms();
+        conn->sent = 0;
+#else
         conn->last_receive = mc_time_ms();
+#endif
         mc_print(0, "connection established, port %d\n", conn->port);
     }
     if (conn->events & 0x1000)
@@ -186,10 +195,43 @@ unsigned int cb_check_timeout(mc_config_t *config, unsigned int now)
     unsigned int timeout = 1000;
     unsigned int elapsed;
     unsigned int t;
+#ifdef OLD_MULTICORED
+    int closing = 0;
+#endif
 
-    
     if (config != NULL) for (i = 0; i < config->nconns; i++) {
         if (config->conns[i]->state & 1) {
+#ifdef OLD_MULTICORED
+            t = 0;
+            if (now > config->conns[i]->last_write) {
+                t = now - config->conns[i]->last_write;
+                if (now > config->conns[i]->connect_time && now - config->conns[i]->connect_time > 3999) {
+                    if (config->conns[i]->connect_time > config->conns[i]->last_write)
+                        closing = 1;
+                    else if (t > 3999)
+                        closing = 1;
+                }
+            }
+            if (t > 499 || closing) {
+ if (closing) {
+                close_message[0] = 0xe5;
+                close_message[1] = 'I';
+                close_message_length = snprintf(close_message + 2, sizeof(close_message) - 2,
+                                              "conn %d, couldn't send since %d ms, last send %d, flags 0x%08x, op_flags 0x%08x closing ...\n",
+                                              i, t, config->conns[i]->last_write, config->conns[i]->flags,
+                                              config->conns[i]->events);
+                close_message_length += 2;
+                mc_print(0, "%s", close_message + 2);
+                conn_close(config->conns[i], 0x800);
+                t = 0;
+} else {
+                t = 498;
+                conn_trigger(config->conns[i], config->conns[i]->events & 0x1000);
+}
+} else {
+ t = 500 - t;
+}
+#else
             t = now - config->conns[i]->last_write;
             if (t <= 499) {
                 t = 500 - t;
@@ -197,6 +239,7 @@ unsigned int cb_check_timeout(mc_config_t *config, unsigned int now)
                 t = 498;
                 conn_trigger(config->conns[i], config->conns[i]->events & 0x1000);
             }
+#endif
             MC_DEBUG(0, 0x80, "cb_check_timeout: conn %d, ms=%09d t=%04d, flg_tout 0x%04x\n", i, now, t,
                      config->conns[i]->events & 0x2000);
             if (timeout > t)

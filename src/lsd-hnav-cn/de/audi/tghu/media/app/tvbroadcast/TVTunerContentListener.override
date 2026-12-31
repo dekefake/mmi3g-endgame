@@ -1,0 +1,35 @@
+replace TVTunerContentListener/updateSelectedService(ProgramInfo) =ea1fcdf2
++    void updateSelectedService(final ProgramInfo programInfo) {
++        ProgramInfo correctInvalidService = this.correctInvalidService(programInfo);
++        this.tv.storage.setTunedService(correctInvalidService.serviceInfo);
++        this.tv.functionWheel.update(correctInvalidService);
++        this.tv.memoryList.updateSelectedService(correctInvalidService.serviceInfo);
++        this.tv.dynamicList.updateSelectedService(correctInvalidService);
++        this.tv.epg.updateSelectedService(correctInvalidService.serviceInfo.id, correctInvalidService.serviceInfo.tvtype);
++        this.tv.settings.audioChannels.updateAudioChannels(correctInvalidService.availableAudioFormat, correctInvalidService.selectedAudioFormat);
++        this.tv.osd.update(correctInvalidService);
++        this.tv.combi.update(correctInvalidService);
++        if (TVAsia.REGION_ASIA) {
++            this.tv.volumelockHandler.updateCASState(programInfo.casInfo);
++            this.tv.fullscreenObserver.updateCASState(programInfo.casInfo);
++            this.tv.dynamicList.updateCasState(programInfo.casInfo);
++        }
++    }
+edit TVTunerContentListener/updateMuteState(int)
+-        this.tv.updateVolumelock();
++        this.tv.volumelockHandler.updateMuteState(n);
+replace TVTunerContentListener/updateTerminalMode(int) =ea1d7f5d
++    void updateTerminalMode(final int n) {
++        this.tv.videoTextController.updateTerminalMode(n);
++        if (TVAsia.REGION_JAPAN) {
++            this.tv.getTVAsia().databroadcast.updateTerminalMode(n);
++        }
++    }
+edit TVTunerContentListener/updateAutostoreRunning(boolean)
+-        this.tv.getTVAsia().browseListUpdater.updateAutostoreRunning(b);
++        this.tv.getTVAsia().autostore.updateAutostoreRunning(b);
++        this.tv.combi.autoStoreRunning(b);
+edit TVTunerContentListener/correctInvalidService(ProgramInfo)
+-        if (tunedService.id == programInfo.serviceInfo.id && programInfo.serviceInfo.tvtype == 255) {
++        boolean bl;
++        if ((bl = programInfo.serviceInfo.tvtype == 255 || programInfo.serviceInfo.tvtype == 5) && tunedService.id == programInfo.serviceInfo.id) {

@@ -12,7 +12,8 @@ def build(b):
 
     tables = b.run("crcTables.txt", "$python -I $in > $out", BASE + "crcTables_gen.py")
     b.header("crc32Table.inc", "sed -n '2s/,$$//p' $in > $out", tables)
-    us = {"extra": "-DHNAV_US", "without": b.source("hnav-us/dropped.txt")} if b.fw == "hnav-us" else {}
+    old = {"hnav-us": "-DNO_EXCEPTION_RU", "hnav-cn": "-DNO_EXCEPTION_RU -DOLD_IRC -DOLD_LIST"}
+    us = {"extra": old[b.fw], "without": b.source(b.fw + "/dropped.txt")} if b.fw in old else {}
     objects = b.harman_objects(b.source("objects.txt"), b.folder, **us)
 
     program = b.link("dev-irc.elf", *start, *objects, libsocket, b.pure(), libecpp, libgcc, libc, slog, *end)

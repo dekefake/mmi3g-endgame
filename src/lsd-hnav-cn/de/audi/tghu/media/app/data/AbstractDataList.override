@@ -1,0 +1,11 @@
+edit AbstractDataList/joinListCursors()
+     public void joinListCursors() {
++        this.cancelBrowsingTimeout();
+@@
+-            this.cancelBrowsingTimeout();
+edit AbstractDataList/ModelListener/itemSelected(int, ListRow, int)
+-                        String string = dataListRow.getFileName();
++                        String string = dataListRow.getDSFileName();
+@@
+-                        ListEntry listEntry = new ListEntry((long)l, (String)string, (String)dataListRow.getTitle(), (int)DataContent.getDSEntryType((int)n3), (int)0, (int)dataListRow.getEntryFlags());
++                        ListEntry listEntry = new ListEntry((long)l, (String)string, (String)dataListRow.getDSTitle(), (int)DataContent.getDSEntryType((int)n3), (int)0, (int)dataListRow.getEntryFlags());

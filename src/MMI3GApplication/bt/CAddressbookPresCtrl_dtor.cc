@@ -163,7 +163,7 @@ public:
     virtual void fressbookBaseD1_15();
     virtual void fressbookBaseD1_16();
     virtual void fressbookBaseD1_17();
-#ifndef HNAV_US
+#ifndef OLD_ADDRESSBOOK_API
     virtual void fressbookBaseD1_18();
     virtual void fressbookBaseD1_19();
 #endif

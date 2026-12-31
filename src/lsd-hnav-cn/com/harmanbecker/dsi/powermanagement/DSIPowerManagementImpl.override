@@ -1,0 +1,3 @@
+edit DSIPowerManagementImpl/getServiceAdapterVersion()
+-        return "3.4G1.138.3";
++        return "3.4G1.137.11";

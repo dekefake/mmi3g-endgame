@@ -1,0 +1,22 @@
+edit SpellerCharacterSetJapanEvolution/getRomajiUpperCaseCS()
+-        return AbstractSpellerCharacterSet2.getSet(AbstractSpellerCharacterSet2.charSetPath + "UCLDefault.scs");
++        return AbstractSpellerCharacterSet2.getSet(AbstractSpellerCharacterSet2.charSetPath + "UCLRomaji.scs");
+edit SpellerCharacterSetJapanEvolution/getDigitsSmallMailboxCS()
+-        return AbstractSpellerCharacterSet2.getSet(AbstractSpellerCharacterSet2.charSetPath + "DSMailboxJapan.scs");
++        return AbstractSpellerCharacterSet2.getSet(AbstractSpellerCharacterSet2.charSetPath + "DSMailboxDefault.scs");
+edit SpellerCharacterSetJapanEvolution/renderSubelement(RedrawContext)
+-        Composite composite = this.renderer.getComposite(10);
+-        Composite composite2 = this.renderer.getComposite(11);
++        try {
++            if (super.characterSet.hasSubcharacters()) {
++                final Composite composite = this.renderer.getComposite(10);
++                final Composite composite2 = this.renderer.getComposite(11);
+@@
+             }
+         }
+     }
++        }
++        catch (final ArrayIndexOutOfBoundsException ex) {
++            ISpellerController.spellerLogCh.log(10000, "SpellerCharacterSetJapanEvolution#renderSubelement problem might be incompatible characterSet", ex);
++        }
++    }

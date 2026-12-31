@@ -1,0 +1,70 @@
+edit DSIInfotainmentRecorderListenerImpl/updateEnabledTriggers(DSIStream)
+-    public void updateEnabledTriggers(DSIStream dSIStream) throws IOException {
+-        boolean[] blArray;
++    public void updateEnabledTriggers(final DSIStream dsiStream) throws IOException {
+@@
+-        boolean[] blArray2 = blArray = dSIStream.getElementBooleanArray();
+-        int n = dSIStream.getElementInt();
+-        DSIInfotainmentRecorderListener dSIInfotainmentRecorderListener = null;
++        final int elementInt = dsiStream.getElementInt();
++        final boolean[] array = new boolean[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementBoolean();
++            }
++        }
++        final boolean[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
++        DSIInfotainmentRecorderListener dsiInfotainmentRecorderListener;
+@@
+-            dSIInfotainmentRecorderListener = (DSIInfotainmentRecorderListener)iterator.next();
++            dsiInfotainmentRecorderListener = (DSIInfotainmentRecorderListener)iterator.next();
+@@
+-                if (!(null == dSIInfotainmentRecorderListener || !this.isSetNotification(dSIInfotainmentRecorderListener, dSIStream.getSubType()))) {
++                if (!(null == dsiInfotainmentRecorderListener || !this.isSetNotification(dsiInfotainmentRecorderListener, dsiStream.getSubType()))) {
+@@
+-                        dSIInfotainmentRecorderListener.updateEnabledTriggers(blArray2, n);
++                        dsiInfotainmentRecorderListener.updateEnabledTriggers(array2, elementInt2);
+@@
+-                DSIInfotainmentRecorderListener dSIInfotainmentRecorderListener2 = dSIInfotainmentRecorderListener;
+-                if (null != dSIInfotainmentRecorderListener2) {
++                DSIInfotainmentRecorderListener dsiInfotainmentRecorderListener2 = dsiInfotainmentRecorderListener;
++                if (null != dsiInfotainmentRecorderListener2) {
+@@
+-                        dSIInfotainmentRecorderListener2.asyncException(8101, "class cast exception in installed listeners of DSIInfotainmentRecorderListener!", 0);
++                        dsiInfotainmentRecorderListener2.asyncException(8101, "class cast exception in installed listeners of DSIInfotainmentRecorderListener!", 0);
+edit DSIInfotainmentRecorderListenerImpl/updateAvailableFids(DSIStream)
+-    public void updateAvailableFids(DSIStream dSIStream) throws IOException {
+-        int[] nArray;
++    public void updateAvailableFids(final DSIStream dsiStream) throws IOException {
+@@
+-        int[] nArray2 = nArray = dSIStream.getElementIntArray();
+-        int n = dSIStream.getElementInt();
+-        DSIInfotainmentRecorderListener dSIInfotainmentRecorderListener = null;
++        final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
++        DSIInfotainmentRecorderListener dsiInfotainmentRecorderListener;
+@@
+-            dSIInfotainmentRecorderListener = (DSIInfotainmentRecorderListener)iterator.next();
++            dsiInfotainmentRecorderListener = (DSIInfotainmentRecorderListener)iterator.next();
+@@
+-                if (!(null == dSIInfotainmentRecorderListener || !this.isSetNotification(dSIInfotainmentRecorderListener, dSIStream.getSubType()))) {
++                if (!(null == dsiInfotainmentRecorderListener || !this.isSetNotification(dsiInfotainmentRecorderListener, dsiStream.getSubType()))) {
+@@
+-                        dSIInfotainmentRecorderListener.updateAvailableFids(nArray2, n);
++                        dsiInfotainmentRecorderListener.updateAvailableFids(array2, elementInt2);
+@@
+-                DSIInfotainmentRecorderListener dSIInfotainmentRecorderListener2 = dSIInfotainmentRecorderListener;
+-                if (null != dSIInfotainmentRecorderListener2) {
++                DSIInfotainmentRecorderListener dsiInfotainmentRecorderListener2 = dsiInfotainmentRecorderListener;
++                if (null != dsiInfotainmentRecorderListener2) {
+@@
+-                        dSIInfotainmentRecorderListener2.asyncException(8101, "class cast exception in installed listeners of DSIInfotainmentRecorderListener!", 0);
++                        dsiInfotainmentRecorderListener2.asyncException(8101, "class cast exception in installed listeners of DSIInfotainmentRecorderListener!", 0);

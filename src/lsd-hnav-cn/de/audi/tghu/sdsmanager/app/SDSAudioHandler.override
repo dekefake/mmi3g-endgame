@@ -1,0 +1,14 @@
+edit SDSAudioHandler/pauseConnection(int)
+-        this.lc.log(10000000, 1310869, n);
+-        if (!isSDSConnection(n)) {
++        if (!SDSAudioHandler.isSDSConnection(n)) {
+@@
+         }
++        this.lc.log(10000000, 1310869, (long)n);
+         if (n == 112) {
+@@
+-        final SDSAdapter instance = SDSAdapter.getInstance();
+-        this.lc.log(10000000, "pauseConnection: Checking pause conditions!");
++        SDSAdapter instance = SDSAdapter.getInstance();
+@@
+-        this.lc.log(10000000, "pauseConnection: Finished!");

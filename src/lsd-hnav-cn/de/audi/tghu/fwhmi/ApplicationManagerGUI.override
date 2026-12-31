@@ -1,0 +1,15 @@
+drop ApplicationManagerGUI/SM_EVENT_BACK =83311dc6
+edit ApplicationManagerGUI/keyPressed(KeyEvent)
+-                FwHMI.logHMIServiceHMI.log(10000000, 2032353);
++                FwHMI.logHMIServiceHMI.log(10000000, "ApplicationManager.keyTyped(): sending SMEvent HK_RETURN");
+@@
+                     FwHMI.getHMIServiceImpl().fireSMEvent(1, 121);
++                    break;
++                }
++                break;
++            }
++            case 41: {
++                FwHMI.logHMIServiceHMI.log(10000000, "ApplicationManager.keyTyped(): sending SMEvent RC_HK_RETURN");
++                if (FwHMI.getHMIServiceImpl() != null) {
++                    FwHMI.getHMIServiceImpl().fireSMEvent(0, 1069);
++                    FwHMI.getHMIServiceImpl().fireSMEvent(1, 1069);

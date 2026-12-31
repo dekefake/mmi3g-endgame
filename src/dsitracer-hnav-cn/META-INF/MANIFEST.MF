@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Ant-Version: Apache Ant 1.6.5
+Created-By: 1.5.0_05-b05 (Sun Microsystems Inc.)
+Built-By: DVWG35E
+Built-Id: 1.2.6.200810131518
+Integration-Label: MMI3Gasia DSI-2008-40_40
+Bundle-Name: DSITraceService
+Bundle-Activator: de.audi.tghu.dsitrace.TraceActivator
+Bundle-SymbolicName: de.audi.dsitrace
+Bundle-Version: 1.0
+Bundle-Description: DSI Trace Service
+Bundle-Vendor: Audi AG
+Main-Class: de.audi.tghu.dsitrace.player.LogFilePlayer
+Import-Package: org.osgi.util.tracker,org.osgi.framework,org.dsi.ifc.b
+ ase
+

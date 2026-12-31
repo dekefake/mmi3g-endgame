@@ -3,6 +3,12 @@
 
 #include <pthread.h>
 
+#ifdef OLD_MULTICORED
+#define MINOR_VERSION 2
+#else
+#define MINOR_VERSION 1
+#endif
+
 typedef struct buffer {
     pthread_mutex_t mutex;
     int channel;
@@ -72,8 +78,13 @@ typedef struct multicons {
 typedef struct multifile {
     unsigned int state;
     int channel;
+#ifdef OLD_MULTICORED
+    unsigned int length;
+    unsigned int offset;
+#else
     int length;
     int offset;
+#endif
 } multifile_t;
 
 struct conn;
@@ -128,18 +139,29 @@ typedef struct conn {
     unsigned short events;
     int fe8;
     unsigned int last_write;
+#ifdef OLD_MULTICORED
+    unsigned int connect_time;
+#endif
     unsigned int startup_time;
     unsigned int close_time;
     unsigned int last_receive;
+#ifdef OLD_MULTICORED
+    int sent;
+#endif
     int used;
     char f100;
     char f101;
     unsigned char overrun_in;
     unsigned char overrun_out;
+    int f104;
 } conn_t;
 
 typedef struct mc_config {
+#ifdef OLD_MULTICORED
+    int f0[3];
+#else
     int f0[2];
+#endif
     void *poll;
     pthread_cond_t cond;
     pthread_mutex_t mutex;
@@ -147,6 +169,9 @@ typedef struct mc_config {
     int f20;
     pthread_t send_thread;
     pthread_t log_thread;
+#ifdef OLD_MULTICORED
+    void *logs;
+#endif
     pthread_t process_thread;
     int f30;
     conn_t *conns[4];
@@ -164,6 +189,10 @@ extern unsigned int event_flags;
 extern int g_terminating;
 extern int g_disable_proc_info;
 extern const char *g_root_path;
+#ifdef OLD_MULTICORED
+extern char close_message[0x80];
+extern int close_message_length;
+#endif
 
 int conn_write(conn_t *conn, const void *data, int size);
 int conn_close(conn_t *conn, int flag);

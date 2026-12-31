@@ -98,9 +98,9 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carcomfort.DoorLockingComfort.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(doorLockingComfort.frontDoors));
+        buffer.append(encodeBoolean(doorLockingComfort.frontDoors));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(doorLockingComfort.rearDoors));
+        buffer.append(encodeBoolean(doorLockingComfort.rearDoors));
         buffer.append("}");
     }
 
@@ -127,13 +127,13 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carcomfort.DoorLockingFunctionality.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(doorLockingFunctionality.coDriverDoor));
+        buffer.append(encodeBoolean(doorLockingFunctionality.coDriverDoor));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(doorLockingFunctionality.doorRearLeft));
+        buffer.append(encodeBoolean(doorLockingFunctionality.doorRearLeft));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(doorLockingFunctionality.doorRearRight));
+        buffer.append(encodeBoolean(doorLockingFunctionality.doorRearRight));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(doorLockingFunctionality.oneDoor));
+        buffer.append(encodeBoolean(doorLockingFunctionality.oneDoor));
         buffer.append("}");
     }
 
@@ -271,15 +271,15 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carcomfort.RDKSensorStatus.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKSensorStatus.frontLeftSensor));
+        buffer.append(encodeBoolean(rDKSensorStatus.frontLeftSensor));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKSensorStatus.frontRightSensor));
+        buffer.append(encodeBoolean(rDKSensorStatus.frontRightSensor));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKSensorStatus.rearLeftSensor));
+        buffer.append(encodeBoolean(rDKSensorStatus.rearLeftSensor));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKSensorStatus.rearRightSensor));
+        buffer.append(encodeBoolean(rDKSensorStatus.rearRightSensor));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKSensorStatus.spareWheel));
+        buffer.append(encodeBoolean(rDKSensorStatus.spareWheel));
         buffer.append("}");
     }
 
@@ -343,15 +343,15 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carcomfort.RDKTireMask.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKTireMask.frontLeftTire));
+        buffer.append(encodeBoolean(rDKTireMask.frontLeftTire));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKTireMask.frontRightTire));
+        buffer.append(encodeBoolean(rDKTireMask.frontRightTire));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKTireMask.rearLeftTire));
+        buffer.append(encodeBoolean(rDKTireMask.rearLeftTire));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKTireMask.rearRightTire));
+        buffer.append(encodeBoolean(rDKTireMask.rearRightTire));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(rDKTireMask.spareWheel));
+        buffer.append(encodeBoolean(rDKTireMask.spareWheel));
         buffer.append("}");
     }
 
@@ -413,21 +413,21 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carcomfort.SeatMemory.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.fPIUserMemory0));
+        buffer.append(encodeBoolean(seatMemory.fPIUserMemory0));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.fPIUserMemory1));
+        buffer.append(encodeBoolean(seatMemory.fPIUserMemory1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.fPIUserMemory2));
+        buffer.append(encodeBoolean(seatMemory.fPIUserMemory2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.fPIUserMemory3));
+        buffer.append(encodeBoolean(seatMemory.fPIUserMemory3));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.radioKeyMemory0));
+        buffer.append(encodeBoolean(seatMemory.radioKeyMemory0));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.radioKeyMemory1));
+        buffer.append(encodeBoolean(seatMemory.radioKeyMemory1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.radioKeyMemory2));
+        buffer.append(encodeBoolean(seatMemory.radioKeyMemory2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(seatMemory.radioKeyMemory3));
+        buffer.append(encodeBoolean(seatMemory.radioKeyMemory3));
         buffer.append("}");
     }
 

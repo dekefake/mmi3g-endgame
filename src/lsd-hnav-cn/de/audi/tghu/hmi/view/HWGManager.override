@@ -1,0 +1,14 @@
+add after import java.io.Serializable
++import fi.hybrid.commons.OutOfVideoMemoryException;
+edit HWGManager/doSwapBuffers()
+-        catch (final RuntimeException ex) {
+-            if (ex.getMessage().trim().equalsIgnoreCase("Platform error 2")) {
+-                HWGManager.logHybridCalls.log(1000, "HWGManager#doSwapBuffers received platform error 2, probably no more graphics ram --> starting reboot");
++        catch (final OutOfVideoMemoryException ex) {
++            HWGManager.logHybridCalls.log(1000, "HWGManager#doSwapBuffers received out of graphics memory exception --> starting reboot");
+@@
+-            else {
+-                HWGManager.logHybridCalls.log(10000, "HWGManager#doSwapBuffers received runtimeexception: %1, we will continue", ex.getMessage());
+-            }
++        catch (final RuntimeException ex2) {
++            HWGManager.logHybridCalls.log(10000, "HWGManager#doSwapBuffers received runtimeexception: %1, we will continue", ex2.getMessage());

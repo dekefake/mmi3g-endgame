@@ -1,0 +1,2 @@
+add after SideBarItem/isSelected()
++    public void setSelected(boolean var1);

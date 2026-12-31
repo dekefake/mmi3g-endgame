@@ -41,6 +41,16 @@ int console_shift(char *buf, int size, int n);
 int console_input(console_t *con, char *buf, int size);
 int console_run_file(const char *path);
 
+#ifdef OLD_MULTICORED
+extern const char *mc_config_file;
+
+int conn_set_handler(conn_t *conn, int channel, int (*handler)(int channel, const char *data, int size))
+{
+    conn->multicons->channels[channel].handler = handler;
+    return 0;
+}
+
+#endif
 int cmd_verbosity(const char *arg, const char *arg2, int last)
 {
     unsigned int level;
@@ -100,6 +110,9 @@ int cmd_list(const char *arg, const char *arg2, int last)
     return 0;
 }
 
+#ifdef OLD_MULTICORED
+#include "hnav-cn/module_loader.c"
+#endif
 int console_parse(console_t *con, char c)
 {
     char **argv;
@@ -110,7 +123,11 @@ int console_parse(console_t *con, char c)
 
     if (c == '{') {
         MC_DEBUG(3, 0x100000, "start parsing command\n");
+#ifdef OLD_MULTICORED
+        console->parser = conf_parser_create(console->parser);
+#else
         console->parser = conf_parser_create();
+#endif
         console->current = console_parse_command;
         return console->current(con, '{');
     }
@@ -149,6 +166,9 @@ int console_parse(console_t *con, char c)
             con->length = 0;
         } else {
             con->length = 0;
+#ifdef OLD_MULTICORED
+            return 0;
+#endif
         }
     } else {
         con->length = length;
@@ -163,14 +183,20 @@ int console_parse_command(console_t *con, char c)
         MC_DEBUG(3, 0x100000, "end parsing command\n");
         console->current = console_parse;
         conf_parser_commit(console->parser);
+#ifndef OLD_MULTICORED
         console->parser = NULL;
+#endif
         event_flags |= 0x6000;
         break;
     case -1:
         mc_print(0, "ERROR parsing command!\n");
         console->current = console_parse;
+#ifdef OLD_MULTICORED
+        conf_parser_create(console->parser);
+#else
         free(console->parser);
         console->parser = NULL;
+#endif
         break;
     }
     return 0;
@@ -190,6 +216,14 @@ int console_init(void)
     memset(console_cmds.handlers, 0, sizeof(console_cmds.handlers));
     memset(console_cmds.f108, 0, sizeof(console_cmds.f108));
     memset(console_cmds.f188, 0, sizeof(console_cmds.f188));
+#ifdef OLD_MULTICORED
+    console_cmds.handlers[console_cmds.count] = cmd_load;
+    console_cmds.names[console_cmds.count] = strdup("load");
+    console_cmds.count++;
+    console_cmds.handlers[console_cmds.count] = cmd_unload;
+    console_cmds.names[console_cmds.count] = strdup("unload");
+    console_cmds.count++;
+#endif
     console_cmds.handlers[console_cmds.count] = cmd_list;
     console_cmds.names[console_cmds.count] = strdup("list");
     console_cmds.count++;
@@ -276,5 +310,12 @@ int console_run_file(const char *path)
         console_input(NULL, buf, n);
     }
     close(fd);
+#ifdef OLD_MULTICORED
+    buf[0] = '\n';
+    console_input(NULL, buf, 1);
+    conf_parser_create(console->parser);
+    console->current = console_parse;
+    console->length = 0;
+#endif
     return 0;
 }

@@ -1,0 +1,25 @@
+edit JobParser/parseElement(String[], TokenReaderIFC)
+-                String[] stringArray2;
+@@
+-                    stringArray2 = tokenReaderIFC.readTokens();
+-                    if (!(stringArray2.length <= 0)) {
++                    tokenReaderIFC.mark();
++                    String[] stringArray2 = tokenReaderIFC.readTokens();
++                    if (stringArray2.length > 0) {
+@@
+-                                throw new ParseException("Job: wrong number of arguments for LABEL");
++                                throw new ParseException("wrong number of arguments for LABEL");
+@@
+-                            continue;
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
+@@
+-                        tokenReaderIFC.setReReadLastLine();
+-                        break;
+@@
+-                throw new ParseException("JOB: invalid number of parameters");
++                throw new ParseException("required BUTTON elements missing");
+@@
+-            throw new ParseException("Wrong parser used: JobParser!");
++            throw new ParseException("Wrong parser used: ButtonParser!");

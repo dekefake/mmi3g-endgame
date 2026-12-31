@@ -1,9 +1,7 @@
 import os
-import sys
 from glob import glob
 
-sys.path.insert(0, "tools")
-import fwmap
+from addresses import Addresses
 
 out = "MMI3GApplication"
 outs = "asm/parts.txt"
@@ -50,39 +48,9 @@ LIBS1A = ["usr/lib/libpal_core.so", "usr/lib/libparsercreator.so", "usr/lib/libs
           "usr/lib/libthirdparty_qdb_icu_3_5.so"]
 LIBS1B = ["usr/lib/libsqlite3.so.1", "usr/lib/libm.so.2", "usr/lib/libasound.so.2", None, "usr/lib/libgf.so.1",
           "lib/libusbdi.so.2", "lib/libFF-T2K.so.2", "lib/libFF-T2K-cache.so.2", "lib/libFF-T2K-fm.so.1"]
+SWITCHES = {"hnav-us": ["OLD_ADDRESSBOOK_API"], "hnav-cn": ["OLD_HMI"]}
 ICU = ["usr/lib/libthirdparty_icu_3_5.so"]
 LIBS2 = ["usr/lib/libsocket.so.2", "lib/libecpp-ne.so.4", "../../proc/boot/libc.so.2"]
-
-
-class Addresses:
-    def __init__(self, b):
-        path = "%s.%s.map" % (LAYOUT, b.fw)
-        self.tree, self.layout, self.translation = "", LAYOUT, None
-        if os.path.exists(path):
-            self.translation = fwmap.Translation(path)
-            self.tree = b.out + ".src/"
-            self.layout = self.tree + LAYOUT
-            self.translate(b, path)
-
-    def translate(self, b, path):
-        sources = [f for f in b.files(b.folder) if not f.endswith("/build.py")]
-        endings = ["bodies", "cobjects", "link", "placement", "extern", "jpegsyms"]
-        b.ninja.rule("mmi3g_translate", "$python -I tools/fwmap.py apply $map . %s $tree $tree.sources" % NAME, keep=True,
-                     restat="1", description="translate $tree", rspfile="$tree.sources", rspfile_content="$in")
-        b.ninja.build("mmi3g_translate", [self.tree + f for f in sources] + [self.layout + "." + e for e in endings + ["asm"]],
-                      sources, [path, "tools/fwmap.py"] + ["%s.%s" % (LAYOUT, e) for e in endings], map=path,
-                      tree=self.tree.rstrip("/"))
-
-    def text(self, text):
-        return self.translation.source(text) if self.translation else text
-
-    def source(self, path):
-        return self.tree + path if path.startswith("src/%s/" % NAME) else path
-
-    def cobjects(self, path):
-        lines = open(path).readlines()
-        lines = self.translation.cobjects(lines) if self.translation else lines
-        return [line.split() for line in lines if line.strip() and not line.startswith("#")]
 
 
 def sources(b, at, cobjects):
@@ -91,7 +59,7 @@ def sources(b, at, cobjects):
     where = "--names %s --exports %s --data %s" % (names, exports, at.text("0x093caf60"))
     if at.tree:
         where += " --tree %s --translated %s" % (at.tree, b.folder)
-    where += " --define=-DHNAV_US" if b.fw == "hnav-us" else ""
+    where += "".join(" --define=-D" + name for name in SWITCHES.get(b.fw, []))
     b.ninja.rule("mmi3g_source", SOURCE % where, restat="1", depfile="$folder/$objects.d", deps="gcc",
                  description="source $in")
     checked = b.run("namecheck", "$python -I tools/namecheck.py && touch $out", needs=[
@@ -180,7 +148,7 @@ def firmware_libraries(b, original):
 
 
 def build(b):
-    at = Addresses(b)
+    at = Addresses(b, NAME, ["bodies", "cobjects", "link", "placement", "extern", "jpegsyms"])
     original = b.firmware(orig)
     b.ninja.line("\npool %s\n  depth = 1" % POOL)
     for rule, settings in (("mmi3g_heavy", {}), ("mmi3g_heavy_changed", {"restat": "1"})):
@@ -221,7 +189,7 @@ def build(b):
     names = [" ".join(os.path.relpath(path, b.out) for path in paths) for paths in (start, end)]
     inputs = b.run("inputs.ld", "{ echo 'EXTERN(' && cat $in && echo ')' && echo 'INPUT(%s' && cat %s && echo '%s)'; } > $out" % (
         names[0], here("order.txt"), names[1]), roots, here("externs.txt"), needs=[here("order.txt")])
-    program = b.run("MMI3GApplication.elf", "(cd $outdir && %s -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now "
+    program = b.run("MMI3GApplication.elf", "(cd $outdir && %s -EL -m shlelf_nto -dynamic-linker /usr/lib/ldqnx.so.2 -z now -z nocombreloc "
                     "--gc-sections -o MMI3GApplication.elf inputs.ld)" % b.linker(None), needs=[
                         inputs, *sums, *(here(name) for name, _ in whole), *objects, *start, *end,
                         *(here(name) for names in shared.values() for name in names)], rule="mmi3g_heavy")

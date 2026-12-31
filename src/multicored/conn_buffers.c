@@ -8,12 +8,19 @@
 conn_buffers_t *conn_buffers_init(int size, int count);
 int conn_buffers_advance(conn_buffers_t *buffers);
 
+#ifdef OLD_MULTICORED
+char close_message[0x80];
+#endif
 
 conn_buffers_t *conn_buffers_init(int size, int count)
 {
     conn_buffers_t *b = NULL;
     unsigned int i = 1;
 
+#ifdef OLD_MULTICORED
+    close_message[0] = '\0';
+    close_message_length = 0;
+#endif
     MC_DEBUG(2, 1, "connection_buffers_init(%d, %d)\n", size, count);
     if (size > 0 && count > 0) {
         b = malloc(sizeof(*b));

@@ -1,0 +1,15 @@
+add after AudioChannels/AK4_AB
++    private static final int DEFAULT_AUDIO_FORMAT = 1;
+add after AudioChannels/eventCache
++    private int currentlySelectedAudioFormat = 0;
+add after AudioChannels/AudioChannels(TVContent)
++    void resetSelectedAudioFormat() {
++        this.tv.logger.main.log(10000000, "AudioChannels.resetSelectedAudioFormat() currentlySelectedAudioFormat:%1", (long)this.currentlySelectedAudioFormat);
++        if (this.currentlySelectedAudioFormat != 0 && this.currentlySelectedAudioFormat != 1) {
++            this.tv.dsi.setAudioFormat(1);
++        }
++    }
+edit AudioChannels/updateAudioChannels(short, int)
+         }
++        this.currentlySelectedAudioFormat = n;
+         if (s != this.availableAudioChannels) {

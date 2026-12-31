@@ -1,0 +1,259 @@
+drop TunerStorage/TUNER_MEM_HD_CHANNEL =f2b9f51b
+drop TunerStorage/TUNER_MEMORYLIST_HD_CHANNEL =454c51e6
+drop TunerStorage/INDEX_FM_HDX =5839f40f
+drop TunerStorage/INDEX_FM_HD_ON =9cedd1fa
+drop TunerStorage/lastHDChannel =dae5f3a6
+drop TunerStorage/earlyHDMode =130c4c72
+drop TunerStorage/getMemoryListRow(String, String, int, int, int, int, int, int, int, int) =970fb583
+drop TunerStorage/getHdExtension(int, int) =1222490e
+drop TunerStorage/storeLastFmHdChannel(int) =bcf75d24
+drop TunerStorage/extractMemoryListRow(int, ListCell[], String[], int[], int[], int[], int[], int[], int[], String[], int[]) =b2590053
+drop TunerStorage/getLastHdChannel() =ed983c6d
+drop TunerStorage/getHDModeAtStartup() =1642f789
+add after TunerStorage/TUNER_SDARS_ACTIVATIONSTATE
++    private static final int TUNER_TA_FREQUENCY = 15;
+add after TunerStorage/TUNER_TA_SETUP
++    private static final int[] TUNER_TA_FREQUENCY_SETUP;
+edit TunerStorage/TunerStorage()
+-        this.lastHDChannel = 1;
+-        this.earlyHDMode = false;
+edit TunerStorage/loadLastAMFMStations()
+-                final int[] intArray = storageManager.getIntArray(TunerStorage.TUNER_LASTSTATIONS, new int[] { 88300, 0, 540, 153, 0, 0, 0 });
++                int[] intArray = storageManager.getIntArray(TUNER_LASTSTATIONS, new int[5]);
+@@
+-                if (intArray.length == 7) {
+-                    this.stations[0].rds = (intArray[4] == 1);
+-                    this.lastHDChannel = intArray[5];
+-                    this.earlyHDMode = (intArray[6] == 1);
+-                    AbstractTuner.logTunerAmFmDSI.log(1000000, "lastHDChannel %1", this.lastHDChannel);
+-                    AbstractTuner.logTunerAmFmDSI.log(1000000, "earlyHDMode %1", this.earlyHDMode);
+-                }
+-                else if (intArray.length == 6) {
+-                    this.stations[0].rds = (intArray[4] == 1);
+-                    this.lastHDChannel = intArray[5];
+-                    AbstractTuner.logTunerAmFmDSI.log(1000000, "lastHDChannel %1", this.lastHDChannel);
+-                }
+-                else if (intArray.length == 5) {
+-                    this.stations[0].rds = (intArray[4] == 1);
+-                    this.lastHDChannel = 1;
+-                }
+-                else {
+-                    if (Utilities.isNAR()) {
++                if (intArray.length == 5) {
++                    this.stations[0].rds = intArray[4] == 1;
++                } else if (Utilities.isNAR()) {
+@@
+-                    }
+-                    this.lastHDChannel = 1;
+add after TunerStorage/loadLastSDARSStation()
++    private ListCell[] getMemoryListRow(String s, String shortLabel, final int n, final int ensID, int n2, final int n3, final int abbreviationMatrix, final int n4, final int n5) {
++        if (s == null) {
++            s = "";
++        }
++        if (shortLabel == null) {
++            shortLabel = "";
++        }
++        final ListCell[] array = new ListCell[12];
++        array[0] = new TextListCell(s);
++        if (n2 == 0) {
++            n2 = 8;
++        }
++        array[1] = new IntegerListCell(n2);
++        array[2] = new LongListCell(n);
++        array[3] = new IntegerListCell(n3);
++        array[4] = new IntegerListCell(ensID);
++        array[5] = new IntegerListCell(abbreviationMatrix);
++        array[6] = new IntegerListCell(n4);
++        array[8] = new TextListCell((n5 < 9) ? ("0" + (n5 + 1) + ":") : (Integer.toString(n5 + 1) + ":"));
++        array[11] = new IntegerListCell(1);
++        TunerObjectContainer tunerObjectContainer = new TunerObjectContainer();
++        switch (n2) {
++            case 5:
++                final ServiceInfo object = new ServiceInfo();
++                object.AbbreviationMatrix = abbreviationMatrix;
++                object.EnsID = ensID;
++                object.PTYCodes = new byte[0];
++                object.SID = n;
++                object.FullName = s;
++                object.ShortName = Utilities.getShortName(s, abbreviationMatrix);
++                tunerObjectContainer.object = object;
++                tunerObjectContainer.type = 0;
++                break;
++            case 7:
++                final StationInfo object2 = new StationInfo();
++                object2.ShortLabel = shortLabel;
++                object2.FullLabel = s;
++                object2.StationNumber = (short)abbreviationMatrix;
++                object2.SID = (short)ensID;
++                object2.Subsription = 2;
++                tunerObjectContainer.object = object2;
++                tunerObjectContainer.type = 5;
++                array[11] = new IntegerListCell(1);
++                break;
++            case 1:
++            case 2:
++            case 3:
++            case 4:
++                final boolean b = abbreviationMatrix == 1;
++                tunerObjectContainer.object = new Station(s, n, ensID, (short)0, (short)0, AbstractTuner.getWavebandByComponentId(n2), b, false, false, false, false);
++                tunerObjectContainer.type = 3;
++                break;
++            default:
++                tunerObjectContainer = null;
++                break;
++        }
++        array[7] = new ObjectListCell(tunerObjectContainer);
++        array[9] = new TextListCell(shortLabel);
++        array[10] = AbstractTuner.memoryState.getRsCell(false);
++        return array;
++    }
+edit TunerStorage/loadMemoryList()
+-        AbstractTuner.getMemoryState().stationsInList = 0;
++        AbstractTuner.memoryState.stationsInList = 0;
+@@
+             AbstractTuner.logTunerMain.log(10000, 65675);
+-            AbstractTuner.getMemoryState().initDefaultList();
++            AbstractTuner.memoryState.initDefaultList();
+@@
+-                    final int[] intArray7 = storageManager.getIntArray(TunerStorage.TUNER_MEMORYLIST_HD_CHANNEL, array);
+@@
+-                    AbstractTuner.getModelPool().memoryList.clear();
++                    AbstractTuner.modelPool.memoryList.clear();
+@@
+-                        final ListCell[] memoryListRow = this.getMemoryListRow(stringArray[j], stringArray2[j], intArray[j], intArray2[j], intArray3[j], intArray4[j], intArray5[j], intArray6[j], j, intArray7[j]);
++                        final ListCell[] memoryListRow = this.getMemoryListRow(stringArray[j], stringArray2[j], intArray[j], intArray2[j], intArray3[j], intArray4[j], intArray5[j], intArray6[j], j);
+@@
+-                        AbstractTuner.getModelPool().memoryList.addRow(memoryListRow);
++                        AbstractTuner.modelPool.memoryList.addRow(memoryListRow);
+@@
+-                            AbstractTuner.getMemoryState().convertToCombiListRow(memoryListRow);
+-                            ++AbstractTuner.getMemoryState().stationsInList;
+-                            AbstractTuner.getModelPool().combiMemoryList.addRow(memoryListRow);
++                            AbstractTuner.memoryState.convertToCombiListRow(memoryListRow);
++                            ++AbstractTuner.memoryState.stationsInList;
++                            AbstractTuner.modelPool.combiMemoryList.addRow(memoryListRow);
+@@
+-                    final ListCell[] row = this.getMemoryListRow("", "", -1, -1, 8, -1, -1, -1, k, 0);
+-                    AbstractTuner.getModelPool().memoryList.addRow(row);
++                    final ListCell[] memoryListRow = this.getMemoryListRow("", "", -1, -1, 8, -1, -1, -1, k);
++                    AbstractTuner.modelPool.memoryList.addRow(memoryListRow);
+@@
+                 AbstractTuner.logTunerMain.log(1000000, 65679, ex);
+-                AbstractTuner.getMemoryState().initDefaultList();
++                AbstractTuner.memoryState.initDefaultList();
+add after TunerStorage/loadTASetup()
++    public long loadTAStation() {
++        StorageManager storageManager = Utilities.getStorageManager();
++        if (storageManager == null) {
++            AbstractTuner.logTunerMain.log(10000, 65681);
++        } else {
++            try {
++                long l = storageManager.getLong(TUNER_TA_FREQUENCY_SETUP, 1620L);
++                AbstractTuner.logTunerMain.log(10000, "Tuner TA frequency loaded: %1", l);
++                return l;
++            }
++            catch (Exception exception) {
++                AbstractTuner.logTunerMain.log(10000000, "TA frequency loading failed");
++            }
++        }
++        return 1620L;
++    }
++    public void storeTAStation(long l) {
++        if (TunerSetupHandler.protectSettings) {
++            AbstractTuner.logTunerMain.log(1000000, 65704);
++            return;
++        }
++        StorageManager storageManager = Utilities.getStorageManager();
++        if (storageManager == null) {
++            AbstractTuner.logTunerMain.log(10000, 65703);
++        } else {
++            try {
++                storageManager.setLong(TUNER_TA_FREQUENCY_SETUP, l);
++                this.flushRequested = true;
++                AbstractTuner.logTunerMain.log(10000, "TA frequency: %1 persistated", l);
++            }
++            catch (NoSuchDataException noSuchDataException) {
++                AbstractTuner.logTunerMain.log(10000, "Error while storing TA frequency");
++            }
++        }
++    }
+edit TunerStorage/loadStationDisplayMode()
+-        final StorageManager storageManager = Utilities.getStorageManager();
++        StorageManager storageManager = Utilities.getStorageManager();
++        int int1 = 0;
++        if (Utilities.isChina()) {
++            int1 = 2;
++        }
+@@
+-                final int int1 = storageManager.getInt(TunerStorage.TUNER_STATIONDISPLAYMODE_SETUP, 0);
+-                AbstractTuner.logTunerMain.log(10000, "Tuner Station name display mode loaded: %1", int1);
+-                return int1;
++                int n2 = storageManager.getInt(TUNER_STATIONDISPLAYMODE_SETUP, int1);
++                AbstractTuner.logTunerMain.log(10000, "Tuner Station name display mode loaded: %1", (long)n2);
++                return n2;
+@@
+-        return 0;
++        return int1;
+edit TunerStorage/storeLastStation(Station)
+-        }
+-        else {
+-            if (!TunerStatus.hdModeOn) {
+-                this.lastHDChannel = 1;
+-            }
+-            final int[] lastStations = new int[7];
++        } else {
++            int[] lastStations = new int[5];
+@@
+-            lastStations[5] = this.lastHDChannel;
+-            lastStations[6] = TunerStatus.hdModeOn ? 1 : 0;
+add after TunerStorage/storeLastSDARSService(StationInfo)
++    private void extractMemoryListRow(int n, ListCell[] listCellArray, String[] stringArray, int[] nArray, int[] nArray2, int[] nArray3, int[] nArray4, int[] nArray5, int[] nArray6, String[] stringArray2) {
++        stringArray[n] = ((TextListCell)listCellArray[0]).getText();
++        nArray3[n] = ((IntegerListCell)listCellArray[1]).getValue();
++        if (stringArray[n] == null) {
++            stringArray[n] = "";
++        }
++        nArray[n] = (int)((LongListCell)listCellArray[2]).getValue();
++        nArray4[n] = ((IntegerListCell)listCellArray[3]).getValue();
++        nArray2[n] = ((IntegerListCell)listCellArray[4]).getValue();
++        nArray6[n] = ((IntegerListCell)listCellArray[5]).getValue();
++        nArray5[n] = ((IntegerListCell)listCellArray[5]).getValue();
++        stringArray2[n] = ((TextListCell)listCellArray[9]).getText();
++    }
+edit TunerStorage/storeList(int)
+-                final int[] array9 = new int[50];
+-                array10 = new ListCell[16];
++                array10 = new ListCell[12];
+@@
+-                    AbstractTuner.getModelPool().memoryList.getRow(i, array10);
+-                    this.extractMemoryListRow(i, array10, array, array3, array8, array4, array5, array7, array6, array2, array9);
++                    AbstractTuner.modelPool.memoryList.getRow(i, array10);
++                    this.extractMemoryListRow(i, array10, array, array3, array8, array4, array5, array7, array6, array2);
+@@
+-                    storageManager.setIntArray(TunerStorage.TUNER_MEMORYLIST_HD_CHANNEL, array9);
+edit TunerStorage/storeAMFMSetup()
+-        if (!AbstractTuner.getStorage().amFmSetupProcessed) {
++        if (!AbstractTuner.storage.amFmSetupProcessed) {
+@@
+-                nArray[2] = AbstractTuner.getModelPool().regionalChoice.getValue();
+-                nArray[4] = AbstractTuner.getModelPool().tunSetupHDStatusChoice.getValue();
+-                nArray[5] = AbstractTuner.getModelPool().tunSetupHDStationInfoChoice.getValue();
++                nArray[2] = AbstractTuner.modelPool.regionalChoice.getValue();
++                nArray[3] = AbstractTuner.modelPool.receptionPreferenceChoice.getValue();
+edit TunerStorage/storeTASetup(int)
+-                AbstractTuner.logTunerMain.log(1000000, "TA Setup: %1 persistated", n);
++                AbstractTuner.logTunerMain.log(10000, "TA Setup: %1 persistated", (long)n);
+edit TunerStorage/storeDABSetup()
+-        final StorageManager storageManager = Utilities.getStorageManager();
+-        final int[] array = new int[8];
+-        array[0] = AbstractTuner.getModelPool().tunSetupDABLBandChoice.getValue();
+-        array[1] = AbstractTuner.getModelPool().tunSetupDABStationTraceChoice.getValue();
++        StorageManager storageManager = Utilities.getStorageManager();
++        int[] array = new int[8];
++        array[0] = AbstractTuner.modelPool.tunSetupDABLBandChoice.getValue();
++        array[1] = AbstractTuner.modelPool.tunSetupDABStationTraceChoice.getValue();
+edit TunerStorage/static {}
+-        TUNER_MEMORYLIST_HD_CHANNEL = new int[] { TunerStorage.NAMESPACE, 1, 5, 9, 0 };
+@@
+         TUNER_TA_SETUP = new int[] { TunerStorage.NAMESPACE, 1, 7, 0 };
++        TUNER_TA_FREQUENCY_SETUP = new int[] { TunerStorage.NAMESPACE, 1, 15, 0 };

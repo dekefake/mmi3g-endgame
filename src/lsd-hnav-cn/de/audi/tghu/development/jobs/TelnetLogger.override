@@ -1,0 +1,15 @@
+replace TelnetLogger/SocketHandler/send(String) =e219218e
++        public void send(final String s) {
++            final Enumeration elements = this.connections.elements();
++            final Enumeration elements2 = this.streams.elements();
++            while (elements2.hasMoreElements()) {
++                final Socket socket = (Socket)elements.nextElement();
++                final PrintStream printStream = (PrintStream)elements2.nextElement();
++                printStream.print(s);
++                printStream.print("\r\n");
++                if (printStream.checkError()) {
++                    this.connections.remove(socket);
++                    this.streams.remove(printStream);
++                }
++            }
++        }

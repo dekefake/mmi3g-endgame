@@ -1,0 +1,4 @@
+drop ProfileManager/setHomeIdResult(int) =bf96c1cc
+drop ProfileManager/updateNewDeviceConnected(String, int) =6eb3d719
+drop ProfileManager/updateDownloadCountMe(long, int) =317875b2
+drop ProfileManager/updateDownloadCountSim(long, int) =58ade1fc

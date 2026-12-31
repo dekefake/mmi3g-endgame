@@ -1,0 +1,10 @@
+add after BluetoothConstants/FILTERED_OUT_PROFILE
++    public static long OPP_RECONNECT_TIMER_VALUE;
+edit BluetoothConstants/static {}
+         BT_SERVICE_NAME = BluetoothService.class.getName();
++        try {
++            BluetoothConstants.OPP_RECONNECT_TIMER_VALUE = Long.parseLong(System.getProperty("OPPReconnectTimerValue", "15000"));
++        }
++        catch (final NumberFormatException ex) {
++            ex.printStackTrace();
++        }

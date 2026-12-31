@@ -1,0 +1,7 @@
+edit BluetoothDefaultListener/updateTranslate(TranslateElement[], boolean)
+         }
++        this.btApp.getOPPReconnectHandler().updateTranslate(array);
+         this.btApp.getStatusLineManager().connectionStateChanged();
+edit BluetoothDefaultListener/responseRestoreFactorySettings(int)
+-        this.btApp.accessibleModeSelectedInHMI(BluetoothStorage.getDefaultDiscoverability(this.logger));
++        this.btApp.accessibleModeSelectedInHMI(2);

@@ -1,0 +1,17 @@
+add after Autostore/tv
++    private boolean autostoreRunning;
+edit Autostore/keyTyped(int)
+-                this.tv.dsi.stopAutostore();
+-                this.hideAutostore();
++                this.abortAutostore();
+replace Autostore/abortAutostore() =bb95b5e9
++    public void abortAutostore() {
++        this.tv.logger.main.log(10000000, "Autostore.abortAutostore() running:%1", this.autostoreRunning);
++        if (this.autostoreRunning) {
++            this.tv.dsi.stopAutostore();
++        }
++        this.hideAutostore();
++    }
+edit Autostore/updateAutostoreRunning(boolean)
+     public void updateAutostoreRunning(boolean bl) {
++        this.autostoreRunning = bl;

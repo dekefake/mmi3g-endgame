@@ -1,0 +1,17 @@
+edit AudioManager/AudioManagementListener/pauseConnection(int)
+-                                if (AudioManager.this.mediaPlayer.sourceCtrl.getActiveSourceType() == source) {
+-                                    if (!AudioManager.this.mediaPlayer.isOn() && AudioManager.this.mediaPlayer.sourceCtrl.getActiveSource().isReadyToFadeIn()) {
++                                if (AudioManager.this.mediaPlayer.sourceCtrl.getActiveSourceType() == source && !AudioManager.this.mediaPlayer.isOn() && AudioManager.this.mediaPlayer.sourceCtrl.getActiveSource().isReadyToFadeIn()) {
+@@
+-                                    }
+-                                    if (!AudioManager.this.mediaPlayer.sourceCtrl.getActiveSource().isReadyForAudio()) {
+-                                        AudioManager.this.releaseAudio(source, n);
+@@
+                                     }
+                                 }
+                             }
+                         }
+                     }
+                 }
+             }
+-        }

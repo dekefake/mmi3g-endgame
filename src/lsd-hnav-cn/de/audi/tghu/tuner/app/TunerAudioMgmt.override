@@ -1,0 +1,39 @@
+drop TunerAudioMgmt/instance =294d8cb6
+drop TunerAudioMgmt/setActiveEntCon(int) =987468e7
+drop TunerAudioMgmt/getActiveEntCon() =501280b0
+replace TunerAudioMgmt/activeEntCon =1733c29c
++    public int activeEntCon = -1;
+replace TunerAudioMgmt/getInstance() =6f2536d7
++    public static synchronized TunerAudioMgmt getInstance() {
++        if (AbstractTuner.audio == null) {
++            AbstractTuner.audio = new TunerAudioMgmt();
++        }
++        return AbstractTuner.audio;
++    }
+edit TunerAudioMgmt/requestAudioChannel(int)
+-        if (this.dsiAudio == null) {
+-            AbstractTuner.logTunerMain.log(10000, 65596);
+-            return;
+-        }
+-        if (!this.amAvailable) {
+-            AbstractTuner.logTunerMain.log(10000, "Skipping connection request, cause audiomangement is not available");
+-            return;
+-        }
+@@
+             activeAnnouncementConnection = n;
++        }
++        if (this.dsiAudio == null) {
++            AbstractTuner.logTunerMain.log(10000, 65596);
++            return;
+edit TunerAudioMgmt/demute(int)
+-        int n2 = AbstractTuner.getModelPool().bandChoice.getValue();
++        int n2 = AbstractTuner.modelPool.bandChoice.getValue();
+edit TunerAudioMgmt/responseActiveEntertainmentConnection(int, int)
+-        this.setActiveEntCon(n);
++        this.activeEntCon = n;
+edit TunerAudioMgmt/verifyVolumelockRequest(String, int)
+-        int n2 = AbstractTuner.getModelPool().bandChoice.getValue();
++        int n2 = AbstractTuner.modelPool.bandChoice.getValue();
+edit TunerAudioMgmt/getConnectionForActiveTuner()
+-        return this.getConnectionByComponentId(AbstractTuner.getModelPool().bandChoice.getValue());
++        return this.getConnectionByComponentId(AbstractTuner.modelPool.bandChoice.getValue());

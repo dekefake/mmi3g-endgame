@@ -1,0 +1,3 @@
+edit KeyPanelPlayer/isPlaying()
+-        return this.playing == true;
++        return this.playing;

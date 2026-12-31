@@ -1,0 +1,2 @@
+add after ISpellerRendererJapan/getControlSet()
++    public void setController(ISpellerControllerJapan var1);

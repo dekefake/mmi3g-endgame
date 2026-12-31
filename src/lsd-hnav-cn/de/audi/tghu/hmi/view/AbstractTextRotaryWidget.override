@@ -1,0 +1,20 @@
+drop AbstractTextRotaryWidget/acceptValueForFocusPosition =49acb9b3
+edit AbstractTextRotaryWidget/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+-        this.acceptValueForFocusPosition = true;
+edit AbstractTextRotaryWidget/updateValue(int)
+-                int n3 = ((ChoiceModelGUI)this.model).getValue();
+-                if (n3 == -1) {
+-                    this.setValue(0);
+-                } else {
+-                    this.setValue(n3);
+-                    this.acceptValueForFocusPosition = false;
+-                }
++                this.setValue(((ChoiceModelGUI)this.model).getValue());
+edit AbstractTextRotaryWidget/setValue(int)
+                 this.selectedIndex = n2;
+-                if (this.acceptValueForFocusPosition) {
++                if (this.focusedIndex == -1) {
+@@
+             this.selectedIndex = n;
+-            if (this.acceptValueForFocusPosition) {
++            if (this.focusedIndex == -1) {

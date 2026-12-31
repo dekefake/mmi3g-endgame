@@ -1,0 +1,318 @@
+add after import de.audi.tghu.media.app.data.AbstractDataList
++import de.audi.atip.hmi.combi.CombiUtils;
+edit DataContent/initModels()
+         this.modelBank.dataFilenameLabel.setText("---");
++        this.modelBank.combiDataFilenameLabel.setText("---");
+@@
+         this.modelBank.folderNameLabel.setText("---");
++        this.modelBank.combiFolderNameLabel.setText("---");
+edit DataContent/resetData()
+         this.modelBank.trackNameLabel.setText("---");
++        this.modelBank.combiTrackNameLabel.setText("---");
+@@
+         this.modelBank.dataFilenameLabel.setText("---");
++        this.modelBank.combiDataFilenameLabel.setText("---");
+@@
+         this.modelBank.folderNameLabel.setText("---");
++        this.modelBank.combiFolderNameLabel.setText("---");
+@@
+-        this.browsingPlaybackFolder = false;
+edit DataContent/updateFolderData()
+     private void updateFolderData() {
++        String string2;
+@@
+-            string = this.browsingFolderStack[this.browsingFolderStack.length - 1].getFilename();
++            string2 = this.browsingFolderStack[this.browsingFolderStack.length - 1].getFilename();
+@@
+-                int n3 = I18NEntryTypeMap.getEntryType(string);
++                int n3 = I18NEntryTypeMap.getEntryType(string2);
+@@
+-                    string = I18NEntryTypeMap.getEntryString(n3);
++                    string2 = I18NEntryTypeMap.getEntryString(n3);
+@@
+-                string = I18NEntryTypeMap.getEntryString(n2);
++                string2 = I18NEntryTypeMap.getEntryString(n2);
+@@
+             }
++            string = DataContent.getAsiaFolderText(string2);
+         } else {
+@@
+-            string = this.modelBank.mediaNameLabel.getText();
++            string2 = this.modelBank.mediaNameLabel.getText();
++            string = this.modelBank.combiMediaNameLabel.getText();
+@@
+-        this.modelBank.folderNameLabel.setText(string);
++        this.modelBank.folderNameLabel.setText(string2);
++        this.modelBank.combiFolderNameLabel.setText(string);
+add after DataContent/updateFolderData()
++    private String getAsiaFileText(String string) {
++        DataListRow dataListRow = this.combiList.getRow(this.currentTrackComparator);
++        if (!CombiUtils.isDisplayable(string)) {
++            if (dataListRow != null) {
++                if (this.settings.getTrackDisplayMode() == 0) {
++                    return dataListRow.getFileName();
++                }
++                return dataListRow.getTitle();
++            }
++            return ATIPServices.getHMIService().getText(7027);
++        }
++        return string;
++    }
++    private static String getAsiaFolderText(String string) {
++        if (!CombiUtils.isDisplayable(string)) {
++            return ATIPServices.getHMIService().getText(7017);
++        }
++        return string;
++    }
+drop DataContent/SourceListener/updateListSize(long, int, int) =b42e58ac
+drop DataContent/SourceListener/updatePlayPosition(long, int, int, int) =2e2e3bd7
+replace DataContent/SourceListener/updateListSize(long, int) =2ebdc717
++        public void updateListSize(long l, int n) {
++            DataContent.this.trackListLength = l & 0xFFFFFFFL;
++            DataContent.this.listEntryIDAnchorsSupported = (l & 0x20000000L) == 0L;
++            DataContent.this.logger.dsi.log(10000000, 131564, (Object)DataContent.this.CONTENT_NAME, DataContent.this.trackListLength);
++            DataContent.this.mainList.setLength(DataContent.this.trackListLength);
++            DataContent.this.combiList.setLength(DataContent.this.trackListLength);
++            if (DataContent.this.initialListUpdate && !DataContent.this.currentTrackComparator.isInitialised() && !DataContent.this.audioMgr.isAudioSuspended(DataContent.this.source)) {
++                if (DataContent.this.isBrowsingSubfolder() || DataContent.this.trackListLength > 0L) {
++                    DataContent.this.enableControls();
++                }
++                DataContent.this.updateFolderData();
++                DataContent.this.browsingFolderChanged = false;
++                return;
++            }
++            if (DataContent.this.trackListLength > 0L) {
++                if (DataContent.this.browsingFolderChanged) {
++                    if (DataContent.this.trackListLength > (long)(WINDOW_RADIUS << 1)) {
++                        if (DataContent.this.isBrowsing()) {
++                            if (DataContent.this.previousSubfolderComparator.isInitialised()) {
++                                DataContent.this.listRequestQueue.createListRequest(0, DataContent.this.previousSubfolderComparator.getEntryID(), DataContent.this.previousSubfolderComparator.getEntryType(), WINDOW_RADIUS / 2);
++                            } else {
++                                DataContent.this.listRequestQueue.createListRequest(0, 0, WINDOW_RADIUS);
++                            }
++                        } else if (DataContent.this.currentTrackID != 0L) {
++                            DataContent.this.listRequestQueue.createListRequest(0, DataContent.this.currentTrackID, 23, WINDOW_RADIUS);
++                        } else {
++                            DataContent.this.listRequestQueue.createListRequest(0, 0, WINDOW_RADIUS << 1);
++                        }
++                    } else {
++                        DataContent.this.listRequestQueue.createListRequest(0, 0, DataContent.this.trackListLength);
++                    }
++                } else {
++                    this.processListUpdate();
++                }
++                if (!DataContent.this.controlsEnabled) {
++                    DataContent.this.enableControls();
++                }
++            } else {
++                ListEntry[] listEntryArray = new ListEntry[]{};
++                DataContent.this.mainList.updateList(listEntryArray, 0);
++                DataContent.this.combiList.updateList(listEntryArray, 0);
++                ((DataContent)DataContent.this).modelBank.playableFilesAvailableChoice.setValue(0);
++                DataContent.this.updateFolderData();
++                DataContent.this.listModelGroup.flush();
++                if (DataContent.this.isBrowsingRootFolder()) {
++                    DataContent.this.mediaSrc.setDataState(false, false);
++                    DataContent.this.disableControls();
++                    DataContent.this.setVideoMode(false);
++                } else {
++                    DataContent.this.mediaSrc.setDataState(false, true);
++                    DataContent.this.enableControls();
++                }
++                DataContent.this.mediaPlayer.sourceCtrl.flushActiveMediaGroup();
++                DataContent.this.browsingFolderChanged = false;
++            }
++        }
+edit DataContent/SourceListener/responseList(ListEntry[], int)
+-                    String string2 = listEntryArray[0].getFilename();
+-                    String string3 = listEntryArray[0].getTitle();
++                    String string2 = "";
++                    String string3 = listEntryArray[0].getFilename();
++                    String string4 = listEntryArray[0].getTitle();
+@@
+                     if (!DataContent.isFile(n3)) {
+-                        string = string2;
++                        string = string3;
+@@
+-                            int n4 = I18NEntryTypeMap.getEntryType(string2);
++                            int n4 = I18NEntryTypeMap.getEntryType(string3);
+@@
+                         }
++                        string2 = string;
++                        if (!CombiUtils.isDisplayable(string2)) {
++                            string2 = ATIPServices.getHMIService().getText(7017) + " " + (n + 1);
++                        }
+                     } else {
+@@
+-                        if (string3 == null || string3.length() == 0) {
+-                            string3 = string2;
++                        if (string4 == null || string4.length() == 0) {
++                            string4 = string3;
+@@
+                         if (n2 == 1) {
++                            string = string4;
++                        } else {
+@@
+-                        } else {
+-                            string = string2;
++                        }
++                        string2 = string;
++                        if (!CombiUtils.isDisplayable(string2)) {
++                            string2 = ATIPServices.getHMIService().getText(7027);
+@@
+-                    DataContent.this.combiList.getFastScrollingHandler().setLabel(n, string);
++                    DataContent.this.combiList.getFastScrollingHandler().setLabel(n, string2);
+edit DataContent/SourceListener/responseDetailInfo(EntryInfo)
+                 ((DataContent)DataContent.this).modelBank.dataFilenameLabel.setText(entryInfo.getFilename());
++                ((DataContent)DataContent.this).modelBank.combiDataFilenameLabel.setText(DataContent.this.getAsiaFileText(entryInfo.getFilename()));
+@@
+                 ((DataContent)DataContent.this).modelBank.trackNameLabel.setText(string2);
++                ((DataContent)DataContent.this).modelBank.combiTrackNameLabel.setText(DataContent.this.getAsiaFileText(string2));
+replace DataContent/SourceListener/updatePlayPosition(long, int, int) =860ba655
++        public void updatePlayPosition(long l, int n, int n2) {
++            DataContent.this.logDSIEvent("play position update", true);
++            try {
++                long l2 = l;
++                String string = null;
++                boolean bl = false;
++                if (n >= 0) {
++                    bl = l == DataContent.this.currentTrackID && !DataContent.this.playbackFolderChanged && n < DataContent.this.currentPlayTime;
++                    DataContent.this.currentPlayTime = n;
++                    string = AbstractMultiMediaContent.toTimeString(DataContent.this.currentPlayTime);
++                    DataContent.this.logger.dsiPeriodic.log(100000000, 131574, (Object)DataContent.this.CONTENT_NAME, (Object)string, l2);
++                } else {
++                    DataContent.this.logger.dsiPeriodic.log(10000, 131575, (Object)DataContent.this.CONTENT_NAME, (long)n);
++                    DataContent.this.logger.dsiPeriodic.log(100000000, 131576, (Object)DataContent.this.CONTENT_NAME, l2);
++                }
++                if (l2 == 0L) {
++                    DataContent.this.logger.dsiPeriodic.log(10000, 131727, (Object)DataContent.this.CONTENT_NAME, l2);
++                    return;
++                }
++                if (DataContent.this.initialListUpdate) {
++                    DataContent.this.logger.benchmark.log(100000, "[Startup] first play position of media");
++                }
++                if (l2 != DataContent.this.currentTrackID || DataContent.this.playbackFolderChanged) {
++                    this.jumpToCurrentTrackRetries = 0;
++                    DataContent.this.playbackFolderChanged = false;
++                    DataContent.this.logger.main.log(1000000, 131728, (Object)DataContent.this.CONTENT_NAME, l2);
++                    if (DataContent.this.currentTrackID != 0L) {
++                        DataContent.this.setTrackTime(null);
++                    }
++                    boolean bl4 = DataContent.this.mainList.focusedCurrentTrack();
++                    boolean bl5 = DataContent.this.combiList.focusedCurrentTrack();
++                    boolean bl6 = !DataContent.this.currentTrackComparator.isInitialised();
++                    DataContent.this.currentTrackID = l2;
++                    DataContent.this.currentTrackComparator.setID(DataContent.this.currentTrackID);
++                    DataListRow dataListRow2 = null;
++                    DataListRow dataListRow3 = null;
++                    if (!DataContent.this.browsingFolderChanged) {
++                        if (bl4 && bl5 || bl6 || DataContent.this.jumpToCurrentTrackOnChange) {
++                            if (!DataContent.this.combiList.isBrowsing() || !DataContent.this.isBrowsingPlaybackFolder()) {
++                                DataContent.this.jumpToCurrentTrack();
++                            } else {
++                                DataContent.this.joinListCursors(0);
++                            }
++                            DataContent.this.jumpToCurrentTrackOnChange = false;
++                            dataListRow2 = DataContent.this.mainList.setSelection(DataContent.this.currentTrackComparator);
++                            dataListRow3 = DataContent.this.combiList.setSelection(DataContent.this.currentTrackComparator);
++                        } else if (!DataContent.this.isBrowsingPlaybackFolder()) {
++                            DataContent.this.mainList.setSelection(null);
++                            DataContent.this.combiList.setSelection(null);
++                            if (!DataContent.this.isBrowsing()) {
++                                DataContent.this.jumpToCurrentTrack();
++                            }
++                        } else if (!DataContent.this.isBrowsing()) {
++                            DataContent.this.jumpToCurrentTrack();
++                            dataListRow2 = DataContent.this.mainList.setSelection(DataContent.this.currentTrackComparator);
++                            dataListRow3 = DataContent.this.combiList.setSelection(DataContent.this.currentTrackComparator);
++                        } else {
++                            if (bl4) {
++                                DataContent.this.mainList.joinListCursors();
++                            }
++                            if (bl5) {
++                                DataContent.this.combiList.joinListCursors();
++                            }
++                            dataListRow2 = DataContent.this.mainList.setSelection(DataContent.this.currentTrackComparator);
++                            dataListRow3 = DataContent.this.combiList.setSelection(DataContent.this.currentTrackComparator);
++                        }
++                    }
++                    if (dataListRow2 != null) {
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.dataFilenameLabel);
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.combiDataFilenameLabel);
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.dataTitleLabel);
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.trackNameLabel);
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.combiTrackNameLabel);
++                        ((DataContent)DataContent.this).modelBank.dataFilenameLabel.setText(dataListRow2.getFileName());
++                        ((DataContent)DataContent.this).modelBank.dataTitleLabel.setText(dataListRow2.getTitle());
++                        ((DataContent)DataContent.this).modelBank.trackNameLabel.setText(dataListRow2.getTitle());
++                        if (dataListRow3 != null) {
++                            ((DataContent)DataContent.this).modelBank.combiTrackNameLabel.setText(DataContent.this.getAsiaFileText(dataListRow3.getTitle()));
++                            ((DataContent)DataContent.this).modelBank.combiDataFilenameLabel.setText(DataContent.this.getAsiaFileText(dataListRow3.getFileName()));
++                        } else {
++                            ((DataContent)DataContent.this).modelBank.combiTrackNameLabel.setText(DataContent.this.getAsiaFileText(dataListRow2.getTitle()));
++                            ((DataContent)DataContent.this).modelBank.combiDataFilenameLabel.setText(DataContent.this.getAsiaFileText(dataListRow2.getFileName()));
++                        }
++                    } else if (dataListRow3 != null) {
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.combiTrackNameLabel);
++                        DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.combiDataFilenameLabel);
++                        ((DataContent)DataContent.this).modelBank.combiDataFilenameLabel.setText(dataListRow3.getFileName());
++                        ((DataContent)DataContent.this).modelBank.combiTrackNameLabel.setText(dataListRow3.getTitle());
++                    }
++                    if (DataContent.this.isBrowsingPlaybackFolder()) {
++                        DataListRow dataListRow = DataContent.this.mainList.getRow(DataContent.this.currentTrackComparator);
++                        if (dataListRow != null) {
++                            DataContent.this.listModelGroup.add(((DataContent)DataContent.this).modelBank.dataTrackInfoTooltip);
++                            String string2 = dataListRow.getTitle();
++                            if (string2 == null || string2.length() == 0) {
++                                string2 = dataListRow.getFileName();
++                            }
++                            DataContent.this.mainList.updateTooltipData(string2, null, null, null);
++                        }
++                    }
++                    DataContent.this.continueScan();
++                    DataContent.this.requestDetailInfo();
++                    if (DataContent.this.mainList.focusedCurrentTrack()) {
++                        DataContent.this.mainList.cancelBrowsingTimeout();
++                    }
++                    if (DataContent.this.combiList.focusedCurrentTrack()) {
++                        DataContent.this.combiList.cancelBrowsingTimeout();
++                    }
++                    boolean bl3 = DataContent.this.isPlayingPlaylist();
++                    boolean bl2 = this.checkIfPlayingPlaylist();
++                    if (bl3 != bl2) {
++                        DataContent.this.repeatModeChanged();
++                    }
++                } else if (bl) {
++                    DataContent.this.logger.main.log(1000000, 131729, (Object)DataContent.this.CONTENT_NAME, l2);
++                    DataContent.this.combiList.setSelection(DataContent.this.currentTrackComparator);
++                    if (DataContent.this.jumpToCurrentTrackOnChange) {
++                        if (!DataContent.this.combiList.isBrowsing() || !DataContent.this.isBrowsingPlaybackFolder()) {
++                            DataContent.this.jumpToCurrentTrack();
++                        } else {
++                            DataContent.this.joinListCursors(0);
++                        }
++                        DataContent.this.jumpToCurrentTrackOnChange = false;
++                    }
++                } else if (!(DataContent.this.isBrowsing() || DataContent.this.mainList.focusedCurrentTrack() && DataContent.this.combiList.focusedCurrentTrack())) {
++                    if (this.jumpToCurrentTrackRetries < 5) {
++                        ++this.jumpToCurrentTrackRetries;
++                        DataContent.this.jumpToCurrentTrack();
++                    }
++                } else {
++                    this.jumpToCurrentTrackRetries = 0;
++                }
++                if (string != null) {
++                    DataContent.this.setTrackTime(string);
++                }
++                DataContent.this.listModelGroup.flush();
++                DataContent.this.listModelGroup.remove(((DataContent)DataContent.this).modelBank.dataTrackInfoTooltip);
++                DataContent.this.listModelGroup.remove(((DataContent)DataContent.this).modelBank.dataFilenameLabel);
++                DataContent.this.listModelGroup.remove(((DataContent)DataContent.this).modelBank.combiDataFilenameLabel);
++                DataContent.this.listModelGroup.remove(((DataContent)DataContent.this).modelBank.dataTitleLabel);
++                DataContent.this.listModelGroup.remove(((DataContent)DataContent.this).modelBank.trackNameLabel);
++                DataContent.this.listModelGroup.remove(((DataContent)DataContent.this).modelBank.combiTrackNameLabel);
++            }
++            catch (NullPointerException nullPointerException) {
++                DataContent.this.logger.dsiPeriodic.log(10000, 131730, (Object)DataContent.this.CONTENT_NAME, (Throwable)nullPointerException);
++            }
++        }

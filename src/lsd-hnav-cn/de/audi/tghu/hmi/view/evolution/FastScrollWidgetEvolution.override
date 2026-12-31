@@ -1,0 +1,11 @@
+edit FastScrollWidgetEvolution/disconnecting()
+-        this.freeComposites();
+edit FastScrollWidgetEvolution/renderBarSlider(RedrawContext)
+-        int n2 = this.calculateSliderYPosition(n);
+-        this.composites[2].setPosition(3, n2);
++        final int calculateSliderYPosition = this.calculateSliderYPosition(n);
++        if (calculateSliderYPosition + n > 200) {
++            AbstractWidget.logChannel.log(10000, "FastScrollWidgetEvolution#renderBarSlider sliderYPosition(sliderYPosition + sliderHeight): %1 out of range: %2", calculateSliderYPosition + n, 200L);
+     }
++        super.composites[2].setPosition(3, calculateSliderYPosition);
++    }

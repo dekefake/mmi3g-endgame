@@ -40,19 +40,19 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBAddressData.addressType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.street));
+        buffer.append(encodeBase64(aDBAddressData.street));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.locality));
+        buffer.append(encodeBase64(aDBAddressData.locality));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.country));
+        buffer.append(encodeBase64(aDBAddressData.country));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.postOfficeBox));
+        buffer.append(encodeBase64(aDBAddressData.postOfficeBox));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.region));
+        buffer.append(encodeBase64(aDBAddressData.region));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.postalCode));
+        buffer.append(encodeBase64(aDBAddressData.postalCode));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBAddressData.unstructured));
+        buffer.append(encodeBase64(aDBAddressData.unstructured));
         buffer.append("}");
     }
 
@@ -85,7 +85,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBDataSet.entryType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBDataSet.generalDescription));
+        buffer.append(encodeBase64(aDBDataSet.generalDescription));
         buffer.append(":");
         buffer.append(Integer.toString(aDBDataSet.voiceTagID));
         buffer.append(":");
@@ -124,7 +124,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBEntry.entryType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBEntry.generalDescription));
+        buffer.append(encodeBase64(aDBEntry.generalDescription));
         buffer.append(":");
         buffer.append(Integer.toString(aDBEntry.voiceTagID));
         buffer.append(":");
@@ -169,9 +169,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBMessagingData.messageType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBMessagingData.email));
+        buffer.append(encodeBase64(aDBMessagingData.email));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBMessagingData.url));
+        buffer.append(encodeBase64(aDBMessagingData.url));
         buffer.append("}");
     }
 
@@ -202,17 +202,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBNavigationData.naviType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aDBNavigationData.topDestination));
+        buffer.append(encodeBoolean(aDBNavigationData.topDestination));
         buffer.append(":");
         Transport_navigation.packLocation(buffer, aDBNavigationData.naviLocation);
         buffer.append(":");
         buffer.append(Long.toString(aDBNavigationData.version));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBNavigationData.geoPosition));
+        buffer.append(encodeBase64(aDBNavigationData.geoPosition));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBNavigationData.street));
+        buffer.append(encodeBase64(aDBNavigationData.street));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBNavigationData.locality));
+        buffer.append(encodeBase64(aDBNavigationData.locality));
         buffer.append("}");
     }
 
@@ -239,17 +239,17 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.addressbook.ADBPersonalData.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPersonalData.lastName));
+        buffer.append(encodeBase64(aDBPersonalData.lastName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPersonalData.lastNameSnd));
+        buffer.append(encodeBase64(aDBPersonalData.lastNameSnd));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPersonalData.firstName));
+        buffer.append(encodeBase64(aDBPersonalData.firstName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPersonalData.firstNameSnd));
+        buffer.append(encodeBase64(aDBPersonalData.firstNameSnd));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPersonalData.organizationName));
+        buffer.append(encodeBase64(aDBPersonalData.organizationName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPersonalData.position));
+        buffer.append(encodeBase64(aDBPersonalData.position));
         buffer.append("}");
     }
 
@@ -278,7 +278,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBPhoneData.phoneID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBPhoneData.number));
+        buffer.append(encodeBase64(aDBPhoneData.number));
         buffer.append(":");
         buffer.append(Long.toString(aDBPhoneData.type));
         buffer.append("}");
@@ -311,11 +311,11 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(aDBResolvedNumber.entryType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBResolvedNumber.generalDescription));
+        buffer.append(encodeBase64(aDBResolvedNumber.generalDescription));
         buffer.append(":");
         buffer.append(Integer.toString(aDBResolvedNumber.voiceTagID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(aDBResolvedNumber.number));
+        buffer.append(encodeBase64(aDBResolvedNumber.number));
         buffer.append(":");
         buffer.append(Long.toString(aDBResolvedNumber.type));
         buffer.append("}");

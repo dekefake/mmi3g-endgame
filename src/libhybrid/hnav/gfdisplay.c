@@ -1,7 +1,7 @@
 #include <string.h>
 #include "egl.h"
 
-extern int hgfTargetBind(HGFDisplay *d, HGFTarget *t);
+extern int hgfTargetBind(HGFDisplay *d, HGFTarget *t OUT_OF_MEMORY_PARAM);
 
 static EGLint hgfConfigAttribs[] = {
     0x302e, 0, 0x3024, 1, 0x3023, 1, 0x3022, 1, 0x3021, 1, 0x3026, 1, 0x3025, 0, 0x3038,
@@ -95,9 +95,14 @@ void hgfContextDestroy(HGFDisplay *d, HGFContext *c)
     hgFree(d->p->ctx, c);
 }
 
+#ifdef REPORT_OUT_OF_MEMORY
+HGFTarget *hgfTargetCreate(HGFDisplay *d0, void *src, int *outOfMemory)
+{
+#else
 HGFTarget *hgfTargetCreate(HGFDisplay *d0, void *src0)
 {
     void *src = src0;
+#endif
     HGFDisplay *d = d0;
     HGFTarget *t = hgAlloc(d->p->ctx, sizeof(HGFTarget), 0, 0, 0);
     int flags, i, r;
@@ -123,7 +128,7 @@ HGFTarget *hgfTargetCreate(HGFDisplay *d0, void *src0)
         t->slots[i].age = 0;
         t->slots[i].id = -1;
     }
-    r = hgfTargetBind(d, t);
+    r = hgfTargetBind(d, t OUT_OF_MEMORY_ARG);
     if (r == 0)
         return t;
     d->p->error = r;

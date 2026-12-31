@@ -1,0 +1,43 @@
+add after EPG/epgDetailsSubtitleLabel
++    private final LabelModelApp epgDetailsProgramNameLabel;
+edit EPG/EPG(TVContent)
+         this.epgDetailsSubtitleLabel = this.tv.modelBank.tvEpgDetailsSubtitleLabel;
++        this.epgDetailsProgramNameLabel = this.tv.modelBank.tvEpgDetailsShortInfoLabel;
+@@
+         this.epgDetailsModelGroup.add(this.epgDetailsSubtitleLabel);
++        this.epgDetailsModelGroup.add(this.epgDetailsProgramNameLabel);
+edit EPG/clearDetailData()
+         this.epgDetailsLabel.setText("");
++        this.epgDetailsProgramNameLabel.setText("");
+replace EPG/updateEPGDetailScreen(EPGFullInfo) =34e03f2f
++    private void updateEPGDetailScreen(EPGFullInfo ePGFullInfo) {
++        EPGFullProgramInfo ePGFullProgramInfo = this.activeNowOrNextInfo == EPG_NOW_INFO ? ePGFullInfo.NowProgramInfo : ePGFullInfo.NextProgramInfo;
++        String string = "";
++        try {
++            string = ((TextListCell)this.epgList.getCell(this.selectedRow, 0)).getText();
++        }
++        catch (Exception exception) {
++            string = "";
++        }
++        String string2 = ePGFullProgramInfo.shortInfo.programInfo != null ? ePGFullProgramInfo.shortInfo.programInfo : "";
++        StringBuffer stringBuffer = new StringBuffer(13);
++        String string3 = TVUtil.toString(ePGFullProgramInfo.shortInfo.startTime, null);
++        String string4 = TVUtil.toString(ePGFullProgramInfo.shortInfo.endTime, null);
++        if (string3 != null && string4 != null) {
++            stringBuffer.append(string3);
++            stringBuffer.append(" - ");
++            stringBuffer.append(string4);
++        }
++        int n = TVUtil.toHMIContentGroup(ePGFullProgramInfo.contentGroup);
++        StringBuffer stringBuffer2 = new StringBuffer(1100);
++        stringBuffer2.append(ePGFullProgramInfo.epgPage1 != null ? ePGFullProgramInfo.epgPage1 : "");
++        stringBuffer2.append(ePGFullProgramInfo.epgPage2 != null ? ePGFullProgramInfo.epgPage2 : "");
++        stringBuffer2.append(ePGFullProgramInfo.epgPage3 != null ? ePGFullProgramInfo.epgPage3 : "");
++        stringBuffer2.append(ePGFullProgramInfo.epgPage4 != null ? ePGFullProgramInfo.epgPage4 : "");
++        this.tv.modelBank.mediaTvEPGListInfoList.setCell(0, 0, new TextListCell(stringBuffer.toString()));
++        this.tv.modelBank.mediaTvEPGListInfoList.setCell(0, 1, new IntegerListCell(n));
++        this.epgDetailsSubtitleLabel.setText(string);
++        this.epgDetailsLabel.setText(stringBuffer2.toString());
++        this.epgDetailsProgramNameLabel.setText(string2);
++        this.epgDetailsModelGroup.flush();
++    }

@@ -25,11 +25,11 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(profileInfo.num));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(profileInfo.name));
+        buffer.append(encodeBase64(profileInfo.name));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(profileInfo.pin));
+        buffer.append(encodeBase64(profileInfo.pin));
         buffer.append(":");
-        TransportUtils.packLongArray(buffer, profileInfo.accessRightsToProfile);
+        packLongArray(buffer, profileInfo.accessRightsToProfile);
         buffer.append("}");
     }
 

@@ -1,0 +1,15 @@
+add after ClockCellWidget/condensedMapping
++    private static boolean SYSTEM_ASIA;
+edit ClockCellWidget/getContentWidth()
+-        final int sysConst = SysConst.getSysConst(52);
+-        if (this.condensedMapping && sysConst != 8 && sysConst != 7 && sysConst != 9) {
++        if (this.condensedMapping && !ClockCellWidget.SYSTEM_ASIA) {
+edit ClockCellWidget/getFormattedTime(DateMetric)
+-        int n3 = SysConst.getSysConst(52);
+-        if (this.condensedMapping && n3 != 8 && n3 != 7 && n3 != 9) {
++        if (this.condensedMapping && !SYSTEM_ASIA) {
+add after ClockCellWidget/setCondensedMappingActive(boolean)
++    static {
++        int n = SysConst.getSysConst(52);
++        SYSTEM_ASIA = n == 8 || n == 9;
++    }

@@ -51,17 +51,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(amplifierInfo.Amplifier));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(amplifierInfo.MU_Headphone1));
+        buffer.append(encodeBoolean(amplifierInfo.MU_Headphone1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(amplifierInfo.MU_Headphone2));
+        buffer.append(encodeBoolean(amplifierInfo.MU_Headphone2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(amplifierInfo.RU_Headphone1));
+        buffer.append(encodeBoolean(amplifierInfo.RU_Headphone1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(amplifierInfo.RU_Headphone2));
+        buffer.append(encodeBoolean(amplifierInfo.RU_Headphone2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(amplifierInfo.RSE_Headphone1));
+        buffer.append(encodeBoolean(amplifierInfo.RSE_Headphone1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(amplifierInfo.RSE_Headphone2));
+        buffer.append(encodeBoolean(amplifierInfo.RSE_Headphone2));
         buffer.append("}");
     }
 
@@ -322,29 +322,29 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.sound.SoundSetListInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.Normal));
+        buffer.append(encodeBoolean(soundSetListInfo.Normal));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.Front));
+        buffer.append(encodeBoolean(soundSetListInfo.Front));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.Rear));
+        buffer.append(encodeBoolean(soundSetListInfo.Rear));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.SurroundFront));
+        buffer.append(encodeBoolean(soundSetListInfo.SurroundFront));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.SurroundRear));
+        buffer.append(encodeBoolean(soundSetListInfo.SurroundRear));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.All));
+        buffer.append(encodeBoolean(soundSetListInfo.All));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.Symmetric));
+        buffer.append(encodeBoolean(soundSetListInfo.Symmetric));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.Driver));
+        buffer.append(encodeBoolean(soundSetListInfo.Driver));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.ShowRoomMode));
+        buffer.append(encodeBoolean(soundSetListInfo.ShowRoomMode));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.SurroundNormal));
+        buffer.append(encodeBoolean(soundSetListInfo.SurroundNormal));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.SurroundDriver));
+        buffer.append(encodeBoolean(soundSetListInfo.SurroundDriver));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(soundSetListInfo.SurroundAll));
+        buffer.append(encodeBoolean(soundSetListInfo.SurroundAll));
         buffer.append("}");
     }
 

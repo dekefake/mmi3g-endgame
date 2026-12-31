@@ -25,9 +25,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(medium.mediumType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(medium.name));
+        buffer.append(encodeBase64(medium.name));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(medium.updateMedium));
+        buffer.append(encodeBoolean(medium.updateMedium));
         buffer.append(":");
         buffer.append(Integer.toString(medium.mediumState));
         buffer.append("}");

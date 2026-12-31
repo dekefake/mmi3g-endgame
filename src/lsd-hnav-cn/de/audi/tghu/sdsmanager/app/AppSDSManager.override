@@ -1,0 +1,67 @@
+drop AppSDSManager/sysModels =d5681b12
+drop AppSDSManager/languageName =e89c12f2
+drop AppSDSManager/showTempPTTPopup() =115f1723
+drop AppSDSManager/setSDSLanguageModels() =4d41e23f
+drop AppSDSManager/static {} =98851c74
+edit AppSDSManager/AppSDSManager(HMIService, LanguageManager, LogChannel)
+-        this.lc.log(10000000, "AppSDSManager#AppSDSManager: language=%1!", this.language);
+edit AppSDSManager/endSession(boolean)
+-            final ChoiceModelApp sdsStatusChoice = AppSDSManager.sysModels.sdsStatusChoice;
++            final ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit AppSDSManager/keyPressed(int)
+-        if (this.showTempPTTPopup()) {
+-            this.lc.log(100000, "AppSDSManager#keyPressed: TEMP_PTT popup shown!");
+-            return;
+-        }
+@@
+-            this.lc.log(100000, "AppSDSManager#keyPressed: PTT conditions not OK!");
+edit AppSDSManager/checkPTTConditions()
+-        final SDSAdapter instance = SDSAdapter.getInstance();
++        SDSAdapter instance = SDSAdapter.getInstance();
++        if (instance.isSDSWaitingForLanguage()) {
++            this.setStatusBar(5, "SDS waiting for language");
++            return false;
++        }
+edit AppSDSManager/setStatusBar(int, String)
+-        final ChoiceModelApp sdsStatusChoice = AppSDSManager.sysModels.sdsStatusChoice;
++        final ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit AppSDSManager/triggerSDSPause(boolean)
+-        final ChoiceModelApp sdsStatusChoice = AppSDSManager.sysModels.sdsStatusChoice;
++        ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit AppSDSManager/fireTimer(Timer)
+-        final ChoiceModelApp sdsStatusChoice = AppSDSManager.sysModels.sdsStatusChoice;
++        ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit AppSDSManager/setLanguage(int)
+-        this.lc.log(10000000, "setLanguage: language=%1, languages=%2!", this.language, this.languages);
+-        this.languageName = I18NTarget.LANGUAGES[n].getName();
+-        this.setSDSLanguageModels();
+-        final SDSAdapter instance = SDSAdapter.getInstance();
++        this.lc.log(10000000, 1310805, (Object)this.language);
++        this.setSDSLanguageModel();
++        SDSAdapter instance = SDSAdapter.getInstance();
+edit AppSDSManager/getLanguage()
+-        this.setSDSLanguageModels();
++        this.setSDSLanguageModel();
+add after AppSDSManager/setLanguages(String[])
++    private void setSDSLanguageModel() {
++        this.lc.log(10000000, "setSDSLanguageModel: languages=%1, language=%2", (Object)this.languages, (Object)this.language);
++        ChoiceModelApp choiceModelApp = SysApp.getInstance().getModelBank().sdsDisabledForLanguageChoice;
++        if (!AppSDSManager.isSupported(this.language, this.languages)) {
++            this.lc.log(10000000, "setSDSLanguageModel: Language %1 not supported, disabling SDS menu items!", (Object)this.language);
++            choiceModelApp.setValue(1);
++            this.lc.log(10000000, "setSDSLanguageModel: sdsDisabledForLanguageChoice.value=%1!", (long)choiceModelApp.getValue());
++        } else {
++            this.lc.log(10000000, "setSDSLanguageModel: Language %1 supported, enabling SDS menu items!", (Object)this.language);
++            choiceModelApp.setValue(0);
++            this.lc.log(10000000, "setSDSLanguageModel: sdsDisabledForLanguageChoice.value=%1!", (long)choiceModelApp.getValue());
++        }
++    }
+edit AppSDSManager/setRecognitionActive()
+-        final ChoiceModelApp sdsStatusChoice = AppSDSManager.sysModels.sdsStatusChoice;
++        ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit AppSDSManager/setRecognitionInactive()
+-        final ChoiceModelApp sdsStatusChoice = AppSDSManager.sysModels.sdsStatusChoice;
++        ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit AppSDSManager/removeCurrentPopup()
+-    void removeCurrentPopup() {
++    private void removeCurrentPopup() {

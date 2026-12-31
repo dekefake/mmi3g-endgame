@@ -51,6 +51,6 @@ public abstract class AbstractTraceProxy
     }
     
     static {
-        YY_CONSTRUCTOR_SIGNATUR = new Class[] { ITraceRegistry.class, Integer.TYPE, Object.class, Dictionary.class };
+        YY_CONSTRUCTOR_SIGNATUR = new Class[] { ITraceRegistry.class, int.class, Object.class, Dictionary.class };
     }
 }

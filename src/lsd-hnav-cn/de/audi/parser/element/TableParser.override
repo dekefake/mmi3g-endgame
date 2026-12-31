@@ -1,0 +1,135 @@
+replace TableParser/parseElement(String[], TokenReaderIFC) =912fdf11
++    public ScreenElementModel parseElement(String[] array, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        TableModel tableModel = null;
++        if (array[0].toLowerCase().equals("table")) {
++            tableModel = new TableModel();
++            try {
++                while (tokenReaderIFC.ready()) {
++                    tokenReaderIFC.mark();
++                    String[] tokens = tokenReaderIFC.readTokens();
++                    if (tokens.length > 0) {
++                        if (tokens[0].toLowerCase().equals("content")) {
++                            if (tokens.length != 4) {
++                                throw new ParseException("wrong number of arguments for content");
++                            }
++                            try {
++                                tableModel.setKeyValue(this.getDataSource(tokens[1]), Integer.decode(tokens[2]).intValue(), Long.decode(tokens[3]).longValue());
++                            }
++                            catch (final NumberFormatException ex) {
++                                throw new ParseException("NAMESPACE or KEY param not a number");
++                            }
++                        } else if (tokens[0].toLowerCase().equals("label")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for LABEL");
++                            }
++                            tableModel.setLabel(tokens[1]);
++                        } else if (tokens[0].toLowerCase().equals("poll")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for POLL");
++                            }
++                            try {
++                                tableModel.setRefreshInterval(Integer.decode(tokens[1]).intValue());
++                            }
++                            catch (final NumberFormatException ex2) {
++                                throw new ParseException("POLL not a number");
++                            }
++                        } else if (tokens[0].toLowerCase().equals("maxrows")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for MAXROWS");
++                            }
++                            try {
++                                tableModel.setMaxRows(Integer.decode(tokens[1]).intValue());
++                            }
++                            catch (final NumberFormatException ex3) {
++                                throw new ParseException("MAXROWS not a number");
++                            }
++                        } else if (tokens[0].toLowerCase().equals("orientation")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for ORIENTATION");
++                            }
++                            if (tokens[1].toLowerCase().equals("horizontal")) {
++                                tableModel.setOrientation(0);
++                            } else if (!(!tokens[1].toLowerCase().equals("vertical"))) {
++                                tableModel.setOrientation(1);
++                            } else {
++                                throw new ParseException("wrong value for key ORIENTATION: " + tokens[1]);
++                            }
++                        } else if (!(!tokens[0].equals("columns"))) {
++                            TableColumnModel[] columnDefs = this.parseColumnDefs(tokens);
++                            if (columnDefs != null) {
++                                tableModel.setColumns(columnDefs);
++                            }
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
++                        }
++                    }
++                }
++            }
++            catch (final IOException ex4) {
++                throw new ParseException("Could not read the next TokenLine!");
++            }
++            if (!tableModel.areRequiredFieldsSet()) {
++                throw new ParseException("required TABLE elements missing");
++            }
++            if (!tableModel.maxrowsAreOK()) {
++                throw new ParseException("element TABLE contains illegal MAXROW");
++            }
++            tableModel.setTLVCoding(true);
++        } else {
++            throw new ParseException("Wrong parser used: TableParser!");
++        }
++        return tableModel;
++    }
+edit TableParser/parseColumnDefs(String[])
+-            throw new ParseException((String)"TABLE: not enough arguments for ORIENTATION");
++            throw new ParseException("not enough arguments for ORIENTATION");
+@@
+-                throw new ParseException((String)("TABLE: no open bracket/space in col def #" + n3), (int)n);
++                throw new ParseException("no open bracket/space in col def #" + n3 + " token is: " + stringArray[n]);
+@@
+-                    throw new ParseException((String)("TABLE: internal parse error in EXPECT TYPE in column definition #" + n3), (int)n);
++                    throw new ParseException("internal parse error in EXPECT TYPE in column definition #" + n3);
+@@
+-                throw new ParseException((String)("TABLE: wrong type in column definition #" + n3), (int)n);
++                throw new ParseException("wrong type in column definition #" + n3);
+@@
+-                    throw new ParseException((String)("TABLE: internal parse error in EXPECT WIDTH in column definition #" + n3), (int)n);
++                    throw new ParseException("internal parse error in EXPECT WIDTH in column definition #" + n3);
+@@
+-                    throw new ParseException((String)("TABLE: width not a number in column definition #" + n3), (int)n);
++                    throw new ParseException("width not a number in column definition #" + n3);
+@@
+-                    throw new ParseException((String)("TABLE: internal parse error in EXPECT FACTOR in column definition #" + n3), (int)n);
++                    throw new ParseException("internal parse error in EXPECT FACTOR in column definition #" + n3);
+@@
+-                        throw new ParseException((String)("TABLE: no number/factor in col def #" + n3), (int)n);
++                        throw new ParseException("no number/factor in col def #" + n3 + " token is: " + stringArray[n]);
+@@
+-                        throw new ParseException((String)("TABLE: factor/format not allowed with STRING col def #" + n3), (int)n);
++                        throw new ParseException("factor/format not allowed with STRING col def #" + n3 + " token is: " + stringArray[n]);
+@@
+                     continue;
+                 }
+-                throw new ParseException((String)("TABLE: no closed bracket/space in col def #" + n3), (int)n);
++                throw new ParseException("no closed bracket/space in col def #" + n3 + " token is: " + stringArray[n]);
+             }
+             if (n2 == 5) {
+@@
+-                    throw new ParseException((String)("TABLE: internal parse error in EXPECT FORMAT in column definition #" + n3), (int)n);
++                    throw new ParseException("internal parse error in EXPECT FORMAT in column definition #" + n3);
+@@
+-                    throw new ParseException((String)("TABLE: format string missing in column definition #" + n3), (int)n);
++                    throw new ParseException("format string missing in column definition #" + n3);
+                 }
+-                throw new ParseException((String)("TABLE: no closed bracket/space in col def #" + n3), (int)n);
++                throw new ParseException("no closed bracket/space in col def #" + n3 + " token is: " + stringArray[n]);
+             }
+@@
+                     continue;
+                 }
+-                throw new ParseException((String)("TABLE: no closed bracket/space in col def #" + n3), (int)n);
++                throw new ParseException("no closed bracket/space in col def #" + n3 + " token is: " + stringArray[n]);
+             }
+-            throw new ParseException((String)"TABLE: internal parse error: wrong internal state");
++            throw new ParseException("internal parse error: wrong internal state");

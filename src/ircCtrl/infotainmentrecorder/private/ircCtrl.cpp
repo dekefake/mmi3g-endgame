@@ -25,7 +25,10 @@ void usage(char const* progName)
         "\tData\n"
         "\tError\n"
         "\tStatus\n"
-        "\twrite_Misc source type message\n\n"
+#ifndef OLD_IRC
+        "\twrite_Misc source type message\n"
+#endif
+        "\n"
         "i.e.: %s /dev/irc Status\n",
         progName, progName, progName);
 }
@@ -272,6 +275,7 @@ int main(int argc, char** argv)
                 printf("Not yet supported. Sorry.\n");
                 ret = 0;
             }
+#ifndef OLD_IRC
             else if (stricmp("Write_Misc", argv[2]) == 0)
             {
                 if (argc > 5)
@@ -280,6 +284,7 @@ int main(int argc, char** argv)
                     ret = 0;
                 }
             }
+#endif
             if (cmd != 0)
             {
                 printf("Executing...\n");

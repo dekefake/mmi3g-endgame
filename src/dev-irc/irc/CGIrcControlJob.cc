@@ -272,7 +272,7 @@ void CGIrcControlJob::sendLogFile(int function, int instance, int block)
                     ircTrace("file opened ...\n");
                 m_header.command = REPLY;
                 m_header.function = LOG_FILE;
-#ifdef HNAV_US
+#ifdef NO_EXCEPTION_RU
                 int offset = block << 11;
                 unsigned short position = offset;
 #else
@@ -505,7 +505,9 @@ int CGIrcControlJob::execute(CGIrcClient *client)
                             ircTrace("Index: %d, enabled: %d\n", i, triggerEnabled[i]);
                     }
                 }
+#ifndef OLD_IRC
                 result = 1;
+#endif
                 break;
             }
             default:

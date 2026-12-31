@@ -1,0 +1,118 @@
+add after package de.audi.tghu.tuner.app
++import de.audi.atip.diag.sw.SwDiagnosisGateway;
++import de.audi.atip.power.PowerEventListener;
++import de.audi.atip.msg.MessageListener;
++import de.audi.atip.hmi.HMIApplication;
++import de.audi.atip.interapp.AMFMTunerService;
++import de.audi.atip.statemachine.ActionProxy;
+drop TunerActivator/processHMIAppRegistration() =2fa6b2b8
+drop TunerActivator/processAPRegistration() =c071c33c
+drop TunerActivator/processDiagRegistration() =788ca4f2
+drop TunerActivator/processAMFMServiceRegistration() =8e274477
+add after TunerActivator/sRegTunerApp
++    private static AppTuner tunerApp;
+edit TunerActivator/start(BundleContext)
+-        AppTuner.getInstance();
+-        this.processAPRegistration();
+edit TunerActivator/stop(BundleContext)
+-        AppTuner.getInstance().deinit();
++        tunerApp.deinit();
+@@
+         }
++        tunerApp = null;
+         diag = null;
+edit TunerActivator/initTracker()
+-                    TunerAudioMgmt tunerAudioMgmt = TunerAudioMgmt.getInstance();
+-                    tunerAudioMgmt.setDeviceService((DSIBase)((DSIBase)bc.getService((ServiceReference)serviceReference)));
+-                    tunerAudioMgmt.init();
++                            TunerAudioMgmt.getInstance().setDeviceService((DSIBase)((DSIBase)bc.getService((ServiceReference)serviceReference)));
++                            AbstractTuner.audio.init();
+@@
+-                    TunerAudioMgmt tunerAudioMgmt = TunerAudioMgmt.getInstance();
+-                    tunerAudioMgmt.deinit();
+-                    tunerAudioMgmt.setDeviceService(null);
++                            AbstractTuner.audio.deinit();
++                            AbstractTuner.audio.setDeviceService(null);
+replace TunerActivator/startAudio() =0fc8537d
++    public void startAudio() {
++        TunerActivator.tunerApp = AppTuner.getInstance();
++        AbstractTuner.logTunerMain.log(1000000, 65648);
++        this.initTracker();
++        if (TunerActivator.sRegAP == null) {
++            final Hashtable hashtable = new Hashtable();
++            hashtable.put("moduleID", new Integer(1));
++            TunerActivator.sRegAP = super.bundleContext.registerService(ActionProxy.class.getName(), TunerActionProxyImpl.getInstance(), hashtable);
++        }
++        if (TunerActivator.sRegHMIApplication == null) {
++            final Hashtable hashtable2 = new Hashtable();
++            hashtable2.put("ApplicationName", AppTuner.class.getName());
++            hashtable2.put("moduleID", new Integer(1));
++            hashtable2.put("moduleID", new Integer(1));
++            TunerActivator.sRegHMIApplication = super.bundleContext.registerService(new String[] { HMIApplication.class.getName(), PowerEventListener.class.getName(), MessageListener.class.getName() }, TunerActivator.tunerApp, hashtable2);
++        }
++        TunerActivator.tunerApp.init(1000);
++        super.startAudio();
++    }
+edit TunerActivator/startFull()
+-        AbstractTuner.logTunerMain.log((int)1000000, (int)65649);
+-        AppTuner.getInstance();
++        TunerActivator.tunerApp = AppTuner.getInstance();
++        AbstractTuner.logTunerMain.log(1000000, 65649);
+@@
+-        this.processHMIAppRegistration();
+-        AppTuner.getInstance().init((int)1002);
+-        this.processDiagRegistration();
++        if (TunerActivator.sRegAP == null) {
++            final Hashtable hashtable = new Hashtable();
++            hashtable.put("moduleID", new Integer(1));
++            TunerActivator.sRegAP = super.bundleContext.registerService(ActionProxy.class.getName(), TunerActionProxyImpl.getInstance(), hashtable);
++        }
++        if (TunerActivator.sRegHMIApplication == null) {
++            final Hashtable hashtable2 = new Hashtable();
++            hashtable2.put("ApplicationName", AppTuner.class.getName());
++            hashtable2.put("moduleID", new Integer(1));
++            hashtable2.put("moduleID", new Integer(1));
++            TunerActivator.sRegHMIApplication = super.bundleContext.registerService(new String[] { HMIApplication.class.getName(), PowerEventListener.class.getName(), MessageListener.class.getName() }, TunerActivator.tunerApp, hashtable2);
++        }
++        TunerActivator.tunerApp.init(1002);
++        TunerActivator.diag = new TunerDiag();
++        TunerActivator.diag.init();
++        TunerActivator.sRegSwDiagProxy = super.bundleContext.registerService(SwDiagnosisGateway.class.getName(), TunerActivator.diag, null);
+@@
+-            this.processAMFMServiceRegistration();
++            final Hashtable hashtable3 = new Hashtable();
++            hashtable3.put("ApplicationName", AppTuner.class.getName());
++            TunerActivator.sRegTunerApp = super.bundleContext.registerService(AMFMTunerService.class.getName(), AMFMTuner.getInstance(), hashtable3);
+replace TunerActivator/startLastmode() =7c611122
++    public void startLastmode() {
++        TunerActivator.tunerApp = AppTuner.getInstance();
++        AbstractTuner.logTunerMain.log(1000000, 65650);
++        this.initTracker();
++        if (TunerActivator.sRegAP == null) {
++            final Hashtable hashtable = new Hashtable();
++            hashtable.put("moduleID", new Integer(1));
++            TunerActivator.sRegAP = super.bundleContext.registerService(ActionProxy.class.getName(), TunerActionProxyImpl.getInstance(), hashtable);
++        }
++        if (TunerActivator.sRegHMIApplication == null) {
++            final Hashtable hashtable2 = new Hashtable();
++            hashtable2.put("ApplicationName", AppTuner.class.getName());
++            hashtable2.put("moduleID", new Integer(1));
++            hashtable2.put("moduleID", new Integer(1));
++            TunerActivator.sRegHMIApplication = super.bundleContext.registerService(new String[] { HMIApplication.class.getName(), PowerEventListener.class.getName(), MessageListener.class.getName() }, TunerActivator.tunerApp, hashtable2);
++        }
++        TunerActivator.tunerApp.init(1001);
++        super.startLastmode();
++    }
+edit TunerActivator/registerDSIListener(int)
+-                sRegAnn = bc.registerService((String)(org.dsi.ifc.base.DSIListener.class).getName(), (Object)AnnouncementHandler.getInstance(), (Dictionary)hashtable);
++                if (AbstractTuner.announce != null) {
++                    sRegAnn = bc.registerService((String)(org.dsi.ifc.base.DSIListener.class).getName(), (Object)AbstractTuner.announce, (Dictionary)hashtable);
++                }
+@@
+-                TunerAudioMgmt tunerAudioMgmt = TunerAudioMgmt.getInstance();
+-                sRegHMIAudioManagementListener = bc.registerService((String)(de.audi.atip.interapp.HMIAudioManagementListener.class).getName(), (Object)tunerAudioMgmt, (Dictionary)hashtable2);
+-                sRegAudioApp = bc.registerService((String)(org.dsi.ifc.base.DSIListener.class).getName(), (Object)tunerAudioMgmt, (Dictionary)hashtable);
++                if (AbstractTuner.audio != null) {
++                    sRegHMIAudioManagementListener = bc.registerService((String)(de.audi.atip.interapp.HMIAudioManagementListener.class).getName(), (Object)AbstractTuner.audio, (Dictionary)hashtable2);
++                    sRegAudioApp = bc.registerService((String)(org.dsi.ifc.base.DSIListener.class).getName(), (Object)AbstractTuner.audio, (Dictionary)hashtable);
++                }

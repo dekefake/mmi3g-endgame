@@ -1,0 +1,24 @@
+add after TVStorage/ADDRESS_MEMORY_LIST_NORMAREAS
++    private static final int[] ADDRESS_TV_DEBUG_MODE;
+add after TVStorage/TVStorage(StorageManager, TVLogger)
++    public int getTVDebugMode() {
++        try {
++            int n = this.storage.getInt(ADDRESS_TV_DEBUG_MODE);
++            this.lc.log(10000000, "TVStorage.getTVDebugMode() = %1", (long)n);
++            return n;
++        }
++        catch (Exception exception) {
++            this.lc.log(10000, "TVStorage.getTVDebugMode() failed!", (Throwable)exception);
++            return 0;
++        }
++    }
+edit TVStorage/static {}
+-        ADDRESS_MEMORY_LIST_NAMES = StorageUtils.append(TVStorage.PATH_TV, 200);
+-        ADDRESS_MEMORY_LIST_IDS = StorageUtils.append(TVStorage.PATH_TV, 201);
+-        ADDRESS_MEMORY_LIST_TVTYPES = StorageUtils.append(TVStorage.PATH_TV, 202);
+-        ADDRESS_MEMORY_LIST_NORMAREAS = StorageUtils.append(TVStorage.PATH_TV, 203);
++        ADDRESS_MEMORY_LIST_NAMES = StorageUtils.append(TVStorage.PATH_TV, 100);
++        ADDRESS_MEMORY_LIST_IDS = StorageUtils.append(TVStorage.PATH_TV, 101);
++        ADDRESS_MEMORY_LIST_TVTYPES = StorageUtils.append(TVStorage.PATH_TV, 102);
++        ADDRESS_MEMORY_LIST_NORMAREAS = StorageUtils.append(TVStorage.PATH_TV, 103);
++        ADDRESS_TV_DEBUG_MODE = new int[] { 4, 0, 0, 0, 0, 0, 2, 4096 };

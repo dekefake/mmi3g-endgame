@@ -1,0 +1,142 @@
+edit SettingsScreenBag4/dlCustErrRelease(SettingsScreenFactory)
+-        actionWidget.setLabelId0(117214);
++        actionWidget.setLabelId0(117213);
+edit SettingsScreenBag4/dlCustSelect(SettingsScreenFactory)
+-        actionWidget.setLabelId0(117215);
++        actionWidget.setLabelId0(117214);
+@@
+-        actionWidget2.setLabelId0(117216);
++        actionWidget2.setLabelId0(117213);
+edit SettingsScreenBag4/dlCustSelectMedium(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117217);
++        multilineLabelWidget.setTextId(117215);
+edit SettingsScreenBag4/settingsEncryptMain(SettingsScreenFactory)
+-        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 79, 115, 321);
++        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 129, 115, 271);
+@@
+-        multilineLabelWidget.setTextId(117218);
++        multilineLabelWidget.setTextId(117216);
+@@
+-        submenuWidget.setLabelId(117219);
++        submenuWidget.setLabelId(117217);
+@@
+-        MenuWidget menuWidget = new MenuWidget(59, 92, 594, 321);
+-        menuWidget.setVisibleRows(6);
++        MenuWidget menuWidget = new MenuWidget(59, 142, 594, 271);
+@@
+-        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(0, 100, 60, 600, 362);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117218);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(117018, SettingsScreenFactory.getPaintArray(2));
+-        labelWidget2.setEnabled(false);
++        fishcanWidgetEvolution.add(labelWidget2);
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(117018, SettingsScreenFactory.getPaintArray(2));
++        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution.add(labelWidget2);
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(117019, SettingsScreenFactory.getPaintArray(2));
+-        labelWidget3.setEnabled(false);
++        softKeyWidgetEvolution.add(labelWidget3);
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(117019, SettingsScreenFactory.getPaintArray(2));
++        labelWidget4.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+-        LabelWidget labelWidget4 = new LabelWidget(581, 4, 208, 50);
+-        labelWidget4.setAlignment(3, 5);
+-        labelWidget4.setHighlighted(true);
+-        labelWidget4.setTextId(117020);
+-        labelWidget4.setPaints(SettingsScreenFactory.getPaintArray(2));
+-        labelWidget4.setChainedAction(9, 1025);
++        softKeyWidgetEvolution2.add(labelWidget4);
++        LabelWidget labelWidget5 = new LabelWidget(581, 4, 208, 50);
++        labelWidget5.setAlignment(3, 5);
++        labelWidget5.setHighlighted(true);
++        labelWidget5.setTextId(117020);
++        labelWidget5.setPaints(SettingsScreenFactory.getPaintArray(2));
++        labelWidget5.setChainedAction(9, 1025);
+@@
+-        softKeyWidgetEvolution3.add(labelWidget4);
++        softKeyWidgetEvolution3.add(labelWidget5);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{labelWidget3, softKeyWidgetEvolution2}, {SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget}, {SettingsScreenFactory.refWidgets[1], SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget, temperatureCellWidget, temperatureCellWidget}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{labelWidget4, softKeyWidgetEvolution2}, {SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget}, {SettingsScreenFactory.refWidgets[1], SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget, temperatureCellWidget, temperatureCellWidget}});
+edit SettingsScreenBag4/settingsEncryptSpeller(SettingsScreenFactory)
+-        labelWidget2.setTextId(117220);
++        labelWidget2.setTextId(117219);
+@@
+-        labelWidget3.setTextId(117221);
++        labelWidget3.setTextId(117220);
+edit SettingsScreenBag4/settingsEncryptConfirm(SettingsScreenFactory)
+-        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 79, 115, 321);
++        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 129, 115, 271);
+@@
+-        multilineLabelWidget.setTextId(117222);
+-        multilineLabelWidget.setFixedNumberOfRows(6);
+-        MenuWidget menuWidget = new MenuWidget(59, 92, 594, 321);
+-        menuWidget.setVisibleRows(6);
++        multilineLabelWidget.setTextId(117221);
++        multilineLabelWidget.setFixedNumberOfRows(5);
++        MenuWidget menuWidget = new MenuWidget(59, 142, 594, 271);
+@@
+-        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(0, 100, 60, 600, 362);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117218);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(117018, SettingsScreenFactory.getPaintArray(2));
+-        labelWidget2.setEnabled(false);
++        fishcanWidgetEvolution.add(labelWidget2);
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(117018, SettingsScreenFactory.getPaintArray(2));
++        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution.add(labelWidget2);
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(117019, SettingsScreenFactory.getPaintArray(2));
+-        labelWidget3.setEnabled(false);
++        softKeyWidgetEvolution.add(labelWidget3);
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(117019, SettingsScreenFactory.getPaintArray(2));
++        labelWidget4.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+-        LabelWidget labelWidget4 = new LabelWidget(581, 4, 208, 50);
+-        labelWidget4.setAlignment(3, 5);
+-        labelWidget4.setHighlighted(true);
+-        labelWidget4.setTextId(117020);
+-        labelWidget4.setPaints(SettingsScreenFactory.getPaintArray(2));
+-        labelWidget4.setChainedAction(9, 1025);
++        softKeyWidgetEvolution2.add(labelWidget4);
++        LabelWidget labelWidget5 = new LabelWidget(581, 4, 208, 50);
++        labelWidget5.setAlignment(3, 5);
++        labelWidget5.setHighlighted(true);
++        labelWidget5.setTextId(117020);
++        labelWidget5.setPaints(SettingsScreenFactory.getPaintArray(2));
++        labelWidget5.setChainedAction(9, 1025);
+@@
+-        softKeyWidgetEvolution3.add(labelWidget4);
++        softKeyWidgetEvolution3.add(labelWidget5);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{labelWidget3, softKeyWidgetEvolution2}, {SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget}, {SettingsScreenFactory.refWidgets[1], SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget, temperatureCellWidget, temperatureCellWidget}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{labelWidget4, softKeyWidgetEvolution2}, {SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget}, {SettingsScreenFactory.refWidgets[1], SettingsScreenFactory.refWidgets[0]}, {temperatureCellWidget, temperatureCellWidget, temperatureCellWidget}});
+edit SettingsScreenBag4/dlCustIgnWarning(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117223);
++        multilineLabelWidget.setTextId(117222);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117224);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117223);
+edit SettingsScreenBag4/dlCustProgress(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117225);
++        multilineLabelWidget.setTextId(117224);
+@@
+-        multilineLabelWidget2.setTextId(117226);
++        multilineLabelWidget2.setTextId(117225);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117227);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117226);
+edit SettingsScreenBag4/dlCustProgressError(SettingsScreenFactory)
+-        actionWidget.setLabelId0(117228);
++        actionWidget.setLabelId0(117227);
+@@
+-        actionWidget2.setLabelId0(117214);
++        actionWidget2.setLabelId0(117228);
+edit SettingsScreenBag4/dlCustSummary(SettingsScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117227);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(117226);

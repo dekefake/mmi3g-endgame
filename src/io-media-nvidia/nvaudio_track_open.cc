@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: _ZN7nv_syncC1Ev=0x080634b0 _ZN7nv_syncD1Ev=0x08063508 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -209,8 +211,13 @@ int nv_track_open(struct nv_track *t, int x)
     int e = 0;
     int r;
     struct video_status vs;
+#ifdef OLD_NVAUDIO
+    long long st;
+    int i;
+#else
     int i;
     long long st;
+#endif
 
     TRACE(0, fmt_s, "nVAudio_play");
     memset(&ev, 0, 16);
@@ -238,7 +245,7 @@ int nv_track_open(struct nv_track *t, int x)
             return -1;
         }
         t->b.flags |= 0x100;
-        nv_lock(t->gr_mutex, msg_gr_mutex, src_file, 1977);
+        nv_lock(t->gr_mutex, msg_gr_mutex, src_file, LINE(1977));
         nv_track_next(t);
         if (pthread_create(&t->copy_thread, 0, nv_copier, t) != 0) {
             t->a.flags &= ~0x100;
@@ -272,7 +279,7 @@ int nv_track_open(struct nv_track *t, int x)
         TRACE(0, fmt_s, "4.0.1 MMstart returned");
         if (t->pos.speed == 0 || (r = nv_set_speed(t->mm, t->pos.speed)) == 0) {
             nvaudio_emit_status(t);
-            nv_lock(t->bt_mutex, msg_bt_mutex, src_file, 2013);
+            nv_lock(t->bt_mutex, msg_bt_mutex, src_file, LINE(2013));
             pthread_cond_signal(t->bt_cond);
             nv_unlock(t->bt_mutex, msg_bt_mutex);
         }
@@ -328,6 +335,21 @@ int nv_track_open(struct nv_track *t, int x)
         TRACE(0, fmt_s, "m_spNvmFileVideo->PlayStart()");
         hr = t->graph->video->play_start();
         if (nv_succeeded(hr)) {
+#ifdef OLD_NVAUDIO
+            if (t->a.x4 != 0) {
+                TRACE(0, "%.8s  (( %d )) video pre-play positioning to %llu\n", t->a.x4);
+                st = t->a.x4 * 90;
+                hr = t->graph->video->set_position(st);
+                if (nv_failed(hr)) {
+                    TRACE(0, fmt_s, "Set position FAILED!");
+                }
+            } else if (t->pos.speed < 0) {
+                r = 0;
+                i = 2000;
+                hr = t->graph->video->set_speed(0.0f);
+                TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
+                t->a.x4 = t->pos.len;
+#else
             if (t->a.x4 == 0 && t->pos.speed < 0) {
                 t->a.x4 = t->pos.len;
                 TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
@@ -336,6 +358,7 @@ int nv_track_open(struct nv_track *t, int x)
                 r = 0;
                 i = 2000;
                 hr = t->graph->video->set_speed(0.0f);
+#endif
                 do {
                     st = (t->pos.len - i) * 90;
                     if (r > 4)
@@ -372,6 +395,21 @@ int nv_track_open(struct nv_track *t, int x)
         TRACE(0, fmt_s, "m_spNvmFileAudio->PlayStart()");
         hr = t->graph->audio->play_start();
         if (nv_succeeded(hr) && t->mm == 0) {
+#ifdef OLD_NVAUDIO
+            if (t->a.x4 != 0) {
+                TRACE(0, "%.8s  (( %d )) audio post-play positioning to %llu\n", t->a.x4);
+                st = t->a.x4 * 90;
+                hr = t->graph->audio->set_position(st);
+                if (nv_failed(hr)) {
+                    TRACE(0, fmt_s, "Set position FAILED!");
+                }
+            } else if (t->pos.speed < 0) {
+                t->graph->audio->set_speed(0.0f);
+                TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
+                t->a.x4 = t->pos.len;
+                i = 0;
+                r = 2000;
+#else
             if (t->a.x4 == 0 && t->pos.speed < 0) {
                 t->a.x4 = t->pos.len;
                 TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
@@ -380,6 +418,7 @@ int nv_track_open(struct nv_track *t, int x)
                 t->graph->audio->set_speed(0.0f);
                 i = 0;
                 r = 2000;
+#endif
                 do {
                     st = (t->pos.len - r) * 90;
                     if (i > 4)
@@ -414,6 +453,21 @@ int nv_track_open(struct nv_track *t, int x)
         TRACE(0, fmt_s, "m_spCdda->PlayStart()");
         hr = t->graph->cdda->play_start();
         if (nv_succeeded(hr)) {
+#ifdef OLD_NVAUDIO
+            if (t->a.x4 != 0) {
+                TRACE(0, "%.8s  (( %d )) CDDA post-play positioning to explicit PTM %lld\n", t->a.x4);
+                st = t->a.x4 * 90;
+                hr = t->graph->cdda->set_position(st);
+                if (nv_failed(hr)) {
+                    TRACE(0, fmt_s, "Set position FAILED!");
+                }
+            } else if (t->pos.speed < 0) {
+                t->graph->cdda->set_speed(0.0f);
+                TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
+                t->a.x4 = t->pos.len;
+                i = 0;
+                r = 2000;
+#else
             if (t->a.x4 == 0 && t->pos.speed < 0) {
                 t->a.x4 = t->pos.len;
                 TRACE(0, fmt_s, "SPEED NEGATIVE::       JUMP TO END AND PLAY BACKWARDS!!!");
@@ -422,6 +476,7 @@ int nv_track_open(struct nv_track *t, int x)
                 t->graph->cdda->set_speed(0.0f);
                 i = 0;
                 r = 2000;
+#endif
                 do {
                     st = (t->pos.len - r) * 90;
                     if (i > 4)

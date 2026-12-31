@@ -1,0 +1,3 @@
+drop IconRendererSimulation/resourceIdForRoadClassIcon(int, int) =e3f1dcc9
+drop IconRendererSimulation/resourceIdForTargetIcon(int) =8e3a228e
+drop IconRendererSimulation/resourceIdForTrafficRegulationIcon(int, int) =e46fd2b2

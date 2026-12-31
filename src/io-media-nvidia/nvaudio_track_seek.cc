@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: __fpscr_values=0x0837a6b4 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -248,7 +250,7 @@ int nv_track_seek(struct nv_track *t, unsigned long long id, unsigned long long 
         nv_dev_event(t, 22, "ID mismatch %llu VS prvided %llu", t->id, id);
         return -1;
     }
-    nv_lock(t->file_mutex, msg_file_mutex, src_file, 3042);
+    nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(3042));
     if ((t->b_flags & 0x80000) == 0) {
         nv_dev_event(t, 0x50005, "Can not seek, no input");
         nv_unlock(t->file_mutex, msg_file_mutex);
@@ -259,7 +261,7 @@ int nv_track_seek(struct nv_track *t, unsigned long long id, unsigned long long 
         st = to * 90;
         t->pos.len = to;
         nv_unlock(t->file_mutex, msg_file_mutex);
-        nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 3053);
+        nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(3053));
         if (t->graph->video) {
             TRACE(0, "%.8s  (( %d )) m_spNvmFileVideo->SetPosition(signed_time); %lld -> %lld\n", to, st);
             r = t->graph->video->set_position_video(st);
@@ -275,7 +277,7 @@ int nv_track_seek(struct nv_track *t, unsigned long long id, unsigned long long 
             nv_dev_event(t, 0x50005, "Can not seek to %llu in track of duration %llu", to, t->pos.pos);
             ret = -1;
         }
-        nv_lock(t->file_mutex, msg_file_mutex, src_file, 3071);
+        nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(3071));
         t->a.flags &= ~16;
         nv_unlock(t->file_mutex, msg_file_mutex);
         nv_unlock(t->ptm_mutex, msg_ptm_mutex);
@@ -363,7 +365,7 @@ void nv_track_get_volume(struct nv_track *t, int x, unsigned char *vol)
     nv_engine *e;
 
     TRACE(0, fmt_s, "nVAudio_get_volume");
-    nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 3168);
+    nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, LINE(3168));
     e = nv_engine_get();
     r = e->get_volume(&v);
     *vol = v * 100.0f;
@@ -475,7 +477,7 @@ int nv_track_load_info(struct nv_track *t, const char *path, struct trk_meta *m,
     TRACE(0, fmt_s, "<load_trkinfo>");
     memset(buf, 0, 32);
     memset(f, 0, 1560);
-    nv_lock(t->file_mutex, msg_file_mutex, src_file, 3301);
+    nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(3301));
     memset(m, 0, 88);
     TRACE(0, fmt_s, "metadata cleared");
     if (nv_get_file_metadata(m, f, cc, path) != -1) {
@@ -511,7 +513,7 @@ struct trk_out *nv_track_get_info(struct nv_track *t, const char *path, struct t
     int flag;
 
     TRACE(0, fmt_s, "<get_trkinfo>");
-    nv_lock(t->file_mutex, msg_file_mutex, src_file, 3342);
+    nv_lock(t->file_mutex, msg_file_mutex, src_file, LINE(3342));
     if (path) {
         flag = 0;
         frames = (struct trk_frame *)((char *)t + 0x868);

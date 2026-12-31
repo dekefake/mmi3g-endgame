@@ -23,11 +23,11 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.swdlselection.ConfigInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(configInfo.componentName));
+        buffer.append(encodeBase64(configInfo.componentName));
         buffer.append(":");
-        TransportUtils.packStringArray(buffer, configInfo.packets);
+        packStringArray(buffer, configInfo.packets);
         buffer.append(":");
-        TransportUtils.packStringArray(buffer, configInfo.configs);
+        packStringArray(buffer, configInfo.configs);
         buffer.append("}");
     }
 
@@ -54,7 +54,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.swdlselection.LameClient.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(lameClient.deviceId));
+        buffer.append(encodeBase64(lameClient.deviceId));
         buffer.append(":");
         buffer.append(Integer.toString(lameClient.mostId));
         buffer.append("}");

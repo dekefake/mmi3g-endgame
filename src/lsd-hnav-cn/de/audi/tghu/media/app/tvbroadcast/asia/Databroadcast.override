@@ -1,0 +1,27 @@
+add first Databroadcast
++    private static final int SETTINGS_DISABLED = 1;
++    private static final int SETTINGS_ENABLED = 0;
+add after Databroadcast/isKeyPressed
++    private int terminalMode = 0;
+edit Databroadcast/Databroadcast(TVAsia)
+         this.tv.mmb.tvDatabroadcastRange.setLimits(-100, 100, 1);
++        this.tv.mmb.tvDataBroadcastActiveChoice.setValue(0);
+replace Databroadcast/entered() =62c7eac3
++    public void entered() {
++        this.tv.logger.hmi.log(10000000, "Databroadcast.entered()");
++        if (this.terminalMode != 4) {
++            this.tv.dsi.setDatabroadcastMode(true);
++        }
++    }
+edit Databroadcast/left()
+     public void left() {
++        this.tv.logger.hmi.log(10000000, "Databroadcast.left()");
+add after Databroadcast/left()
++    public void updateTerminalMode(int n) {
++        this.tv.logger.main.log(10000000, "Databroadcast.updateTerminalMode(%1)", (long)n);
++        if (this.terminalMode == 4 && n == 1) {
++            this.tv.mmb.tvDatabroadcastRange.fireEvent(0);
++        }
++        this.tv.mmb.tvDataBroadcastActiveChoice.setValue(n == 4 ? 1 : 0);
++        this.terminalMode = n;
++    }

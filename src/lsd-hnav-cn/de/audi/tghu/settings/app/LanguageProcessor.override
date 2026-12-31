@@ -1,0 +1,14 @@
+edit LanguageProcessor/keyPressed(int)
+-                        case 2:
+-                        case 3:
+-                        case 12: {
++                        case 2: {
+@@
+-                        case 4:
+edit LanguageProcessor/destinationLanguageAlreadyAvailable(int)
+-            case 2:
+-            case 3:
+-            case 12: {
++            case 2: {
+@@
+-            case 4:

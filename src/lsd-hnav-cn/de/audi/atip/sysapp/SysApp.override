@@ -1,0 +1,42 @@
+replace SysApp/getCurrentTime() =2bdb1fbb
++    public long getCurrentTime() {
++        if (this.clockHandler != null) {
++            return this.clockHandler.getCurrentTime();
++        }
++        return System.currentTimeMillis();
++    }
+add after SysApp/getStateApp(String)
++    public void applicationStarted(String string) {
++        this.logSysAppMain.log(1000000, "SysApp: Application %1 is started!", (Object)string);
++        ChoiceModelApp choiceModelApp = this.getStateApp(string);
++        if (choiceModelApp != null && choiceModelApp.getValue() == 0) {
++            choiceModelApp.setValue(1);
++            choiceModelApp.setStatus(1);
++        }
++    }
++    public void applicationFailed(String string) {
++        this.logSysAppMain.log(1000000, "SysApp: start of Application %1 failed!", (Object)string);
++        ChoiceModelApp choiceModelApp = this.getStateApp(string);
++        if (choiceModelApp != null) {
++            choiceModelApp.setValue(256);
++            choiceModelApp.setStatus(1);
++        }
++    }
++    public void applicationNotPresent(String string) {
++        this.logSysAppMain.log(1000000, "SysApp: Application %1 not present!", (Object)string);
++        ChoiceModelApp choiceModelApp = this.getStateApp(string);
++        if (choiceModelApp != null) {
++            choiceModelApp.setValue(1024);
++            choiceModelApp.setStatus(1);
++        }
++    }
+replace SysApp/ClockHandler/adjust =f120a617
++        long adjust;
+edit SysApp/ClockHandler/ClockHandler(MetricsModelApp)
+-            this.date = new Date(ClockHandler.getCurrentTime());
++            this.adjust = 0L;
++            this.date = new Date(this.getCurrentTime());
+replace SysApp/ClockHandler/getCurrentTime() =5a121ab1
++        public long getCurrentTime() {
++            return System.currentTimeMillis() + this.adjust;
++        }

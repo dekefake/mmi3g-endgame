@@ -1,0 +1,15 @@
+add after import de.audi.tghu.development.renderer.ScreenRenderer
++import de.audi.tghu.development.EngineeringException;
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+edit SlideShowModel/performAction()
+-    public void performAction() {
++    public void performAction() throws EngineeringException {
+@@
+-        catch (Exception exception) {
+-            exception.printStackTrace();
++        catch (DSINonFatalException dSINonFatalException) {
++            dSINonFatalException.printStackTrace();
++        }
++        catch (DSIFatalException dSIFatalException) {
++            dSIFatalException.printStackTrace();

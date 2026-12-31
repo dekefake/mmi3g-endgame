@@ -1,0 +1,5 @@
+drop import org.dsi.ifc.cardriverassistance.MKECapabilities =ef71455c
+drop DSICarDriverAssistanceListener/updateATTR_HCA_STEERING_WHEEL_VIBRATION(boolean, int) =c6155994
+drop DSICarDriverAssistanceListener/updateATTR_HCA_STEERING_WHEEL_INTERVENTION(int, int) =6c011dc3
+drop DSICarDriverAssistanceListener/updateATTR_MKE_CAPABILITIES(MKECapabilities, int) =38f89b18
+drop DSICarDriverAssistanceListener/updateATTR_MKE_SYSTEM_ONOFF(boolean, int) =c26f68c6

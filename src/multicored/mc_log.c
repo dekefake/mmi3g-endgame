@@ -32,6 +32,9 @@ char *mc_feature_text(void)
         feature_str = malloc(0x80);
         len += snprintf(feature_str, 0x80, "FILE_LOGGING, ");
         len += snprintf(feature_str + len, 0x80 - len, "TESTCONTROL, ");
+#ifdef OLD_MULTICORED
+        len += snprintf(feature_str + len, 0x80 - len, "DYNAMIC_LOAD, ");
+#endif
         if (len > 1)
             feature_str[len - 2] = '\0';
     }
@@ -73,7 +76,8 @@ int mc_console_open(int quiet)
             mc_use_stderr = 1;
         }
         if (g_debug_level)
-            mc_print(0, "version %d.%d.%s, verbosity %d (supported %d), scope 0x%08x, console: %s (fd=%d), %s\n", 4, 1, "d",
+            mc_print(0, "version %d.%d.%s, verbosity %d (supported %d), scope 0x%08x, console: %s (fd=%d), %s\n", 4,
+                     MINOR_VERSION, "d",
                      g_debug_level, 4, mc_scope_bits, tty_path, console_fd, mc_feature_text());
     }
     return 0;

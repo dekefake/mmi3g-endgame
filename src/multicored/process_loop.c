@@ -15,6 +15,12 @@
 #include "mc_log.h"
 #include "starter.h"
 
+#ifdef OLD_MULTICORED
+#define NCLOCKS 7
+#else
+#define NCLOCKS 3
+#endif
+
 const char *exit_names[] = {
     "no code",
     "has exited",
@@ -30,12 +36,15 @@ static int stdio_checked;
 
 unsigned long long mc_boot_time;
 starter_ctl_t mc_starter_state;
-unsigned long long mc_cur_clocks[3] __attribute__((aligned(8)));
+unsigned long long mc_cur_clocks[NCLOCKS] __attribute__((aligned(8)));
 int mc_as_fd;
 unsigned long long g_sys_pages __attribute__((aligned(8)));
-unsigned long long g_prev_clocks[3];
+unsigned long long g_prev_clocks[NCLOCKS];
 unsigned long long free_kb;
-int mc_clock_ids[3];
+#ifdef OLD_MULTICORED
+int sys_num_cpu;
+#endif
+int mc_clock_ids[NCLOCKS];
 unsigned long long sys_total_mem __attribute__((aligned(8)));
 extern unsigned int mc_sloop_signal_time;
 extern char *__progname;
@@ -120,9 +129,40 @@ int sysinfo_print_cpu(void)
     }
     snprintf(text + len, sizeof(text) - len, "\n");
     mc_print(0, text);
+#ifdef OLD_MULTICORED
+    return sys->num_cpu;
+#else
     return 0;
+#endif
 }
 
+#ifdef OLD_MULTICORED
+void sysinfo_init(void)
+{
+    int i = 0;
+
+    mc_as_fd = open("/proc", O_RDONLY);
+    free_kb = 0;
+    sys_total_mem = sysinfo_total_mem();
+    sys_num_cpu = sysinfo_print_cpu();
+    if (sys_num_cpu > 0) {
+        if (sys_num_cpu > 4) {
+            MC_DEBUG(0, 0x10, "%d CPUs not supported\n", sys_num_cpu);
+            sys_num_cpu = 4;
+        }
+    } else {
+        sys_num_cpu = 1;
+        MC_DEBUG(0, 0x10, "assuming 1 CPU\n");
+    }
+    mc_boot_time = mc_time_ns();
+    for (; i <= sys_num_cpu; i++)
+        mc_clock_ids[i] = ClockId_r(1, i);
+    mc_clock_ids[i] = ClockId_r(getpid(), 0);
+    for (i = 0; i < sys_num_cpu + 2; i++)
+        ClockTime_r(mc_clock_ids[i], NULL, &g_prev_clocks[i]);
+    g_sys_pages = sys_total_mem / 0x19000;
+}
+#else
 void sysinfo_init(void)
 {
     mc_boot_time = mc_time_ns();
@@ -138,6 +178,7 @@ void sysinfo_init(void)
     sysinfo_print_cpu();
     g_sys_pages = sys_total_mem / 0x19000;
 }
+#endif
 
 int sysinfo_update_free(void)
 {

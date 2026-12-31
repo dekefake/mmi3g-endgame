@@ -1,0 +1,6 @@
+add after import java.util.Observer
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+edit ConsoleScreen/initialize()
+-    public void initialize() throws Exception {
++    public void initialize() throws DSINonFatalException, DSIFatalException {

@@ -2,6 +2,7 @@
 #define GIRCLOGS_H
 
 #include "CHBString.h"
+#include "hbListLine.h"
 
 class CHBMutex {
 public:
@@ -65,7 +66,9 @@ public:
     virtual CHBString fileName(int index) = 0;
     virtual int changed() = 0;
     virtual void clearChanged() = 0;
+#ifndef OLD_IRC
     virtual bool isEmpty() = 0;
+#endif
     virtual void summary() = 0;
     virtual ~CGIrcLogBase();
     void notify(const CGIrcLogEntry *e) __asm__("FUN_08061ed4");
@@ -120,7 +123,9 @@ public:
     int add(const T *e);
     int changed() const { return m_changed; }
     void clearChanged() { m_changed = 0; }
+#ifndef OLD_IRC
     bool isEmpty() const { return m_free == m_capacity; }
+#endif
 
     CHBString m_name;
     CHBString m_fileName;
@@ -156,7 +161,7 @@ CGIrcRingBuffer<T>::CGIrcRingBuffer(const CHBString &name, int size, const CHBSt
         ircTrace(msgBufferCreated, m_name.c_str(), m_capacity);
     m_entries = new T[m_capacity];
     if (!m_entries)
-        hbAssertFailed(185, ircSourceFile);
+        hbAssertFailed(HBLIST_LINE(185, 179), ircSourceFile);
 }
 
 template <class T> CGIrcRingBuffer<T>::~CGIrcRingBuffer()
@@ -166,7 +171,10 @@ template <class T> CGIrcRingBuffer<T>::~CGIrcRingBuffer()
 template <class T> void CGIrcRingBuffer<T>::reset()
 {
     m_mutex.lock();
-    if (m_free != m_capacity) {
+#ifndef OLD_IRC
+    if (m_free != m_capacity)
+#endif
+    {
         m_free = m_capacity;
         m_first = 0;
         m_changed = 1;
@@ -262,7 +270,7 @@ template <class T> int CGIrcRingBuffer<T>::add(const T *e)
 {
     int ok = 0;
     if (!e)
-        hbAssertFailed(305, ircSourceFile);
+        hbAssertFailed(HBLIST_LINE(305, 302), ircSourceFile);
     else {
         m_mutex.lock();
         if (m_allowOverflow || m_free > 0) {
@@ -294,7 +302,9 @@ public:
     CHBString fileName(int index);
     int changed();
     void clearChanged();
+#ifndef OLD_IRC
     bool isEmpty();
+#endif
     void summary();
     int add(const T &e);
 
@@ -400,10 +410,12 @@ template <class T> void CGIrcLog<T>::clearChanged()
     m_buffer.clearChanged();
 }
 
+#ifndef OLD_IRC
 template <class T> bool CGIrcLog<T>::isEmpty()
 {
     return m_buffer.isEmpty();
 }
+#endif
 
 template <class T> void CGIrcLog<T>::summary()
 {

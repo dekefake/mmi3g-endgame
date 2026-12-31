@@ -342,10 +342,14 @@ bool CGIrcFileIOStream::open(char const* fileName, OpenFlag flag, bool useRamBuf
     Int32 iflags = O_RDONLY;
     if (flag == OF_Write)
     {
+#ifdef OLD_IRC
+        mi32FH = ::creat(fileName, 0644);
+#else
         do
         {
             mi32FH = ::creat(fileName, 0644);
         } while (mi32FH == -1 && errno == EINTR);
+#endif
         if (mi32FH == -1 && (errno == ENOENT || errno == ENOTDIR))
         {
             if (gi32VerboseLevel > 3) printLog("path %s does not exist\n", fileName);
@@ -382,10 +386,14 @@ bool CGIrcFileIOStream::open(char const* fileName, OpenFlag flag, bool useRamBuf
                         cop[-1] = '/';
                     }
                 } while (cop);
+#ifdef OLD_IRC
+                mi32FH = ::creat(fileName, 0644);
+#else
                 do
                 {
                     mi32FH = ::creat(fileName, 0644);
                 } while (mi32FH == -1 && errno == EINTR);
+#endif
             }
         }
         mpbuffer = new CHBBuffer(writeCacheSize);
@@ -409,14 +417,19 @@ bool CGIrcFileIOStream::open(char const* fileName, OpenFlag flag, bool useRamBuf
             mpFileContents = new CFileContents(fileName);
             return mpFileContents && mpFileContents->mpFirst;
         }
+#ifdef OLD_IRC
+        mi32FH = ::open(fileName, iflags, 0644);
+#else
         do
         {
             mi32FH = ::open(fileName, iflags, 0644);
         } while (mi32FH == -1 && errno == EINTR);
+#endif
     }
     return mi32FH != -1;
 }
 
+#ifndef OLD_IRC
 int ircFileClose(int fd)
 {
     Int32 rc;
@@ -485,18 +498,33 @@ void ircFlushCache(int fd, CHBBuffer& cache, UInt32 buffersize)
     }
 }
 
+#endif
+
 void CGIrcFileIOStream::close()
 {
+#ifdef OLD_IRC
     if (mpbuffer)
     {
+        if (gi32VerboseLevel > 7) printLog("close: write %d bytes from cache to file %d\n", mbuffersize, mi32FH);
+        ::write(mi32FH, mpbuffer->getBuffer(), mbuffersize);
+    }
+#endif
+    if (mpbuffer)
+    {
+#ifndef OLD_IRC
         ircFlushCache(mi32FH, *mpbuffer, mbuffersize);
+#endif
         delete mpbuffer;
         mpbuffer = 0;
     }
     mbuffersize = 0;
     if (mi32FH != -1)
     {
+#ifdef OLD_IRC
+        ::close(mi32FH);
+#else
         ircFileClose(mi32FH);
+#endif
         mi32FH = -1;
     }
     if (mpFileContents)
@@ -539,8 +567,13 @@ Int32 CGIrcFileIOStream::readBuffer(UInt8* buffer, Int32 size)
 Int32 CGIrcFileIOStream::writeBuffer(UInt8 const* buffer, Int32 size)
 {
     Int32 actWritten;
+#ifdef OLD_IRC
+    register Int32 tmpErrno asm("r11");
+    register UInt32 count asm("r10") = 0;
+#else
     Int32 tmpErrno;
     UInt32 count = 0;
+#endif
     if (mpbuffer)
     {
         Int32 cached = mpbuffer->copyTo(buffer, size, mbuffersize);
@@ -557,12 +590,16 @@ Int32 CGIrcFileIOStream::writeBuffer(UInt8 const* buffer, Int32 size)
             ++count;
             tmpErrno = errno;
         }
+#ifdef OLD_IRC
+    } while (tmpErrno == EINTR && count < 10);
+#else
     } while (count < 10 && tmpErrno == EINTR);
     if (actWritten < size)
     {
         if (gi32VerboseLevel > 0)
             printError("CGIrcFileIOStream(): Error writing to file: %d of %d bytes written\n", actWritten, size);
     }
+#endif
     return actWritten;
 }
 }

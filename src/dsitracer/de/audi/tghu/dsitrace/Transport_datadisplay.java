@@ -58,7 +58,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Byte.toString(cVersion.productionSWCW));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(cVersion.projectDescription));
+        buffer.append(encodeBase64(cVersion.projectDescription));
         buffer.append(":");
         buffer.append(Integer.toString(cVersion.country));
         buffer.append(":");

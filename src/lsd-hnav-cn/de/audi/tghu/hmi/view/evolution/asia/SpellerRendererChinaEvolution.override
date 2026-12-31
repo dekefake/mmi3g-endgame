@@ -1,0 +1,228 @@
+add after import fi.hybrid.a2dg.Paint
++import de.audi.tghu.hmi.view.asia.SpellerControllerChina;
++import java.io.IOException;
+add first SpellerRendererChinaEvolution
++    private static final String EDIT_MODE_BITMAP_PATH = "/lsd/SpellerCharacterSets/spellerbackground.png";
+add after SpellerRendererChinaEvolution/COMPOSITE_TEXTFIELD
++    private static final int COMPOSITE_TEXTFIELD_CONTENT = 8;
+replace SpellerRendererChinaEvolution/COMPOSITE_MATCH_COUNT =dcf3dbc3
++    private static final int COMPOSITE_MATCH_COUNT = 9;
+replace SpellerRendererChinaEvolution/COMPOSITE_LIST_FRAME =72a70abe
++    private static final int COMPOSITE_LIST_FRAME = 10;
+replace SpellerRendererChinaEvolution/COMPOSITE_SUBTITLE_LINE =ee9d4e70
++    private static final int COMPOSITE_SUBTITLE_LINE = 11;
+replace SpellerRendererChinaEvolution/COMPOSITE_MAX =8bf72f17
++    private static final int COMPOSITE_MAX = 12;
+add after SpellerRendererChinaEvolution/COMPOSITE_MAX
++    private static final String MATCHCOUNT_MAX = ">9999";
+add after SpellerRendererChinaEvolution/TEXTFIELD_WIDTH
++    private static final int TEXTFIELD_CONTENT_WIDTH = 315;
+add after SpellerRendererChinaEvolution/subtitleWidget
++    private Bitmap editModeBackgroundBitmap = null;
++    private TextElement editModeTextElement = null;
+edit SpellerRendererChinaEvolution/getCompositeCount()
+-        return 11;
++        return 12;
+edit SpellerRendererChinaEvolution/disconnecting()
+         }
++        this.cleanUpEditMode();
+     }
+edit SpellerRendererChinaEvolution/render(RedrawContext)
+         }
++        if (this.parent != null && ((SpellerControllerChina)this.parent).editMode != -1) {
++            this.renderEditModeBackground(redrawContext);
+     }
++    }
+edit SpellerRendererChinaEvolution/renderModeSpeller(RedrawContext)
+-        if (this.compositeDirty[10]) {
++        if (this.compositeDirty[11]) {
+@@
+-            this.composites[10].addDrawable(this.getBitmap(17), 20);
+-            this.composites[10].setPosition(this.subtitleLineRenderParams[0], this.subtitleLineRenderParams[4]);
++            this.composites[11].addDrawable(this.getBitmap(17), 20);
++            this.composites[11].setPosition(this.subtitleLineRenderParams[0], this.subtitleLineRenderParams[4]);
+@@
+-        if (this.compositeDirty[8]) {
++        if (this.compositeDirty[9]) {
+@@
+-            this.compositeDirty[8] = false;
++            this.compositeDirty[9] = false;
+edit SpellerRendererChinaEvolution/calculateTextfieldStartIndex(int, int)
+-            if (this.textfieldTextElement.getWidth() + n2 + 16 < 360) {
++            if (this.textfieldTextElement.getWidth() + n2 + 8 < 315) {
+edit SpellerRendererChinaEvolution/calculateTextfieldEndIndex(int)
+-            if (this.textfieldTextElement.getWidth() + n + 16 < 360) {
++            if (this.textfieldTextElement.getWidth() + n + 8 < 315) {
+edit SpellerRendererChinaEvolution/renderTextInputField(RedrawContext)
+-        if (n5 < 360) {
++        if (n5 < 315) {
+@@
+-            } else if (n5 + 18 < 360) {
++            }
++            else if (n5 + 18 < 315) {
+@@
+-            if (this.textfieldTextElement.getWidth() + 16 < 360) {
++            if (this.textfieldTextElement.getWidth() + 8 < 315) {
+@@
+-        if (this.composites[7] == null) {
+-            HWGManager hWGManager = this.terminal.getHWGManager();
+-            this.composites[7] = hWGManager.getComposite(360, 47);
+-            this.composites[1].addDrawable(this.composites[7], 60);
++        if (super.composites[7] == null) {
++            final HWGManager hWGManager2 = super.terminal.getHWGManager();
++            super.composites[7] = hWGManager2.getComposite(360, 47);
++            super.composites[1].addDrawable(super.composites[7], 60);
++            super.composites[8] = hWGManager2.getComposite(315, 47);
+@@
+-        Bitmap bitmap = this.getBitmap(1);
++        super.composites[8].clearDrawables();
++        composite.addDrawable(super.composites[8], 10);
++        final Bitmap bitmap = this.getBitmap(1);
+@@
+-            HWGManager hWGManager2 = this.terminal.getHWGManager();
++            final HWGManager hwgManager2 = super.terminal.getHWGManager();
+@@
+-            this.textfieldCursorTexture = hWGManager2.getBitmap(1, this.textfieldTextElement.getWidth(), 47);
++            this.textfieldCursorTexture = hwgManager2.getBitmap(1, this.textfieldTextElement.getWidth(), 47);
+@@
+                 composite.addDrawable(this.completionTextElement, 0);
++                super.composites[8].addDrawable(this.completionTextElement, 0);
+edit SpellerRendererChinaEvolution/renderMatchCount(RedrawContext)
+-            if (this.composites[8] == null) {
++            if (this.composites[9] == null) {
+@@
+-                this.composites[8] = hWGManager.getComposite(160, 30);
+-                hWGManager.addDrawable(this.composites[8], 59);
++                this.composites[9] = hWGManager.getComposite(160, 30);
++                hWGManager.addDrawable(this.composites[9], 59);
+@@
+-            this.composites[8].clearDrawables();
+-            this.composites[8].setOpacity(this.opacity);
++            this.composites[9].clearDrawables();
++            this.composites[9].setOpacity(this.opacity);
+@@
+-                this.composites[8].addDrawable(bitmap, 10);
++                this.composites[9].addDrawable(bitmap, 10);
+@@
+-            if (this.matchCount > 99999) {
+-                string = ">99999";
++            if (this.matchCount > 9999) {
++                string = ">9999";
+@@
+-            this.composites[8].addDrawable(this.matchCountTextElement, 10);
++            this.composites[9].addDrawable(this.matchCountTextElement, 10);
+@@
+-            this.composites[8].setPosition(650 - n, 385);
+-        } else if (this.composites[8] != null) {
+-            this.composites[8].clearDrawables();
++            this.composites[9].setPosition(650 - n, 385);
++        } else if (this.composites[9] != null) {
++            this.composites[9].clearDrawables();
+edit SpellerRendererChinaEvolution/setOpacity(float)
+-        if (this.composites[8] != null) {
+-            this.composites[8].setOpacity(f);
++        if (this.composites[9] != null) {
++            this.composites[9].setOpacity(f);
+@@
+-        if (this.composites[10] != null) {
+-            this.composites[10].setOpacity(f);
++        if (this.composites[11] != null) {
++            this.composites[11].setOpacity(f);
+edit SpellerRendererChinaEvolution/setMatchCountVisible(boolean)
+-        this.setCompositeDirty(8);
++        this.setCompositeDirty(9);
+replace SpellerRendererChinaEvolution/showListFrame(boolean) =fb2e51c0
++    private void showListFrame(boolean bl) {
++        if (bl) {
++            Bitmap bitmap = this.getBitmap(16);
++            if (this.composites[10] == null) {
++                this.composites[10] = this.terminal.getHWGManager().getComposite(bitmap.getWidth(), bitmap.getHeight());
++                this.composites[10].addDrawable(bitmap, 0);
++            }
++            this.composites[1].addDrawable(this.composites[10], 58);
++            this.composites[10].setPosition(254, 117);
++        } else if (this.composites[10] != null) {
++            this.composites[1].removeDrawable(this.composites[10]);
++        }
++    }
+edit SpellerRendererChinaEvolution/setSpellerMode(int)
+                     this.composites[0].addDrawable(this.composites[1], 61);
+-                    this.setCompositeDirty(10);
++                    this.setCompositeDirty(11);
+@@
+                     this.composites[0].clearDrawables();
+-                    this.setCompositeDirty(10);
++                    this.setCompositeDirty(11);
+replace SpellerRendererChinaEvolution/renderModeKanjiConv(RedrawContext) =1536a4ae
++    private void renderModeKanjiConv(RedrawContext redrawContext) {
++        if (this.compositeDirty[11]) {
++            this.initializeSubtitleLine(redrawContext);
++            this.composites[11].addDrawable(this.getBitmap(18), 20);
++            this.composites[11].setPosition(this.subtitleLineRenderParams[0], this.subtitleLineRenderParams[1]);
++        }
++    }
+replace SpellerRendererChinaEvolution/initializeSubtitleLine(RedrawContext) =30c8c373
++    private void initializeSubtitleLine(RedrawContext redrawContext) {
++        HWGManager hWGManager = this.terminal.getHWGManager();
++        if (this.composites[11] == null) {
++            this.composites[11] = hWGManager.getComposite(this.subtitleLineRenderParams[2], this.subtitleLineRenderParams[3]);
++            this.composites[11].setOpacity(this.opacity);
++            hWGManager.addDrawable(this.composites[11], 20, redrawContext.getCompositeID());
++        } else {
++            this.composites[11].clearDrawables();
++        }
++    }
+add after SpellerRendererChinaEvolution/setRenderPositionsParameters(int[])
++    private void renderEditModeBackground(final RedrawContext redrawContext) {
++        if (this.editModeBackgroundBitmap == null) {
++            final HWGManager hwgManager = super.terminal.getHWGManager();
++            this.editModeBackgroundBitmap = this.getCustomBitmap("/lsd/SpellerCharacterSets/spellerbackground.png");
++            hwgManager.addDrawable(this.editModeBackgroundBitmap, 150);
++        }
++        String string = null;
++        switch (((SpellerControllerChina)super.parent).editMode) {
++            case 0:
++            default: {
++                string = "Edit: Nothing";
++                break;
++            }
++            case 1: {
++                string = "Edit: Character positions";
++                break;
++            }
++            case 2: {
++                string = "Edit: Angles";
++                break;
++            }
++        }
++        if (this.editModeTextElement == null) {
++            final HWGManager hwgManager = super.terminal.getHWGManager();
++            this.editModeTextElement = hwgManager.getTextElement(redrawContext.getFont(1), string, -1);
++            this.editModeTextElement.setPosition(380, 140);
++            hwgManager.addDrawable(this.editModeTextElement, 150);
++        }
++        else {
++            this.editModeTextElement.setString(string);
++        }
++    }
++    private Bitmap getCustomBitmap(String string) {
++        try {
++            Bitmap bitmap = this.terminal.getHWGManager().getGraphicsHWG().createBitmap(1, string, false);
++            return bitmap;
++        }
++        catch (IOException iOException) {
++            AbstractWidget.logChannel.log(10000, "SpellerRendererEvolution#getCustomBitmap unable to find bitmap at path: %1 \nor bitmap has wrong type. ", (Object)string);
++            return null;
++        }
++    }
++    private void cleanUpEditMode() {
++        HWGManager hWGManager = this.terminal.getHWGManager();
++        if (this.editModeBackgroundBitmap != null) {
++            hWGManager.destroyDrawable(this.editModeBackgroundBitmap);
++            this.editModeBackgroundBitmap = null;
++        }
++        if (this.editModeTextElement != null) {
++            hWGManager.destroyDrawable(this.editModeTextElement);
++            this.editModeTextElement = null;
++        }
++    }

@@ -1,0 +1,35 @@
+edit DSICarServiceListenerImpl/updateVIN(DSIStream)
+-    public void updateVIN(DSIStream dSIStream) throws IOException {
+-        short[] sArray;
++    public void updateVIN(final DSIStream dsiStream) throws IOException {
+@@
+-        short[] sArray2 = sArray = dSIStream.getElementShortArray();
+-        int n = dSIStream.getElementInt();
+-        DSICarServiceListener dSICarServiceListener = null;
++        final int elementInt = dsiStream.getElementInt();
++        final short[] array = new short[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementShort();
++            }
++        }
++        final short[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
++        DSICarServiceListener dsiCarServiceListener;
+@@
+-            dSICarServiceListener = (DSICarServiceListener)iterator.next();
++            dsiCarServiceListener = (DSICarServiceListener)iterator.next();
+@@
+-                if (!(null == dSICarServiceListener || !this.isSetNotification(dSICarServiceListener, dSIStream.getSubType()))) {
++                if (!(null == dsiCarServiceListener || !this.isSetNotification(dsiCarServiceListener, dsiStream.getSubType()))) {
+@@
+-                        dSICarServiceListener.updateVIN(sArray2, n);
++                        dsiCarServiceListener.updateVIN(array2, elementInt2);
+@@
+-                DSICarServiceListener dSICarServiceListener2 = dSICarServiceListener;
+-                if (null != dSICarServiceListener2) {
++                DSICarServiceListener dsiCarServiceListener2 = dsiCarServiceListener;
++                if (null != dsiCarServiceListener2) {
+@@
+-                        dSICarServiceListener2.asyncException(8101, "class cast exception in installed listeners of DSICarServiceListener!", 0);
++                        dsiCarServiceListener2.asyncException(8101, "class cast exception in installed listeners of DSICarServiceListener!", 0);

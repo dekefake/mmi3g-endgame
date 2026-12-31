@@ -1,0 +1,12 @@
+drop AppenderSkeleton/registry =2259dec2
+drop AppenderSkeleton/AppenderSkeleton() =5761e73d
+drop AppenderSkeleton/setExtensionPointRegistry(IExtensionPointRegistry) =f243e2f6
+replace AppenderSkeleton/closed =fd385586
++    protected boolean closed = false;
+replace AppenderSkeleton/errorHandler =d4ccfac4
++    protected IErrorHandler errorHandler = new OnlyOnceErrorHandler();
+replace AppenderSkeleton/OnlyOnceErrorHandler/firstTime =b5eb3ccc
++        boolean firstTime = true;
+replace AppenderSkeleton/OnlyOnceErrorHandler/OnlyOnceErrorHandler() =e7d8ddc3
++        OnlyOnceErrorHandler() {
++        }

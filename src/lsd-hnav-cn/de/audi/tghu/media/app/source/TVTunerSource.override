@@ -1,0 +1,6 @@
+edit TVTunerSource/setTunerState(int)
+         }
++        if (this.isActive()) {
++            this.mediaPlayer.sourceCtrl.flushActiveMediaGroup();
+     }
++    }

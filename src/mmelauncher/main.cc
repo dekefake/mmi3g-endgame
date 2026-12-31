@@ -427,8 +427,31 @@ int format_dbs(void)
 {
     int ok = 1;
     int fd;
+#ifdef CHECK_REMOUNT
+    int rw1 = 1;
+    int rw2 = 1;
+
+    if (cfg[K_REMOUNT_HDD].value.i) {
+        if (cfg[K_MME_DB1].value.s) {
+            rw1 = remount(0, cfg[K_MME_DB1].value.s);
+            if (!rw1)
+                mlog(64, 0, "Could not remount %s to r/w - Discard DB is not possible", cfg[K_MME_DB1].value.s);
+        }
+        if (cfg[K_MME_DB2].value.s) {
+            rw2 = remount(0, cfg[K_MME_DB2].value.s);
+            if (!rw2)
+                mlog(64, 0, "Could not remount %s to r/w - Discard DB is not possible", cfg[K_MME_DB2].value.s);
+        }
+    }
+#endif
 
     delete_db_files(cfg[K_MME_DB].value.s);
+#ifdef CHECK_REMOUNT
+    if (!rw1)
+        goto failed;
+    if (!rw2)
+        goto failed;
+#endif
     if (cfg[K_DB_RECOVERY_METHOD].value.i == 1) {
         mlog(17, 0, "formatting MME databases...");
         if (cfg[K_MME_DB1].value.s) {
@@ -446,8 +469,19 @@ int format_dbs(void)
         delete_db_files(cfg[K_MME_DB1].value.s);
         delete_db_files(cfg[K_MME_DB2].value.s);
     }
+#ifdef CHECK_REMOUNT
+    goto done;
+failed:
+    ok = 0;
+done:
+    if (cfg[K_REMOUNT_HDD].value.i) {
+        remount(1, cfg[K_MME_DB1].value.s);
+        remount(1, cfg[K_MME_DB2].value.s);
+    }
+#else
     remount(0, cfg[K_MME_DB1].value.s);
     remount(0, cfg[K_MME_DB2].value.s);
+#endif
     fd = open("/HBpersistence/rm_qdb_backup_flag", O_RDONLY);
     if (fd != -1 && hdd_mode) {
         close(fd);

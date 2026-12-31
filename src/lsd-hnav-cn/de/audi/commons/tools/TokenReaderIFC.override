@@ -1,0 +1,6 @@
+drop TokenReaderIFC/getCurrentLine() =98c3eb3c
+drop TokenReaderIFC/getToken(int) =a0c8bbf3
+drop TokenReaderIFC/setReReadLastLine() =a06a3925
+add after TokenReaderIFC/getFileName()
++    public void mark() throws IOException;
++    public void reset() throws IOException;

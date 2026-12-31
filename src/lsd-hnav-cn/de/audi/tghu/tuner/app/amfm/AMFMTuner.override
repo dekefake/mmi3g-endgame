@@ -1,0 +1,600 @@
+drop import org.dsi.ifc.amfmtuner.HDPSDInfo =5496150b
+drop import org.dsi.ifc.amfmtuner.AdditionalStationInfo =052e2f08
+add after import de.audi.tghu.tuner.app.AbstractTuner
++import de.audi.atip.base.Framework;
++import de.audi.atip.hmi.model.TextListCell;
++import de.audi.atip.interapp.AMFMStationInfo;
++import de.audi.atip.sysapp.SystemModelBank;
++import de.audi.tghu.tuner.app.amfm.GUIHandlerAMFM;
++import de.audi.tghu.tuner.app.amfm.StationListHandler;
+replace class AMFMTuner =9dabf19a
++public class AMFMTuner
++extends AbstractTuner
++implements IAMFMTuner,
++DSIAMFMTunerListener,
++TimerListener {
+drop AMFMTuner/requestedHDChannel =d5b64f63
+drop AMFMTuner/hdStateFM =e35596a7
+drop AMFMTuner/hdStateAM =bae460cf
+drop AMFMTuner/hdNameHandler =d2eb687a
+drop AMFMTuner/hdToolTip =3ab814ab
+drop AMFMTuner/lastStationUpdate =7beb2c3a
+drop AMFMTuner/initialTuneDone =130a8150
+drop AMFMTuner/instance =f9f3cf64
+drop AMFMTuner/tiMode =1febcd96
+drop AMFMTuner/hdNameKillTimer =b5dae868
+drop AMFMTuner/hdIconTimer =07c06a99
+drop AMFMTuner/lastFMStationList =1bfa4b6a
+drop AMFMTuner/storeFmList =7d8f3596
+drop AMFMTuner/firstFmTuneIsHd =2b1df716
+drop AMFMTuner/switchHD(boolean) =4ee59ea8
+drop AMFMTuner/tuneStation(long, int, int) =cfa7585c
+drop AMFMTuner/storeStationlist(Station[]) =7c83a5b1
+drop AMFMTuner/setActiveStation(Station) =0658a2b2
+drop AMFMTuner/getActiveStation() =79442b41
+drop AMFMTuner/getHDStatusHandlerFM() =d626fa88
+drop AMFMTuner/getHDStatusHandlerAM() =35dbf74d
+drop AMFMTuner/getHDStationNameHandler() =7cb9c4f6
+drop AMFMTuner/setActiveStationFM(Station) =21aed7c5
+drop AMFMTuner/getActiveStationFM() =405a9330
+drop AMFMTuner/setActiveStationMW(Station) =6701b97c
+drop AMFMTuner/getActiveStationMW() =e7852e55
+drop AMFMTuner/setActiveStationLW(Station) =2fd321f9
+drop AMFMTuner/getActiveStationLW() =a74e9655
+drop AMFMTuner/updateAdditionalStationInfo(AdditionalStationInfo, int) =ce9ed351
+drop AMFMTuner/updateHDMode(int, int) =15b09aa6
+drop AMFMTuner/updateHDPSDInfo(HDPSDInfo, int) =e21381a5
+drop AMFMTuner/setRequestedHDChannel(int) =e0b71152
+drop AMFMTuner/restartHdNameKillTimer() =57ee6086
+drop AMFMTuner/cancelHdNameKillTimer() =765d66d9
+drop AMFMTuner/restartHdIconTimer() =7794e6c8
+drop AMFMTuner/cancelHdIconTimer() =414b406c
+drop AMFMTuner/getSelectStatus() =8ff136ab
+replace AMFMTuner/activeStation =74b73fc1
++    public static Station activeStation;
+replace AMFMTuner/activeStationFM =437cabe9
++    public static Station activeStationFM;
+replace AMFMTuner/activeStationMW =1722e0cf
++    public static Station activeStationMW;
+replace AMFMTuner/activeStationLW =e67a4356
++    public static Station activeStationLW;
+add after AMFMTuner/dsiTuner
++    public static boolean seekActive;
+add after AMFMTuner/tiBackupStation
++    private Station tiMWBackupStation;
++    private long backupFreq;
++    private int backupPi;
++    private Timer fastTuneWaitTimer;
+add after AMFMTuner/autostoreAbortRequested
++    private long tiFrequency;
+replace AMFMTuner/AMFMTuner() =ec522750
++    public AMFMTuner() {
++        this.seekAbortedCalled = false;
++        this.attr = new short[] { 10, 5, 7, 8, 2, 3, 4, 1, 6, 9 };
++        this.selectStatus = 0;
++        this.firstLWUpdate = true;
++        this.firstMWUpdate = true;
++        this.tiBackupComp = -1;
++        this.tiBackupStation = null;
++        this.tiMWBackupStation = null;
++        this.backupFreq = -1L;
++        this.backupPi = -1;
++        this.autostoreAbortRequested = false;
++    }
+replace AMFMTuner/AMFMTuner(int) =f6c9eb46
++    private AMFMTuner(final int n) {
++        this.seekAbortedCalled = false;
++        this.attr = new short[] { 10, 5, 7, 8, 2, 3, 4, 1, 6, 9 };
++        this.selectStatus = 0;
++        this.firstLWUpdate = true;
++        this.firstMWUpdate = true;
++        this.tiBackupComp = -1;
++        this.tiBackupStation = null;
++        this.tiMWBackupStation = null;
++        this.backupFreq = -1L;
++        this.backupPi = -1;
++        this.autostoreAbortRequested = false;
++        if (AbstractTuner.appTuner == null) {
++            AbstractTuner.appTuner = AppTuner.getInstance();
++        }
++        this.guiHandler = new GUIHandlerAMFM();
++        ((ITunerAMFMGUIHandler)this.guiHandler).switchStationNameDisplayMode(AbstractTuner.storage.loadStationDisplayMode());
++        if (Utilities.isJapan()) {
++            this.tiFrequency = AbstractTuner.storage.loadTAStation();
++            AbstractTuner.logTunerAmFmDSI.log(1000000, "Highlight Info TI frequency from tuner %1", this.tiFrequency);
++            this.highlightTIStation(this.tiFrequency);
++        }
++    }
+replace AMFMTuner/getInstance() =ea85320b
++    public static synchronized IAMFMTuner getInstance() {
++        if (AbstractTuner.amFmTuner == null) {
++            AbstractTuner.amFmTuner = new AMFMTuner(0);
++            lastStations = AbstractTuner.storage.loadLastAMFMStations();
++        }
++        return AbstractTuner.amFmTuner;
++    }
+edit AMFMTuner/autostore(boolean)
+-                final int activeTuner = AbstractTuner.getBandState().getActiveTuner();
++                int activeTuner = AbstractTuner.bandState.getActiveTuner();
+@@
+-                TunerAudioMgmt.getInstance().demute();
+-            }
+-            else {
++                AbstractTuner.audio.demute();
++            } else {
+edit AMFMTuner/changeWaveband(int, boolean)
+-        AbstractTuner.getMemoryState().unblockList();
++        AbstractTuner.memoryState.unblockList();
+@@
+-                    TunerAudioMgmt.getInstance().requestAudioChannel(12);
++                    AbstractTuner.audio.requestAudioChannel(12);
+@@
+-                this.tuneStation(getActiveStationFM().frequency, getActiveStationFM().pi, AMFMTuner.requestedHDChannel);
++                if (this.selectStatus == 1) {
++                    this.waitForSelectFinish(AMFMTuner.activeStationFM.frequency, AMFMTuner.activeStationFM.pi);
++                    break;
++                }
++                this.tuneStation(AMFMTuner.activeStationFM.frequency, AMFMTuner.activeStationFM.pi);
+@@
+-                    AbstractTuner.logTunerAmFmDSI.log(10000000, 65777, getActiveStationFM());
+-                    this.updateSelectedStation(getActiveStationFM(), 1);
++                    ((ITunerAMFMGUIHandler)this.getGUIHandler()).blockList();
++                    AbstractTuner.logTunerAmFmDSI.log(10000000, 65777, AMFMTuner.activeStationFM);
++                    this.updateSelectedStation(AMFMTuner.activeStationFM, 1);
+@@
+-                    TunerAudioMgmt.getInstance().requestAudioChannel(13);
++                    AbstractTuner.audio.requestAudioChannel(13);
+@@
+-                this.tuneStation(getActiveStationLW().frequency, 0, 1);
++                if (this.selectStatus == 1) {
++                    this.waitForSelectFinish(AMFMTuner.activeStationLW.frequency, AMFMTuner.activeStationLW.pi);
++                    break;
++                }
++                this.tuneStation(AMFMTuner.activeStationLW.frequency, 0);
+@@
+                 if (BandListHandler.lwAutostoreDone) {
+-                    this.updateSelectedStation(getActiveStationLW(), 1);
++                    this.updateSelectedStation(AMFMTuner.activeStationLW, 1);
+@@
+                 }
+-                this.updateSelectedStation(getActiveStationLW(), 1);
++                this.updateSelectedStation(AMFMTuner.activeStationLW, 1);
+@@
+-                    TunerAudioMgmt.getInstance().requestAudioChannel(14);
++                    AbstractTuner.audio.requestAudioChannel(14);
+@@
+-                this.tuneStation(getActiveStationMW().frequency, 0, 1);
++                if (this.selectStatus == 1) {
++                    this.waitForSelectFinish(AMFMTuner.activeStationMW.frequency, AMFMTuner.activeStationMW.pi);
++                    break;
++                }
++                this.tuneStation(AMFMTuner.activeStationMW.frequency, 0);
+@@
+                 if (BandListHandler.mwAutostoreDone) {
+-                    this.updateSelectedStation(getActiveStationMW(), 1);
++                    this.updateSelectedStation(AMFMTuner.activeStationMW, 1);
+@@
+                 }
+-                this.updateSelectedStation(getActiveStationMW(), 1);
++                this.updateSelectedStation(AMFMTuner.activeStationMW, 1);
+replace AMFMTuner/init() =08bf9e86
++    public void init() {
++        activeStationFM = lastStations[0];
++        activeStationLW = lastStations[2];
++        activeStationMW = lastStations[1];
++        switch (AbstractTuner.bandState.getActiveTuner()) {
++            case 3: {
++                activeStation = activeStationLW;
++                break;
++            }
++            case 2: {
++                activeStation = activeStationMW;
++                break;
++            }
++            default: {
++                activeStation = activeStationFM;
++            }
++        }
++        ((ITunerAMFMGUIHandler)this.getGUIHandler()).switchStationNameDisplayMode(AbstractTuner.storage.loadStationDisplayMode());
++        try {
++            AbstractTuner.logTunerAmFmDSI.log(1000000, 65779);
++            this.dsiTuner.setNotification(this.attr, this);
++        }
++        catch (final DSIFatalException ex) {
++            AbstractTuner.logTunerAmFmDSI.log(1000, "DSIFatalException occured!", ex);
++        }
++        catch (final DSINonFatalException ex2) {
++            AbstractTuner.logTunerAmFmDSI.log(10000, "DSINonFatalException occured!", ex2);
++        }
++        if (TunerStatus.activeScreen != 10024 && TunerStatus.activeScreen != 10081) {
++            this.setComponentUsage(true);
++        }
++        else {
++            this.setComponentUsage(false);
++        }
++        this.tuneStation(AMFMTuner.activeStation.frequency, AMFMTuner.activeStation.pi);
++    }
+edit AMFMTuner/seekStation(int)
+-        TunerAudioMgmt.getInstance().demute();
++        AbstractTuner.audio.demute();
+edit AMFMTuner/seekStep(int, int)
+-        TunerAudioMgmt.getInstance().demute();
++        AbstractTuner.audio.demute();
+edit AMFMTuner/switchAF(boolean)
+-        if (!Utilities.isEU()) {
++        if (Utilities.isJapan() || Utilities.isChina()) {
+edit AMFMTuner/switchReg(int)
+         }
++        if (Utilities.isJapan() || Utilities.isChina()) {
++            n = 1;
++        }
+         try {
+edit AMFMTuner/tune(Object)
+         }
++        if (this.selectStatus == 1) {
++            this.waitForSelectFinish(station.frequency, station.pi);
++            return;
++        }
+         if (station.waveband == 1 && station.frequency == 0L && station.name != null) {
+@@
+-                station = (Station)((ObjectListCell)AbstractTuner.getModelPool().fmStationBufferedFolderList.getCell(indexByStringValue, 12)).value;
++                station = (Station)((ObjectListCell)AbstractTuner.modelPool.fmStationBufferedFolderList.getCell(indexByStringValue, 12)).value;
+@@
+-            if (station.pi == -1) {
+-                station.pi = 0;
+-            }
+@@
+-        TunerAudioMgmt.getInstance().demute();
++        AbstractTuner.audio.demute();
+add after AMFMTuner/tune(Object)
++    private void waitForSelectFinish(long l, int n) {
++        AbstractTuner.logTunerAmFmDSI.log(10000000, 65786, l, (long)n);
++        this.backupPi = n;
++        this.backupFreq = l;
++        if (this.fastTuneWaitTimer == null) {
++            this.fastTuneWaitTimer = new Timer("FastSwitchTimer", 5, AbstractTuner.logTunerTimer, this, 500L, true);
++        }
++        this.fastTuneWaitTimer.restart();
++    }
++    public void tuneStation(final long frequency, final int pi) {
++        if (this.dsiTuner == null) {
++            return;
++        }
++        if (frequency == 0L && pi == 0) {
++            AbstractTuner.logTunerAmFmDSI.log(1000000, 65787);
++            return;
++        }
++        if (AMFMTuner.seekActive) {
++            this.abortSeek();
++        }
++        if (AbstractTuner.modelPool.funcFMManRange.getPressed()) {
++            final Station station = new Station();
++            station.waveband = 1;
++            station.frequency = frequency;
++            station.pi = pi;
++            if (Utilities.isJapan()) {
++                final StationListHandler stationListHandler = (StationListHandler)this.guiHandler.getStationListHandler();
++                station.name = stationListHandler.getStationName(frequency);
++            }
++            else {
++                station.name = "";
++            }
++            this.guiHandler.setSelectedStation(station);
++            AMFMTuner.activeStation = station;
++        }
++        if (TunerStatus.autostoreActive) {
++            final int componentByFrequency = AbstractTuner.bandState.getComponentByFrequency((int)frequency);
++            AbstractTuner.logTunerMain.log(1000000, "Autostore is active, aborting with component: %1", componentByFrequency);
++            if (componentByFrequency == 2) {
++                final Station station2 = new Station();
++                station2.frequency = frequency;
++                station2.waveband = 3;
++                station2.name = "";
++                this.guiHandler.setSelectedStation(station2);
++                AMFMTuner.activeStation = station2;
++            }
++            else if (componentByFrequency == 3) {
++                final Station station3 = new Station();
++                station3.frequency = frequency;
++                station3.waveband = 4;
++                station3.name = "";
++                this.guiHandler.setSelectedStation(station3);
++                AMFMTuner.activeStation = station3;
++            }
++            this.autostore(false);
++        }
++        AbstractTuner.logTunerAmFmDSI.log(1000000, 65788, frequency, pi);
++        if (this.selectStatus == 1) {
++            this.waitForSelectFinish(frequency, pi);
++            return;
++        }
++        try {
++            this.selectStatus = 1;
++            this.dsiTuner.selectStation(frequency, pi);
++        }
++        catch (final DSINonFatalException ex) {
++            AbstractTuner.logTunerAmFmDSI.log(10000, "DSINonFatalException occured!", ex);
++        }
++        catch (final DSIFatalException ex2) {
++            AbstractTuner.logTunerAmFmDSI.log(1000, "DSIFatalException occured!", ex2);
++        }
++        AbstractTuner.audio.demute();
++    }
+replace AMFMTuner/updateStationList(Station[], int) =58a878ae
++    public void updateStationList(Station[] stationArray, int n) {
++        try {
++            if (n != 1) {
++                AbstractTuner.logTunerAmFmDSI.log(1000000, 65791, (long)stationArray.length);
++                return;
++            }
++            AbstractTuner.logTunerAmFmDSI.log(1000000, "New FM StationList recieved: size %1", (long)stationArray.length);
++            if (stationArray.length < 1) {
++                AbstractTuner.logTunerAmFmDSI.log(1000000, 65766);
++                stationArray = new Station[]{activeStationFM};
++            }
++            if (Utilities.isJapan()) {
++                StationListHandler stationListHandler = (StationListHandler)this.guiHandler.getStationListHandler();
++                for (int i = 0; i < stationArray.length; ++i) {
++                    if (stationArray[i] == null) continue;
++                    stationArray[i].name = stationListHandler.getStationName(stationArray[i].frequency);
++                    stationArray[i].rds = false;
++                }
++            }
++            this.guiHandler.setStationList(stationArray);
++        }
++        catch (Exception exception) {
++            AbstractTuner.logTunerMain.log(10000, 65792, (Throwable)exception);
++        }
++    }
+edit AMFMTuner/resetToDefaultSettings()
+         this.switchReg(2);
++        if (Utilities.isChina()) {
++            this.guiHandler.switchStationNameDisplayMode(2);
++        } else {
+@@
+         this.guiHandler.switchStationNameDisplayMode(0);
++        }
+edit AMFMTuner/abortSeek()
+-        if (!TunerStatus.seekActive) {
++        if (!seekActive) {
+replace AMFMTuner/updateSelectedStation(Station, int) =c719303d
++    public void updateSelectedStation(Station station, int n) {
++        if (n != 1) {
++            AbstractTuner.logTunerAmFmDSI.log(1000000, 65795);
++            return;
++        }
++        if (TunerStatus.taVolumeAdjustmentActive || TunerStatus.tmpScreenActive || this.seekAbortedCalled) {
++            AbstractTuner.logTunerAmFmDSI.log(10000000, 65796);
++            return;
++        }
++        if (station == null) {
++            AbstractTuner.logTunerAmFmDSI.log(100000, 65797);
++            return;
++        }
++        if (station.frequency == 0L) {
++            AbstractTuner.logTunerAmFmDSI.log(100000, 65798);
++            return;
++        }
++        if (station.name == null) {
++            station.name = "";
++        }
++        if (this.autostoreAbortRequested && station.waveband != AMFMTuner.activeStation.waveband) {
++            AbstractTuner.logTunerAmFmDSI.log(10000000, 65799);
++            return;
++        }
++        int n2 = AbstractTuner.bandState.getActiveTuner();
++        if (n2 == 5 || n2 == 7) {
++            AbstractTuner.logTunerMain.log(1000000, 65800);
++            return;
++        }
++        if (TunerStatus.scanModeActive && TunerStatus.startingScanFrequency == station.frequency) {
++            AbstractTuner.appTuner.setScanMode(false);
++        }
++        if (Utilities.isJapan() && (n2 == 1 || n2 == 2)) {
++            StationListHandler stationListHandler = (StationListHandler)this.guiHandler.getStationListHandler();
++            station.name = stationListHandler.getStationName(station.frequency);
++            station.rds = false;
++        }
++        this.guiHandler.setSelectedStation(station);
++        this.guiHandler.flushModelGroup();
++        activeStation = station;
++    }
+edit AMFMTuner/updateWavebandInfoList(WavebandInfo[], int)
+-        AbstractTuner.getBandState().setAvailableWaveBands(array);
++        AbstractTuner.bandState.setAvailableWaveBands(array);
+edit AMFMTuner/updateAFSwitchStatus(boolean, int)
+-        AbstractTuner.getModelPool().tunSetupFMStationTraceChoice.setValue(b ? 0 : 1);
++        AbstractTuner.modelPool.tunSetupFMStationTraceChoice.setValue(b ? 0 : 1);
+edit AMFMTuner/updateREGSwitchStatus(int, int)
+-        AbstractTuner.getTunerSetup().setRegMode(regMode);
++        AbstractTuner.tunerSetup.setRegMode(regMode);
+replace AMFMTuner/selectStationStatus(int) =bb0836ab
++    public void selectStationStatus(final int selectStatus) {
++        AbstractTuner.logTunerAmFmDSI.log(10000000, 65808, selectStatus);
++        if (selectStatus != 1 && TunerStatus.scanModeActive) {
++            AbstractTuner.appTuner.scanNms(TunerConfiguration.getTimeIntervallScanMode());
++        }
++        this.selectStatus = selectStatus;
++    }
+replace AMFMTuner/seekStationStatus(int) =b143844a
++    public void seekStationStatus(final int n) {
++        AbstractTuner.logTunerAmFmDSI.log(10000000, 65809, n);
++        if (n == 1) {
++            seekActive = true;
++        } else {
++            this.seekAbortedCalled = false;
++            seekActive = false;
++            if (TunerStatus.scanModeActive) {
++                AbstractTuner.appTuner.scanNms(TunerConfiguration.getTimeIntervallScanMode());
++            }
++        }
++    }
+replace AMFMTuner/autostoreStatus(int) =c887370c
++    public void autostoreStatus(final int n) {
++        AbstractTuner.logTunerAmFmDSI.log(10000000, 65810, n);
++        if (n != 1) {
++            this.autostoreAbortRequested = false;
++            TunerStatus.autostoreActive = false;
++            if (Utilities.isNAR() && AMFMTuner.activeStation.waveband != 1) {
++                AbstractTuner.modelPool.combiStationNameLabel.setText(Long.toString(AMFMTuner.activeStation.frequency));
++            } else if (activeStation.getName() != null) {
++                AbstractTuner.modelPool.combiStationNameLabel.setText(activeStation.getName());
++            } else {
++                AbstractTuner.modelPool.combiStationNameLabel.setText(Long.toString(AMFMTuner.activeStation.frequency));
++            }
++            AbstractTuner.modelPool.tunAutostoreActiveChoice.setValue(0);
++            AbstractTuner.modelPool.storeCompleteChoice.setStatus(1);
++            AbstractTuner.modelPool.storeAbortButton.fireEvent(0);
++            AbstractTuner.modelPool.storeAbortButton.fireEvent(1);
++        } else {
++            TunerStatus.autostoreActive = true;
++            if (Utilities.isJapan()) {
++                AbstractTuner.modelPool.combiStationNameLabel.setText("Radio");
++            }
++            AbstractTuner.modelPool.tunAutostoreActiveChoice.setValue(1);
++            AbstractTuner.modelPool.storeCompleteChoice.setStatus(0);
++            this.guiHandler.flushModelGroup();
++            AbstractTuner.modelPool.autostoreButton.fireEvent(0);
++            if (!TunerStatus.combiMemListActive) {
++                AbstractTuner.modelPool.autostoreButton.fireEvent(1);
++            }
++        }
++        this.updateVolumelock();
++    }
+edit AMFMTuner/amfmSelected(int)
+-        TunerAudioMgmt.getInstance().requestAudioChannel(n);
++        AbstractTuner.audio.requestAudioChannel(n);
+edit AMFMTuner/updateDetectedDevice(int, int)
+-                final int activeTuner = AbstractTuner.getBandState().getActiveTuner();
+-                if (activeTuner == 1 || activeTuner == 2 || activeTuner == 3) {
+-                    this.guiHandler.occupyCommonModels();
+-                }
+-            }
+-            else if (n == 4 && Utilities.isNAR()) {
+-                AbstractTuner.getModelPool().hdAvailableChoice.setValue(1);
+replace AMFMTuner/selectTIStation(long, int) =903f45f1
++    public void selectTIStation(final long frequency, final int n) {
++        AbstractTuner.logTunerHMI.log(10000000, 65816, frequency, n);
++        AbstractTuner.audio.requestAudioChannel(14);
++        if (!TunerStatus.hasAudioFocus) {
++            TunerStatus.hasAudioFocus = true;
++        }
++        if (!TunerStatus.tiMode) {
++            AbstractTuner.logTunerHMI.log(10000000, "selectTIStation backup");
++            this.tiBackupComp = AbstractTuner.bandState.getActiveTuner();
++            this.tiBackupStation = new Station(AMFMTuner.activeStation.getName(), AMFMTuner.activeStation.getFrequency(), AMFMTuner.activeStation.getPi(), AMFMTuner.activeStation.getReceptionQuality(), AMFMTuner.activeStation.getPtyCode(), AMFMTuner.activeStation.getWaveband(), AMFMTuner.activeStation.isRds(), AMFMTuner.activeStation.isTp(), AMFMTuner.activeStation.isTa(), AMFMTuner.activeStation.isTmc(), AMFMTuner.activeStation.isScrollingPS());
++            this.tiMWBackupStation = new Station(AMFMTuner.activeStationMW.getName(), AMFMTuner.activeStationMW.getFrequency(), AMFMTuner.activeStationMW.getPi(), AMFMTuner.activeStationMW.getReceptionQuality(), AMFMTuner.activeStationMW.getPtyCode(), AMFMTuner.activeStationMW.getWaveband(), AMFMTuner.activeStationMW.isRds(), AMFMTuner.activeStationMW.isTp(), AMFMTuner.activeStationMW.isTa(), AMFMTuner.activeStationMW.isTmc(), AMFMTuner.activeStationMW.isScrollingPS());
++            TunerStatus.tiMode = true;
++        }
++        AbstractTuner.storage.storeTAStation(frequency);
++        AMFMTuner.activeStationMW.frequency = frequency;
++        AMFMTuner.activeStationMW.name = Utilities.kHzToMHz(frequency) + " kHz";
++        this.highlightTIStation(frequency);
++        AbstractTuner.bandState.switchBand(2, false, true, false);
++    }
+edit AMFMTuner/resetTIStation()
+-        this.tiMode = false;
++        AbstractTuner.logTunerHMI.log(10000000, "resetTIStation");
++        TunerStatus.tiMode = false;
++        SystemModelBank systemModelBank = Framework.getSysApp().getModelBank();
++        systemModelBank.combiTIActiveChoice.setValue(0);
+@@
+-            AbstractTuner.logTunerHMI.log(10000000, 65817);
++            AbstractTuner.logTunerHMI.log(10000000, "resetTIStation do reset");
+@@
+-                        setActiveStationFM(this.tiBackupStation);
++                        activeStationFM = this.tiBackupStation;
++                        activeStationMW = this.tiMWBackupStation;
+@@
+-                        setActiveStationMW(this.tiBackupStation);
++                        activeStationMW = this.tiBackupStation;
+@@
+-                        setActiveStationLW(this.tiBackupStation);
++                        activeStationLW = this.tiBackupStation;
++                        activeStationMW = this.tiMWBackupStation;
+@@
+-                    default:
++                    default: {
++                        activeStation = this.tiBackupStation;
++                        activeStationMW = this.tiMWBackupStation;
+@@
+-            AbstractTuner.getBandState().switchBand(this.tiBackupComp, false, false, false);
++            }
++            AbstractTuner.bandState.switchBand(this.tiBackupComp, false, true, false);
+replace AMFMTuner/fireTimer(Timer) =398c07ae
++    public void fireTimer(final Timer timer) {
++        if (timer.equals(this.fastTuneWaitTimer)) {
++            if (this.selectStatus == 1) {
++                timer.restart();
++            } else if (this.backupFreq > 0L) {
++                AbstractTuner.logTunerMain.log(10000000, 65818);
++                this.tuneStation(this.backupFreq, this.backupPi);
++                this.backupFreq = -1L;
++                this.backupPi = -1;
++            }
++        }
++    }
+edit AMFMTuner/updateVolumelock()
+-        final int activeTuner = AbstractTuner.getBandState().getActiveTuner();
++        int activeTuner = AbstractTuner.bandState.getActiveTuner();
+@@
+-                if (TunerStatus.hdModeOn && (TunerStatus.volumeLockFm || this.selectStatus == 1)) {
+-                    AbstractTuner.logTunerAudio.log(10000000, "AMFMTuner.updateVolumelock() FM --> lock volume");
+-                    TunerAudioMgmt.getInstance().lockVolume(activeTuner);
+-                    break;
+-                }
+@@
+                 AbstractTuner.logTunerAudio.log(10000000, "AMFMTuner.updateVolumelock() FM --> unlock volume");
+-                TunerAudioMgmt.getInstance().unlockVolume(activeTuner);
++                AbstractTuner.audio.unlockVolume(activeTuner);
+@@
+                 if (TunerStatus.autostoreActive) {
+-                    TunerAudioMgmt.getInstance().lockVolume(activeTuner);
++                    AbstractTuner.audio.lockVolume(activeTuner);
+@@
+                 }
+-                TunerAudioMgmt.getInstance().unlockVolume(activeTuner);
++                AbstractTuner.audio.unlockVolume(activeTuner);
+add after AMFMTuner/updateVolumelock()
++    public void startupTIFinished() {
++        AbstractTuner.logTunerAmFmDSI.log(1000000, "startupTIFinished: Highlight Info TI frequency %1", this.tiFrequency);
++        this.highlightTIStation(this.tiFrequency);
++    }
++    private void highlightTIStation(long l) {
++        try {
++            SystemModelBank systemModelBank = Framework.getSysApp().getModelBank();
++            if (systemModelBank.jpInfoTiMenuFrequenceList.getLength() > 0) {
++                int n = -1;
++                for (int i = 0; i < systemModelBank.jpInfoTiMenuFrequenceList.getLength(); ++i) {
++                    TextListCell textListCell = (TextListCell)systemModelBank.jpInfoTiMenuFrequenceList.getCell(i, 0);
++                    if (!(!textListCell.getText().equals(l + " kHz"))) {
++                        n = i;
++                        break;
++                    }
++                }
++                if (n != -1) {
++                    AbstractTuner.logTunerAmFmDSI.log(1000000, "jpInfoTiMenuFrequenceList: Highlight %1", (long)n);
++                    systemModelBank.jpInfoTiMenuFrequenceList.setSelected(n);
++                } else {
++                    AbstractTuner.logTunerAmFmDSI.log(1000000, "jpInfoTiMenuFrequenceList: Highlight not found");
++                    systemModelBank.jpInfoTiMenuFrequenceList.setSelected(0);
++                }
++            } else {
++                AbstractTuner.logTunerAmFmDSI.log(1000000, "jpInfoTiMenuFrequenceList not initialized");
++            }
++        }
++        catch (Exception exception) {
++            AbstractTuner.logTunerMain.log(10000, "Exception in highlightTIStation: %1", (Throwable)exception);
++        }
++    }
++    public void updateReceivableStations(AMFMStationInfo[] aMFMStationInfoArray) {
++        AbstractTuner.logTunerMain.log(1000000, "AMFMTuner received new AMFMStationInfo size: %1", (long)aMFMStationInfoArray.length);
++        StationListHandler stationListHandler = (StationListHandler)this.guiHandler.getStationListHandler();
++        stationListHandler.setAMFMStationInfo(aMFMStationInfoArray);
++    }
+edit AMFMTuner/static {}
+-        AMFMTuner.requestedHDChannel = 1;
+-        AMFMTuner.hdStateFM = new HDStatusHandler();
+-        AMFMTuner.hdStateAM = new HDStatusHandler();
+-        AMFMTuner.hdNameHandler = new HDStationNameHandler();
+-        AMFMTuner.lastStationUpdate = new Station();

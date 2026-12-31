@@ -1,0 +1,33 @@
+drop TunerStatus/scanModeIsActive =55436bfc
+drop TunerStatus/startingScanFrequencyLeft =9f58b13a
+drop TunerStatus/volumeLockFm =7de14932
+drop TunerStatus/seekActive =26097dc2
+drop TunerStatus/hdInfo =f46ec831
+drop TunerStatus/hdModeOn =6cdeca39
+drop TunerStatus/sdarsTooltipDisabled =c12d63ca
+add after TunerStatus/memoryListInitialized
++    public static boolean scanModeActive;
+add after TunerStatus/bandListVisible
++    public static boolean tiMode;
+edit TunerStatus/dump()
+-        stringBuffer.append(scanModeIsActive);
++        stringBuffer.append(scanModeActive);
+@@
+         stringBuffer.append("\n");
++        stringBuffer.append("tiMode: ");
++        stringBuffer.append(tiMode);
++        stringBuffer.append("\n");
+         return stringBuffer.toString();
+edit TunerStatus/static {}
+-        scanModeIsActive = false;
++        scanModeActive = false;
+@@
+-        startingScanFrequencyLeft = true;
+@@
+-        volumeLockFm = false;
+@@
+-        seekActive = false;
+-        hdInfo = false;
+-        hdModeOn = false;
+-        sdarsTooltipDisabled = false;
++        tiMode = false;

@@ -102,8 +102,13 @@ def relink(b, objects, files):
     return [path for i in rest[:min(moved)] + moved + rest[min(moved):] for path in groups[i]]
 
 
+SWITCHES = {"hnav-us": "-DOLD_SERVICES -DOLD_DATA_ACCESS", "hnav-cn": "-DOLD_SERVICES"}
+DATES = {"hnav-us": "Jan 11 2010", "hnav-cn": "Jun 10 2011"}
+
+
 def build(b):
     us = b.fw == "hnav-us"
+    switches = " %s '-DPSS_BUILD_DATE=\"%s\"'" % (SWITCHES.get(b.fw, ""), DATES.get(b.fw, "Aug 11 2011"))
     start, end = b.crt("crt1", "crti", "crtbegin")
     pal = b.stubs("libpal_core.so", "libpal_audio.so", "libpal_bt.so", "libpal_nad_ctrl.so", "libparsercreator.so",
                   "libtools.so", "libscp_core.so", "libm.so.2", "libasound.so.2", "libsocket.so.2", sizes="sdk2.sizes")
@@ -113,7 +118,7 @@ def build(b):
     ashldi3, salloc, slog = (qnx(b, name) for name in ("libgcc/ashldi3", "libc/_salloc", "libc/slog"))
 
     asms = [("/dev/null", b.compile(path, "cs/%s.s" % b.stem(path), extra="-ffunction-sections "
-                                    "-fno-zero-initialized-in-bss" + " -DHNAV_US" * us, **flags_of(b, path))) for path in b.sources(deep=False)]
+                                    "-fno-zero-initialized-in-bss" + switches, **flags_of(b, path))) for path in b.sources(deep=False)]
     files = sqlite(b)
     objects = b.regroup(b.source("objects.txt"), asms, "sh4", "--function-sections", files=files)
     if us:
@@ -121,4 +126,4 @@ def build(b):
 
     program = b.link("PSSBSSProcess.elf", *start, *objects, *pal, *static, fpscr, ashldi3, libc, salloc, slog, *end,
                      options="-z now --gc-sections " + " ".join("-u" + name for name in UNREFERENCED))
-    b.qnx_info(program, "PSSBSSProcess", "--fill-bss", "--load-paddr", usage_raw="hnav-us/PSSBSSProcess.use" if us else "PSSBSSProcess.use")
+    b.qnx_info(program, "PSSBSSProcess", "--fill-bss", "--load-paddr", usage_raw=(b.fw + "/" if b.fw in SWITCHES else "") + "PSSBSSProcess.use")
