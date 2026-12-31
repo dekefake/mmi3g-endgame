@@ -4,10 +4,10 @@
 8079e840 19e0 src/NvDspCodecs/mixer/av_mixer.c .text 5.1.0 -o2 -mu
 807ad900 1060 src/NvDspCodecs/drivers/mcbsp_md.c .text 5.1.0 -o2 -mu
 807b0620 e20 src/NvDspCodecs/wrappers/h264bpdec.c .text 5.1.0 -o2 -mu
-807b3200 1220 src/NvDspCodecs/mixer/NvMixer_Video.c .text
+807b3200 e20 src/NvDspCodecs/mixer/NvMixer_Video.c .text 5.1.0 -o2 -mu
 807b4420 e0 src/NvDspCodecs/drivers/mcbsp_md_link.c .text 5.1.0 -o2 -mu
 807b4580 40 src/NvDspCodecs/monitor/video_low_water.c .text 5.1.0 -o2 -mu
 807b45e0 60 src/NvDspCodecs/pcipic/pcipic_hook.c .text 5.1.0 -o2 -mu
 8085e4d5 284 src/NvDspCodecs/transfer/NvTransferScheduler.c .const
 8085ca48 1c src/NvDspCodecs/mixer/NvMixer_Video.c .const
-809288e0 12d0 src/NvDspCodecs/h264/nal.c .text 4.32 -o2 -ml3 -mt -mi10
+809288e0 1220 src/NvDspCodecs/h264/nal.c .text 5.1.0 -o2 -ml3 -mt -mi10

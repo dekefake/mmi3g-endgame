@@ -12,6 +12,13 @@
 #endif
 #define DISPLAY_BUFFERS 6
 #define TICKS_PER_SECOND 90000.0f
+#ifdef IMPROVED
+#define TICKS_PER_PERIOD (TICKS_PER_SECOND / 2.0f)
+#define FIELDS(rate) (rate)
+#else
+#define TICKS_PER_PERIOD TICKS_PER_SECOND
+#define FIELDS(rate) (rate * 2.0f)
+#endif
 
 #define SUCCEEDED(status) ((status) == IOM_COMPLETED)
 #define REPORT_STATE(display, value) do { \
@@ -133,12 +140,12 @@ int video_display_open(VideoDisplay *display, int rate_code, unsigned short heig
         ticks = 1800;
     } else if (rate == 24.0f) {
         state.standard = DISPLAY_525_60;
-        ticks = TICKS_PER_SECOND / (rate * 2.0f);
+        ticks = TICKS_PER_PERIOD / FIELDS(rate);
     } else {
         state.standard = DISPLAY_525_60;
         state.interlaced = 0;
         state.repeat_count = 30.0f / rate;
-        ticks = TICKS_PER_SECOND / (rate * 2.0f * state.repeat_count);
+        ticks = TICKS_PER_PERIOD / (FIELDS(rate) * state.repeat_count);
     }
     if (height > 480 && rate != 25.0f) {
         state.standard = DISPLAY_625_50;
