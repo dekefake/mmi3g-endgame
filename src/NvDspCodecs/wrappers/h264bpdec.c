@@ -1,8 +1,5 @@
 #line 1 "h264bpdec.c"
 #include "video_codec.h"
-#ifdef IMPROVED
-#include "main/debug_status.h"
-#endif
 
 #define CODEC_TYPE_H264BP 0x1000
 #define VIDEO_CODEC_ID_H264BP 1
@@ -279,12 +276,6 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             *consumed = codec->inBufRemaining;
         }
         if (result) {
-#ifdef IMPROVED
-            DebugCodecStatus *debug = &codec_status.codecs[codec->task.status.index];
-
-            debug->fatal_errors = result;
-            debug->md5_errors = out_args.extendedError;
-#endif
             return 1;
         }
         while (out_args.display_count) {
