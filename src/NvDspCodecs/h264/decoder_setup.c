@@ -9,7 +9,7 @@
 #define MAX_PENDING_IDS 36
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define BATCH_SIZE(n) \
-    ((n) * 416u + (n) * 2880 + decoder->luma_stride + width * 16 + decoder->chroma_stride * 2 + 2715)
+    ((n) * 2880 + (n) * 416u + width * 16 + decoder->luma_stride + decoder->chroma_stride * 2 + 2715)
 
 void h264bp_copy_block(const unsigned char *source, unsigned char *target, int width, int height, int source_stride, int target_stride);
 void fn_8092e680(void);
@@ -18,18 +18,22 @@ void *memset(void *target, int value, unsigned size);
 #ifndef H264_MAIN
 void fn_8091d040(H264Decoder *decoder)
 {
-    unsigned short columns = 0;
+    unsigned mem_size;
     unsigned char width = (unsigned char)decoder->width_in_mbs;
+    unsigned total;
+    unsigned char columns = 0;
 
     decoder->mbs_per_batch = width;
     if (!decoder->mbs_per_batch)
         h264bp_error(41, decoder);
     decoder->mbs_per_batch = MIN(decoder->mbs_per_batch, 12);
-    do
+    mem_size = ((MemoryRecord *)decoder->memory_records)[23].size;
+    do {
         columns += 2;
-    while ((unsigned)((MemoryRecord *)decoder->memory_records)[23].size > BATCH_SIZE(columns));
+        total = BATCH_SIZE(columns);
+    } while (mem_size > total);
     columns -= 2;
-    decoder->batch_columns = MIN(columns, (width + 4) / 4 * 2);
+    decoder->batch_columns = MIN(columns, ((unsigned char)((width + 4) >> 1) >> 1) * 2);
     if (!decoder->batch_columns)
         h264bp_error(41, decoder);
 }
