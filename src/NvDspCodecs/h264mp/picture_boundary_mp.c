@@ -168,9 +168,9 @@ int h264mp_max_dpb_frames(const SequenceParameterSet *sps, H264Decoder *decoder)
         H264(error)(ERROR_LEVEL, decoder);
         break;
     }
-    frames = size / (sps->width_in_mbs * (sps->height_in_mbs << (1 - sps->frame_mbs_only_flag))) / 384;
-    if (frames >= 16)
-        frames = 16;
+    size = size / (sps->width_in_mbs * (sps->height_in_mbs << (1 - sps->frame_mbs_only_flag)));
+    size = size / 384;
+    frames = MIN(size, 16);
     return frames;
 }
 
