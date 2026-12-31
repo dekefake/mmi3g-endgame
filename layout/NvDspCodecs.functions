@@ -1113,6 +1113,7 @@
 80946620 2a0 src/NvDspCodecs/aac/aac_sqrt.c .text 4.32 -o2 -ml3 -mt
 809468c0 260 src/NvDspCodecs/aac/aac_pulse.c .text 4.32 -o2 -ml3 -mt
 80946b20 c8 src/NvDspCodecs/aac/aac_get_bits.c .text 4.32 -o2 -ml3 -mt
+8095d760 1e0 src/NvDspCodecs/h264mp/add_residual_mp.c .text 4.32 -o2 -ml3 -mt
 809610a0 498 src/NvDspCodecs/h264mp/reconstruct_mp.c .text 4.32 -o2 -ml3 -mt
 8096b260 1a8 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_read_dc 4.32 -o2 -ml3 -mi10
 8096bba0 34 src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_reset_vector_row 4.32 -o2 -ml3 -mi10
