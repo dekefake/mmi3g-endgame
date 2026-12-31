@@ -224,6 +224,9 @@ void h264mp_copy_rows_strides(const unsigned char *source, unsigned char *target
 void fn_808ff56c(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows,
                  unsigned width, unsigned height, const unsigned char *slice_map, ConcealBuffers *area, void **dma)
 {
+    unsigned char i;
+    unsigned char j;
+    unsigned char k;
     unsigned short block = 0;
     unsigned short map_stride = (width >> 4) + 2;
     unsigned short mb_x = column * 2;
@@ -234,20 +237,17 @@ void fn_808ff56c(int index, unsigned short column, unsigned short row, unsigned 
     unsigned char *luma = area->luma[index];
     unsigned char *cb = area->work.cb[index];
     unsigned char *cr = area->work.cr[index];
-    unsigned char i;
-    unsigned char j;
-    unsigned char k;
 
     for (i = 0; i < rows; i++) {
         for (j = 0; j < columns; j++) {
             if (*map == NOT_DECODED) {
-                ConcealBlock *source = (ConcealBlock *)area->work.unknown_28[index];
+                ConcealBlock *source = &((ConcealBlock *)area->work.unknown_28[index])[block];
+
                 decoder_dma_wait(dma[columns * i + j]);
-                source += block;
                 for (k = 0; k < 4; k++) {
                     h264mp_copy_rows_strides(source->luma, luma + luma_stride * (k >> 1) * 8 + (k & 1) * 8, 8, 8, source->luma_stride, luma_stride);
-                    h264mp_copy_rows_strides(source->chroma, cb + chroma_stride * (k >> 1) * 4 + (!(k & 1) ? 0 : 4), 4, 4, source->chroma_stride, chroma_stride);
-                    h264mp_copy_rows_strides(source->chroma + source->chroma_stride * source->chroma_rows, cr + chroma_stride * (k >> 1) * 4 + (!(k & 1) ? 0 : 4), 4, 4, source->chroma_stride, chroma_stride);
+                    h264mp_copy_rows_strides(source->chroma, cb + chroma_stride * (k >> 1) * 4 + ((k & 1) ? 4 : 0), 4, 4, source->chroma_stride, chroma_stride);
+                    h264mp_copy_rows_strides(source->chroma + source->chroma_stride * source->chroma_rows, cr + chroma_stride * (k >> 1) * 4 + ((k & 1) ? 4 : 0), 4, 4, source->chroma_stride, chroma_stride);
                     block++;
                     source = &((ConcealBlock *)area->work.unknown_28[index])[block];
                 }
