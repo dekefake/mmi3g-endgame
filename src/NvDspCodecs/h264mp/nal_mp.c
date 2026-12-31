@@ -25,7 +25,7 @@
 #include "../h264/nal.c"
 #include "h264mp_types.h"
 
-void fn_808f510c(H264Decoder *decoder);
+void h264mp_configure_dma_channels(void *decoder);
 int h264mp_mark_reference(H264Decoder *decoder);
 void h264mp_strip_trailing_bits(Bitstream *bits);
 int h264mp_parse_sei(H264Decoder *decoder, Bitstream *bits);
@@ -260,7 +260,7 @@ int h264mp_decode_nal(H264Decoder *decoder, NalBuffer *nal)
     case 1:
     case 5:
         h264mp_strip_trailing_bits(decoder->bits);
-        fn_808f510c(decoder);
+        h264mp_configure_dma_channels(decoder);
         result = h264mp_decode_slice(type == 5, header >> 5 & 3, decoder);
         break;
     case 6:

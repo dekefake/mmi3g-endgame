@@ -4,6 +4,8 @@
 
 #define NOT_DECODED 255
 
+void *memcpy(void *target, const void *source, unsigned size);
+
 typedef struct {
     unsigned char raw[12];
 } MainBlockMotion;
@@ -59,5 +61,29 @@ void fn_808ff260(int index, unsigned short column, unsigned short row, unsigned 
             }
         }
         slice_map += skip;
+    }
+}
+
+void H264(advance_mb)(unsigned short *mb_x, unsigned short *mb_y, int width, int count)
+{
+    int sum = *mb_x + count;
+    unsigned short x = sum;
+    unsigned short wrapped = sum - width;
+    int next_row = x >= width;
+
+    *mb_y += next_row;
+    if (!next_row)
+        wrapped = x;
+    *mb_x = wrapped;
+}
+
+void h264mp_copy_plane(const unsigned char *source, unsigned char *target, unsigned width, unsigned rows, int source_stride, int target_stride)
+{
+    unsigned i;
+
+    for (i = 0; i < rows; i++) {
+        memcpy(target, source, width);
+        target += target_stride;
+        source += source_stride;
     }
 }
