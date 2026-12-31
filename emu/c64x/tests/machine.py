@@ -149,17 +149,18 @@ class Machine:
     def queue(self, to_host, priority):
         return [q for q in self.queues if q[0] == to_host and q[1] == priority][0]
 
-    def send(self, ident, stream=0, args=(), rest=b"", priority=0):
+    def send(self, ident, stream=0, args=(), rest=b"", priority=0, sequence=None):
         _to, _priority, length, messages, write, read = self.queue(0, priority)
         index = self.u32(write)
         if (index + 1) % length == self.u32(read):
             raise DspError("the queue to the DSP is full")
-        self.sequence = (self.sequence + 1) & 0xffff
-        message = struct.pack("<HHI", ident, self.sequence, stream) + b"".join(struct.pack("<I", a & 0xffffffff) for a in args)
+        if sequence is None:
+            sequence = self.sequence = (self.sequence + 1) & 0xffff
+        message = struct.pack("<HHI", ident, sequence, stream) + b"".join(struct.pack("<I", a & 0xffffffff) for a in args)
         self.write(messages + MESSAGE * index, (message + rest).ljust(MESSAGE, b"\0"))
         self.set_u32(write, (index + 1) % length)
         self.dspint()
-        return self.sequence
+        return sequence
 
     def receive(self):
         found = []
