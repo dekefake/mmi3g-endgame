@@ -1631,7 +1631,7 @@
 8091cb28 h264bp_idma2_get_channels
 8091cbb4 h264bp_idma2_get_channel_count
 8091cbbc h264bp_idma2_change_channels
-8091cd10 fn_8091cd10
+8091cd10 h264bp_configure_dma_channels
 8091d040 fn_8091d040
 8091d1d8 fn_8091d1d8
 8091d69c h264bp_init_tables

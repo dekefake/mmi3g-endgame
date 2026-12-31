@@ -117,3 +117,59 @@ void H264(idma2_change_channels)(DecoderHandle *handle, IDMA2_ChannelRec *table)
     for (i = 0; i < DMA_CHANNELS; i++)
         decoder->dma[i] = table[i].handle;
 }
+
+#ifndef H264_MAIN
+
+void h264bp_configure_dma_channels(void *arg)
+{
+    H264Decoder *decoder = (H264Decoder *)arg;
+    IDMA2_Params params;
+    int i;
+
+    params.elemType = 2;
+    params.dstFrameIndex = 0;
+    params.dstElementIndex = 0;
+    params.srcElementIndex = 0;
+    params.srcFrameIndex = 0;
+    params.xType = 1;
+    decoder_dma_configure(decoder->dma[0], &params);
+    decoder_dma_configure(decoder->dma[4], &params);
+
+    params.xType = 0;
+    decoder_dma_configure(decoder->dma[2], &params);
+    decoder_dma_configure(decoder->dma[5], &params);
+    decoder_dma_configure(decoder->dma[6], &params);
+    decoder_dma_configure(decoder->dma[3], &params);
+    decoder_dma_configure(decoder->dma[23], &params);
+
+    fn_807d9a00(decoder->dma[2], 1);
+    fn_807d9a20(decoder->dma[2], 0);
+    fn_807d9a00(decoder->dma[5], 1);
+    fn_807d9a20(decoder->dma[5], 0);
+    fn_807d9a00(decoder->dma[6], 1);
+    fn_807d9a20(decoder->dma[6], 0);
+    fn_807d9a00(decoder->dma[3], 1);
+    fn_807d9a20(decoder->dma[3], 0);
+    fn_807d9a00(decoder->dma[23], 1);
+    fn_807d9a20(decoder->dma[23], 0);
+
+    params.xType = 2;
+    for (i = 0; i < 16; i++)
+        decoder_dma_configure(decoder->dma[i + 7], &params);
+    decoder_dma_configure(decoder->dma[24], &params);
+    decoder_dma_configure(decoder->dma[1], &params);
+    for (i = 0; i < 2; i++)
+        decoder_dma_configure(decoder->dma[i + 27], &params);
+
+    params.elemType = 0;
+    params.xType = 1;
+    params.dstFrameIndex = 0;
+    params.dstElementIndex = 0;
+    params.srcElementIndex = 0;
+    params.srcFrameIndex = 0;
+    decoder_dma_configure(decoder->dma[26], &params);
+    params.elemType = 2;
+    decoder_dma_configure(decoder->dma[25], &params);
+}
+
+#endif
