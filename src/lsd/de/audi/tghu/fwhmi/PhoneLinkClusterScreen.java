@@ -15,7 +15,7 @@ import de.audi.tghu.hmi.view.combi.CombiScreen;
 import de.audi.tghu.hmi.view.combi.CombiSignConverter;
 import java.util.Vector;
 
-public class AndroidAutoClusterScreen extends CombiScreen {
+public class PhoneLinkClusterScreen extends CombiScreen {
     public static final int ID = 190097;
     static final int SOURCE_CHOICE = 20167;
     static final int TRACK_NAME_LABEL = 20172;
@@ -29,9 +29,9 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     private static int cursor;
     private static int top;
     private static boolean pending;
-    private static AndroidAutoClusterScreen shown;
+    private static PhoneLinkClusterScreen shown;
 
-    public AndroidAutoClusterScreen(AbstractScreenFactory abstractScreenFactory) {
+    public PhoneLinkClusterScreen(AbstractScreenFactory abstractScreenFactory) {
         super(ID);
         Title title = new Title();
         title.setLogicalWidgetID(9);
@@ -61,7 +61,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     }
 
     static void refresh() {
-        AndroidAutoClusterScreen screen = shown;
+        PhoneLinkClusterScreen screen = shown;
         if (screen != null) {
             PhoneLink.clusterList();
             screen.paint();
@@ -99,7 +99,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
         if (n == 0 || bl) {
             items.removeAllElements();
             if (!stack.isEmpty()) {
-                items.addElement(new String[]{"U", "", AndroidAutoClusterScreen.sign(CombiSign.SYMBOL_FOLDER_UP) + ".."});
+                items.addElement(new String[]{"U", "", PhoneLinkClusterScreen.sign(CombiSign.SYMBOL_FOLDER_UP) + ".."});
             }
         }
         path = string;
@@ -123,7 +123,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
         } else if (string.equals("L")) {
             n2 = n == 1 ? CombiSign.SYMBOL_PLAYLIST_ORDNER : (n == 4 ? CombiSign.SYMBOL_POD_CAST_ORDNER : CombiSign.SYMBOL_AUDIO_ORDNER);
         }
-        items.addElement(new String[]{string, string2, n2 > 0 ? AndroidAutoClusterScreen.sign(n2) + string3 : string3});
+        items.addElement(new String[]{string, string2, n2 > 0 ? PhoneLinkClusterScreen.sign(n2) + string3 : string3});
     }
 
     private static String sign(int n) {
@@ -132,12 +132,12 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     }
 
     static void end() {
-        synchronized (AndroidAutoClusterScreen.class) {
+        synchronized (PhoneLinkClusterScreen.class) {
             if (stack.isEmpty() && path != null && total <= received() && !items.contains(DISPLAY_OFF)) {
                 items.addElement(DISPLAY_OFF);
             }
         }
-        AndroidAutoClusterScreen screen = shown;
+        PhoneLinkClusterScreen screen = shown;
         if (screen != null) {
             screen.paint();
         }
@@ -165,7 +165,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
         }
         PhoneLink.clusterKey("turn " + wheelButtonEvent.getKeyCode() + " " + wheelButtonEvent.getDirection() + " " + n);
         String string = null;
-        synchronized (AndroidAutoClusterScreen.class) {
+        synchronized (PhoneLinkClusterScreen.class) {
             cursor += wheelButtonEvent.getDirection() == 0 ? -n : n;
             if (cursor >= items.size()) {
                 cursor = items.size() - 1;
@@ -188,7 +188,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     public void keyPressed(KeyEvent keyEvent) {
         PhoneLink.clusterKey("press " + keyEvent.getKeyCode());
         String string = null;
-        synchronized (AndroidAutoClusterScreen.class) {
+        synchronized (PhoneLinkClusterScreen.class) {
             if (cursor < items.size()) {
                 String[] stringArray = (String[])items.elementAt(cursor);
                 if (stringArray[0].equals("D")) {
@@ -223,7 +223,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
 
     public void paint() {
         CombiElementBank combiElementBank = CombiElementBank.getInstance();
-        synchronized (AndroidAutoClusterScreen.class) {
+        synchronized (PhoneLinkClusterScreen.class) {
             if (cursor < top) {
                 top = cursor;
             }
@@ -237,7 +237,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
                 combiTextElement.dirty = true;
             }
             CombiTextElement combiTextElement = combiElementBank.getTextElementAt(13);
-            combiTextElement.text = title != null ? title : (AndroidAutoClusterScreen.bluetooth() ? "Bluetooth" : "Android Auto");
+            combiTextElement.text = title != null ? title : (PhoneLinkClusterScreen.bluetooth() ? "Bluetooth" : "Android Auto");
             combiTextElement.dirty = true;
             CombiCursorBarElement combiCursorBarElement = combiElementBank.getCursorBarElement();
             combiCursorBarElement.position = cursor - top;
@@ -252,7 +252,7 @@ public class AndroidAutoClusterScreen extends CombiScreen {
     private static class Title extends CombiLabel {
         protected void updateText() {
             super.updateText();
-            boolean bl = AndroidAutoClusterScreen.bluetooth();
+            boolean bl = PhoneLinkClusterScreen.bluetooth();
             if (this.text == null || !bl && this.text.equals("Android Auto")) {
                 this.text = "";
             }

@@ -2172,7 +2172,7 @@ The pieces:
   and the bar, not from the complete title (element 9) that the stock title labels write, so the widget, added
   after them, copies element 9 into element 11 (`addDirtyCombiElements`) and marks the one in use dirty when the bar
   comes or goes. Without that the page had  the bar and no title. The list pages (190006, 190007, 190017, 190096, 190098) cannot come from MME, which has one device track
-  and no list; for both stream sources the cluster state machine goes to a state of its own with `AndroidAutoClusterScreen`
+  and no list; for both stream sources the cluster state machine goes to a state of its own with `PhoneLinkClusterScreen`
   (below): the phone's media browser for Android Auto when the phone offers one, the previous/next list otherwise
   and for Bluetooth. Skip from that list is the content's hard key listener (`SourceController.skip`: button 20107
   or 20108, what the stock next and previous buttons send it).
@@ -2199,7 +2199,7 @@ The pieces:
   before is Bluetooth audio, source 12 stays`): going back would send play again and undo the pause. At the end of
   the session the Bluetooth source comes back like any source before. The cluster list follows the source through the
   cluster state machine (below); the end of a session and a phone without browser refill the page that is up
-  (`AndroidAutoClusterScreen.refresh`).
+  (`PhoneLinkClusterScreen.refresh`).
 
 Not yet: with the radio screen itself showing while the phone has taken the source, the steering wheel's station
 keys do not take the audio back (the tuner ignores them without the focus); TUN and a station select do.
@@ -2227,7 +2227,7 @@ The HMI asks with `B G <start> <path>` (get node `0x8005`, no album art) and `B 
 path, unsolicited nodes) is checked with `aa-host -B` on the laptop: `g`/`G` ask for `""`/`"/"`, `-B` walks the
 tree from every node received, all as `[media]` lines.
 
-Cluster: `AndroidAutoClusterScreen` (combi screen 190097, a free ID in `CombiScreenFactory`; list frame, logical
+Cluster: `PhoneLinkClusterScreen` (combi screen 190097, a free ID in `CombiScreenFactory`; list frame, logical
 widget 2, style 2) writes its four lines (text elements 1-4), the line under the top line (13: the browser folder,
 else "Android Auto" or "Bluetooth" by the source model 20167) and the cursor bar into `CombiElementBank` itself;
 the top line (9) is a `CombiLabel` bound to the media application's track name label (20172). The rows are not a

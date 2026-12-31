@@ -18,7 +18,7 @@ public class PhoneLinkScreen extends ScreenWidget implements TimerListener {
     private static volatile boolean pictured;
     private static PhoneLinkScreen shown;
     private final PhoneLinkWait waiting = new PhoneLinkWait();
-    private final Timer fadeTimer = new Timer("AndroidAutoFade", 460L, true, new TimerSyncer(this));
+    private final Timer fadeTimer = new Timer("PhoneLinkFade", 460L, true, new TimerSyncer(this));
 
     public PhoneLinkScreen(AbstractScreenFactory abstractScreenFactory) {
         super(ID);

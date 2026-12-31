@@ -66,7 +66,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
     private boolean entered;
     private int litKey;
     private KeyEvent pending;
-    private final Timer keyTimer = new Timer("AndroidAutoKey", KEY_LONG_MS, true, new TimerSyncer(this));
+    private final Timer keyTimer = new Timer("PhoneLinkKey", KEY_LONG_MS, true, new TimerSyncer(this));
     private OutputStream log;
     private static final String TRAIL_SWITCH = "/HBpersistence/aa_trail";
     private static final String TRAIL_FILE = "/HBpersistence/aa-hmi_trail.log";
@@ -279,7 +279,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         if (link != null && SourceController.currentSourceType() == ANDROID_AUTO_SOURCE && link.session && link.browse) {
             if (link.skipShown) {
                 link.skipShown = false;
-                AndroidAutoClusterScreen.reset();
+                PhoneLinkClusterScreen.reset();
             }
             link.listContent();
             link.log("cluster list: media browser");
@@ -288,16 +288,16 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
                 link.skipShown = true;
                 link.log("cluster list: skip list");
             }
-            AndroidAutoClusterScreen.skipList();
+            PhoneLinkClusterScreen.skipList();
         }
     }
 
     private void listContent() {
-        if (AndroidAutoClusterScreen.hasItems()) {
+        if (PhoneLinkClusterScreen.hasItems()) {
             return;
         }
         if (!this.browse) {
-            AndroidAutoClusterScreen.skipList();
+            PhoneLinkClusterScreen.skipList();
         } else if (!this.listWanted) {
             this.listWanted = true;
             this.send("B G 0 ");
@@ -308,7 +308,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         this.browse = false;
         this.listWanted = false;
         this.log("media browser not offered by the phone");
-        AndroidAutoClusterScreen.refresh();
+        PhoneLinkClusterScreen.refresh();
     }
 
     static void skip(boolean bl) {
@@ -320,7 +320,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
     }
 
     private synchronized void browserReady() {
-        if (AndroidAutoClusterScreen.hasItems()) {
+        if (PhoneLinkClusterScreen.hasItems()) {
             this.listWanted = false;
         }
     }
@@ -355,11 +355,11 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
                 catch (Throwable throwable) {
                 }
             }
-            AndroidAutoClusterScreen.item(string2.substring(6), stringArray[1], string3, n4);
+            PhoneLinkClusterScreen.item(string2.substring(6), stringArray[1], string3, n4);
         } else if (string2.equals("AAB NONE")) {
             this.browserNone();
         } else if (string2.equals("AAB END")) {
-            AndroidAutoClusterScreen.end();
+            PhoneLinkClusterScreen.end();
             this.browserReady();
         } else if (string2.startsWith("AAB ROOT") || string2.startsWith("AAB SOURCE") || string2.startsWith("AAB LIST")) {
             int n = 0;
@@ -371,7 +371,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
             }
             catch (Throwable throwable) {
             }
-            AndroidAutoClusterScreen.node(stringArray.length > 1 ? stringArray[1] : "", stringArray.length > 2 ? stringArray[2] : "", n, n2);
+            PhoneLinkClusterScreen.node(stringArray.length > 1 ? stringArray[1] : "", stringArray.length > 2 ? stringArray[2] : "", n, n2);
         }
     }
 
@@ -607,7 +607,7 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         while (true) {
             try {
                 final Socket socket = serverSocket.accept();
-                Thread thread = new Thread("AndroidAutoClient"){
+                Thread thread = new Thread("PhoneLinkClient"){
 
                     public void run() {
                         PhoneLink.this.serve(socket);
@@ -1022,9 +1022,9 @@ public class PhoneLink implements Runnable, DSIAudioManagementListener, TimerLis
         this.pending = null;
         this.keyTimer.cancel();
         this.pttDown = false;
-        AndroidAutoClusterScreen.reset();
+        PhoneLinkClusterScreen.reset();
         this.navEnd();
-        AndroidAutoClusterScreen.refresh();
+        PhoneLinkClusterScreen.refresh();
         PhoneLinkWait.fault(null);
         if (bl || this.entered) {
             this.log("session over" + (this.entered ? ", leaving Android Auto (SM event " + SMEvent.ANDROID_AUTO_END + ")" : ""));
