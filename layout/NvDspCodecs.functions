@@ -691,6 +691,7 @@
 8085a628 64 src/NvDspCodecs/h264mp/bufapi_mp.c .const 4.32 -o2 -ml3 -mt
 8085a68c c src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .const 4.32 -o2 -ml3 -mt
 8085a698 c src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .const 4.32 -o2 -ml3 -mt
+8085a6a8 10 src/NvDspCodecs/h264mp/spatial_direct_mp.c .const 4.32 -o2 -ml3 -mt
 8085a6c8 a src/NvDspCodecs/h264mp/cabac_header_mp.c .const 4.32 -o2 -ml3 -mt
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
 8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
@@ -1273,6 +1274,7 @@
 809cde60 4e8 src/NvDspCodecs/h264mp/bslice_direct_mp.c .text_mbaff 4.32 -o2 -ml3 -mt
 809d0560 83c src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_parse_bsi 4.32 -o2 -ml3
 809d0d9c 2c4 src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_read_bsi 4.32 -o2 -ml3
+809d1080 a40 src/NvDspCodecs/h264mp/spatial_direct_mp.c .text 4.32 -o2 -ml3 -mt
 809d1ac0 8 src/NvDspCodecs/cal/buf_alg.c .text=_buf_num_alloc 4.32 -o2 -mt -ml3
 809d1ac8 a0 src/NvDspCodecs/cal/buf_alg.c .text=_buf_init 4.32 -o2 -mt -ml3
 809d1b68 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_moved 4.32 -o2 -mt -ml3
