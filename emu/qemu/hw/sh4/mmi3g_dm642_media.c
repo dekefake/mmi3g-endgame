@@ -158,6 +158,13 @@ void mmi3g_dm642_set_pcm_sink(DM642PcmSink sink, void *opaque)
     pcm_sink_opaque = opaque;
 }
 
+void dm642_media_pcm(const int16_t *frames, unsigned count, unsigned rate)
+{
+    if (pcm_sink) {
+        pcm_sink(pcm_sink_opaque, frames, count, rate);
+    }
+}
+
 static uint8_t *dsp(DM642Media *m, uint32_t addr, unsigned size)
 {
     return m->ops.mem(m->ops.opaque, addr, size);

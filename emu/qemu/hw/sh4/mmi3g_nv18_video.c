@@ -171,7 +171,13 @@ static void video_fill(NV18Video *v, unsigned i)
         if (pic) {
             dsp_line(pic, p, line / 2, 2 * y + i, 2 * lines);
             if (!y && !i && line >= ID_BYTES) {
-                dsp_stamp(p, 0, pic->serial, 0);
+                if (pic->stamped) {
+                    for (unsigned k = 0; k < ID_BYTES / 2; k++) {
+                        p[2 * k + 1] = pic->y[k];
+                    }
+                } else {
+                    dsp_stamp(p, 0, pic->serial, 0);
+                }
             }
             memory_region_set_dirty(vram, o, line);
             continue;
