@@ -16,6 +16,13 @@ UNITS = "layout/NvDspCodecs.units"
 FUNCTIONS = "layout/NvDspCodecs.functions"
 IMPROVED = "layout/NvDspCodecs.improved"
 SYMBOLS = "layout/NvDspCodecs.symbols"
+C64AVC = "com/c64avc/src"
+C64AVC_SOURCES = """c64avc_tables.c c64avc_bitstream.c c64avc_dpb.c c64avc_qdma.c c64avc_cabac.c c64avc_intra.c c64avc_mc.c c64avc_itrans.c
+c64avc_deblk.c c64avc_dec.c c64x/c64avc_cabac_mb.asm c64x/c64avc_cabac_mv.asm c64x/c64avc_cabac_p.asm c64x/c64avc_cabac_res.asm
+c64x/c64avc_cabac_resw.asm c64x/c64avc_cabac_tail.asm c64x/c64avc_deblk_c64x.asm c64x/c64avc_dec_c64x.asm c64x/c64avc_intra_c64x.asm
+c64x/c64avc_itrans_c64x.asm c64x/c64avc_jmp_c64x.asm c64x/c64avc_mc_c64x.asm c64x/c64avc_qdma_c64x.asm"""
+C64AVC_USES = """nv_mem_calloc nv_mem_alloc nv_mem_free heap_video heap_internal var_8093e6f4 dman_release_channels memtab_free av_stream_get_pts
+video_display_get_frame video_display_close pcipic_queue_picture codec_event_pool_free codec_base_free"""
 CC = "$GCC_TIC6X/bin/tic6x-elf-gcc -march=c64x -mlittle-endian -ffreestanding"
 
 
@@ -77,7 +84,20 @@ def build(b):
     improved = {name: list(units) for name, units in needs.items()}
     functions(b, improved, section, compilers, [["%x" % address, "%x" % size, source, name, *flags] for address, size, source, name, flags
                                                 in ticoff.lines(layout) if source in changed], layout, "improved/", " -DIMPROVED")
-    image(b, improved, layout, "improved/", pcipic)
+    image(b, improved, layout, "improved/", [pcipic, lambda b, program: c64avc(b, program, compilers["5.1.0"])])
+
+
+def c64avc(b, program, cgt):
+    folder, place = b.folder + "/c64avc", "improved/c64avc/"
+    upstream = b.run("c64avc-src", "nix build --out-link $out .#c64avc-src")
+    flags = "-mv6400 -o3 --mem_model:data=far -mi2000 -DNDEBUG -DIMPROVED '-D__attribute__(x)=' -i%s -i%s/%s -i%s/wrappers -i%s -i%s/include" % (
+        folder, upstream, C64AVC, b.folder, cgt, cgt)
+    sources = [folder + "/avchigh.c", folder + "/intrinsics.c"] + ["%s/%s/%s" % (upstream, C64AVC, name) for name in C64AVC_SOURCES.split()]
+    headers = [path for path in b.files(b.folder) if path.endswith(".h")]
+    objects = [b.run("%s%s.obj" % (place, os.path.splitext(os.path.basename(source))[0]), "$python tools/ticompile.py %s %s $out -- %s%s" % (cgt, source, flags, " -ml3" * source.startswith(folder)),
+                     needs=[cgt, upstream, *headers] + [source] * source.startswith(folder)) for source in sources]
+    names = b.run(place + "image.cmd", "$BINUTILS_TIC6X/bin/tic6x-elf-nm $in | awk '$$3 ~ /^(%s)$$/ { print \"_\" $$3 \" = 0x\" $$1 \";\" }' > $out" % "|".join(C64AVC_USES.split()), program)
+    return b.run(place + "c64avc.out", "%s/bin/lnk6x -q -x -m $outdir/%sc64avc.map -o $out $in -l %s/lib/rts6400.lib" % (cgt, place, cgt), *objects, folder + "/avchigh.cmd", names)
 
 
 def pcipic(b, program):
@@ -90,7 +110,7 @@ def pcipic(b, program):
                  *objects, needs=[folder + "/pcipic.ld", program])
 
 
-def image(b, needs, layout, place="", added=None):
+def image(b, needs, layout, place="", added=()):
     *asm, script = b.run(["%sasm/%s.s" % (place, name) for name in needs] + [place + "asm/link.lds"],
                          "$python tools/dspasm.py $in %s %s %s %s $outdir/%sasm" % (LAYOUT, UNITS, layout, SYMBOLS, place), b.firmware(orig),
                          needs=[LAYOUT, UNITS, *layout.split("+"), SYMBOLS])
@@ -99,5 +119,5 @@ def image(b, needs, layout, place="", added=None):
                for name, source in zip(needs, asm)]
     program = b.run(place + "NvDspCodecs.linked", "$BINUTILS_TIC6X/bin/tic6x-elf-ld -EL -e 0 --no-warn-rwx-segments -T %s "
                     "-o $out $in" % script, *objects, needs=[script])
-    more = [added(b, program)] if added else []
+    more = [add(b, program) for add in added]
     b.run(place + out, "$python tools/dspelf.py %s %s $out %s" % (program, LAYOUT, " ".join(more)), program, *more, needs=[LAYOUT])

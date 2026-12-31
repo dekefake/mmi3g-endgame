@@ -161,7 +161,7 @@ int codec_base_init(Codec *codec, int heap)
     codec->flush = 0;
     codec->unknown_360[0] = 0;
     codec->current_low_water_mark = codec->low_water_mark;
-    codec->unknown_224 = 0;
+    codec->packet_left = 0;
     codec->end_of_stream = 0;
     codec->state = 0;
     codec_command_queue_create(task, COMMAND_COUNT, heap);

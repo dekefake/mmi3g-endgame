@@ -18,8 +18,25 @@ def contents(path):
     return {data[names + h[0]:data.index(b"\0", names + h[0])].decode(): (h[3], data[h[4]:h[4] + h[5]]) for h in headers}
 
 
+def coff(data):
+    count, optional = struct.unpack_from("<H", data, 2)[0], struct.unpack_from("<H", data, 16)[0]
+    for at in range(22 + optional, 22 + optional + 48 * count, 48):
+        _, address, size, raw = struct.unpack_from("<4I", data, at + 8)
+        flags = struct.unpack_from("<I", data, at + 40)[0]
+        if size and not flags & 0x13:
+            yield address, bytes(size) if flags & 0x80 else data[raw:raw + size]
+
+
 def loaded(path):
     data = open(path, "rb").read()
+    if data[:4] != b"\x7fELF":
+        parts = sorted(coff(data))
+        start, blob = parts[0][0], b""
+        for address, part in parts:
+            if address < start + len(blob):
+                raise SystemExit("%s: sections overlap at %x" % (path, address))
+            blob = blob.ljust(address - start, b"\0") + part
+        return start, blob + bytes(-len(blob) % 32)
     shoff, shnum = struct.unpack_from("<I", data, 0x20)[0], struct.unpack_from("<H", data, 0x30)[0]
     headers = [struct.unpack_from("<10I", data, shoff + 40 * i) for i in range(shnum)]
     parts = sorted((h[3], bytes(h[5]) if h[1] == 8 else data[h[4]:h[4] + h[5]]) for h in headers if h[2] & 2 and h[5])

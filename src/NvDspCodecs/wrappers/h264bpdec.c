@@ -1,10 +1,12 @@
 #line 1 "h264bpdec.c"
 #include "video_codec.h"
+#include "h264bpdec.h"
 
 #define CODEC_TYPE_H264BP 0x1000
 #define VIDEO_CODEC_ID_H264BP 1
 
 #ifdef IMPROVED
+#include "../c64avc/avchigh.h"
 #define MAX_WIDTH 800
 #define FIELD_ORDER 1
 #define QUEUE_PICTURE pcipic_queue_picture
@@ -13,26 +15,6 @@
 #define FIELD_ORDER 0
 #define QUEUE_PICTURE video_display_queue_picture
 #endif
-
-typedef struct {
-    Codec codec;
-    VideoHandle *handle;
-    unsigned unknown_508;
-    unsigned short unknown_512;
-    unsigned short width;
-    unsigned short height;
-    VideoParams params;
-    void *input_buffers[3];
-    int input_sizes[3];
-    void *output_buffers[3];
-    int output_sizes[3];
-    XDM_BufDesc input;
-    XDM_BufDesc output;
-    unsigned unknown_840[3];
-    unsigned unknown_852;
-    unsigned frame_needed;
-    unsigned unknown_860;
-} H264BpDecoder;
 
 static VideoFrame *h264bpdec_frame;
 
@@ -185,6 +167,10 @@ int h264bpdec_delete(Codec *codec)
     VideoHandle *handle = decoder->handle;
     void *dma_functions = var_8093e6f4;
 
+#ifdef IMPROVED
+    if (AVCHIGH->remove(codec))
+        return 0;
+#endif
     codec_event_pool_free(codec, VIDEO_EVENT_COUNT, heap_video);
     codec_base_free(codec, heap_video);
     if (codec->created == 1) {
@@ -242,6 +228,10 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
     unsigned short pts_valid = 0;
     long long pts = 0;
 
+#ifdef IMPROVED
+    if (AVCHIGH->process(codec, consumed, &result))
+        return result;
+#endif
     if (!codec->flush) {
         av_stream_get_pts(codec, 0, &pts_valid, &pts);
         if (decoder->frame_needed) {

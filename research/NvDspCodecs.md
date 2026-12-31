@@ -144,6 +144,38 @@ car. The cause is not proven; what is known:
   (TI E2E thread 28594, no answer). The errata (SPRZ196K) lists no such case, and the stock host code reads and
   writes DSP memory all the time.
 
+## H.264 High in the improved image
+
+The stock decoders stop at Baseline (H264BP) and Main; CarPlay sends High. The improved image carries c64avc
+(github.com/wdijahah/bmw-cic-mmi, `com/c64avc`, GPL-3.0: the improved image with it is under that licence), a High
+decoder for the DM642 with hand-written C64x kernels. It decodes CABAC streams with I and P pictures, progressive, 4:2:0,
+8 bit; CAVLC, Baseline, B pictures and interlace are rejected.
+
+- The source is not in the repo: `nix/toolchains.nix` fetches it at a fixed commit (`c64avc-src`) and `build.py` compiles it
+  unchanged with TI 5.1.0 `-o3`, far data. Upstream builds with 7.4.24; 5.1.0 has no `__attribute__` (defined away on the
+  command line) and lacks `_mpy2ll`, `_hill` and `_loll`, which `src/NvDspCodecs/c64avc/intrinsics.c` supplies as functions
+  and `c6x.h` there declares (undeclared they return `int` and the 4x4 DC transform is wrong).
+- It is one more load record, 118 KB at 0x80028000, linked by TI's linker with its own run-time helpers. Uninitialised data
+  is in the record as zeros, because nothing runs `.cinit` for it. `avchigh.c` is the glue; it reaches the image through
+  the names in `C64AVC_USES` (`build.py`), and the image reaches it through the two pointers at 0x80028000 (`avchigh.h`).
+- 0x80028000-0x80100000 has no load record, heap or symbol in the image. Whether it is unused on the car is not checked.
+- `h264bpdec_process` asks the glue first. Until an SPS is seen the stock decoder runs. A Baseline SPS (profile 66) keeps
+  it for the session. Any other profile frees the stock algorithm and creates c64avc: 78 KB from `heap_internal` (92 KB
+  in all, shared with audio) and 6 MB from `heap_video`. When that fails, every `process` call fails.
+- A NAL is decoded when the next start code is in the buffer, or when the host packet is complete (`packet_left` 0): the
+  host has to send an access unit as one packet, as Android Auto does. Otherwise the call consumes nothing and sets the
+  low-water mark to what is there, so the task waits for more data.
+- Pictures go out through c64avc's row callback, from internal memory by QDMA into the display frame (planar 4:2:2,
+  800 wide, chroma lines doubled), and are queued like H264BP's, so the video port and pcipic see no difference.
+  Pictures wider than 800 or higher than 480 are decoded but not shown.
+- c64avc writes the QDMA registers itself, with interrupts off for the five writes, and waits by polling a marker copy.
+- Its code runs from SDRAM through the cache; upstream keeps 59 KB of it in internal memory, which is not free here.
+
+Tested in a C64x interpreter outside the repo, from the built image with the framework calls replaced: probe, switch,
+whole and split packets, delete; 800x480 High streams come out bit for bit as ffmpeg decodes them. A picture took 6.4 to
+6.8 million cycles for a quiet stream and 13 to 15 million at 4 Mbit/s, without cache misses and with QDMA at no cost, so
+the car will be slower. Not run on the car or in the emulator. The host side for CarPlay does not exist.
+
 ## C units
 
 - `layout/NvDspCodecs.units`: `address size source [flags]`, one object per file, sorted by address. The object must be
