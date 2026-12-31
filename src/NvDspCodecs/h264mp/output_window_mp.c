@@ -29,8 +29,31 @@ typedef struct {
     unsigned char mb_height;
 } MainOutputWindow;
 
-void h264mp_set_top_part(void)
+void h264mp_set_top_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y, int columns)
 {
+    part->y = window->top - mb_y * 16 + (mb_y != 0) * window->margin_y;
+    if (window->right >= (batch + 1) * window->columns * 16) {
+        part->luma_width = columns * 16 + window->margin_x;
+        part->chroma_width = columns * 8 + window->margin_x;
+    } else {
+        part->luma_width = columns * 16;
+        part->chroma_width = part->luma_width >> 1;
+        part->last_luma = 1;
+        part->last_chroma = 1;
+    }
+    part->height = window->mb_height - window->top + mb_y * 16 - window->margin_y;
+    part->luma_x = 0;
+    part->chroma_x = 0;
+    part->copy_luma = 1;
+    part->copy_chroma = 1;
+    part->luma_step = columns * 16;
+    part->chroma_step = columns * 8;
+    if (window->chroma_pending == 1) {
+        part->chroma_x = (window->left >> 1) - batch * (window->columns * 8) + window->margin_x;
+        window->chroma_pending = 0;
+        part->chroma_width = part->chroma_width - part->chroma_x;
+        part->chroma_step = part->chroma_width;
+    }
 }
 
 void h264mp_set_middle_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y, int columns)
