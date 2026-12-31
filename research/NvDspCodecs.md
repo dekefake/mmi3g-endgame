@@ -177,7 +177,7 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - One file, several sections: a function can sit in another section than its file mates by `#pragma CODE_SECTION`. The caller then keeps values in `a16`-`a31` across calls to
   functions defined above it, which a separate file never does. High registers live across a call name the file the function belongs to. Confirmed on 0x809326c4 and 0x80935820.
 - A function that does not start on a 32-byte boundary shares file and section with the one before it: the linker aligns every file's section. `drafts/dsp-neon-layout/files.md` (outside the tree)
-  lists the probable original file of all 520 H.264 functions. One file each in both decoders: concealment from `conceal_dma.c` to `copy_plane.c`; output window with the deblocking reference;
+  lists the probable original file of all 520 H.264 functions. One file each in both decoders: concealment (`conceal_frame.c`); output window with the deblocking reference;
   output rows with the picture deblocking. In Main also the direct prediction with 0x809cad00 and 0x809cde60-0x809ce35f, and `h264mp_inter_predict` with `copy_block_rows_mp.c`.
 - Testing a function behind a `.gap` one whose draft has the wrong length: pass `--gap <function>=<real size>`, else it sits at a wrong position.
 - Resetting a motion entry in the order `mv[0]`, `mv[1]`, `unknown_6`, `unknown_5`, `unknown_7`, `ref_idx` gives the image's stores. A second `if` for a choice that depends
@@ -208,6 +208,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `(Type *)(handle + 1)` keeps the origin of a pointer for `-mt`, `(Type *)((int)handle + 4)` loses it.
 - AAC's original files: 0x8093f740-0x8094109f is one (`aac_window.c`, the Huffman decoder, `aac_read_scale_factor`); `aac_interface.c` spans 0x80987b80-0x809884bf and the `aac_alg_*` functions
   of `.text`; `aac_core_attach.c` and `aac_bit_buffer.c` are one; `aac_state_size` is the end of `aac_state.c`.
+- `x * 16 + y * 16 * stride` with `unsigned stride`, `x` first, keeps the 32-bit multiply; `int stride` or `y` first is factored. One local per stride, not one reused.
+- The sign of a struct field's type decides over an `extu`, and with it how many registers a callee uses and whether its caller in the same file matches: `short mv_indices` closed
+  both `.text_mbaff` functions. A parameter as `unsigned short` keeps the compiler from sharing its register with an `int` argument.
+- `== 5u` in the outer test and `== 5` in the inner one are not merged. Neighbouring array elements are stored with `stndw`, separate fields one by one.
 - Spill slots are numbered in the order of their first store. Calls with seven or more arguments use `a10`, `b10`, `a12` and `b12`, so nothing that lives across them
   is there. A `void *` parameter read into typed locals keeps the pointer in two registers. A nested member, `mb->position.x`, is not hoisted over an `if` with a
   store in it, a direct one is.
@@ -286,18 +290,20 @@ Words that differ of the function's length, best draft:
 | `h264bp_update_slice_group_map` | right length, 171 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` (ours `a17`); the limits are `units < size ? units : size`; 1,024 declaration orders and 16 forms of the product tried |
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried |
 | `h264mp_decode_gaps_in_frame_num` | 7 of 215 words: the offsets 1076 and 1284 in the other register of a pair; shares `frame_gap.c` with Baseline, which matches; 10 forms tried |
-| `h264mp_delete_st_node_or_make_lt` | not retried with the form that closed Baseline's (`next->prev_short` in the loop, no local for it) |
 | `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once; 25 forms tried. Baseline 166 of 242 with a local for `poc_buf_id_map` after the `num_gaps` test (draft outside the tree) |
-| `h264mp_start_picture`, `h264mp_max_dpb_frames`, `h264bp_output_next` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms; unsigned operands look like a match in `dspmatch.py` but call `_divu`, the image `_divi`); 9 of 184 (draft outside the tree: `num_pending--` before the store to `map[index][2]`), `a11` and `a12` swapped; 24 orders of the last stores tried |
+| `h264mp_start_picture`, `h264mp_max_dpb_frames` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms; unsigned operands look like a match in `dspmatch.py` but call `_divu`, the image `_divi`) |
 | `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
 | `h264bp_strip_trailing_bits` | 5 of 43 words: the two `size >> 5` shifts feed the opposite branches; its source differs from Main's; 36 forms tried, libavc's own is far off (34) |
-| `h264mp_cabac_mvd_component` | 7 of 107 words differ (draft outside the tree) |
 | `h264bp_read_pcm_mb` | 35 of 165 differ, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
 | 0x8092b040 (`edge_rows.c`) | 39 of 103 words, registers of the B side only: the image loads `top_cb` before `top_cr` and reuses the size register for the stride; 11 places of the source pointers were worse, 35 more strides and orders without gain |
 | 0x80927014 (`start_code.c`, access unit loop) | 272 of 272 long, 202 operations in order; 13 forms of the start code test tried |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
 | 0x8091d040, 0x8091d1d8 | 77 of 97 with `unsigned char columns`; 303 of 311 words long the second |
-| `h264bp_conceal_frame`, 0x80922a20, 0x80922c88, 0x80923568 | one file from `conceal_dma.c` to `copy_plane.c` (draft `conceal_merged_9words.c`): 0x80923568 9 of 180 (`b4` and `b6` swapped, five places in the schedule), `h264bp_conceal_frame` right length, 531 of 534 |
+| `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | drafts in `dsp-neon-layout-2`: 507 of 534, 123 of 140 and 132 of 144 (the image computes the chroma offset again for Cr, ours reuses it), 358 of 361, 128 of 134, 4 of 180 (a load hoisted into the delay slot of the second `h264bp_copy_rows` call; `int r = source->chroma_rows` before that call fixed the rest) |
+| 0x808feacc, 0x808fe900 (Main's concealment DMA) | drafts in `dsp-neon-layout-2`: 3 of 113 (operand order of one multiply pair, 150 forms), 24 of 115 |
+| `h264mp_decode_slice` | draft in `dsp-neon-main-2`, 167 of 1,029, right length: start and end match, the middle keeps `field_pic_flag` in `a12` where the image does not |
+| `h264mp_end_of_picture` (0x808f12b0), 0x80906c68 (`set_bottom_part`) | drafts in `dsp-neon-main-2`: 14 of 238 (only `b10` and `b12` swapped), 4 of 74 (only `a18` and `a19` swapped, 100 forms) |
+| 0x808f8238, 0x808f8578, 0x808fa258 | drafts in `dsp-neon-main-2`: 178 of 208 (order of 50 stores), 53 of 150, 106 of 108 with the image's loop |
 | 0x809227c0, 0x809232b8 | 136 of 152 words: the image multiplies `y * 16` and `y * 8` as 32-bit values and does not share the last chroma offset (16 forms); 134 of 135, it adds 2 to `width >> 4` a second time for the map multiply (40 forms) |
 | `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
 | `h264bp_init` (0x8091d980, 1,392 bytes) | right length, 60% aligned without registers: the image spills `records` at entry and reloads it at each use, `&decoder->chroma_stride` in `a14`; 60 declaration orders, 128 type and 64 structure toggles tried |
@@ -308,11 +314,10 @@ Words that differ of the function's length, best draft:
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264mp_slice_p` | right length: registers of two loops (at 0x244 and 0x3a4), and the image shares the zero stores of the deblocking branches, ours has them twice; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count |
-| `h264mp_get_mb_info_cavlc_nonmbaff` | right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
-| 0x809cde60 (`mbaff_cross_pmbair`), 0x809ce210 (`fld_to_mbaff`) | drafts outside the tree: right length, the image keeps the decoder and the constants 129 and 1 on the B side (36 forms); the second differs only in `a21` and `a22`, which follow from the first |
-| 0x8095d760 (`ih264d_process_inter_mb`), 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808ff260, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 52 of 113 words (the last 74 match, the strides are loaded after the branch), 59 of 122 (as Baseline's 0x8092b040), 122 of 138, 94 of 121, 124 of 124, 205 of 206, 225 of 233 (the last 66 match, one word shifted) |
+| `h264mp_get_mb_info_cavlc_nonmbaff` | 82 of 114, right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
+| 0x8095d760 (`ih264d_process_inter_mb`), 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 52 of 113 words (the last 74 match, the strides are loaded after the branch), 39 of 122 (as Baseline's 0x8092b040; in one file with 0x809056c0 and 0x809060bc), 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | 0x808ff470 (row copy with strides) | draft outside the tree, 17 of 63 words; 486 type combinations and 265 `#line` values tried |
-| `h264mp_cabac_init_contexts` | 76 of 135 words at best, eleven places of the default contexts tried |
+| `h264mp_cabac_init_contexts` | 39 of 135 words at best, eleven places of the default contexts tried |
 | `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
 | `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | 98 and 29 of 146 words agree: zero and `state[3]` in `a5` and `a7`, load order of the direct block; the records on the A side in the image. 36 field orders and 250 declaration orders, 120 declaration orders tried. The image passes the copy struct by value, the callees read it through a pointer: an old-style definition or another prototype per file would explain it |
 | Main output window, 0x809062a0-0x80906d90 | top part 10 of 81 words (`margin_y` and `top` in `b8` and `b9` swapped; 840 forms, 68 `#line` values), draft outside the tree; the bottom part is 0x80906c68 (296 bytes, 59 of 75 aligned), so the gap at 0x809068e0 covers two functions; the middle part 25 of 89, registers of the B side only (32 store orders) |
