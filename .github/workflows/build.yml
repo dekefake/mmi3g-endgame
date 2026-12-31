@@ -39,6 +39,8 @@ jobs:
         include:
           - fw: hnav
             out: out/build-hnav
+          - fw: hnav-us
+            out: out/build-hnav-us
           - fw: bnav
             out: out/build-bnav
     steps:

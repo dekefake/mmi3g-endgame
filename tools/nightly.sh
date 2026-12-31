@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage='usage: nightly.sh <commit> <HNav zip> <BNav zip>'
+usage='usage: nightly.sh <commit> <HNav zip> <HNav_US zip> <BNav zip>'
 sha=${1:?$usage}
 shift
-[ $# = 2 ] || { echo "$usage" >&2; exit 1; }
+[ $# = 3 ] || { echo "$usage" >&2; exit 1; }
 
 old=$(gh api 'repos/{owner}/{repo}/git/matching-refs/tags/nightly' --jq '.[] | select(.ref == "refs/tags/nightly") | .object.sha')
 if [ -n "$old" ]; then
@@ -16,11 +16,11 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 for zip in "$@"; do
     unit=$(basename "$zip")
-    unit=${unit%%_*}
-    case $unit in HNav | BNav) ;; *) echo "$zip: not a release zip" >&2; exit 1 ;; esac
+    unit=${unit%%_endgame_*}
+    case $unit in HNav | HNav_US | BNav) ;; *) echo "$zip: not a release zip" >&2; exit 1 ;; esac
     cp "$zip" "$tmp/${unit}_endgame_nightly.zip"
 done
-for unit in HNav BNav; do
+for unit in HNav HNav_US BNav; do
     [ -f "$tmp/${unit}_endgame_nightly.zip" ] || { echo "no $unit zip" >&2; exit 1; }
 done
 
@@ -32,7 +32,8 @@ The latest build of \`main\`, from $sha. Replaced on every merge.
 >
 > Pick the zip for your unit:
 > - BNav_endgame_nightly.zip: 3G Basic
-> - HNav_endgame_nightly.zip: 3G High
+> - HNav_endgame_nightly.zip: 3G High EU
+> - HNav_US_endgame_nightly.zip: 3G High US
 >
 > To go back to the stock firmware, use the zips in the [stock release](https://github.com/rtammekivi/mmi3g-endgame/releases/tag/stock).
 EOF

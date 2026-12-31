@@ -2,6 +2,8 @@
 
 ## 2006
 
+- US 3G High firmware (HNav_US_K0133_3_D1), with everything the EU 3G High has; only run in the emulator so far
+
 ## 2005
 
 - Android Auto detects left- or right-hand drive automatically

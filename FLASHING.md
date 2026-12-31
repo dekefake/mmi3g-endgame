@@ -10,11 +10,13 @@ How a card built here gets onto the 3G High (K0257). Installing a release is in 
   `checkUpdate` in the `ifs-root` and `efs-system` sections, which selects those two whatever version is installed,
   the same one included. The sections of the first unit (MU9307, MU9303) are links to the second's, and the update
   follows them.
-- `make restore hnav` writes `out/build-hnav/HNav_EU_K0257_6_D1_restore.zip` and `make restore bnav`
+- `make restore hnav` writes `out/build-hnav/HNav_EU_K0257_6_D1_restore.zip`, `make restore hnav-us`
+  `out/build-hnav-us/HNav_US_K0133_3_D1_restore.zip` and `make restore bnav`
   `out/build-bnav/BNav_EU_K0260_1_D1_restore.zip`: the stock update with `checkIfNotEqual`, which
   selects every module whose version differs from the installed one, to go back to stock. They are published once, as
   the `stock` release.
-- `make release hnav` writes `out/build-hnav/HNav_endgame_<version>.zip` and `make release bnav`
+- `make release hnav` writes `out/build-hnav/HNav_endgame_<version>.zip`, `make release hnav-us`
+  `out/build-hnav-us/HNav_US_endgame_<version>.zip` and `make release bnav`
   `out/build-bnav/BNav_endgame_<version>.zip`: the whole card, to be extracted to the SD card's root. The same
   name is the release the update menu shows. It refuses a dirty or unknown build in `etc/endgame.txt`; a copy
   without `.git` (devbox) sets the commit with `ENDGAME_BUILD=<commit>`.
