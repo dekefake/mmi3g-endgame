@@ -39,10 +39,10 @@ void h264mp_cabac_init_contexts(int slice_type, H264Decoder *decoder);
 void h264mp_fill_default_list(H264Decoder *decoder);
 void h264mp_convert_frm_mbaff_list(H264Decoder *decoder);
 void h264mp_form_pred_weight_matrix(H264Decoder *decoder);
-void fn_808f3700();
-int fn_8097af80();
+void h264mp_luma_run();
+int h264mp_cabac_run();
 void fn_8097bee0();
-int fn_80998900();
+int h264mp_cavlc_run();
 void fn_809998c0();
 void h264mp_get_mb_info_cavlc_nonmbaff();
 void fn_8099b368();
@@ -106,6 +106,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
         unsigned *map = (unsigned *)decoder->unknown_35c;
         unsigned *list1;
         signed char i;
+        PictureBuffer *picture;
 
         map[0] = 0;
         map++;
@@ -125,7 +126,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
             bottom++;
             i = 0;
             for (i = 0; i < slice->num_ref_idx_active[0]; i++) {
-                PictureBuffer *picture = decoder->ref_lists[0][i];
+                picture = decoder->ref_lists[0][i];
 
                 top[0] = *(unsigned *)picture;
                 bottom[1] = *(unsigned *)picture;
@@ -187,7 +188,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
         slice->beta_offset = 0;
     }
     if (pps->entropy_coding_mode_flag) {
-        decoder->parse_inter_slice = fn_8097af80;
+        decoder->parse_inter_slice = h264mp_cabac_run;
         decoder->parse_inter_mb = fn_8097bee0;
         h264mp_cabac_init_contexts(0, decoder);
         if (decoder->slice->mbaff_frame_flag)
@@ -195,7 +196,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
         else
             decoder->get_mb_info = fn_8097e640;
     } else {
-        decoder->parse_inter_slice = fn_80998900;
+        decoder->parse_inter_slice = h264mp_cavlc_run;
         decoder->parse_inter_mb = fn_809998c0;
         if (decoder->slice->mbaff_frame_flag)
             decoder->get_mb_info = fn_8099b368;
@@ -203,7 +204,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
             decoder->get_mb_info = h264mp_get_mb_info_cavlc_nonmbaff;
     }
     decoder->is_b_slice = 0;
-    decoder->mv_pred_ref_tfr = fn_808f3700;
+    decoder->mv_pred_ref_tfr = h264mp_luma_run;
     decoder->parse_inter_slice(decoder, slice, first_mb);
     return 0;
 }
