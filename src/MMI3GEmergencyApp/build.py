@@ -1,7 +1,7 @@
 out = "MMI3GEmergencyApp"
 orig = "ifs-emg_41/usr/apps/MMI3GEmergencyApp"
 
-PADDR = {"hnav": "0x08724000", "hnav-us": "0x08724000", "hnav-cn": "0x08755000", "bnav": "0x084f6000"}
+PADDR = {"hnav-eu": "0x08724000", "hnav-us": "0x08724000", "hnav-cn": "0x08755000", "bnav-eu": "0x084f6000"}
 SWITCHES = {"hnav-cn": " -DNO_EXCEPTION_RU -DOLD_IRC -DOLD_LIST -DOLD_HMI"}
 STOCK = {"hnav-cn": "layout/MMI3GEmergencyApp.hnav-cn.stock"}
 SHARED = "layout/MMI3GEmergencyApp.shared"

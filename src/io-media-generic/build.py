@@ -2,7 +2,7 @@ import listed
 
 out = "io-media-generic"
 orig = "ifs-root_41/mnt/ifs-root/sbin/io-media-generic"
-fw = "bnav"
+fw = "bnav-eu"
 
 LINK = "layout/io-media-generic.link"
 MAP = "layout/io-media-generic.map"

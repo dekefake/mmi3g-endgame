@@ -18,14 +18,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import java_override
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FW = os.environ.get("LSD_FW", "hnav")
+FW = os.environ.get("LSD_FW", "hnav-eu")
 TREE = re.search(r"^FW_TREE=(\S+)$", open(os.path.join(ROOT, "layout", FW + ".fw")).read(), re.M).group(1)
-OTHER_SCREENS = "evolution" if FW == "bnav" else "basic"
+OTHER_SCREENS = "evolution" if FW == "bnav-eu" else "basic"
 JXE = os.path.join(ROOT, "firmware/%sifs-root_41/mnt/ifs-root/lsd/lsd.jxe" % TREE)
 JXE2JAR_REPO = "https://github.com/luka-dev/jxe2jar.git"
 JXE2JAR_REV = "367e99bee3c90e72de0de1edc1be0529258fd7f2"
 JXE2JAR = os.path.join(ROOT, ".cache/jxe2jar")
-OUT = os.path.join(ROOT, "out/lsd" if FW == "hnav" else "out/lsd-" + FW)
+OUT = os.path.join(ROOT, "out/lsd" if FW == "hnav-eu" else "out/lsd-" + FW)
 ORIG = os.path.join(OUT, "orig.jar")
 UNLINKED = os.path.join(OUT, "unlinked.jar")
 GEN = os.path.join(OUT, "gen")
@@ -402,7 +402,7 @@ def build(args):
     expand()
     lib = classlib()
     stubs = compile_stubs()
-    if FW != "hnav":
+    if FW != "hnav-eu":
         stubs += ":" + ORIG
     classes = os.path.join(OUT, "classes")
     sources = sorted(set(java_files(SRC)) | set(java_files(HARMAN)) | set(java_files(OWN)))

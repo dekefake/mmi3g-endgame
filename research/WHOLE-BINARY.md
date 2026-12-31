@@ -503,7 +503,7 @@ paths, a trailing local `*ABS*` symbol (added with the nixpkgs `objcopy --add-sy
 Link order: `crt1 crti crtbegin <objects> libgcc.a libc.so.2 crtend crtn`.
 Old-layout binaries come from an older SDK: `crt1` has no `.note` and `crti` owns `.interp`; linking
 `crti crt1 crtbegin ...` with the `.note` lines stripped from `crt1.s` (`sdk_obj crt1 abs nonote` in
-`make fileset hnav`) gives the same `.text` and the firmware's local symbol order. They should fit every 3G High
+`make fileset hnav-eu`) gives the same `.text` and the firmware's local symbol order. They should fit every 3G High
 executable linked by the same SDK; compare the `crt*` locals of the next binary first.
 FILE symbols under `/home/oscomp/cvs/` (HDDSpinDown, ircCtrl) are the QNX 6.3.2 SDK objects
 (`crt*.o`): the shared variants with `__pic__` and
@@ -2132,7 +2132,7 @@ shared library), `src/dev-irc` or `src/srv-hddmgr` (a Harman program), `src/dev-
 (still partly in asm). Compiler, flags and object order go in `build.py`, or in `layout/<name>.*` or a line of the source
 when it reads them from there; nothing depends on environment variables. `b.qnx_info` and `b.mkifs_strip` take the
 placement of `orig` from `layout/<fw>.place`. Only a build that names a file under `firmware/` waits for
-`make firmware hnav`; the others build from the repo alone.
+`make firmware hnav-eu`; the others build from the repo alone.
 
 Shared libraries: `-shared -soname`, a version script for the exports (`local: *` hides everything else, including
 libgcc's symbols), and one stub per `DT_NEEDED` built from the firmware copy (`sostub.py --sizes-from layout/so/sdk<N>.sizes layout/so/<library>`;
@@ -2348,7 +2348,7 @@ right at the end of the loaded data, the QNX sections are 1-aligned and the sect
 
 `splitfuncs.py` keeps only functions named `FUN_<addr>` and drops the others without a message: the unit stays asm and the
 verify is identical all the same. Declare `main` with its address (`int main(int argc, char **argv) __asm__("FUN_080471a0");`,
-the `export` line gives the name back) and check that the address is in `out/build-hnav/<name>/cplace.txt`.
+the `export` line gives the name back) and check that the address is in `out/build-hnav-eu/<name>/cplace.txt`.
 
 A `split` C++ source whose functions read string literals (ndr) runs `splitfuncs.py --lits=FILE`: the `.rodata`
 blocks go to FILE as global `__lit_` labels, `.gnu.linkonce.r`/`.d` blocks (template vtables) are dropped, and
@@ -5967,7 +5967,7 @@ falls into the image into a symbol, constants included. So a changed binary is n
   there, so the object cannot add or reorder statics. Without the address, read-only data moves with the code.
   `.eh_frame` and LSDAs are dropped: no exception may pass through a moved function.
 - `tools/pack_fw.sh` takes `efs+:<path>=<file>` for a file the stock efs-system does not have, and `files`
-  in a `build.py` adds entries to `make fw hnav`.
+  in a `build.py` adds entries to `make fw hnav-eu`.
 
 - A lifter that compares its compile with the whole firmware section misses every function followed by padding
   words: compare the start only (`got == want[:len(got)]`, `clscheck.py`) and let the full verify catch the rest.

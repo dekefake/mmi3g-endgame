@@ -1,6 +1,6 @@
 out = "fileset"
 orig = "efs-system_41/usr/sbin/fileset"
-fw = "hnav hnav-us hnav-cn"
+fw = "hnav-eu hnav-us hnav-cn"
 
 
 def build(b):

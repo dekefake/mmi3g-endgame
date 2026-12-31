@@ -3,7 +3,7 @@ from addresses import Addresses
 
 out = NAME = "io-media-nvidia"
 orig = "ifs-root_41/mnt/ifs-root/sbin/io-media-nvidia"
-fw = "hnav hnav-us hnav-cn"
+fw = "hnav-eu hnav-us hnav-cn"
 
 LAYOUT = "layout/" + NAME
 SWITCHES = {"hnav-cn": ["-DOLD_NVAUDIO"]}

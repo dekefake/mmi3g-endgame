@@ -1,6 +1,6 @@
 out = "HDDSpinDown"
 orig = "efs-system_41/usr/bin/HDDSpinDown"
-fw = "hnav hnav-us hnav-cn"
+fw = "hnav-eu hnav-us hnav-cn"
 
 LIBRARIES = "libgf.so.1", "libFF-T2K.so.2", "libsocket.so.2", "libecpp-ne.so.4", "libc.so.2"
 

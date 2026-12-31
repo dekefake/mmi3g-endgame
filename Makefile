@@ -27,7 +27,7 @@ else
 ifneq ($(FW_GOAL),)
 override FW := $(FW_GOAL)
 endif
-$(if $(filter $(FW),$(FWS)),,$(error name the firmware, one of: $(FWS) (make $(or $(firstword $(MAKECMDGOALS)),fw) hnav)))
+$(if $(filter $(FW),$(FWS)),,$(error name the firmware, one of: $(FWS) (make $(or $(firstword $(MAKECMDGOALS)),fw) hnav-eu)))
 include layout/$(FW).fw
 O := $(FW_OUT)
 FW_PKG ?= $(CURDIR)/$(FW_PKG_LINK)

@@ -4,6 +4,6 @@ firmware
 __pycache__/
 /fw
 /orig
-/fw-bnav
+/fw-bnav-eu
 /fw-hnav-us
 /fw-hnav-cn

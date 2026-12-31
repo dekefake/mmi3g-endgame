@@ -20,7 +20,7 @@ def components():
 
 
 def orig(name):
-    settings = firmware("hnav")
+    settings = firmware("hnav-eu")
     for facts in components():
         if facts["name"] == name:
             return settings["FW_TREE"] + facts["orig"]
