@@ -245,7 +245,7 @@ int h264bp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         status->width = decoder->display_width;
         status->height = decoder->display_height;
         status->frame_rate = decoder->frame_rate;
-        status->unknown_10 = 0;
+        status->unknown_c[1] = 0;
         result = 0;
         break;
     }

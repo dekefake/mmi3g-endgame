@@ -5,97 +5,116 @@
 
 typedef struct {
     void *source;
-    unsigned short size;
+    unsigned size;
     void *target;
-} SwapRecord;
+} OverlayRecord;
 
 typedef struct {
     void *source;
     void *target;
     unsigned short size;
     short count;
-} SwapCopy;
+    int unknown_c[3];
+} OverlayCopy;
 
-void h264mp_overlay_load(void *dma, SwapCopy copy, H264Decoder *decoder);
+enum { OVERLAY_CABAC, OVERLAY_CAVLC, OVERLAY_DIRECT_SPATIAL, OVERLAY_DIRECT_TEMPORAL, OVERLAY_INTER, OVERLAY_INTRA, OVERLAY_MBAFF, OVERLAY_FRAME };
+
+typedef struct {
+    unsigned char type;
+    unsigned char entropy;
+    unsigned char mbaff;
+    unsigned char direct;
+} OverlayState;
+
+int h264mp_overlay_load(void *dma, OverlayCopy *copy, H264Decoder *decoder);
 
 void fn_808ec9a0(H264Decoder *decoder, int slice_type)
 {
-    SwapCopy copy;
-    unsigned char entropy = decoder->pps->entropy_coding_mode_flag;
-    unsigned char load_mbaff = 0;
-    unsigned char load_entropy = 0;
-    unsigned char load_direct = 0;
+    OverlayCopy copy;
     void *dma;
-    unsigned char *state = decoder->unknown_54c + 1;
-    MainSliceHeader *slice = decoder->slice;
-    SwapRecord *records = (SwapRecord *)((MemoryRecord *)decoder->memory_records)[4].base + 1;
+    OverlayState *state;
+    MainSliceHeader *slice;
+    OverlayRecord *restrict records;
+    unsigned char entropy;
+    unsigned char load_mbaff;
+    unsigned char load_entropy;
+    unsigned char load_direct;
 
+    state = (OverlayState *)(decoder->unknown_54c + 1);
+    slice = decoder->slice;
+    load_mbaff = 0;
+    entropy = decoder->pps->entropy_coding_mode_flag;
+    load_entropy = 0;
+    records = (OverlayRecord *)((MemoryRecord *)decoder->memory_records)[4].base + 1;
+    load_direct = 0;
     if (*decoder->unknown_574 == 1) {
+        load_direct = 1;
+        load_mbaff = 1;
+        load_entropy = 1;
         *decoder->unknown_574 = 0;
-        load_entropy = 1;
-        load_mbaff = 1;
-        load_direct = 1;
     }
-    if (state[1] != entropy) {
-        state[1] = entropy;
+    if (state->entropy != entropy) {
+        state->entropy = entropy;
         load_entropy = 1;
     }
-    if (state[0] != slice_type && slice_type != 2)
-        state[0] = slice_type;
-    if (state[2] != slice->mbaff_frame_flag) {
-        state[2] = slice->mbaff_frame_flag;
-        load_mbaff = 1;
-    }
-    if (slice_type == 1 && state[3] != slice->unknown_2b[0]) {
-        state[3] = slice->unknown_2b[0];
-        load_direct = 1;
+    if (state->type != slice_type) {
+        if (slice_type != 2)
+            state->type = slice_type;
     }
     copy.count = 1;
+    if (state->mbaff != slice->mbaff_frame_flag) {
+        load_mbaff = 1;
+        state->mbaff = slice->mbaff_frame_flag;
+    }
+    if (slice_type == 1 && slice->unknown_2b[0] != state->direct) {
+        state->direct = slice->unknown_2b[0];
+        load_direct = 1;
+    }
     dma = decoder->dma[2];
     if (load_direct) {
         if (slice->unknown_2b[0]) {
-            copy.source = records[2].source;
-            copy.target = records[2].target;
-            copy.size = records[2].size;
+            copy.source = records[OVERLAY_DIRECT_SPATIAL].source;
+            copy.size = records[OVERLAY_DIRECT_SPATIAL].size;
+            copy.target = records[OVERLAY_DIRECT_SPATIAL].target;
         } else {
-            copy.source = records[3].source;
-            copy.target = records[3].target;
-            copy.size = records[3].size;
+            copy.source = records[OVERLAY_DIRECT_TEMPORAL].source;
+            copy.size = records[OVERLAY_DIRECT_TEMPORAL].size;
+            copy.target = records[OVERLAY_DIRECT_TEMPORAL].target;
         }
-        h264mp_overlay_load(dma, copy, decoder);
+        h264mp_overlay_load(dma, &copy, decoder);
     }
     if (load_mbaff) {
         if (slice->mbaff_frame_flag) {
-            copy.source = records[6].source;
-            copy.target = records[6].target;
-            copy.size = records[6].size;
+            copy.source = records[OVERLAY_MBAFF].source;
+            copy.size = records[OVERLAY_MBAFF].size;
+            copy.target = records[OVERLAY_MBAFF].target;
         } else {
-            copy.source = records[7].source;
-            copy.target = records[7].target;
-            copy.size = records[7].size;
+            copy.source = records[OVERLAY_FRAME].source;
+            copy.size = records[OVERLAY_FRAME].size;
+            copy.target = records[OVERLAY_FRAME].target;
         }
-        h264mp_overlay_load(dma, copy, decoder);
+        h264mp_overlay_load(dma, &copy, decoder);
     }
     if (load_entropy) {
         if (entropy) {
-            copy.source = records[0].source;
-            copy.target = records[0].target;
-            copy.size = records[0].size;
+            copy.source = records[OVERLAY_CABAC].source;
+            copy.size = records[OVERLAY_CABAC].size;
+            copy.target = records[OVERLAY_CABAC].target;
         } else {
-            copy.source = records[1].source;
-            copy.target = records[1].target;
-            copy.size = records[1].size;
+            copy.source = records[OVERLAY_CAVLC].source;
+            copy.size = records[OVERLAY_CAVLC].size;
+            copy.target = records[OVERLAY_CAVLC].target;
         }
-        h264mp_overlay_load(dma, copy, decoder);
+        h264mp_overlay_load(dma, &copy, decoder);
     }
-    if (slice_type) {
-        copy.source = records[4].source;
-        copy.target = records[4].target;
-        copy.size = records[4].size;
+    if (slice_type == 0) {
+        copy.source = records[OVERLAY_INTRA].source;
+        copy.size = records[OVERLAY_INTRA].size;
+        copy.target = records[OVERLAY_INTRA].target;
     } else {
-        copy.source = records[5].source;
-        copy.target = records[5].target;
-        copy.size = records[5].size;
+        copy.source = records[OVERLAY_INTER].source;
+        copy.size = records[OVERLAY_INTER].size;
+        copy.target = records[OVERLAY_INTER].target;
     }
-    h264mp_overlay_load(dma, copy, decoder);
+    h264mp_overlay_load(dma, &copy, decoder);
 }
