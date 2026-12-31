@@ -1,0 +1,1 @@
+const unsigned char mpeg4_chroma_mv_round16[16] = { 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2 };

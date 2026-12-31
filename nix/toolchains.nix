@@ -148,6 +148,30 @@ rec {
     products = [ "MAKEINFO=true" "all-ld" ];
   };
 
+  binutils-tic6x = pkgs.stdenv.mkDerivation {
+    pname = "binutils-tic6x";
+    inherit (pkgs.binutils-unwrapped) version src;
+    nativeBuildInputs = [ pkgs.bison pkgs.flex pkgs.perl pkgs.texinfo ];
+    hardeningDisable = [ "all" ];
+    enableParallelBuilding = true;
+    configureFlags = [ "--target=tic6x-elf" "--disable-nls" "--disable-werror" "--disable-gdb" "--disable-sim" "--disable-gprofng" ];
+  };
+  gcc-tic6x = pkgs.stdenv.mkDerivation {
+    pname = "gcc-tic6x";
+    inherit (pkgs.gcc-unwrapped) version src;
+    nativeBuildInputs = [ pkgs.bison pkgs.flex pkgs.perl pkgs.texinfo binutils-tic6x ];
+    buildInputs = [ pkgs.gmp pkgs.mpfr pkgs.libmpc pkgs.zlib ];
+    hardeningDisable = [ "all" ];
+    enableParallelBuilding = true;
+    preConfigure = "configureScript=$PWD/configure; mkdir ../build; cd ../build";
+    configureFlags = [
+      "--target=tic6x-elf" "--with-as=${binutils-tic6x}/bin/tic6x-elf-as" "--with-ld=${binutils-tic6x}/bin/tic6x-elf-ld"
+      "--with-arch=c64x" "--enable-languages=c" "--without-headers" "--with-newlib" "--disable-bootstrap" "--disable-nls"
+      "--disable-shared" "--disable-threads" "--disable-libssp" "--disable-libquadmath" "--disable-libgomp"
+    ];
+    buildFlags = [ "all-gcc" ];
+    installTargets = [ "install-gcc" ];
+  };
   gcc-2_95_3 = (gcc {
     ver = "2.95.3";
     srcs = [ gcc-2_95-qnx-src ];
@@ -346,5 +370,62 @@ rec {
     unzip -q "msi/.:Common/Java/Update/Base Images/jdk1.5.0.b64/tools.zip" lib/tools.pack
     mkdir -p $out/lib
     unpack200 lib/tools.pack $out/lib/tools.jar
+  '';
+  ti-cgt-c6000 = pkgs.pkgsi686Linux.runCommandCC "ti-cgt-c6000-5.1.0" {
+    src = (pkgs.requireFile {
+      name = "ti_cgt_c6000_5.1.0_setup_linux_x86.bin";
+      sha256 = "e08b20e1aab53e95579bfa80aa3f310dcaf0299edca86d702c640f35173921ad";
+      message = ''
+        TI's C6000 compiler 5.1.0 is not in the store. Log in to TI, fill in the export form at
+        https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_5.1.0_setup_linux_x86.bin&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/5.1.0
+        and add the file:
+          nix store add --mode flat --name ti_cgt_c6000_5.1.0_setup_linux_x86.bin ti_cgt_c6000_5.1.0_setup_linux_x86.bin
+        The build installs it without asking, so add it only if you accept TI's licence: run the file yourself to read it.
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.bubblewrap ];
+    preferLocalBuild = true;
+    allowSubstitutes = false;
+    dontFixup = true;
+  } ''
+    install -m755 $src setup
+    mkdir cgt $out
+    $CC -shared -fPIC -o chmod.so ${pkgs.writeText "chmod.c" ''
+      #include <sys/stat.h>
+      #include <fcntl.h>
+      int chmod(const char *path, mode_t mode) { return fchmodat(AT_FDCWD, path, mode & 0777, 0); }
+    ''}
+    bwrap --unshare-user --unshare-net --die-with-parent --ro-bind /nix /nix --dev-bind /dev /dev --bind /proc /proc --tmpfs /tmp \
+      --bind cgt /opt/cgt --symlink ${pkgs.pkgsi686Linux.glibc}/lib /lib --symlink ${pkgs.coreutils}/bin /usr/bin \
+      --symlink ${pkgs.bash}/bin /bin --setenv LD_LIBRARY_PATH ${pkgs.pkgsi686Linux.stdenv.cc.cc.lib}/lib --setenv HOME /tmp \
+      --ro-bind /etc /etc --ro-bind setup /setup --ro-bind chmod.so /chmod.so --setenv LD_PRELOAD /chmod.so --chdir /tmp /setup --mode silent --prefix /opt/cgt
+    chmod -R u=rwX,go=rX cgt
+    cp -r cgt/{bin,include,lib,man,LICENSE.txt,README.txt} $out
+  '';
+  ti-cgt-c6000-4-32 = pkgs.runCommand "ti-cgt-c6000-4.32" {
+    src = (pkgs.requireFile {
+      name = "ti_cgt_c6000_4.32_setup_win32.exe";
+      sha256 = "233ee5600b02982fcd2da730f6e4c26e2f2bf4163919d6d4072866ce1057ccea";
+      message = ''
+        TI's C6000 compiler 4.32 is not in the store. Log in to TI, fill in the export form at
+        https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_4.32_setup_win32.exe&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/4.32
+        and add the file:
+          nix store add --mode flat --name ti_cgt_c6000_4.32_setup_win32.exe ti_cgt_c6000_4.32_setup_win32.exe
+        The build unpacks it without asking, so add it only if you accept TI's licence: license.txt in the file (7z x).
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.p7zip ];
+    wibo = pkgs.wibo.overrideAttrs { hardeningDisable = [ "all" ]; };
+    preferLocalBuild = true;
+    allowSubstitutes = false;
+  } ''
+    7z x -y -ocgt $src > /dev/null
+    mkdir -p $out/bin $out/libexec
+    cp cgt/bin/* $out/libexec
+    cp -r cgt/{include,lib,license.txt,readme.1st} $out
+    chmod -R u=rwX,go=rX $out
+    printf '#!%s\nexec %s -i TMP=/tmp %s "$@"\n' ${pkgs.runtimeShell} ${pkgs.coreutils}/bin/env \
+      "$wibo/bin/wibo $out/libexec/cl6x.exe" > $out/bin/cl6x
+    chmod 755 $out/bin/cl6x
   '';
 }

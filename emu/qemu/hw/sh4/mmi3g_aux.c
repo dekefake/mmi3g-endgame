@@ -120,8 +120,10 @@ static void aux_tick(void *opaque)
                       qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL), DSP_IN_ADC,
                       a->wav_frames ? a->path : "440 Hz tone");
     }
-    mmi3g_most_sync_ext_pcm(mmi3g_ioc_most_sync(a->ioc), FB_MME, in, frames,
-                            2, rate);
+    if (!mmi3g_dm642_audio_in(DSP_IN_ADC, in, frames, 2, rate)) {
+        mmi3g_most_sync_ext_pcm(mmi3g_ioc_most_sync(a->ioc), FB_MME, in,
+                                frames, 2, rate);
+    }
 }
 
 static void aux_routes(void *opaque, const uint32_t (*r)[3], unsigned n)

@@ -1,0 +1,1319 @@
+# address size source section flags
+8000b7f8 80 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_clear_tail 4.32 -o2 -ml3 -mt
+8000b878 90 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_8000b878 4.32 -o2 -ml3 -mt
+8000bbc4 154 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_map_bands 4.32 -o2 -ml3 -mt
+8000da88 10 src/NvDspCodecs/wmapro/wmapro_get_sample.c .text:_wmapro_get_sample_16 4.32 -o2 -ml3 -mt
+8000de58 34 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_8000de58 4.32 -o2 -ml3 -mt
+8000e368 c4 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_8000e368 4.32 -o2 -ml3 -mt
+80010760 8c src/NvDspCodecs/wmapro/wmapro_scaling.c .text=_wmapro_step_size 4.32 -o2 -ml3 -mt
+800107ec 7c src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_wmapro_scale_shift 4.32 -o2 -ml3 -mt
+80010868 3b0 src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80010868 4.32 -o2 -ml3 -mt
+80010c18 1a8 src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80010c18 4.32 -o2 -ml3 -mt
+80010dc0 114 src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80010dc0 4.32 -o2 -ml3 -mt
+80010ed4 32c src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80010ed4 4.32 -o2 -ml3 -mt
+80011200 34c src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80011200 4.32 -o2 -ml3 -mt
+8001154c 1e4 src/NvDspCodecs/wmapro/wmapro_scaling.c .text=_wmapro_apply_headroom 4.32 -o2 -ml3 -mt
+80011730 160 src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80011730 4.32 -o2 -ml3 -mt
+80011890 394 src/NvDspCodecs/wmapro/wmapro_scaling.c .gap=_fn_80011890 4.32 -o2 -ml3 -mt
+80011c24 94 src/NvDspCodecs/wmapro/wmapro_scaling.c .text=_wmapro_bit_length 4.32 -o2 -ml3 -mt
+80011cb8 c8 src/NvDspCodecs/wmapro/wmapro_scaling.c .text=_wmapro_highest_bit 4.32 -o2 -ml3 -mt
+80011e34 50 src/NvDspCodecs/wmapro/wmapro_header.c .text:_fn_80011e34 4.32 -o2 -ml3 -mt
+80012ce4 c0 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80012ce4 4.32 -o2 -ml3 -mt
+800140f4 a4 src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_start 4.32 -o2 -ml3 -mt
+80014198 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_reset 4.32 -o2 -ml3 -mt
+800142ac 4c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_packet_remains 4.32 -o2 -ml3 -mt
+80015648 3c src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_tile_overlap 4.32 -o2 -ml3 -mt
+80015684 8 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80015684 4.32 -o2 -ml3 -mt
+8001568c bc src/NvDspCodecs/wmapro/wmapro_channel.c .text:_wmapro_set_value_bits 4.32 -o2 -ml3 -mt
+80015c00 2ec src/NvDspCodecs/wmapro/wmapro_util.c .text 4.32 -o2 -ml3 -mt
+800161a0 13c src/NvDspCodecs/wmapro/wmapro_scale.c .text 4.32 -o2 -ml3 -mt
+80016400 48 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_free 4.32 -o2 -ml3 -mt
+80016460 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_moved 4.32 -o2 -ml3 -mt
+80016480 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016480 4.32 -o2 -ml3 -mt
+800164a0 8 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_control 4.32 -o2 -ml3 -mt
+800164c0 8 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_num_alloc 4.32 -o2 -ml3 -mt
+800164e0 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_800164e0 4.32 -o2 -ml3 -mt
+80016500 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016500 4.32 -o2 -ml3 -mt
+80016520 4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_fn_80016520 4.32 -o2 -ml3 -mt
+80016540 30 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_put_sample_24 4.32 -o2 -ml3 -mt
+80016570 2c src/NvDspCodecs/wmapro/wmapro_samples.c .text=_wmapro_put_sample_20 4.32 -o2 -ml3 -mt
+8001659c 18 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_put_sample_16 4.32 -o2 -ml3 -mt
+800165b4 f8 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_put_sample_any 4.32 -o2 -ml3 -mt
+800166ac 1c0 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_wmapro_reset_channels 4.32 -o2 -ml3 -mt
+8001686c 84 src/NvDspCodecs/wmapro/wmapro_samples.c .text=_wmapro_select_sample_format 4.32 -o2 -ml3 -mt
+800168f0 70 src/NvDspCodecs/wmapro/wmapro_samples.c .gap=_fn_800168f0 4.32 -o2 -ml3 -mt
+80016da8 80 src/NvDspCodecs/wmapro/wmapro_channel.c .text:_fn_80016da8 4.32 -o2 -ml3 -mt
+80017cb8 1c src/NvDspCodecs/wmapro/wmapro_get_sample.c .text:_wmapro_get_sample_24 4.32 -o2 -ml3 -mt
+80017cd4 20 src/NvDspCodecs/wmapro/wmapro_get_sample.c .text:_wmapro_get_sample_20 4.32 -o2 -ml3 -mt
+8001a000 1e0 src/NvDspCodecs/wmapro/wmapro_memory.c .gap=_fn_8001a000 4.32 -o2 -ml3 -mt
+8001a1e0 588 src/NvDspCodecs/wmapro/wmapro_memory.c .gap=_fn_8001a1e0 4.32 -o2 -ml3 -mt
+8001a768 4 src/NvDspCodecs/wmapro/wmapro_memory.c .text=_fn_8001a768 4.32 -o2 -ml3 -mt
+8001a76c 254 src/NvDspCodecs/wmapro/wmapro_memory.c .gap=_wmapro_alloc_rotations 4.32 -o2 -ml3 -mt
+8001a9c0 10c src/NvDspCodecs/wmapro/wmapro_memory.c .gap=_fn_8001a9c0 4.32 -o2 -ml3 -mt
+8001aacc f8 src/NvDspCodecs/wmapro/wmapro_memory.c .gap=_wmapro_channel_position 4.32 -o2 -ml3 -mt
+8001abc4 4 src/NvDspCodecs/wmapro/wmapro_memory.c .text=_fn_8001abc4 4.32 -o2 -ml3 -mt
+8001abc8 4 src/NvDspCodecs/wmapro/wmapro_memory.c .text=_fn_8001abc8 4.32 -o2 -ml3 -mt
+8001abcc 228 src/NvDspCodecs/wmapro/wmapro_memory.c .text=_wmapro_alloc_band_maps 4.32 -o2 -ml3 -mt
+8001adf4 224 src/NvDspCodecs/wmapro/wmapro_memory.c .text=_wmapro_alloc_channel_layouts 4.32 -o2 -ml3 -mt
+8001b5ec 20 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_alg_alloc 4.32 -o2 -ml3 -mt
+8001b60c 9c src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_check_memory 4.32 -o2 -ml3 -mt
+8001b7dc c4 src/NvDspCodecs/wmapro/wmapro_alg.c .text:_wmapro_get_version 4.32 -o2 -ml3 -mt
+80703774 94 src/NvDspCodecs/wmv9/reference_frames.c .text:_swap_field_references 4.32 -o2 -ml3 -mt
+80708c20 224 src/NvDspCodecs/wmv9/slice_header.c .text:_read_slice_header 4.32 -o2 -ml3 -mt
+8070a168 7c src/NvDspCodecs/wmv9/picture_header.c .text:_set_bfraction 4.32 -o2 -ml3 -mt
+8070b36c 13c src/NvDspCodecs/wmv9/reference_frames.c .text:_copy_reference 4.32 -o2 -ml3 -mt
+8070b6f4 14 src/NvDspCodecs/wmv9/motion_vector.c .text:_median3 4.32 -o2 -ml3 -mt
+80710cec 100 src/NvDspCodecs/wmv9/macroblock_quantizer.c .text:_read_macroblock_quantizer 4.32 -o2 -ml3 -mt
+807154cc 10 src/NvDspCodecs/wmv9/decoder_state.c .text:_get_chroma_origin 4.32 -o2 -ml3 -mt
+807161b8 b0 src/NvDspCodecs/wmv9/predictions.c .text:_wait_predictions 4.32 -o2 -ml3 -mt
+80719ab4 40 src/NvDspCodecs/wmv9/motion_vector.c .text:_clip_mv_packed 4.32 -o2 -ml3 -mt
+80719b50 120 src/NvDspCodecs/wmv9/pad_planes.c .text:_pad_planes 4.32 -o2 -ml3 -mt
+8071cb28 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_fn_8071cb28 4.32 -o2 -ml3 -mt
+8071cb6c 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_fn_8071cb6c 4.32 -o2 -ml3 -mt
+807214fc e0 src/NvDspCodecs/wmv9/videoC6x.c .text:_reduce_range 4.32 -o2 -ml3 -mt -mh
+807215dc 5c src/NvDspCodecs/wmv9/videoC6x.c .text:_copy_doubles 4.32 -o2 -ml3 -mt -mh
+8072176c 58 src/NvDspCodecs/wmv9/videoC6x.c .text:_copy_rows 4.32 -o2 -ml3 -mt -mh
+8072567c 50 src/NvDspCodecs/wmv9/transform_type_tables.c .text:_select_transform_type_vlc 4.32 -o2 -ml3 -mt
+807256cc 78 src/NvDspCodecs/wmv9/transform_type_tables.c .text:_select_transform_tables 4.32 -o2 -ml3 -mt
+8072ca04 80 src/NvDspCodecs/wmv9/motion_vector.c .text:_chroma_mv_interlaced 4.32 -o2 -ml3 -mt
+8072d2d4 84 src/NvDspCodecs/wmv9/motion_vector.c .text:_chroma_mv 4.32 -o2 -ml3 -mt
+8072d8fc 204 src/NvDspCodecs/wmv9/vlc_set.c .text:_clear_vlc_set 4.32 -o2 -ml3 -mt
+8072db00 68 src/NvDspCodecs/wmv9/decoder_state.c .text:_select_scans 4.32 -o2 -ml3 -mt
+8072dc58 44 src/NvDspCodecs/wmv9/decoder_state.c .text:_clear_decoder 4.32 -o2 -ml3 -mt
+8072dc9c cc src/NvDspCodecs/wmv9/decoder_state.c .text:_reset_picture_state 4.32 -o2 -ml3 -mt
+80734bc0 34 src/NvDspCodecs/wmv9/decoder_state.c .text:_reset_macroblock_quantizer 4.32 -o2 -ml3 -mt
+80735040 250 src/NvDspCodecs/wmv9/ac_tables.c .text:_init_ac_tables 4.32 -o2 -ml3 -mt
+807352a0 88 src/NvDspCodecs/wmv9/wmv_core_process.c .text:_wmv_core_process 4.32 -o2 -ml3 -mt
+80735360 64 src/NvDspCodecs/wmv9/range_expand.c .text:_expand_range 4.32 -o2 -ml3
+807353e0 34 src/NvDspCodecs/wmv9/bitstream.c .text:_bits_init 4.32 -o2 -ml3 -mt
+80735414 24 src/NvDspCodecs/wmv9/bitstream.c .text:_bits_clear 4.32 -o2 -ml3 -mt
+80735440 88 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_fn_80735440 -o2 --symdebug:none
+807354c8 354 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_dma_init -o2 --symdebug:none
+8073581c b4 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_get_channels -o2 --symdebug:none
+807358d0 8 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_get_channel_count -o2 --symdebug:none
+807358d8 148 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_error -o2 --symdebug:none
+80735a20 24c src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_dma_start_2d -o2 --symdebug:none
+80735c6c c0 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_wait -o2 --symdebug:none
+80735d2c 534 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_copy_frame -o2 --symdebug:none
+80736260 2d8 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_control -o2 --symdebug:none
+80736538 228 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_state_init -o2 --symdebug:none
+80736760 50 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_alg_free -o2 --symdebug:none
+807367b0 f4 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_alloc_records -o2 --symdebug:none
+807368a4 3c4 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_alg_alloc -o2 --symdebug:none
+80736c68 198 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_alg_init -o2 --symdebug:none
+80736e00 60 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_alg_num_alloc -o2 --symdebug:none
+80736e60 4c0 src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_fn_80736e60 -o2 --symdebug:none
+80737320 2cc src/NvDspCodecs/wmv9/wmv_decoder.c .gap=_wmv_process -o2 --symdebug:none
+807375ec 108 src/NvDspCodecs/wmv9/wmv_decoder.c .text=_wmv_dma_start -o2 --symdebug:none
+80737720 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_sub_words -o2 --symdebug:none
+80737780 64 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_sqr_words -o2 --symdebug:none
+807377e4 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_add_words -o2 --symdebug:none
+8073786c 784 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_sqr_normal -o2 --symdebug:none
+80737ff0 70c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_mul_normal -o2 --symdebug:none
+80738700 121c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_mul_low_normal -o2 --symdebug:none
+80739920 1154 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_mul_5 -o2 --symdebug:none
+8073aa74 90 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_num_bits_word -o2 --symdebug:none
+8073ab04 1dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_div_words -o2 --symdebug:none
+8073ace0 c8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_cmp_words -o2 --symdebug:none
+8073adac cc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_add_words_in_place -o2 --symdebug:none
+8073ae78 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_find_session -o2 --symdebug:none
+8073af00 bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_ucmp -o2 --symdebug:none
+8073afc0 36c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_usub -o2 --symdebug:none
+8073b32c 178 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_uadd -o2 --symdebug:none
+8073b4a4 dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_sub -o2 --symdebug:none
+8073b580 a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_add -o2 --symdebug:none
+8073b628 28 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073b628 -o2 --symdebug:none
+8073b650 b4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_copy_words -o2 --symdebug:none
+8073b708 28 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073b708 -o2 --symdebug:none
+8073b730 134 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_release_slot -o2 --symdebug:none
+8073b864 11c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_reset_exchange -o2 --symdebug:none
+8073b980 1dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_sha1_block -o2 --symdebug:none
+8073bb5c 2d8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_sha1 -o2 --symdebug:none
+8073be38 c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_add_words_16 -o2 --symdebug:none
+8073bef8 8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073bef8 -o2 --symdebug:none
+8073bf00 b0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073bf00 -o2 --symdebug:none
+8073bfb4 bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_compare_ids -o2 --symdebug:none
+8073c070 3c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_xor_words_3 -o2 --symdebug:none
+8073c0ac 174 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_insert_bytes -o2 --symdebug:none
+8073c220 28 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073c220 -o2 --symdebug:none
+8073c248 bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_shift_left_bytes_10 -o2 --symdebug:none
+8073c304 14c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_CTX_new -o2 --symdebug:none
+8073c450 4c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_err_put -o2 --symdebug:none
+8073c49c 44 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_CTX_start -o2 --symdebug:none
+8073c4e0 94 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_CTX_get -o2 --symdebug:none
+8073c574 4c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_CTX_get_pair -o2 --symdebug:none
+8073c5c0 17c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_bin2bn -o2 --symdebug:none
+8073c73c c4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_from_words_5 -o2 --symdebug:none
+8073c800 18 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_zero -o2 --symdebug:none
+8073c818 184 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_rshift_in_place -o2 --symdebug:none
+8073c99c 68 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_hash_to_bn -o2 --symdebug:none
+8073ca04 16c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_cmp -o2 --symdebug:none
+8073cb70 1c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_set_word -o2 --symdebug:none
+8073cb8c c4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_copy -o2 --symdebug:none
+8073cc50 40 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_CTX_end -o2 --symdebug:none
+8073cc90 4c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_num_bits -o2 --symdebug:none
+8073cce0 1f8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_lshift -o2 --symdebug:none
+8073ced8 10 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_init -o2 --symdebug:none
+8073cee8 174 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_usub_in_place -o2 --symdebug:none
+8073d060 3a0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_rshift -o2 --symdebug:none
+8073d400 870 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_div -o2 --symdebug:none
+8073dc70 c8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073dc70 -o2 --symdebug:none
+8073dd38 1c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073dd38 -o2 --symdebug:none
+8073dd54 ec src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073dd54 -o2 --symdebug:none
+8073de40 2c8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073de40 -o2 --symdebug:none
+8073e108 f8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8073e108 -o2 --symdebug:none
+8073e200 260 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_check_revoked_ranges -o2 --symdebug:none
+8073e460 180 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_check_revoked_ids -o2 --symdebug:none
+8073e5e0 184 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_check_revocation_list -o2 --symdebug:none
+8073e764 9c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_allocate_slot -o2 --symdebug:none
+8073e800 104 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_random_bn -o2 --symdebug:none
+8073e904 38 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_is_bit_set -o2 --symdebug:none
+8073e93c 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_comb_index -o2 --symdebug:none
+8073e9c4 164 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_sqr -o2 --symdebug:none
+8073eb28 9c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_sqr -o2 --symdebug:none
+8073ebc4 338 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mul_word -o2 --symdebug:none
+8073ef00 240 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mul -o2 --symdebug:none
+8073f140 78 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_clear -o2 --symdebug:none
+8073f1b8 ac src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_set_bit -o2 --symdebug:none
+8073f264 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_reciprocal -o2 --symdebug:none
+8073f3a0 1c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_sub_word -o2 --symdebug:none
+8073f560 134 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_add_word -o2 --symdebug:none
+8073f694 454 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_div_recp -o2 --symdebug:none
+8073fae8 16c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_mul_reciprocal -o2 --symdebug:none
+8073fc54 4c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_add -o2 --symdebug:none
+8073fca0 ac src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_lshift1 -o2 --symdebug:none
+8073fd4c 44 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_sub -o2 --symdebug:none
+8073fd90 430 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_point_dbl -o2 --symdebug:none
+807401c0 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_point_is_infinity -o2 --symdebug:none
+8074024c 5bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_point_add -o2 --symdebug:none
+80740808 1fc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_point_to_affine -o2 --symdebug:none
+80740a04 260 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ec_mul_base -o2 --symdebug:none
+80740c64 a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_bn2bin -o2 --symdebug:none
+80740d0c 128 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_to_words_5 -o2 --symdebug:none
+80740e34 18 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_CTX_free -o2 --symdebug:none
+80740e4c 14 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_bn_slot_free -o2 --symdebug:none
+80740e60 274 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_generate_key -o2 --symdebug:none
+807410d4 30 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807410d4 -o2 --symdebug:none
+80741104 488 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdsa_do_sign -o2 --symdebug:none
+8074158c 200 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_sign_words -o2 --symdebug:none
+8074178c 2b4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074178c -o2 --symdebug:none
+80741a40 364 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80741a40 -o2 --symdebug:none
+80741da4 a0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_nnmod -o2 --symdebug:none
+80741e44 174 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_uadd_in_place -o2 --symdebug:none
+80741fb8 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_rshift1_in_place -o2 --symdebug:none
+807420f4 9d8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_inverse -o2 --symdebug:none
+80742acc 54 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_point_set_affine -o2 --symdebug:none
+80742b20 7c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_word -o2 --symdebug:none
+80742b9c 53c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_mul -o2 --symdebug:none
+807430d8 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_is_infinity -o2 --symdebug:none
+80743164 3e4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_add -o2 --symdebug:none
+80743548 bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_is_valid -o2 --symdebug:none
+80743604 544 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdsa_do_verify -o2 --symdebug:none
+80743b48 27c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_verify_words -o2 --symdebug:none
+80743dc4 248 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdh_compute_key -o2 --symdebug:none
+8074400c 498 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074400c -o2 --symdebug:none
+807444a4 13c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807444a4 -o2 --symdebug:none
+807445e0 470 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_807445e0 -o2 --symdebug:none
+80744a50 d0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80744a50 -o2 --symdebug:none
+80744b20 1cc src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80744b20 -o2 --symdebug:none
+80744cec 394 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80744cec -o2 --symdebug:none
+80745080 248 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80745080 -o2 --symdebug:none
+807452c8 160 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807452c8 -o2 --symdebug:none
+80745428 e8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745428 -o2 --symdebug:none
+80745510 60 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745510 -o2 --symdebug:none
+80745570 1e0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745570 -o2 --symdebug:none
+80745750 ec src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745750 -o2 --symdebug:none
+8074583c f8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074583c -o2 --symdebug:none
+80745934 124 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80745934 -o2 --symdebug:none
+80745a58 48 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745a58 -o2 --symdebug:none
+80745aa0 2d4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80745aa0 -o2 --symdebug:none
+80745d74 dc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745d74 -o2 --symdebug:none
+80745e50 c8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745e50 -o2 --symdebug:none
+80745f18 1c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745f18 -o2 --symdebug:none
+80745f34 cc src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80745f34 -o2 --symdebug:none
+80746000 490 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80746000 -o2 --symdebug:none
+80746490 e8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80746490 -o2 --symdebug:none
+80746578 26c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80746578 -o2 --symdebug:none
+807467e4 c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807467e4 -o2 --symdebug:none
+807468a4 3c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807468a4 -o2 --symdebug:none
+807468e0 464 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_807468e0 -o2 --symdebug:none
+80746d44 160 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80746d44 -o2 --symdebug:none
+80746ea4 1bc src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80746ea4 -o2 --symdebug:none
+80747060 204 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80747060 -o2 --symdebug:none
+80747264 11c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80747264 -o2 --symdebug:none
+80747380 140 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80747380 -o2 --symdebug:none
+807474c0 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_807474c0 -o2 --symdebug:none
+80747548 34 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80747548 -o2 --symdebug:none
+8074757c 10 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074757c -o2 --symdebug:none
+8074758c b4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074758c -o2 --symdebug:none
+80747640 40 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80747640 -o2 --symdebug:none
+80747680 474 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_80747680 -o2 --symdebug:none
+80747af4 37c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_dbl -o2 --symdebug:none
+80747e70 300 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80747e70 -o2 --symdebug:none
+80748170 1b8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_80748170 -o2 --symdebug:none
+80748328 78 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_jacobian_get -o2 --symdebug:none
+807483a0 78 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_affine_to_jacobian -o2 --symdebug:none
+80748418 450 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_jacobian_dbl -o2 --symdebug:none
+80748868 88 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_affine_is_zero -o2 --symdebug:none
+807488f4 658 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_jacobian_add -o2 --symdebug:none
+80748f4c 1f8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_jacobian_to_affine -o2 --symdebug:none
+80749144 4f0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_jacobian_mul -o2 --symdebug:none
+80749634 358 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_mul_binary -o2 --symdebug:none
+8074998c 11c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_mul -o2 --symdebug:none
+80749aa8 450 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ec_affine_mul_naf -o2 --symdebug:none
+80749ef8 40 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_block_increment -o2 --symdebug:none
+80749f38 c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_rotate_left_32 -o2 --symdebug:none
+80749f48 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_m6_round -o2 --symdebug:none
+80749fa4 b8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_m6_block -o2 --symdebug:none
+8074a05c 10 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_m6_block_copy -o2 --symdebug:none
+8074a06c 470 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_ecdsa_sign -o2 --symdebug:none
+8074a4dc 234 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_sign_with_nonce -o2 --symdebug:none
+8074a710 29c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ec_key_from_words -o2 --symdebug:none
+8074a9ac 4a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074a9ac -o2 --symdebug:none
+8074ae54 2c0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_ecdsa_sign_with_key -o2 --symdebug:none
+8074b114 1b0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074b114 -o2 --symdebug:none
+8074b2c4 1a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_init_ctx_pool -o2 --symdebug:none
+8074b46c 40 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_RECP_CTX_set -o2 --symdebug:none
+8074b4ac 59c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_gap_8074b4ac -o2 --symdebug:none
+8074ba48 30 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_random_state_save -o2 --symdebug:none
+8074ba78 48 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_random_64 -o2 --symdebug:none
+8074bac0 4c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_random_96 -o2 --symdebug:none
+8074bb0c 7c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_init_slots -o2 --symdebug:none
+8074bb88 138 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074bb88 -o2 --symdebug:none
+8074bcc0 22c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_release_content_key -o2 --symdebug:none
+8074beec a0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_reset_all -o2 --symdebug:none
+8074bf8c f4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074bf8c -o2 --symdebug:none
+8074c080 2cc src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074c080 -o2 --symdebug:none
+8074c34c 28 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_xor_words_2 -o2 --symdebug:none
+8074c374 8c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_err_list -o2 --symdebug:none
+8074c400 18c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_rshift1 -o2 --symdebug:none
+8074c58c 48 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_sub_quick -o2 --symdebug:none
+8074c5d4 150 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_mul -o2 --symdebug:none
+8074c724 58 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_BN_mod_add_quick -o2 --symdebug:none
+8074c780 b0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_BN_div_word -o2 --symdebug:none
+8074c830 54 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_point_init -o2 --symdebug:none
+8074c884 b8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_revocation_list -o2 --symdebug:none
+8074c940 6c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074c940 -o2 --symdebug:none
+8074c9ac 9c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074c9ac -o2 --symdebug:none
+8074ca48 204 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_received_event -o2 --symdebug:none
+8074cc4c c4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074cc4c -o2 --symdebug:none
+8074cd10 2f0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074cd10 -o2 --symdebug:none
+8074d000 2e0 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074d000 -o2 --symdebug:none
+8074d2e0 b0c src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074d2e0 -o2 --symdebug:none
+8074ddec ad4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074ddec -o2 --symdebug:none
+8074e8c0 1a8 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074e8c0 -o2 --symdebug:none
+8074ea68 718 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_fn_8074ea68 -o2 --symdebug:none
+8074f180 108 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_set_device_certificate -o2 --symdebug:none
+8074f288 34 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_set_revocation_list -o2 --symdebug:none
+8074f2bc 18 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f2bc -o2 --symdebug:none
+8074f2d4 2c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f2d4 -o2 --symdebug:none
+8074f300 e4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .gap=_next_content_block -o2 --symdebug:none
+8074f3e4 5c src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f3e4 -o2 --symdebug:none
+8074f440 1a4 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_fn_8074f440 -o2 --symdebug:none
+8074f5e4 84 src/NvDspCodecs/dtcp/bn/dtcp_library.c .text=_verify_certificate -o2 --symdebug:none
+80751c6c 94 src/NvDspCodecs/wma/wma_block.c .text:_wma_maximum 4.32 -o2 -ml3 -mt
+80752174 94 src/NvDspCodecs/wma/wma_buffers.c .text=_fn_80752174 4.32 -o2 -ml3 -mt
+80753a50 178 src/NvDspCodecs/wma/wma_channels.c .text:_wma_resample_channel 4.32 -o2 -ml3 -mt
+80753be0 74 src/NvDspCodecs/wma/wma_core.c .text=_wma_check_nonzero 4.32 -o2 -ml3 -mt
+80753c54 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_set_nonzero 4.32 -o2 -ml3 -mt
+80753cd0 b0 src/NvDspCodecs/wma/wma_core.c .text=_wma_band_gain 4.32 -o2 -ml3 -mt
+80753d80 128 src/NvDspCodecs/wma/wma_core.c .text=_wma_shift_samples 4.32 -o2 -ml3 -mt
+80753ea8 7c src/NvDspCodecs/wma/wma_core.c .text=_wma_first_subframe 4.32 -o2 -ml3 -mt
+807541f8 58 src/NvDspCodecs/wma/wma_channels.c .text:_wma_select_dequantizer 4.32 -o2 -ml3 -mt
+807545f0 c0 src/NvDspCodecs/wma/wma_init.c .text=_wma_start 4.32 -o2 -ml3 -mt
+807546b0 34 src/NvDspCodecs/wma/wma_buffers.c .text=_wma_align 4.32 -o2 -ml3 -mt
+8075492c b4 src/NvDspCodecs/wma/wma_channels.c .gap=_wma_next_offset 4.32 -o2 -ml3 -mt
+807549e0 54 src/NvDspCodecs/wma/wma_channels.c .text:_wma_pack_samples 4.32 -o2 -ml3 -mt
+80755440 6c src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_bit_reader 4.32 -o2 -ml3 -mt
+807554ac 148 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_decoder_reset 4.32 -o2 -ml3 -mt
+807555f4 120 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_decoder_add_packet 4.32 -o2 -ml3 -mt
+80755714 70 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_decoder_clear 4.32 -o2 -ml3 -mt
+8075590c 8c src/NvDspCodecs/wma/wma_decoder.c .text:_wma_allocate_subframes 4.32 -o2 -ml3 -mt
+80755998 a0 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_place_samples 4.32 -o2 -ml3 -mt
+80756074 120 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_get_samples 4.32 -o2 -ml3 -mt
+807563b0 dc src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_add_subframe 4.32 -o2 -ml3 -mt
+80756960 238 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_select_tables 4.32 -o2 -ml3 -mt
+80756b98 c0 src/NvDspCodecs/wma/wma_decoder.c .gap=_wma_read_frame_size 4.32 -o2 -ml3 -mt
+80757920 f8 src/NvDspCodecs/wma/wma_decoder.c .text:_wma_read_channels 4.32 -o2 -ml3 -mt
+80759194 3c src/NvDspCodecs/wma/wma_channels.c .text:_wma_left_overlap 4.32 -o2 -ml3 -mt
+80759434 48 src/NvDspCodecs/wma/wma_channels.c .text:_wma_right_overlap 4.32 -o2 -ml3 -mt
+8075947c b4 src/NvDspCodecs/wma/wma_channels.c .gap=_wma_set_window_step 4.32 -o2 -ml3 -mt
+80759530 7c src/NvDspCodecs/wma/wma_channels.c .text:_wma_set_escape_bits 4.32 -o2 -ml3 -mt
+807595ac 180 src/NvDspCodecs/wma/wma_channels.c .text:_wma_undo_mid_side 4.32 -o2 -ml3 -mt
+80759740 300 src/NvDspCodecs/wma/wma.c .text=_wma_set_tables 4.32 -o2 -ml3 -mt
+80759a40 34 src/NvDspCodecs/wma/wma.c .text=_wma_table_addresses 4.32 -o2 -ml3 -mt
+80759a74 64 src/NvDspCodecs/wma/wma.c .text=_wma_table_records 4.32 -o2 -ml3 -mt
+80759ad8 fc src/NvDspCodecs/wma/wma.c .text=_wma_copy_tables 4.32 -o2 -ml3 -mt
+80759bd4 80 src/NvDspCodecs/wma/wma.c .text=_wma_get_tables 4.32 -o2 -ml3 -mt
+80759c54 4c src/NvDspCodecs/wma/wma.c .text=_wma_state_records 4.32 -o2 -ml3 -mt
+80759ca0 c4 src/NvDspCodecs/wma/wma.c .text=_wma_version 4.32 -o2 -ml3 -mt
+80759d64 a4 src/NvDspCodecs/wma/wma.c .text=_wma_check_records 4.32 -o2 -ml3 -mt
+80759e08 28 src/NvDspCodecs/wma/wma.c .text=_wma_check_handle 4.32 -o2 -ml3 -mt
+80759e30 2cc src/NvDspCodecs/wma/wma.c .gap=_wma_control 4.32 -o2 -ml3 -mt
+8075a0fc 224 src/NvDspCodecs/wma/wma.c .text=_wma_check_buffers 4.32 -o2 -ml3 -mt
+8075a320 220 src/NvDspCodecs/wma/wma.c .gap=_wma_process 4.32 -o2 -ml3 -mt
+8075ce40 14 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_reset 4.32 -o2 -ml3 -mt
+8075ce54 98 src/NvDspCodecs/wma/wma_bits.c .gap=_wma_bits_start_packet 4.32 -o2 -ml3 -mt
+8075ceec c0 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_peek_last 4.32 -o2 -ml3 -mt
+8075cfac d0 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_peek 4.32 -o2 -ml3 -mt
+8075d07c 88 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_fill_last 4.32 -o2 -ml3 -mt
+8075d104 90 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_fill 4.32 -o2 -ml3 -mt
+8075d194 e0 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_get 4.32 -o2 -ml3 -mt
+8075d274 b8 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_skip 4.32 -o2 -ml3 -mt
+8075d32c 244 src/NvDspCodecs/wma/wma_bits.c .gap=_wma_bits_add_packet 4.32 -o2 -ml3 -mt
+8075d570 48 src/NvDspCodecs/wma/wma_bits.c .text=_wma_bits_init 4.32 -o2 -ml3 -mt
+8075f760 b0 src/NvDspCodecs/wma/wma_init.c .text=_wma_tables_init 4.32 -o2 -ml3 -mt
+80760110 c src/NvDspCodecs/wma/wma_math.c .text:_wma_shift_right 4.32 -o2 -ml3 -mt
+8076011c 30 src/NvDspCodecs/wma/wma_math.c .text:_wma_saturate 4.32 -o2 -ml3 -mt
+8076014c 18c src/NvDspCodecs/wma/wma_block.c .text:_wma_normalise_block 4.32 -o2 -ml3 -mt
+80761560 dc src/NvDspCodecs/wma/wma_block.c .text:_wma_butterfly 4.32 -o2 -ml3 -mt
+80761700 e4 src/NvDspCodecs/mpeg4/mpeg4_visual_headers.c .text=_mpeg4_parse_video_signal_type 4.32 -o2 -ml3 -mi10
+807617e4 ac src/NvDspCodecs/mpeg4/mpeg4_visual_headers.c .text=_mpeg4_skip_user_data 4.32 -o2 -ml3 -mi10
+80762ee0 b4 src/NvDspCodecs/mpeg4/mpeg4_sequence_headers.c .text=_mpeg4_skip_vol_start_code 4.32 -o2 -ml3 -mi10
+80762f94 4b4 src/NvDspCodecs/mpeg4/mpeg4_sequence_headers.c .gap=_fn_80762f94 4.32 -o2 -ml3 -mi10
+80763448 210 src/NvDspCodecs/mpeg4/mpeg4_sequence_headers.c .gap=_mpeg4_parse_visual_object 4.32 -o2 -ml3 -mi10
+80763658 134 src/NvDspCodecs/mpeg4/mpeg4_sequence_headers.c .gap=_mpeg4_parse_visual_sequence 4.32 -o2 -ml3 -mi10
+8076378c 1a8 src/NvDspCodecs/mpeg4/mpeg4_sequence_headers.c .text=_mpeg4_parse_size 4.32 -o2 -ml3 -mi10
+807652a0 d0 src/NvDspCodecs/mpeg4/mpeg4_vol_start.c .text=_mpeg4_parse_vol_start 4.32 -o2 -ml3 -mi10
+80765370 104 src/NvDspCodecs/mpeg4/mpeg4_vol_start.c .text=_mpeg4_require_vol_start 4.32 -o2 -ml3 -mi10
+80766df4 e4 src/NvDspCodecs/mpeg4/mpeg4_frame.c .text:_mpeg4_prepare_frame 4.32 -o2 -ml3 -mi10
+80766fe8 5c src/NvDspCodecs/mpeg4/mpeg4_frame.c .text:_mpeg4_decode_macroblocks 4.32 -o2 -ml3 -mi10
+80768c00 c0 src/NvDspCodecs/mpeg4/mpeg4_coded_size.c .text:_mpeg4_read_coded_size 4.32 -o2 -ml3 -mi10
+807694fc 5c src/NvDspCodecs/mpeg4/mpeg4_control.c .text:_mpeg4_set_command 4.32 -o2 -ml3 -mi10
+80769d30 18 src/NvDspCodecs/mpeg4/mpeg4_control.c .text:_mpeg4_set_output_width 4.32 -o2 -ml3 -mi10
+8076a400 54 src/NvDspCodecs/mpeg4/mpeg4_resync.c .text=_mpeg4_skip_bits 4.32 -o2 -ml3 -mi10
+8076a454 268 src/NvDspCodecs/mpeg4/mpeg4_resync.c .text=_mpeg4_skip_resync_stuffing 4.32 -o2 -ml3 -mi10
+8076a6bc 1f4 src/NvDspCodecs/mpeg4/mpeg4_resync.c .text=_mpeg4_skip_stuffing 4.32 -o2 -ml3 -mi10
+8076a8b0 8 src/NvDspCodecs/mpeg4/mpeg4_resync.c .text=_fn_8076a8b0 4.32 -o2 -ml3 -mi10
+8076a8b8 108 src/NvDspCodecs/mpeg4/mpeg4_resync.c .text=_mpeg4_show_aligned_bits 4.32 -o2 -ml3 -mi10
+8076b314 20 src/NvDspCodecs/mpeg4/mpeg4_table_record.c .text:_mpeg4_table_record 4.32 -o2 -ml3 -mi10
+8076c17c 12c src/NvDspCodecs/mpeg4/mpeg4_frame_end.c .text:_mpeg4_finish_frame 4.32 -o2 -ml3 -mi10
+8076c960 64 src/NvDspCodecs/mpeg4/mpeg4_macroblock_info.c .text:_mpeg4_clear_macroblock_info 4.32 -o2 -ml3 -mi10
+8076c9e0 34 src/NvDspCodecs/mpeg4/mpeg4_direct_scale.c .text:_mpeg4_init_direct_scale 4.32 -o2 -ml3 -mi10
+8076caa0 4 src/NvDspCodecs/mpeg4/mpeg4_activate.c .text:_mpeg4_alg_moved 4.32 -o2 -ml3 -mi10
+8076caa4 4 src/NvDspCodecs/mpeg4/mpeg4_activate.c .text:_mpeg4_alg_deactivate 4.32 -o2 -ml3 -mi10
+8076caa8 4 src/NvDspCodecs/mpeg4/mpeg4_activate.c .text:_mpeg4_alg_activate 4.32 -o2 -ml3 -mi10
+8076cac0 228 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_update_quantiser_matrices 4.32 -o3 -ml3
+8076cce8 84 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_show_frame 4.32 -o3 -ml3
+8076cd6c 11c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_show_field 4.32 -o3 -ml3
+8076ce88 f8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_video_slices 4.32 -o3 -ml3
+8076cf80 288 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_video_picture_end 4.32 -o3 -ml3
+8076d208 450 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_sequence_header 4.32 -o3 -ml3
+8076d658 140 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_skip_extension_and_user_data 4.32 -o3 -ml3
+8076d798 360 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_sequence_extension 4.32 -o3 -ml3
+8076daf8 b0 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_group_of_pictures_header 4.32 -o3 -ml3
+8076dba8 4a8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_picture_header 4.32 -o3 -ml3
+8076e050 68 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_itu_t_extension 4.32 -o3 -ml3
+8076e0b8 68 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_camera_parameters_extension 4.32 -o3 -ml3
+8076e120 14 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_picture_temporal_scalable_extension 4.32 -o3 -ml3
+8076e134 14 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_picture_spatial_scalable_extension 4.32 -o3 -ml3
+8076e148 1d4 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_picture_display_extension 4.32 -o3 -ml3
+8076e31c 14 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_sequence_scalable_extension 4.32 -o3 -ml3
+8076e330 20c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_copyright_extension 4.32 -o3 -ml3
+8076e53c 200 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_quant_matrix_extension 4.32 -o3 -ml3
+8076e73c 15c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_sequence_display_extension 4.32 -o3 -ml3
+8076e898 3e8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_extension_and_user_data 4.32 -o3 -ml3
+8076ec80 690 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_picture_coding_extension 4.32 -o3 -ml3
+8076f310 594 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_video_headers 4.32 -o3 -ml3
+8076f8a4 19c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_start_input 4.32 -o3 -ml3
+8076fa40 30 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_slice_limit 4.32 -o3 -ml3
+8076fa70 1c0 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_picture_rate 4.32 -o3 -ml3
+8076fc30 38 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_max_bit_rate 4.32 -o3 -ml3
+8076fc68 d8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_main_decode 4.32 -o3 -ml3
+8076fd40 b8 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_library_version 4.32 -o3 -ml3
+8076fdf8 b4 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_input_size 4.32 -o3 -ml3
+8076feac 2ac src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_init_buffers 4.32 -o3 -ml3
+80770158 36c src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_get_frame 4.32 -o3 -ml3
+807704c4 144 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .text=_mpeg2_decode_header 4.32 -o3 -ml3
+80770608 260 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_decode_frame 4.32 -o3 -ml3
+80770868 128 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .gap=_mpeg2_buffer_records 4.32 -o3 -ml3
+807709a0 240 src/NvDspCodecs/mpeg2/mpeg2_buffers.c .gap=_mpeg2_start_sequence 4.32 -o3 -ml3
+80770be0 508 src/NvDspCodecs/mpeg2/mpeg2_buffers.c .gap=_mpeg2_start_picture 4.32 -o3 -ml3
+807710e8 1ac src/NvDspCodecs/mpeg2/mpeg2_buffers.c .text=_mpeg2_output_frame 4.32 -o3 -ml3
+807712a0 20c src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_report_error 4.32 -o3 -ml3
+807714ac ac src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_output_last_frame 4.32 -o3 -ml3
+80771558 160 src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_measure 4.32 -o3 -ml3
+807716b8 16c src/NvDspCodecs/mpeg2/mpeg2_error.c .gap=_mpeg2_init_state 4.32 -o3 -ml3
+80771824 2c0 src/NvDspCodecs/mpeg2/mpeg2_error.c .text=_mpeg2_decode_first_header 4.32 -o3 -ml3
+80772ee0 444 src/NvDspCodecs/mpeg2/mpeg2_records.c .text 4.32 -o3 -ml3
+80773340 1c4 src/NvDspCodecs/mpeg2/mpeg2_vectors.c .gap=_mpeg2_set_dual_prime_vectors 4.32 -o3 -ml3
+80773504 248 src/NvDspCodecs/mpeg2/mpeg2_vectors.c .text=_mpeg2_read_vector_mpeg1 4.32 -o3 -ml3
+80773760 240 src/NvDspCodecs/mpeg2/mpeg2_start_code.c .text 4.32 -o3 -ml3
+807739a0 10 src/NvDspCodecs/mpeg2/mpeg2_more_bits.c .text 4.32 -o3 -ml3
+807739c0 20 src/NvDspCodecs/mpeg2/mpeg2_table_record.c .text 4.32 -o3 -ml3
+807739e0 68 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .text=_mpeg2_table_records 4.32 -o3 -ml3
+80773a48 1a4 src/NvDspCodecs/mpeg2/mpeg2_table_memory.c .gap=_mpeg2_init_tables 4.32 -o3 -ml3
+80773c00 1a4 src/NvDspCodecs/mpeg2/mpeg2_memory.c .text 4.32 -o3 -ml3
+80773dc0 184 src/NvDspCodecs/mpeg2/mpeg2_defaults.c .text 4.32 -o3 -ml3
+80773f60 100 src/NvDspCodecs/mpeg2/mpeg2_read_tree.c .text 4.32 -o3 -ml3
+80774240 d8 src/NvDspCodecs/mpeg2/mpeg2_finish_field.c .text 4.32 -o3 -ml3
+80774400 c src/NvDspCodecs/mpeg2/mpeg2_alg_activate.c .text 4.32 -o3 -ml3
+80774440 ac src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_pin --symdebug:none -o3
+807744f0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_translate_capture_id --symdebug:none -o3
+807745d8 214 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_switch_sources --symdebug:none -o3
+807747ec 14 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_store_atomic --symdebug:none -o3
+80774800 c0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_running --symdebug:none -o3
+807748c0 e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_matrix_encode --symdebug:none -o3
+807749a8 e4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_encoder_max_speed --symdebug:none -o3
+80774a8c 98 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_flush_stream --symdebug:none -o3
+80774b24 b8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_set_delay --symdebug:none -o3
+80774bdc 184 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_scale_samples --symdebug:none -o3
+80774d60 bc src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_release_streams --symdebug:none -o3
+80774e1c 120 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_ramp_down --symdebug:none -o3
+80774f40 20 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_queue_buffer --symdebug:none -o3
+80774f60 134 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_put_buffer --symdebug:none -o3
+80775094 98 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_pause_streams --symdebug:none -o3
+8077512c 9d4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_to_surround --symdebug:none -o3
+80775b00 14e8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_to_stereo_lfe --symdebug:none -o3
+80776fec 2e14 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .gap=_mixer_mix_to_stereo --symdebug:none -o3
+80779e00 84 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_mix_input --symdebug:none -o3
+80779e84 c4 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_is_playing --symdebug:none -o3
+80779f48 1b8 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_hold_streams --symdebug:none -o3
+8077a100 cc src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_writable_buffer --symdebug:none -o3
+8077a1d0 138 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_pin --symdebug:none -o3
+8077a308 44 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_last_frame --symdebug:none -o3
+8077a34c e0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_channel_mode --symdebug:none -o3
+8077a42c 154 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_get_buffer --symdebug:none -o3
+8077a580 80 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_delay_to_buffers --symdebug:none -o3
+8077a600 c0 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_convert_mode --symdebug:none -o3
+8077a6c4 13c src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_clear_encoder_queue --symdebug:none -o3
+8077a800 90 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_clear_buffers --symdebug:none -o3
+8077a890 130 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_clear_all_but_first --symdebug:none -o3
+8077a9c0 160 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_blend_to_silence --symdebug:none -o3
+8077ab20 1cc src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_mixer_blend_to_next --symdebug:none -o3
+8077acec 164 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_encoder_disconnect --symdebug:none -o3
+8077ae50 100 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_encoder_connect --symdebug:none -o3
+8077af50 74 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .text=_config_has_source --symdebug:none -o3
+8077afe0 198 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_send_log
+8077b178 260 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_log
+8077b3d8 324 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_send_message
+8077b6fc 5c src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_reject_message
+8077b758 ec src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_find_stream
+8077b844 ba4 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_handle_message
+8077c3e8 3a8 src/NvDspCodecs/dtcp/dtcp_task.c .gap=_fn_8077c3e8
+8077c790 d0 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_bytes_to_words
+8077c860 88 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_split_params
+8077c8e8 28 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_random_byte
+8077c910 64 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_load_store
+8077c974 64 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_save_store
+8077c9d8 2dc src/NvDspCodecs/dtcp/dtcp_task.c .gap=_fn_8077c9d8
+8077ccb4 41c src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_send_ake
+8077d0d0 1c src/NvDspCodecs/dtcp/dtcp_task.c .text=_fn_8077d0d0
+8077d0ec 64 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_timer_expired
+8077d150 158 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_start_timer
+8077d2a8 150 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_stop_timer
+8077d3f8 3b0 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_send_event
+8077d7a8 cc src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_set_key
+8077d874 968 src/NvDspCodecs/dtcp/dtcp_task.c .text=_dtcp_process
+8077e1dc 1764 src/NvDspCodecs/dtcp/dtcp_task.c .gap=_dtcp_task
+8077f940 46f0 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .text
+80784040 3e58 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text
+80787ea0 3b34 src/NvDspCodecs/sbc/sbc.c .text
+8078b9e0 3638 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .text
+8078f020 15c src/NvDspCodecs/divx3/divx3_picture.c .gap=_fn_8078f020 4.32 -o2 -ml3
+8078f17c 21c src/NvDspCodecs/divx3/divx3_picture.c .text=_divx3_decode_picture 4.32 -o2 -ml3
+8078f398 d4 src/NvDspCodecs/divx3/divx3_picture.c .text=_divx3_extend_line 4.32 -o2 -ml3
+8078fe20 28 src/NvDspCodecs/divx3/divx3_set_record.c .text:_fn_8078fe20 4.32 -o2 -ml3
+80791260 5c src/NvDspCodecs/divx/divx_xor.c .text:_divx_xor 4.32 -o2 -ml3
+80791f00 2c20 src/NvDspCodecs/drivers/mcasp_md.c .text --mem_model:code=far
+80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
+807974c0 430 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .gap=_src_linear_process -o2 --symdebug:none
+807978f0 328 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_linear_open -o2 --symdebug:none
+80797c18 4c src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_create -o2 --symdebug:none
+80797c64 308 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .gap=_src_polyphase_open -o2 --symdebug:none
+80797f6c d4 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_delete -o2 --symdebug:none
+80798040 17c src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_filter_1ch -o2 --symdebug:none
+807981bc 2a0 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_filter_2ch -o2 --symdebug:none
+8079845c 410 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .gap=_src_filter_3ch -o2 --symdebug:none
+8079886c 514 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_filter_4ch -o2 --symdebug:none
+80798d80 448 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .gap=_src_filter_5ch -o2 --symdebug:none
+807991c8 4e4 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .gap=_src_filter_6ch -o2 --symdebug:none
+807996ac 414 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .gap=_src_process -o2 --symdebug:none
+80799ac0 e8 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .text=_src_open -o2 --symdebug:none
+80799bc0 2684 src/NvDspCodecs/mixer/NvMixer_Audio.c .text
+8079c260 25d8 src/NvDspCodecs/md5/md5.c .text
+8079e840 2388 src/NvDspCodecs/mixer/av_mixer.c .text
+807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
+807a2820 158 src/NvDspCodecs/dts/dts_bitstream.c .text=_dts_read_trailer -o2 --symdebug:none -mt -mh
+807a2978 efc src/NvDspCodecs/dts/dts_bitstream.c .gap=_dts_read_subframe -o2 --symdebug:none -mt -mh
+807a3874 cc src/NvDspCodecs/dts/dts_bitstream.c .text=_dts_read_info -o2 --symdebug:none -mt -mh
+807a3940 a48 src/NvDspCodecs/dts/dts_bitstream.c .gap=_dts_read_header -o2 --symdebug:none -mt -mh
+807a43a0 150 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text=_wmadec_init
+807a44f0 6c src/NvDspCodecs/wrappers/wmadec_wrapper.c .text=_wmadec_exit
+807a455c 1b4 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text=_wmadec_setup
+807a4710 6e4 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text=_wmadec_create
+807a4df4 20c src/NvDspCodecs/wrappers/wmadec_wrapper.c .text=_wmadec_delete
+807a5000 6d0 src/NvDspCodecs/wrappers/wmadec_wrapper.c .text=_wmadec_process
+807a56d0 770 src/NvDspCodecs/wrappers/wmadec_wrapper.c .gap=_wmaprodec_process
+807a5e40 34 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_monitor_host_interrupt
+807a5e74 5c src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_monitor_alloc
+807a5ed0 60 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_monitor_free
+807a5f30 9a8 src/NvDspCodecs/monitor/NvModule_Monitor.c .gap=_monitor_task
+807a68d8 4 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_fn_807a68d8
+807a68dc d8 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_nv_mem_alloc
+807a69b4 120 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_nv_mem_calloc
+807a6ad4 bc src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_nv_mem_free
+807a6b90 2c src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_nv_memset
+807a6bbc 328 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_memtab_alloc
+807a6ee4 178 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_memtab_free
+807a705c d4 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_slot_find_free
+807a7130 68 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_slot_register
+807a7198 a4 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_slot_unregister
+807a723c 68 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_slot_lookup
+807a72a4 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_init_by_type
+807a7580 2dc src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_codec_exit_by_type
+807a7860 104 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_check_frame_size --symdebug:none -o2
+807a7964 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_channel_layout --symdebug:none -o2
+807a7acc 168 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_create --symdebug:none -o2
+807a7c34 4cc src/NvDspCodecs/wrappers/ac3dec_wrapper.c .gap=_ac3dec_setup --symdebug:none -o2
+807a8100 d24 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .gap=_ac3dec_process --symdebug:none -o2
+807a8e24 1a4 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_delete --symdebug:none -o2
+807a8fcc d8 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_swap_bytes --symdebug:none -o2
+807a90a4 60 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_exit --symdebug:none -o2
+807a9104 148 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .text=_ac3dec_init --symdebug:none -o2
+807a9260 1cc src/NvDspCodecs/dts/dts_decoder.c .text=_dts_init -o2 --symdebug:none -mt -mh
+807a942c 1c0 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_free -o2 --symdebug:none -mt -mh
+807a95ec 188 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_alloc -o2 --symdebug:none -mt -mh
+807a9774 50 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_reset -o2 --symdebug:none -mt -mh
+807a97c4 8 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_num_alloc -o2 --symdebug:none -mt -mh
+807a97cc 174 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_huffman -o2 --symdebug:none -mt -mh
+807a9940 580 src/NvDspCodecs/dts/dts_decoder.c .gap=_dts_read_samples -o2 --symdebug:none -mt -mh
+807a9ec0 924 src/NvDspCodecs/dts/dts_decoder.c .gap=_dts_dequantize -o2 --symdebug:none -mt -mh
+807aa7e4 21c src/NvDspCodecs/dts/dts_decoder.c .text=_dts_decode_frame -o2 --symdebug:none -mt -mh
+807aaa00 80 src/NvDspCodecs/dts/dts_decoder.c .text=_dts_clear_history -o2 --symdebug:none -mt -mh
+807aaa80 1754 src/NvDspCodecs/monitor/test_decoder.c .text
+807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
+807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
+807aefc0 80 src/NvDspCodecs/dtcp/most_frames.c .text=_most_split_stereo -o2 --symdebug:none
+807af040 23c src/NvDspCodecs/dtcp/most_frames.c .text=_most_split_surround -o2 --symdebug:none
+807af27c 154 src/NvDspCodecs/dtcp/most_frames.c .text=_most_copy_stereo -o2 --symdebug:none
+807af3d0 48 src/NvDspCodecs/dtcp/most_frames.c .text=_most_stereo_byte -o2 --symdebug:none
+807af418 148 src/NvDspCodecs/dtcp/most_frames.c .text=_most_copy_surround -o2 --symdebug:none
+807af560 44 src/NvDspCodecs/dtcp/most_frames.c .text=_most_surround_byte -o2 --symdebug:none
+807af5a4 388 src/NvDspCodecs/dtcp/most_frames.c .text=_most_pack_frames -o2 --symdebug:none
+807af92c cf4 src/NvDspCodecs/dtcp/most_frames.c .gap=_most_unpack_frames -o2 --symdebug:none
+807b0620 1638 src/NvDspCodecs/wrappers/h264bpdec.c .text
+807b1c60 1588 src/NvDspCodecs/wrappers/codec.c .text
+807b3200 14ec src/NvDspCodecs/mixer/NvMixer_Video.c .text
+807b4700 1450 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .text
+807b5b60 1348 src/NvDspCodecs/wrappers/dtsadec_wrapper.c .text
+807b6ec0 12ec src/NvDspCodecs/wrappers/divxvdec_wrapper.c .text
+807b81c0 11ec src/NvDspCodecs/monitor/test_encoder.c .text
+807b93c0 50c src/NvDspCodecs/dts/dts_synthesis.c .gap=_dts_synthesis -o2 --symdebug:none -mt -mh
+807b98cc 480 src/NvDspCodecs/dts/dts_synthesis.c .gap=_dts_synthesis_init -o2 --symdebug:none -mt -mh
+807b9d4c 85c src/NvDspCodecs/dts/dts_synthesis.c .gap=_dts_output -o2 --symdebug:none -mt -mh
+807ba5c0 11bc src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .text
+807bb780 1140 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .text
+807bc8c0 1120 src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .text
+807bd9e0 1078 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .text
+807bea60 fbc src/NvDspCodecs/wrappers/mp3dec_wrapper.c .text
+807bfa20 f0c src/NvDspCodecs/wrappers/pcmdec_wrapper.c .text
+807c0940 c6c src/NvDspCodecs/main/heartbeat.c .text
+807c2100 afc src/NvDspCodecs/wrappers/dtcp_codec.c .text
+807c2c00 a88 src/NvDspCodecs/wrappers/sbcdec_wrapper.c .text
+807c36a0 9bc src/NvDspCodecs/main/cache_interrupt.c .text
+807c4060 878 src/NvDspCodecs/main/NvMain.c .text
+807c48e0 798 src/NvDspCodecs/main/codec_dma.c .text
+807c5080 740 src/NvDspCodecs/wrappers/mpeg2_parser.c .text -o2 --symdebug:none
+807c57c0 660 src/NvDspCodecs/drivers/board.c .text
+807c5e20 578 src/NvDspCodecs/drivers/pci_transfer.c .text
+807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
+807c8700 49c src/NvDspCodecs/main/host_queue.c .text
+807ca3a0 3c0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_init 4.32 -o2 -ml3 -mt -ms3 -mo
+807cab00 360 src/NvDspCodecs/drivers/mcbsp_codec_md.c .text
+807cc700 2cc src/NvDspCodecs/sbc/sbc_codec.c .text
+807ccca0 2c0 src/NvDspCodecs/wma/wma.c .gap=_wma_alg_init 4.32 -o2 -ml3 -mt
+807ce5e0 240 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_moved 4.32 -o2 -ml3 -mt -ms3 -mo
+807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
+807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
+807d0420 18c src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_control 4.32 -o3 -ml3
+807d0760 1a0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_alloc 4.32 -o2 -ml3 -mt -ms3 -mo
+807d1120 170 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_init 4.32 -o3 -ml3
+807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
+807d2720 138 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
+807d3580 10c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_create
+807d3aa0 ec src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_get_channels 4.32 -o3 -ml3
+807d44a0 f0 src/NvDspCodecs/drivers/mcasp_md_init.c .text
+807d5760 bc src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_open
+807d5a60 b0 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_init 4.32 -o3 -ml3
+807d5d60 ac src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_change_channels 4.32 -o3 -ml3
+807d5fa0 a8 src/NvDspCodecs/drivers/mcbsp_md_init.c .text
+807d6120 c0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_free 4.32 -o2 -ml3 -mt -ms3 -mo
+807d61e0 b0 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_free 4.32 -o3 -ml3
+807d6360 b8 src/NvDspCodecs/divx/divx_dma_channels.c .text:_divx_dma_change_channels 4.32 -o1 -ml3
+807d6960 bc src/NvDspCodecs/divx/divx_dma_channels.c .text:_divx_dma_init 4.32 -o1 -ml3
+807d6ca0 94 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_delete
+807d7b00 80 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_get
+807d7c80 80 src/NvDspCodecs/wma/wma.c .alg_free 4.32 -o2 -ml3 -mt
+807d8000 6c src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_put
+807d84e0 60 src/NvDspCodecs/wma/wma.c .alg_alloc 4.32 -o2 -ml3 -mt
+807d8600 4c src/NvDspCodecs/divx/divx_dma_requests.c .text:_divx_dma_get_channels 4.32 -o2 -ml3
+807d9120 28 src/NvDspCodecs/monitor/NvUtils_Scom.c .text:_scom_init
+807d91e0 28 src/NvDspCodecs/wmapro/wmapro_handle.c .text 4.32 -o2 -ml3 -mt
+807d9300 20 src/NvDspCodecs/wma/wma.c .alg_num_alloc 4.32 -o2 -ml3 -mt
+807d9360 20 src/NvDspCodecs/wma/wma.c .alg_control 4.32 -o2 -ml3 -mt
+807d9460 8 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_num_alloc 4.32 -o2 -ml3 -mt -ms3 -mo
+807d96c0 8 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_control 4.32 -o2 -ml3 -mt -ms3 -mo
+807d9ba0 8 src/NvDspCodecs/divx/divx_dma_requests.c .text:_divx_dma_get_channel_count 4.32 -o2 -ml3
+807d9bc0 8 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_get_channel_count 4.32 -o3 -ml3
+807d9c20 8 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_num_alloc 4.32 -o3 -ml3
+80814de8 2998 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .far
+80817780 2180 src/NvDspCodecs/main/NvMain.c .far
+8081a0a8 a8 src/NvDspCodecs/dtcp/dtcp_task.c .far
+8081a150 7f8 src/NvDspCodecs/monitor/test_encoder.c .far
+8081a98c 4 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .far
+8081a990 3dc src/NvDspCodecs/mixer/NvMixer_Audio.c .far
+8081ad6c 4 src/NvDspCodecs/wrappers/divxvdec_wrapper.c .far
+8081b6f0 1a4 src/NvDspCodecs/mixer/NvMixer_Video.c .far
+8081b894 4 src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .far
+8081bd1c 4 src/NvDspCodecs/wrappers/h264bpdec.c .far
+8081be3c 4 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .far
+8081be40 100 src/NvDspCodecs/drivers/mcasp_md.c .far --mem_model:code=far
+8081bf40 2 src/NvDspCodecs/drivers/mcasp_md_init.c .far
+8081bf44 4 src/NvDspCodecs/mixer/av_mixer.c .far
+8081c1f8 50 src/NvDspCodecs/main/heartbeat.c .far
+8081c430 e0 src/NvDspCodecs/drivers/mcbsp_md.c .far
+8081c6b8 ac src/NvDspCodecs/main/cache_interrupt.c .far
+8081c880 a4 src/NvDspCodecs/drivers/pci_transfer.c .far
+8081cc10 6c src/NvDspCodecs/drivers/mcbsp_codec_md.c .far
+8081cc7c 4 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .far
+8081cf54 48 src/NvDspCodecs/drivers/mcasp_codec_md.c .far --mem_model:code=far
+8081cfa0 40 src/NvDspCodecs/md5/md5.c .far
+8081d130 28 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .far --symdebug:none -o3
+8081d288 8 src/NvDspCodecs/monitor/NvUtils_Scom.c .far
+8081d2b4 8 src/NvDspCodecs/wrappers/mpeg2dec.c .far
+808519e8 64 src/NvDspCodecs/wma/wma.c .const 4.32 -o2 -ml3 -mt
+808590e8 64 src/NvDspCodecs/ac3/ac3dec_alg.c .const 4.32 -o2 -ml3
+80859160 100 src/NvDspCodecs/dtcp/bn/dtcp_library.c .const -o2 --symdebug:none
+808599e0 503 src/NvDspCodecs/sbc/sbc.c .const
+80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
+8085a5c0 64 src/NvDspCodecs/h264mp/alg_mp.c .const 4.32 -o2 -ml3 -mt
+8085a628 64 src/NvDspCodecs/h264mp/bufapi_mp.c .const 4.32 -o2 -ml3 -mt
+8085a68c c src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .const 4.32 -o2 -ml3 -mt
+8085a698 c src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .const 4.32 -o2 -ml3 -mt
+8085a6a8 10 src/NvDspCodecs/h264mp/spatial_direct_mp.c .const 4.32 -o2 -ml3 -mt
+8085a6b8 c src/NvDspCodecs/h264mp/mv_pred_bmb_mp.c .const 4.32 -o2 -ml3 -mt
+8085a6c8 a src/NvDspCodecs/h264mp/cabac_header_mp.c .const 4.32 -o2 -ml3 -mt
+8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
+8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
+8085b168 287 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .const --symdebug:none -o2
+8085b3f0 2a1 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .const
+8085b691 7 src/NvDspCodecs/wrappers/pcmdec_wrapper.c .const
+8085b698 289 src/NvDspCodecs/wrappers/aaclcdec_wrapper.c .const
+8085b928 287 src/NvDspCodecs/wrappers/sbcdec_wrapper.c .const
+8085bbb0 287 src/NvDspCodecs/wrappers/wmadec_wrapper.c .const
+8085be38 287 src/NvDspCodecs/wrappers/mp3dec_wrapper.c .const
+8085c0c0 155 src/NvDspCodecs/mixer/NvMixer_Audio.c .const
+8085c578 c2 src/NvDspCodecs/mixer/NvUtils_SRCFunctions.c .const -o2 --symdebug:none
+8085c700 c0 src/NvDspCodecs/drivers/mcasp_codec_md.c .const --mem_model:code=far
+8085c840 64 src/NvDspCodecs/aac/aac_interface.c .const 4.32 -o2 -ml3 -mt -ms3 -mo
+8085c8a8 10 src/NvDspCodecs/aac/aac_noise.c .const 4.32 -o2 -ml3 -mt
+8085c920 64 src/NvDspCodecs/wmapro/wmapro_alg.c .const 4.32 -o2 -ml3 -mt
+8085c984 5e src/NvDspCodecs/wrappers/h264bpdec.c .const
+8085c9e4 5d src/NvDspCodecs/wrappers/divxvdec_wrapper.c .const
+8085ca48 5d src/NvDspCodecs/mixer/NvMixer_Video.c .const
+8085caa8 5c src/NvDspCodecs/wrappers/mpeg2dec.c .const
+8085cb04 5c src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .const
+8085cbb0 40 src/NvDspCodecs/md5/md5.c .const
+8085cbf0 30 src/NvDspCodecs/drivers/mcbsp_codec_md.c .const
+8085cca8 18 src/NvDspCodecs/drivers/mcasp_md.c .const --mem_model:code=far
+8085ccc0 18 src/NvDspCodecs/drivers/mcbsp_md.c .const
+8085cd28 12b6 src/NvDspCodecs/transfer/NvTransferSchedulerChannel.c .const
+8085dfde 4f7 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .const --symdebug:none -o3
+8085e4d5 42c src/NvDspCodecs/transfer/NvTransferScheduler.c .const
+8085ebd1 e src/NvDspCodecs/main/heartbeat.c .const
+8085ebdf 23a src/NvDspCodecs/monitor/NvModule_Monitor.c .const
+8085ee19 1e8 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .const
+8085f001 14e src/NvDspCodecs/monitor/NvUtils_Scom.c .const
+8085f164 cd src/NvDspCodecs/main/NvMain.c .const
+8085f231 d5 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .const
+8085f306 ac src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .const
+8085f3b2 76 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .const
+8085f492 51 src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .const
+8085f4e3 47 src/NvDspCodecs/monitor/test_decoder.c .const
+8085f52a 41 src/NvDspCodecs/wrappers/dtcp_codec.c .const
+8085f56b 3f src/NvDspCodecs/mixer/av_mixer.c .const
+8085f5aa 36 src/NvDspCodecs/monitor/test_encoder.c .const
+8085f691 a src/NvDspCodecs/wrappers/h264mpdec_wrapper.c .const
+8085f69b 8 src/NvDspCodecs/wrappers/dtsadec_wrapper.c .const
+80891d58 160 src/NvDspCodecs/mixer/NvMixer_Video.c .cinit
+80892200 2c src/NvDspCodecs/main/heartbeat.c .cinit
+80892558 a8 src/NvDspCodecs/mixer/NvMixer_VideoPortDriver.c .cinit
+808929e8 38 src/NvDspCodecs/drivers/mcbsp_md.c .cinit
+80892a70 80 src/NvDspCodecs/drivers/mcbsp_codec_md.c .cinit
+80892b68 74 src/NvDspCodecs/mixer/NvMixer_Audio.c .cinit
+80892dd8 20 src/NvDspCodecs/main/NvMain.c .cinit
+80892eb8 58 src/NvDspCodecs/drivers/mcasp_codec_md.c .cinit --mem_model:code=far
+80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
+80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
+808ec9a0 2a0 src/NvDspCodecs/h264mp/section_swap_mp.c .text=_fn_808ec9a0 4.32 -o2 -ml3 -mt
+808ecc40 108 src/NvDspCodecs/h264mp/error_mp.c .text 4.32 -o2 -ml3 -mt
+808edd60 420 src/NvDspCodecs/h264mp/i_slice_data_mp.c .text 4.32 -o2 -ml3 -mt
+808ee180 a00 src/NvDspCodecs/h264mp/p_slice_data_mp.c .text 4.32 -o2 -ml3 -mt
+808eeb80 908 src/NvDspCodecs/h264mp/ref_pic_marking_mp.c .text 4.32 -o2 -ml3 -mt
+808ef4a0 b00 src/NvDspCodecs/h264mp/b_slice_data_mp.c .gap=_h264mp_slice_b 4.32 -o2 -ml3 -mt
+808effa0 328 src/NvDspCodecs/h264mp/pred_weight_mp.c .text 4.32 -o2 -ml3 -mt
+808f02e0 9c src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_show_bits 4.32 -o2 -ml3 -mt
+808f037c 108 src/NvDspCodecs/h264mp/bitstream_mp.c .gap=_h264mp_read_bits 4.32 -o2 -ml3 -mt
+808f0484 94 src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_read_bit 4.32 -o2 -ml3 -mt
+808f0518 60 src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_skip_bits 4.32 -o2 -ml3 -mt
+808f0580 48 src/NvDspCodecs/h264mp/cabac_init_mp.c .text 4.32 -o2 -ml3 -mt
+808f05e0 3b8 src/NvDspCodecs/h264mp/copy_rows_mp.c .text 4.32 -o2 -ml3 -mt
+808f1100 1b0 src/NvDspCodecs/h264mp/release_buffer_mp.c .text 4.32 -o2 -ml3 -mt
+808f1668 48 src/NvDspCodecs/h264mp/picture_end_mp.c .text 4.32 -o2 -ml3 -mt
+808f16c0 328 src/NvDspCodecs/h264mp/extend_border_mp.c .text 4.32 -o2 -ml3 -mt
+808f3620 4cc src/NvDspCodecs/h264mp/deblock_mb_mp.c .text 4.32 -o2 -ml3 -mt
+808f3b00 174 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_put_edge 4.32 -o2 -ml3 -mt
+808f3f40 258 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_copy_edge 4.32 -o2 -ml3 -mt
+808f41a0 228 src/NvDspCodecs/h264mp/finish_picture_mp.c .text 4.32 -o2 -ml3 -mt
+808f43e0 1b0 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_fetch_edge 4.32 -o2 -ml3 -mt
+808f4590 f8 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_set_row 4.32 -o2 -ml3 -mt
+808f4f60 53c src/NvDspCodecs/h264mp/dma_mp.c .text 4.32 -o2 -ml3 -mt
+808f54a0 b8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_version 4.32 -o2 -ml3 -mt
+808f5558 120 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_register_sections 4.32 -o2 -ml3 -mt
+808f5678 4c src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_split_nal_units 4.32 -o2 -ml3 -mt
+808f56c4 8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_num_alloc 4.32 -o2 -ml3 -mt
+808f56cc 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_moved 4.32 -o2 -ml3 -mt
+808f56d0 28 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_init 4.32 -o2 -ml3 -mt
+808f56f8 70 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_free 4.32 -o2 -ml3 -mt
+808f5768 4b0 src/NvDspCodecs/h264mp/alg_mp.c .gap=_h264mp_get_frame 4.32 -o2 -ml3 -mt
+808f5c18 e8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_process 4.32 -o2 -ml3 -mt
+808f5d00 214 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_control 4.32 -o2 -ml3 -mt
+808f5f14 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_deactivate 4.32 -o2 -ml3 -mt
+808f5f18 324 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_alg_control 4.32 -o2 -ml3 -mt
+808f623c 94 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_alloc 4.32 -o2 -ml3 -mt
+808f62d0 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_activate 4.32 -o2 -ml3 -mt
+808f62e0 230 src/NvDspCodecs/h264mp/nal_units_mp.c .text 4.32 -o2 -ml3 -mt
+808f6520 100 src/NvDspCodecs/h264mp/start_code_mp.c .text 4.32 -o2 -ml3 -mt
+808f6b60 94 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_parse_aud 4.32 -o2 -ml3 -mt
+808f6bf4 c src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_nal_stub 4.32 -o2 -ml3 -mt
+808f6c00 9e0 src/NvDspCodecs/h264mp/nal_mp.c .gap=_h264mp_parse_sps 4.32 -o2 -ml3 -mt
+808f75e0 8 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_parse_sps_extension 4.32 -o2 -ml3 -mt
+808f75e8 458 src/NvDspCodecs/h264mp/nal_mp.c .gap=_h264mp_parse_pps 4.32 -o2 -ml3 -mt
+808f7a40 14 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_finish_reference_marking 4.32 -o2 -ml3 -mt
+808f7a54 264 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_decode_nal 4.32 -o2 -ml3 -mt
+808f7cb8 8 src/NvDspCodecs/h264mp/nal_mp.c .text=_fn_808f7cb8 4.32 -o2 -ml3 -mt
+808f7cc0 4 src/NvDspCodecs/h264mp/nal_mp.c .text=_fn_808f7cc0 4.32 -o2 -ml3 -mt
+808f7ce0 48 src/NvDspCodecs/h264mp/frame_type_mp.c .text 4.32 -o2 -ml3 -mt
+808f7d28 1a4 src/NvDspCodecs/h264mp/overlay_sections_mp.c .text 4.32 -o2 -ml3 -mt
+808f7ecc 36c src/NvDspCodecs/h264mp/decoder_setup_mp.c .text 4.32 -o2 -ml3 -mt
+808f8ce0 88 src/NvDspCodecs/h264mp/output_reset_mp.c .text 4.32 -o2 -ml3 -mt
+808f8d80 1d4 src/NvDspCodecs/h264mp/prepare_output_mp.c .text=_h264mp_transfer_batch 4.32 -o2 -ml3 -mt
+808f8f54 a4 src/NvDspCodecs/h264mp/prepare_output_mp.c .text=_h264mp_prepare_output 4.32 -o2 -ml3 -mt
+808f8ff8 e8 src/NvDspCodecs/h264mp/prepare_output_mp.c .text=_h264mp_overlay_start 4.32 -o2 -ml3 -mt
+808f90e0 240 src/NvDspCodecs/h264mp/prepare_output_mp.c .gap=_h264mp_overlay_start_slice 4.32 -o2 -ml3 -mt
+808f9320 138 src/NvDspCodecs/h264mp/prepare_output_mp.c .text=_h264mp_overlay_load 4.32 -o2 -ml3 -mt
+808f9458 248 src/NvDspCodecs/h264mp/prepare_output_mp.c .gap=_h264mp_overlay_finish_slice 4.32 -o2 -ml3 -mt
+808f96a0 a4 src/NvDspCodecs/h264mp/implicit_weights_mp.c .text=_h264mp_count_ready 4.32 -o2 -ml3 -mt
+808f9744 16c src/NvDspCodecs/h264mp/implicit_weights_mp.c .text=_h264mp_fetch_ready_frame 4.32 -o2 -ml3 -mt
+808f98b0 428 src/NvDspCodecs/h264mp/implicit_weights_mp.c .gap=_h264mp_get_implicit_weights 4.32 -o2 -ml3 -mt
+808f9cd8 188 src/NvDspCodecs/h264mp/implicit_weights_mp.c .text=_h264mp_form_pred_weight_matrix 4.32 -o2 -ml3 -mt
+808f9e60 190 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_renumber_pending 4.32 -o2 -ml3 -mt
+808f9ff0 78 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_frames_for_level 4.32 -o2 -ml3 -mt
+808fa068 a8 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_sps_changed 4.32 -o2 -ml3 -mt
+808fa110 148 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_init_mb_group 4.32 -o2 -ml3 -mt
+808fa258 1d0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_fn_808fa258 4.32 -o2 -ml3 -mt
+808fa428 168 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_max_dpb_frames 4.32 -o2 -ml3 -mt
+808fa590 264 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_wrap_frame_nums 4.32 -o2 -ml3 -mt
+808fa7f4 2d4 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_output_next 4.32 -o2 -ml3 -mt
+808faac8 2e0 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_flush_output 4.32 -o2 -ml3 -mt
+808fada8 17c src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_is_new_picture 4.32 -o2 -ml3 -mt
+808faf24 484 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_start_picture 4.32 -o2 -ml3 -mt
+808fb3a8 250 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_mark_reference 4.32 -o2 -ml3 -mt
+808fb5f8 504 src/NvDspCodecs/h264mp/picture_boundary_mp.c .text=_h264mp_picture_order_count 4.32 -o2 -ml3 -mt
+808fbb00 1f8 src/NvDspCodecs/h264mp/pic_order_mp.c .text 4.32 -o2 -ml3 -mt
+808fbd00 434 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_delete_gap_frm_sliding 4.32 -o2 -ml3 -mt
+808fc134 3b8 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_sliding_window 4.32 -o2 -ml3 -mt
+808fc4ec 388 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt
+808fc874 320 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_delete_gap_frm_mmco 4.32 -o2 -ml3 -mt
+808fcb94 ac src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_update_default_index_list 4.32 -o2 -ml3 -mt
+808fcc40 208 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_reset_ref_bufs 4.32 -o2 -ml3 -mt
+808fce48 f8 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_release_pics_in_dpb 4.32 -o2 -ml3 -mt
+808fcf40 1b8 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_insert_st_node 4.32 -o2 -ml3 -mt
+808fd0f8 280 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_insert_lt_node 4.32 -o2 -ml3 -mt
+808fd378 178 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_init_ref_bufs 4.32 -o2 -ml3 -mt
+808fd4f0 2d0 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_delete_lt_node 4.32 -o2 -ml3 -mt
+808fd7c0 3c0 src/NvDspCodecs/h264mp/dpb_mp.c .text=_h264mp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt
+808fdb80 7f4 src/NvDspCodecs/h264mp/dpb_mp.c .gap=_h264mp_do_mmco_buffer 4.32 -o2 -ml3 -mt
+808fe380 574 src/NvDspCodecs/h264mp/conceal_mp.c .text 4.32 -o2 -ml3 -mt
+808fe900 1cc src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_fn_808fe900 4.32 -o2 -ml3 -mt
+808feacc 1c4 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_fn_808feacc 4.32 -o2 -ml3 -mt
+808fec90 4b8 src/NvDspCodecs/h264mp/conceal_frame_mp.c .gap=_fn_808fec90 4.32 -o2 -ml3 -mt
+808ff148 118 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_fn_808ff148 4.32 -o2 -ml3 -mt
+808ff260 1d8 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_fn_808ff260 4.32 -o2 -ml3 -mt
+808ff438 38 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_h264mp_advance_mb 4.32 -o2 -ml3 -mt
+808ff470 fc src/NvDspCodecs/h264mp/conceal_frame_mp.c .gap=_h264mp_copy_rows_strides 4.32 -o2 -ml3 -mt
+808ff56c 2b4 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_fn_808ff56c 4.32 -o2 -ml3 -mt
+808ff820 704 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_fn_808ff820 4.32 -o2 -ml3 -mt
+808fff24 a4 src/NvDspCodecs/h264mp/conceal_frame_mp.c .text=_h264mp_copy_plane 4.32 -o2 -ml3 -mt
+809001d0 24 src/NvDspCodecs/h264mp/abort_decode_mp.c .text 4.32 -o2 -ml3 -mt
+80900200 35c src/NvDspCodecs/h264mp/frame_gap_mp.c .text 4.32 -o2 -ml3 -mt
+80900560 43c src/NvDspCodecs/h264mp/memory_arena.c .text 4.32 -o2 -ml3 -mt
+809009a0 c1c src/NvDspCodecs/h264mp/buffer_setup_mp.c .gap=_h264mp_init_state 4.32 -o2 -ml3 -mt
+809015bc 8 src/NvDspCodecs/h264mp/buffer_setup_mp.c .text=_fn_809015bc 4.32 -o2 -ml3 -mt
+809015c4 410 src/NvDspCodecs/h264mp/buffer_setup_mp.c .gap=_h264mp_create_buffer_pool 4.32 -o2 -ml3 -mt
+809019d4 394 src/NvDspCodecs/h264mp/buffer_setup_mp.c .text=_h264mp_attach_motion 4.32 -o2 -ml3 -mt
+80901d80 71c src/NvDspCodecs/h264mp/sei_mp.c .text 4.32 -o2 -ml3 -mt
+809024a0 c0 src/NvDspCodecs/h264mp/ceil_log2_mp.c .text 4.32 -o2 -ml3 -mt
+80902560 788 src/NvDspCodecs/h264mp/vui_mp.c .text 4.32 -o2 -ml3 -mt
+80902d00 10 src/NvDspCodecs/h264mp/byte_aligned_mp.c .text 4.32 -o2 -ml3 -mt
+80902d20 c8 src/NvDspCodecs/h264mp/output_rows_mp.c .text 4.32 -o2 -ml3 -mt
+80903120 1bac src/NvDspCodecs/h264mp/bslice_direct_mp.c .text 4.32 -o2 -ml3 -mt
+80904ce0 420 src/NvDspCodecs/h264mp/default_list_mp.c .text 4.32 -o2 -ml3 -mt
+80905100 5c0 src/NvDspCodecs/h264mp/default_list_fill_mp.c .text 4.32 -o2 -ml3 -mt
+809056c0 814 src/NvDspCodecs/h264mp/edge_rows_mp.c .gap=_fn_809056c0 4.32 -o2 -ml3 -mt
+80905ed4 1e8 src/NvDspCodecs/h264mp/edge_rows_mp.c .text=_fn_80905ed4 4.32 -o2 -ml3 -mt
+809060bc c0 src/NvDspCodecs/h264mp/edge_rows_mp.c .text=_fn_809060bc 4.32 -o2 -ml3 -mt
+8090617c 108 src/NvDspCodecs/h264mp/copy_420_to_422_mp.c .text 4.32 -o2 -ml3 -mt
+809062a0 144 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_top_part 4.32 -o2 -ml3 -mt
+809063e4 164 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_middle_part 4.32 -o2 -ml3 -mt
+80906548 1a8 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_right_part 4.32 -o2 -ml3 -mt
+809066f0 1f0 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_set_left_part 4.32 -o2 -ml3 -mt
+809068e0 4b0 src/NvDspCodecs/h264mp/output_window_mp.c .gap=_h264mp_set_bottom_part 4.32 -o2 -ml3 -mt
+80906d90 6a8 src/NvDspCodecs/h264mp/output_window_mp.c .gap=_h264mp_init_output_window 4.32 -o2 -ml3 -mt
+80907438 f8 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_copy_row_pairs 4.32 -o2 -ml3 -mt
+80907530 a4 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_copy_from_picture 4.32 -o2 -ml3 -mt
+809075d4 ec src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_copy_to_picture 4.32 -o2 -ml3 -mt
+80908220 1bc src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_fn_80908220 4.32 -o2 -ml3 -mt
+809083dc ec src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_fn_809083dc 4.32 -o2 -ml3 -mt
+809084c8 200 src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_h264mp_average_chroma 4.32 -o2 -ml3 -mt
+80908c38 cc src/NvDspCodecs/h264mp/pcm_mb_mp.c .text 4.32 -o2 -ml3 -mt
+80908d20 814 src/NvDspCodecs/h264mp/bufapi_mp.c .text 4.32 -o2 -ml3 -mt
+80909540 68 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_acquire 4.32 -o2 -ml3 -mt
+809095a8 c4 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_acquire_field 4.32 -o2 -ml3 -mt
+8090966c 98 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_release 4.32 -o2 -ml3 -mt
+80909704 c4 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_release_field 4.32 -o2 -ml3 -mt
+809097c8 184 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_init 4.32 -o2 -ml3 -mt
+8090994c 14 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_reset 4.32 -o2 -ml3 -mt
+80909960 c src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_count_acquired 4.32 -o2 -ml3 -mt
+8090996c 124 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get_free 4.32 -o2 -ml3 -mt
+80909a90 114 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get_display 4.32 -o2 -ml3 -mt
+80909ba4 68 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_find_next 4.32 -o2 -ml3 -mt
+80909c0c 44 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_get 4.32 -o2 -ml3 -mt
+80909c50 58 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_state 4.32 -o2 -ml3 -mt
+80909ca8 d8 src/NvDspCodecs/h264mp/buffer_manager_mp.c .gap=_h264mp_buffer_get_display_field 4.32 -o2 -ml3 -mt
+80909d80 220 src/NvDspCodecs/h264mp/cabac_ctx_init_mp.c .gap=_h264mp_cabac_init_contexts 4.32 -o2 -ml3 -mt
+80909fa0 4 src/NvDspCodecs/h264mp/cabac_ctx_init_mp.c .text=_fn_80909fa0 4.32 -o2 -ml3 -mt
+8090e5c0 88 src/NvDspCodecs/wmv9/block_decode.c .text:_fn_8090e5c0 4.32 -o2 -ml3 -mt
+8091c9a0 d0 src/NvDspCodecs/h264/alg.c .text 4.32 -o2 -ml3 -mt -mi10
+8091ca80 5b8 src/NvDspCodecs/h264/dma.c .text 4.32 -o2 -ml3 -mt -mi10
+8091d040 198 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d040 4.32 -o2 -ml3 -mt -mi10
+8091d1d8 4c4 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d1d8 4.32 -o2 -ml3 -mt -mi10
+8091d69c 2d4 src/NvDspCodecs/h264/decoder_setup.c .text=_h264bp_init_tables 4.32 -o2 -ml3 -mt -mi10
+8091d970 10 src/NvDspCodecs/h264/decoder_setup.c .text=_fn_8091d970 4.32 -o2 -ml3 -mt -mi10
+8091d980 570 src/NvDspCodecs/h264/decoder_setup.c .gap=_h264bp_init 4.32 -o2 -ml3 -mt -mi10
+8091def0 98 src/NvDspCodecs/h264/frame_type.c .text 4.32 -o2 -ml3 -mt -mi10
+8091dfa0 27c src/NvDspCodecs/h264/ready_frame.c .text 4.32 -o2 -ml3 -mt -mi10
+8091e220 c80 src/NvDspCodecs/h264/picture_boundary.c .text 4.32 -o2 -ml3 -mt -mi10
+8091eea0 448 src/NvDspCodecs/h264/picture_start.c .text=_h264bp_start_picture 4.32 -o2 -ml3 -mt -mi10
+8091f2e8 218 src/NvDspCodecs/h264/picture_start.c .text=_h264bp_mark_reference 4.32 -o2 -ml3 -mt -mi10
+8091f500 374 src/NvDspCodecs/h264/picture_start.c .text=_h264bp_picture_order_count 4.32 -o2 -ml3 -mt -mi10
+8091f880 1cc src/NvDspCodecs/h264/pic_order.c .text 4.32 -o2 -ml3 -mt -mi10
+8091fa60 3c4 src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_gap_frm_sliding 4.32 -o2 -ml3 -mt -mi10
+8091fe24 3c0 src/NvDspCodecs/h264/dpb.c .text=_h264bp_sliding_window 4.32 -o2 -ml3 -mt -mi10
+809201e4 388 src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_for_gaps 4.32 -o2 -ml3 -mt -mi10
+8092056c 2fc src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_gap_frm_mmco 4.32 -o2 -ml3 -mt -mi10
+80920868 a8 src/NvDspCodecs/h264/dpb.c .text=_h264bp_update_default_index_list 4.32 -o2 -ml3 -mt -mi10
+80920910 208 src/NvDspCodecs/h264/dpb.c .text=_h264bp_reset_ref_bufs 4.32 -o2 -ml3 -mt -mi10
+80920b18 f0 src/NvDspCodecs/h264/dpb.c .text=_h264bp_release_pics_in_dpb 4.32 -o2 -ml3 -mt -mi10
+80920c08 1b4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_insert_st_node 4.32 -o2 -ml3 -mt -mi10
+80920dbc 264 src/NvDspCodecs/h264/dpb.c .text=_h264bp_insert_lt_node 4.32 -o2 -ml3 -mt -mi10
+80921020 214 src/NvDspCodecs/h264/dpb.c .text=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
+80921234 2c4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_lt_node 4.32 -o2 -ml3 -mt -mi10
+809214f8 38c src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
+80921884 83c src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_buffer 4.32 -o2 -ml3 -mt -mi10
+809220c0 18 src/NvDspCodecs/h264/dpb.c .text=_fn_809220c0 4.32 -o2 -ml3 -mt -mi10
+809220d8 3f4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_layout_conceal_buffers 4.32 -o2 -ml3 -mt -mi10
+809224cc 60 src/NvDspCodecs/h264/dpb.c .text=_h264bp_conceal_records 4.32 -o2 -ml3 -mt -mi10
+8092252c 248 src/NvDspCodecs/h264/dpb.c .text=_h264bp_conceal_picture 4.32 -o2 -ml3 -mt -mi10
+80922774 48 src/NvDspCodecs/h264/dpb.c .text=_h264bp_init_conceal_buffers 4.32 -o2 -ml3 -mt -mi10
+809227c0 260 src/NvDspCodecs/h264/conceal_frame.c .text=_fn_809227c0 4.32 -o2 -ml3 -mt -mi10
+80922a20 268 src/NvDspCodecs/h264/conceal_frame.c .text=_fn_80922a20 4.32 -o2 -ml3 -mt -mi10
+80922c88 524 src/NvDspCodecs/h264/conceal_frame.c .gap=_fn_80922c88 4.32 -o2 -ml3 -mt -mi10
+809231ac 10c src/NvDspCodecs/h264/conceal_frame.c .text=_fn_809231ac 4.32 -o2 -ml3 -mt -mi10
+809232b8 21c src/NvDspCodecs/h264/conceal_frame.c .text=_fn_809232b8 4.32 -o2 -ml3 -mt -mi10
+809234d4 38 src/NvDspCodecs/h264/conceal_frame.c .text=_h264bp_advance_mb 4.32 -o2 -ml3 -mt -mi10
+8092350c 5c src/NvDspCodecs/h264/conceal_frame.c .text=_h264bp_copy_rows 4.32 -o2 -ml3 -mt -mi10
+80923568 2d0 src/NvDspCodecs/h264/conceal_frame.c .text=_fn_80923568 4.32 -o2 -ml3 -mt -mi10
+80923838 858 src/NvDspCodecs/h264/conceal_frame.c .gap=_h264bp_conceal_frame 4.32 -o2 -ml3 -mt -mi10
+80924090 a4 src/NvDspCodecs/h264/conceal_frame.c .text=_h264bp_copy_plane 4.32 -o2 -ml3 -mt -mi10
+80924140 24 src/NvDspCodecs/h264/abort_decode.c .text 4.32 -o2 -ml3 -mt -mi10
+80924180 570 src/NvDspCodecs/h264/conceal_motion.c .text 4.32 -o2 -ml3 -mt -mi10
+80924700 354 src/NvDspCodecs/h264/frame_gap.c .text 4.32 -o2 -ml3 -mt -mi10
+80924a60 ec src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_register_sections 4.32 -o2 -ml3 -mt -mi10
+80924b4c 4c src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_split_nal_units 4.32 -o2 -ml3 -mt -mi10
+80924b98 d0 src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_free 4.32 -o2 -ml3 -mt -mi10
+80924c68 478 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_get_frame 4.32 -o2 -ml3 -mt -mi10
+809250e0 f0 src/NvDspCodecs/h264/h264bp_interface.c .text=_h264bp_process 4.32 -o2 -ml3 -mt -mi10
+809251d0 1c0 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_control 4.32 -o2 -ml3 -mt -mi10
+80925390 2b4 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_alg_control 4.32 -o2 -ml3 -mt -mi10
+80925644 644 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_alloc 4.32 -o2 -ml3 -mt -mi10
+80925ca0 c28 src/NvDspCodecs/h264/buffer_setup.c .gap=_h264bp_init_state 4.32 -o2 -ml3 -mt -mi10
+809268c8 8 src/NvDspCodecs/h264/buffer_setup.c .text=_fn_809268c8 4.32 -o2 -ml3 -mt -mi10
+809268d0 1e4 src/NvDspCodecs/h264/buffer_setup.c .gap=_h264bp_create_buffer_pool 4.32 -o2 -ml3 -mt -mi10
+80926ab4 21c src/NvDspCodecs/h264/buffer_setup.c .text=_h264bp_attach_motion 4.32 -o2 -ml3 -mt -mi10
+80926ce0 1cc src/NvDspCodecs/h264/nal_units.c .text 4.32 -o2 -ml3 -mt -mi10
+80926ec0 c4 src/NvDspCodecs/h264/start_code.c .text=_h264bp_trim_trailing_zeros 4.32 -o2 -ml3 -mt -mi10
+80926f84 90 src/NvDspCodecs/h264/start_code.c .text=_h264bp_find_start_code 4.32 -o2 -ml3 -mt -mi10
+80927014 468 src/NvDspCodecs/h264/start_code.c .gap=_fn_80927014 4.32 -o2 -ml3 -mt -mi10
+80927480 794 src/NvDspCodecs/h264/bufapi.c .text 4.32 -o2 -ml3 -mt -mi10
+80927c20 68 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_acquire 4.32 -o2 -ml3 -mt -mi10
+80927c88 c4 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_acquire_field 4.32 -o2 -ml3 -mt -mi10
+80927d4c 7c src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_release 4.32 -o2 -ml3 -mt -mi10
+80927dc8 c4 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_release_field 4.32 -o2 -ml3 -mt -mi10
+80927e8c 214 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_init 4.32 -o2 -ml3 -mt -mi10
+809280a0 14 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_reset 4.32 -o2 -ml3 -mt -mi10
+809280b4 c src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_count_acquired 4.32 -o2 -ml3 -mt -mi10
+809280c0 120 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_get_free 4.32 -o2 -ml3 -mt -mi10
+809281e0 ec src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_get_display 4.32 -o2 -ml3 -mt -mi10
+809282cc 68 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_find_next 4.32 -o2 -ml3 -mt -mi10
+80928334 44 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_get 4.32 -o2 -ml3 -mt -mi10
+80928378 58 src/NvDspCodecs/h264/buffer_manager.c .text=_h264bp_buffer_state 4.32 -o2 -ml3 -mt -mi10
+809283d0 f0 src/NvDspCodecs/h264/buffer_manager.c .gap=_h264bp_buffer_get_display_field 4.32 -o2 -ml3 -mt -mi10
+809284c0 10 src/NvDspCodecs/h264/byte_aligned.c .text 4.32 -o2 -ml3 -mt -mi10
+809284e0 b4 src/NvDspCodecs/h264/output_rows.c .text=_h264bp_step_output_rows 4.32 -o2 -ml3 -mt -mi10
+80928594 34c src/NvDspCodecs/h264/output_rows.c .gap=_fn_80928594 4.32 -o2 -ml3 -mt -mi10
+809288e0 12d0 src/NvDspCodecs/h264/nal.c .text 4.32 -o2 -ml3 -mt -mi10
+80929bc0 68 src/NvDspCodecs/h264/random_bytes.c .text 4.32 -o2 -ml3 -mt -mi10
+80929c40 420 src/NvDspCodecs/h264/default_list.c .text 4.32 -o2 -ml3 -mt -mi10
+8092a060 4b8 src/NvDspCodecs/h264/default_list_fill.c .text 4.32 -o2 -ml3 -mt -mi10
+8092a520 380 src/NvDspCodecs/h264/slice_group_map.c .gap=_h264bp_update_slice_group_map 4.32 -o2 -ml3 -mt -mi10
+8092a8a0 778 src/NvDspCodecs/h264/slice_groups.c .gap=_h264bp_parse_slice_groups 4.32 -o2 -ml3 -mt -mi10
+8092b018 18 src/NvDspCodecs/h264/slice_groups.c .text=_h264bp_bit_length 4.32 -o2 -ml3 -mt -mi10
+8092b040 1a0 src/NvDspCodecs/h264/edge_rows.c .text 4.32 -o2 -ml3 -mt -mi10
+8092b1e0 294 src/NvDspCodecs/h264/pcm_mb.c .gap=_h264bp_read_pcm_mb 4.32 -o2 -ml3 -mt -mi10
+8092b474 f0 src/NvDspCodecs/h264/pcm_mb.c .text=_h264bp_copy_pcm_mb 4.32 -o2 -ml3 -mt -mi10
+8092b580 71c src/NvDspCodecs/h264/sei.c .text 4.32 -o2 -ml3 -mt -mi10
+8092bca0 7c src/NvDspCodecs/h264/ceil_log2.c .text 4.32 -o2 -ml3 -mt -mi10
+8092bd20 790 src/NvDspCodecs/h264/vui.c .text 4.32 -o2 -ml3 -mt -mi10
+8092c4c0 11c src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_top_part 4.32 -o2 -ml3 -mt -mi10
+8092c5dc 110 src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_middle_part 4.32 -o2 -ml3 -mt -mi10
+8092c6ec 180 src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_right_part 4.32 -o2 -ml3 -mt -mi10
+8092c86c 1a8 src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_left_part 4.32 -o2 -ml3 -mt -mi10
+8092ca14 10c src/NvDspCodecs/h264/output_window.c .text=_h264bp_set_bottom_part 4.32 -o2 -ml3 -mt -mi10
+8092cb20 3f4 src/NvDspCodecs/h264/output_window.c .gap=_h264bp_init_output_window 4.32 -o2 -ml3 -mt -mi10
+8092cf14 68 src/NvDspCodecs/h264/output_window.c .text=_h264bp_copy_row_pairs 4.32 -o2 -ml3 -mt -mi10
+8092cf7c 48 src/NvDspCodecs/h264/output_window.c .text=_h264bp_copy_from_picture 4.32 -o2 -ml3 -mt -mi10
+8092cfc4 48 src/NvDspCodecs/h264/output_window.c .text=_h264bp_copy_to_picture 4.32 -o2 -ml3 -mt -mi10
+8092d020 240 src/NvDspCodecs/h264/chroma_average.c .text 4.32 -o2 -ml3 -mt -mi10
+8092d308 64 src/NvDspCodecs/h264/alg.c .const 4.32 -o2 -ml3 -mt -mi10
+8092db38 64 src/NvDspCodecs/h264/bufapi.c .const 4.32 -o2 -ml3 -mt -mi10
+8092dc10 3c src/NvDspCodecs/h264/bufapi.c .switch 4.32 -o2 -ml3 -mt -mi10
+8092dc4c 20 src/NvDspCodecs/h264/nal.c .switch 4.32 -o2 -ml3 -mt -mi10
+8092dd00 2f0 src/NvDspCodecs/h264/reconstruct.c .text 4.32 -o2 -ml3 -mt -mi10
+80930040 158 src/NvDspCodecs/h264/add_residual.c .text 4.32 -o2 -ml3 -mt -mi10
+809301a0 940 src/NvDspCodecs/h264/intra_recon.c .text 4.32 -o2 -ml3 -mt -mi10
+80931e20 174 src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_put_edge 4.32 -o2 -ml3 -mt -mi10
+80931f94 390 src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_fetch_row 4.32 -o2 -ml3 -mt -mi10
+80932324 13c src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_copy_edge 4.32 -o2 -ml3 -mt -mi10
+80932460 198 src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_fetch_edge 4.32 -o2 -ml3 -mt -mi10
+809325f8 cc src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_set_row 4.32 -o2 -ml3 -mt -mi10
+809367c0 340 src/NvDspCodecs/h264/extend_border.c .text 4.32 -o2 -ml3 -mt -mi10
+80936b00 360 src/NvDspCodecs/h264/extend_side.c .gap=_h264bp_extend_side 4.32 -o2 -ml3 -mt -mi10
+80936e60 8 src/NvDspCodecs/cal/cal.c .text=_cal_event 4.32 -o2 -ml3
+80936e68 20 src/NvDspCodecs/cal/cal.c .text=_cal_output_done 4.32 -o2 -ml3
+80936e88 4c src/NvDspCodecs/cal/cal.c .text=_cal_input_done 4.32 -o2 -ml3
+80936ed4 4 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_change_channels 4.32 -o2 -ml3
+80936ed8 14 src/NvDspCodecs/cal/cal.c .text=_cal_chroma_format 4.32 -o2 -ml3
+80936eec 88 src/NvDspCodecs/cal/cal.c .gap=_cal_extended_error 4.32 -o2 -ml3
+80936f74 8 src/NvDspCodecs/cal/cal.c .text=_cal_num_alloc 4.32 -o2 -ml3
+80936f7c 4 src/NvDspCodecs/cal/cal.c .text=_cal_moved 4.32 -o2 -ml3
+80936f80 10c src/NvDspCodecs/cal/cal.c .text=_cal_state_init 4.32 -o2 -ml3
+8093708c 10 src/NvDspCodecs/cal/cal.c .text=_cal_yuv_format 4.32 -o2 -ml3
+8093709c 8 src/NvDspCodecs/cal/cal.c .text=_cal_alg_control 4.32 -o2 -ml3
+809370a4 3c src/NvDspCodecs/cal/cal.c .text=_cal_activate 4.32 -o2 -ml3
+809370e0 3b0 src/NvDspCodecs/cal/cal.c .gap=_cal_alloc 4.32 -o2 -ml3
+80937490 38 src/NvDspCodecs/cal/cal.c .text=_cal_deactivate 4.32 -o2 -ml3
+809374c8 15c src/NvDspCodecs/cal/cal.c .text=_cal_free_buffers 4.32 -o2 -ml3
+80937624 2d4 src/NvDspCodecs/cal/cal.c .gap=_cal_free 4.32 -o2 -ml3
+809378f8 4f4 src/NvDspCodecs/cal/cal.c .gap=_cal_set_ports 4.32 -o2 -ml3
+80937dec 198 src/NvDspCodecs/cal/cal.c .text=_cal_use_buffers 4.32 -o2 -ml3
+80937f84 2fc src/NvDspCodecs/cal/cal.c .gap=_cal_init 4.32 -o2 -ml3
+80938280 6f4 src/NvDspCodecs/cal/cal.c .gap=_cal_process 4.32 -o2 -ml3
+80938974 368 src/NvDspCodecs/cal/cal.c .gap=_cal_control 4.32 -o2 -ml3
+80938cdc 38 src/NvDspCodecs/cal/cal.c .text=_cal_set_functions 4.32 -o2 -ml3
+80938d14 4c src/NvDspCodecs/cal/cal.c .text=_cal_version 4.32 -o2 -ml3
+80938d60 44 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_get_channel_count 4.32 -o2 -ml3
+80938da4 38 src/NvDspCodecs/cal/cal.c .text=_cal_idma2_get_channels 4.32 -o2 -ml3
+80938ddc 90 src/NvDspCodecs/cal/cal.c .gap=_cal_idma2_init 4.32 -o2 -ml3
+80938f98 15c src/NvDspCodecs/cal/cal_component.c .text:_cal_use_buffer 4.32 -o2 -ml3
+809390f4 8 src/NvDspCodecs/cal/cal_component.c .text:_cal_deinit 4.32 -o2 -ml3
+809390fc 20 src/NvDspCodecs/cal/cal_component.c .text:_cal_set_callbacks 4.32 -o2 -ml3
+8093911c 64 src/NvDspCodecs/cal/cal_component.c .text:_cal_free_buffer 4.32 -o2 -ml3
+80939180 18 src/NvDspCodecs/cal/cal_component.c .text:_cal_get_state 4.32 -o2 -ml3
+80939198 1c src/NvDspCodecs/cal/cal_component.c .text:_cal_stream_reset 4.32 -o2 -ml3
+80939564 14 src/NvDspCodecs/cal/cal_component.c .text:_cal_codec_type 4.32 -o2 -ml3
+80939578 44 src/NvDspCodecs/cal/cal_component.c .text:_cal_set_queue_counts 4.32 -o2 -ml3
+809396e0 e8 src/NvDspCodecs/cal/cal_component.c .text:_cal_component_version 4.32 -o2 -ml3
+8093a3f0 7c src/NvDspCodecs/cal/cal_component.c .text:_cal_queue_init 4.32 -o2 -ml3
+8093a754 60 src/NvDspCodecs/cal/cal_component.c .text:_cal_queue_create 4.32 -o2 -ml3
+8093a7b4 d4 src/NvDspCodecs/cal/cal_component.c .text:_cal_set_frame_size 4.32 -o2 -ml3
+8093b220 114 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_next_command 4.32 -o2 -ml3
+8093b334 2d8 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_run_commands 4.32 -o2 -ml3
+8093b60c 104 src/NvDspCodecs/cal/cal_queue.c .text=_cal_empty_this_buffer 4.32 -o2 -ml3
+8093b710 11c src/NvDspCodecs/cal/cal_queue.c .text=_cal_queue_put 4.32 -o2 -ml3
+8093b82c 104 src/NvDspCodecs/cal/cal_queue.c .text=_cal_fill_this_buffer 4.32 -o2 -ml3
+8093b930 194 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_dequeue_buffers 4.32 -o2 -ml3
+8093bac4 d0 src/NvDspCodecs/cal/cal_queue.c .text=_cal_flush 4.32 -o2 -ml3
+8093bb94 a0 src/NvDspCodecs/cal/cal_queue.c .gap=_cal_find_scratch 4.32 -o2 -ml3
+8093bc34 a8 src/NvDspCodecs/cal/cal_queue.c .text=_cal_queue_get 4.32 -o2 -ml3
+8093bdc8 8c src/NvDspCodecs/cal/cal_component.c .text:_cal_idma2_fxns_for_type 4.32 -o2 -ml3
+8093be54 8c src/NvDspCodecs/cal/cal_component.c .text:_cal_ialg_fxns_for_type 4.32 -o2 -ml3
+8093d948 4 src/NvDspCodecs/cal/cal_component.c .text:_fn_8093d948 4.32 -o2 -ml3
+8093d94c 4 src/NvDspCodecs/cal/cal_component.c .text:_fn_8093d94c 4.32 -o2 -ml3
+8093eaf0 64 src/NvDspCodecs/cal/cal_component.c .const 4.32 -o2 -ml3
+8093ed88 58 src/NvDspCodecs/cal/cal_component.c .switch 4.32 -o2 -ml3
+8093ee00 940 src/NvDspCodecs/aac/aac_spectrum.c .text 4.32 -o2 -ml3 -mt
+8093f740 928 src/NvDspCodecs/aac/aac_window.c .text 4.32 -o2 -ml3 -mt
+809410a0 14a0 src/NvDspCodecs/aac/aac_tns.c .text 4.32 -o2 -ml3 -mt
+80942540 e8 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_round_samples 4.32 -o2 -ml3 -mt
+80942628 2b0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_spectrum 4.32 -o2 -ml3 -mt
+809428d8 1a4 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_sections 4.32 -o2 -ml3 -mt
+80942a7c 174 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_scale_factors 4.32 -o2 -ml3 -mt
+80942bf0 3a0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_window_flat_stride 4.32 -o2 -ml3 -mt
+80942f94 1c4 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_window_flat 4.32 -o2 -ml3 -mt
+80943158 428 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_long_filterbank 4.32 -o2 -ml3 -mt
+80943580 cc src/NvDspCodecs/aac/aac_short_block.c .text=_aac_interleave 4.32 -o2 -ml3 -mt
+8094364c 118 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_interleave_overlap 4.32 -o2 -ml3 -mt
+80943768 398 src/NvDspCodecs/aac/aac_short_block.c .gap=_aac_read_short_spectrum 4.32 -o2 -ml3 -mt
+80943b00 1c0 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_read_short_sections 4.32 -o2 -ml3 -mt
+80943cc0 1e8 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_read_short_scale_factors 4.32 -o2 -ml3 -mt
+80943ea8 d8 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_clear_side_info 4.32 -o2 -ml3 -mt
+80943f80 5a0 src/NvDspCodecs/aac/aac_short_block.c .text=_aac_short_filterbank 4.32 -o2 -ml3 -mt
+80944520 340 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_generate 4.32 -o2 -ml3 -mt
+80944860 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_set_correlated 4.32 -o2 -ml3 -mt
+809448b8 108 src/NvDspCodecs/aac/aac_noise.c .gap=_aac_noise_read 4.32 -o2 -ml3 -mt
+809449c0 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_used 4.32 -o2 -ml3 -mt
+80944a18 54 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_is_correlated 4.32 -o2 -ml3 -mt
+80944a6c 40 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset 4.32 -o2 -ml3 -mt
+80944aac 58 src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_reset_correlated 4.32 -o2 -ml3 -mt
+80944b04 35c src/NvDspCodecs/aac/aac_noise.c .text=_aac_noise_apply 4.32 -o2 -ml3 -mt
+80944e60 1d4 src/NvDspCodecs/aac/aac_transform.c .text=_aac_pre_twiddle 4.32 -o2 -ml3 -mt
+80945034 38 src/NvDspCodecs/aac/aac_transform.c .text=_aac_twiddle_input 4.32 -o2 -ml3 -mt
+8094506c 1a0 src/NvDspCodecs/aac/aac_transform.c .text=_aac_shift 4.32 -o2 -ml3 -mt
+8094520c d4 src/NvDspCodecs/aac/aac_transform.c .text=_aac_headroom 4.32 -o2 -ml3 -mt
+809452e0 190 src/NvDspCodecs/aac/aac_transform.c .text=_aac_post_twiddle 4.32 -o2 -ml3 -mt
+80945470 a8 src/NvDspCodecs/aac/aac_transform.c .text=_aac_transform_short 4.32 -o2 -ml3 -mt
+80945518 d0 src/NvDspCodecs/aac/aac_transform.c .text=_aac_transform_long 4.32 -o2 -ml3 -mt
+80945600 1c8 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_read_stereo_mask 4.32 -o2 -ml3 -mt
+809457c8 170 src/NvDspCodecs/aac/aac_stereo.c .text=_aac_apply_mid_side 4.32 -o2 -ml3 -mt
+80945938 164 src/NvDspCodecs/aac/aac_stereo.c .text=_aac_scale_intensity 4.32 -o2 -ml3 -mt
+80945a9c 1e4 src/NvDspCodecs/aac/aac_stereo.c .gap=_aac_apply_intensity 4.32 -o2 -ml3 -mt
+80946340 2d4 src/NvDspCodecs/aac/aac_ics.c .text 4.32 -o2 -ml3 -mt
+80946620 2a0 src/NvDspCodecs/aac/aac_sqrt.c .text 4.32 -o2 -ml3 -mt
+809468c0 260 src/NvDspCodecs/aac/aac_pulse.c .text 4.32 -o2 -ml3 -mt
+80946b20 c8 src/NvDspCodecs/aac/aac_get_bits.c .text 4.32 -o2 -ml3 -mt
+8095d760 1e0 src/NvDspCodecs/h264mp/add_residual_mp.c .text 4.32 -o2 -ml3 -mt
+80960260 e40 src/NvDspCodecs/h264mp/intra_recon_mp.c .text 4.32 -o2 -ml3 -mt
+809610a0 498 src/NvDspCodecs/h264mp/reconstruct_mp.c .text 4.32 -o2 -ml3 -mt
+8096b260 1a8 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_read_dc 4.32 -o2 -ml3 -mi10
+8096bba0 34 src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_reset_vector_row 4.32 -o2 -ml3 -mi10
+8096dfa0 110 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_read_vlc 4.32 -o2 -ml3 -mi10
+8096e0c0 80 src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_clear_frame_info 4.32 -o2 -ml3 -mi10
+8096e8c0 f0 src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_reset_vectors 4.32 -o2 -ml3 -mi10
+8097155c 1c src/NvDspCodecs/mp3dec/mp3dec_input.c .text:_mp3dec_set_input 4.32 -o2 -ml3
+809724ac 18 src/NvDspCodecs/mp3dec/mp3dec_put_sample24.c .text:_mp3dec_put_sample24 4.32 -o2 -ml3
+80972dc0 8 src/NvDspCodecs/mp3dec/mp3dec_state_size.c .text:_mp3dec_state_size 4.32 -o2 -ml3
+80972f80 9c src/NvDspCodecs/mp3dec/mp3dec_header.c .text:_mp3dec_copy_header 4.32 -o2 -ml3
+8097af80 690 src/NvDspCodecs/h264mp/p_slice_cabac_mp.c .text 4.32 -o2 -ml3 -mt
+8097b620 8c0 src/NvDspCodecs/h264mp/b_mb_cabac_mp.c .text 4.32 -o2 -ml3 -mt
+8097d4e0 144 src/NvDspCodecs/h264mp/cabac_terminate_mp.c .text 4.32 -o2 -ml3 -mt
+8097d640 ff8 src/NvDspCodecs/h264mp/cabac_header_mp.c .text 4.32 -o2 -ml3 -mt
+8097f900 904 src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .text 4.32 -o2 -ml3 -mt
+80980220 374 src/NvDspCodecs/h264mp/cabac_intra_mp.c .text 4.32 -o2 -ml3 -mt
+80980de0 b4 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_resync_marker_follows 4.32 -o2 -ml3 -mi10
+80983400 3c src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_restore_vector_row 4.32 -o2 -ml3 -mi10
+80983440 5c src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_copy_rows 4.32 -o2 -ml3 -mi10
+80984220 160 src/NvDspCodecs/mpeg4/mpeg4_block_positions.c .text:_mpeg4_next_block_row 4.32 -o2 -ml3 -mi10
+80984ae0 10c src/NvDspCodecs/mpeg4/mpeg4_macroblock.c .text:_mpeg4_decode_partitioned_p_macroblock 4.32 -o2 -ml3 -mi10
+80984e00 20 src/NvDspCodecs/aac/aac_work_buffers.c .text 4.32 -o2 -ml3 -mt -ms2
+80984e20 bd4 src/NvDspCodecs/aac/aac_state.c .gap=_aac_state_start 4.32 -o2 -ml3 -mt -ms2
+809859f4 18 src/NvDspCodecs/aac/aac_state.c .text=_aac_state_clear 4.32 -o2 -ml3 -mt -ms2
+80985a0c 1a4 src/NvDspCodecs/aac/aac_state.c .gap=_aac_state_open 4.32 -o2 -ml3 -mt -ms2
+80985bb0 190 src/NvDspCodecs/aac/aac_state.c .text=_aac_list_elements 4.32 -o2 -ml3 -mt -ms2
+809864c0 1c8 src/NvDspCodecs/aac/aac_state.c .text=_aac_state_move 4.32 -o2 -ml3 -mt -ms2
+80986688 20 src/NvDspCodecs/aac/aac_state_size.c .text 4.32 -o2 -ml3 -mt -ms2
+809866c0 830 src/NvDspCodecs/aac/aac_overlap.c .text 4.32 -o2 -ml3 -mt -ms2
+80986ef0 29c src/NvDspCodecs/aac/aac_channel_stream.c .text 4.32 -o2 -ml3 -mt -ms2
+80987b80 70 src/NvDspCodecs/aac/aac_interface.c .text:_aac_version 4.32 -o2 -ml3 -mt -ms3 -mo
+80987bf0 40 src/NvDspCodecs/aac/aac_interface.c .text:_aac_attach_tables 4.32 -o2 -ml3 -mt -ms3 -mo
+80987c30 34 src/NvDspCodecs/aac/aac_interface.c .text:_aac_detach_tables 4.32 -o2 -ml3 -mt -ms3 -mo
+80987c64 d0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_copy_tables 4.32 -o2 -ml3 -mt -ms3 -mo
+80987d34 28 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_handle 4.32 -o2 -ml3 -mt -ms3 -mo
+80987d5c 314 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_control 4.32 -o2 -ml3 -mt -ms3 -mo
+80988070 164 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_buffers 4.32 -o2 -ml3 -mt -ms3 -mo
+809881d4 230 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
+80988404 ac src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_memory 4.32 -o2 -ml3 -mt -ms3 -mo
+809884c0 7c4 src/NvDspCodecs/aac/aac_element.c .text 4.32 -o2 -ml3 -mt -ms2
+80989040 1e8 src/NvDspCodecs/aac/aac_channel_mask.c .text 4.32 -o2 -ml3 -mt -ms2
+80989240 cc src/NvDspCodecs/aac/aac_data_stream.c .text 4.32 -o2 -ml3 -mt -ms2
+80989320 68 src/NvDspCodecs/aac/aac_byte_align.c .text 4.32 -o2 -ml3 -mt -ms2
+8098ef40 5a0 src/NvDspCodecs/h264/inter_pred.c .gap=_fn_8098ef40 4.32 -o2 -ml3 -mt -mi10
+8098f4e0 d4 src/NvDspCodecs/h264/motion_copy.c .text 4.32 -o2 -ml3 -mt -mi10
+8098f5c0 7e0 src/NvDspCodecs/h264/inter_mb.c .gap=_fn_8098f5c0 4.32 -o2 -ml3 -mt -mi10
+80990000 150 src/NvDspCodecs/h264/next_mb.c .text 4.32 -o2 -ml3 -mt -mi10
+80990160 94 src/NvDspCodecs/h264/deblock_params.c .text 4.32 -o2 -ml3 -mt -mi10
+80990200 1c4 src/NvDspCodecs/h264/skip_mb.c .gap=_h264bp_skip_mb 4.32 -o2 -ml3 -mt -mi10
+809905e0 1a0 src/NvDspCodecs/h264/qp.c .text 4.32 -o2 -ml3 -mt -mi10
+80990780 720 src/NvDspCodecs/h264/p_slice_mbs.c .gap=_h264bp_decode_p_mbs 4.32 -o2 -ml3 -mt -mi10
+80990ea0 4dc src/NvDspCodecs/h264/intra_mb.c .gap=_h264bp_decode_intra_mb 4.32 -o2 -ml3 -mt -mi10
+80991380 a0 src/NvDspCodecs/h264/intra_4x4_modes.c .text 4.32 -o2 -ml3 -mt -mi10
+80998900 620 src/NvDspCodecs/h264mp/p_slice_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
+80998f20 9a0 src/NvDspCodecs/h264mp/b_mb_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
+8099b1a0 1c8 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .text=_h264mp_get_mb_info_cavlc_nonmbaff 4.32 -o2 -ml3 -mt
+8099b368 338 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .gap=_h264mp_get_mb_info_cavlc_mbaff 4.32 -o2 -ml3 -mt
+8099b6a0 9e0 src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
+8099c080 a0 src/NvDspCodecs/h264mp/intra_4x4_modes_mp.c .text 4.32 -o2 -ml3 -mt
+8099c120 b8 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_show_bits 4.32 -o2 -ml3 -mt -mi10
+8099c1d8 108 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_read_bits 4.32 -o2 -ml3 -mt -mi10
+8099c2e0 90 src/NvDspCodecs/h264/bitstream.c .text=_h264bp_read_bit 4.32 -o2 -ml3 -mt -mi10
+8099c370 60 src/NvDspCodecs/h264/bitstream.c .text=_h264bp_skip_bits 4.32 -o2 -ml3 -mt -mi10
+8099c3e0 4c0 src/NvDspCodecs/h264/ref_list_reordering.c .text 4.32 -o2 -ml3 -mt -mi10
+8099c8a0 380 src/NvDspCodecs/h264/ref_pic_marking.c .text=_h264bp_dec_ref_pic_marking 4.32 -o2 -ml3 -mt -mi10
+8099cc20 6d0 src/NvDspCodecs/h264/p_slice_data.c .text=_h264bp_p_slice_data 4.32 -o2 -ml3 -mt -mi10
+8099d300 444 src/NvDspCodecs/h264/i_slice_data.c .text=_h264bp_i_slice_data 4.32 -o2 -ml3 -mt -mi10
+8099d760 450 src/NvDspCodecs/h264/i_slice_mbs.c .gap=_h264bp_decode_i_mbs 4.32 -o2 -ml3 -mt -mi10
+8099dbc0 134 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_error 4.32 -o2 -ml3 -mt -mi10
+8099dcf4 d0c src/NvDspCodecs/h264/slice_header.c .gap=_h264bp_decode_slice 4.32 -o2 -ml3 -mt -mi10
+8099ea00 740 src/NvDspCodecs/h264/start_of_picture.c .gap=_h264bp_start_of_picture 4.32 -o2 -ml3 -mt -mi10
+8099f140 f4 src/NvDspCodecs/h264/picture_end.c .text=_h264bp_release_current_buffer 4.32 -o2 -ml3 -mt -mi10
+8099f234 2f4 src/NvDspCodecs/h264/picture_end.c .gap=_h264bp_end_of_picture 4.32 -o2 -ml3 -mt -mi10
+8099f528 48 src/NvDspCodecs/h264/picture_end.c .text=_fn_8099f528 4.32 -o2 -ml3 -mt -mi10
+8099f580 214 src/NvDspCodecs/h264/finish_picture.c .text 4.32 -o2 -ml3 -mt -mi10
+809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
+809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
+809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
+809a3a80 d40 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_pack_frame -o2 --symdebug:none -mt -mh
+809a47c0 680 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_matrix_8_subbands -o2 --symdebug:none -mt -mh
+809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
+809a4fdc 1a0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_4_subbands -o2 --symdebug:none -mt -mh
+809a517c 1f4 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_8_subbands -o2 --symdebug:none -mt -mh
+809a5370 18c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_analyze_frame -o2 --symdebug:none -mt -mh
+809a54fc 94 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_state_init -o2 --symdebug:none -mt -mh
+809a55a0 650 src/NvDspCodecs/sbcenc/sbcenc_alg.c .text -o2 --symdebug:none
+809a5c00 24c src/NvDspCodecs/sbcenc/sbcenc_codec.c .text -o2 --symdebug:none
+809a6300 58 src/NvDspCodecs/divx3/divx3_intra_mb.c .text:_divx3_decode_intra_mb 4.32 -o2 -ml3
+809a6960 34 src/NvDspCodecs/divx3/divx3_clear_motion_vectors.c .text:_divx3_clear_motion_vectors 4.32 -o2 -ml3
+809a7040 140 src/NvDspCodecs/divx3/divx3_inter_mb.c .text:_divx3_decode_inter_mb 4.32 -o2 -ml3
+809a7dc0 a4 src/NvDspCodecs/divx3/divx3_vlc.c .text=_divx3_vlc_decode 4.32 -o2 -ml3
+809a7e64 14 src/NvDspCodecs/divx3/divx3_vlc.c .text=_fn_809a7e64 4.32 -o2 -ml3
+809a7e78 7c src/NvDspCodecs/divx3/divx3_vlc.c .text=_fn_809a7e78 4.32 -o2 -ml3
+809a7ef4 18c src/NvDspCodecs/divx3/divx3_vlc.c .gap=_divx3_read_motion_vector 4.32 -o2 -ml3
+809a9000 54 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .text=_mp3enc_largest_value 4.32 -o2 -ml3 -mh64
+809a9054 e0 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .text=_mp3enc_count_bits_1 4.32 -o2 -ml3 -mh64
+809a9134 120 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .gap=_mp3enc_count_bits_2 4.32 -o2 -ml3 -mh64
+809a9254 1d0 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .text=_mp3enc_count_bits_3 4.32 -o2 -ml3 -mh64
+809a9424 1b0 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .gap=_mp3enc_count_bits_escape 4.32 -o2 -ml3 -mh64
+809a95d4 244 src/NvDspCodecs/mp3enc/mp3enc_choose_table.c .gap=_mp3enc_choose_table 4.32 -o2 -ml3 -mh64
+809a9be0 98 src/NvDspCodecs/mp3enc/mp3enc_memory.c .gap=_mp3enc_request_work_memory 4.32 -o2 -ml3 -ms2
+809a9c78 68 src/NvDspCodecs/mp3enc/mp3enc_memory.c .gap=_mp3enc_request_table_memory 4.32 -o2 -ml3 -ms2
+809a9ce0 38 src/NvDspCodecs/mp3enc/mp3enc_memory.c .text=_mp3enc_set_table_bases 4.32 -o2 -ml3 -ms2
+809a9d18 5c src/NvDspCodecs/mp3enc/mp3enc_memory.c .text=_mp3enc_alg_alloc 4.32 -o2 -ml3 -ms2
+809aa3a4 58 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_check_sample_rate 4.32 -o2 -ml3 -ms2
+809aa3fc 8 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_num_alloc 4.32 -o2 -ml3 -ms2
+809aa774 4 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_deactivate 4.32 -o2 -ml3 -ms2
+809aa778 8 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_control 4.32 -o2 -ml3 -ms2
+809aa780 4 src/NvDspCodecs/mp3enc/mp3enc_alg.c .text:_mp3enc_alg_activate 4.32 -o2 -ml3 -ms2
+809abacc 8 src/NvDspCodecs/mp3enc/mp3enc_state_size.c .text:_mp3enc_state_size 4.32 -o2 -ml3 -ms2
+809abc98 98 src/NvDspCodecs/mp3enc/mp3enc_sample_rate.c .text:_mp3enc_supported_sample_rate 4.32 -o2 -ml3 -ms2
+809b7300 160 src/NvDspCodecs/divx3/divx3_macroblock_dma.c .text:_divx3_start_macroblock_dma 4.32 -o2 -ml3
+809b9980 3c src/NvDspCodecs/divx3/divx3_row_copy.c .text:_fn_809b9980 4.32 -o2 -ml3
+809b9d00 40 src/NvDspCodecs/aac/aac_adts.c .text=_aac_align_bits 4.32 -o2 -ml3 -mt -ms2
+809b9d40 638 src/NvDspCodecs/aac/aac_adts.c .text=_aac_read_program_config 4.32 -o2 -ml3 -mt -ms2
+809ba378 3b0 src/NvDspCodecs/aac/aac_adts.c .text=_aac_read_audio_specific_config 4.32 -o2 -ml3 -mt -ms2
+809ba728 234 src/NvDspCodecs/aac/aac_adts.c .text=_adif_read_header 4.32 -o2 -ml3 -mt -ms2
+809ba95c 50 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_syncword 4.32 -o2 -ml3 -mt -ms2
+809ba9ac dc src/NvDspCodecs/aac/aac_adts.c .text=_adts_find_syncword 4.32 -o2 -ml3 -mt -ms2
+809baa88 2a0 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_header 4.32 -o2 -ml3 -mt -ms2
+809bad28 30 src/NvDspCodecs/aac/aac_adts.c .text=_aac_skip_program_config 4.32 -o2 -ml3 -mt -ms2
+809bb580 5f4 src/NvDspCodecs/aac/aac_core.c .text 4.32 -o2 -ml3 -mt -ms2
+809bbb80 c8 src/NvDspCodecs/aac/aac_core_attach.c .text 4.32 -o2 -ml3 -mt -ms2
+809bbc48 58 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_move 4.32 -o2 -ml3 -mt -ms2
+809bbca0 9c src/NvDspCodecs/aac/aac_bit_buffer.c .gap=_aac_skip_bits 4.32 -o2 -ml3 -mt -ms2
+809bbd3c 34 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_attach 4.32 -o2 -ml3 -mt -ms2
+809bbd70 38 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_init 4.32 -o2 -ml3 -mt -ms2
+809bbda8 20 src/NvDspCodecs/aac/aac_bit_buffer.c .text=_aac_bit_buffer_save 4.32 -o2 -ml3 -mt -ms2
+809bbde0 30 src/NvDspCodecs/aac/aac_stream_info.c .text 4.32 -o2 -ml3 -mt -ms2
+809bc420 8 src/NvDspCodecs/mpeg4/mpeg4_memory.c .text:_mpeg4_table_count 4.32 -o2 -ml3 -mi10
+809bda80 24 src/NvDspCodecs/mpeg4/mpeg4_alg.c .text:_mpeg4_alg_num_alloc 4.32 -o2 -ml3 -mi10
+809bdac0 bc src/NvDspCodecs/mpeg4/mpeg4_alg.c .text:_mpeg4_idma2_init 4.32 -o2 -ml3 -mi10
+809bdb80 b8 src/NvDspCodecs/mpeg4/mpeg4_alg.c .text:_mpeg4_idma2_change_channels 4.32 -o2 -ml3 -mi10
+809bdc40 8 src/NvDspCodecs/mpeg4/mpeg4_alg.c .text:_mpeg4_idma2_get_channel_count 4.32 -o2 -ml3 -mi10
+809bdc60 4c src/NvDspCodecs/mpeg4/mpeg4_alg.c .text:_mpeg4_idma2_get_channels 4.32 -o2 -ml3 -mi10
+809c1ac0 3b4 src/NvDspCodecs/ac3/ac3_tables.c .text=_ac3_tables_init 4.32 -o2 -ml3
+809c1e74 4a8 src/NvDspCodecs/ac3/ac3_tables.c .text=_ac3_tables_set 4.32 -o2 -ml3
+809c231c 4c4 src/NvDspCodecs/ac3/ac3_tables.c .gap=_ac3_tables_get 4.32 -o2 -ml3
+809c27e0 60 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_version 4.32 -o2 -ml3
+809c2840 8 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_alg_num_alloc 4.32 -o2 -ml3
+809c2848 48 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_alg_moved 4.32 -o2 -ml3
+809c2890 1b8 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_alg_init 4.32 -o2 -ml3
+809c2a48 4 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_fn_809c2a48 4.32 -o2 -ml3
+809c2a4c 7c src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_alg_alloc 4.32 -o2 -ml3
+809c2ac8 50 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_alg_free 4.32 -o2 -ml3
+809c2b18 4 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_fn_809c2b18 4.32 -o2 -ml3
+809c2b1c 4 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_fn_809c2b1c 4.32 -o2 -ml3
+809c2b20 6d8 src/NvDspCodecs/ac3/ac3dec_alg.c .gap=_ac3dec_codec_control 4.32 -o2 -ml3
+809c31f8 d0 src/NvDspCodecs/ac3/ac3dec_alg.c .text=_ac3dec_codec_process 4.32 -o2 -ml3
+809c32e0 480 src/NvDspCodecs/ac3/ac3_clear_overlap.c .text 4.32 -o2 -ml3
+809c3760 a4 src/NvDspCodecs/ac3/ac3_state_reset.c .text 4.32 -o2 -ml3 -ms2
+809c7860 8 src/NvDspCodecs/divx3/divx3_memory_record_count.c .text:_divx3_memory_record_count 4.32 -o2 -ml3
+809c8960 24 src/NvDspCodecs/divx3/divx3_num_alloc.c .text:_divx3_alg_num_alloc 4.32 -o2 -ml3
+809cad00 26c src/NvDspCodecs/h264mp/bslice_direct_mp.c .text_one_to_one 4.32 -o2 -ml3 -mt
+809cd400 470 src/NvDspCodecs/h264mp/extra_edge_strengths_mp.c .text 4.32 -o2 -ml3 -mt
+809cde60 4e8 src/NvDspCodecs/h264mp/bslice_direct_mp.c .text_mbaff 4.32 -o2 -ml3 -mt
+809d0560 83c src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_parse_bsi 4.32 -o2 -ml3
+809d0d9c 2c4 src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_read_bsi 4.32 -o2 -ml3
+809d1080 a40 src/NvDspCodecs/h264mp/spatial_direct_mp.c .text 4.32 -o2 -ml3 -mt
+809d1ac0 8 src/NvDspCodecs/cal/buf_alg.c .text=_buf_num_alloc 4.32 -o2 -mt -ml3
+809d1ac8 a0 src/NvDspCodecs/cal/buf_alg.c .text=_buf_init 4.32 -o2 -mt -ml3
+809d1b68 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_moved 4.32 -o2 -mt -ml3
+809d1b6c 7c src/NvDspCodecs/cal/buf_alg.c .text=_buf_alloc 4.32 -o2 -mt -ml3
+809d1be8 6c src/NvDspCodecs/cal/buf_alg.c .text=_buf_free 4.32 -o2 -mt -ml3
+809d1c54 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_version 4.32 -o2 -mt -ml3
+809d1c58 4 src/NvDspCodecs/cal/buf_alg.c .text=_buf_unused 4.32 -o2 -mt -ml3
+809d1c60 384 src/NvDspCodecs/cal/buf_alg.c .text=_buf_control 4.32 -o2 -mt -ml3
+809d2000 78 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_queue 4.32 -o2 -mt -ml3
+809d2078 68 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_reset 4.32 -o2 -mt -ml3
+809d20e0 80 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_release 4.32 -o2 -mt -ml3
+809d2160 70 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_init 4.32 -o2 -mt -ml3
+809d21d0 c src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_queued_count 4.32 -o2 -mt -ml3
+809d21dc ac src/NvDspCodecs/cal/frame_pool.c .gap=_frame_pool_find_free 4.32 -o2 -mt -ml3
+809d2288 ec src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_next_shown 4.32 -o2 -mt -ml3
+809d2374 4c src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_next_queued 4.32 -o2 -mt -ml3
+809d23c0 40 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_add_reference 4.32 -o2 -mt -ml3
+809d2400 64 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_state 4.32 -o2 -mt -ml3
+809d24d4 24 src/NvDspCodecs/cal/buf_alg.c .switch 4.32 -o2 -mt -ml3
+809d25a0 88 src/NvDspCodecs/h264mp/deblock_params_mp.c .text 4.32 -o2 -ml3 -mt
+809d2640 218 src/NvDspCodecs/h264mp/update_nnz_skip_mp.c .text 4.32 -o2 -ml3 -mt
+809d2860 1f4 src/NvDspCodecs/h264mp/mbaff_neighbours_mp.c .text 4.32 -o2 -ml3 -mt
+809d2c60 1a0 src/NvDspCodecs/h264mp/qp_mp.c .text 4.32 -o2 -ml3 -mt
+809d2e00 8e0 src/NvDspCodecs/h264mp/temporal_direct_mp.c .text 4.32 -o2 -ml3 -mt
+809d3700 8e0 src/NvDspCodecs/h264mp/mv_pred_pmb_mp.c .text 4.32 -o2 -ml3 -mt
+809d4000 8a0 src/NvDspCodecs/h264mp/mv_pred_bmb_mp.c .text 4.32 -o2 -ml3 -mt
+809d6360 5c0 src/NvDspCodecs/ac3/ac3_start_block.c .gap=_ac3_start_block 4.32 -o2 -ml3
+809d6920 5c0 src/NvDspCodecs/ac3/ac3dec_decode_frame.c .gap=_ac3dec_decode_frame 4.32 -o2 -ml3
+809d7e40 420 src/NvDspCodecs/ac3/ac3_parse_header.c .gap=_ac3_parse_header 4.32 -o2 -ml3 -ms2
+809d8260 3f0 src/NvDspCodecs/ac3/ac3_imdct_fft.c .text 4.32 -o2 -ml3
+809d8e04 2 src/NvDspCodecs/drivers/mcbsp_md_init.c .bss
+809d8e60 3e0 src/NvDspCodecs/ac3/ac3_interleave.c .gap=_ac3_interleave 4.32 -o2 -ml3
+809d9240 130 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_unpack_mantissas 4.32 -o2 -ml3
+809d9370 134 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_decode_channel 4.32 -o2 -ml3
+809d94a4 11c src/NvDspCodecs/ac3/ac3_delta_bit_alloc.c .gap=_ac3_delta_bit_alloc 4.32 -o2 -ml3
+809d9600 3c src/NvDspCodecs/h264mp/bufapi_mp.c .switch 4.32 -o2 -ml3 -mt
+809d963c 38 src/NvDspCodecs/h264mp/alg_mp.c .switch 4.32 -o2 -ml3 -mt
+809d9674 20 src/NvDspCodecs/h264mp/nal_mp.c .switch 4.32 -o2 -ml3 -mt
+809d9798 44 src/NvDspCodecs/dtcp/dtcp_task.c .switch
+809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
+809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
+809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
+809d9900 20 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .switch 4.32 -o3 -ml3
+809d9940 340 src/NvDspCodecs/ac3/ac3_align_channels.c .gap=_ac3_align_channels 4.32 -o2 -ml3
+809d9f80 260 src/NvDspCodecs/ac3/ac3_check_crc.c .text 4.32 -o2 -ml3
+809da1e0 1e0 src/NvDspCodecs/ac3/ac3_dialnorm_gain.c .text 4.32 -o2 -ml3
+809da3c0 120 src/NvDspCodecs/ac3/ac3_scale_mantissas.c .text 4.32 -o2 -ml3
+809da600 e0 src/NvDspCodecs/ac3/ac3_find_sync.c .gap=_ac3_find_sync 4.32 -o2 -ml3 -ms2
+809da7c0 64 src/NvDspCodecs/ac3/ac3_clear_channels.c .text 4.32 -o2 -ml3
+809da940 c0 src/NvDspCodecs/ac3/ac3_rematrix.c .gap=_ac3_rematrix 4.32 -o2 -ml3 -ms2
+809daa00 b0 src/NvDspCodecs/ac3/ac3_skip_bits.c .text 4.32 -o2 -ml3
+809e3960 19c src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_peek 4.32 -o2 -ml3 -mt
+809e3afc 34 src/NvDspCodecs/wmapro/wmapro_bitstream.c .text:_wmapro_bits_is_finished 4.32 -o2 -ml3 -mt

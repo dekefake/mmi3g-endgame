@@ -40,6 +40,14 @@ Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-po
 The Chinese firmware has older versions. What has no matching C yet comes from the firmware file through `tools/stockasm.py`; the lists
 are in `research/multicored.md` and `research/MMI3GEmergencyApp.md`.
 
+## NvDspCodecs
+
+The media DSP's program. nVidia's functions move to C built with TI's compiler, one original file at a time
+(`layout/NvDspCodecs.functions`, method in `research/NvDspCodecs.md`); data tables are C built with GCC (`layout/NvDspCodecs.units`). The rest builds from
+generated assembly. The SBC encoder, DTS, the outer
+layer of WMV9 and the DTCP library are CGT 5.1.0 `-o2` and move the same way. The other codecs and CSL are CGT 4.32;
+hand-written code stays assembly.
+
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,

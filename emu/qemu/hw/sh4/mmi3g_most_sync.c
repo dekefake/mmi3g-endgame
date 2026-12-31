@@ -273,6 +273,10 @@ void mmi3g_most_sync_tdm(void *opaque, const char *port, const uint8_t *pcm,
     for (unsigned i = 0; i < count * voices; i++) {
         in[i] = lduw_le_p(pcm + 2 * i);
     }
+    if (!strcmp(port, "ent3") &&
+        mmi3g_dm642_audio_in(DSP_IN_ENT3, in, count, voices, rate)) {
+        return;
+    }
     sync_feed(opaque, FB_MME, handle, in, count, voices, rate);
 }
 
