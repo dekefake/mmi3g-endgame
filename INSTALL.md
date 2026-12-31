@@ -7,12 +7,13 @@ one zip per unit:
 | --- | --- | --- | --- |
 | 3G High EU | 9307, 9308 | HNav_EU_K0257_6_D1 | `HNav_EU_endgame_<version>.zip` |
 | 3G High US | 9307, 9308 | HNav_US_K0133_3_D1 | `HNav_US_endgame_<version>.zip` |
+| 3G High CN | 9307, 9308 | HNav_CN_K0377 | `HNav_CN_endgame_<version>.zip` |
 | 3G Basic | 9303, 9304 | BNav_EU_K0260_1_D1 | `BNav_EU_endgame_<version>.zip` |
 
 The unit shows its variant in the red engineering menu (hold SETUP + RETURN): Version → VersionMU, "HW version MU",
-column Variant. The EU and US 3G High have the same variants; the stock firmware's train version in the same menu
-starts with `HNav_EU` or `HNav_US`. The update refuses a zip for another variant or region. The 3G Basic and US 3G High
-zips have only run in the emulator, never in a car.
+column Variant. The EU, US and Chinese 3G High have the same variants; the stock firmware's train version in the same menu
+starts with `HNav_EU`, `HNav_US` or `HNav_CN`. The update refuses a zip for another variant or region. The 3G Basic,
+US and Chinese 3G High zips have only run in the emulator, never in a car.
 
 > [!WARNING]
 > The update does not check which firmware the unit runs. Install a zip only over the firmware in its table row or
@@ -78,6 +79,7 @@ Download the restore zip for your unit from the
 | --- | --- |
 | 3G High EU | `HNav_EU_K0257_6_D1_restore.zip` |
 | 3G High US | `HNav_US_K0133_3_D1_restore.zip` |
+| 3G High CN | `HNav_CN_K0377_restore.zip` |
 | 3G Basic | `BNav_EU_K0260_1_D1_restore.zip` |
 
 Extract it to an empty FAT32 SD card and flash it the same way. The update menu shows it under its stock name, with

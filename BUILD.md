@@ -21,7 +21,7 @@ make fw bnav           # the same for the 3G Basic, in out/build-bnav/fw/card: m
 
 ## CI
 
-`.github/workflows/build.yml` runs `make release` for all three units on every push to `main` that changes
+`.github/workflows/build.yml` runs `make release` for all four units on every push to `main` that changes
 more than docs, `research/` or `emu/`, and when started by hand (Actions > build > Run workflow, or
 `gh workflow run build.yml --ref <branch>`), and attaches the zips to the run as `<release>-<commit>`. The stock updates come from the
 [stock release](https://github.com/rtammekivi/mmi3g-endgame/releases/tag/stock) (`tools/stock_release.sh <firmware>
