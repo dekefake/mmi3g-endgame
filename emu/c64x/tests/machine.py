@@ -31,16 +31,17 @@ class Machine:
         lib.machine_error.restype = ctypes.c_char_p
         lib.machine_run.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
         lib.machine_cycles.restype = lib.machine_insns.restype = lib.machine_io_read.restype = ctypes.c_uint64
-        lib.machine_pc.restype = lib.machine_creg.restype = ctypes.c_uint32
+        lib.machine_pc.restype = lib.machine_creg.restype = lib.machine_reg.restype = ctypes.c_uint32
         for name in ("error", "reset", "dspint", "host_irqs", "cycles", "insns", "pc", "free"):
             getattr(lib, "machine_" + name).argtypes = [ctypes.c_void_p]
-        lib.machine_creg.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+        lib.machine_creg.argtypes = lib.machine_reg.argtypes = [ctypes.c_void_p, ctypes.c_uint]
         lib.machine_profile.argtypes = [ctypes.c_void_p, ctypes.c_int]
         lib.machine_profile_top.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint64),
                                             ctypes.c_uint]
         lib.machine_io_read.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint]
         lib.machine_io_write.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint, ctypes.c_uint64]
         lib.machine_audio_in.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t]
+        lib.machine_video_field.argtypes = [ctypes.c_void_p] + [ctypes.c_void_p] * 5 + [ctypes.c_size_t]
         lib.machine_audio_out.restype = ctypes.c_size_t
         lib.machine_audio_out.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t]
         self.m = lib.machine_new(elf.encode() if elf else None, HOST_BASE, HOST_SIZE, int(verbose))
@@ -105,6 +106,9 @@ class Machine:
     def creg(self, n):
         return self.lib.machine_creg(self.m, n)
 
+    def reg(self, n):
+        return self.lib.machine_reg(self.m, n)
+
     def dspint(self):
         self.lib.machine_dspint(self.m)
 
@@ -123,6 +127,16 @@ class Machine:
         room = ctypes.create_string_buffer(limit * AUDIO_FRAME)
         count = self.lib.machine_audio_out(self.m, room, limit)
         return ctypes.string_at(room, count * AUDIO_FRAME)
+
+    def video_field(self):
+        """The next displayed field as (field, width, y, cb, cr), or None."""
+        room = ctypes.create_string_buffer(1 << 20)
+        field, width, y_size, c_size = ctypes.c_uint(), ctypes.c_uint(), ctypes.c_uint32(), ctypes.c_uint32()
+        if not self.lib.machine_video_field(self.m, ctypes.byref(field), ctypes.byref(width), ctypes.byref(y_size),
+                                            ctypes.byref(c_size), room, len(room)):
+            return None
+        y, c = y_size.value, c_size.value
+        return field.value, width.value, room.raw[:y], room.raw[y:y + c], room.raw[y + c:y + 2 * c]
 
     def profile(self, cycles, top=30):
         pcs, counts = (ctypes.c_uint32 * top)(), (ctypes.c_uint64 * top)()
@@ -171,14 +185,15 @@ class Machine:
                 self.set_u32(read, (index + 1) % length)
         return found
 
+    def messages(self):
+        return [(*struct.unpack_from("<HH", message), struct.unpack_from("<11I", message, 4)) for message in self.receive()]
+
     def wait(self, accept, limit=200 * MS, step=MS // 10):
         """Runs until a message from the DSP passes accept(ident, sequence, words); others are kept in self.other."""
         start = self.cycles()
         self.other = getattr(self, "other", [])
         while True:
-            for message in self.receive():
-                ident, sequence = struct.unpack_from("<HH", message)
-                words = struct.unpack_from("<11I", message, 4)
+            for ident, sequence, words in self.messages():
                 if accept(ident, sequence, words):
                     return ident, words
                 self.other.append((ident, sequence, words))

@@ -54,7 +54,7 @@ def peripherals(build, c):
     data = pattern(4096)
     m.write(SDRAM, data)
 
-    # QDMA: a block of words, then the same as bytes into a 2D block with a line pitch
+    # QDMA: a block of words, then the same as bytes into a 2D block with a gap between the lines
     for i, word in enumerate((options(tcc=5, flags=FS), SDRAM, 256, SDRAM + 0x2000)):
         m.set_io(QDMA + 4 * i, word)
     m.set_io(QDMA_SUBMIT + 0x10, 0)
@@ -68,8 +68,8 @@ def peripherals(build, c):
     m.set_io(QDMA_SUBMIT + 0x10, 40 << 16)
     expected = bytearray(0x800)
     for line in range(8):
-        expected[40 * line:40 * line + 16] = data[16 * line:16 * line + 16]
-    c.equal("QDMA 1D to 2D, 8 lines of 16 bytes at a pitch of 40", m.read(SDRAM + 0x4000, 0x800), bytes(expected))
+        expected[56 * line:56 * line + 16] = data[16 * line:16 * line + 16]
+    c.equal("QDMA 1D to 2D, 8 lines of 16 bytes with 40 between them", m.read(SDRAM + 0x4000, 0x800), bytes(expected))
     m.write(SDRAM + 0x5000, bytes(0x100))
     for i, word in enumerate((options(esize=2, flags=FS | TWO_D_SRC), SDRAM + 0x4000, 7 << 16 | 16, SDRAM + 0x5000, 40 << 16)):
         m.set_io(QDMA + 4 * i, word)

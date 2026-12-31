@@ -8,6 +8,13 @@
 
 #define PROFILE_BUCKETS (1u << 20)
 
+typedef struct Field {
+    struct Field *next;
+    unsigned field, width;
+    uint32_t y_size, c_size;
+    uint8_t data[];
+} Field;
+
 struct Machine {
     Dm642 *soc;
     uint8_t *host;
@@ -20,6 +27,7 @@ struct Machine {
     } *profile;
     uint32_t *tx, *rx;
     size_t tx_frames, tx_room, rx_frames, rx_at;
+    Field *fields, **last_field;
     char error[320];
 };
 
@@ -62,6 +70,24 @@ static void audio_frame(void *opaque, const uint32_t *tx, uint32_t *rx)
     }
 }
 
+static void video_field(void *opaque, unsigned field, unsigned width, const uint8_t *y, uint32_t y_size,
+                        const uint8_t *cb, const uint8_t *cr, uint32_t c_size)
+{
+    Machine *m = opaque;
+    Field *f = malloc(sizeof(*f) + y_size + 2 * c_size);
+
+    f->next = NULL;
+    f->field = field;
+    f->width = width;
+    f->y_size = y_size;
+    f->c_size = c_size;
+    memcpy(f->data, y, y_size);
+    memcpy(f->data + y_size, cb, c_size);
+    memcpy(f->data + y_size + c_size, cr, c_size);
+    *m->last_field = f;
+    m->last_field = &f->next;
+}
+
 static void board_log(void *opaque, const char *text)
 {
     Machine *m = opaque;
@@ -96,8 +122,11 @@ Machine *machine_new(const char *elf, uint32_t host_base, uint32_t host_size, in
 {
     Machine *m = calloc(1, sizeof(*m));
     Dm642Board board = {
-        .host_irq = host_irq, .pci_master = pci_master, .audio_frame = audio_frame, .log = board_log, .opaque = m,
+        .host_irq = host_irq, .pci_master = pci_master, .audio_frame = audio_frame, .video_field = video_field,
+        .log = board_log, .opaque = m,
     };
+
+    m->last_field = &m->fields;
 
     m->verbose = verbose;
     m->host_base = host_base;
@@ -118,6 +147,11 @@ void machine_free(Machine *m)
     free(m->host);
     free(m->tx);
     free(m->rx);
+    while (m->fields) {
+        Field *next = m->fields->next;
+        free(m->fields);
+        m->fields = next;
+    }
     free(m);
 }
 
@@ -188,6 +222,11 @@ uint32_t machine_creg(Machine *m, unsigned reg)
     return dm642_cpu(m->soc)->cr[reg];
 }
 
+uint32_t machine_reg(Machine *m, unsigned reg)
+{
+    return dm642_cpu(m->soc)->r[reg & 63];
+}
+
 void machine_profile(Machine *m, int on)
 {
     if (on) {
@@ -246,4 +285,25 @@ size_t machine_audio_out(Machine *m, uint32_t *frames, size_t max)
     memmove(m->tx, m->tx + count * DM642_AUDIO_SLOTS, (m->tx_frames - count) * DM642_AUDIO_SLOTS * sizeof(*m->tx));
     m->tx_frames -= count;
     return count;
+}
+
+int machine_video_field(Machine *m, unsigned *field, unsigned *width, uint32_t *y_size, uint32_t *c_size,
+                        uint8_t *data, size_t max)
+{
+    Field *f = m->fields;
+
+    if (!f || f->y_size + 2 * f->c_size > max) {
+        return 0;
+    }
+    *field = f->field;
+    *width = f->width;
+    *y_size = f->y_size;
+    *c_size = f->c_size;
+    memcpy(data, f->data, f->y_size + 2 * f->c_size);
+    m->fields = f->next;
+    if (!m->fields) {
+        m->last_field = &m->fields;
+    }
+    free(f);
+    return 1;
 }

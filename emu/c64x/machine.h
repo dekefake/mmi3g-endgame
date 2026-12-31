@@ -25,9 +25,13 @@ uint64_t machine_cycles(Machine *m);
 uint64_t machine_insns(Machine *m);
 uint32_t machine_pc(Machine *m);
 uint32_t machine_creg(Machine *m, unsigned reg);
+uint32_t machine_reg(Machine *m, unsigned reg);
 /* The audio link's frames of 8 words: those the DSP will receive from now on (silence after them), those it has sent. */
 void machine_audio_in(Machine *m, const uint32_t *frames, size_t count);
 size_t machine_audio_out(Machine *m, uint32_t *frames, size_t max);
+/* The oldest field the video port has displayed and not yet handed out: Y, Cb and Cr bytes in data. 0 when none. */
+int machine_video_field(Machine *m, unsigned *field, unsigned *width, uint32_t *y_size, uint32_t *c_size,
+                        uint8_t *data, size_t max);
 /* An access as the DSP's own code makes it: memory or a peripheral register. */
 uint64_t machine_io_read(Machine *m, uint32_t address, unsigned size);
 void machine_io_write(Machine *m, uint32_t address, unsigned size, uint64_t value);

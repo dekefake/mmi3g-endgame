@@ -22,54 +22,56 @@ MIXER_ENABLE = 0x8817
 DATA, TIME, DIGEST, END_RECORD = 1, 2, 6, 9
 DEBUG_EVENT = 0x17fe
 RING = HOST_BASE + 0x100000
-RING_SIZE = 0x8000
-SPAN = 0x10000
 CHANNEL = 2
 CODEC_INPUT = 7
+AUDIO, VIDEO = 0, 1
 CHUNK = 8192
 SECONDS = 6
 
 
 class Track:
-    def __init__(self, machine, mixer, codec, configure=None):
+    def __init__(self, machine, mixer, codec, configure=None, kind=AUDIO):
         m = self.m = machine
         self.codec = codec
         self.mixer = mixer
+        self.kind = kind
         _ident, words = m.ask(ASK | codec | LOAD)
         self.stream, self.block, self.block_size = words[0], words[1], words[2]
-        m.ask(ASK | codec | INIT, self.stream, (7, 0))
-        m.send(RING_OPEN, self.stream, (1, RING, RING_SIZE, SPAN, CHANNEL, CHANNEL, SPAN, 10), sequence=CHANNEL)
+        _ident, words = m.ask(ASK | codec | INIT, self.stream, (7, 0))
+        self.size, self.span = words[1], words[2]
+        m.send(RING_OPEN, self.stream, (1, RING, self.size, self.span, CHANNEL, CHANNEL, self.span, 10), sequence=CHANNEL)
         _ident, words = m.wait(lambda ident, _sequence, _words: ident == RING_OPENED)
         self.write_at, self.read_at = words[1], words[2]
         m.ask(ASK | codec | ATTACH_RING, self.stream, (self.stream,))
         m.ask(ASK | codec | START, self.stream)
         _ident, words = m.ask(ASK | CLOCK | LOAD)
         self.clock = words[0]
-        m.ask(ASK | CLOCK | CLOCK_ATTACH, self.clock, (self.stream,))
+        m.ask(ASK | CLOCK | CLOCK_ATTACH, self.clock, (self.stream, kind))
         m.ask(ASK | CLOCK | CLOCK_SPEED, self.clock, (4,))
         m.ask(ASK | CLOCK | START, self.clock)
         if configure:
             m.write(self.block, configure(self.block_size))
             m.ask(ASK | codec | CONFIGURE, self.stream)
-        m.ask(ASK | CLOCK | CLOCK_SPEED, self.clock, (0,))
-        m.send(MIXER_ENABLE, mixer.stream, (1, 1))
-        mixer.route({1: CODEC_INPUT})
-        m.ask(ASK | CLOCK | ABORT, self.clock)
-        m.send(TELL | codec | FEED, self.stream)
-        m.ask(ASK | codec | ABORT, self.stream)
-        m.ask(ASK | CLOCK | CLOCK_SPEED, self.clock, (4,))
-        m.send(TELL | codec | FEED, self.stream)
+        if mixer:
+            m.ask(ASK | CLOCK | CLOCK_SPEED, self.clock, (0,))
+            m.send(MIXER_ENABLE, mixer.stream, (1, 1))
+            mixer.route({1: CODEC_INPUT})
+            m.ask(ASK | CLOCK | ABORT, self.clock)
+            m.send(TELL | codec | FEED, self.stream)
+            m.ask(ASK | codec | ABORT, self.stream)
+            m.ask(ASK | CLOCK | CLOCK_SPEED, self.clock, (4,))
+            m.send(TELL | codec | FEED, self.stream)
         self.written = 0
         self.at = 0
 
     def room(self):
-        return (self.m.u32(self.read_at) - self.at - 4) % RING_SIZE
+        return (self.m.u32(self.read_at) - self.at - 4) % self.size
 
     def put(self, data):
-        first = min(len(data), RING_SIZE - self.at)
+        first = min(len(data), self.size - self.at)
         self.m.write(RING + self.at, data[:first], host=True)
         self.m.write(RING, data[first:], host=True)
-        self.at = (self.at + len(data)) % RING_SIZE
+        self.at = (self.at + len(data)) % self.size
         self.m.set_u32(self.write_at, self.at)
         self.m.dspint()
 
@@ -79,6 +81,10 @@ class Track:
             self.m.run(MS)
         self.put(struct.pack("<II", tag, len(data)) + data)
 
+    @staticmethod
+    def records(chunk):
+        return struct.pack("<II", DATA, len(chunk)) + chunk + struct.pack("<II", DIGEST, 16) + hashlib.md5(chunk).digest()
+
     def data(self, chunk, digest=True, pts=None):
         if pts is not None:
             self.record(TIME, struct.pack("<QI", pts, self.written))
@@ -87,21 +93,25 @@ class Track:
         if digest:
             self.record(DIGEST, hashlib.md5(chunk).digest())
 
-    def finish(self, limit_ms):
-        sequence = self.m.send(ASK | self.codec | END, self.stream, (self.written,))
+    def end(self):
+        self.ended = self.m.send(ASK | self.codec | END, self.stream, (self.written,))
         self.record(END_RECORD, b"")
-        return self.m.wait(lambda _ident, got, _words: got == sequence, limit=limit_ms * MS, step=MS)
+
+    def finish(self, limit_ms):
+        self.end()
+        return self.m.wait(lambda _ident, got, _words: got == self.ended, limit=limit_ms * MS, step=MS)
 
     def close(self):
         m = self.m
-        self.mixer.route({})
+        if self.mixer:
+            self.mixer.route({})
         m.ask(ASK | CLOCK | ABORT, self.clock)
         m.ask(ASK | self.codec | ABORT, self.stream)
         m.ask(ASK | self.codec | STOP, self.stream)
-        m.ask(ASK | CLOCK | CLOCK_DETACH, self.clock, (self.stream,))
+        m.ask(ASK | CLOCK | CLOCK_DETACH, self.clock, (self.stream, self.kind))
         m.ask(ASK | self.codec | EXIT, self.stream)
         m.ask(ASK | self.codec | UNLOAD, self.stream)
-        m.send(RING_CLOSE, self.stream, (0, 0, RING_SIZE, SPAN, CHANNEL, CHANNEL, SPAN, 10), sequence=0)
+        m.send(RING_CLOSE, self.stream, (0, 0, self.size, self.span, CHANNEL, CHANNEL, self.span, 10), sequence=0)
         m.wait(lambda ident, _sequence, _words: ident == (RING_OPENED | 4) or ident == 0x309e)
         m.ask(ASK | CLOCK | UNLOAD, self.clock)
 
