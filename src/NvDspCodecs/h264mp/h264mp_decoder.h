@@ -280,7 +280,8 @@ struct H264Decoder {
     unsigned char unknown_566[2];
     short prev_slice_mbx;
     short prev_slice_mby;
-    unsigned char unknown_56c[4];
+    unsigned short top_left_mask;
+    unsigned short top_right_mask;
     PictureState *picture;
     int *unknown_574;
     unsigned char unknown_578[2];

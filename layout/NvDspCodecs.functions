@@ -1168,7 +1168,8 @@
 80991380 a0 src/NvDspCodecs/h264/intra_4x4_modes.c .text 4.32 -o2 -ml3 -mt -mi10
 80998f20 6d0 src/NvDspCodecs/h264mp/b_mb_cavlc_mp.c .gap=_h264mp_parse_bmb_non_direct_cavlc 4.32 -o2 -ml3 -mt
 809995f0 2d0 src/NvDspCodecs/h264mp/b_mb_cavlc_mp.c .text=_h264mp_parse_bmb_cavlc 4.32 -o2 -ml3 -mt
-8099b1a0 1c8 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .gap=_h264mp_get_mb_info_cavlc_nonmbaff 4.32 -o2 -ml3 -mt
+8099b1a0 1c8 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .text=_h264mp_get_mb_info_cavlc_nonmbaff 4.32 -o2 -ml3 -mt
+8099b368 338 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .gap=_h264mp_get_mb_info_cavlc_mbaff 4.32 -o2 -ml3 -mt
 8099b6a0 5f0 src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .gap=_h264mp_parse_imb_cavlc 4.32 -o2 -ml3 -mt
 8099bc90 3f0 src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .text=_h264mp_parse_islice_data_cavlc 4.32 -o2 -ml3 -mt
 8099c080 a0 src/NvDspCodecs/h264mp/intra_4x4_modes_mp.c .text 4.32 -o2 -ml3 -mt
