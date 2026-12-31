@@ -108,14 +108,15 @@ class Image:
         return kind is not None
 
     def find_pairs(self, start, size):
-        lows = {}
+        lows, last = {}, {}
         for address in range(start, start + size, 4):
             line = self.text.get(address, "")
             low, high = MVK.match(line), MVKH.match(line)
             if low:
                 lows[low[2], low[5]] = address, int(low[4])
-            elif high and (high[2], high[5]) in lows:
-                at, value = lows[high[2], high[5]]
+                last[low[5]] = low[2]
+            elif high and (high[2] or last.get(high[5]), high[5]) in lows:
+                at, value = lows.pop((high[2] or last[high[5]], high[5]))
                 target = int(high[4], 0) & 0xffff0000 | value & 0xffff
                 if address - at <= 4 * REACH and target >= 0x80000000 and self.known(target):
                     self.pairs[at] = self.pairs[address] = target
