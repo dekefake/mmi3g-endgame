@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TESTS = ["decode", "manual", "semantics", "functions", "sbc", "aac", "h264"]
+TESTS = ["decode", "manual", "semantics", "functions", "sbc", "aac", "h264", "speed"]
 
 
 def main():
