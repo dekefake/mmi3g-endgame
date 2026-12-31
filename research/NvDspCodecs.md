@@ -17,6 +17,24 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   code or data needs each reference checked.
 - `layout/NvDspCodecs.symbols` names addresses (`address name`); the generated assembly uses the names.
 
+## Improved image
+
+- The build also writes `improved/NvDspCodecs.elf`: the same sources with `-DIMPROVED` for the files in
+  `layout/NvDspCodecs.improved` (`address size source section [flags]`). A line replaces that of the same source and section
+  in `NvDspCodecs.functions`; a line equal to the stock one only recompiles the file, in place and with the stock labels.
+- A file whose line differs is linked as a whole at its address: its functions move inside the file's range and take their
+  names from the object, so every name it exports needs one spelling (`layout/NvDspCodecs.symbols` against the C). The room
+  a shorter file frees is zero-filled and takes new files.
+- `tools/dspasm.py` fails the build when a unit overlaps another, when a moved or new unit is outside freed room and when
+  an aligned data word, an undecodable code word or an `mvk`/`mvkh` pair outside the C units holds an address inside a
+  relinked range as a plain number. An address built in some other way (split over registers, computed) is not found.
+- Unoptimized code is not local to a statement either: one added statement renames registers and moves `nop`s through the
+  rest of the function. A changed function does not keep its size, hence the relink per file.
+- 4.32 `-o2`: lines added to a file change code elsewhere in it, and `x > 50` compiles to other code than the `x > 45` it
+  replaces. `x >= LIMIT` with the limit in a header gives the stock compare for 46 and the same one with 51.
+- A folder `improved/units` left from a longer `NvDspCodecs.improved` shadows `units`: delete `improved/` after removing
+  lines from the list.
+
 ## C units
 
 - `layout/NvDspCodecs.units`: `address size source [flags]`, one object per file, sorted by address. The object must be
