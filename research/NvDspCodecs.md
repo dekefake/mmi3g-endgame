@@ -266,6 +266,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   only with 0x809d2860 in its file, and too large to be inlined.
 - `const int` for `unsigned` as an index swaps base and index in byte table loads (`*+base[idx]` for `*+idx[base]`).
 - In the CAVLC parsers `position = bits->position` is loaded again only before the first `READ_LOCAL_SE()` of a block.
+- Main's `h264mp_*_run` names are the run addresses of the overlay sections (`overlay_sections_mp.c`), not what the first function in them does:
+  `intra` is `ih264d_decode_spatial_direct`, `inter` `ih264d_decode_temporal_direct`, `chroma` and `luma` `ih264d_mv_pred_ref_tfr_nby2_bmb` and `_pmb`.
+- The functions that loop over a batch of macroblocks need `restrict` on all pointers stepped in the loop (`dec`, `mb_part_info`, `part`, `cur_mb_info`, `cur_deblk_mb`).
+- DM642 forms that libavc-2015 does not have: `mc_wd = (part_wd << 2) + 5`, `(part_wd << 1) + 1` for chroma, `tmp_mv_x -= (mv_x < 0)`.
 - Search several structural choices together: 0x808fa258 went from 109 differing words to 0 that way, where single changes had failed.
   Continue from the best source, not from random ones, and score a long function one window at a time.
 - Compare the call targets with the image before a search: the masked score hides a wrong callee.
@@ -363,7 +367,9 @@ Words that differ of the function's length, best draft:
 | 0x809998c0 (`ih264d_parse_pmb_cavlc`) | draft in `dsp-neon-main-mb-2`: 171 of 458, the first 96 words match; the image loads `*top_left_sub_mb_indx++` next to the first `READ_LOCAL_SE()` call and spills it |
 | 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`), 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | drafts in `dsp-neon-main-mb-2`: 223 of 550 with `unsigned cbp_t` (`unsigned char` matches 0x1c8-0x238 but is a word longer at 0x240), 210 of 420 with 0x809d2860 in the same file (ours moves `top_mb_ptr` by one, spill slots rotated) |
 | 0x809d2860 (`ih264d_get_mbaff_neighbours`), 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | 112 of 125 (`dsp-neon-main-mb-2`, `mvk 76` three times in the image, two in ours), 187 of 215 (`dsp-neon-main-mb`, separate addresses for `ref_top0` and `ref_top1`) |
-| 0x809caf80, `h264mp_intra_run`, `h264mp_inter_run`, `h264mp_luma_run`, `h264mp_chroma_run` (DMA around the kernels, 11,900 bytes), 0x809cd870 (`ih264d_compute_bs_mbaff`) | compiled C, not drafted |
+| `h264mp_luma_run` (0x809d3700, `ih264d_mv_pred_ref_tfr_nby2_pmb`) | draft in `dsp-neon-dma-run`: 9 of 566, all at 0x780-0x7bc (`colz` in the skip branch); `ref_idx_arr` declared before `wt_ofst_arr` corrects them and breaks 15 words of the weighted prediction loop; 400 declaration orders, forms of `colz`, `ABS` and the loop, flags, line numbers |
+| 0x809caf80 (`ih264d_form_mb_part_info_mp`) | drafts in `dsp-neon-dma-run`: 620 words for 618 with the image's frame, and one of 623 whose chroma part and spills match; the image has `dec->slice` in `b5` and loads `cb` and `cr` before the luma transfer; search of the entry block without gain |
+| 0x809cd870 (`ih264d_compute_bs_mbaff`) | draft in `dsp-neon-dma-run`: 340 of 379 at the exact length and frame, registers of the first 270 words |
 | 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | `h264mp_cabac_init_contexts` | draft in `dsp-opus-setup`: 27 of 135, registers and one epilogue pair; 7,800 forms, prototypes, `restrict`, names, line numbers |
 | `h264mp_slice_b` | draft in `dsp-neon-main-3`, 83 of 703 at the right length, all in 0x98-0x230; `restrict` on the decoder and the picture pointer in the enclosing block matched the rest; `restrict` on one or two pointers, without `-mt` and 800 more forms no better |
