@@ -1553,11 +1553,14 @@
 808fe64c fn_808fe64c
 808fe664 h264mp_conceal_picture
 808fe8c4 h264mp_init_conceal_buffers
+808fe900 fn_808fe900
+808feacc fn_808feacc
 808fec90 fn_808fec90
 808ff148 fn_808ff148
 808ff260 fn_808ff260
 808ff438 h264mp_advance_mb
 808ff470 h264mp_copy_rows_strides
+808ff56c fn_808ff56c
 808ff820 fn_808ff820
 808fff24 h264mp_copy_plane
 809001d0 h264mp_abort_decode
@@ -1589,6 +1592,9 @@
 80904af4 h264mp_cal_col_pic
 80904ce0 h264mp_init_default_list
 80905100 h264mp_fill_default_list
+809056c0 fn_809056c0
+80905ed4 fn_80905ed4
+809060bc fn_809060bc
 80907438 h264mp_copy_row_pairs
 809083dc fn_809083dc
 809086e0 h264mp_ipcm_mb
