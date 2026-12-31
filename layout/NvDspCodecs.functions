@@ -875,14 +875,7 @@
 809083dc ec src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_fn_809083dc 4.32 -o2 -ml3 -mt
 809084c8 200 src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_h264mp_average_chroma 4.32 -o2 -ml3 -mt
 80908c38 cc src/NvDspCodecs/h264mp/pcm_mb_mp.c .text 4.32 -o2 -ml3 -mt
-80908d20 8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_num_alloc 4.32 -o2 -ml3 -mt
-80908d28 e4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_init 4.32 -o2 -ml3 -mt
-80908e0c 4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_moved 4.32 -o2 -ml3 -mt
-80908e10 2c src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_free 4.32 -o2 -ml3 -mt
-80908e3c b8 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_version 4.32 -o2 -ml3 -mt
-80908ef4 4 src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_deactivate 4.32 -o2 -ml3 -mt
-80908ef8 600 src/NvDspCodecs/h264mp/bufapi_mp.c .gap=_h264mp_bufapi_control 4.32 -o2 -ml3 -mt
-809094f8 3c src/NvDspCodecs/h264mp/bufapi_mp.c .text=_h264mp_bufapi_alloc 4.32 -o2 -ml3 -mt
+80908d20 814 src/NvDspCodecs/h264mp/bufapi_mp.c .text 4.32 -o2 -ml3 -mt
 80909540 68 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_acquire 4.32 -o2 -ml3 -mt
 809095a8 c4 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_acquire_field 4.32 -o2 -ml3 -mt
 8090966c 98 src/NvDspCodecs/h264mp/buffer_manager_mp.c .text=_h264mp_buffer_release 4.32 -o2 -ml3 -mt
@@ -1296,6 +1289,7 @@
 809d9240 130 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_unpack_mantissas 4.32 -o2 -ml3
 809d9370 134 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_decode_channel 4.32 -o2 -ml3
 809d94a4 11c src/NvDspCodecs/ac3/ac3_delta_bit_alloc.c .gap=_ac3_delta_bit_alloc 4.32 -o2 -ml3
+809d9600 3c src/NvDspCodecs/h264mp/bufapi_mp.c .switch 4.32 -o2 -ml3 -mt
 809d9674 20 src/NvDspCodecs/h264mp/nal_mp.c .switch 4.32 -o2 -ml3 -mt
 809d9798 44 src/NvDspCodecs/dtcp/dtcp_task.c .switch
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2
