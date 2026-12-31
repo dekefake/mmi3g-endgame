@@ -6,10 +6,10 @@
 typedef struct {
     unsigned step;
     unsigned unknown_4;
-    unsigned unknown_8;
+    unsigned fatal_errors;
     unsigned stack_size;
     unsigned stack_used;
-    unsigned unknown_20;
+    unsigned md5_errors;
     unsigned bytes_left;
     unsigned unknown_28;
     unsigned unknown_32[3];
