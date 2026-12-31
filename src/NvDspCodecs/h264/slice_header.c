@@ -45,15 +45,15 @@
 int h264bp_is_new_picture(unsigned short frame_num, unsigned char nal_ref_idc, const PicOrder *order, const PicOrder *previous,
                           const SliceHeader *slice, unsigned char poc_type, unsigned char nal_unit_type, int idr_pic_id,
                           unsigned char field_pic_flag, unsigned char bottom_field_flag);
-int h264bp_picture_order_count(int idr, int frame_num, PicOrder *previous, PicOrder *order, const SliceHeader *slice,
-                               PictureParameterSet *pps, int nal_ref_idc, int bottom_field_flag);
-int h264bp_start_of_picture(H264Decoder *decoder, int poc, const PicOrder *order, unsigned short frame_num, PictureParameterSet *pps);
+int h264bp_picture_order_count(unsigned char idr, unsigned frame_num, PicOrder *previous, PicOrder *order, SliceHeader *slice,
+                               PictureParameterSet *pps, unsigned char nal_ref_idc, unsigned char bottom_field_flag, unsigned char field_pic_flag);
+void h264bp_start_of_picture(H264Decoder *decoder, int poc, const PicOrder *order, unsigned short frame_num, PictureParameterSet *pps);
 void h264bp_conceal_picture(H264Decoder *decoder);
 void h264bp_end_of_picture(H264Decoder *decoder);
-void h264bp_finish_picture(H264Decoder *decoder, int idr, int frame_num);
+void h264bp_finish_picture(H264Decoder *decoder, unsigned char idr, unsigned short frame_num);
 void h264bp_renumber_pending(H264Decoder *decoder);
-int h264bp_p_slice_data(H264Decoder *decoder, int first_mb);
-int h264bp_i_slice_data(H264Decoder *decoder, int first_mb);
+int h264bp_p_slice_data(H264Decoder *decoder, unsigned short first_mb);
+int h264bp_i_slice_data(H264Decoder *decoder, unsigned short first_mb);
 void fn_80935820(H264Decoder *decoder);
 void h264bp_release_current_buffer(H264Decoder *decoder);
 
@@ -86,21 +86,21 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     Bitstream *bits = decoder->bits;
     SliceHeader *slice = decoder->slice;
     unsigned *data = bits->data;
-    PictureParameterSet *pps;
     SequenceParameterSet *sps;
     PicOrder order;
     int delta_poc[2];
-    int poc = 0;
-    unsigned position;
+    int poc;
     unsigned short first_mb;
     unsigned short frame_num;
+    PictureParameterSet *pps;
     unsigned char slice_type;
-    unsigned char redundant_pic_cnt = 0;
+    unsigned char redundant_pic_cnt;
     unsigned char poc_type;
     unsigned char nal_unit_type;
     unsigned char pps_id;
-    int idr_pic_id = 0;
-    signed char new_picture = 0;
+    unsigned char idr_pic_id;
+    signed char new_picture;
+    unsigned position;
     PictureState *picture;
     int i;
 
@@ -128,6 +128,7 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     if (first_mb > sps->max_mb_addr)
         h264bp_error(39, decoder);
     frame_num = h264bp_read_bits(bits, sps->log2_max_frame_num);
+    idr_pic_id = 0;
     nal_unit_type = NAL_SLICE;
     decoder->level_scale = decoder->tables->scans[2];
     decoder->unknown_98 = (int)decoder->tables->scans[0];
@@ -135,22 +136,24 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     if (idr) {
         nal_unit_type = NAL_IDR_SLICE;
         position = decoder->bits->position;
-        idr_pic_id = (unsigned char)READ_AT_UE();
+        idr_pic_id = READ_AT_UE();
     }
-    delta_poc[0] = delta_poc[1] = 0;
+    delta_poc[0] = 0;
+    delta_poc[1] = 0;
     order.pic_order_cnt_lsb = 0;
     order.delta_pic_order_cnt_bottom = 0;
     poc_type = sps->pic_order_cnt_type;
+    redundant_pic_cnt = 0;
+    new_picture = 0;
     if (poc_type == 0) {
         order.pic_order_cnt_lsb = h264bp_read_bits(bits, sps->log2_max_pic_order_cnt_lsb);
-        if (pps->pic_order_present_flag == 1) {
-            position = decoder->bits->position;
+        position = decoder->bits->position;
+        if (pps->pic_order_present_flag == 1)
             order.delta_pic_order_cnt_bottom = READ_AT_SE();
-        }
     }
+    position = decoder->bits->position;
     order.delta_pic_order_cnt[0] = 0;
     order.delta_pic_order_cnt[1] = 0;
-    position = decoder->bits->position;
     if (poc_type == 1 && !sps->delta_pic_order_always_zero_flag) {
         order.delta_pic_order_cnt[0] = READ_AT_SE();
         if (pps->pic_order_present_flag)
@@ -177,13 +180,9 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     slice->picture_released = 0;
     if (slice->has_mmco5) {
         int temp_poc;
-        int top;
-        int bottom;
 
         if (!slice->field_pic_flag) {
-            top = decoder->frame->top_field_order_cnt;
-            bottom = decoder->frame->bottom_field_order_cnt;
-            temp_poc = top < bottom ? top : bottom;
+            temp_poc = decoder->frame->top_field_order_cnt < decoder->frame->bottom_field_order_cnt ? decoder->frame->top_field_order_cnt : decoder->frame->bottom_field_order_cnt;
         } else if (!slice->bottom_field_flag) {
             temp_poc = decoder->frame->top_field_order_cnt;
         } else {
@@ -195,7 +194,7 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
         decoder->frame->pic_order_cnt = temp_poc;
     }
     if (decoder->reference_marking_done) {
-        poc = h264bp_picture_order_count(idr, frame_num, &decoder->previous_order, &order, slice, pps, nal_ref_idc, 0);
+        poc = h264bp_picture_order_count(idr, frame_num, &decoder->previous_order, &order, slice, pps, nal_ref_idc, 0, 0);
         if (poc >= decoder->max_poc)
             decoder->max_poc = poc;
         if (poc == 0) {
@@ -205,15 +204,15 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
                 h264bp_renumber_pending(decoder);
         }
     }
-    slice->delta_pic_order_cnt_bottom = 0;
     slice->delta_pic_order_cnt[0] = delta_poc[0];
     slice->delta_pic_order_cnt[1] = delta_poc[1];
-    slice->idr_pic_id = idr_pic_id;
-    slice->first_mb_in_slice = first_mb;
+    slice->delta_pic_order_cnt_bottom = 0;
     slice->field_pic_flag = 0;
+    slice->idr_pic_id = idr_pic_id;
+    slice->pic_order_cnt_lsb = order.pic_order_cnt_lsb;
     slice->bottom_field_flag = 0;
     slice->slice_type = slice_type;
-    slice->pic_order_cnt_lsb = order.pic_order_cnt_lsb;
+    slice->first_mb_in_slice = first_mb;
     slice->nal_unit_type = nal_unit_type;
     slice->redundant_pic_cnt = redundant_pic_cnt;
     slice->nal_ref_idc = nal_ref_idc;
@@ -221,7 +220,7 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     slice->direct_8x8_inference_flag = sps->direct_8x8_inference_flag;
     decoder->frame_rate = sps->vui.fixed_frame_rate_flag ? sps->vui.time_scale * FRAME_RATE_SCALE / sps->vui.num_units_in_tick : -1;
     if (redundant_pic_cnt) {
-        if ((new_picture == 0) & ((decoder->decoded_mbs[first_mb >> 3] & (unsigned char)(1 << (first_mb & 7))) != 0)) {
+        if (((decoder->decoded_mbs[first_mb >> 3] & (unsigned char)(1 << (first_mb & 7))) != 0) & (!new_picture)) {
             if (decoder->mb_count == decoder->width_in_mbs * decoder->height_in_mbs)
                 decoder->mb_count = 0;
             return 0;
@@ -241,12 +240,15 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
         decoder->mb_infos[i].current = 0;
         decoder->mb_infos[i].above = 0;
     }
-    if (first_mb == 0) {
-        decoder->mb_x = -1;
-        decoder->mb_y = 0;
-    } else {
-        decoder->mb_x = (first_mb - 1) % sps->width_in_mbs;
-        decoder->mb_y = (first_mb - 1) / sps->width_in_mbs;
+    {
+        unsigned short width_in_mbs = sps->width_in_mbs;
+        if (first_mb == 0) {
+            decoder->mb_x = -1;
+            decoder->mb_y = 0;
+        } else {
+            decoder->mb_x = (first_mb - 1) % width_in_mbs;
+            decoder->mb_y = (first_mb - 1) / width_in_mbs;
+        }
     }
     bits->size += decoder->pps->entropy_coding_mode_flag;
     decoder->unknown_2cd = 2;
@@ -259,9 +261,9 @@ int h264bp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
         decoder->frame->coding_types |= CODING_TYPE_I;
         h264bp_i_slice_data(decoder, first_mb);
     } else if (slice_type == SLICE_P) {
-        decoder->slice_type = slice_type;
         decoder->frame->coding_types |= CODING_TYPE_P;
         h264bp_p_slice_data(decoder, first_mb);
+        decoder->slice_type = slice_type;
     } else {
         h264bp_error(17, slice->decoder);
     }
