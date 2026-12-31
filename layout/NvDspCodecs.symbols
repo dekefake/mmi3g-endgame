@@ -1500,6 +1500,7 @@
 808f64e8 fn_808f64e8
 808f6520 h264mp_trim_trailing_zeros
 808f6590 h264mp_find_start_code
+808f6620 fn_808f6620
 808f6b60 h264mp_parse_aud
 808f6bf4 h264mp_nal_stub
 808f6c00 h264mp_parse_sps
