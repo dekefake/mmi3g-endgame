@@ -12,7 +12,10 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 | **3G High US** | HNav_US_K0133_3_D1 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 | **3G High CN** | HNav_CN_K0377 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
-✅ tested, ⏳ untested in this car, ⚠️ not tested on a real unit yet, only in the emulator, - no such unit in that car.
+✅ tested<br>
+⏳ untested in this car<br>
+⚠️ not tested on a real unit yet, only in the emulator<br>
+\- no such unit in that car
 
 ### Tested head units
 
