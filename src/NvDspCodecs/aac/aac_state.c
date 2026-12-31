@@ -338,7 +338,7 @@ int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, 
     int result;
     int single;
     int last;
-    int channels;
+    short channels;
     int start;
     int i;
 
@@ -371,10 +371,10 @@ int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, 
             }
             start = offset;
             core = state->core;
-            aac_core_attach(state, channels, &offset, &end, single, tables, (int)option, (int)unused, 0);
+            aac_core_attach(state, (unsigned)channels, &offset, &end, single, tables, (int)option, (int)unused, 0);
             state->core = core;
             state->decoders[i] = aac_core_start(state->decoder_memory, &((AacFrameState *)state->channel_memory)[i],
-                                                state->sampling_rate, (AacCore *)((char *)state->core + start), channels, 0);
+                                                state->sampling_rate, (AacCore *)((char *)state->core + start), (unsigned)channels, 0);
             if (!state->decoders[i]) {
                 result = -1;
             }
