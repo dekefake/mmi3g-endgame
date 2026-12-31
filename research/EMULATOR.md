@@ -1630,6 +1630,98 @@ Where host time goes: `perf` as root on devbox (`sudo perf record -g -p <qemu pi
 registers` pc is only as current as the last exception or helper, so PC sampling through it is misleading;
 `log exec,nochain` on the monitor for a fraction of a second lists the TBs actually run.
 
+## The DSP's processor
+
+`-global mmi3g-dm642.real=on` runs `NvDspCodecs.elf` itself: `emu/qemu/hw/sh4/c64x/` is a C64x interpreter
+(`c64x.c`, `c64x_decode.c`) and the DM642 around it (`dm642.c`), in plain C without QEMU headers, on a host thread
+of its own beside the SH4. Without the switch the DSP model (`mmi3g_dm642.c`, `mmi3g_dm642_media.c`) answers as
+before. `emu/c64x/` runs the same code alone: `c64x-run` calls a function of the image by name or address, and
+`make -C emu/c64x test` runs the tests (`. ~/.local/share/mmi3g-dsp/env.sh` for `$ELF`, python3 and the tic6x
+binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUAL`, default
+`~/.cache/c64x-manuals/spru732j.txt`).
+
+- With `real=on` the host loads the image through the PCI window as on the unit, the DSP boots to its ready answer
+  0xbab0 and io-media talks to the image's own monitor, codecs and mixer. DSP time follows the guest's clock at
+  500 MHz; the thread sleeps in the BIOS idle loop. With `-icount` (the default of `emu/run.sh`) a guest that is
+  more than a millisecond ahead of the DSP stops until the DSP is there, so a slow host slows the whole machine
+  and the image loses no time: this is the mode for testing a changed image. `-global mmi3g-dm642.wait=off`, or
+  no `-icount`, lets the guest run on instead: beyond 250 ms the DSP's lag is dropped and logged (`-d unimp`).
+- The DM642 has what the image uses: interrupt selector, timers, EDMA with QDMA, links and chaining, the PCI
+  master (ring data comes from the host's memory through `pci_dma_rw`, DSPINT and the host interrupt both ways),
+  McBSP 1 as the audio link and video port 2 as a display. The rest of the register space only holds what was
+  written. EDMA and peripheral transfers take no DSP time.
+- Sound: the image's mixer sends and takes 44.1 kHz frames on McBSP 1. The machine puts the external input and
+  the MOST channel on their input slots and takes the mixer's outputs to the amplifier, so routes, levels and the
+  codecs' sound are the firmware's. MP3 and AAC from a disc and the external input play without gaps.
+- Picture: the image's display driver runs video port 2 in BT.656 mode (858x525 or 864x625, two fields of 720x240
+  or 720x288) and feeds the Y, Cb and Cr FIFOs a line per event through EDMA channels 59-61. The port hands each
+  field to the machine, which weaves the frame the video capture reads at VCAP input 1; the id in the top line is
+  the driver's own.
+- EDMA as the image needs it: a QDMA request moves its whole frame or block whatever FS says (`DAT_copy` leaves
+  it 0); a 2D side adds its index to the line's start when array-synchronized and after the line's last element
+  when block-synchronized.
+- An interrupt is not taken in the delay slots of a branch, taken or not (SPRU732J): the runtime's `memcpy` tail
+  relies on it, and without it one interrupted copy in some thousand records stored its last 8 bytes three
+  times, which the ring's MD5 records reported as debug event 0x20010007.
+- The host side as io-media does it, which `emu/c64x/tests/test_play.py` mirrors: the codec's init answer gives
+  the ring size and span (audio 0x8000/0x10000, H.264 0x20000/0x100000); offsets are in bytes and the DSP reads
+  from the address rounded down; it frees ring space when its PCI read is done; the host rings DSPINT after each
+  write. The clock (0xb00) is the AV mixer: attach 0xcb18 takes the codec's stream and 0 for audio or 1 for
+  video. Debug events (0x17fe) leave through the heartbeat's channel, so a host that never starts the heartbeat
+  (0xd700) faults the image at the first event.
+- Tests on the whole DM642 (`test_boot`, `test_audio`, `test_play`, `test_video`): boot to the ready answer, the
+  peripherals one by one, routes and levels through the mixer, an MP3 track with ring, digests and end of stream
+  compared with ffmpeg's decoding, and H.264 at 352x288 and 720x480 where every field leaving the port must hold
+  the rows of ffmpeg's picture bit for bit.
+- A changed image needs nothing else: the machine loads whatever `etc/NvDspCodecs.elf` the firmware has, and the
+  tests take it as `$ELF` with its symbols as `$DSP_SYMBOLS` (the format of `layout/NvDspCodecs.symbols`). The
+  core runs any C64x code the same way and nothing is tied to the stock image's addresses: the BIOS idle loop is
+  found by its code, the queues and the mixer's route block by the messages that name them.
+- Stock io-media opens no video graph for a file, so in the machine H.264 on the real DSP needs changed firmware
+  (the card's `iomplay`, or an Android Auto session). With the card of `main` (`FW=<its out/build-hnav/fw/card>`)
+  `iomplay -o mixer:DSPOUT_PCI1_RIPPER file:/fs/cd0/small.mp4` plays a 352x288 clip to its end and the port sends
+  its pictures, 800 wide as that card's display driver sets the port up. Not seen on the guest's screen yet:
+  that needs the capture layer on VCAP input 1.
+- Too slow for video in real time: 720x480 at 30 pictures a second needs 140 million cycles a second and the
+  interpreter gives 65-105 million on a core of devbox, less beside the SH4's thread. The guest waits, and the
+  card's 720x480 clip plays to its end with no time lost, slower than real time; with `wait=off` the DSP lags
+  and its AV mixer drops pictures to keep the stream's time. `-O3` changes
+  nothing, and the load is spread over the whole decoder (CAVLC 15 %, deblocking 17 %, the picture copies through
+  QDMA 11 %, MD5 5 %), so only a translator would close the gap. AAC has 20 times the speed it needs, the SBC
+  encoder 10 times, the SBC decoder 1.3-2 times.
+
+The interpreter:
+
+- One loop turn runs one execute packet, decoded once and kept per code word; a store into a 64-byte block that
+  holds decoded code drops it. Results with delay slots and taken branches wait in rings of eight cycles, so
+  several branches in flight and a multicycle NOP cut short by a branch need no special cases. A register that a
+  later instruction of the packet still reads is written to a shadow first. A translator would start from the
+  packet list (`build()`), which already has the operands resolved and the reads-before-writes order.
+- The interface is `c64x.h`: RAM regions with a direct path, bus callbacks for the rest, `c64x_run(cycles)`,
+  `c64x_raise_irq()` from any thread, hooks on addresses, control registers in `cr[]`.
+- Implemented: every instruction the image has, 141 mnemonics in 307 forms, GMPY4 and IDLE included. The rest
+  stops with a message (C64x+ and C67x forms too: the 12 the image seems to have are data inside code sections).
+  The checking mode (`--check`) also stops on a unit or register used twice in a packet, two loads or stores on
+  one register file, two branches landing in one cycle and unaligned accesses.
+- Not modelled: cache and memory stalls (a cycle is a pipeline cycle), the cross path stall, the exact interrupt
+  latency beyond the documented 7 cycles after acceptance, EDMA and peripheral time.
+- Firmware facts the tests met: `_mpyf` rounds before it normalises and `_divf` multiplies by a reciprocal, so
+  both are up to one unit in the last place off IEEE 754; `strcmp` compares signed chars. The SBC decoder runs
+  its window 11 rows over tables of 10 (the last row multiplies the subband samples by the first words of
+  `sbc_level_recip`), reads `sbc_level_recip[-1]` for a subband without bits and gives samples at 1/subbands of
+  other decoders' level. The SBC encoder's joint stereo measures the joint scale factors on the wrong samples and
+  encodes near silence. The AAC decoder gives a mono stream on both channels. The H.264 decoders give 4:2:2
+  planes (every chroma row twice) at a stride of 720 and hold a picture back for 16 pictures.
+- H.264 moves pictures through `decoder_dma_start`, which calls CSL's `DAT_copy` and `DAT_copy2d` (QDMA); the
+  codec tests on the bare core (`test_h264`) stub those two as copies done at once.
+- `emu/c64x/tests/boot_survey.py` runs the image from `c_int00` with registers that only hold what was written:
+  it gets through BIOS and CSL start (cache control, EDMA PaRAM, interrupt selector, PERCFG, McASP, McBSP 1, PCI
+  interrupt registers, QDMA) to `main`'s poll of the ready word at 0x80000000 after 0.11 million cycles, and
+  with 0xc0c0 there on into the BIOS idle loop with timer 0 at a period of 62500 and IER 0x5133.
+- Speed on an idle core of devbox: 105-130 million cycles a second on codec code (2-3 instructions a cycle), 345 million
+  on unoptimised code that is mostly NOPs. H.264 at 720x480 and 30 pictures a second needs 140 million cycles a
+  second (0.8 times real time), AAC 4 million, the SBC encoder 19 million, the SBC decoder 153 million.
+
 ## Debugging
 
 `-s -S` and gdb with `set architecture sh4`. A breakpoint on startup's kprintf (0x88015740) shows its messages

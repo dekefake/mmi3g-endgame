@@ -4,11 +4,20 @@
 #include "qemu/log.h"
 #include "qemu/timer.h"
 #include "qemu/units.h"
+#include "qemu/cutils.h"
+#include "exec/icount.h"
 #include "hw/pci/pci_device.h"
 #include "hw/sh4/mmi3g.h"
 #include "hw/sh4/mmi3g_dm642.h"
+#include "hw/sh4/mmi3g_h264.h"
 #include "qemu/module.h"
+#include "qemu/error-report.h"
+#include "qemu/main-loop.h"
+#include "qemu/rcu.h"
+#include "qemu/thread.h"
+#include "hw/core/qdev-properties.h"
 #include "qom/object.h"
+#include "c64x/dm642.h"
 
 OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 
@@ -67,12 +76,36 @@ OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 
 #define DSP_LATENCY_NS (100 * SCALE_US)
 
+#define REAL_NS_PER_CYCLE (NANOSECONDS_PER_SECOND / DM642_HZ)
+#define REAL_SLICE (DM642_HZ / 1000)
+#define REAL_MAX_LAG (DM642_HZ / 4)
+#define REAL_POLL_US 200
+#define REAL_IDLE_MS 10
+#define REAL_WAIT_NS (NANOSECONDS_PER_SECOND / 1000)
+#define REAL_WAIT_MS 100
+
+#define AUDIO_RING 16384
+#define VIDEO_W 1024
+#define VIDEO_H 640
+#define AUDIO_CHUNK 441
+#define AUDIO_PREFILL (2 * AUDIO_CHUNK)
+#define AUDIO_TAIL_CHUNKS 50
+#define AUDIO_OUTPUTS 3
+#define AUDIO_FIRST_INPUT 2
+#define AUDIO_INPUTS 2
+
 static uint32_t routes[MIXER_ROUTES][3];
 
 typedef struct {
     uint8_t dir, prio;
     uint32_t msgs, wr, rd;
 } Queue;
+
+typedef struct {
+    int16_t frames[AUDIO_RING][2];
+    unsigned wr, rd;
+    bool flowing;
+} AudioIn;
 
 struct MMI3GDM642 {
     PCIDevice parent_obj;
@@ -85,6 +118,30 @@ struct MMI3GDM642 {
     QEMUTimer *timer, *alive;
     uint32_t alive_ns;
     DM642Media *media;
+
+    bool real;
+    Dm642 *soc;
+    QemuThread thread;
+    QemuMutex lock;
+    QemuCond cond;
+    QEMUBH *irq_bh;
+    bool pause, parked, failed;
+    bool wait, resting;
+    uint64_t reached;
+    QEMUTimer *wait_timer;
+    int soc_irq, kicked;
+    int64_t origin_ns;
+    uint64_t origin_cycle, lagged, lag_logged;
+    uint32_t traced[NR_QUEUES];
+    uint32_t mixer_block;
+    AudioIn in[AUDIO_INPUTS];
+    int16_t (*out)[2 * AUDIO_OUTPUTS];
+    unsigned out_wr, out_rd;
+    QEMUBH *audio_bh;
+    unsigned tail;
+    int sounding;
+    uint8_t *video[3];
+    MMI3GPicture picture;
 };
 
 static uint8_t *dsp_mem(MMI3GDM642 *s, uint32_t addr, unsigned size)
@@ -119,7 +176,378 @@ static void dsp_wr(MMI3GDM642 *s, uint32_t addr, uint32_t val)
 
 static void dm642_update_irq(MMI3GDM642 *s)
 {
-    pci_set_irq(PCI_DEVICE(s), (s->hsr & HSR_INTSRC) && !(s->hsr & HSR_INTAM));
+    bool pending = (s->hsr & HSR_INTSRC) || qatomic_read(&s->soc_irq);
+
+    pci_set_irq(PCI_DEVICE(s), pending && !(s->hsr & HSR_INTAM));
+}
+
+/*
+ * real=on: the DSP image itself runs, on the C64x core in a thread of its
+ * own. DSP time follows the guest's clock at 500 MHz; when the interpreter
+ * cannot keep up, the DSP's time falls behind instead of the guest waiting.
+ */
+static void log_msg(const char *what, unsigned prio, const uint8_t *m);
+static void dm642_routes(MMI3GDM642 *s, uint32_t block);
+
+/*
+ * The messages on the queues the image set up: logged with -d unimp, and
+ * the mixer's routes are passed on as the model passes them.
+ */
+static void real_scan(MMI3GDM642 *s)
+{
+    if (dsp_rd(s, BOOT_BLOCK + 4) >> 4 != BOOT_READY >> 4 ||
+        dsp_rd(s, BOOT_BLOCK + BOOT_NQUEUES) != NR_QUEUES) {
+        return;
+    }
+    for (unsigned i = 0; i < NR_QUEUES; i++) {
+        uint32_t e = BOOT_BLOCK + BOOT_QUEUES + i * 16;
+        uint32_t info = dsp_rd(s, e), len = info >> 16;
+        uint32_t wr = dsp_rd(s, dsp_rd(s, e + 8));
+        bool to_host = info & 0xff;
+
+        while (len && wr < len && s->traced[i] != wr) {
+            uint8_t *m = dsp_mem(s, dsp_rd(s, e + 4) + s->traced[i] * MSG_SIZE,
+                                 MSG_SIZE);
+            uint16_t id;
+
+            if (!m) {
+                break;
+            }
+            id = lduw_le_p(m) & MSG_ID;
+            log_msg(to_host ? "from dsp " : "to dsp ", info >> 8 & 0xff, m);
+            if (to_host && id == (CMD_MIXER_INFO | MSG_REPLY)) {
+                s->mixer_block = ldl_le_p(m + MSG_DATA);
+            } else if (!to_host && id == CMD_MIXER_ROUTE && s->mixer_block) {
+                dm642_routes(s, s->mixer_block);
+            }
+            s->traced[i] = (s->traced[i] + 1) % len;
+        }
+    }
+}
+
+/*
+ * The audio link, on the DSP's thread: a frame is 16 shorts, output 1 with
+ * left and right in 0 and 3, outputs 2 and 3 in 10/11 and 14/15; inputs 2
+ * and 3 arrive as right, left in 8/9 and 10/11.
+ */
+static void real_audio_frame(void *opaque, const uint32_t *tx, uint32_t *rx)
+{
+    MMI3GDM642 *s = opaque;
+
+    for (unsigned i = 0; i < AUDIO_INPUTS; i++) {
+        AudioIn *r = &s->in[i];
+        unsigned have = qatomic_read(&r->wr) - r->rd;
+        int16_t *f = r->frames[r->rd % AUDIO_RING];
+
+        if (!have || (!r->flowing && have < AUDIO_PREFILL)) {
+            r->flowing = false;
+            continue;
+        }
+        r->flowing = true;
+        rx[4 + i] = (uint16_t)f[1] | (uint32_t)(uint16_t)f[0] << 16;
+        qatomic_set(&r->rd, r->rd + 1);
+    }
+    if (tx && s->out_wr - qatomic_read(&s->out_rd) < AUDIO_RING) {
+        int16_t *f = s->out[s->out_wr % AUDIO_RING];
+
+        f[0] = tx[0];
+        f[1] = tx[1] >> 16;
+        f[2] = tx[5];
+        f[3] = tx[5] >> 16;
+        f[4] = tx[7];
+        f[5] = tx[7] >> 16;
+        qatomic_set(&s->out_wr, s->out_wr + 1);
+        if (s->out_wr % AUDIO_CHUNK == 0) {
+            qemu_bh_schedule(s->audio_bh);
+        }
+    }
+}
+
+/* What the mixer sends goes where the model's decoders send their PCM. */
+static void real_audio_bh(void *opaque)
+{
+    MMI3GDM642 *s = opaque;
+
+    while (qatomic_read(&s->out_wr) - s->out_rd >= AUDIO_CHUNK) {
+        int16_t pcm[AUDIO_CHUNK][2];
+        int sounding = -1;
+
+        for (unsigned o = 0; o < AUDIO_OUTPUTS && sounding < 0; o++) {
+            for (unsigned i = 0; i < AUDIO_CHUNK; i++) {
+                int16_t *f = s->out[(s->out_rd + i) % AUDIO_RING] + 2 * o;
+
+                if (f[0] || f[1]) {
+                    sounding = o;
+                    break;
+                }
+            }
+        }
+        if (sounding != s->sounding && (sounding >= 0 || !s->tail)) {
+            qemu_log_mask(LOG_UNIMP, "dm642: %" PRId64 " mixer output %d\n",
+                          qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL), sounding + 1);
+            s->sounding = sounding;
+        }
+        if (sounding >= 0) {
+            s->tail = AUDIO_TAIL_CHUNKS;
+        } else if (s->tail) {
+            s->tail--;
+        }
+        for (unsigned i = 0; i < AUDIO_CHUNK; i++) {
+            int16_t *f = s->out[(s->out_rd + i) % AUDIO_RING];
+
+            pcm[i][0] = sounding < 0 ? 0 : f[2 * sounding];
+            pcm[i][1] = sounding < 0 ? 0 : f[2 * sounding + 1];
+        }
+        qatomic_set(&s->out_rd, s->out_rd + AUDIO_CHUNK);
+        if (sounding >= 0 || s->tail) {
+            dm642_media_pcm(pcm[0], AUDIO_CHUNK, DM642_AUDIO_HZ);
+        }
+    }
+}
+
+static MMI3GDM642 *real_dsp;
+
+bool mmi3g_dm642_audio_in(unsigned input, const int16_t *frames,
+                          unsigned count, unsigned voices, unsigned rate)
+{
+    MMI3GDM642 *s = real_dsp;
+    AudioIn *r;
+
+    if (!s || rate != DM642_AUDIO_HZ || input < AUDIO_FIRST_INPUT ||
+        input >= AUDIO_FIRST_INPUT + AUDIO_INPUTS) {
+        return false;
+    }
+    r = &s->in[input - AUDIO_FIRST_INPUT];
+    for (unsigned i = 0; i < count; i++) {
+        int16_t *f = r->frames[r->wr % AUDIO_RING];
+
+        if (r->wr - qatomic_read(&r->rd) >= AUDIO_RING) {
+            break;
+        }
+        f[0] = frames[i * voices];
+        f[1] = frames[i * voices + (voices > 1)];
+        qatomic_set(&r->wr, r->wr + 1);
+    }
+    return true;
+}
+
+static void real_irq_bh(void *opaque)
+{
+    real_scan(opaque);
+    dm642_update_irq(opaque);
+}
+
+static void real_host_irq(void *opaque, bool level)
+{
+    MMI3GDM642 *s = opaque;
+
+    if (level) {
+        qatomic_set(&s->soc_irq, 1);
+        qemu_bh_schedule(s->irq_bh);
+    }
+}
+
+static bool real_pci_master(void *opaque, uint32_t addr, uint8_t *data,
+                            uint32_t size, bool to_pci)
+{
+    DMADirection dir = to_pci ? DMA_DIRECTION_FROM_DEVICE
+                              : DMA_DIRECTION_TO_DEVICE;
+
+    return pci_dma_rw(PCI_DEVICE(opaque), addr, data, size, dir,
+                      MEMTXATTRS_UNSPECIFIED) == MEMTX_OK;
+}
+
+/*
+ * The fields the image's display driver sends out of video port 2, woven
+ * into the frame the video capture shows. A field of zeros is the driver's
+ * empty buffer before the first picture.
+ */
+static void real_video_field(void *opaque, unsigned field, unsigned width,
+                             const uint8_t *y, uint32_t y_size,
+                             const uint8_t *cb, const uint8_t *cr,
+                             uint32_t c_size)
+{
+    MMI3GDM642 *s = opaque;
+    unsigned rows = width ? y_size / width : 0;
+
+    if (!rows || width > VIDEO_W || rows > VIDEO_H / 2 ||
+        c_size < rows * (width / 2)) {
+        return;
+    }
+    if (buffer_is_zero(y, y_size)) {
+        mmi3g_dm642_port_picture(NULL);
+        return;
+    }
+    for (unsigned r = 0; r < rows; r++) {
+        unsigned row = 2 * r + (field & 1);
+
+        memcpy(s->video[0] + row * VIDEO_W, y + r * width, width);
+        memcpy(s->video[1] + row * (VIDEO_W / 2), cb + r * (width / 2),
+               width / 2);
+        memcpy(s->video[2] + row * (VIDEO_W / 2), cr + r * (width / 2),
+               width / 2);
+    }
+    s->picture = (MMI3GPicture) {
+        .w = width, .h = 2 * rows, .stride = VIDEO_W, .cstride = VIDEO_W,
+        .serial = s->picture.serial + 1, .stamped = true,
+        .y = s->video[0], .cb = s->video[1], .cr = s->video[2],
+    };
+    mmi3g_dm642_port_picture(&s->picture);
+}
+
+static void real_log(void *opaque, const char *text)
+{
+    qemu_log_mask(LOG_UNIMP, "%s\n", text);
+}
+
+static void real_kick(MMI3GDM642 *s)
+{
+    qemu_mutex_lock(&s->lock);
+    s->kicked = 1;
+    qemu_cond_broadcast(&s->cond);
+    qemu_mutex_unlock(&s->lock);
+}
+
+static void real_pause(MMI3GDM642 *s, bool pause)
+{
+    qemu_mutex_lock(&s->lock);
+    s->pause = pause;
+    if (pause) {
+        dm642_kick(s->soc);
+        qemu_cond_broadcast(&s->cond);
+        while (!s->parked) {
+            qemu_cond_wait(&s->cond, &s->lock);
+        }
+    } else {
+        s->failed = false;
+        qemu_cond_broadcast(&s->cond);
+    }
+    qemu_mutex_unlock(&s->lock);
+}
+
+static void *real_thread(void *opaque)
+{
+    MMI3GDM642 *s = opaque;
+
+    rcu_register_thread();
+    for (;;) {
+        uint64_t cycle, target;
+        C64xStop stop;
+
+        qemu_mutex_lock(&s->lock);
+        while (s->pause || s->failed) {
+            s->parked = true;
+            qemu_cond_broadcast(&s->cond);
+            qemu_cond_wait(&s->cond, &s->lock);
+        }
+        s->parked = false;
+        qemu_mutex_unlock(&s->lock);
+
+        cycle = dm642_cycles(s->soc);
+        target = s->origin_cycle +
+                 (qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) - s->origin_ns) /
+                 REAL_NS_PER_CYCLE;
+        if (target <= cycle) {
+            g_usleep(REAL_POLL_US);
+            continue;
+        }
+        if (target - cycle > REAL_MAX_LAG) {
+            s->lagged += target - cycle - REAL_MAX_LAG;
+            s->origin_cycle -= target - cycle - REAL_MAX_LAG;
+            target = cycle + REAL_MAX_LAG;
+            if (s->lagged - s->lag_logged >= DM642_HZ / 10) {
+                qemu_log_mask(LOG_UNIMP, "dm642: %" PRId64 " the DSP is %"
+                              PRIu64 " ms behind the guest\n",
+                              qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL),
+                              s->lagged / (DM642_HZ / 1000));
+                s->lag_logged = s->lagged;
+            }
+        }
+        stop = dm642_run(s->soc, MIN(target - cycle, REAL_SLICE));
+        qemu_mutex_lock(&s->lock);
+        s->reached = dm642_cycles(s->soc);
+        s->resting = stop != C64X_STOP_CYCLES && stop != C64X_STOP_HOOK;
+        qemu_cond_broadcast(&s->cond);
+        qemu_mutex_unlock(&s->lock);
+        if (stop == C64X_STOP_ERROR) {
+            error_report("dm642: the DSP stopped: %s",
+                         dm642_error(s->soc));
+            s->failed = true;
+        } else if (stop == C64X_STOP_IDLE) {
+            qemu_mutex_lock(&s->lock);
+            s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+            s->origin_cycle = dm642_cycles(s->soc);
+            if (!s->kicked && !s->pause) {
+                qemu_cond_timedwait(&s->cond, &s->lock, REAL_IDLE_MS);
+            }
+            s->kicked = 0;
+            qemu_mutex_unlock(&s->lock);
+        }
+    }
+    return NULL;
+}
+
+/*
+ * wait=on (with -icount): a guest that is ahead of the DSP by more than a
+ * slice stops until the DSP is there, so a host too slow for the image
+ * slows the whole machine down instead of the DSP losing time.
+ */
+static void real_wait(void *opaque)
+{
+    MMI3GDM642 *s = opaque;
+    int64_t now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+
+    qemu_mutex_lock(&s->lock);
+    while (!s->pause && !s->failed && !s->resting &&
+           s->reached + REAL_SLICE < s->origin_cycle +
+           (now - s->origin_ns) / REAL_NS_PER_CYCLE) {
+        qemu_cond_timedwait(&s->cond, &s->lock, REAL_WAIT_MS);
+    }
+    qemu_mutex_unlock(&s->lock);
+    timer_mod(s->wait_timer, now + REAL_WAIT_NS);
+}
+
+static void real_reset(MMI3GDM642 *s)
+{
+    real_pause(s, true);
+    dm642_reset(s->soc);
+    memset(s->traced, 0, sizeof(s->traced));
+    memset(s->in, 0, sizeof(s->in));
+    s->out_wr = s->out_rd = 0;
+    s->mixer_block = 0;
+    mmi3g_dm642_port_picture(NULL);
+    qatomic_set(&s->soc_irq, 0);
+    s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+    s->origin_cycle = s->reached = dm642_cycles(s->soc);
+    real_pause(s, false);
+}
+
+static void real_init(MMI3GDM642 *s)
+{
+    s->soc = dm642_new(&(Dm642Board) {
+        .host_irq = real_host_irq, .pci_master = real_pci_master,
+        .audio_frame = real_audio_frame, .video_field = real_video_field,
+        .log = real_log, .opaque = s,
+    });
+    s->l2 = dm642_mem(s->soc, 0, L2_SIZE);
+    s->sdram = dm642_mem(s->soc, SDRAM_BASE, SDRAM_SIZE);
+    s->irq_bh = qemu_bh_new(real_irq_bh, s);
+    s->audio_bh = qemu_bh_new(real_audio_bh, s);
+    s->out = g_malloc0(AUDIO_RING * sizeof(*s->out));
+    s->video[0] = g_malloc0(VIDEO_W * VIDEO_H);
+    s->video[1] = g_malloc0(VIDEO_W / 2 * VIDEO_H);
+    s->video[2] = g_malloc0(VIDEO_W / 2 * VIDEO_H);
+    s->sounding = -1;
+    real_dsp = s;
+    qemu_mutex_init(&s->lock);
+    qemu_cond_init(&s->cond);
+    s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+    qemu_thread_create(&s->thread, "dm642", real_thread, s,
+                       QEMU_THREAD_DETACHED);
+    if (s->wait && icount_enabled()) {
+        s->wait_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, real_wait, s);
+        timer_mod(s->wait_timer, s->origin_ns + REAL_WAIT_NS);
+    }
 }
 
 static void dm642_boot(MMI3GDM642 *s)
@@ -251,13 +679,13 @@ void mmi3g_dm642_set_route_hook(DM642RouteHook hook, void *opaque)
     route_opaque = opaque;
 }
 
-static void dm642_routes(MMI3GDM642 *s)
+static void dm642_routes(MMI3GDM642 *s, uint32_t block)
 {
     uint32_t r[MIXER_ROUTES][3];
 
     for (unsigned i = 0; i < MIXER_ROUTES; i++) {
         for (unsigned k = 0; k < 3; k++) {
-            r[i][k] = dsp_rd(s, MIXER_BLOCK + (i * 3 + k) * 4);
+            r[i][k] = dsp_rd(s, block + (i * 3 + k) * 4);
         }
     }
     qemu_log_mask(LOG_UNIMP, "dm642: %" PRId64 " routes",
@@ -306,13 +734,13 @@ static bool dm642_command(MMI3GDM642 *s, unsigned prio, uint8_t *m)
         stw_le_p(m + MSG_DATA + 4, MIXER_SIZE);
         break;
     case CMD_MIXER_ROUTE:
-        dm642_routes(s);
+        dm642_routes(s, MIXER_BLOCK);
         break;
     }
     return dm642_reply(s, m);
 }
 
-static void dm642_run(void *opaque)
+static void model_run(void *opaque)
 {
     MMI3GDM642 *s = opaque;
     bool sent = false;
@@ -348,7 +776,7 @@ static uint64_t host_reg_read(MMI3GDM642 *s, hwaddr reg)
 {
     switch (reg) {
     case HSR:
-        return s->hsr;
+        return s->hsr | (qatomic_read(&s->soc_irq) ? HSR_INTSRC : 0);
     case HDCR:
         return s->hdcr;
     case DSPP:
@@ -363,10 +791,25 @@ static void host_reg_write(MMI3GDM642 *s, hwaddr reg, uint32_t val)
     case HSR:
         s->hsr = (s->hsr & ~(HSR_INTAM | (val & HSR_INTSRC))) |
                  (val & HSR_INTAM);
+        if (val & HSR_INTSRC) {
+            qatomic_set(&s->soc_irq, 0);
+        }
         dm642_update_irq(s);
         return;
     case HDCR:
         s->hdcr = val & HDCR_WARMRESET;
+        if (s->real) {
+            if (val & HDCR_WARMRESET) {
+                real_reset(s);
+                dm642_update_irq(s);
+                qemu_log_mask(LOG_UNIMP, "dm642: warm reset\n");
+            } else if (val & HDCR_DSPINT) {
+                real_scan(s);
+                dm642_dspint(s->soc);
+                real_kick(s);
+            }
+            return;
+        }
         if (val & HDCR_WARMRESET) {
             timer_del(s->timer);
             timer_del(s->alive);
@@ -476,10 +919,14 @@ static void dm642_realize(PCIDevice *d, Error **errp)
     MMI3GDM642 *s = MMI3G_DM642(d);
 
     pci_set_byte(d->config + PCI_INTERRUPT_PIN, 1);
-    s->l2 = g_malloc0(L2_SIZE);
-    s->sdram = g_malloc0(SDRAM_SIZE);
+    if (s->real) {
+        real_init(s);
+    } else {
+        s->l2 = g_malloc0(L2_SIZE);
+        s->sdram = g_malloc0(SDRAM_SIZE);
+    }
     s->regstore = g_malloc0(REGS_SIZE);
-    s->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, dm642_run, s);
+    s->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, model_run, s);
     s->alive = timer_new_ns(QEMU_CLOCK_VIRTUAL, dm642_alive, s);
     s->media = dm642_media_new(&(DM642MediaOps) {
         .mem = media_mem, .reply = media_reply, .post = media_post,
@@ -496,10 +943,16 @@ static void dm642_realize(PCIDevice *d, Error **errp)
     pci_register_bar(d, 2, PCI_BASE_ADDRESS_SPACE_IO, &s->io);
 }
 
+static const Property dm642_properties[] = {
+    DEFINE_PROP_BOOL("real", MMI3GDM642, real, false),
+    DEFINE_PROP_BOOL("wait", MMI3GDM642, wait, true),
+};
+
 static void dm642_class_init(ObjectClass *klass, const void *data)
 {
     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 
+    device_class_set_props(DEVICE_CLASS(klass), dm642_properties);
     k->realize = dm642_realize;
     k->vendor_id = 0x104c;
     k->device_id = 0x9065;
