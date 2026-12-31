@@ -68,7 +68,9 @@ Keep the ignition on for the whole update, with a battery charger connected if y
 ## 3. CarPlay identity (optional)
 
 3G High only, and unfinished: there is no picture yet. CarPlay and this card have only run in the emulator, never in a
-car or with a real iPhone. You need your own `certificate.p7b` and `identity.pk8`; none are included.
+car or with a real iPhone.
+
+**Required:** your own `certificate.p7b` and `identity.pk8` files. They are not included.
 
 1. Extract `CarPlay_identity_card.zip` from the release to the root of an empty FAT32 SD card.
 2. Copy `certificate.p7b` and `identity.pk8` next to `copie_scr.sh`.
