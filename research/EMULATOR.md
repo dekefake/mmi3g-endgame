@@ -1632,12 +1632,49 @@ registers` pc is only as current as the last exception or helper, so PC sampling
 
 ## The DSP's processor
 
-`emu/qemu/hw/sh4/c64x/` is a C64x interpreter for the DM642 in plain C without QEMU headers: step 1 of running
-`NvDspCodecs.elf` itself beside the SH4. It is not built into QEMU yet (`emu/qemu.nix` copies only `hw/sh4/*.[ch]`)
-and the DSP model (`mmi3g_dm642.c`, `mmi3g_dm642_media.c`) stays in use. `emu/c64x/` holds what runs it alone:
-`c64x-run` calls a function of the image by name or address, and `make -C emu/c64x test` runs the tests
-(`. ~/.local/share/mmi3g-dsp/env.sh` for `$ELF`, python3 and the tic6x binutils; gcc, gnumake and ffmpeg from
-nixpkgs; SPRU732J as text in `$C64X_MANUAL`, default `~/.cache/c64x-manuals/spru732j.txt`).
+`-global mmi3g-dm642.real=on` runs `NvDspCodecs.elf` itself: `emu/qemu/hw/sh4/c64x/` is a C64x interpreter
+(`c64x.c`, `c64x_decode.c`) and the DM642 around it (`dm642.c`), in plain C without QEMU headers, on a host thread
+of its own beside the SH4. Without the switch the DSP model (`mmi3g_dm642.c`, `mmi3g_dm642_media.c`) answers as
+before. `emu/c64x/` runs the same code alone: `c64x-run` calls a function of the image by name or address, and
+`make -C emu/c64x test` runs the tests (`. ~/.local/share/mmi3g-dsp/env.sh` for `$ELF`, python3 and the tic6x
+binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUAL`, default
+`~/.cache/c64x-manuals/spru732j.txt`).
+
+- With `real=on` the host loads the image through the PCI window as on the unit, the DSP boots to its ready answer
+  0xbab0 and io-media talks to the image's own monitor, codecs and mixer. DSP time follows the guest's clock at
+  500 MHz; the thread sleeps in the BIOS idle loop. When the interpreter cannot keep up the DSP falls behind, and
+  beyond 250 ms the lag is dropped and logged (`-d unimp`) instead of the guest waiting.
+- The DM642 has what the image uses: interrupt selector, timers, EDMA with QDMA, links and chaining, the PCI
+  master (ring data comes from the host's memory through `pci_dma_rw`, DSPINT and the host interrupt both ways),
+  McBSP 1 as the audio link and video port 2 as a display. The rest of the register space only holds what was
+  written. EDMA and peripheral transfers take no DSP time.
+- Sound: the image's mixer sends and takes 44.1 kHz frames on McBSP 1. The machine puts the external input and
+  the MOST channel on their input slots and takes the mixer's outputs to the amplifier, so routes, levels and the
+  codecs' sound are the firmware's. MP3 and AAC from a disc and the external input play without gaps.
+- Picture: the image's display driver runs video port 2 in BT.656 mode (858x525 or 864x625, two fields of 720x240
+  or 720x288) and feeds the Y, Cb and Cr FIFOs a line per event through EDMA channels 59-61. The port hands each
+  field to the machine, which weaves the frame the video capture reads at VCAP input 1; the id in the top line is
+  the driver's own.
+- EDMA as the image needs it: a QDMA request moves its whole frame or block whatever FS says (`DAT_copy` leaves
+  it 0); a 2D side adds its index to the line's start when array-synchronized and after the line's last element
+  when block-synchronized.
+- An interrupt is not taken in the delay slots of a branch, taken or not (SPRU732J): the runtime's `memcpy` tail
+  relies on it, and without it one interrupted copy in some thousand records stored its last 8 bytes three
+  times, which the ring's MD5 records reported as debug event 0x20010007.
+- The host side as io-media does it, which `emu/c64x/tests/test_play.py` mirrors: the codec's init answer gives
+  the ring size and span (audio 0x8000/0x10000, H.264 0x20000/0x100000); offsets are in bytes and the DSP reads
+  from the address rounded down; it frees ring space when its PCI read is done; the host rings DSPINT after each
+  write. The clock (0xb00) is the AV mixer: attach 0xcb18 takes the codec's stream and 0 for audio or 1 for
+  video. Debug events (0x17fe) leave through the heartbeat's channel, so a host that never starts the heartbeat
+  (0xd700) faults the image at the first event.
+- Tests on the whole DM642 (`test_boot`, `test_audio`, `test_play`, `test_video`): boot to the ready answer, the
+  peripherals one by one, routes and levels through the mixer, an MP3 track with ring, digests and end of stream
+  compared with ffmpeg's decoding, and H.264 at 352x288 and 720x480 where every field leaving the port must hold
+  the rows of ffmpeg's picture bit for bit.
+- Stock io-media opens no video graph for a file, so in the machine H.264 on the real DSP needs changed firmware
+  (the card's `iomplay` with `vcapctl`, or an Android Auto session).
+
+The interpreter:
 
 - One loop turn runs one execute packet, decoded once and kept per code word; a store into a 64-byte block that
   holds decoded code drops it. Results with delay slots and taken branches wait in rings of eight cycles, so
@@ -1660,7 +1697,7 @@ nixpkgs; SPRU732J as text in `$C64X_MANUAL`, default `~/.cache/c64x-manuals/spru
   encodes near silence. The AAC decoder gives a mono stream on both channels. The H.264 decoders give 4:2:2
   planes (every chroma row twice) at a stride of 720 and hold a picture back for 16 pictures.
 - H.264 moves pictures through `decoder_dma_start`, which calls CSL's `DAT_copy` and `DAT_copy2d` (QDMA); the
-  codec tests stub those two as copies done at once.
+  codec tests on the bare core (`test_h264`) stub those two as copies done at once.
 - `emu/c64x/tests/boot_survey.py` runs the image from `c_int00` with registers that only hold what was written:
   it gets through BIOS and CSL start (cache control, EDMA PaRAM, interrupt selector, PERCFG, McASP, McBSP 1, PCI
   interrupt registers, QDMA) to `main`'s poll of the ready word at 0x80000000 after 0.11 million cycles, and

@@ -4,9 +4,11 @@
 #include "qemu/log.h"
 #include "qemu/timer.h"
 #include "qemu/units.h"
+#include "qemu/cutils.h"
 #include "hw/pci/pci_device.h"
 #include "hw/sh4/mmi3g.h"
 #include "hw/sh4/mmi3g_dm642.h"
+#include "hw/sh4/mmi3g_h264.h"
 #include "qemu/module.h"
 #include "qemu/error-report.h"
 #include "qemu/main-loop.h"
@@ -80,6 +82,8 @@ OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 #define REAL_IDLE_MS 10
 
 #define AUDIO_RING 16384
+#define VIDEO_W 1024
+#define VIDEO_H 640
 #define AUDIO_CHUNK 441
 #define AUDIO_PREFILL (2 * AUDIO_CHUNK)
 #define AUDIO_TAIL_CHUNKS 50
@@ -130,6 +134,8 @@ struct MMI3GDM642 {
     QEMUBH *audio_bh;
     unsigned tail;
     int sounding;
+    uint8_t *video[3];
+    MMI3GPicture picture;
 };
 
 static uint8_t *dsp_mem(MMI3GDM642 *s, uint32_t addr, unsigned size)
@@ -345,6 +351,44 @@ static bool real_pci_master(void *opaque, uint32_t addr, uint8_t *data,
                       MEMTXATTRS_UNSPECIFIED) == MEMTX_OK;
 }
 
+/*
+ * The fields the image's display driver sends out of video port 2, woven
+ * into the frame the video capture shows. A field of zeros is the driver's
+ * empty buffer before the first picture.
+ */
+static void real_video_field(void *opaque, unsigned field, unsigned width,
+                             const uint8_t *y, uint32_t y_size,
+                             const uint8_t *cb, const uint8_t *cr,
+                             uint32_t c_size)
+{
+    MMI3GDM642 *s = opaque;
+    unsigned rows = width ? y_size / width : 0;
+
+    if (!rows || width > VIDEO_W || rows > VIDEO_H / 2 ||
+        c_size < rows * (width / 2)) {
+        return;
+    }
+    if (buffer_is_zero(y, y_size)) {
+        mmi3g_dm642_port_picture(NULL);
+        return;
+    }
+    for (unsigned r = 0; r < rows; r++) {
+        unsigned row = 2 * r + (field & 1);
+
+        memcpy(s->video[0] + row * VIDEO_W, y + r * width, width);
+        memcpy(s->video[1] + row * (VIDEO_W / 2), cb + r * (width / 2),
+               width / 2);
+        memcpy(s->video[2] + row * (VIDEO_W / 2), cr + r * (width / 2),
+               width / 2);
+    }
+    s->picture = (MMI3GPicture) {
+        .w = width, .h = 2 * rows, .stride = VIDEO_W, .cstride = VIDEO_W,
+        .serial = s->picture.serial + 1, .stamped = true,
+        .y = s->video[0], .cb = s->video[1], .cr = s->video[2],
+    };
+    mmi3g_dm642_port_picture(&s->picture);
+}
+
 static void real_log(void *opaque, const char *text)
 {
     qemu_log_mask(LOG_UNIMP, "%s\n", text);
@@ -440,6 +484,7 @@ static void real_reset(MMI3GDM642 *s)
     memset(s->in, 0, sizeof(s->in));
     s->out_wr = s->out_rd = 0;
     s->mixer_block = 0;
+    mmi3g_dm642_port_picture(NULL);
     qatomic_set(&s->soc_irq, 0);
     s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
     s->origin_cycle = dm642_cycles(s->soc);
@@ -450,13 +495,17 @@ static void real_init(MMI3GDM642 *s)
 {
     s->soc = dm642_new(&(Dm642Board) {
         .host_irq = real_host_irq, .pci_master = real_pci_master,
-        .audio_frame = real_audio_frame, .log = real_log, .opaque = s,
+        .audio_frame = real_audio_frame, .video_field = real_video_field,
+        .log = real_log, .opaque = s,
     });
     s->l2 = dm642_mem(s->soc, 0, L2_SIZE);
     s->sdram = dm642_mem(s->soc, SDRAM_BASE, SDRAM_SIZE);
     s->irq_bh = qemu_bh_new(real_irq_bh, s);
     s->audio_bh = qemu_bh_new(real_audio_bh, s);
     s->out = g_malloc0(AUDIO_RING * sizeof(*s->out));
+    s->video[0] = g_malloc0(VIDEO_W * VIDEO_H);
+    s->video[1] = g_malloc0(VIDEO_W / 2 * VIDEO_H);
+    s->video[2] = g_malloc0(VIDEO_W / 2 * VIDEO_H);
     s->sounding = -1;
     real_dsp = s;
     qemu_mutex_init(&s->lock);

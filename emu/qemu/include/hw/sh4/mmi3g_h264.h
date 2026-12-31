@@ -6,6 +6,7 @@ typedef struct MMI3GH264 MMI3GH264;
 typedef struct {
     unsigned w, h, stride, cstride;
     uint32_t serial;
+    bool stamped;
     const uint8_t *y, *cb, *cr;
 } MMI3GPicture;
 
@@ -18,5 +19,6 @@ void mmi3g_h264_flush(MMI3GH264 *d, uint64_t *decoded_ns);
 void mmi3g_h264_show(MMI3GH264 *d, uint64_t played_ns);
 
 const MMI3GPicture *mmi3g_dm642_picture(void);
+void mmi3g_dm642_port_picture(const MMI3GPicture *pic);
 
 #endif

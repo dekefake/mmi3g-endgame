@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 
 #include "qemu/osdep.h"
+#include "qemu/atomic.h"
 #include "qemu/log.h"
 #include "qemu/timer.h"
 #include "hw/sh4/mmi3g_h264.h"
@@ -27,9 +28,18 @@ static MMI3GH264 *showing;
 static MMI3GPicture picture;
 static uint32_t serial;
 
+static const MMI3GPicture *port;
+
 const MMI3GPicture *mmi3g_dm642_picture(void)
 {
-    return showing && showing->shown ? &picture : NULL;
+    const MMI3GPicture *pic = qatomic_read(&port);
+
+    return pic ? pic : showing && showing->shown ? &picture : NULL;
+}
+
+void mmi3g_dm642_port_picture(const MMI3GPicture *pic)
+{
+    qatomic_set(&port, pic);
 }
 
 static uint64_t frame_ns(MMI3GH264 *d)
