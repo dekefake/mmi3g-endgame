@@ -1673,6 +1673,9 @@ binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUA
   peripherals one by one, routes and levels through the mixer, an MP3 track with ring, digests and end of stream
   compared with ffmpeg's decoding, and H.264 at 352x288 and 720x480 where every field leaving the port must hold
   the rows of ffmpeg's picture bit for bit.
+- `run.py BUILD paced` (`test_paced`) is for the improved image and not in the list of all tests: H.264 Baseline
+  and High up to 800x480, one access unit every 30th of a second without times, fields compared at the width the
+  port is set to, at most one picture left out and each on the port within 130 ms of its send.
 - A changed image needs nothing else: the machine loads whatever `etc/NvDspCodecs.elf` the firmware has, and the
   tests take it as `$ELF` with its symbols as `$DSP_SYMBOLS` (the format of `layout/NvDspCodecs.symbols`). The
   core runs any C64x code the same way and nothing is tied to the stock image's addresses: the BIOS idle loop is
