@@ -25,28 +25,29 @@ void fn_808fe900(int index, unsigned short column, unsigned short row, unsigned 
                  void *unused1, FrameState *frame, int unused2, ConcealBuffers *area, unsigned char field_pic_flag,
                  void *dma)
 {
-    unsigned short x = column * 2;
-    unsigned short y = row * 4;
-    unsigned luma_stride;
-    unsigned chroma_stride;
+    unsigned short x;
+    unsigned short y;
     unsigned char *target;
     unsigned char *source;
-    int offset;
+    unsigned stride;
 
-    luma_stride = frame->luma_stride << field_pic_flag;
+    x = column * 2;
+    y = row * 4;
     target = frame->luma;
     source = area->luma[index];
+    stride = frame->luma_stride << field_pic_flag;
+    target += x * 16 + y * 16 * stride;
     fn_807d9a00(dma, rows * 16);
-    fn_807d9a20(dma, luma_stride - columns * 16);
-    decoder_dma_start(dma, source, target + (x * 16 + y * 16 * luma_stride), columns * 16u >> 2);
-    chroma_stride = frame->chroma_stride << field_pic_flag;
-    target = frame->cb;
+    fn_807d9a20(dma, stride - columns * 16);
+    decoder_dma_start(dma, source, target, columns * 16u >> 2);
+    stride = frame->chroma_stride << field_pic_flag;
     source = area->work.cb[index];
+    target = frame->cb;
     fn_807d9a00(dma, rows * 8);
-    fn_807d9a20(dma, chroma_stride - columns * 8);
-    offset = x * 8 + y * 8 * chroma_stride;
-    decoder_dma_start(dma, source, target + offset, columns * 8u >> 2);
-    decoder_dma_start(dma, area->work.cr[index], frame->cr + offset, columns * 8u >> 2);
+    target += x * 8 + y * 8 * stride;
+    fn_807d9a20(dma, stride - columns * 8);
+    decoder_dma_start(dma, source, target, columns * 8u >> 2);
+    decoder_dma_start(dma, area->work.cr[index], frame->cr + (x * 8 + y * 8 * stride), columns * 8u >> 2);
 }
 
 void fn_808feacc(int index, unsigned short column, unsigned short row, unsigned columns, unsigned short rows,
@@ -66,9 +67,9 @@ void fn_808feacc(int index, unsigned short column, unsigned short row, unsigned 
     decoder_dma_start(dma, source + (x * 16 + y * 16 * luma_stride), area->luma[index], columns * 16u >> 2);
     chroma_stride = frame->chroma_stride << field_pic_flag;
     source = frame->cb;
+    offset = x * 8 + y * 8 * chroma_stride;
     fn_807d9a00(dma, rows * 8);
     fn_807d9a60(dma, chroma_stride - columns * 8);
-    offset = x * 8 + y * 8 * chroma_stride;
     decoder_dma_start(dma, source + offset, area->work.cb[index], columns * 8u >> 2);
     decoder_dma_start(dma, frame->cr + offset, area->work.cr[index], columns * 8u >> 2);
     area->work.start_dma(dma);
@@ -224,6 +225,9 @@ void h264mp_copy_rows_strides(const unsigned char *source, unsigned char *target
 void fn_808ff56c(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows,
                  unsigned width, unsigned height, const unsigned char *slice_map, ConcealBuffers *area, void **dma)
 {
+    unsigned char i;
+    unsigned char j;
+    unsigned char k;
     unsigned short block = 0;
     unsigned short map_stride = (width >> 4) + 2;
     unsigned short mb_x = column * 2;
@@ -234,20 +238,17 @@ void fn_808ff56c(int index, unsigned short column, unsigned short row, unsigned 
     unsigned char *luma = area->luma[index];
     unsigned char *cb = area->work.cb[index];
     unsigned char *cr = area->work.cr[index];
-    unsigned char i;
-    unsigned char j;
-    unsigned char k;
 
     for (i = 0; i < rows; i++) {
         for (j = 0; j < columns; j++) {
             if (*map == NOT_DECODED) {
-                ConcealBlock *source = (ConcealBlock *)area->work.unknown_28[index];
+                ConcealBlock *source = &((ConcealBlock *)area->work.unknown_28[index])[block];
+
                 decoder_dma_wait(dma[columns * i + j]);
-                source += block;
                 for (k = 0; k < 4; k++) {
                     h264mp_copy_rows_strides(source->luma, luma + luma_stride * (k >> 1) * 8 + (k & 1) * 8, 8, 8, source->luma_stride, luma_stride);
-                    h264mp_copy_rows_strides(source->chroma, cb + chroma_stride * (k >> 1) * 4 + (!(k & 1) ? 0 : 4), 4, 4, source->chroma_stride, chroma_stride);
-                    h264mp_copy_rows_strides(source->chroma + source->chroma_stride * source->chroma_rows, cr + chroma_stride * (k >> 1) * 4 + (!(k & 1) ? 0 : 4), 4, 4, source->chroma_stride, chroma_stride);
+                    h264mp_copy_rows_strides(source->chroma, cb + chroma_stride * (k >> 1) * 4 + ((k & 1) ? 4 : 0), 4, 4, source->chroma_stride, chroma_stride);
+                    h264mp_copy_rows_strides(source->chroma + source->chroma_stride * source->chroma_rows, cr + chroma_stride * (k >> 1) * 4 + ((k & 1) ? 4 : 0), 4, 4, source->chroma_stride, chroma_stride);
                     block++;
                     source = &((ConcealBlock *)area->work.unknown_28[index])[block];
                 }

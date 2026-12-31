@@ -2,20 +2,30 @@
 
 void fn_8092b040(const BatchWindow *window, const H264Decoder *decoder, int full, int list)
 {
-    unsigned short chroma_stride = window->step[3] >> 2;
-    unsigned short luma_stride = window->step[1] >> 2;
-    unsigned *source = decoder->top_y[list] + 16 * luma_stride;
-    unsigned *source_cb = decoder->top_cb[list] + 8 * chroma_stride;
-    unsigned char columns = 1;
+    unsigned *source_cb;
+    unsigned *source;
     unsigned char j;
+    unsigned char columns;
     unsigned *target_cb;
+    unsigned short luma_width;
     unsigned *target;
-    unsigned char chroma_columns = 1;
-    unsigned short luma_width = window->step[0] >> 2;
-    unsigned short chroma_width = window->step[2] >> 2;
-    unsigned *source_cr = decoder->top_cr[list] + 8 * chroma_stride;
+    unsigned *source_cr;
     unsigned *target_cr;
+    unsigned char chroma_columns;
     int i;
+    unsigned short chroma_width;
+    unsigned short luma_stride;
+    unsigned short chroma_stride;
+
+    chroma_stride = window->step[3] >> 2;
+    luma_stride = window->step[1] >> 2;
+    source = decoder->top_y[list] + 16 * luma_stride;
+    source_cb = decoder->top_cb[list] + 8 * chroma_stride;
+    luma_width = window->step[0] >> 2;
+    chroma_width = window->step[2] >> 2;
+    source_cr = decoder->top_cr[list] + 8 * chroma_stride;
+    columns = 1;
+    chroma_columns = 1;
 
     if (window->mode) {
         columns = window->step[0] >> 2;

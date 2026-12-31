@@ -30,7 +30,11 @@ void H264(strip_trailing_bits)(Bitstream *bits)
 {
     unsigned last_word;
     unsigned word;
+#ifdef H264_MAIN
     unsigned char last_byte;
+#else
+    unsigned last_byte;
+#endif
     signed char i;
 
     last_word = bits->size >> 5;
@@ -40,11 +44,7 @@ void H264(strip_trailing_bits)(Bitstream *bits)
         last_byte = (word << ((i - 1) << 3)) >> 24;
     } else {
         word = bits->data[last_word - 1];
-#ifdef H264_MAIN
         last_byte = (word << 24) >> 24;
-#else
-        last_byte = _extu(word, 24, 24);
-#endif
     }
     for (i = 0; (i < 8) && !CHECKBIT(last_byte, i); ++i)
         ;
