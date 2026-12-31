@@ -1125,8 +1125,7 @@
 809724ac 18 src/NvDspCodecs/mp3dec/mp3dec_put_sample24.c .text:_mp3dec_put_sample24 4.32 -o2 -ml3
 80972dc0 8 src/NvDspCodecs/mp3dec/mp3dec_state_size.c .text:_mp3dec_state_size 4.32 -o2 -ml3
 80972f80 9c src/NvDspCodecs/mp3dec/mp3dec_header.c .text:_mp3dec_copy_header 4.32 -o2 -ml3
-8097b620 5e4 src/NvDspCodecs/h264mp/b_mb_cabac_mp.c .gap=_h264mp_parse_bmb_non_direct_cabac 4.32 -o2 -ml3 -mt
-8097bc04 2dc src/NvDspCodecs/h264mp/b_mb_cabac_mp.c .text=_h264mp_parse_bmb_cabac 4.32 -o2 -ml3 -mt
+8097b620 8c0 src/NvDspCodecs/h264mp/b_mb_cabac_mp.c .text 4.32 -o2 -ml3 -mt
 8097d4e0 144 src/NvDspCodecs/h264mp/cabac_terminate_mp.c .text 4.32 -o2 -ml3 -mt
 8097d640 ff8 src/NvDspCodecs/h264mp/cabac_header_mp.c .text 4.32 -o2 -ml3 -mt
 8097f900 904 src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .text 4.32 -o2 -ml3 -mt
@@ -1169,8 +1168,7 @@
 80990ea0 4dc src/NvDspCodecs/h264/intra_mb.c .gap=_h264bp_decode_intra_mb 4.32 -o2 -ml3 -mt -mi10
 80991380 a0 src/NvDspCodecs/h264/intra_4x4_modes.c .text 4.32 -o2 -ml3 -mt -mi10
 80998900 620 src/NvDspCodecs/h264mp/p_slice_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
-80998f20 6d0 src/NvDspCodecs/h264mp/b_mb_cavlc_mp.c .gap=_h264mp_parse_bmb_non_direct_cavlc 4.32 -o2 -ml3 -mt
-809995f0 2d0 src/NvDspCodecs/h264mp/b_mb_cavlc_mp.c .text=_h264mp_parse_bmb_cavlc 4.32 -o2 -ml3 -mt
+80998f20 9a0 src/NvDspCodecs/h264mp/b_mb_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
 8099b1a0 1c8 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .text=_h264mp_get_mb_info_cavlc_nonmbaff 4.32 -o2 -ml3 -mt
 8099b368 338 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .gap=_h264mp_get_mb_info_cavlc_mbaff 4.32 -o2 -ml3 -mt
 8099b6a0 9e0 src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
