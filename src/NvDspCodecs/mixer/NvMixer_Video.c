@@ -5,7 +5,11 @@
 #define DISPLAY_PORT 2
 #define DISPLAY_525_60 0
 #define DISPLAY_625_50 2
+#ifdef IMPROVED
+#define DISPLAY_WIDTH 800
+#else
 #define DISPLAY_WIDTH 720
+#endif
 #define DISPLAY_BUFFERS 6
 #define TICKS_PER_SECOND 90000.0f
 
@@ -33,18 +37,18 @@ VideoPortParams port_params = { 0, 0, 0, 0, -1, -1 };
 VideoDisplayParams params_525 = {
     0, 4, 0, 0, 1, 0, 0, 0, 1, 0,
     858, 525,
-    0, 0, 720, 240,
-    0, 0, 720, 240,
-    720, 856,
-    720, 1, 720, 21,
+    0, 0, DISPLAY_WIDTH, 240,
+    0, 0, DISPLAY_WIDTH, 240,
+    DISPLAY_WIDTH, 856,
+    DISPLAY_WIDTH, 1, DISPLAY_WIDTH, 21,
     360, 263, 360, 284,
-    720, 1, 360, 263,
+    DISPLAY_WIDTH, 1, 360, 263,
     736, 800,
     736, 4, 736, 7,
     307, 266, 307, 269,
     16, 235, 16, 240,
     16, 128, 128,
-    0, 0, 90, 6, 128, 1, 0, 1, 8
+    0, 0, DISPLAY_WIDTH / 8, 6, 128, 1, 0, 1, 8
 };
 VideoDisplayParams params_625 = {
     0, 4, 0, 0, 1, 0, 0, 0, 1, 0,
@@ -222,6 +226,7 @@ int video_display_flush(void)
     return 0;
 }
 
+#ifndef IMPROVED
 #line 366
 void video_display_expand_pitch(VideoFrame *frame, unsigned short width, unsigned short height)
 {
@@ -252,6 +257,7 @@ void video_display_expand_pitch(VideoFrame *frame, unsigned short width, unsigne
     }
     DAT_wait(-1);
 }
+#endif
 
 int video_display_queue_field(VideoDisplay *display, VideoFrame *frame, unsigned short scan, int first, int last)
 {
