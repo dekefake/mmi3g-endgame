@@ -18,7 +18,7 @@ class DspError(Exception):
     pass
 
 
-def symbols(path=os.path.join(ROOT, "layout/NvDspCodecs.symbols")):
+def symbols(path=os.environ.get("DSP_SYMBOLS", os.path.join(ROOT, "layout/NvDspCodecs.symbols"))):
     names = {}
     for line in open(path):
         if line.strip() and not line.startswith("#"):

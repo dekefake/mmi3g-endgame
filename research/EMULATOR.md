@@ -1642,8 +1642,10 @@ binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUA
 
 - With `real=on` the host loads the image through the PCI window as on the unit, the DSP boots to its ready answer
   0xbab0 and io-media talks to the image's own monitor, codecs and mixer. DSP time follows the guest's clock at
-  500 MHz; the thread sleeps in the BIOS idle loop. When the interpreter cannot keep up the DSP falls behind, and
-  beyond 250 ms the lag is dropped and logged (`-d unimp`) instead of the guest waiting.
+  500 MHz; the thread sleeps in the BIOS idle loop. With `-icount` (the default of `emu/run.sh`) a guest that is
+  more than a millisecond ahead of the DSP stops until the DSP is there, so a slow host slows the whole machine
+  and the image loses no time: this is the mode for testing a changed image. `-global mmi3g-dm642.wait=off`, or
+  no `-icount`, lets the guest run on instead: beyond 250 ms the DSP's lag is dropped and logged (`-d unimp`).
 - The DM642 has what the image uses: interrupt selector, timers, EDMA with QDMA, links and chaining, the PCI
   master (ring data comes from the host's memory through `pci_dma_rw`, DSPINT and the host interrupt both ways),
   McBSP 1 as the audio link and video port 2 as a display. The rest of the register space only holds what was
@@ -1671,14 +1673,19 @@ binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUA
   peripherals one by one, routes and levels through the mixer, an MP3 track with ring, digests and end of stream
   compared with ffmpeg's decoding, and H.264 at 352x288 and 720x480 where every field leaving the port must hold
   the rows of ffmpeg's picture bit for bit.
+- A changed image needs nothing else: the machine loads whatever `etc/NvDspCodecs.elf` the firmware has, and the
+  tests take it as `$ELF` with its symbols as `$DSP_SYMBOLS` (the format of `layout/NvDspCodecs.symbols`). The
+  core runs any C64x code the same way and nothing is tied to the stock image's addresses: the BIOS idle loop is
+  found by its code, the queues and the mixer's route block by the messages that name them.
 - Stock io-media opens no video graph for a file, so in the machine H.264 on the real DSP needs changed firmware
   (the card's `iomplay`, or an Android Auto session). With the card of `main` (`FW=<its out/build-hnav/fw/card>`)
   `iomplay -o mixer:DSPOUT_PCI1_RIPPER file:/fs/cd0/small.mp4` plays a 352x288 clip to its end and the port sends
   its pictures, 800 wide as that card's display driver sets the port up. Not seen on the guest's screen yet:
   that needs the capture layer on VCAP input 1.
 - Too slow for video in real time: 720x480 at 30 pictures a second needs 140 million cycles a second and the
-  interpreter gives 65-105 million on a core of devbox, less beside the SH4's thread. The DSP then lags, its AV
-  mixer drops pictures to keep the stream's time, and the mixer's sound breaks up meanwhile. `-O3` changes
+  interpreter gives 65-105 million on a core of devbox, less beside the SH4's thread. The guest waits, and the
+  card's 720x480 clip plays to its end with no time lost, slower than real time; with `wait=off` the DSP lags
+  and its AV mixer drops pictures to keep the stream's time. `-O3` changes
   nothing, and the load is spread over the whole decoder (CAVLC 15 %, deblocking 17 %, the picture copies through
   QDMA 11 %, MD5 5 %), so only a translator would close the gap. AAC has 20 times the speed it needs, the SBC
   encoder 10 times, the SBC decoder 1.3-2 times.

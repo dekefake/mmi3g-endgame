@@ -5,6 +5,7 @@
 #include "qemu/timer.h"
 #include "qemu/units.h"
 #include "qemu/cutils.h"
+#include "exec/icount.h"
 #include "hw/pci/pci_device.h"
 #include "hw/sh4/mmi3g.h"
 #include "hw/sh4/mmi3g_dm642.h"
@@ -80,6 +81,8 @@ OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 #define REAL_MAX_LAG (DM642_HZ / 4)
 #define REAL_POLL_US 200
 #define REAL_IDLE_MS 10
+#define REAL_WAIT_NS (NANOSECONDS_PER_SECOND / 1000)
+#define REAL_WAIT_MS 100
 
 #define AUDIO_RING 16384
 #define VIDEO_W 1024
@@ -123,6 +126,9 @@ struct MMI3GDM642 {
     QemuCond cond;
     QEMUBH *irq_bh;
     bool pause, parked, failed;
+    bool wait, resting;
+    uint64_t reached;
+    QEMUTimer *wait_timer;
     int soc_irq, kicked;
     int64_t origin_ns;
     uint64_t origin_cycle, lagged, lag_logged;
@@ -458,14 +464,19 @@ static void *real_thread(void *opaque)
             }
         }
         stop = dm642_run(s->soc, MIN(target - cycle, REAL_SLICE));
+        qemu_mutex_lock(&s->lock);
+        s->reached = dm642_cycles(s->soc);
+        s->resting = stop != C64X_STOP_CYCLES && stop != C64X_STOP_HOOK;
+        qemu_cond_broadcast(&s->cond);
+        qemu_mutex_unlock(&s->lock);
         if (stop == C64X_STOP_ERROR) {
             error_report("dm642: the DSP stopped: %s",
                          dm642_error(s->soc));
             s->failed = true;
         } else if (stop == C64X_STOP_IDLE) {
+            qemu_mutex_lock(&s->lock);
             s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
             s->origin_cycle = dm642_cycles(s->soc);
-            qemu_mutex_lock(&s->lock);
             if (!s->kicked && !s->pause) {
                 qemu_cond_timedwait(&s->cond, &s->lock, REAL_IDLE_MS);
             }
@@ -474,6 +485,26 @@ static void *real_thread(void *opaque)
         }
     }
     return NULL;
+}
+
+/*
+ * wait=on (with -icount): a guest that is ahead of the DSP by more than a
+ * slice stops until the DSP is there, so a host too slow for the image
+ * slows the whole machine down instead of the DSP losing time.
+ */
+static void real_wait(void *opaque)
+{
+    MMI3GDM642 *s = opaque;
+    int64_t now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+
+    qemu_mutex_lock(&s->lock);
+    while (!s->pause && !s->failed && !s->resting &&
+           s->reached + REAL_SLICE < s->origin_cycle +
+           (now - s->origin_ns) / REAL_NS_PER_CYCLE) {
+        qemu_cond_timedwait(&s->cond, &s->lock, REAL_WAIT_MS);
+    }
+    qemu_mutex_unlock(&s->lock);
+    timer_mod(s->wait_timer, now + REAL_WAIT_NS);
 }
 
 static void real_reset(MMI3GDM642 *s)
@@ -487,7 +518,7 @@ static void real_reset(MMI3GDM642 *s)
     mmi3g_dm642_port_picture(NULL);
     qatomic_set(&s->soc_irq, 0);
     s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
-    s->origin_cycle = dm642_cycles(s->soc);
+    s->origin_cycle = s->reached = dm642_cycles(s->soc);
     real_pause(s, false);
 }
 
@@ -513,6 +544,10 @@ static void real_init(MMI3GDM642 *s)
     s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
     qemu_thread_create(&s->thread, "dm642", real_thread, s,
                        QEMU_THREAD_DETACHED);
+    if (s->wait && icount_enabled()) {
+        s->wait_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, real_wait, s);
+        timer_mod(s->wait_timer, s->origin_ns + REAL_WAIT_NS);
+    }
 }
 
 static void dm642_boot(MMI3GDM642 *s)
@@ -910,6 +945,7 @@ static void dm642_realize(PCIDevice *d, Error **errp)
 
 static const Property dm642_properties[] = {
     DEFINE_PROP_BOOL("real", MMI3GDM642, real, false),
+    DEFINE_PROP_BOOL("wait", MMI3GDM642, wait, true),
 };
 
 static void dm642_class_init(ObjectClass *klass, const void *data)
