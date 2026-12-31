@@ -354,11 +354,10 @@ Words that differ of the function's length, best draft:
 | `h264bp_update_slice_group_map` | draft in `dsp-opus-base-mb`: 156 of 224 at the exact length, mostly other registers; an `if` chain is worse; 2,000 declaration orders and places, 110 types and forms |
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried; 1,300 more around case 4 |
 | `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once. Baseline (`dsp-opus-base-mb`) 89 of 241: one load for two, the decoder on the other side; 240 orders of the head, 400 load types and places |
-| `h264mp_start_picture`, `h264mp_max_dpb_frames` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms; unsigned operands look like a match in `dspmatch.py` but call `_divu`, the image `_divi`) |
 | `h264bp_read_pcm_mb` | 31 of 165 at best, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms, 31 callee types |
 | 0x80927014 (`start_code.c`, access unit loop) | draft in `dsp-opus-setup`: 127 of 282 at the exact length, decoder and input in `b11`/`b12` and two locals in `a14`/`a11` swapped, the partial word block; 21,000 forms. It needs `int length` and `int zeros` in `PartialNal` (the image stays identical with them) and `(unsigned)partial->zeros > 1` |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
-| 0x8091d040, 0x8091d1d8 | 77 of 97 with `unsigned char columns`; 303 of 311 words long the second |
+| 0x8091d1d8 | 303 of 311 words long |
 | `h264bp_conceal_frame` | 507 of 534 (`dsp-neon-layout-2`) |
 | 0x80922c88, 0x808fec90 (concealment, Baseline and Main) | drafts in `dsp-opus-stuck-2`: 335 words for 329, 298 for 302; the same structure, the second without motion vectors. The skips must be `unsigned`; order of the prologue open |
 | `h264mp_copy_rows_strides` | 17 of 63 (`a3`/`a7` swapped, 3,800 forms) |
@@ -392,7 +391,7 @@ Words that differ of the function's length, best draft:
 | `h264mp_luma_run` (0x809d3700, `ih264d_mv_pred_ref_tfr_nby2_pmb`) | draft in `dsp-neon-dma-run`: 9 of 566, all at 0x780-0x7bc (`colz` in the skip branch); `ref_idx_arr` declared before `wt_ofst_arr` corrects them and breaks 15 words of the weighted prediction loop; 400 declaration orders, forms of `colz`, `ABS` and the loop, flags, line numbers |
 | 0x809caf80 (`ih264d_form_mb_part_info_mp`) | drafts in `dsp-neon-dma-run`: 620 words for 618 with the image's frame, and one of 623 whose chroma part and spills match; the image has `dec->slice` in `b5` and loads `cb` and `cr` before the luma transfer; search of the entry block without gain |
 | 0x809cd870 (`ih264d_compute_bs_mbaff`) | draft in `dsp-neon-dma-run`: 340 of 379 at the exact length and frame, registers of the first 270 words |
-| 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
+| 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | `h264mp_cabac_init_contexts` | draft in `dsp-opus-setup`: 27 of 135, registers and one epilogue pair; 7,800 forms, prototypes, `restrict`, names, line numbers |
 | `h264mp_slice_b` | draft in `dsp-neon-main-3`, 83 of 703 at the right length, all in 0x98-0x230; `restrict` on the decoder and the picture pointer in the enclosing block matched the rest; `restrict` on one or two pointers, without `-mt` and 800 more forms no better |
 | `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | drafts in `dsp-opus-slice`: 33 of 146, 46 of 144 (36 without `-mt`), order of the loads and stores at the start; 25,000 forms. An older draft of the first with 13 words passes the copy struct by value, which the image does not do |
