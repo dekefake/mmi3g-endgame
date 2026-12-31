@@ -23,7 +23,8 @@ typedef struct {
 } ConcealWork;
 
 typedef struct ConcealBuffers {
-    int fetched[2];
+    int fetched_bytes;
+    int fetched_count;
     unsigned char *luma[2];
     ConcealWork work;
 } ConcealBuffers;
@@ -55,7 +56,7 @@ void fn_80922a20(int index, unsigned short column, unsigned short row, int colum
                  int *frame_luma_counts, const FrameState *frame, int width, ConcealBuffers *area, void *dma);
 void fn_809231ac(int index, unsigned short column, unsigned short row, int columns, int rows, const BlockMotion *source, int width,
                  BlockMotion *target, ConcealBuffers *area, void *dma);
-void fn_809232b8(int index, int column, int row, unsigned short columns, unsigned short rows, unsigned width, int height, const unsigned short *slice_map,
+void fn_809232b8(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows, unsigned width, int height, const unsigned short *slice_map,
                  PictureBuffer *reference, unsigned char num_references, ConcealBuffers *area, void **dma);
 void fn_80923568(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows, unsigned width, unsigned height, const unsigned short *slice_map,
                  ConcealBuffers *area, void **dma);

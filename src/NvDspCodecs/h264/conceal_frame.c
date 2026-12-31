@@ -3,6 +3,7 @@
 
 #define NOT_DECODED 0xffff
 #define FRACTION_BITS 2
+#define MAP_STRIDE(width) ((unsigned short)(((width) >> 4) + 2))
 
 void *memcpy(void *target, const void *source, unsigned size);
 
@@ -62,8 +63,8 @@ void fn_80922c88(int index, const BlockMotion *motion, unsigned block_width, uns
 {
     unsigned short luma_stride = references[motion->ref_idx].luma_stride;
     unsigned short chroma_stride = references[motion->ref_idx].chroma_stride;
-    int position = area->fetched[0];
-    unsigned short count = area->fetched[1];
+    int position = area->fetched_bytes;
+    unsigned short count = area->fetched_count;
     int luma_skip = luma_stride - block_width;
     int chroma_skip = chroma_stride - (block_width >> 1);
     unsigned char i;
@@ -129,8 +130,8 @@ void fn_80922c88(int index, const BlockMotion *motion, unsigned block_width, uns
         count++;
         motion++;
     }
-    area->fetched[0] = position;
-    area->fetched[1] = count;
+    area->fetched_bytes = position;
+    area->fetched_count = count;
     area->work.start_dma(dma);
 }
 
@@ -149,20 +150,26 @@ void fn_809231ac(int index, unsigned short column, unsigned short row, int colum
     area->work.start_dma(dma);
 }
 
-void fn_809232b8(int index, int column, int row, unsigned short columns, unsigned short rows, unsigned width, int height, const unsigned short *slice_map, PictureBuffer *reference, unsigned char num_references, ConcealBuffers *area, void **dma)
+void fn_809232b8(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows, unsigned width, int height, const unsigned short *slice_map, PictureBuffer *reference, unsigned char num_references, ConcealBuffers *area, void **dma)
 {
     BlockMotion motion[4];
-    unsigned short map_stride = (width >> 4) + 2;
-    unsigned short mb_y = row * 4;
-    unsigned short mb_x = column * 2;
-    const unsigned short *map = &slice_map[mb_x + map_stride * mb_y];
-    int skip = map_stride - columns;
-    unsigned char mb = 0;
+    const unsigned short *map;
+    unsigned short map_stride;
+    unsigned short mb_x;
+    unsigned short mb_y;
+    int skip;
+    unsigned char mb;
     unsigned char i;
     unsigned char j;
 
-    area->fetched[1] = 0;
-    area->fetched[0] = 0;
+    mb_x = column * 2;
+    mb_y = row * 4;
+    map_stride = MAP_STRIDE(width);
+    map = &slice_map[mb_y * MAP_STRIDE(width) + mb_x];
+    skip = map_stride - columns;
+    area->fetched_count = 0;
+    area->fetched_bytes = 0;
+    mb = 0;
     for (i = 0; i < rows; i++) {
         for (j = 0; j < columns; j++) {
             if (*map++ == NOT_DECODED) {
