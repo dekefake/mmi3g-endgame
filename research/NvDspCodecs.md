@@ -288,6 +288,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Hand-written, not to be drafted: `h264mp_filter_run` (`ih264d_fill_bs1_16x16mb_pslice`), 0x809ca740 (`_bslice`), `h264mp_direct_run` (`ih264d_mvpred_mbaff`),
   `h264mp_iq_run` (`ih264d_mvpred_nonmbaff`), `h264mp_cabac_residual` and `h264mp_cabac_luma_dc` with the loop at 0x8097d16c. The signs: `mvc csr` at entry and
   exit, `b14` used as a plain register, `mpy 0,r,r` for zero, no compiler stack frame.
+- With only register ties left, permute independent early statements and declarations together: that closed `h264mp_cabac_run` and `h264mp_luma_run`,
+  where declaration orders alone had failed. While the length differs, count the instructions that differ without registers and order, not the positions.
+- Take `restrict` from the prototype a matched caller uses: on `dec` it took 0x809caf80 from 70 other instructions to 11. A local `restrict` copy of a plain parameter does nothing.
+- libavc's `i1_` fields are signed, its `const` declarations with initialisers belong at the head of the function: they place the spill slots.
 - The strongest search so far: a template written by hand with alternatives for each phrase, combined by crossover (`dsp-opus-aac-sbc`). It closed
   `sbcenc_matrix_8_subbands` after 6,700 forms without gain. Assign every local in it, or winners read uninitialised values.
 - `if ((x = y) == 0) x = z` differs from two statements, and `return CONST` from a result variable. The order of field initialisation decides the store groups.
@@ -390,12 +394,13 @@ Words that differ of the function's length, best draft:
 | `h264mp_deblock_fetch_row` | draft in `dsp-neon-deblock`: 69 of 179, `a14` and `a15` swapped; 2,700 forms |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count; 2,500 more forms |
 | 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`) | draft in `dsp-opus-stuck-2`: 4 of 199, the order of four `lddw` in the epilogue (8 with the right epilogue); 8,700 more forms of split declarations and restore orders |
-| 0x8097bee0 (`ih264d_parse_pmb_cabac`) | draft in `dsp-neon-main-mb-2`: 31 of 344, 5 of 7 regions match: 0x20c-0x2b8 (`a3`/`a4` between `mb_num` and `mb_parth`), 0x3f4-0x464 (a store passes a load because of `restrict` on `cur_mb_info`); all `restrict` subsets and 120 store orders tried |
-| 0x809998c0 (`ih264d_parse_pmb_cavlc`) | draft in `dsp-neon-main-mb-2`: 171 of 458, the first 96 words match; the image loads `*top_left_sub_mb_indx++` next to the first `READ_LOCAL_SE()` call and spills it |
-| 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`), 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | drafts in `dsp-neon-main-mb-2`: 223 of 550 with `unsigned cbp_t` (`unsigned char` matches 0x1c8-0x238 but is a word longer at 0x240), 210 of 420 with 0x809d2860 in the same file (ours moves `top_mb_ptr` by one, spill slots rotated) |
-| 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | 187 of 215 (`dsp-neon-main-mb`, separate addresses for `ref_top0` and `ref_top1`) |
-| 0x809caf80 (`ih264d_form_mb_part_info_mp`) | drafts in `dsp-neon-dma-run`: 620 words for 618 with the image's frame, and one of 623 whose chroma part and spills match; the image has `dec->slice` in `b5` and loads `cb` and `cr` before the luma transfer; search of the entry block without gain |
-| 0x809cd870 (`ih264d_compute_bs_mbaff`) | draft in `dsp-neon-dma-run`: 340 of 379 at the exact length and frame, registers of the first 270 words |
+| 0x8097bee0 (`ih264d_parse_pmb_cabac`) | draft in `dsp-opus-main-mb`: 12 of 344, same instructions: the start wants `restrict` on `cur_mb_info`, the end the store order of a plain pointer; a `restrict` alias does nothing |
+| 0x809998c0 (`ih264d_parse_pmb_cavlc`) | draft in `dsp-opus-main-mb`: 459 words for 458, a reload of the inner counter and one `mvkh`; an older draft has the length only through a wrong type; store orders, `restrict` subsets, loop counters tried |
+| 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | draft in `dsp-opus-main-mb`: 32 of 418: the image computes `top_mb` with `and` and `sub`, ours with `mvk` and `andn`; 220 forms of that expression |
+| 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`) | draft in `dsp-opus-main-mb`: 244 of 550 at the exact length, nearly the same instructions, other registers; 15,000 forms |
+| 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | draft in `dsp-opus-main-mb`: exact length, 24 other instructions, the form of the reference pointers; 700 forms of them, 15,000 of the rest |
+| 0x809caf80 (`ih264d_form_mb_part_info_mp`) | draft in `dsp-opus-main-mb`: 622 words for 618, all stack slots right, three reloads and a move too many, order and registers from 0x128; the best next target |
+| 0x809cd870 (`ih264d_compute_bs_mbaff`) | draft in `dsp-opus-main-mb`: 377 words for 379, how the flags are combined and spilled; 10,000 forms |
 | 0x8097e640 (`ih264d_get_mb_info_cabac_nonmbaff`) | draft in `dsp-neon-main-rest`: 110 of 231; ours loads `cur_mb_params` two cycles earlier, at 0x48; 336 orders of the pointers, types of `u4_mbskip` |
 | 0x80902de8, 0x808fffe0 | drafts in `dsp-neon-main-rest`: 200 of 206 at the exact length (another has most of the tail: a chained store of `col_mbs * 48u`), 121 of 124; 760 combinations of `restrict` and types |
 | `h264mp_cabac_init_contexts` | draft in `dsp-opus-setup`: 27 of 135, registers and one epilogue pair; 7,800 forms, prototypes, `restrict`, names, line numbers |
