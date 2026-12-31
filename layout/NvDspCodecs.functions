@@ -1121,6 +1121,8 @@
 809724ac 18 src/NvDspCodecs/mp3dec/mp3dec_put_sample24.c .text:_mp3dec_put_sample24 4.32 -o2 -ml3
 80972dc0 8 src/NvDspCodecs/mp3dec/mp3dec_state_size.c .text:_mp3dec_state_size 4.32 -o2 -ml3
 80972f80 9c src/NvDspCodecs/mp3dec/mp3dec_header.c .text:_mp3dec_copy_header 4.32 -o2 -ml3
+8097b620 5e4 src/NvDspCodecs/h264mp/b_mb_cabac_mp.c .gap=_h264mp_parse_bmb_non_direct_cabac 4.32 -o2 -ml3 -mt
+8097bc04 2dc src/NvDspCodecs/h264mp/b_mb_cabac_mp.c .text=_h264mp_parse_bmb_cabac 4.32 -o2 -ml3 -mt
 8097d4e0 144 src/NvDspCodecs/h264mp/cabac_terminate_mp.c .gap=_h264mp_cabac_terminate 4.32 -o2 -ml3 -mt
 8097d640 ff8 src/NvDspCodecs/h264mp/cabac_header_mp.c .text 4.32 -o2 -ml3 -mt
 8097f900 904 src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .text 4.32 -o2 -ml3 -mt

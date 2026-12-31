@@ -50,6 +50,7 @@ struct MainSliceHeader;
 struct MainSetup;
 struct MainDisplayState;
 struct MbNeighbour;
+struct ParsePartParams;
 
 struct H264Decoder {
     unsigned char *unknown_0;
@@ -249,7 +250,7 @@ struct H264Decoder {
     void (*parse_mvdirect)();
     unsigned char *unknown_4f8;
     unsigned char *unknown_4fc;
-    unsigned char unknown_500[4];
+    struct ParsePartParams *part;
     signed char output_delay;
     unsigned char unknown_505[3];
     int (*poc_buf_id_map)[4];

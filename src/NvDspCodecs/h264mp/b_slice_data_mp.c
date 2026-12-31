@@ -43,7 +43,7 @@ void h264mp_get_implicit_weights(H264Decoder *decoder);
 void h264mp_form_pred_weight_matrix(H264Decoder *decoder);
 void fn_809d4000();
 int fn_8097af80();
-void fn_8097bc04();
+void h264mp_parse_bmb_cabac();
 int fn_80998900();
 void fn_809995f0();
 void h264mp_get_mb_info_cavlc_nonmbaff();
@@ -222,7 +222,7 @@ int h264mp_slice_b(H264Decoder *decoder, int first_mb)
     }
     if (pps->entropy_coding_mode_flag) {
         decoder->parse_inter_slice = fn_8097af80;
-        decoder->parse_inter_mb = fn_8097bc04;
+        decoder->parse_inter_mb = h264mp_parse_bmb_cabac;
         h264mp_cabac_init_contexts(1, decoder);
         if (decoder->slice->mbaff_frame_flag)
             decoder->get_mb_info = fn_8097f278;
