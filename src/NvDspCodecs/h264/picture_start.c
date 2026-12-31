@@ -44,7 +44,8 @@ int h264bp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc
     SequenceParameterSet *sps = pps->sps;
     signed char pps_changed;
     unsigned frames;
-    SequenceFormat *format;
+    SequenceFormat *format = &decoder->format;
+    BufferPool **pool;
 
     decoder->slice->frame_num = frame_num;
     decoder->slice->poc = poc;
@@ -54,22 +55,22 @@ int h264bp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc
     decoder->dpb->max_frame_num = sps->max_frame_num_mask + 1;
     decoder->height_in_mbs = decoder->pic_height >> 4;
     sps->max_mb_addr = sps->width_in_mbs * decoder->height_in_mbs - 1;
-    format = &decoder->format;
     if (!decoder->picture_started || (format->level_idc < MIN_DIRECT_LEVEL) != (sps->level_idc < MIN_DIRECT_LEVEL) ||
         format->one_reference != decoder->one_reference) {
         fn_8091d040(decoder);
         format->one_reference = decoder->one_reference;
     }
-    pps_changed = format->pps != pps;
+    pps_changed = pps != format->pps;
     if (pps_changed & (decoder->picture_started != 0))
-        pps->slice_group_map_ready = 1;
+        format->pps->slice_group_map_ready = 1;
+    format->pps = pps;
     if (pps->slice_group_map_ready == 1) {
-        format->pps = pps;
         memcpy((void *)decoder->slice_group_map, pps->slice_group_map, sizeof(pps->slice_group_map));
         pps->slice_group_map_ready = 0;
     }
-    if (!decoder->picture_started || h264bp_sps_changed(format, sps)) {
-        frames = ((MemoryRecord *)decoder->memory_records)[35].size / (decoder->luma_rows * decoder->luma_stride + decoder->chroma_stride * decoder->chroma_rows * 2);
+    if (!decoder->picture_started || h264bp_sps_changed(format, sps, decoder)) {
+        frames = (unsigned)((MemoryRecord *)decoder->memory_records)[35].size /
+                 (decoder->luma_stride * decoder->luma_rows + decoder->chroma_stride * decoder->chroma_rows * 2);
         decoder->output_delay = h264bp_max_dpb_frames(sps, decoder->error_env);
         if (frames < decoder->output_delay + 3)
             decoder->num_buffers = frames;
@@ -79,10 +80,11 @@ int h264bp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc
             h264bp_release_pics_in_dpb(decoder->buffers, decoder->num_buffers);
             h264bp_flush_output(decoder);
         }
-        h264bp_create_buffer_pool(1, 19, decoder->num_buffers, &decoder->buffers, decoder);
+        pool = &decoder->buffers;
+        h264bp_create_buffer_pool(1, 19, decoder->num_buffers, pool, decoder);
         if (h264bp_init_state(decoder))
             h264bp_error(47, decoder);
-        h264bp_attach_motion(3, decoder->num_buffers, decoder->pic_width, decoder->pic_height, decoder->buffers, decoder, decoder->error_env);
+        h264bp_attach_motion(3, decoder->num_buffers, decoder->pic_width, decoder->pic_height, *pool, decoder, decoder->error_env);
         decoder->picture_started = 1;
         format->width_in_mbs = sps->width_in_mbs;
         format->level_idc = sps->level_idc;
