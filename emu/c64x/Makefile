@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # The C64x core outside QEMU: c64x-run, the test library and the tests.
 #   nix shell nixpkgs#gcc nixpkgs#gnumake -c make -C emu/c64x
-#   . ~/.local/share/mmi3g-dsp/env.sh && make -C emu/c64x test     (needs $ELF, python3, tic6x binutils, ffmpeg)
+#   . ~/.local/share/mmi3g-dsp/env.sh && nix shell nixpkgs#gcc nixpkgs#gnumake nixpkgs#ffmpeg -c make -C emu/c64x test
+# The tests need $ELF (the image, from the firmware), python3, the tic6x binutils ($BINUTILS_TIC6X) and SPRU732J as text.
 CORE = ../qemu/hw/sh4/c64x
 O ?= build
 CFLAGS ?= -O2 -g

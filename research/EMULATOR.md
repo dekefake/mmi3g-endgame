@@ -1630,6 +1630,45 @@ Where host time goes: `perf` as root on devbox (`sudo perf record -g -p <qemu pi
 registers` pc is only as current as the last exception or helper, so PC sampling through it is misleading;
 `log exec,nochain` on the monitor for a fraction of a second lists the TBs actually run.
 
+## The DSP's processor
+
+`emu/qemu/hw/sh4/c64x/` is a C64x interpreter for the DM642 in plain C without QEMU headers: step 1 of running
+`NvDspCodecs.elf` itself beside the SH4. It is not built into QEMU yet (`emu/qemu.nix` copies only `hw/sh4/*.[ch]`)
+and the DSP model (`mmi3g_dm642.c`, `mmi3g_dm642_media.c`) stays in use. `emu/c64x/` holds what runs it alone:
+`c64x-run` calls a function of the image by name or address, and `make -C emu/c64x test` runs the tests
+(`. ~/.local/share/mmi3g-dsp/env.sh` for `$ELF`, python3 and the tic6x binutils; gcc, gnumake and ffmpeg from
+nixpkgs; SPRU732J as text in `$C64X_MANUAL`, default `~/.cache/c64x-manuals/spru732j.txt`).
+
+- One loop turn runs one execute packet, decoded once and kept per code word; a store into a 64-byte block that
+  holds decoded code drops it. Results with delay slots and taken branches wait in rings of eight cycles, so
+  several branches in flight and a multicycle NOP cut short by a branch need no special cases. A register that a
+  later instruction of the packet still reads is written to a shadow first. A translator would start from the
+  packet list (`build()`), which already has the operands resolved and the reads-before-writes order.
+- The interface is `c64x.h`: RAM regions with a direct path, bus callbacks for the rest, `c64x_run(cycles)`,
+  `c64x_raise_irq()` from any thread, hooks on addresses, control registers in `cr[]`.
+- Implemented: every instruction the image has, 141 mnemonics in 307 forms, GMPY4 and IDLE included. The rest
+  stops with a message (C64x+ and C67x forms too: the 12 the image seems to have are data inside code sections).
+  The checking mode (`--check`) also stops on a unit or register used twice in a packet, two loads or stores on
+  one register file, two branches landing in one cycle and unaligned accesses.
+- Not modelled: cache and memory stalls (a cycle is a pipeline cycle), the cross path stall, the exact interrupt
+  latency beyond the documented 7 cycles after acceptance, EDMA and peripheral time.
+- Firmware facts the tests met: `_mpyf` rounds before it normalises and `_divf` multiplies by a reciprocal, so
+  both are up to one unit in the last place off IEEE 754; `strcmp` compares signed chars. The SBC decoder runs
+  its window 11 rows over tables of 10 (the last row multiplies the subband samples by the first words of
+  `sbc_level_recip`), reads `sbc_level_recip[-1]` for a subband without bits and gives samples at 1/subbands of
+  other decoders' level. The SBC encoder's joint stereo measures the joint scale factors on the wrong samples and
+  encodes near silence. The AAC decoder gives a mono stream on both channels. The H.264 decoders give 4:2:2
+  planes (every chroma row twice) at a stride of 720 and hold a picture back for 16 pictures.
+- H.264 moves pictures through `decoder_dma_start`, which calls CSL's `DAT_copy` and `DAT_copy2d` (QDMA); the
+  codec tests stub those two as copies done at once.
+- `emu/c64x/tests/boot_survey.py` runs the image from `c_int00` with registers that only hold what was written:
+  it gets through BIOS and CSL start (cache control, EDMA PaRAM, interrupt selector, PERCFG, McASP, McBSP 1, PCI
+  interrupt registers, QDMA) to `main`'s poll of the ready word at 0x80000000 after 0.11 million cycles, and
+  with 0xc0c0 there on into the BIOS idle loop with timer 0 at a period of 62500 and IER 0x5133.
+- Speed on an idle core of devbox: 105-130 million cycles a second on codec code (2-3 instructions a cycle), 345 million
+  on unoptimised code that is mostly NOPs. H.264 at 720x480 and 30 pictures a second needs 140 million cycles a
+  second (0.8 times real time), AAC 4 million, the SBC encoder 19 million, the SBC decoder 153 million.
+
 ## Debugging
 
 `-s -S` and gdb with `set architecture sh4`. A breakpoint on startup's kprintf (0x88015740) shows its messages
