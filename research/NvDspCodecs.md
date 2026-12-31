@@ -237,6 +237,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `restrict` on the decoder parameter changes spill slots and registers even in functions without pipelined loops (`h264mp_decode_recon_tfr_nmb`).
 - An `unsigned` passed to an `int` parameter inside a loop is converted before the loop and kept in a stack slot of its own: a slot
   too many points to a prototype with the wrong sign.
+- Declare every parameter the caller passes, also unused ones: a missing one frees its register at entry and changes the whole
+  function. Check the number of arguments of callees at their call sites too.
+- `*p = a; p += 4; *p = b;` through a `restrict` pointer gives `stw *++reg(4)`; two indexed stores do not (the MBAFF chroma counts).
 - A struct passed by value: old-style (K&R) definitions give the image's entry code in `prepare_output_mp.c`.
 - Reading `*p++` into a local `unsigned char` first avoids reloads in filter loops with several taps.
 
@@ -326,7 +329,15 @@ Words that differ of the function's length, best draft:
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies |
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count |
-| `h264mp_get_mb_info_cavlc_nonmbaff` | 82 of 114, right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
+| `h264mp_get_mb_info_cavlc_nonmbaff` | 82 of 114, right length, order of the last twenty stores open; adjacent swaps, `restrict` tried |
+| `h264mp_cavlc_run` | draft in `dsp-neon-main-mb`: 1 of 392, the operands of one `or` swapped; turning the C operands round moves the two loads too (every form of the condition, all options tried) |
+| 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`), `h264mp_cabac_terminate` | drafts in `dsp-neon-main-mb`: 4 of 199, the order of four `lddw` in the epilogue; 9 of 81, `cmpltu` for `cmpgtu` and `a4`-`a7`: the other comparison moves a shift |
+| `h264mp_parse_imb_cavlc` | draft in `dsp-neon-main-mb`: 99 of 380 at the right length, all in the MBAFF luma DC block 0x2b0-0x464 |
+| `h264mp_parse_bmb_non_direct_cabac`, 0x8097bee0 (`ih264d_parse_pmb_cabac`), `h264mp_cabac_run` | drafts in `dsp-neon-main-mb`: 153 of 377 (0x30-0x1e0 open, the image loads `sub_mb` again), 152 of 344, 194 of 417 |
+| `h264mp_parse_bmb_non_direct_cavlc`, 0x809998c0 (`ih264d_parse_pmb_cavlc`) | drafts in `dsp-neon-main-mb`: 301 of 432, 235 of 458, both with the image's frame |
+| 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`), 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | drafts in `dsp-neon-main-mb`: 223 of 550 with `unsigned cbp_t`, 413 of 420 |
+| 0x809d2860 (`ih264d_get_mbaff_neighbours`), 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | drafts in `dsp-neon-main-mb`: 103 of 125, 187 of 215 |
+| 0x809caf80, `h264mp_intra_run`, `h264mp_inter_run`, `h264mp_luma_run`, `h264mp_chroma_run` (DMA around the kernels, 11,900 bytes), 0x809cd870 (`ih264d_compute_bs_mbaff`) | compiled C, not drafted |
 | 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 39 of 122 (as Baseline's 0x8092b040; a `.gap` function of `edge_rows_mp.c`), 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | `h264mp_cabac_init_contexts` | 39 of 135 words at best, eleven places of the default contexts tried |
 | `h264mp_slice_b` | draft in `dsp-neon-main-3`, 83 of 703 at the right length, all in 0x98-0x230; `restrict` on the decoder and the picture pointer in the enclosing block matched the rest |
