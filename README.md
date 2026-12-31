@@ -7,12 +7,12 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 
 | Unit | Latest firmware | A4 B8 | A5 B8 | A6 C6 | A8 D3 | Q5 8R | Q7 4L |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **3G Basic** | BNav_EU_K0260_1_D1 | ⚠️ | ⚠️ | ⚠️ | ❌ | ⚠️ | ⚠️ |
+| **3G Basic** | BNav_EU_K0260_1_D1 | ⚠️ | ⚠️ | ⚠️ | - | ⚠️ | ⚠️ |
 | **3G High EU** | HNav_EU_K0257_6_D1 | ✅ | ✅ | ✅ | ⏳ | ✅ | ⏳ |
 | **3G High US** | HNav_US_K0133_3_D1 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 | **3G High CN** | HNav_CN_K0377 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
-✅ tested, ⏳ untested in this car, ⚠️ not tested on a real unit yet, only in the emulator, ❌ not supported.
+✅ tested, ⏳ untested in this car, ⚠️ not tested on a real unit yet, only in the emulator, - no such unit in that car.
 
 ### Tested head units
 
