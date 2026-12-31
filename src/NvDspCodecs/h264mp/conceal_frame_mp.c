@@ -25,28 +25,29 @@ void fn_808fe900(int index, unsigned short column, unsigned short row, unsigned 
                  void *unused1, FrameState *frame, int unused2, ConcealBuffers *area, unsigned char field_pic_flag,
                  void *dma)
 {
-    unsigned short x = column * 2;
-    unsigned short y = row * 4;
-    unsigned luma_stride;
-    unsigned chroma_stride;
+    unsigned short x;
+    unsigned short y;
     unsigned char *target;
     unsigned char *source;
-    int offset;
+    unsigned stride;
 
-    luma_stride = frame->luma_stride << field_pic_flag;
+    x = column * 2;
+    y = row * 4;
     target = frame->luma;
     source = area->luma[index];
+    stride = frame->luma_stride << field_pic_flag;
+    target += x * 16 + y * 16 * stride;
     fn_807d9a00(dma, rows * 16);
-    fn_807d9a20(dma, luma_stride - columns * 16);
-    decoder_dma_start(dma, source, target + (x * 16 + y * 16 * luma_stride), columns * 16u >> 2);
-    chroma_stride = frame->chroma_stride << field_pic_flag;
-    target = frame->cb;
+    fn_807d9a20(dma, stride - columns * 16);
+    decoder_dma_start(dma, source, target, columns * 16u >> 2);
+    stride = frame->chroma_stride << field_pic_flag;
     source = area->work.cb[index];
+    target = frame->cb;
     fn_807d9a00(dma, rows * 8);
-    fn_807d9a20(dma, chroma_stride - columns * 8);
-    offset = x * 8 + y * 8 * chroma_stride;
-    decoder_dma_start(dma, source, target + offset, columns * 8u >> 2);
-    decoder_dma_start(dma, area->work.cr[index], frame->cr + offset, columns * 8u >> 2);
+    target += x * 8 + y * 8 * stride;
+    fn_807d9a20(dma, stride - columns * 8);
+    decoder_dma_start(dma, source, target, columns * 8u >> 2);
+    decoder_dma_start(dma, area->work.cr[index], frame->cr + (x * 8 + y * 8 * stride), columns * 8u >> 2);
 }
 
 void fn_808feacc(int index, unsigned short column, unsigned short row, unsigned columns, unsigned short rows,
