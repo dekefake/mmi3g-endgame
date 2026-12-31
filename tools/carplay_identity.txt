@@ -1,5 +1,7 @@
 CarPlay identity card for the MMI 3G High with mmi3g-endgame
 
+Only tested in the emulator so far, never in a car or with a real iPhone.
+
 You need your own identity files, none are included:
   certificate.p7b   accessory certificate (PKCS#7, DER)
   identity.pk8      its private key (PKCS#8, DER, P-256, not encrypted)
