@@ -10,6 +10,7 @@ no code.
 |---|---|---|---|
 | [MMI3G-Toolkit](https://github.com/dspl1236/MMI3G-Toolkit) | MIT | 3G High, 3G+, RNS-850 | SD card modules and firmware notes: the IOC (V850), the cluster channel (`research/CLUSTER_NAV_DISPLAY.md`), per 3 addresses, engineering menu |
 | [audi-MMI-tools](https://github.com/rivit98/audi-MMI-tools) | none | 3G+ | Native apps and wired Android Auto from the SD card, patches in RAM only. `docs/`: the DSP and its memory over PCI, IPC channels, vehicle data, power states |
+| [MMI-3G-Plus-reloaded](https://github.com/Albatoruz/MMI-3G-Plus-reloaded) | PolyForm Noncommercial, parts under their own | 3G+ | Android Auto on the MMI, also over Bluetooth and Wi-Fi. Branch `carplay` (read on 2026-12-31): wired CarPlay in C for QNX 6.3.2 SH4 in `carplay/src`: USB role switch, usbmux, pairing, iAP2, network over USB (lwIP), AirPlay, and libavc for the DM642; how it works is in `docs/CARPLAY.md`. Picture and knob ran in one car; no sound, Siri or calls. Needs an Apple accessory identity, none included |
 | [FIS-Writer-A6-A8-Q7](https://github.com/korni92/FIS-Writer-A6-A8-Q7) | GPL-3.0 | cluster | The cluster's display protocol on CAN (used in `CLUSTER.md`) |
 | [audi-mmi3g-research](https://github.com/johnsonliu51/audi-mmi3g-research) | GPL-3.0 | 3G+ | Native wired CarPlay; one car showed a picture, with lag |
 | [openmmi-3gplus](https://github.com/eeyrnt/openmmi-3gplus) | GPL-3.0 | 3G+ | CarPlay desk research; `docs/findings.md` compares the other projects |
