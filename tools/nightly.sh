@@ -44,9 +44,6 @@ if [ -n "$old" ]; then
 fi
 if [ -n "$old" ] && gh release view nightly > /dev/null 2>&1; then
     gh release upload nightly "$tmp"/*_endgame_nightly.zip --clobber
-    gh release view nightly --json assets --jq '.assets[].name' | while read -r name; do
-        [ -f "$tmp/$name" ] || gh release delete-asset nightly "$name" --yes
-    done
     gh release edit nightly --prerelease --title "$title" --notes-file "$tmp/notes.md"
 else
     gh release create nightly "$tmp"/*_endgame_nightly.zip --target "$sha" --prerelease --title "$title" --notes-file "$tmp/notes.md"
