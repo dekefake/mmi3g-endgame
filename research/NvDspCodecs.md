@@ -279,6 +279,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   gave `h264bp_parse_slice_groups` its length. An address kept through a function is a local pointer to the field, and its type picks the side.
 - Neighbouring halfword stores merge into `pack2` unless the value goes through a temporary.
 - Typed searches also find code with a wrong meaning: read the winner before building on it.
+- A missing parameter in a callee's prototype changes the frame of the caller: `h264mp_deblock_edge_v` has a ninth one in `a12`. Compare which
+  argument registers a callee reads at its entry, not only the call targets.
+- A missing statement can look like a register swap: `next_display_order++` in the buffer manager's control function.
+- `ptr - (stride << 2)` folds into `subaw`; a local `stride4 = stride << 2` used in both arms gives `shl` and `sub`.
 - Search several structural choices together: 0x808fa258 went from 109 differing words to 0 that way, where single changes had failed.
   Continue from the best source, not from random ones, and score a long function one window at a time.
 - Compare the call targets with the image before a search: the masked score hides a wrong callee.
@@ -351,7 +355,6 @@ Words that differ of the function's length, best draft:
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried; 1,300 more around case 4 |
 | `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once. Baseline (`dsp-opus-base-mb`) 89 of 241: one load for two, the decoder on the other side; 240 orders of the head, 400 load types and places |
 | `h264mp_start_picture`, `h264mp_max_dpb_frames` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms; unsigned operands look like a match in `dspmatch.py` but call `_divu`, the image `_divi`) |
-| `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
 | `h264bp_read_pcm_mb` | 31 of 165 at best, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms, 31 callee types |
 | 0x80927014 (`start_code.c`, access unit loop) | draft in `dsp-opus-setup`: 127 of 282 at the exact length, decoder and input in `b11`/`b12` and two locals in `a14`/`a11` swapped, the partial word block; 21,000 forms. It needs `int length` and `int zeros` in `PartialNal` (the image stays identical with them) and `(unsigned)partial->zeros > 1` |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
@@ -369,9 +372,16 @@ Words that differ of the function's length, best draft:
 | `h264bp_alg_control`, `h264bp_control` | drafts in `dsp-opus-buffers`: 14 of 173 (the zero of case 11, two constants of case 2; 40,000 forms), 30 of 112 (registers of `nal_unit_type` and the slice pointer swapped, 8,000 forms) |
 | `h264bp_get_frame` | 274 of 286, the image reads `handle->decoder` twice and keeps 0, 20, 51 and 284 in saved registers |
 | 0x809326c4 (`h264bp_deblock_fetch_reference`) | right length, 326 of 556 words, another draft matches the first 78 words: spill slots of `luma_step` and `chroma_width`, a load that is not hoisted over a store. Compiled in one file with `output_window.c` and `deblock_reference.c`: that took 49 words off; 180 forms tried. Main's twin is 0x808f4688-0x808f4f5f, one function: 502 of 564 with the same source |
-| 0x80935820 (picture deblocking) | 736 of 995 words (image 994), 130 in a row match, stack right; compiled in one file with `output_rows.c`. Open: the `top_mb` and `left_mb` block, registers of `end_of_row`, `mb_info` and `batch_x`; 45 forms tried. The first words depend on 0x80928594 in `output_rows.c` (203 of 204): the image's keeps `b20` and `b21` and uses `a17` and `a18` |
+| 0x80935820 (picture deblocking) | draft in `dsp-neon-deblock`: 711 of 994 at the exact length, call targets right; compiled in one file with `output_rows.c`. Open: `end_of_row` spilled, not in `a12`, and the loads of `slot`. The first words depend on 0x80928594 in `output_rows.c` (203 of 204): the image's keeps `b20` and `b21` and uses `a17` and `a18`; 1,000 forms |
+| 0x808f1a00 (Main's picture deblocking) | not drafted; its 32 call targets are listed in `dsp-neon-deblock` |
+| 0x809076c0 (Main's output window) | drafts in `dsp-neon-deblock`: 435 of 722 at the exact length, saved registers and spill slots right; `if (copy_chroma == 1)` takes `a3`, the image a preloaded `b6`; 6,000 forms |
+| `h264mp_ipcm_mb`, 0x808f2980 (extends a side, like `h264bp_extend_side`) | drafts in `dsp-neon-deblock`, both at the exact length: 141 of 342 (0x254-0x3c8 right, 4,700 forms), 198 of 272 (4,500 forms) |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies; 1,800 more forms |
-| 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
+| 0x8092fac0 (storing macroblocks) | registers only |
+| `h264mp_deblock_edge_h`, `h264bp_deblock_edge_h` | one source for both, in `dsp-neon-deblock`: 175 of 184 at the exact length, 117 at 183; `alpha_offset`/`alpha_table` in `a13`/`a14` and two pairs of spill slots swapped; 22,000 forms |
+| `h264mp_deblock_edge_v`, `h264bp_deblock_edge_v` | drafts in `dsp-neon-deblock`: 312 of 352 with nine parameters and the image's frame (2,900 forms), 85 of 168 (5,100 forms) |
+| `h264bp_deblock_mb` | draft in `dsp-neon-deblock`: 147 of 296, the second half matches; with `qp_clip` in a register from the start `tables` loses `b13`; 3,300 forms |
+| `h264mp_deblock_fetch_row` | draft in `dsp-neon-deblock`: 69 of 179, `a14` and `a15` swapped; 2,700 forms |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count; 2,500 more forms |
 | 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`) | draft in `dsp-opus-stuck-2`: 4 of 199, the order of four `lddw` in the epilogue (8 with the right epilogue); 8,700 more forms of split declarations and restore orders |
 | 0x8097bee0 (`ih264d_parse_pmb_cabac`) | draft in `dsp-neon-main-mb-2`: 31 of 344, 5 of 7 regions match: 0x20c-0x2b8 (`a3`/`a4` between `mb_num` and `mb_parth`), 0x3f4-0x464 (a store passes a load because of `restrict` on `cur_mb_info`); all `restrict` subsets and 120 store orders tried |
@@ -397,7 +407,7 @@ Words that differ of the function's length, best draft:
 | `h264mp_inter_predict` | draft in `dsp-opus-stuck-2`: 247 of 533 at the exact length: `dst_stride` gets `a15` before `dx`; `case` order, parameter types of the callees, 9,000 forms of the loop head |
 | `h264mp_store_mbs` (0x80961540, `ih264d_transfer_mb_group_data` with DMA) | draft in `dsp-opus-stuck-2`: 650 words for 645; the image reloads `mbaff` from the stack at each use, ours keeps it in `b11`; 1,700 forms of the shifts, DMA prototypes, return type |
 | 0x809056c0 (Main's `edge_rows_mp.c`) | `dsp-neon-layout-3`: 327 of 512; an empty function of 3 words follows it at 0x80905ec8 |
-| `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
+| `h264bp_inter_predict` | early draft |
 | 0x8098d8a0, 0x8098fda0 | drafts in `dsp-opus-base-mb`: 6 of 136 (stores of `position.y` and `position.x` and `a7`/`a8` swapped; 17,000 orders, places and types), 85 of 147 (copy of `mb_addr` in `a8`, order of the last stores; 34,000 forms) |
 | `aac_alg_free` | 6 of 48 words (a store and a load swapped; `#line` 1 to 2000, six store orders, pointer forms tried); the best other form has the image's schedule with object and instance in swapped registers |
 | `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5` |
