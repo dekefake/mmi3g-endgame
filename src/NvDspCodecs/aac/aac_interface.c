@@ -318,20 +318,24 @@ int aac_alg_alloc(const IALG_Params *params, const AacFunctions **parent, IALG_M
     return AAC_MEM_COUNT;
 }
 
-int aac_alg_free(IALG_Handle handle, IALG_MemRec * restrict records)
+int aac_alg_free(IALG_Handle handle, IALG_MemRec *records)
 {
     AacObject *object = (AacObject *)handle;
-    AacInstance *instance;
+    volatile AacInstance *instance;
     AacParams params;
+    AacState *state;
+    AacState *owner;
     int count = AAC_MEM_COUNT;
 
     if (object->instance.state) {
-        instance = (AacInstance *)((int)handle + 4);
+        instance = (volatile AacInstance *)((int)handle + 4);
         params.max_channels = instance->config.channels;
         count = aac_alg_alloc((const IALG_Params *)&params, 0, records);
-        records[AAC_MEM_STATE].base = instance->state;
+        state = instance->state;
+        owner = instance->state;
+        records[AAC_MEM_STATE].base = state;
         records[AAC_MEM_OBJECT].base = object;
-        records[AAC_MEM_SCRATCH].base = instance->state->scratch;
+        records[AAC_MEM_SCRATCH].base = owner->scratch;
         aac_detach_tables(object, records);
     }
     return count;

@@ -638,7 +638,7 @@
 807d5a60 b0 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_init 4.32 -o3 -ml3
 807d5d60 ac src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_change_channels 4.32 -o3 -ml3
 807d5fa0 a8 src/NvDspCodecs/drivers/mcbsp_md_init.c .text
-807d6120 c0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_free 4.32 -o2 -ml3 -mt -ms3 -mo
+807d6120 c0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_free 4.32 -o2 -ml3 -mt -ms3 -mo
 807d61e0 b0 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_free 4.32 -o3 -ml3
 807d6360 b8 src/NvDspCodecs/divx/divx_dma_channels.c .text:_divx_dma_change_channels 4.32 -o1 -ml3
 807d6960 bc src/NvDspCodecs/divx/divx_dma_channels.c .text:_divx_dma_init 4.32 -o1 -ml3
