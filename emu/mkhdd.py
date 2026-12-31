@@ -115,11 +115,11 @@ def basic(qemu, flash):
                 "-icount", "shift=2,sleep=on"], flash, False)
 
 
-def copy_speech(qemu, ifs, flash, path, speech):
+def fill_speech(qemu, ifs, flash, path, speech):
     cmd = [qemu, "-M", "mmi3g", *boot(ifs, flash),
            "-global", "mmi3g-fpga.region=" + os.environ.get("FW_REGION", "0"),
            "-drive", f"if=pflash,format=raw,file={flash}",
-           "-drive", f"if=ide,bus=0,unit=0,media=cdrom,file={speech}",
+           "-drive", "if=ide,bus=0,unit=0,media=cdrom" + (f",file={speech}" if speech else ""),
            "-drive", f"if=ide,bus=1,unit=1,format=raw,file={path}",
            "-display", "none", "-monitor", "none", "-serial", "null", "-serial", "stdio",
            "-icount", "shift=2,sleep=on"]
@@ -127,8 +127,8 @@ def copy_speech(qemu, ifs, flash, path, speech):
     out = [b""]
     try:
         wait(proc, out, b"# ", 300)
-        script = ["waitfor /mnt/sss/.boot 120", "waitfor /fs/cd0/tts 120", "mount -u /mnt/sss",
-                  "cp -R /fs/cd0/tts /fs/cd0/recog /mnt/sss/", "mount -ur /mnt/sss", "echo mkhdd-done"]
+        fill = ["waitfor /fs/cd0/tts 120", "cp -R /fs/cd0/tts /fs/cd0/recog /mnt/sss/"] if speech else ["mkdir /mnt/sss/tts"]
+        script = ["waitfor /mnt/sss/.boot 120", "mount -u /mnt/sss", *fill, "mount -ur /mnt/sss", "echo mkhdd-done"]
         proc.stdin.write(("\n".join(script) + "\n").encode())
         proc.stdin.flush()
         wait(proc, out, b"\nmkhdd-done", 1200)
@@ -143,14 +143,13 @@ def main():
         return
     if sys.argv[1] == "--extra":
         for i in range(int(sys.argv[2])):
-            LOGICAL.append((187, 1 * GIB))
+            LOGICAL.append((187, GIB // 2))
             DEVICES.append("hd0t187.%d" % (3 + i))
         del sys.argv[1:3]
     qemu, ifs, flash, path = sys.argv[1:5]
     partition(path + ".tmp")
     format_partitions(qemu, ifs, flash, path + ".tmp")
-    if len(sys.argv) > 5:
-        copy_speech(qemu, ifs, flash, path + ".tmp", sys.argv[5])
+    fill_speech(qemu, ifs, flash, path + ".tmp", sys.argv[5] if len(sys.argv) > 5 else None)
     os.rename(path + ".tmp", path)
 
 
