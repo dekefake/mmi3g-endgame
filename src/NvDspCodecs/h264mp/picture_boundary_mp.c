@@ -118,8 +118,24 @@ void h264mp_init_mb_group(H264Decoder *decoder, unsigned char level_idc)
     fn_807d9a00(decoder->dma[7], decoder->mbs_per_batch);
 }
 
-void fn_808fa258(H264Decoder *decoder, int size, unsigned char field_shift)
+void fn_808fa258(H264Decoder *decoder, unsigned size, unsigned char field_shift)
 {
+    unsigned char width = decoder->width_in_mbs;
+    unsigned used;
+    unsigned char count;
+    unsigned char columns = 0;
+
+    do {
+        columns += 2;
+        used = 886 + ((columns >> 1) * 8 + (columns >> 1) * 16) * 80 + decoder->luma_stride +
+               2 * decoder->chroma_stride + columns * 192u;
+    } while (used < size);
+    columns -= 2;
+    count = MIN(columns, (((width + 4) & 0x1ff) / 4) * 2);
+    count = MIN(count, 32);
+    decoder->batch_columns = count;
+    if (count == 0)
+        h264mp_error(44, decoder);
 }
 
 int h264mp_max_dpb_frames(const SequenceParameterSet *sps, H264Decoder *decoder)
