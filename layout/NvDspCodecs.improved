@@ -1,10 +1,12 @@
 # address size source section flags: sources compiled with -DIMPROVED for the improved image; a line replaces that of the same source and section in NvDspCodecs.functions
 80784040 3e54 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text
+80794b20 2970 src/NvDspCodecs/transfer/NvTransferScheduler.c .text
 8079e840 2304 src/NvDspCodecs/mixer/av_mixer.c .text
 807ad900 16b4 src/NvDspCodecs/drivers/mcbsp_md.c .text
 807b0620 1520 src/NvDspCodecs/wrappers/h264bpdec.c .text
 807b3200 1220 src/NvDspCodecs/mixer/NvMixer_Video.c .text
 807b4420 144 src/NvDspCodecs/drivers/mcbsp_md_link.c .text
 807b4580 60 src/NvDspCodecs/monitor/video_low_water.c .text
+807b45e0 80 src/NvDspCodecs/pcipic/pcipic_hook.c .text
 8085ca48 1c src/NvDspCodecs/mixer/NvMixer_Video.c .const
 809288e0 12d0 src/NvDspCodecs/h264/nal.c .text 4.32 -o2 -ml3 -mt -mi10

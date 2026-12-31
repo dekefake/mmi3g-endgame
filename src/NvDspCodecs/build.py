@@ -77,10 +77,20 @@ def build(b):
     improved = {name: list(units) for name, units in needs.items()}
     functions(b, improved, section, compilers, [["%x" % address, "%x" % size, source, name, *flags] for address, size, source, name, flags
                                                 in ticoff.lines(layout) if source in changed], layout, "improved/", " -DIMPROVED")
-    image(b, improved, layout, "improved/")
+    image(b, improved, layout, "improved/", pcipic)
 
 
-def image(b, needs, layout, place=""):
+def pcipic(b, program):
+    folder, tool = b.folder + "/pcipic", "$BINUTILS_TIC6X/bin/tic6x-elf-"
+    asm = b.run("improved/pcipic/pcipic.s", "%s -O2 -fno-builtin -mlong-calls -msdata=none -S -o $out $in" % CC, folder + "/pcipic.c",
+                needs=[folder + "/pcipic.h", folder + "/dsp.h"])
+    objects = [b.run("improved/pcipic/%s.o" % name, tool + "as -march=c64x -mlittle-endian -o $out $in", source)
+               for name, source in (("entry", folder + "/entry.s"), ("pcipic", asm))]
+    return b.run("improved/pcipic/pcipic.elf", tool + "ld -EL --no-warn-rwx-segments -T %s/pcipic.ld -R %s -o $out $in" % (folder, program),
+                 *objects, needs=[folder + "/pcipic.ld", program])
+
+
+def image(b, needs, layout, place="", added=None):
     *asm, script = b.run(["%sasm/%s.s" % (place, name) for name in needs] + [place + "asm/link.lds"],
                          "$python tools/dspasm.py $in %s %s %s %s $outdir/%sasm" % (LAYOUT, UNITS, layout, SYMBOLS, place), b.firmware(orig),
                          needs=[LAYOUT, UNITS, *layout.split("+"), SYMBOLS])
@@ -89,4 +99,5 @@ def image(b, needs, layout, place=""):
                for name, source in zip(needs, asm)]
     program = b.run(place + "NvDspCodecs.linked", "$BINUTILS_TIC6X/bin/tic6x-elf-ld -EL -e 0 --no-warn-rwx-segments -T %s "
                     "-o $out $in" % script, *objects, needs=[script])
-    b.run(place + out, "$python tools/dspelf.py $in %s $out" % LAYOUT, program, needs=[LAYOUT])
+    more = [added(b, program)] if added else []
+    b.run(place + out, "$python tools/dspelf.py %s %s $out %s" % (program, LAYOUT, " ".join(more)), program, *more, needs=[LAYOUT])

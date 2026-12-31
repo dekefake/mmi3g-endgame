@@ -7,9 +7,11 @@
 #ifdef IMPROVED
 #define MAX_WIDTH 800
 #define FIELD_ORDER 1
+#define QUEUE_PICTURE pcipic_queue_picture
 #else
 #define MAX_WIDTH 720
 #define FIELD_ORDER 0
+#define QUEUE_PICTURE video_display_queue_picture
 #endif
 
 typedef struct {
@@ -285,7 +287,7 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             h264bpdec_frame->pts_valid = h264bpdec_frame->pts ? 1 : 0;
             h264bpdec_frame->field_order = FIELD_ORDER;
             h264bpdec_frame->unknown_14 = 0;
-            video_display_queue_picture(codec, h264bpdec_frame);
+            QUEUE_PICTURE(codec, h264bpdec_frame);
             decoder->frame_needed = 1;
             out_args.display_count--;
             if (out_args.display_count) {
@@ -326,7 +328,7 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             h264bpdec_frame->pts_valid = h264bpdec_frame->pts ? 1 : 0;
             h264bpdec_frame->field_order = FIELD_ORDER;
             h264bpdec_frame->unknown_14 = 0;
-            video_display_queue_picture(codec, h264bpdec_frame);
+            QUEUE_PICTURE(codec, h264bpdec_frame);
             decoder->frame_needed = 1;
         }
         codec->flush = 0;
