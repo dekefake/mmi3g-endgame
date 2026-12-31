@@ -1,15 +1,15 @@
 # Emulator
 
 `emu/` is a QEMU machine for the 3G High (`-M mmi3g`) and the 3G Basic (`-M mmi3g-basic`, below): the SH7785 with its on-chip devices, and in time the board's
-chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav|hnav-us|hnav-cn|bnav [ifs]`
+chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav-eu|hnav-us|hnav-cn|bnav-eu [ifs]`
 boots the EU, US or Chinese High or the BNav; without a name it asks in a terminal and fails in a script. It takes the built card
-(`out/build-hnav/fw/card`, `FW=` another firmware directory; the stock `fw/` or `fw-bnav/` when no card is built) with the
+(`out/build-hnav-eu/fw/card`, `FW=` another firmware directory; the stock `fw/` or `fw-bnav-eu/` when no card is built) with the
 console on SCIF1 at stdio; Ctrl-A x quits. Without an `ifs` argument (or with `''`) the board boots what the flash
 holds, as the IPL does: each reset loads ifs-root from 0x780000, or ifs-emg from 0x1c0000 when ifs-root has no
 valid header, so an update written to the flash runs after its reboot. The Chinese ifs-root is too large for a `-kernel` boot
-next to its unpacked copy, so it only boots from the flash, where the stored image stays in place. `SD=<img>` inserts an SD card. The NOR flash is `out/emu-hnav/flash-card.bin` (`out/emu-hnav/flash.bin` for stock),
+next to its unpacked copy, so it only boots from the flash, where the stored image stays in place. `SD=<img>` inserts an SD card. The NOR flash is `out/emu-hnav-eu/flash-card.bin` (`out/emu-hnav-eu/flash.bin` for stock),
 which `emu/mkflash.py` builds from the firmware's partitions on first run and again when the card's efs-system is
-newer, so `make fw hnav` and the next run test the card's aad, adblink, A2DP and HMI changes. It keeps what the firmware
+newer, so `make fw hnav-eu` and the next run test the card's aad, adblink, A2DP and HMI changes. It keeps what the firmware
 writes to it, so delete it for a fresh unit. With the card, PSSBSSProcess.sh starts `aad` and `adblink` from
 `/mnt/efs-system/bin` as on the car.
 The package is `.#qemu-mmi3g`: nixpkgs' QEMU (sh4 only) with the files under `emu/qemu/`. `emu/qemu/mmi3g.patch` holds
@@ -28,25 +28,25 @@ real hardware and is the reference for what each step should print.
 
 ## Testing the card locally
 
-`make fw hnav` builds the card into `out/build-hnav/fw/card`; `emu/run.sh` builds `out/emu-hnav/flash-card.bin` (and on the first
-run `out/emu-hnav/hdd.img`, a few minutes) and boots it. Arguments after the first (the IFS, `''` for the card's) go to
+`make fw hnav-eu` builds the card into `out/build-hnav-eu/fw/card`; `emu/run.sh` builds `out/emu-hnav-eu/flash-card.bin` (and on the first
+run `out/emu-hnav-eu/hdd.img`, a few minutes) and boots it. Arguments after the first (the IFS, `''` for the card's) go to
 QEMU. A run with the Bluetooth phone, call audio, keys and a phone on USB:
 
-    mkdir -p out/emu-hnav/wav
-    PHONE=18d1:4ee7 emu/run.sh hnav '' -monitor unix:/tmp/mon.sock,server,nowait \
+    mkdir -p out/emu-hnav-eu/wav
+    PHONE=18d1:4ee7 emu/run.sh hnav-eu '' -monitor unix:/tmp/mon.sock,server,nowait \
       -chardev socket,id=serfpga1,path=/tmp/bt.sock,server=on,wait=off \
       -chardev socket,id=btpcm,path=/tmp/btpcm.sock,server=on,wait=off \
       -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
-      -global mmi3g-fpga.audio-dir=$PWD/out/emu-hnav/wav [-global mmi3g-fpga.audio-in=MIC.raw]
-    python3 emu/btphone.py -s /tmp/bt.sock -c /tmp/btctl.sock --keys out/emu-hnav/btkeys.txt \
-      --pcm /tmp/btpcm.sock --wav-dir out/emu-hnav/wav [--voice downlink.wav]
+      -global mmi3g-fpga.audio-dir=$PWD/out/emu-hnav-eu/wav [-global mmi3g-fpga.audio-in=MIC.raw]
+    python3 emu/btphone.py -s /tmp/bt.sock -c /tmp/btctl.sock --keys out/emu-hnav-eu/btkeys.txt \
+      --pcm /tmp/btpcm.sock --wav-dir out/emu-hnav-eu/wav [--voice downlink.wav]
 
 - The console is the shell (`cat /tmp/aad.log`, `cat /tmp/adblink.log`, `sloginfo`; no pipes). The HMI is up
   about 2 minutes into a boot; the Telephone screen shows the Bluetooth state some 45 s later.
 - Keys and screendumps: `emu/ioc-key.py -s /tmp/ioc.sock -m /tmp/mon.sock tel wait:3 shot:/tmp/tel.png`
   (`keys` lists the names; `sk-se` and `sk-sw` are the lower soft keys, Answer and End call in a call). Waits
   are guest seconds; a key pressed while a popup still fades in is lost.
-- `PANEL=1 emu/run.sh hnav` opens the screen in a window and the control panel (`emu/panel.py`) in another, with
+- `PANEL=1 emu/run.sh hnav-eu` opens the screen in a window and the control panel (`emu/panel.py`) in another, with
   the key lights the HMI sets. It replaces `-chardev ...,id=ioc`: the panel is QEMU's client and listens on
   `/tmp/ioc.sock` itself, so `ioc-key.py`, `ioc-vehicle.py` and `dtc.py` work next to it. Click or hold a key; scroll over a
   knob or drag the control knob's ring to turn it; click its cap to push it and drag the cap for the joystick;
@@ -74,7 +74,7 @@ QEMU. A run with the Bluetooth phone, call audio, keys and a phone on USB:
   the next at the end of each (AVRCP track reached end and track changed, the stream continues) and stops after
   the fourth (status stopped). After a pause or stop the phone streams silence until its SUSPEND 3 s later.
   btphone paces the stream by the guest clock from `--pcm`.
-- Audio lands in `out/emu-hnav/wav`: `amp-out-NNN.wav` is the mixed speaker output, `amp-sinkN-NNN.wav` what
+- Audio lands in `out/emu-hnav-eu/wav`: `amp-out-NNN.wav` is the mixed speaker output, `amp-sinkN-NNN.wav` what
   amplifier sink N adds to it (1 radio, 2 phone, ringtone and other announcements, 4 SDS), `<port>-NNN.wav` each FPGA port (`BT-Tr` channel 1 to the phone, 2 to the speakers;
   `MicINRefBTNad` the 8-voice capture), and btphone writes `phone-uplink-NNN.wav`, what the far end hears.
   `audio-in` is raw 16-bit 8-voice 11025 Hz (microphones on voices 5 and 6, 1-based); `--voice` an 8 kHz mono
@@ -121,10 +121,10 @@ over MOST bridged to slirp reaches the host at 10.0.0.20; `aa-phone` (`tools/aa-
 the media (4), guidance (5), system (6) and mic (7) channels, tones paced by `aad`'s 1 s pings (the guest's
 clock, so `-icount` needs no care), and the mic it receives saved as a 16 kHz WAV:
 
-    emu/run.sh hnav '' -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
+    emu/run.sh hnav-eu '' -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
       -netdev user,id=most,net=10.0.0.0/24,host=10.0.0.20 -global mmi3g-fpga.most-netdev=most \
-      -global mmi3g-fpga.audio-dir=$PWD/out/emu-hnav/wav -global mmi3g-fpga.audio-in=MIC.raw
-    out/aa-host/aa-phone -o out/emu-hnav/wav/aa-mic.wav wait:4 guide:3 wait:8 media:0 wait:30 guide:3 wait:8 \
+      -global mmi3g-fpga.audio-dir=$PWD/out/emu-hnav-eu/wav -global mmi3g-fpga.audio-in=MIC.raw
+    out/aa-host/aa-phone -o out/emu-hnav-eu/wav/aa-mic.wav wait:4 guide:3 wait:8 media:0 wait:30 guide:3 wait:8 \
       voice:1 mic:4 guide:3:700 wait:8 voice:0 stop:media focus:4 wait:4 quit
 
 - With the radio playing, on the console: `touch /tmp/aad.hold`, `slay aad`, then
@@ -167,9 +167,9 @@ config size and context fixes above, the graph failed with `MME:_play: Could not
 
 The card goes onto a stock unit the way FLASHING.md does it on the car:
 
-    rm -f out/emu-hnav/flash.bin out/emu-hnav/flash.secsi
+    rm -f out/emu-hnav-eu/flash.bin out/emu-hnav-eu/flash.secsi
     emu/mksd.sh
-    FW=fw SD=out/emu-hnav/sd-card.img emu/run.sh hnav '' -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
+    FW=fw SD=out/emu-hnav-eu/sd-card.img emu/run.sh hnav-eu '' -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
       -monitor unix:/tmp/mon.sock,server,nowait
 
 With `emu/ioc-key.py`: `setup+back:6` opens the red engineering menu (Train Version empty, MU Software 0187;
@@ -190,7 +190,7 @@ From the card to a newer card the whole update runs without a key after Start: t
 metainfo without the Retry popup (at the point where stock shows it), flashes, and finishes as above
 (2001 to 2002 tested).
 
-The BNav takes its card the same way (stock K0260 to 2001 tested, SD image from `emu/mksd.sh out/build-bnav/fw/card`):
+The BNav takes its card the same way (stock K0260 to 2001 tested, SD image from `emu/mksd.sh out/build-bnav-eu/fw/card`):
 the device selection lists MU9304 "S" with only ifs-root and efs-system "Y", stock needs the one Retry, both flash in
 about 7 minutes of wall time, and the unit comes back into Radio FM by itself. The flash then holds both images of the card
 byte for byte, with IPL, FPGA, ifs-emg and efs-extended unchanged, and Bluetooth audio works on it.
@@ -212,8 +212,8 @@ gives a summary with MuIOC and MuINIC NOK, and Continue and Abort documentation 
 reports IOCBoloMode 1, as the model leaves its bootloader only on a KWP ECUReset. What the IOC client
 (`CSWDLIocClient`, the jobs `CHBJobIOCErase`/`Program`/`Verify` on `/dev/ipc/ch7`) waits for in the bootloader boot
 is open. The SWDL reads a module's installed version
-from the version file in the flashed image (`etc/version/*-version.txt`, which `make fw hnav` writes from
-`version-hnav.txt`), not from metainfo: a card whose metainfo alone is bumped flashes and then shows NOK
+from the version file in the flashed image (`etc/version/*-version.txt`, which `make fw hnav-eu` writes from
+`version-hnav-eu.txt`), not from metainfo: a card whose metainfo alone is bumped flashes and then shows NOK
 ("2001 -> 2001"), and the card keeps that summary on screen.
 
 ## The board
@@ -1141,7 +1141,7 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
   two eject cycles, with and without an SD card): the track plays again about 1 s after the store comes back.
   `-drive if=ide,bus=0,unit=0,media=cdrom` and `-drive
   if=ide,bus=1,unit=1,file=...` give `/dev/cd0` and `/dev/hd0`; `emu/run.sh` adds both. `emu/mkhdd.py` builds the
-  sparse 40 GB `out/emu-hnav/hdd.img` as the car's disk: primaries of type 79 (`/mnt/sss`), 77 (`/mnt/nav`) and 187
+  sparse 40 GB `out/emu-hnav-eu/hdd.img` as the car's disk: primaries of type 79 (`/mnt/sss`), 77 (`/mnt/nav`) and 187
   (`/mnt/gracenode`), logicals 78 (`/mnt/mediadisk`), 187 (`/mnt/mmebackup1`) and 187 (`/mnt/persistence`), in
   srv-hddmgr's order. The sizes are guesses. It boots the emulator once and formats them with the firmware's
   `mkqnx6fs`, as `format-hdd` does, under `-icount shift=2,sleep=on` (about 4 minutes on devbox). Without
@@ -1389,7 +1389,7 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
 
 `-M mmi3g-basic` boots the BNav (`BNav_EU_K0260_1_D1`, MU9304) to the Java HMI on its 400x240 screen with
 MMI3GApplication, PSSBSSProcess and mme-becker running. It is the same board with FPGA 10EE:9304 and no NV18, DM642
-or HDD; ifs-root sits at 0x580000. `emu/run.sh bnav` boots it, with its flash in `out/emu-bnav`. On first run it builds
+or HDD; ifs-root sits at 0x580000. `emu/run.sh bnav-eu` boots it, with its flash in `out/emu-bnav-eu`. On first run it builds
 the flash with `sss/general` from the update's second disc (`2/sssGen`; efs-persist stays empty: the High's factory
 image is larger than the BNav's partition), then runs `emu/mkhdd.py --basic <qemu> <flash>`, the efs-persist first
 boot without a disk.

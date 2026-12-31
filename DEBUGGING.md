@@ -29,7 +29,7 @@ Two ways to get them:
 
 - Through the phone: `tools/mmi.sh log` (or `mmi log` in Termux) saves sloginfo, pidin, the adblink log and the
   versions; `tools/mmi.sh pull <path>...` fetches the rest. See "Shell on the car through the phone" below.
-- Log card, without a phone or PC: `make showScreen hnav`, then `tools/log_card.sh <dir>` and copy `<dir>` to the root
+- Log card, without a phone or PC: `make showScreen hnav-eu`, then `tools/log_card.sh <dir>` and copy `<dir>` to the root
   of an empty FAT32 SD card. On insert the MMI shows a blue "Copying" screen, then green "Copied" or red "Failed",
   and the card holds `logs/<n>/` with every log above and `slog.txt`. A card holding `copie_scr.sh` is never
   played as a media source.
@@ -131,7 +131,7 @@ exits for any reason the script runs the flashed adblink in the same loop as the
 hangs costs the link, and a restart of the unit brings back the flashed one in every case.
 
 ```sh
-tools/mmi.sh push out/build-hnav/fw/adblink-ram /fs/tmpfs/adblink
+tools/mmi.sh push out/build-hnav-eu/fw/adblink-ram /fs/tmpfs/adblink
 tools/mmi.sh push tools/adblink-ram.sh /tmp/adblink-ram.sh
 tools/mmi.sh run 'sh /tmp/adblink-ram.sh /fs/tmpfs/adblink > /dev/null 2>&1 < /dev/null &'
 ```

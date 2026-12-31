@@ -33,7 +33,7 @@ UPSTREAM = {
     "de/audi/tghu/dsitrace/appender/Watchdog.java": "ant/org/apache/tools/ant/util/Watchdog.java",
     "de/audi/tghu/dsitrace/extension/mmecli/ProcessDestroyer.java": "ant/org/apache/tools/ant/taskdefs/ProcessDestroyer.java",
 }
-OUT = os.path.join(ROOT, "out/dsitracer" if lsd.FW == "hnav" else "out/dsitracer-" + lsd.FW)
+OUT = os.path.join(ROOT, "out/dsitracer" if lsd.FW == "hnav-eu" else "out/dsitracer-" + lsd.FW)
 ORIG = os.path.join(ROOT, "firmware/%sefs-system_41/lsd/DSITracer.jar" % lsd.TREE)
 JAR = os.path.join(OUT, "DSITracer.jar")
 BUILT = (2009, 11, 3, 8, 51, 20)

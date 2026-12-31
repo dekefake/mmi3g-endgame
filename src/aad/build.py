@@ -1,6 +1,6 @@
 out = "aad"
 outs = "iomplay vidctl tlsbench"
-fw = "hnav hnav-us hnav-cn"
+fw = "hnav-eu hnav-us hnav-cn"
 files = {
     "efs+:bin/aad": "aad",
     "efs+:bin/vcapctl": "vcapctl",

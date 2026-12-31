@@ -10,7 +10,7 @@ TOOLS = ["unlink.py", "jar2jxe.py", "jxe_cporder.py", "jxe_peephole.py", "jxe_ut
 
 
 def files(fw):
-    folder, icons = ("HMISystemEvolution", POPUP) if fw != "bnav" else ("HMISystemBasic", POPUP + POPUP_BASIC)
+    folder, icons = ("HMISystemEvolution", POPUP) if fw != "bnav-eu" else ("HMISystemBasic", POPUP + POPUP_BASIC)
     images = ["lsd/images/%s/%d.png" % (folder, icon) for icon in icons]
     return {"efs+:" + image: "src/" + image for image in images}
 

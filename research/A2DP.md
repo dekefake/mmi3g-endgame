@@ -10,7 +10,7 @@ runs when its object is in `layout/<binary>.pinned` and the stock function has a
 
 ## Config
 
-All in `src/config/`, built into efs-system and ifs-root by `make fw hnav`.
+All in `src/config/`, built into efs-system and ifs-root by `make fw hnav-eu`.
 
 | File | Change |
 |---|---|
