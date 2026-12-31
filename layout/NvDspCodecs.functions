@@ -627,7 +627,7 @@
 807cf800 1bc src/NvDspCodecs/transfer/NvTransferSchedulerTimer.c .text
 807d0280 190 src/NvDspCodecs/transfer/NvTransferSchedulerSem.c .text
 807d0420 18c src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_control 4.32 -o3 -ml3
-807d0760 1a0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_alloc 4.32 -o2 -ml3 -mt -ms3 -mo
+807d0760 1a0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_alloc 4.32 -o2 -ml3 -mt -ms3 -mo
 807d1120 170 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_init 4.32 -o3 -ml3
 807d2200 14c src/NvDspCodecs/transfer/NvTransferSchedulerNotify.c .text
 807d2720 138 src/NvDspCodecs/transfer/NvTransferSchedulerMemSupport.c .text
@@ -1183,7 +1183,7 @@
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
 809a2de0 ca0 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_calculate_bits -o2 --symdebug:none -mt -mh
 809a3a80 d40 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_pack_frame -o2 --symdebug:none -mt -mh
-809a47c0 680 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_matrix_8_subbands -o2 --symdebug:none -mt -mh
+809a47c0 680 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_matrix_8_subbands -o2 --symdebug:none -mt -mh
 809a4e40 19c src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_matrix_4_subbands -o2 --symdebug:none -mt -mh
 809a4fdc 1a0 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_4_subbands -o2 --symdebug:none -mt -mh
 809a517c 1f4 src/NvDspCodecs/sbcenc/sbcenc.c .gap=_sbcenc_analyze_8_subbands -o2 --symdebug:none -mt -mh
@@ -1219,7 +1219,7 @@
 809b9980 3c src/NvDspCodecs/divx3/divx3_row_copy.c .text:_fn_809b9980 4.32 -o2 -ml3
 809b9d00 40 src/NvDspCodecs/aac/aac_adts.c .text=_aac_align_bits 4.32 -o2 -ml3 -mt -ms2
 809b9d40 638 src/NvDspCodecs/aac/aac_adts.c .text=_aac_read_program_config 4.32 -o2 -ml3 -mt -ms2
-809ba378 3b0 src/NvDspCodecs/aac/aac_adts.c .gap=_aac_read_audio_specific_config 4.32 -o2 -ml3 -mt -ms2
+809ba378 3b0 src/NvDspCodecs/aac/aac_adts.c .text=_aac_read_audio_specific_config 4.32 -o2 -ml3 -mt -ms2
 809ba728 234 src/NvDspCodecs/aac/aac_adts.c .text=_adif_read_header 4.32 -o2 -ml3 -mt -ms2
 809ba95c 50 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_syncword 4.32 -o2 -ml3 -mt -ms2
 809ba9ac dc src/NvDspCodecs/aac/aac_adts.c .text=_adts_find_syncword 4.32 -o2 -ml3 -mt -ms2

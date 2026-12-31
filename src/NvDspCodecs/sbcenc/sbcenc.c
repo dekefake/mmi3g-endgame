@@ -483,7 +483,9 @@ int sbcenc_pack_frame(uint8_t *data, struct sbc_frame *frame, size_t len, int *w
 
 static inline int sbcenc_add(int a, int b)
 {
-	return _sadd(a, b);
+	int sum = _sadd(a, b);
+
+	return sum;
 }
 
 static inline int32_t sbcenc_mul(int32_t a, int32_t b)
@@ -508,13 +510,13 @@ void sbcenc_matrix_8_subbands(struct sbc_encoder_state *state)
 	int i;
 
 	a0 = sbcenc_add(Y[0], Y[8]);
-	c0 = Y[4];
-	b0 = sbcenc_add(Y[2], Y[6]);
-	d0 = SUB(Y[10], Y[14]);
 	a1 = sbcenc_add(Y[1], Y[7]);
+	b0 = sbcenc_add(Y[2], Y[6]);
 	b1 = sbcenc_add(Y[3], Y[5]);
-	d1 = SUB(Y[11], Y[13]);
+	c0 = Y[4];
 	c1 = SUB(Y[9], Y[15]);
+	d0 = SUB(Y[10], Y[14]);
+	d1 = SUB(Y[11], Y[13]);
 
 	t0 = sbcenc_mul(c0, sbc_cos_matrix_8[0][4]);
 

@@ -260,57 +260,59 @@ int aac_alg_control(void)
 
 int aac_alg_alloc(const IALG_Params *params, const AacFunctions **parent, IALG_MemRec *records)
 {
-    int channels, size;
+    const AacParams *create;
+    int channels;
+    int size;
 
-    if (!params) {
-        params = (const IALG_Params *)&var_8081c80c;
+    if ((create = (const AacParams *)params) == 0) {
+        create = &var_8081c80c;
     }
-    channels = ((const AacParams *)params)->max_channels;
+    channels = create->max_channels;
     if (channels != 2) {
         channels = 2;
     }
     size = aac_state_size(channels);
 
     records[AAC_MEM_OBJECT].size = sizeof(AacObject);
-    records[AAC_MEM_OBJECT].space = IALG_DARAM0;
     records[AAC_MEM_OBJECT].base = 0;
     records[AAC_MEM_OBJECT].alignment = 8;
+    records[AAC_MEM_OBJECT].space = IALG_DARAM0;
     records[AAC_MEM_OBJECT].attrs = IALG_PERSIST;
 
-    records[AAC_MEM_STATE].size = size + aac_core_size() * channels + channels * 32 + sizeof(AacState);
-    records[AAC_MEM_STATE].space = IALG_ESDATA;
+    records[AAC_MEM_STATE].size = size + aac_core_size() * channels + (channels * 32 + sizeof(AacState));
     records[AAC_MEM_STATE].base = 0;
     records[AAC_MEM_STATE].alignment = 8;
+    records[AAC_MEM_STATE].space = IALG_ESDATA;
     records[AAC_MEM_STATE].attrs = IALG_PERSIST;
 
     records[AAC_MEM_SCRATCH].size = 8192;
-    records[AAC_MEM_SCRATCH].space = IALG_DARAM0;
     records[AAC_MEM_SCRATCH].base = 0;
     records[AAC_MEM_SCRATCH].alignment = 8;
+    records[AAC_MEM_SCRATCH].space = IALG_DARAM0;
     records[AAC_MEM_SCRATCH].attrs = IALG_SCRATCH;
 
     records[AAC_MEM_DECODE_TABLES].size = sizeof(AacDecodeTables);
-    records[AAC_MEM_DECODE_TABLES].space = IALG_DARAM0;
     records[AAC_MEM_DECODE_TABLES].base = (void *)&aac_decode_tables;
     records[AAC_MEM_DECODE_TABLES].alignment = 8;
+    records[AAC_MEM_DECODE_TABLES].space = IALG_DARAM0;
     records[AAC_MEM_DECODE_TABLES].attrs = IALG_WRITEONCE;
 
     records[AAC_MEM_FILTERBANK_TABLES].size = sizeof aac_filterbank_tables;
-    records[AAC_MEM_FILTERBANK_TABLES].space = IALG_DARAM0;
     records[AAC_MEM_FILTERBANK_TABLES].base = (void *)&aac_filterbank_tables;
     records[AAC_MEM_FILTERBANK_TABLES].alignment = 8;
+    records[AAC_MEM_FILTERBANK_TABLES].space = IALG_DARAM0;
     records[AAC_MEM_FILTERBANK_TABLES].attrs = IALG_WRITEONCE;
 
     records[AAC_MEM_SECTION_TABLES].size = sizeof(AacSectionTables);
-    records[AAC_MEM_SECTION_TABLES].space = IALG_DARAM0;
     records[AAC_MEM_SECTION_TABLES].base = (void *)&aac_section_tables;
     records[AAC_MEM_SECTION_TABLES].alignment = 8;
+    records[AAC_MEM_SECTION_TABLES].space = IALG_DARAM0;
     records[AAC_MEM_SECTION_TABLES].attrs = IALG_WRITEONCE;
 
     records[AAC_MEM_RESERVED_TABLE].size = sizeof(AacReservedTable);
-    records[AAC_MEM_RESERVED_TABLE].space = IALG_DARAM0;
     records[AAC_MEM_RESERVED_TABLE].base = (void *)&var_8098d798;
     records[AAC_MEM_RESERVED_TABLE].alignment = 8;
+    records[AAC_MEM_RESERVED_TABLE].space = IALG_DARAM0;
     records[AAC_MEM_RESERVED_TABLE].attrs = IALG_WRITEONCE;
 
     return AAC_MEM_COUNT;
