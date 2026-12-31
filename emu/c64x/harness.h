@@ -44,5 +44,13 @@ void dsp_set_trace(Dsp *d, int on);
 const char *dsp_error(Dsp *d);
 uint64_t dsp_cycles(Dsp *d);
 uint64_t dsp_insns(Dsp *d);
+/* Runs cycles from pc (1 = from where it stands), without a return address. */
+int dsp_step(Dsp *d, uint32_t pc, uint64_t cycles);
+void dsp_reset(Dsp *d);
+uint32_t dsp_creg(Dsp *d, unsigned reg);
+void dsp_set_creg(Dsp *d, unsigned reg, uint32_t value);
+uint32_t dsp_pc(Dsp *d);
+void dsp_raise_irq(Dsp *d, unsigned line);
+void dsp_invalidate(Dsp *d, uint32_t address, uint32_t size);
 
 #endif

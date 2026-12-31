@@ -248,22 +248,41 @@ static inline void wl(C64xCpu *c, const C64xOp *o, uint64_t v)
     c->r[o->dst + 1] = (v >> 32) & 0xff;
 }
 
-static inline void set_sat(C64xCpu *c)
+#define SAT_FLAG (C64X_NREGS + C64X_SHADOWS)
+
+/* SAT rises one cycle after the result is written. */
+static inline void set_sat(C64xCpu *c, unsigned delay)
 {
-    c->cr[C64X_CSR] |= C64X_CSR_SAT;
+    unsigned slot = (c->cycle + delay) & 7;
+    C64xPending *q = &c->wq[slot];
+
+    q->e[q->n].reg = SAT_FLAG;
+    q->e[q->n].value = 1;
+    q->n++;
+    c->wmask |= 1u << slot;
+}
+
+uint32_t c64x_csr(C64xCpu *c)
+{
+    return c->cr[C64X_CSR] | (c->r[SAT_FLAG] ? C64X_CSR_SAT : 0);
+}
+
+static inline uint32_t sat32d(C64xCpu *c, int64_t v, unsigned delay)
+{
+    if (v > INT32_MAX) {
+        set_sat(c, delay);
+        return INT32_MAX;
+    }
+    if (v < INT32_MIN) {
+        set_sat(c, delay);
+        return (uint32_t)INT32_MIN;
+    }
+    return (uint32_t)v;
 }
 
 static inline uint32_t sat32(C64xCpu *c, int64_t v)
 {
-    if (v > INT32_MAX) {
-        set_sat(c);
-        return INT32_MAX;
-    }
-    if (v < INT32_MIN) {
-        set_sat(c);
-        return (uint32_t)INT32_MIN;
-    }
-    return (uint32_t)v;
+    return sat32d(c, v, 1);
 }
 
 static inline uint64_t sat40(C64xCpu *c, int64_t v)
@@ -271,11 +290,11 @@ static inline uint64_t sat40(C64xCpu *c, int64_t v)
     const int64_t max = 0x7fffffffffll, min = -0x8000000000ll;
 
     if (v > max) {
-        set_sat(c);
+        set_sat(c, 1);
         return max;
     }
     if (v < min) {
-        set_sat(c);
+        set_sat(c, 1);
         return (uint64_t)min & MASK40;
     }
     return (uint64_t)v & MASK40;
@@ -432,7 +451,7 @@ static inline uint32_t sshl(C64xCpu *c, uint32_t v, unsigned n)
         if (!v) {
             return 0;
         }
-        set_sat(c);
+        set_sat(c, 1);
         return (int32_t)v < 0 ? (uint32_t)INT32_MIN : (uint32_t)INT32_MAX;
     }
     wide = (int64_t)((uint64_t)S32(v) << n);
@@ -481,10 +500,11 @@ X(MVC_TO)
 
     switch (o->imm) {
     case C64X_AMR:
-        c->cr[C64X_AMR] = v;
+        c->cr[C64X_AMR] = v & 0x03ffffff;
         break;
     case C64X_CSR:
-        c->cr[C64X_CSR] = (c->cr[C64X_CSR] & 0xffff0100) | (v & 0xfeff);
+        c->cr[C64X_CSR] = (c->cr[C64X_CSR] & 0xffff0100) | (v & 0xfcff);
+        c->r[SAT_FLAG] = v >> 9 & 1;
         break;
     case C64X_IFR:
         c->cr[C64X_IFR] |= v & 0xfff0;
@@ -521,7 +541,10 @@ X(MVC_FROM)
     case C64X_PCE1:
         W(o->pc & ~31u);
         break;
-    case C64X_AMR: case C64X_CSR: case C64X_IFR: case C64X_IER: case C64X_IRP: case C64X_NRP: case C64X_GFPGFR:
+    case C64X_CSR:
+        W(c64x_csr(c));
+        break;
+    case C64X_AMR: case C64X_IFR: case C64X_IER: case C64X_IRP: case C64X_NRP: case C64X_GFPGFR:
         W(c->cr[o->imm]);
         break;
     default:
@@ -630,7 +653,7 @@ X(SPACK2)
     hi = (uint32_t)clamp((int32_t)A, -32768, 32767) & 0xffff;
     lo = (uint32_t)clamp((int32_t)B, -32768, 32767) & 0xffff;
     if ((int32_t)A != (int16_t)hi || (int32_t)B != (int16_t)lo) {
-        set_sat(c);
+        set_sat(c, 1);
     }
     W(hi << 16 | lo);
 }
@@ -682,21 +705,21 @@ MUL2(MPYLHU, UL(A) * UH(B))
 MUL2(MPYLSHU, SL(A) * (int32_t)UH(B))
 MUL2(MPYLUHS, (int32_t)UL(A) * SH(B))
 
-static inline uint32_t smpy(C64xCpu *c, int32_t a, int32_t b)
+static inline uint32_t smpy(C64xCpu *c, int32_t a, int32_t b, unsigned delay)
 {
     int32_t p = a * b;
 
     if (p == 0x40000000) {
-        set_sat(c);
+        set_sat(c, delay);
         return INT32_MAX;
     }
     return (uint32_t)p << 1;
 }
 
-MUL2(SMPY, smpy(c, SL(A), SL(B)))
-MUL2(SMPYH, smpy(c, SH(A), SH(B)))
-MUL2(SMPYHL, smpy(c, SH(A), SL(B)))
-MUL2(SMPYLH, smpy(c, SL(A), SH(B)))
+MUL2(SMPY, smpy(c, SL(A), SL(B), 2))
+MUL2(SMPYH, smpy(c, SH(A), SH(B), 2))
+MUL2(SMPYHL, smpy(c, SH(A), SL(B), 2))
+MUL2(SMPYLH, smpy(c, SL(A), SH(B), 2))
 
 static inline void later64(C64xCpu *c, const C64xOp *o, uint64_t v)
 {
@@ -738,6 +761,29 @@ X(DOTPU4)
     later(c, o->dst, v, 3);
 }
 
+X(GMPY4)
+{
+    uint32_t control = c->cr[C64X_GFPGFR], r = 0;
+    unsigned bits = (control >> 24 & 7) + 1;
+    uint32_t poly = 1u << bits | (control & 0xff);
+
+    for (int k = 0; k < 32; k += 8) {
+        uint32_t a = A >> k & 0xff, b = B >> k & 0xff, p = 0;
+        for (int i = 0; i < 8; i++) {
+            if (b >> i & 1) {
+                p ^= a << i;
+            }
+        }
+        for (int i = 14; i >= (int)bits; i--) {
+            if (p >> i & 1) {
+                p ^= poly << (i - bits);
+            }
+        }
+        r |= (p & 0xff) << k;
+    }
+    later(c, o->dst, r, 3);
+}
+
 X(MPYHI) { later64(c, o, (uint64_t)((int64_t)SH(A) * S32(B))); }
 X(MPYLI) { later64(c, o, (uint64_t)((int64_t)SL(A) * S32(B))); }
 X(MPYHIR) { later(c, o->dst, (uint32_t)(((int64_t)SH(A) * S32(B) + 0x4000) >> 15), 3); }
@@ -751,8 +797,8 @@ X(MPY2)
 
 X(SMPY2)
 {
-    later(c, o->dst, smpy(c, SL(A), SL(B)), 3);
-    later(c, o->dst + 1, smpy(c, SH(A), SH(B)), 3);
+    later(c, o->dst, smpy(c, SL(A), SL(B), 4), 3);
+    later(c, o->dst + 1, smpy(c, SH(A), SH(B), 4), 3);
 }
 
 X(MPYU4)
@@ -781,7 +827,7 @@ X(ROTLI) { unsigned n = I & 31; later(c, o->dst, n ? B << n | B >> (32 - n) : B,
 static inline uint32_t shift_var(C64xCpu *c, uint32_t v, int32_t n)
 {
     n = clamp(n, -31, 31);
-    return n >= 0 ? sat32(c, (int64_t)((uint64_t)S32(v) << n)) : (uint32_t)((int32_t)v >> -n);
+    return n >= 0 ? sat32d(c, (int64_t)((uint64_t)S32(v) << n), 2) : (uint32_t)((int32_t)v >> -n);
 }
 
 X(SSHVL) { later(c, o->dst, shift_var(c, B, (int32_t)A), 1); }

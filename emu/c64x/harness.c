@@ -264,3 +264,29 @@ void dsp_set_trace(Dsp *d, int on) { d->cpu.tracing = on; }
 const char *dsp_error(Dsp *d) { return d->error; }
 uint64_t dsp_cycles(Dsp *d) { return d->cpu.cycle; }
 uint64_t dsp_insns(Dsp *d) { return d->cpu.insns; }
+
+int dsp_step(Dsp *d, uint32_t pc, uint64_t cycles)
+{
+    C64xStop stop;
+
+    if (pc != 1) {
+        d->cpu.pc = pc;
+    }
+    stop = c64x_run(&d->cpu, cycles);
+    if (stop == C64X_STOP_ERROR) {
+        return fail(d, "%s (pc %08x, cycle %llu)", d->cpu.error, d->cpu.pc, (unsigned long long)d->cpu.cycle);
+    }
+    return stop;
+}
+
+void dsp_reset(Dsp *d)
+{
+    c64x_reset(&d->cpu, 0);
+    d->error[0] = 0;
+}
+
+uint32_t dsp_creg(Dsp *d, unsigned reg) { return reg == C64X_CSR ? c64x_csr(&d->cpu) : d->cpu.cr[reg]; }
+void dsp_set_creg(Dsp *d, unsigned reg, uint32_t value) { d->cpu.cr[reg] = value; }
+uint32_t dsp_pc(Dsp *d) { return d->cpu.pc; }
+void dsp_raise_irq(Dsp *d, unsigned line) { c64x_raise_irq(&d->cpu, line); }
+void dsp_invalidate(Dsp *d, uint32_t address, uint32_t size) { c64x_invalidate(&d->cpu, address, size); }

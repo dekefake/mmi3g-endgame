@@ -141,7 +141,7 @@ static const Def m_ext[32] = {
     [0x0c] = M4("dotp2", F_RRR, DOTP2), [0x0b] = M4("dotp2", F_RRQ, DOTP2_L), [0x09] = M4("dotpn2", F_RRR, DOTPN2),
     [0x07] = M4("dotpnrsu2", F_RRR, DOTPNRSU2), [0x0d] = M4("dotprsu2", F_RRR, DOTPRSU2),
     [0x02] = M4("dotpsu4", F_RRR, DOTPSU4), [0x06] = M4("dotpu4", F_RRR, DOTPU4),
-    [0x14] = M4("mpyhi", F_RRQ, MPYHI), [0x10] = M4("mpyhir", F_RRR, MPYHIR),
+    [0x11] = M4("gmpy4", F_RRR, GMPY4), [0x14] = M4("mpyhi", F_RRQ, MPYHI), [0x10] = M4("mpyhir", F_RRR, MPYHIR),
     [0x15] = M4("mpyli", F_RRQ, MPYLI), [0x0e] = M4("mpylir", F_RRR, MPYLIR),
     [0x05] = M4("mpysu4", F_RRQ, MPYSU4), [0x04] = M4("mpyu4", F_RRQ, MPYU4),
     [0x00] = M4("mpy2", F_RRQ, MPY2), [0x01] = M4("smpy2", F_RRQ, SMPY2),
@@ -564,7 +564,7 @@ int c64x_format(const C64xInsn *in, char *out, size_t size)
         sprintf(ops, "%d", in->imm);
         break;
     case F_MVCTO:
-        sprintf(ops, "%s,%s", reg(in->s2, a), creg_names[in->csta] ? creg_names[in->csta] : "?");
+        sprintf(ops, "%s,%s", reg(in->s2, a), in->csta == C64X_IFR ? "isr" : creg_names[in->csta] ? creg_names[in->csta] : "?");
         break;
     case F_MVCFROM:
         sprintf(ops, "%s,%s", creg_names[in->csta] ? creg_names[in->csta] : "?", reg(in->dst, c));

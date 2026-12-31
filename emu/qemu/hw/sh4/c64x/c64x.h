@@ -79,7 +79,7 @@ typedef struct C64xPending {
 } C64xPending;
 
 struct C64xCpu {
-    uint32_t r[C64X_NREGS + C64X_SHADOWS];
+    uint32_t r[C64X_NREGS + C64X_SHADOWS + 1];
     uint32_t cr[C64X_NCREGS];
     uint32_t pc;
     uint64_t cycle;
@@ -133,6 +133,8 @@ void c64x_settle(C64xCpu *c);
 /* Ends the run with C64X_STOP_ERROR; the first message is kept in c->error until the next reset. */
 void c64x_fail(C64xCpu *c, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
+/* CSR with the SAT bit, which the core keeps apart. */
+uint32_t c64x_csr(C64xCpu *c);
 uint64_t c64x_read(C64xCpu *c, uint32_t addr, unsigned size);
 void c64x_write(C64xCpu *c, uint32_t addr, unsigned size, uint64_t value);
 
