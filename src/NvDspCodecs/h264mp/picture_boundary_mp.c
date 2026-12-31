@@ -439,8 +439,8 @@ int h264mp_start_picture(H264Decoder *decoder, unsigned short frame_num, int poc
                 (*p) = 0;
             decoder->default_mb = (CabacMbInfo *)def;
         }
-        decoder->unknown_38d = 1;
         decoder->unknown_38e = 0;
+        decoder->unknown_38d = 1;
     }
     decoder->marking->valid = 0;
     return 0;
