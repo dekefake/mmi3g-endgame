@@ -77,6 +77,7 @@ uint32_t dsp_creg(Dsp *d, unsigned reg);
 void dsp_set_creg(Dsp *d, unsigned reg, uint32_t value);
 uint32_t dsp_pc(Dsp *d);
 void dsp_raise_irq(Dsp *d, unsigned line);
+void dsp_translate(Dsp *d, int heat);
 void dsp_invalidate(Dsp *d, uint32_t address, uint32_t size);
 
 #endif

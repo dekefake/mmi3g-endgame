@@ -1633,7 +1633,7 @@ registers` pc is only as current as the last exception or helper, so PC sampling
 ## The DSP's processor
 
 `-global mmi3g-dm642.real=on` runs `NvDspCodecs.elf` itself: `emu/qemu/hw/sh4/c64x/` is a C64x interpreter
-(`c64x.c`, `c64x_decode.c`) and the DM642 around it (`dm642.c`), in plain C without QEMU headers, on a host thread
+(`c64x.c`, `c64x_decode.c`), a translator to x86-64 (`c64x_x86.c`) and the DM642 around it (`dm642.c`), in plain C without QEMU headers, on a host thread
 of its own beside the SH4. Without the switch the DSP model (`mmi3g_dm642.c`, `mmi3g_dm642_media.c`) answers as
 before. `emu/c64x/` runs the same code alone: `c64x-run` calls a function of the image by name or address, and
 `make -C emu/c64x test` runs the tests (`. ~/.local/share/mmi3g-dsp/env.sh` for `$ELF`, python3 and the tic6x
@@ -1682,21 +1682,19 @@ binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUA
   `iomplay -o mixer:DSPOUT_PCI1_RIPPER file:/fs/cd0/small.mp4` plays a 352x288 clip to its end and the port sends
   its pictures, 800 wide as that card's display driver sets the port up. Not seen on the guest's screen yet:
   that needs the capture layer on VCAP input 1.
-- Too slow for video in real time: 720x480 at 30 pictures a second needs 140 million cycles a second and the
-  interpreter gives 65-105 million on a core of devbox, less beside the SH4's thread. The guest waits, and the
-  card's 720x480 clip plays to its end with no time lost, slower than real time; with `wait=off` the DSP lags
-  and its AV mixer drops pictures to keep the stream's time. `-O3` changes
-  nothing, and the load is spread over the whole decoder (CAVLC 15 %, deblocking 17 %, the picture copies through
-  QDMA 11 %, MD5 5 %), so only a translator would close the gap. AAC has 20 times the speed it needs, the SBC
-  encoder 10 times, the SBC decoder 1.3-2 times.
+- Video runs in real time on an x86-64 host: 720x480 at 30 pictures a second needs 140 million cycles a second and
+  translated code gives 450-640 million on a core of devbox beside other work (the interpreter 85-105). In the
+  machine a 10 s 720x480 clip plays 9.5 s of its time in 9.7 s; with the interpreter alone it took 25 s, a fifth of
+  real time while the DSP decoded. The other codecs have 37 times the speed they need or more.
+- To play a clip on a card without `iomplay`: put the player and a video-only MP4 on the CD image, wake the console
+  with a return, copy the player to `/tmp` (the CD does not run programs) and `chmod 755` it.
 
 The interpreter:
 
 - One loop turn runs one execute packet, decoded once and kept per code word; a store into a 64-byte block that
   holds decoded code drops it. Results with delay slots and taken branches wait in rings of eight cycles, so
   several branches in flight and a multicycle NOP cut short by a branch need no special cases. A register that a
-  later instruction of the packet still reads is written to a shadow first. A translator would start from the
-  packet list (`build()`), which already has the operands resolved and the reads-before-writes order.
+  later instruction of the packet still reads is written to a shadow first.
 - The interface is `c64x.h`: RAM regions with a direct path, bus callbacks for the rest, `c64x_run(cycles)`,
   `c64x_raise_irq()` from any thread, hooks on addresses, control registers in `cr[]`.
 - Implemented: every instruction the image has, 141 mnemonics in 307 forms, GMPY4 and IDLE included. The rest
@@ -1718,9 +1716,31 @@ The interpreter:
   it gets through BIOS and CSL start (cache control, EDMA PaRAM, interrupt selector, PERCFG, McASP, McBSP 1, PCI
   interrupt registers, QDMA) to `main`'s poll of the ready word at 0x80000000 after 0.11 million cycles, and
   with 0xc0c0 there on into the BIOS idle loop with timer 0 at a period of 62500 and IER 0x5133.
-- Speed on an idle core of devbox: 105-130 million cycles a second on codec code (2-3 instructions a cycle), 345 million
-  on unoptimised code that is mostly NOPs. H.264 at 720x480 and 30 pictures a second needs 140 million cycles a
-  second (0.8 times real time), AAC 4 million, the SBC encoder 19 million, the SBC decoder 153 million.
+- Speed on devbox beside other work: 85-105 million cycles a second on codec code (2-3 instructions a cycle), up to 280
+  million on unoptimised code that is mostly NOPs. `run.py BUILD speed` compares it with the translator.
+
+The translator (`c64x_x86.c`), on x86-64 Linux hosts with SSE4.1; elsewhere the interpreter runs everything:
+
+- Code entered 16 times is translated a block at a time. A block is known by its address and the state of the
+  pipeline there: which registers wait for a value and for how long, and which branches are in flight. Delay
+  slots are thus settled while translating. A conditional branch forks the translation; both sides go on until a
+  branch lands, so a loop's body with its delay slots is one block that jumps to itself.
+- A late result is written at once if no packet in its delay slots, on the path that is known by then, reads or
+  writes the register; otherwise it waits in a place behind the registers in `C64xCpu.r`. An interrupt lets
+  results land first, so its handler sees no difference.
+- Registers are written to `C64xCpu` every time and host registers only cache them, so every exit leaves a
+  complete state. A block starts only if it ends before the cycle limit; the interpreter runs the rest one
+  packet at a time, so time stops at the same cycle as without the translator.
+- Left to the interpreter: hooks, IDLE, returns from interrupts, writes to AMR and everything while AMR is not 0,
+  code outside RAM. Rare operations call the interpreter's function (`call_op`). The checking mode and tracing
+  interpret everything, so a test that should run translated code needs `check=False`.
+- An access outside RAM leaves translated code after its packet if it raised an interrupt or stopped the core. A
+  write to decoded code drops all translations; the image does that only while it loads.
+- It gives the interpreter's results to the bit, cycle and instruction counts included. The one known exception is
+  code that changes itself within the delay slots of a load already issued. `test_translate` compares the two on
+  windows of the image's code with random registers, memory, interrupts and accesses outside memory, and on the
+  codecs; `SEED=n` picks other states, `build/translate_check $ELF SEED SHARE SHARES` runs one share alone.
+- `c64x_translate(cpu, false, 0)` turns it off, `dsp.Dsp(..., heat=-1)` in the tests.
 
 ## Debugging
 

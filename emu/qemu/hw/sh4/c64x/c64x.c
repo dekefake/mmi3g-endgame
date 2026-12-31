@@ -13,56 +13,18 @@
 #include <string.h>
 
 #include "c64x.h"
+#include "c64x_core.h"
 #include "c64x_ops.h"
 
 #if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
 #error "the core reads guest memory as host words: little-endian hosts only"
 #endif
 
-#define likely(x) __builtin_expect(!!(x), 1)
-#define unlikely(x) __builtin_expect(!!(x), 0)
-
 enum {
-    ATT_IRQ = 1,
-    ATT_STOP = 2,
-    ATT_IDLE = 4,
-};
-
-enum {
-    NO_COND = 0xff,
     INTERRUPT_CYCLES = 7,
     ARENA_SIZE = 1 << 20,
     CODE_BLOCK = 6,
 };
-
-typedef struct C64xOp C64xOp;
-typedef void C64xFn(C64xCpu *c, const C64xOp *o);
-
-struct C64xOp {
-    C64xFn *fn;
-    int32_t imm;
-    uint32_t pc;
-    uint8_t dst, s1, s2, cond;
-    uint8_t z, mode, scale, wb;
-    uint8_t circ;
-    uint16_t x;
-};
-
-typedef struct C64xPacket {
-    uint32_t pc, next_pc;
-    struct C64xPacket *link;
-    uint32_t link_generation;
-    uint8_t nops, ncommit, extra, uncached, branches;
-    struct {
-        uint8_t op, shadow, real;
-    } commit[C64X_SHADOWS];
-    uint8_t nclash;
-    struct {
-        uint8_t cond[2], z[2];
-    } clash[C64X_MAX_PACKET];
-    uint32_t clash_pc;
-    C64xOp ops[C64X_MAX_PACKET];
-} C64xPacket;
 
 typedef struct C64xArena {
     struct C64xArena *next;
@@ -104,6 +66,7 @@ static void invalidate(C64xCpu *c, C64xRam *m, uint32_t offset, uint32_t size)
             memset(&m->packets[from >> 2], 0, (to - from) & ~3u);
             m->code[block] = 0;
             c->generation++;
+            __atomic_or_fetch(&c->attention, ATT_CODE, __ATOMIC_RELAXED);
         }
     }
 }
@@ -252,8 +215,6 @@ static inline void wl(C64xCpu *c, const C64xOp *o, uint64_t v)
     c->r[o->dst] = (uint32_t)v;
     c->r[o->dst + 1] = (v >> 32) & 0xff;
 }
-
-#define SAT_FLAG (C64X_NREGS + C64X_SHADOWS)
 
 /* SAT rises one cycle after the result is written. */
 static inline void set_sat(C64xCpu *c, unsigned delay)
@@ -532,7 +493,9 @@ X(MVC_TO)
         c64x_fail(c, "%08x: mvc to control register %d", o->pc, o->imm);
         break;
     }
-    __atomic_or_fetch(&c->attention, ATT_IRQ, __ATOMIC_RELAXED);
+    if (pending_irqs(c)) {
+        __atomic_or_fetch(&c->attention, ATT_IRQ, __ATOMIC_RELAXED);
+    }
 }
 
 X(MVC_FROM)
@@ -1241,6 +1204,8 @@ static void build(C64xCpu *c, C64xPacket *p, uint32_t pc)
     }
     for (unsigned i = 0; i < n; i++) {
         reads_of(&in[order[i]], &reads[i]);
+        p->reads |= reads[i];
+        p->now |= writes_now(&in[order[i]]);
     }
     for (unsigned i = 0; i < n; i++) {
         const C64xInsn *s = &in[order[i]];
@@ -1261,6 +1226,9 @@ static void build(C64xCpu *c, C64xPacket *p, uint32_t pc)
         }
         o->fn = handlers[s->x];
         o->x = s->x;
+        o->latency = has_result(s) ? s->latency : 0;
+        o->pair = long_result(s);
+        p->op_reads[p->nops] = reads[i];
         o->imm = s->x == X_INVALID ? (int32_t)s->word : s->imm;
         o->pc = s->pc;
         o->dst = s->dst;
@@ -1326,7 +1294,7 @@ static C64xPacket *allocate(C64xCpu *c)
     return p;
 }
 
-static C64xPacket *find(C64xCpu *c, uint32_t pc)
+C64xPacket *c64x_packet(C64xCpu *c, uint32_t pc)
 {
     C64xRam *m = ram_at(c, pc, 4);
     C64xPacket *p;
@@ -1370,6 +1338,7 @@ void c64x_settle(C64xCpu *c)
 static void interrupts(C64xCpu *c)
 {
     uint32_t lines = __atomic_exchange_n(&c->irq_lines, 0, __ATOMIC_RELAXED);
+    uint64_t cycle = c->cycle;
     uint32_t pending;
     unsigned n;
 
@@ -1400,7 +1369,7 @@ static void interrupts(C64xCpu *c)
     }
     c->cr[C64X_IFR] &= ~(1u << n);
     c->pc = (c->cr[C64X_ISTP] & 0xfffffc00) | n << 5;
-    c->cycle += INTERRUPT_CYCLES;
+    c->cycle = cycle + INTERRUPT_CYCLES;
     c->idle = false;
     __atomic_and_fetch(&c->attention, ~ATT_IDLE, __ATOMIC_RELAXED);
 }
@@ -1420,6 +1389,7 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
 {
     uint64_t end = c->cycle + cycles;
     C64xPacket *p = NULL;
+    bool translate = c->translator && !c->check && !c->tracing, enter = translate, resume = false;
 
     while (c->cycle < end) {
         C64xPacket *q;
@@ -1438,6 +1408,7 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
                 c->stop_hook = false;
                 return C64X_STOP_HOOK;
             }
+            __atomic_and_fetch(&c->attention, ~ATT_CODE, __ATOMIC_RELAXED);
             interrupts(c);
             if (c->idle) {
                 c64x_settle(c);
@@ -1445,11 +1416,19 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
                 return C64X_STOP_IDLE;
             }
             p = NULL;
+        } else if (enter) {
+            uint64_t before = c->cycle;
+            resume = c64x_translator_run(c, end);
+            enter = false;
+            if (c->cycle != before) {
+                p = NULL;
+                continue;
+            }
         }
         if (p && p->link_generation == c->generation && p->link->pc == c->pc) {
             q = p->link;
         } else {
-            q = find(c, c->pc);
+            q = c64x_packet(c, c->pc);
             if (p && !q->uncached) {
                 p->link = q;
                 p->link_generation = c->generation;
@@ -1487,6 +1466,7 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
         for (unsigned n = p->extra; n && !taken; n--) {
             taken = tick(c);
         }
+        enter = translate && (taken || resume);
         if (unlikely(p->uncached)) {
             p = NULL;
         }
@@ -1502,11 +1482,13 @@ void c64x_init(C64xCpu *c, const C64xBus *bus)
     c->pool = calloc(c->pool_cap, sizeof(*c->pool));
     c->npool = 1;
     c->generation = 1;
+    c->translator = c64x_translator_new();
     c64x_reset(c, 0);
 }
 
 void c64x_destroy(C64xCpu *c)
 {
+    c64x_translator_free(c->translator);
     while (c->arenas) {
         C64xArena *next = c->arenas->next;
         free(c->arenas);
@@ -1547,6 +1529,7 @@ void c64x_add_ram(C64xCpu *c, uint32_t base, uint32_t size, uint8_t *host)
     m->host = host;
     m->packets = calloc(size / 4 + 1, sizeof(*m->packets));
     m->code = calloc((size >> CODE_BLOCK) + 2, 1);
+    c->generation++;
 }
 
 static void drop_packet(C64xCpu *c, uint32_t pc)
@@ -1582,4 +1565,19 @@ void c64x_idle(C64xCpu *c)
 {
     c->idle = true;
     __atomic_or_fetch(&c->attention, ATT_IDLE | ATT_IRQ, __ATOMIC_RELAXED);
+}
+
+void c64x_translate(C64xCpu *c, bool on, unsigned heat)
+{
+    if (!on) {
+        c64x_translator_free(c->translator);
+        c->translator = NULL;
+        return;
+    }
+    if (!c->translator) {
+        c->translator = c64x_translator_new();
+    }
+    if (c->translator) {
+        c64x_translator_heat(c->translator, heat);
+    }
 }

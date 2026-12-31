@@ -7,10 +7,10 @@ CORE = ../qemu/hw/sh4/c64x
 O ?= build
 CFLAGS ?= -O2 -g
 CFLAGS += -Wall -Wextra -fPIC -I$(CORE) -I.
-SOURCES = $(CORE)/c64x.c $(CORE)/c64x_decode.c $(CORE)/dm642.c harness.c machine.c
-HEADERS = $(CORE)/c64x.h $(CORE)/c64x_ops.h $(CORE)/dm642.h harness.h machine.h
+SOURCES = $(CORE)/c64x.c $(CORE)/c64x_x86.c $(CORE)/c64x_decode.c $(CORE)/dm642.c harness.c machine.c
+HEADERS = $(CORE)/c64x.h $(CORE)/c64x_core.h $(CORE)/c64x_ops.h $(CORE)/dm642.h harness.h machine.h
 
-all: $(O)/c64x-run $(O)/libc64x.so $(O)/decode_check
+all: $(O)/c64x-run $(O)/libc64x.so $(O)/decode_check $(O)/translate_check
 
 $(O)/c64x-run: run.c $(SOURCES) $(HEADERS)
 	@mkdir -p $(O)
@@ -23,6 +23,10 @@ $(O)/libc64x.so: $(SOURCES) $(HEADERS)
 $(O)/decode_check: tests/decode_check.c $(CORE)/c64x_decode.c $(HEADERS)
 	@mkdir -p $(O)
 	$(CC) $(CFLAGS) -o $@ tests/decode_check.c $(CORE)/c64x_decode.c
+
+$(O)/translate_check: tests/translate_check.c $(SOURCES) $(HEADERS)
+	@mkdir -p $(O)
+	$(CC) $(CFLAGS) -o $@ tests/translate_check.c $(SOURCES)
 
 test: all
 	python3 tests/run.py $(O) $(TESTS)
