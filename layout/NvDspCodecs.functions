@@ -1008,6 +1008,7 @@
 80932324 13c src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_copy_edge 4.32 -o2 -ml3 -mt -mi10
 80932460 198 src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_fetch_edge 4.32 -o2 -ml3 -mt -mi10
 809325f8 cc src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_set_row 4.32 -o2 -ml3 -mt -mi10
+80935380 4a0 src/NvDspCodecs/h264/deblock_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 809367c0 340 src/NvDspCodecs/h264/extend_border.c .text 4.32 -o2 -ml3 -mt -mi10
 80936b00 360 src/NvDspCodecs/h264/extend_side.c .gap=_h264bp_extend_side 4.32 -o2 -ml3 -mt -mi10
 80936e60 8 src/NvDspCodecs/cal/cal.c .text=_cal_event 4.32 -o2 -ml3
