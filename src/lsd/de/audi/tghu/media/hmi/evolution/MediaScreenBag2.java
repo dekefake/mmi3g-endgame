@@ -818,7 +818,7 @@ public class MediaScreenBag2 {
         listLineDescription33.setColumnMapping(new int[]{6, 1, 7});
         ListLineDescription[] listLineDescriptionArray13 = new ListLineDescription[]{listLineDescription31, listLineDescription32, listLineDescription33};
         ListWidget listWidget13 = new ListWidget();
-        listWidget13.setBitmaps(new int[]{8041, 8041, 8041, 8041, 8041, 28185, 28186, 28187, 8041, 28209, 28210, 28211, 8041, 28209, 28210, 28211});
+        listWidget13.setBitmaps(new int[]{8041, 8041, 8041, 8041, 8041, 28185, 28186, 28187, 8041, 28221, 28222, 28223, 8041, 28221, 28222, 28223});
         listWidget13.setLabelData(new int[]{27228, 27229, 27230, 27231, 27210, 27211, 27212, 27213, 27232, 27215, 27216, 27217, 27233, 27219, 27220, 27221, 27234, 27223, 27235, 27236, 27226, 27227});
         listWidget13.setLineDescriptions(listLineDescriptionArray13);
         listWidget13.setRecordSetColumn(4);

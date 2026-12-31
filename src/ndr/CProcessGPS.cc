@@ -197,13 +197,22 @@ done:
     member(0x200b1)->update(m890, -1);
     m890.assignUInt((mData.year << 16) + ((mData.month << 8) & 0xff00) + (unsigned char)mData.day);
     member(0x200b2)->update(m890, -1);
+#ifdef NDR_2009
+    int alt = mData.alt;
+    m890.assignInt(alt);
+    member(0x200bf)->update(m890, -1);
+    m890.assignInt(mData.f3c);
+    member(0x200c3)->update(m890, -1);
+#endif
     int latDeg = 0;
     unsigned latMin = 0;
     unsigned latSec = 0;
     int lonDeg = 0;
     unsigned lonMin = 0;
     unsigned lonSec = 0;
+#ifndef NDR_2009
     int alt = 0;
+#endif
     CNdrMode::instance();
     if (CNdrMode::sMode != 1) {
         m890.assignInt(mData.lat);
@@ -230,11 +239,13 @@ done:
         lonSec = (r - lonMin * 1000000) * 60 / 1000000;
         m890.assign((unsigned char)lonSec);
         member(0x200ba)->update(m890, -1);
+#ifndef NDR_2009
         alt = mData.alt;
         m890.assignInt(alt);
         member(0x200bf)->update(m890, -1);
         m890.assignInt(mData.f3c);
         member(0x200c3)->update(m890, -1);
+#endif
     }
     m890.assign((unsigned char)mData.f2c);
     member(0x200bb)->update(m890, -1);
@@ -267,8 +278,12 @@ done:
         m890.setBytes(&s, sizeof s);
         member(0x2032e)->update(m890, -1);
     }
+#ifdef NDR_2009
+    {
+#else
     CNdrMode::instance();
     if (CNdrMode::sMode != 1) {
+#endif
         GpsQos q;
         q.q5 = mData.qos7;
         q.q4 = mData.qos6;

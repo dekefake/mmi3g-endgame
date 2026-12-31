@@ -1,0 +1,493 @@
+drop import org.dsi.ifc.amfmtuner.AdditionalStationInfo =052e2f08
+add after import org.dsi.ifc.sdarstuner.StationInfo
++import de.audi.atip.interapp.AMFMStationInfo;
+drop TunerDiag/CMD_HD_noHD =0f6b00a2
+drop TunerDiag/CMD_HD1 =921fedb9
+drop TunerDiag/CMD_HD3 =1bad8462
+drop TunerDiag/CMD_HD3_MUTE =9630bd6a
+drop TunerDiag/CMD_HD_DIG_PLAY_TRUE_FM =0db7fd8e
+drop TunerDiag/CMD_HD_DIG_PLAY_FALSE_FM =1be7c2e9
+drop TunerDiag/CMD_HD_DIG_PLAY_TRUE_AM =ad793fd4
+drop TunerDiag/CMD_HD_DIG_PLAY_FALSE_AM =0537a486
+drop TunerDiag/processPDTUpdate(Object) =72b658b0
+replace TunerDiag/cmds =63749106
++    private static final String[] cmds = new String[]{"enableSOP2Features", "amSetLWList", "dabSimSetDABList", "dabSimStationTune", "dabswitchLinkingState", "dabswitchSyncState", "SDARS#startGCIUpdate", "SDARS#updateServiceStatus#SignalLost", "SDARS#updateSubscription", "SDARS#updateServiceStatus#Update", "SDARS#updateServiceStatus#Normal", "SDARS#updateServiceStatus#NoAntenna", "enableDAB", "switchPTY31", "switchTA", "storeDABList", "loadDABList", "switchExtManTunnig", "setTextToStationNameLabel", "fm_insertRow(index)", "fm_insertBlock(size-index)", "readHuVersion", "readHuVersion2", "fm_removeRow(index)", "fm_removeBlock(size-index)", "fm_scrollStationName(index)", "resortSDARSList", "itemSelectedonDABCombi", "fm_removeFirstStation", "fm_ItemSelectedOnFmList", "fm_removeLastStation", "fm_HK_NEXT", "fm_HK_PREV", "updateWithRDS", "updateStationFromWaveband", "updateAvailableWavebands", "PG_setValue", "PG_setStatus", "setDABSimUpdateIntervall", "setTIFrequency", "fm_updateRadiotext", "dab_updateRadiotext", "dabSLSStatus", "dabSLSValue", "switchBandByCombi", "itemSelectedOnActiveCombiList", "changePI", "SDARS#disableAntennaState", "Reg1", "Reg2", "Reg3", "Reg4", "SDARS#updateServiceList", "itemSelectedonSDARSCombi", "itemSelectedonPresetCombi", "SDARS#deactivateTuner", "setAMFMSetStationNames_JP"};
+edit TunerDiag/getValue(String)
+-            return new Integer((int)TunerAudioMgmt.getInstance().getActiveEntCon());
++            return new Integer(AbstractTuner.audio.activeEntCon);
+@@
+-            return TunerStatus.scanModeIsActive ? Boolean.TRUE : Boolean.FALSE;
++            return TunerStatus.scanModeActive ? Boolean.TRUE : Boolean.FALSE;
+@@
+-            return TunerStatus.seekActive ? Boolean.TRUE : Boolean.FALSE;
++            return AMFMTuner.seekActive ? Boolean.TRUE : Boolean.FALSE;
+@@
+-            return AbstractTuner.getModelPool();
++            return AbstractTuner.modelPool;
+@@
+-            StringBuffer stringBuffer = new StringBuffer();
+-            stringBuffer.append((String)"active station: ");
+-            stringBuffer.append((Object)AMFMTuner.getActiveStation());
+-            stringBuffer.append((String)"\n");
+-            stringBuffer.append((String)"active stationFM: ");
+-            stringBuffer.append((Object)AMFMTuner.getActiveStationFM());
+-            stringBuffer.append((String)"\n");
+-            stringBuffer.append((String)"active stationMW: ");
+-            stringBuffer.append((Object)AMFMTuner.getActiveStationMW());
+-            stringBuffer.append((String)"\n");
+-            stringBuffer.append((String)"active stationLW: ");
+-            stringBuffer.append((Object)AMFMTuner.getActiveStationLW());
+-            stringBuffer.append((String)"\n");
+-            return stringBuffer.toString();
++            return AMFMTuner.activeStation.toString();
+@@
+-            return new Integer((int)AbstractTuner.getModelPool().fmStationBufferedFolderList.getLength());
++            return new Integer(AbstractTuner.modelPool.fmStationBufferedFolderList.getLength());
+@@
+-            return new Integer((int)AbstractTuner.getMemoryState().getOperationMode());
++            return new Integer(AbstractTuner.memoryState.getOperationMode());
+@@
+-            return new Integer((int)AbstractTuner.getMemoryState().stationsInList);
++            return new Integer(AbstractTuner.memoryState.stationsInList);
+@@
+-            return AbstractTuner.getTunerSetup().isLastStationModeOn() ? Boolean.TRUE : Boolean.FALSE;
++            return AbstractTuner.tunerSetup.isLastStationModeOn() ? Boolean.TRUE : Boolean.FALSE;
+@@
+-            return AbstractTuner.getTunerSetup().isRecepPrefModeLocal() ? Boolean.TRUE : Boolean.FALSE;
++            return AbstractTuner.tunerSetup.isRecepPrefModeLocal() ? Boolean.TRUE : Boolean.FALSE;
+@@
+-            return new Integer((int)AbstractTuner.getTunerSetup().getRegMode());
++            return new Integer(AbstractTuner.tunerSetup.getRegMode());
+@@
+-            return ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).isStationDisplayModeVar() ? Boolean.FALSE : Boolean.TRUE;
++            return ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).isStationDisplayModeVar() ? Boolean.FALSE : Boolean.TRUE;
+@@
+-            return DABTuner.getActiveService();
++            return DABTuner.activeService;
+@@
+-            return DABTuner.getActiveComponent();
++            return DABTuner.activeComponent;
+@@
+-            switch (AMFMTuner.getActiveStation().waveband) {
++            switch (AMFMTuner.activeStation.waveband) {
+replace TunerDiag/performAction(int, Object) =39f481de
++    public void performAction(final int n, final Object o) {
++        switch (n) {
++            case 4:
++                final long l = ((Long)o).longValue();
++                TunerProxyManager.getInstance().getAmFmTuner().tuneStation(l, 0);
++                break;
++            case 3:
++                final Station station = new Station();
++                station.frequency = 0L;
++                station.name = (String)o;
++                station.waveband = 1;
++                TunerProxyManager.getInstance().getAmFmTuner().tune(station);
++                break;
++            case 1:
++                break;
++            case 2:
++            default:
++        }
++    }
+edit TunerDiag/processFmRemoveFirstStation(Object)
+-        ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++        ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-        AMFMTuner.getInstance().updateStationList(stationArray, (int)1);
++        AbstractTuner.amFmTuner.updateStationList(stationArray, 1);
+edit TunerDiag/processAmSetLWList(Object)
+-        AMFMTuner.getInstance().updateStationListLW(nArray, (int)1);
++        AbstractTuner.amFmTuner.updateStationListLW(nArray, 1);
+edit TunerDiag/processDABInfoSLSStatus(Object)
+-        AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setStatus((int)n);
++        AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setStatus(n);
+edit TunerDiag/processItemSelectedOnFmList(Object)
+-        ((ListListener)AMFMTuner.getInstance().getGUIHandler()).itemSelected((int)10152, (int)n, (int)1);
+-        AMFMTuner.getInstance().getGUIHandler().itemReleased((int)10152, (int)n, (int)1);
++        ((ListListener)AbstractTuner.amFmTuner.getGUIHandler()).itemSelected(10152, n, 1);
++        AbstractTuner.amFmTuner.getGUIHandler().itemReleased(10152, n, 1);
+edit TunerDiag/processDABInfoSLSValue(Object)
+-        AbstractTuner.getModelPool().tunFuncDABInfoSLSContentAvailableChoice.setValue((int)n);
++        AbstractTuner.modelPool.tunFuncDABInfoSLSContentAvailableChoice.setValue(n);
+edit TunerDiag/processFmUpdateRadioText(Object)
+-        AMFMTuner.getInstance().updateRadioText((org.dsi.ifc.amfmtuner.RadioText)new org.dsi.ifc.amfmtuner.RadioText((int)AMFMTuner.getActiveStation().pi, (String)((String)object)), (int)1);
++        AbstractTuner.amFmTuner.updateRadioText(new org.dsi.ifc.amfmtuner.RadioText(AMFMTuner.activeStation.pi, (String)object), 1);
+edit TunerDiag/processDabUpdateRadioText(Object)
+-        TunerProxyManager.getInstance().getDABTuner().updateRadioText((org.dsi.ifc.dabtuner.RadioText)new org.dsi.ifc.dabtuner.RadioText((int)DABTuner.getActiveService().EnsID, (short)DABTuner.getActiveService().EnsECC, (int)((int)DABTuner.getActiveService().SID), (int)0, (String)((String)object)), (int)1);
++        TunerProxyManager.getInstance().getDABTuner().updateRadioText(new org.dsi.ifc.dabtuner.RadioText(DABTuner.activeService.EnsID, DABTuner.activeService.EnsECC, (int)DABTuner.activeService.SID, 0, (String)object), 1);
+edit TunerDiag/processFmRemoveLastStation(Object)
+-        ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++        ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-        AMFMTuner.getInstance().updateStationList(stationArray, (int)1);
++        AbstractTuner.amFmTuner.updateStationList(stationArray, 1);
+add after TunerDiag/processDABswitchSyncState(Object)
++    private void processSetAMFMStationnames(Object object) {
++        int n = 0;
++        try {
++            n = Integer.parseInt((String)object);
++        }
++        catch (Exception exception) {
++            n = 0;
++        }
++        AMFMStationInfo[] aMFMStationInfoArray;
++        if (n == 0) {
++            aMFMStationInfoArray = new AMFMStationInfo[11];
++            AMFMStationInfo aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "Be 3";
++            aMFMStationInfo.Frequency = 90000L;
++            aMFMStationInfoArray[0] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "WZ Special";
++            aMFMStationInfo.Frequency = 99900L;
++            aMFMStationInfoArray[1] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "Schrott";
++            aMFMStationInfo.Frequency = 94300L;
++            aMFMStationInfoArray[2] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "K\u00e4se";
++            aMFMStationInfo.Frequency = 88300L;
++            aMFMStationInfoArray[3] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "BR bla";
++            aMFMStationInfo.Frequency = 801L;
++            aMFMStationInfoArray[4] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "DLF";
++            aMFMStationInfo.Frequency = 648L;
++            aMFMStationInfoArray[5] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "By drei";
++            aMFMStationInfo.Frequency = 97900L;
++            aMFMStationInfoArray[6] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "Larifari";
++            aMFMStationInfo.Frequency = 98600L;
++            aMFMStationInfoArray[7] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "Ant BY";
++            aMFMStationInfo.Frequency = 100600L;
++            aMFMStationInfoArray[8] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "Bf\u00fcnf";
++            aMFMStationInfo.Frequency = 104000L;
++            aMFMStationInfoArray[9] = aMFMStationInfo;
++            aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "B 1";
++            aMFMStationInfo.Frequency = 91400L;
++            aMFMStationInfoArray[10] = aMFMStationInfo;
++        } else {
++            aMFMStationInfoArray = new AMFMStationInfo[1];
++            AMFMStationInfo aMFMStationInfo = new AMFMStationInfo();
++            aMFMStationInfo.StationName = "ZZZ";
++            aMFMStationInfo.Frequency = 99900L;
++            aMFMStationInfoArray[0] = aMFMStationInfo;
++        }
++        AbstractTuner.amFmTuner.updateReceivableStations(aMFMStationInfoArray);
++    }
+edit TunerDiag/processFMupdateAvailableWavebands(Object)
+-        AMFMTuner.getInstance().updateWavebandInfoList(wavebandInfoArray, (int)1);
++        AbstractTuner.amFmTuner.updateWavebandInfoList(wavebandInfoArray, 1);
+edit TunerDiag/processAMsetTIFrequency(Object)
+-        ((AMFMTunerService)((Object)TunerProxyManager.getInstance().getAmFmTuner())).selectTIStation((long)((long)n), (int)0);
++        TunerProxyManager.getInstance().getAmFmTuner().selectTIStation(n, 0);
+edit TunerDiag/processEnableSOP2Features()
+-        AbstractTuner.getModelPool().tunerEnableSOP2FeaturesChoice.setValue((int)1);
++        AbstractTuner.modelPool.tunerEnableSOP2FeaturesChoice.setValue(1);
+edit TunerDiag/processSDARSupdateServiceStatusNoAntenna(Object)
+-        serviceStatus3.AntennaStatus = 1;
++        serviceStatus3.AntennaStatus = 2;
+edit TunerDiag/processDABitemSelectedonCombi(Object)
+-        int n = AbstractTuner.getModelPool().combiDABStationBufferedFolderList.getLength();
++        int n = AbstractTuner.modelPool.combiDABStationBufferedFolderList.getLength();
+edit TunerDiag/processSDARSitemSelectedonCombi(Object)
+-        int n = AbstractTuner.getModelPool().combiSDARSStationList.getLength();
++        int n = AbstractTuner.modelPool.combiSDARSStationList.getLength();
+edit TunerDiag/processPresetitemSelectedonCombi(Object)
+-        int n = AbstractTuner.getModelPool().combiMemoryList.getLength();
++        int n = AbstractTuner.modelPool.combiMemoryList.getLength();
+edit TunerDiag/processChangePI(Object)
+-        AMFMTuner.getActiveStation().pi = AMFMTuner.getActiveStation().pi + 111;
+-        TunerProxyManager.getInstance().getAmFmTuner().updateSelectedStation((Station)AMFMTuner.getActiveStation(), (int)1);
++        AMFMTuner.activeStation.pi += 111;
++        TunerProxyManager.getInstance().getAmFmTuner().updateSelectedStation(AMFMTuner.activeStation, 1);
+edit TunerDiag/itemSelectedOnActiveCombiList(Object)
+-        int n2 = AbstractTuner.getModelPool().bandChoice.getValue();
++        int n2 = AbstractTuner.modelPool.bandChoice.getValue();
+replace TunerDiag/processCommand(String, Object) =a2597e45
++    public int processCommand(String string, Object object) {
++        try {
++            if (string.equals("fm_removeFirstStation")) {
++                this.processFmRemoveFirstStation(object);
++            } else if (string.equals("SDARS#disableAntennaState")) {
++                this.processDisableSDARSAntennaState(object);
++            } else if (string.equals("fm_updateRadiotext")) {
++                this.processFmUpdateRadioText(object);
++            } else if (string.equals("Reg1")) {
++                this.processUpdateRegStation1Name1(null);
++            } else if (string.equals("setAMFMSetStationNames_JP")) {
++                this.processSetAMFMStationnames(object);
++            } else if (string.equals("SDARS#deactivateTuner")) {
++                this.processChangeSDARSTunerActivationState(object);
++            } else if (string.equals("SDARS#startGCIUpdate")) {
++                this.processSDARSstartGCIUpdate(object);
++            } else if (string.equals("Reg2")) {
++                this.processUpdateRegStation2Name1(null);
++            } else if (string.equals("Reg3")) {
++                this.processUpdateRegStation2Name2(null);
++            } else if (string.equals("Reg4")) {
++                this.processUpdateRegStation1Name2(null);
++            } else if (string.equals("changePI")) {
++                this.processChangePI(object);
++            } else if (string.equals("dab_updateRadiotext")) {
++                this.processDabUpdateRadioText(object);
++            } else if (string.equals("fm_ItemSelectedOnFmList")) {
++                this.processItemSelectedOnFmList(object);
++            } else if (string.equals("enableSOP2Features")) {
++                this.processEnableSOP2Features();
++            } else if (string.equals("switchBandByCombi")) {
++                this.processSwitchBandByCombi(object);
++            } else if (string.equals("itemSelectedOnActiveCombiList")) {
++                this.itemSelectedOnActiveCombiList(object);
++            } else if (string.equals("dabSLSStatus")) {
++                this.processDABInfoSLSStatus(object);
++            } else if (string.equals("dabSLSValue")) {
++                this.processDABInfoSLSValue(object);
++            } else if (string.equals("amSetLWList")) {
++                this.processAmSetLWList(object);
++            } else if (string.equals("fm_HK_PREV")) {
++                this.processFmHKPREV(object);
++            } else if (string.equals("updateAvailableWavebands")) {
++                this.processFMupdateAvailableWavebands(object);
++            } else if (string.equals("fm_HK_NEXT")) {
++                this.processFmHKPREV(object);
++            } else if (string.equals("fm_removeLastStation")) {
++                this.processFmRemoveLastStation(object);
++            } else if (string.equals("dabswitchLinkingState")) {
++                this.processDABswitchLinkingState(object);
++            } else if (string.equals("dabswitchSyncState")) {
++                this.processDABswitchSyncState(object);
++            } else if (string.equals("setDABSimUpdateIntervall")) {
++                this.processDABsetSimUpdateIntervall(object);
++            } else if (string.equals("updateStationFromWaveband")) {
++                return this.processFMupdateStationFromWaveband(object);
++            } else if (string.equals("setTIFrequency")) {
++                this.processAMsetTIFrequency(object);
++            } else if (string.equals("resortSDARSList")) {
++                this.processResortSDARSList(object);
++            } else if (string.equals("SDARS#updateServiceStatus#Update")) {
++                this.processSDARSupdateServiceStatusUpdate(object);
++            } else if (string.equals("SDARS#updateServiceStatus#Normal")) {
++                this.processSDARSupdateServiceStatusNormal(object);
++            } else if (string.equals("SDARS#updateServiceStatus#SignalLost")) {
++                this.processSDARSupdateServiceStatusSignalLost(object);
++            } else if (string.equals("SDARS#updateServiceStatus#NoAntenna")) {
++                this.processSDARSupdateServiceStatusNoAntenna(object);
++            } else if (string.equals("SDARS#updateSubscription")) {
++                this.processSDARSupdateSubscriptionUpdate(object);
++            } else if (string.equals("itemSelectedonDABCombi")) {
++                return this.processDABitemSelectedonCombi(object);
++            } else if (string.equals("itemSelectedonSDARSCombi")) {
++                return this.processSDARSitemSelectedonCombi(object);
++            } else if (string.equals("itemSelectedonPresetCombi")) {
++                return this.processPresetitemSelectedonCombi(object);
++            } else if (string.equals("setTextToStationNameLabel")) {
++                AbstractTuner.modelPool.stationNameLabel.setText((String)object);
++            } else if (string.equals("fm_removeBlock(size-index)")) {
++                String string2 = (String)object;
++                int n = string2.indexOf(45);
++                if (n == -1) {
++                    return -3;
++                }
++                int n2 = Integer.parseInt(string2.substring(0, n));
++                int n3 = Integer.parseInt(string2.substring(n + 1));
++                if (n2 > 0 && n3 >= 0) {
++                    if (this.sim == null) {
++                        this.sim = new StationListSimulation();
++                    }
++                    this.sim.removeBlock(n2, n3);
++                } else {
++                    return -3;
++                }
++            } else if (string.equals("fm_removeRow(index)")) {
++                int n = Integer.parseInt((String)object);
++                if (n >= 0) {
++                    if (this.sim == null) {
++                        this.sim = new StationListSimulation();
++                    }
++                    this.sim.removeRow(n);
++                } else {
++                    return -3;
++                }
++            } else if (string.equals("fm_scrollStationName(index)")) {
++                int n = Integer.parseInt((String)object);
++                if (n >= 0) {
++                    if (this.sim == null) {
++                        this.sim = new StationListSimulation();
++                    }
++                    this.sim.scrollStationName(n);
++                } else {
++                    return -3;
++                }
++            } else if (string.equals("fm_insertRow(index)")) {
++                int n = Integer.parseInt((String)object);
++                if (n >= 0) {
++                    if (this.sim == null) {
++                        this.sim = new StationListSimulation();
++                    }
++                    this.sim.insertRow(n);
++                } else {
++                    return -3;
++                }
++            } else if (string.equals("PG_setValue")) {
++                int n = Integer.parseInt((String)object);
++                AbstractTuner.modelPool.funcDABInfoListProgressChoice.setValue(n);
++            } else if (string.equals("PG_setStatus")) {
++                int n = Integer.parseInt((String)object);
++                AbstractTuner.modelPool.funcDABInfoListProgressChoice.setStatus(n);
++            } else if (string.equals("fm_insertBlock(size-index)")) {
++                String string3 = (String)object;
++                int n = string3.indexOf(45);
++                if (n == -1) {
++                    return -3;
++                }
++                int n4 = Integer.parseInt(string3.substring(0, n));
++                int n5 = Integer.parseInt(string3.substring(n + 1));
++                if (n4 > 0 && n5 >= 0) {
++                    if (this.sim == null) {
++                        this.sim = new StationListSimulation();
++                    }
++                    this.sim.insertBlock(n4, n5);
++                } else {
++                    return -3;
++                }
++            } else if (string.equals("dabSimSetDABList")) {
++                int n;
++                if (this.dabSim == null) {
++                    this.dabSim = new DABSim();
++                }
++                if ((n = Integer.parseInt((String)object)) == 1000) {
++                    this.dabSim.startUpdate();
++                    return 0;
++                }
++                if (n == 1001) {
++                    this.dabSim.stopUpdate();
++                    return 0;
++                }
++                if (n > 3) {
++                    n = 3;
++                }
++                TunerProxyManager.getInstance().getDABTuner().updateEnsembleList(this.dabSim.getEnsembles(n), 1);
++                TunerProxyManager.getInstance().getDABTuner().updateServiceList(this.dabSim.getServices(n), 1);
++                TunerProxyManager.getInstance().getDABTuner().updateComponentList(this.dabSim.getComponents(n), 1);
++            } else if (string.equals("dabSimStationTune")) {
++                if (this.dabSim == null) {
++                    this.dabSim = new DABSim();
++                }
++                int n = Integer.parseInt((String)object);
++                ServiceInfo serviceInfo = this.dabSim.services[n];
++                EnsembleInfo ensembleInfo = new EnsembleInfo();
++                ensembleInfo.EnsID = serviceInfo.EnsID;
++                ensembleInfo.EnsECC = serviceInfo.EnsECC;
++                ensembleInfo.FullName = "";
++                ensembleInfo.ShortName = "";
++                TunerProxyManager.getInstance().getDABTuner().selectServiceStatus(1);
++                TunerProxyManager.getInstance().getDABTuner().updateSelectedEnsemble(ensembleInfo, 1);
++                TunerProxyManager.getInstance().getDABTuner().updateSelectedService(serviceInfo, 1);
++                TunerProxyManager.getInstance().getDABTuner().updateSelectedComponent(new ComponentInfo(), 1);
++                TunerProxyManager.getInstance().getDABTuner().selectServiceStatus(3);
++            } else if (string.equals("enableDAB")) {
++                if (Boolean.valueOf((String)object).booleanValue()) {
++                    TunerProxyManager.getInstance().getDABTuner().updateDetectedDevice(3, 1);
++                } else {
++                    TunerProxyManager.getInstance().getDABTuner().updateDetectedDevice(1, 1);
++                }
++            } else if (string.equals("switchTA")) {
++                if (Boolean.valueOf((String)object).booleanValue()) {
++                    AnnouncementHandler.getInstance().updateStatus(1, 1);
++                } else {
++                    AnnouncementHandler.getInstance().updateStatus(14, 1);
++                }
++            } else if (string.equals("switchPTY31")) {
++                if (Boolean.valueOf((String)object).booleanValue()) {
++                    AnnouncementHandler.getInstance().updateStatus(2, 1);
++                } else {
++                    AnnouncementHandler.getInstance().updateStatus(14, 1);
++                }
++            } else if (string.equals("updateWithRDS")) {
++                Station station = new Station();
++                station.waveband = 1;
++                station.frequency = 101110L;
++                station.name = "Test";
++                station.scrollingPS = false;
++                if (Boolean.valueOf((String)object).booleanValue()) {
++                    station.rds = true;
++                    station.pi = 5;
++                } else {
++                    station.rds = false;
++                    station.pi = 0;
++                }
++                AbstractTuner.amFmTuner.updateSelectedStation(station, 1);
++            } else if (string.equals("SDARS#updateServiceList")) {
++                return this.processSDARSupdateServiceList(object);
++            }
++            else {
++                return -10;
++            }
++        }
++        catch (Exception exception) {
++            AbstractTuner.logTunerMain.log(10000, 65717);
++            exception.printStackTrace();
++            return -1;
++        }
++        return 0;
++    }
+edit TunerDiag/StationListSimulation/insertBlock(int, int)
+-            ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++            ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-                this.cells = new ListCell[20];
++                this.cells = new ListCell[13];
+@@
+-                this.cells[0] = new IntegerListCell((int)((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getRowId());
++                this.cells[0] = new IntegerListCell(((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getRowId());
+@@
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).flushModelGroup();
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).flushModelGroup();
+edit TunerDiag/StationListSimulation/insertRow(int)
+-            ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++            ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-            this.cells = new ListCell[20];
++            this.cells = new ListCell[13];
+@@
+-            this.cells[0] = new IntegerListCell((int)((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getRowId());
++            this.cells[0] = new IntegerListCell(((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getRowId());
+@@
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).flushModelGroup();
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).flushModelGroup();
+edit TunerDiag/StationListSimulation/removeBlock(int, int)
+-            ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++            ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).flushModelGroup();
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).flushModelGroup();
+edit TunerDiag/StationListSimulation/removeRow(int)
+-            ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++            ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).flushModelGroup();
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).flushModelGroup();
+edit TunerDiag/StationListSimulation/scrollStationName(int)
+-            ListCell[] listCellArray = new ListCell[20];
+-            AbstractTuner.getModelPool().fmStationBufferedFolderList.getRow((int)n, listCellArray);
++            ListCell[] listCellArray = new ListCell[13];
++            AbstractTuner.modelPool.fmStationBufferedFolderList.getRow(n, listCellArray);
+edit TunerDiag/StationListSimulation/handleHK(boolean)
+-            ListModelApp listModelApp = ((StationListHandler)AMFMTuner.getInstance().getGUIHandler().getStationListHandler()).getContentModel();
++            ListModelApp listModelApp = ((StationListHandler)AbstractTuner.amFmTuner.getGUIHandler().getStationListHandler()).getContentModel();
+@@
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).flushModelGroup();
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).flushModelGroup();

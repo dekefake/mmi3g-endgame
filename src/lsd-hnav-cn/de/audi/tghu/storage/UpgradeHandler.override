@@ -1,0 +1,37 @@
+add after UpgradeHandler/SYS_TYPE_3G_PLUS
++    private static final int SYS_TYPE_3G_ASIEN = 131072;
+add after UpgradeHandler/VERSION_D4
++    private static final int VERSION_ASIEN_SOP2 = 1;
+replace UpgradeHandler/CURRENT_VERSION =5801e946
++    private static final int CURRENT_VERSION = 131073;
+replace UpgradeHandler/DEFAULT_VERSION =86098dce
++    private static final int DEFAULT_VERSION = 131072;
+edit UpgradeHandler/readVersion()
+         catch (NodeNotFoundException nodeNotFoundException) {
+-            return 0;
++            return 131072;
+@@
+         catch (ValueMissingException valueMissingException) {
+-            return 0;
++            return 131072;
+edit UpgradeHandler/writeCurrentVersion()
+-        UpgradeHandler.writeVersion(1);
++        UpgradeHandler.writeVersion(131073);
+add after UpgradeHandler/doVersionUpgrade3G(int)
++    static void doVersionUpgrade3GAsien(int n) {
++        log.log(1000, "Upgrading 3G Asien from %1 to %2", (long)UpgradeHandler.getVersionOnly(n), 1L);
++    }
+edit UpgradeHandler/checkVersionUpdate()
+-            if (n != 1) {
+-                if (UpgradeHandler.getSysType(n) != UpgradeHandler.getSysType(1)) {
++            if (n != 131073) {
++                if (UpgradeHandler.getSysType(n) != UpgradeHandler.getSysType(131073)) {
+@@
+-                if (n > 1) {
++                if (n > 131073) {
+@@
+-                if (UpgradeHandler.getSysType(1) == 0) {
++                if (UpgradeHandler.getSysType(131073) == 0) {
+@@
+-                } else if (UpgradeHandler.getSysType(1) == 65536) {
++                } else if (UpgradeHandler.getSysType(131073) == 65536) {

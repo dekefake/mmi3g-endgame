@@ -1,0 +1,52 @@
+edit DSITVTunerListenerImpl/updateTVNormList(DSIStream)
+-        int[] elementIntArray_;
+-        int[] elementIntArray = elementIntArray_ = dsiStream.getElementIntArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsitvTunerListener.updateTVNormList(elementIntArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateTVNormList' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsitvTunerListener.updateTVNormList(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateTVNormList' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSITVTunerListenerImpl/updateTVNormAreaSubList(DSIStream)
+-        int[] elementIntArray_;
+-        int[] elementIntArray = elementIntArray_ = dsiStream.getElementIntArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsitvTunerListener.updateTVNormAreaSubList(elementIntArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateTVNormAreaSubList' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsitvTunerListener.updateTVNormAreaSubList(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateTVNormAreaSubList' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {

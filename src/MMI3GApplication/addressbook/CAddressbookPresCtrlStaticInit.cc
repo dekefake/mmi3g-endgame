@@ -64,7 +64,7 @@ extern const char finalizeResetToFactorySettingsResultTraceName[] __asm__("s_096
 extern const char processLockTEFTraceName[] __asm__("s_09682a24");
 extern const char ctorTraceName[] __asm__("s_09682a70");
 extern const char processEventTraceName[] __asm__("s_09682ab0");
-#ifndef HNAV_US
+#ifndef OLD_ADDRESSBOOK_API
 extern const char responseDeleteDatabaseResultTraceName[] __asm__("s_09682af8");
 #endif
 
@@ -129,6 +129,6 @@ CHBTraceInfo finalizeResetToFactorySettingsResultTrace(finalizeResetToFactorySet
 CHBTraceInfo processLockTEFTrace(processLockTEFTraceName);
 CHBTraceInfo ctorTrace(ctorTraceName);
 CHBTraceInfo processEventTrace(processEventTraceName);
-#ifndef HNAV_US
+#ifndef OLD_ADDRESSBOOK_API
 CHBTraceInfo responseDeleteDatabaseResultTrace(responseDeleteDatabaseResultTraceName);
 #endif

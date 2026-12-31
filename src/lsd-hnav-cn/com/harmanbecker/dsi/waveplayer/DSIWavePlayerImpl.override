@@ -1,0 +1,3 @@
+edit DSIWavePlayerImpl/getServiceAdapterVersion()
+-        return "5.2G1.138.3";
++        return "5.1G1.137.11";

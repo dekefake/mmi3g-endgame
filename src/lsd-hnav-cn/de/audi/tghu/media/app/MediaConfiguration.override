@@ -1,0 +1,9 @@
+add after MediaConfiguration/systemVariant
++    private int systemRegion;
+edit MediaConfiguration/init()
+         this.systemVariant = SysConst.getSysConst(52);
++this.systemRegion = SysConst.getSysConst(29);
+add after MediaConfiguration/isBasicVariant()
++    public boolean isAsianVariant() {
++        return this.systemRegion == 2 || this.systemRegion == 3 || this.systemRegion == 4;
++    }

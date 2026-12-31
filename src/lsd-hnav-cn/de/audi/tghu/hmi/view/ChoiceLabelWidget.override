@@ -1,0 +1,6 @@
+add after import de.audi.tghu.hmi.view.LabelWidget
++import de.audi.atip.hmi.modelaccess.RangeModelGUI;
+edit ChoiceLabelWidget/updateText()
+                 this.setValue(((SpellerModelGUI)this.model).getStatus());
++            } else if (this.modelType == 5) {
++                this.setValue(((RangeModelGUI)this.model).getValue());

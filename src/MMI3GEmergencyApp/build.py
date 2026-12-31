@@ -1,5 +1,6 @@
 out = "MMI3GEmergencyApp"
 orig = "ifs-emg_41/usr/apps/MMI3GEmergencyApp"
+fw = "hnav hnav-us bnav"
 
 PADDR = {"hnav": "0x08724000", "hnav-us": "0x08724000", "bnav": "0x084f6000"}
 SHARED = "layout/MMI3GEmergencyApp.shared"

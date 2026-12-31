@@ -1,0 +1,5 @@
+edit EWS/showNextEWSPopup()
+-        this.exitChoice.setValue(this.nextEWSIndex + 1 < this.ewsList.length ? 0 : 1);
++        boolean bl = this.nextEWSIndex + 1 >= this.ewsList.length;
++        this.tv.logger.main.log(10000000, "EWS.showNextEWSPopup() leavePopup=%1", bl);
++        this.exitChoice.setValue(bl ? 1 : 0);

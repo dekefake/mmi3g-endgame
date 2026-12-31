@@ -1,0 +1,8 @@
+drop KeyEvent/KEY_INFO =b1219cb0
+edit KeyEvent/keycode2Text()
+-            case 43: {
+-                return "KEY_INFO";
+-            }
+edit KeyEvent/toString()
+-        return "de.audi.atip.hmi.event.KeyEvent: [" + this.getPosted() + "] type = " + this.type2Text() + " (" + this.getID() + "), keyCode = " + this.keycode2Text() + " (" + this.keyCode + ")";
++        return "KeyEvent: type = " + this.type2Text() + " (" + this.getID() + "), keyCode = " + this.keycode2Text() + " (" + this.keyCode + ")";

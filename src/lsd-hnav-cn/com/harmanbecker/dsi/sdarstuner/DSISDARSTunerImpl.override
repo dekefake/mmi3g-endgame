@@ -1,0 +1,3 @@
+edit DSISDARSTunerImpl/getServiceAdapterVersion()
+-        return "2.2G1.138.3";
++        return "2.2G1.137.11";

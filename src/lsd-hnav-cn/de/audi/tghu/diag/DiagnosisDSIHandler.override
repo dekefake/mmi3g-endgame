@@ -1,0 +1,5 @@
+drop DiagnosisDSIHandler/updateEmergencyCallSetting(int, int) =8bb1a48e
+edit DiagnosisDSIHandler/updateEngineeringMenuState(int, int)
+             }
++            Framework.getMessageDistributor().sendMessage(48);
+             return;

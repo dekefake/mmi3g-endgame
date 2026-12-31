@@ -1,0 +1,18 @@
+add after DisplayManager/VIDEO_CONTEXT_TV_DEFAULT
++    public static final byte VIDEO_CONTEXT_TV_DATABROADCAST = 6;
+edit DisplayManager/setActiveVideoContext(int)
+             }
++            case 6: {
++                this.logger.display.log(10000000, "DisplayManager.setActiveVideoContext( DATABROADCAST )");
++                this.activeVideoContext = (byte)6;
++                this.activeDisplayable = 26;
++                break;
++            }
+             default: {
+@@
+             this.dsi.setBrightness(0);
++            this.dsi.setColor(0);
++            this.dsi.setContrast(0);
++            this.dsi.setTint(0);
++        } else if (this.activeVideoContext == 6) {
++            this.dsi.setBrightness(-2);

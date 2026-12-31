@@ -1,0 +1,79 @@
+edit CarScreenBag5/popinAirflowFS(CarScreenFactory)
+-        labelWidget.setTextId(67111);
++        labelWidget.setTextId(67284);
+edit CarScreenBag5/popinSeatventilationFS(CarScreenFactory)
+-        RotaryWidgetEvolution rotaryWidgetEvolution2 = new RotaryWidgetEvolution(0, 24, 309, 270);
+-        rotaryWidgetEvolution2.setLayout(57.0f, 65.0f, 66.0f, 75.0f);
+-        rotaryWidgetEvolution2.setScaleMode(1);
+-        rotaryWidgetEvolution2.setScaleNumerationRadius(90.0f);
+-        rotaryWidgetEvolution2.setBitmaps(new int[]{68177, 68181, 68180});
+-        rotaryWidgetEvolution2.setPaints(CarScreenFactory.getPaintArray(7));
+-        rotaryWidgetEvolution2.setFonts(FontFactory.getFonts(6));
+-        rotaryWidgetEvolution2.setModelID(60021);
+-        rotaryWidgetEvolution2.setVisible(false);
+@@
+-        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution, rotaryWidgetEvolution2});
+-        screenWidgetPopin.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{rotaryWidgetEvolution2, rotaryWidgetEvolution}});
++        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution});
+@@
+-        screenWidgetPopin.add(rotaryWidgetEvolution2);
+edit CarScreenBag5/popinSeatventilationBFS(CarScreenFactory)
+-        RotaryWidgetEvolution rotaryWidgetEvolution2 = new RotaryWidgetEvolution(0, 24, 309, 270);
+-        rotaryWidgetEvolution2.setLayout(57.0f, 65.0f, 66.0f, 75.0f);
+-        rotaryWidgetEvolution2.setScaleMode(1);
+-        rotaryWidgetEvolution2.setScaleNumerationRadius(90.0f);
+-        rotaryWidgetEvolution2.setBitmaps(new int[]{68177, 68181, 68180});
+-        rotaryWidgetEvolution2.setPaints(CarScreenFactory.getPaintArray(7));
+-        rotaryWidgetEvolution2.setFonts(FontFactory.getFonts(6));
+-        rotaryWidgetEvolution2.setModelID(60019);
+-        rotaryWidgetEvolution2.setVisible(false);
+@@
+-        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution, rotaryWidgetEvolution2});
+-        screenWidgetPopin.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{rotaryWidgetEvolution2, rotaryWidgetEvolution}});
++        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution});
+@@
+-        screenWidgetPopin.add(rotaryWidgetEvolution2);
+edit CarScreenBag5/popinAirflowBFS(CarScreenFactory)
+-        labelWidget.setTextId(67111);
++        labelWidget.setTextId(67284);
+edit CarScreenBag5/popinAirflowBFSFond(CarScreenFactory)
+-        labelWidget.setTextId(67111);
++        labelWidget.setTextId(67284);
+edit CarScreenBag5/popinAirflowFSFond(CarScreenFactory)
+-        labelWidget.setTextId(67111);
++        labelWidget.setTextId(67284);
+edit CarScreenBag5/popinSeatventilationBFSFond(CarScreenFactory)
+-        RotaryWidgetEvolution rotaryWidgetEvolution2 = new RotaryWidgetEvolution(0, 24, 309, 270);
+-        rotaryWidgetEvolution2.setLayout(57.0f, 65.0f, 66.0f, 75.0f);
+-        rotaryWidgetEvolution2.setScaleMode(1);
+-        rotaryWidgetEvolution2.setScaleNumerationRadius(90.0f);
+-        rotaryWidgetEvolution2.setBitmaps(new int[]{68177, 68181, 68180});
+-        rotaryWidgetEvolution2.setPaints(CarScreenFactory.getPaintArray(7));
+-        rotaryWidgetEvolution2.setFonts(FontFactory.getFonts(6));
+-        rotaryWidgetEvolution2.setModelID(60020);
+-        rotaryWidgetEvolution2.setVisible(false);
+@@
+-        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution, rotaryWidgetEvolution2});
+-        screenWidgetPopin.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{rotaryWidgetEvolution2, rotaryWidgetEvolution}});
++        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution});
+@@
+-        screenWidgetPopin.add(rotaryWidgetEvolution2);
+edit CarScreenBag5/popinSeatventilationFSFond(CarScreenFactory)
+-        RotaryWidgetEvolution rotaryWidgetEvolution2 = new RotaryWidgetEvolution(0, 24, 309, 270);
+-        rotaryWidgetEvolution2.setLayout(57.0f, 65.0f, 66.0f, 75.0f);
+-        rotaryWidgetEvolution2.setScaleMode(1);
+-        rotaryWidgetEvolution2.setScaleNumerationRadius(90.0f);
+-        rotaryWidgetEvolution2.setBitmaps(new int[]{68177, 68181, 68180});
+-        rotaryWidgetEvolution2.setPaints(CarScreenFactory.getPaintArray(7));
+-        rotaryWidgetEvolution2.setFonts(FontFactory.getFonts(6));
+-        rotaryWidgetEvolution2.setModelID(60022);
+-        rotaryWidgetEvolution2.setVisible(false);
+@@
+-        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution, rotaryWidgetEvolution2});
+-        screenWidgetPopin.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{rotaryWidgetEvolution2, rotaryWidgetEvolution}});
++        screenWidgetPopin.setViews(new HMIView[]{rotaryWidgetEvolution});
+@@
+-        screenWidgetPopin.add(rotaryWidgetEvolution2);
+edit CarScreenBag5/carMainAirSuspensionC6Allroad(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67211);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67215);

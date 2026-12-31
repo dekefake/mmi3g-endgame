@@ -33,6 +33,9 @@ def files(fw):
         packed |= {
             "efs+:etc/pss_aac.cfg": "pss_aac.cfg",
             "efs+:etc/pss_aac_mon.cfg": "pss_aac_mon.cfg",
+        }
+    if fw in ("hnav", "hnav-us"):
+        packed |= {
             "efs+:bin/vdev-logvolmgr": "vdev-logvolmgr",
             "ifs:mnt/ifs-root/usr/bin/vdev-logvolmgr": "vdev-logvolmgr.sh",
         }
@@ -55,9 +58,11 @@ def build(b):
            r'.*-DSLOG=\$$SLOG"', '.*-Dmedia.config.bt=installed"', *[".*-Xmo6144k .* -Xmx8192k.*"] * (b.fw == "bnav"),
            needs=[LSD_ADDED])
     if b.fw != "bnav":
-        copy("mme_data.sql", "pss.cfg", "vdev-logvolmgr.sh", "endgame-qr.png")
-        b.run("vdev-logvolmgr", "cp $in $out && chmod 0755 $out",
-              b.firmware("ifs-root_41/mnt/ifs-root/usr/bin/vdev-logvolmgr"))
+        copy("mme_data.sql", "pss.cfg", "endgame-qr.png")
+        if b.fw != "hnav-cn":
+            copy("vdev-logvolmgr.sh")
+            b.run("vdev-logvolmgr", "cp $in $out && chmod 0755 $out",
+                  b.firmware("ifs-root_41/mnt/ifs-root/usr/bin/vdev-logvolmgr"))
         edited(b, "pss_aac.cfg", b.source("pss.cfg"),
                "'s/^BSS_A2DP.AdditionalDecoders = 0, 0x[0-9A-F]*$$/&, 2, 0x80018C83E800/'",
                "BSS_A2DP.AdditionalDecoders = 0, 0x[0-9A-F]*, 2, 0x80018C83E800")

@@ -1,0 +1,4 @@
+edit AddressBookModelUpdater/updateAddressEntry(ADBEntry, boolean)
+         }
++        this.modelBank.adrDetailMainEntryIsOPPChoice.setValue(aDBEntry.entryType == 3L ? 1 : 0);
+         this.modelBank.adrDetailMainSubtitleIconChoice.setValue(ADBUtils.getEntryTypeChoiceModelValue((int)aDBEntry.entryType));

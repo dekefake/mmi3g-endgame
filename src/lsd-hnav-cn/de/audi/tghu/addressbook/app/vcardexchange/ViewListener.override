@@ -1,0 +1,24 @@
+edit ViewListener/keyTyped(int)
+-                long l2 = ((LongListCell)this.modelBank.adrExportSpellerPreviewList.getCell(0, 2)).getValue();
+-                ExportListRow exportListRow = new ExportListRow(new ADBDataSet(l2, 0, 0L, "", 0, 0, 0, 0), true);
++                if (this.modelBank.adrExportSpellerPreviewList.getLength() == 0) {
++                    this.log.log(10000000, "ViewListener#keyTyped(): speller preview list is empty, leaving speller");
++                    this.modelBank.getModel(n).fireEvent(0);
++                    break;
++                }
++                long l_1 = ((LongListCell)this.modelBank.adrExportSpellerPreviewList.getCell(0, 2)).getValue();
++                ExportListRow exportListRow = new ExportListRow(new ADBDataSet(l_1, 0, 0L, "", 0, 0, 0, 0), true);
+@@
+-                this.vCardExchanger.triggerViewWindow(l2, 3);
++                this.vCardExchanger.triggerViewWindow(l_1, 3);
+@@
+-            case 70134: {
++            case 70134:
+@@
+-            }
+-            default: {
++            default:
+@@
+             }
+         }
+-    }

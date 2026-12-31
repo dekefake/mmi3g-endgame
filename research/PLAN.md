@@ -35,7 +35,6 @@ firmware file: the DSP image and the CSS keys stay there for good (`research/io-
 Links with ld 2.15. Graph code (`nv-audio.cc`) is GCC 3.3.5 `-O0 -fomit-frame-pointer`, `wms_control` 3.3.5 `-O2`
 (`research/WHOLE-BINARY.md` section 3).
 
-
 ## Out of scope
 
 NVIDIA's driver and GL builds (`devg-NVMiniRM`, `devg-NVMEM`, `devg-NVTS`, `NvElfLoader`, `GPIOSet`,

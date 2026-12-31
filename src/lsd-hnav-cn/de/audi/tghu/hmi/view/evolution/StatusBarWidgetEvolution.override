@@ -1,0 +1,33 @@
+replace StatusBarWidgetEvolution/renderedStyle =4623a098
++    private int renderedStyle = -1;
+replace StatusBarWidgetEvolution/centerFrameTexture =246aac38
++    private Bitmap centerFrameTexture = null;
+replace StatusBarWidgetEvolution/centerSDSFrameTexture =44199ac1
++    private Bitmap centerSDSFrameTexture = null;
+edit StatusBarWidgetEvolution/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+         this.checkOverlaySwitch();
++        this.renderedStyle = -1;
+edit StatusBarWidgetEvolution/disconnecting()
+         }
++        if (this.centerFrameTexture != null) {
++            hWGManager.destroyDrawable(this.centerFrameTexture);
++            this.centerFrameTexture = null;
++        }
++        if (this.centerSDSFrameTexture != null) {
++            hWGManager.destroyDrawable(this.centerSDSFrameTexture);
++            this.centerSDSFrameTexture = null;
++        }
+         this.propagateDisconnecting();
+edit StatusBarWidgetEvolution/renderFrameTexture(RedrawContext)
+-        StatusBarWidgetEvolution.renderedStyle = 0;
++        this.renderedStyle = 0;
+@@
+-        final Graphics2D instance = Graphics2D.getInstance();
+-        instance.bindTarget(StatusBarWidgetEvolution.centerFrameTexture);
++        Graphics2D instance = Graphics2D.getInstance();
++        instance.bindTarget(this.centerFrameTexture);
+edit StatusBarWidgetEvolution/moveStatusbar(int)
+-        if (this.composites[0] != null) {
++        if (this.cursorBarAnimated == true && this.composites[0] != null) {
+edit StatusBarWidgetEvolution/static {}
+-        centerSDSFrameTexture = null;

@@ -1,0 +1,11 @@
+add after import org.dsi.ifc.tvtuner.ServiceInfo
++import de.audi.tghu.media.app.tvbroadcast.asia.TVAsia;
+edit DSIHandler/selectService(ServiceInfo)
+-    void selectService(ServiceInfo serviceInfo) {
++    public void selectService(ServiceInfo serviceInfo) {
+edit DSIHandler/selectService(long, int)
+-    void selectService(long l, int n) {
++    public void selectService(long l, int n) {
++        if (TVAsia.REGION_ASIA) {
++            this.tv.getTVAsia().autostore.abortAutostore();
++        }

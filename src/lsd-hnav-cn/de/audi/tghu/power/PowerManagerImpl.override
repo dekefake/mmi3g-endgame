@@ -1,0 +1,484 @@
+add after import org.dsi.ifc.powermanagement.DSIPowerManagement
++import de.audi.tghu.fwhmi.PwrMgrHMIService;
+drop PowerManagerImpl/typeDisplayButton(boolean) =275137d8
+add after PowerManagerImpl/timeStamp
++    private boolean etcPickupDisplayedInStandbyCycle = false;
+add after PowerManagerImpl/retypeDisplayButton
++    public Object mutex = new Object();
+add after PowerManagerImpl/customerDownloadActive
++    private boolean etcPickupActive = false;
+add after PowerManagerImpl/displayCloseTimer
++    private Timer etcPickupReminderTimer;
+edit PowerManagerImpl/processOn()
+-            Framework.getHMIService().removePopup(2);
+-            Framework.getHMIService().removePopup(15);
+-            Framework.getHMIService().removePopup(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
+@@
+-            this.nativeDisplayHandler.switchDisplayPowerState(0, 0);
+edit PowerManagerImpl/processOnNoDisplay()
+-            Framework.getHMIService().removePopup(2);
+-            Framework.getHMIService().showPopup(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(15);
+edit PowerManagerImpl/processOnSleepscreen()
+-            Framework.getHMIService().removePopup(2);
+-            Framework.getHMIService().removePopup(15);
+-            Framework.getHMIService().showPopup(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+edit PowerManagerImpl/processOnQ21(int)
+-            Framework.getHMIService().removePopup(9);
+-            Framework.getHMIService().showPopup(9);
+-            Framework.getHMIService().removePopup(3);
+-            Framework.getHMIService().removePopup(2);
+-            Framework.getHMIService().removePopup(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(9);
++            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(9);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
+edit PowerManagerImpl/processOnEntOff(int)
+-            Framework.getHMIService().removePopup(3);
+-            Framework.getHMIService().removePopup(2);
+-            Framework.getHMIService().removePopup(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
+edit PowerManagerImpl/processOffEntOffButDisplayOn(int)
+-                Framework.getHMIService().showPopup(2);
++                ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+@@
+-                Framework.getHMIService().removePopup(2);
++                ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
+@@
+-            Framework.getHMIService().removePopup(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
+edit PowerManagerImpl/processStandby()
+             if (this.framewokInitialized) {
+-                Framework.getHMIService().removePopup(3);
+-                Framework.getHMIService().removePopup(15);
+-                Framework.getHMIService().showPopup(2);
++                ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
++                ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
++                ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+@@
+             this.nativeDisplayHandler.switchDisplayTurnState(0, false);
++        } else if (this.etcPickupActive) {
++            this.pwrLogMain.log(1000000, "etcPickupReminder active, suspending standby");
+@@
+         } else if (this.climateActive) {
+-            Framework.getHMIService().removePopup(3);
+-            Framework.getHMIService().removePopup(15);
+-            Framework.getHMIService().showPopup(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+edit PowerManagerImpl/processExtendedStateDownload(boolean, int)
+                 if (this.phoneActive) {
+                     extendedPowerState = 104;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                     return;
+                 }
+                 extendedPowerState = -1;
+                 this.setCurrentPowerState(n);
+@@
+-                this.typeDisplayButton(true);
++                this.displayButtonTyped();
+@@
+                 if (this.phoneActive) {
+                     extendedPowerState = 104;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                     return;
+                 }
+                 extendedPowerState = -1;
+                 if (this.retypeDisplayButton) {
+                     this.retypeDisplayButton = false;
+-                    this.typeDisplayButton(false);
++                    this.displayButtonTyped();
+                 }
+@@
+             if (!bl && this.retypeDisplayButton) {
+                 this.retypeDisplayButton = false;
+-                this.typeDisplayButton(false);
++                this.displayButtonTyped();
+             }
+edit PowerManagerImpl/processExtendedStateCall(boolean, int)
+                 if (this.customerDownloadActive) {
+                     extendedPowerState = 108;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                     return;
+                 }
+                 extendedPowerState = -1;
+                 this.setCurrentPowerState(n);
+@@
+-                this.typeDisplayButton(true);
++                this.displayButtonTyped();
+@@
+                 if (this.customerDownloadActive) {
+                     extendedPowerState = 108;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                     return;
+                 }
+                 extendedPowerState = -1;
+                 if (this.retypeDisplayButton) {
+                     this.retypeDisplayButton = false;
+-                    this.typeDisplayButton(false);
++                    this.displayButtonTyped();
+                 }
+@@
+-            if (!bl && this.retypeDisplayButton) {
+-                this.retypeDisplayButton = false;
+-                this.typeDisplayButton(false);
+@@
+             }
+         }
+-    }
+add after PowerManagerImpl/processExtendedStateCall(boolean, int)
++    private void showETCPickup() {
++        ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(90002);
++        if (this.etcPickupReminderTimer == null) {
++            this.etcPickupReminderTimer = new Timer("etcPickupReminderTimer", 3000L, true, this);
++        }
++        this.etcPickupReminderTimer.restart();
++        this.pwrLogMain.log(1000000, "ETCPickup Timer started");
++    }
++    private void hideETCPickup() {
++        ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(90002);
++        if (this.etcPickupReminderTimer != null) {
++            if (this.etcPickupReminderTimer.isRunning()) {
++                this.etcPickupReminderTimer.cancel();
++            }
++            this.pwrLogMain.log(1000000, "ETCPickup Timer stopped");
++        }
++    }
++    private void processExtendedStateETCPickup(boolean bl, int n) {
++        if (currentPowerState == 5 || currentPowerState == 3 || currentPowerState == 1 || currentPowerState == 2) {
++            if (bl) {
++                this.etcPickupDisplayedInStandbyCycle = true;
++                this.showETCPickup();
++                this.processOnEntOff(112);
++            } else {
++                if (this.rearviewActive) {
++                    extendedPowerState = 100;
++                    return;
++                }
++                if (this.q21MessageActive) {
++                    extendedPowerState = 106;
++                    return;
++                }
++                if (this.customerDownloadActive) {
++                    extendedPowerState = 108;
++                    return;
++                }
++                if (this.climateActive) {
++                    extendedPowerState = 102;
++                    if (this.framewokInitialized) {
++                        if (currentPowerState == 5) {
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
++                        } else {
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
++                        }
++                    }
++                    return;
++                }
++                this.hideETCPickup();
++                extendedPowerState = -1;
++                this.setCurrentPowerState(n);
++            }
++        }
++    }
+edit PowerManagerImpl/processExtendedStateQ21(boolean, int)
+-                Framework.getHMIService().removePopup(9);
++                ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(9);
+@@
+                     extendedPowerState = 104;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                 } else {
+                     extendedPowerState = -1;
+                 }
+                 if (extendedPowerState == -1) {
+@@
+-                this.typeDisplayButton(true);
++                this.displayButtonTyped();
+@@
+                     extendedPowerState = 108;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                 } else {
+                     extendedPowerState = -1;
+                 }
+                 if (this.retypeDisplayButton) {
+                     this.retypeDisplayButton = false;
+-                    this.typeDisplayButton(false);
++                    this.displayButtonTyped();
+                 }
+@@
+             if (!bl && this.retypeDisplayButton) {
+                 this.retypeDisplayButton = false;
+-                this.typeDisplayButton(false);
++                this.displayButtonTyped();
+             }
+edit PowerManagerImpl/processExtendedStateRearview(boolean, int)
+                 if (this.customerDownloadActive) {
+                     extendedPowerState = 108;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                     return;
+                 }
+                 extendedPowerState = -1;
+                 this.setCurrentPowerState(n);
+@@
+-                this.typeDisplayButton(true);
++                this.displayButtonTyped();
+@@
+                 if (this.customerDownloadActive) {
+                     extendedPowerState = 108;
+                     return;
+                 }
+                 if (this.climateActive) {
+                     extendedPowerState = 102;
+                     if (this.framewokInitialized) {
+                         if (currentPowerState == 5) {
+-                            Framework.getHMIService().showPopup(3);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(3);
+                         } else {
+-                            Framework.getHMIService().showPopup(2);
++                            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(2);
+                         }
+                     }
+                     return;
+                 }
+                 extendedPowerState = -1;
+                 if (this.retypeDisplayButton) {
+                     this.retypeDisplayButton = false;
+-                    this.typeDisplayButton(false);
++                    this.displayButtonTyped();
+                 }
+@@
+             if (!bl && this.retypeDisplayButton) {
+                 this.retypeDisplayButton = false;
+-                this.typeDisplayButton(false);
++                this.displayButtonTyped();
+             }
+edit PowerManagerImpl/processCritcalTemperature()
+-            Framework.getHMIService().showPopup(13);
+-            Framework.getHMIService().removePopup(3);
+-            Framework.getHMIService().removePopup(2);
+-            Framework.getHMIService().removePopup(15);
++            ((PwrMgrHMIService)Framework.getHMIService()).showPopupNoWait(13);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(3);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(2);
++            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(15);
+edit PowerManagerImpl/setCurrentPowerState(int)
+             case 1: {
++                this.etcPickupDisplayedInStandbyCycle = false;
+@@
+             case 2: {
++                this.etcPickupDisplayedInStandbyCycle = false;
+@@
+             case 5: {
++                this.etcPickupDisplayedInStandbyCycle = false;
+@@
+-                }
+-                if (this.q4Active) {
+-                    this.q4Active = false;
+-                }
+-                if (extendedPowerState == 110) {
+-                    extendedPowerState = -1;
+@@
+-                    if (currentPowerState == 2 || displayDeactivatedByButton) {
++                    if (currentPowerState == 2) {
+@@
+                         displayButtonBackupPowerState = n;
+-                        currentPowerState = n;
+@@
+-                this.pwrLogDsi.log(100000, 2032675, (Object)this.getPowerStateNameById(currentPowerState));
+-                this.setCurrentPowerState(1);
++                this.pwrLogDsi.log(10000, 2032675, (Object)this.getPowerStateNameById(currentPowerState));
+edit PowerManagerImpl/setExtendedPowerState(int)
+-    public void setExtendedPowerState(int n) {
+-        this.pwrLogMain.log(1000000, 2032682, (long)n);
+-        System.err.println("XPS: " + n);
+-        if (currentPowerState == 0 || currentPowerState == 7) {
++    public void setExtendedPowerState(final int extendedPowerState) {
++        synchronized (this.mutex) {
++            this.pwrLogMain.log(1000000, 2032682, extendedPowerState);
++            System.err.println("XPS: " + extendedPowerState);
++            if (PowerManagerImpl.currentPowerState == 0 || PowerManagerImpl.currentPowerState == 7) {
+@@
+-        } else if (extendedPowerState == 110 && n != 111) {
++            }
++            else if (PowerManagerImpl.extendedPowerState == 110 && extendedPowerState != 111) {
+@@
+-        switch (n) {
++            switch (extendedPowerState) {
+@@
+-                this.processExtendedStateCall(true, currentPowerState);
+-                extendedPowerState = n;
++                    this.processExtendedStateCall(true, PowerManagerImpl.currentPowerState);
++                    PowerManagerImpl.extendedPowerState = extendedPowerState;
+@@
+-                this.processExtendedStateRearview(true, currentPowerState);
+-                extendedPowerState = n;
++                    this.processExtendedStateRearview(true, PowerManagerImpl.currentPowerState);
++                    PowerManagerImpl.extendedPowerState = extendedPowerState;
+@@
+-                    this.processExtendedStateClimate(true, currentPowerState);
+-                    extendedPowerState = n;
++                        this.processExtendedStateClimate(true, PowerManagerImpl.currentPowerState);
++                        PowerManagerImpl.extendedPowerState = extendedPowerState;
++                        break;
+@@
+-                this.processExtendedStateQ21(true, currentPowerState);
+-                extendedPowerState = n;
++                    this.processExtendedStateQ21(true, PowerManagerImpl.currentPowerState);
++                    PowerManagerImpl.extendedPowerState = extendedPowerState;
+@@
+-                this.processExtendedStateDownload(true, currentPowerState);
+-                extendedPowerState = n;
++                    this.processExtendedStateDownload(true, PowerManagerImpl.currentPowerState);
++                    PowerManagerImpl.extendedPowerState = extendedPowerState;
+@@
+             case 110: {
++                    PowerManagerImpl.extendedPowerState = extendedPowerState;
+@@
+-                if (extendedPowerState != 108) {
+-                    extendedPowerState = n;
++                    this.processStandby();
+@@
+-                            Framework.getHMIService().removePopup(9);
++                            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(9);
+@@
+                         this.q21MessageActive = false;
+-                    }
+@@
+-                this.pwrLogMain.log(1000000, "Download is active, ignoring Q4/Q2");
+@@
+-                    if (extendedPowerState == 110) {
+-                        extendedPowerState = -1;
++                        if (PowerManagerImpl.extendedPowerState == 110) {
++                            PowerManagerImpl.extendedPowerState = -1;
+@@
+                     this.q4Active = false;
++                        this.setCurrentPowerState(PowerManagerImpl.currentPowerState);
++                        break;
+@@
+             }
++                case 112: {
++                    if (!this.etcPickupDisplayedInStandbyCycle) {
++                        PowerManagerImpl.extendedPowerState = extendedPowerState;
++                        this.etcPickupActive = true;
++                        this.processExtendedStateETCPickup(true, PowerManagerImpl.currentPowerState);
++                        break;
++                    }
++                    break;
++                }
++                case 113: {
++                    this.etcPickupActive = false;
++                    this.processExtendedStateETCPickup(false, PowerManagerImpl.currentPowerState);
++                    break;
++                }
+             default: {
+-                extendedPowerState = -1;
++                    PowerManagerImpl.extendedPowerState = -1;
++                    break;
+@@
+             }
+         }
+     }
++    }
+edit PowerManagerImpl/displayButtonTyped()
+-        if (isB8Q5 && currentPowerState == 2 && displayButtonBackupPowerState == 5) {
+-            this.pwrLogMain.log(10000, "System is B5/Q5, currState - NoDisplay, backupState - Sleepscreen");
+-            return;
+-        }
+edit PowerManagerImpl/fireTimer(Timer)
+             this.processStandby();
++        } else if (timer.equals(this.etcPickupReminderTimer)) {
++            this.setExtendedPowerState(113);

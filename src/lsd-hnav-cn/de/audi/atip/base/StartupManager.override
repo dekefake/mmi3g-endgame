@@ -1,0 +1,438 @@
+drop StartupManager/MNFST_HDR_BUNDLE_NAME =a68bf797
+drop StartupManager/BUNDLES_BEFORE_AUDIO =6876a7ff
+drop StartupManager/BUNDLES_BEFORE_APP =3629eff3
+drop StartupManager/BUNDLES_FULL_START =d75350ce
+drop StartupManager/BUNDELS_ADD_ON =1996350a
+drop StartupManager/BUNDLES_SWDL_ADDON =a65ab922
+drop StartupManager/BUNDLES_SWDL_LASTMODE =6e4bb625
+drop StartupManager/BUNDLES_SWDL_START =ebaf949a
+drop StartupManager/BUNDLES_SWDLUSER_LASTMODE =951de8bf
+drop StartupManager/BUNDLES_SWDLUSER_START =cb75b055
+drop StartupManager/AppSDSToken =3c8b8c9a
+drop StartupManager/AppSDSId =618837b0
+drop StartupManager/nrLastmodeApps =6f9b7025
+drop StartupManager/nrSupportApps =6bf63b0a
+drop StartupManager/apps =05728cdd
+drop StartupManager/beforeAudio =72bdd2db
+drop StartupManager/beforeApp =d900bc98
+drop StartupManager/fullStart =dd806968
+drop StartupManager/addon =01a8a1f0
+drop StartupManager/swdl =f2730d5e
+drop StartupManager/swdlAddon =4db8a2ef
+drop StartupManager/swdlUser =f46d618e
+drop StartupManager/startLevel =eba36203
+drop StartupManager/bundleMap =bac810ae
+drop StartupManager/class AppInfo =2df83af0
+drop StartupManager/class StartDomain =59eb9c88
+drop StartupManager/class WaitForDomain =4c0c0710
+drop StartupManager/class ChangeTargetDomain =91635300
+drop StartupManager/getStartLevelService() =734ab763
+drop StartupManager/getBundle(String) =f1bec631
+drop StartupManager/initBundleMap() =a20934f0
+drop StartupManager/readList(String) =76d22169
+drop StartupManager/readIntList(String) =5f559c73
+drop StartupManager/setStartLevel(Bundle, int) =d4bd1eda
+drop StartupManager/setStartLevelList(String[], int) =77bb4bc5
+drop StartupManager/readConfigData() =dee3d533
+add after StartupManager/instance
++    private AppStateManager appStateManager = null;
++    private BundleHandler bundleHandler = null;
+replace StartupManager/handlerMap =e80f15e1
++    private HashMap handlerMap;
+edit StartupManager/ShowFirstScreen/run()
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: before ShowFirstScreen");
+-            ((StartupManager)StartupManager.this).setupWaitForRVC();
+-            ((StartupManager)StartupManager.this).setupWaitForFirstScreen();
+-            ((StartupManager)StartupManager.this).setupWaitForFirstAudio();
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: checkInitialPowerStateValidity");
+-            ((StartupManager)StartupManager.this).getStartupUtils().checkInitialPowerStateValidity();
+-            ((StartupManager)StartupManager.this).setState((int)((int)15));
+-            if (System.getProperty((String)"SYNC_EARLY_RVC").equalsIgnoreCase((String)"true")) {
+-                ((StartupManager)StartupManager.this).waitForRVC();
+-                if (((StartupManager)StartupManager.this).rvcPending) {
+-                    ((StartupManager)StartupManager.this).logStartup.log((int)10000, (String)"StartupManager: waiting for RVC failed!");
++            StartupManager.this.logStartup.log(1000000, "StartupManager: before ShowFirstScreen");
++            StartupManager.this.setupWaitForRVC();
++            StartupManager.this.setupWaitForFirstScreen();
++            StartupManager.this.setupWaitForFirstAudio();
++            StartupManager.this.logStartup.log(1000000, "StartupManager: checkInitialPowerStateValidity");
++            StartupManager.this.getStartupUtils().checkInitialPowerStateValidity();
++            StartupManager.this.setState(15);
++            if ("true".equalsIgnoreCase(System.getProperty("SYNC_EARLY_RVC"))) {
++                StartupManager.this.waitForRVC();
++                if (StartupManager.this.rvcPending) {
++                    StartupManager.this.logStartup.log(10000, "StartupManager: waiting for RVC failed!");
+@@
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: wait for system and combi SM modules to be registered");
+-            ((StartupManager)StartupManager.this).getStartupUtils().waitForSystemSMM();
+-            ((StartupManager)StartupManager.this).getStartupUtils().waitForCombiSMM();
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: send initial statemachine event");
+-            ((StartupManager)StartupManager.this).getStartupUtils().fireInitialEvent();
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: before waitForFirstScreen");
+-            ((StartupManager)StartupManager.this).waitForFirstScreen();
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: after waitForFirstScreen");
+-            ((StartupManager)StartupManager.this).logbench.log((int)100000, (int)2031636);
++            StartupManager.this.logStartup.log(1000000, "StartupManager: send initial statemachine event");
++            StartupManager.this.getStartupUtils().fireInitialEvent();
++            StartupManager.this.logStartup.log(1000000, "StartupManager: before waitForFirstScreen");
++            StartupManager.this.waitForFirstScreen();
++            StartupManager.this.logStartup.log(1000000, "StartupManager: after waitForFirstScreen");
++            StartupManager.this.logbench.log(100000, 2031636);
+edit StartupManager/StartBundle/run()
+                 }
++                StartupManager.this.updateBundleState(string, 1);
+                 if (this.bundle != null && this.fullStart) {
+@@
+                     StartupManager.this.getPhasedStartupHandler(StartupManager.this.getBundleName(this.bundle)).startFull();
++                    StartupManager.this.updateBundleState(string, 4);
+@@
+-                if (this.markAppAsStarted && string != null && (string.startsWith((String)"App") || "SMSystem".equals((Object)string))) {
+-                    ((StartupManager)StartupManager.this).logStartup.log((int)10000000, (int)2031620, (Object)((StartupManager)StartupManager.this).getBundleName((Bundle)((Bundle)this.bundle)));
+-                    ((StartupManager)StartupManager.this).getStartupUtils().applicationStarted((String)string);
++                if (this.markAppAsStarted) {
++                    StartupManager.this.markAppAsStarted(string);
+@@
+-                ((StartupManager)StartupManager.this).logStartup.log((int)10000, (int)2031621, (Object)((StartupManager)StartupManager.this).getBundleName((Bundle)((Bundle)this.bundle)), (Throwable)bundleException);
+-                ((StartupManager)StartupManager.this).getStartupUtils().applicationFailed((String)((StartupManager)StartupManager.this).getBundleName((Bundle)((Bundle)this.bundle)));
+-                if ("FwAppMgr".equals((Object)((StartupManager)StartupManager.this).getBundleName((Bundle)((Bundle)this.bundle)))) {
+-                    throw new RuntimeException((String)("Start of Bundle: " + ((StartupManager)StartupManager.this).getBundleName((Bundle)((Bundle)this.bundle)) + " failed!"));
++                StartupManager.this.logStartup.log(10000, 2031621, (Object)StartupManager.this.getBundleName(this.bundle), (Throwable)bundleException);
++                StartupManager.this.updateBundleState(StartupManager.this.getBundleName(this.bundle), -1);
++                if ("FwAppMgr".equals(StartupManager.this.getBundleName(this.bundle))) {
++                    throw new RuntimeException("Start of Bundle: " + StartupManager.this.getBundleName(this.bundle) + " failed!");
+edit StartupManager/InitDSI/run()
+-            ((StartupManager)StartupManager.this).logbench.log((int)100000, (int)2031623);
+-            ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (int)2031624);
+-            ((StartupManager)StartupManager.this).getStartupUtils().initJDSIActivator();
+-            ((StartupManager)StartupManager.this).getStartupUtils().initDomainHandler();
+-            if (!((StartupManager)StartupManager.this).swdlActive) {
+-                ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (int)2031626);
+-                ((StartupManager)StartupManager.this).initPersistentData();
+-                ((StartupManager)StartupManager.this).getStartupUtils().setSkin((String)((StartupManager)StartupManager.this).skins[((StartupManager)StartupManager.this).lastmodeSkin]);
+-                ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (int)2031627);
+-                ((StartupManager)StartupManager.this).getStartupUtils().initPowerManager();
+-                ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (int)2031628);
+-                ((StartupManager)StartupManager.this).getStartupUtils().startDSIService((String)org.dsi.ifc.carparkingsystem.DSICarParkingSystem.class.getName(), (int)0);
+-                ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (int)2031629);
+-                ((StartupManager)StartupManager.this).getStartupUtils().startDSIService((String)org.dsi.ifc.carservice.DSICarService.class.getName(), (int)0);
+-                ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (String)"StartupManager: starting CarKombi DSI !");
+-                ((StartupManager)StartupManager.this).getStartupUtils().startDSIService((String)org.dsi.ifc.carkombi.DSICarKombi.class.getName(), (int)0);
+-                ((StartupManager)StartupManager.this).logStartup.log((int)1000000, (int)2031630);
++            StartupManager.this.logbench.log(100000, 2031623);
++            StartupManager.this.logStartup.log(1000000, 2031624);
++            StartupManager.this.getStartupUtils().initJDSIActivator();
++            StartupManager.this.getStartupUtils().initDomainHandler();
++            if (!StartupManager.this.swdlActive) {
++                StartupManager.this.logStartup.log(1000000, 2031626);
++                StartupManager.this.initPersistentData();
++                StartupManager.this.getStartupUtils().setSkin(StartupManager.this.skins[StartupManager.this.lastmodeSkin]);
++                StartupManager.this.logStartup.log(1000000, 2031627);
++                StartupManager.this.getStartupUtils().initPowerManager();
++                StartupManager.this.logStartup.log(1000000, 2031629);
++                StartupManager.this.getStartupUtils().startDSIService(DSICarService.class.getName(), 0);
++                StartupManager.this.logStartup.log(1000000, 2031628);
++                StartupManager.this.getStartupUtils().startDSIService(DSICarParkingSystem.class.getName(), 0);
++                StartupManager.this.logStartup.log(1000000, "StartupManager: starting CarKombi DSI !");
++                StartupManager.this.getStartupUtils().startDSIService(DSICarKombi.class.getName(), 0);
++                StartupManager.this.logStartup.log(1000000, 2031630);
+edit StartupManager/LastmodeAppReached/run()
+-                    ((StartupManager)StartupManager.this).getStartupUtils().setKbdIlluminationForSwdl((int)this.lmApp);
+-                    ((StartupManager)StartupManager.this).getStartupUtils().applicationStarted((String)((StartupManager)StartupManager.this).getAppInfo((int)((int)this.lmApp)).getAppName());
++                    StartupManager.this.getStartupUtils().setKbdIlluminationForSwdl(this.lmApp);
++                    StartupManager.this.getAppInfo(this.lmApp).markAsStarted();
+@@
+-                    ((StartupManager)StartupManager.this).getStartupUtils().fullFrameworkStart();
++                    StartupManager.this.getStartupUtils().fullFrameworkStart();
++                    StartupManager.this.updateBundleState("AppSystem", 4);
+edit StartupManager/LastmodeSWDLReached/run()
+-                    ((StartupManager)StartupManager.this).getStartupUtils().sendSwdlMessage();
+-                    ((StartupManager)StartupManager.this).getStartupUtils().switchToHMI();
+-                    ((StartupManager)StartupManager.this).getStartupUtils().fullFrameworkStart();
++                    StartupManager.this.getStartupUtils().sendSwdlMessage();
++                    StartupManager.this.getStartupUtils().switchToHMI();
++                    StartupManager.this.getStartupUtils().fullFrameworkStart();
++                    StartupManager.this.updateBundleState("AppSystem", 4);
+@@
+-                    String string = StartupManager.this.getAppInfo((int)((int)StartupManager.this.swdlLastmode)).getAppName();
+-                    ((StartupManager)StartupManager.this).logbench.log((int)1000000, (int)2031639, (Object)string, (long)System.currentTimeMillis());
+-                    ((StartupManager)StartupManager.this).logStartup.log((int)10000000, (int)2031619, (Object)string);
+-                    ((StartupManager)StartupManager.this).getPhasedStartupHandler((String)((String)string)).startFull();
+-                    ((StartupManager)StartupManager.this).getStartupUtils().applicationStarted((String)string);
+-                    ((StartupManager)StartupManager.this).logbench.log((int)1000000, (int)2031640, (Object)string, (long)System.currentTimeMillis());
++                    AppStatus appStatus = StartupManager.this.getAppInfo(StartupManager.this.swdlLastmode);
++                    StartupManager.this.logbench.log(1000000, 2031639, (Object)appStatus.getAppName(), System.currentTimeMillis());
++                    StartupManager.this.logStartup.log(10000000, 2031619, (Object)appStatus.getAppName());
++                    StartupManager.this.getPhasedStartupHandler(appStatus.getAppName()).startFull();
++                    appStatus.setAppState(4);
++                    appStatus.markAsStarted();
++                    StartupManager.this.logbench.log(1000000, 2031640, (Object)appStatus.getAppName(), System.currentTimeMillis());
+@@
+-                    StartupManager.this.logStartup.log((int)10000, (String)"StartupManager: startFull of Lastmode App %1 failed!", (Object)StartupManager.this.getAppInfo((int)((int)StartupManager.this.swdlLastmode)).getAppName(), (Throwable)exception);
++                    StartupManager.this.getAppInfo(StartupManager.this.swdlLastmode).setAppState(-1);
++                    StartupManager.this.logStartup.log(10000, "StartupManager: startFull of Lastmode App %1 failed!", (Object)StartupManager.this.getAppInfo(StartupManager.this.swdlLastmode).getAppName(), (Throwable)exception);
+edit StartupManager/LastmodeUserSWDLReached/run()
+-                    ((StartupManager)StartupManager.this).getStartupUtils().sendSwdlMessage();
+-                    ((StartupManager)StartupManager.this).getStartupUtils().switchToHMI();
+-                    ((StartupManager)StartupManager.this).getStartupUtils().fullFrameworkStart();
++                    StartupManager.this.getStartupUtils().sendSwdlMessage();
++                    StartupManager.this.getStartupUtils().switchToHMI();
++                    StartupManager.this.getStartupUtils().fullFrameworkStart();
++                    StartupManager.this.updateBundleState("AppSystem", 4);
+@@
+-                    String string = StartupManager.this.getAppInfo((int)((int)StartupManager.this.swdlLastmode)).getAppName();
+-                    ((StartupManager)StartupManager.this).logbench.log((int)1000000, (int)2031639, (Object)string, (long)System.currentTimeMillis());
+-                    ((StartupManager)StartupManager.this).logStartup.log((int)10000000, (int)2031619, (Object)string);
+-                    ((StartupManager)StartupManager.this).getPhasedStartupHandler((String)((String)string)).startFull();
+-                    ((StartupManager)StartupManager.this).getStartupUtils().applicationStarted((String)string);
+-                    ((StartupManager)StartupManager.this).logbench.log((int)1000000, (int)2031640, (Object)string, (long)System.currentTimeMillis());
++                    AppStatus appStatus = StartupManager.this.getAppInfo(StartupManager.this.swdlLastmode);
++                    StartupManager.this.logbench.log(1000000, 2031639, (Object)appStatus.getAppName(), System.currentTimeMillis());
++                    StartupManager.this.logStartup.log(10000000, 2031619, (Object)appStatus.getAppName());
++                    StartupManager.this.getPhasedStartupHandler(appStatus.getAppName()).startFull();
++                    appStatus.setAppState(4);
++                    appStatus.markAsStarted();
++                    StartupManager.this.logbench.log(1000000, 2031640, (Object)appStatus.getAppName(), System.currentTimeMillis());
+@@
+-                    StartupManager.this.logStartup.log((int)10000, (String)"StartupManager: startFull of Lastmode App %1 failed!", (Object)StartupManager.this.getAppInfo((int)((int)StartupManager.this.swdlUserLastmode)).getAppName(), (Throwable)exception);
++                    StartupManager.this.getAppInfo(StartupManager.this.swdlLastmode).setAppState(-1);
++                    StartupManager.this.logStartup.log(10000, "StartupManager: startFull of Lastmode App %1 failed!", (Object)StartupManager.this.getAppInfo(StartupManager.this.appStateManager.getSwdlUserLastmode()).getAppName(), (Throwable)exception);
+edit StartupManager/triggerFirstScreenDisplayed()
+-            try {
+@@
+-            catch (NullPointerException nullPointerException) {
+-                // empty catch block
+@@
+             }
+-        }
+-    }
+edit StartupManager/waitForFirstScreen()
+         if (this.syncFullFrameworkStart != null) {
+-            try {
+@@
+-            catch (NullPointerException nullPointerException) {
+-                // empty catch block
+@@
+             }
+-        }
+-    }
+edit StartupManager/waitForRVC()
+         if (this.syncRVCStart != null) {
+-            try {
+@@
+-            catch (NullPointerException nullPointerException) {
+-                // empty catch block
+             }
+-        }
+-    }
+edit StartupManager/waitForAudio()
+         if (this.syncAudioAvailable != null) {
+-            try {
+@@
+-            catch (NullPointerException nullPointerException) {
+-                // empty catch block
+@@
+             }
+-        }
+-    }
+edit StartupManager/triggerFirstAudio()
+-            try {
+@@
+-            catch (NullPointerException nullPointerException) {
+-                // empty catch block
+@@
+             }
+-        }
+-    }
+edit StartupManager/setRVCActive(boolean)
+-            try {
+@@
+-            catch (NullPointerException nullPointerException) {
+-                // empty catch block
+@@
+             }
+-        }
+-    }
+add after StartupManager/getDomainHandler()
++    AppStateManager getAppStateManager() {
++        return this.appStateManager;
++    }
++    BundleHandler getBundleHandler() {
++        return this.bundleHandler;
++    }
+replace StartupManager/StartupManager() =1a66f6ab
++    private StartupManager() {
++        this.bc = this.getStartupUtils().getBundleContext();
++        this.handlerMap = new HashMap(20);
++        this.logStartup = this.getStartupUtils().getLogChannel((String)LOG_CH_STARTUP);
++        this.logStartupEvent = this.getStartupUtils().getLogChannel((String)LOG_CH_STARTUP_EVENT);
++        this.logbench = this.getStartupUtils().getLogChannel((String)LOG_CH_BENCHMARK);
++        this.logbench.log((int)1000000, (int)2031645, (long)System.currentTimeMillis());
++        this.bundleHandler = new BundleHandler(this.bc, this.logStartup);
++        this.appStateManager = AppStateManager.getInstance();
++        this.appStateManager.init(this);
++        this.skins = this.appStateManager.getSkins();
++        this.lastmodeOrder = this.appStateManager.getLastmodeOrder();
++        this.swdlLastmode = this.appStateManager.getSwdlLastmode();
++        this.swdlUserLastmode = this.appStateManager.getSwdlUserLastmode();
++        this.logbench.log((int)1000000, (int)2031646, (long)System.currentTimeMillis());
++    }
+edit StartupManager/getInstance()
+         if (instance == null) {
++            try {
+@@
+             instance = new StartupManager();
++            }
++            catch (Exception exception) {
++                exception.printStackTrace();
++            }
+edit StartupManager/getAppInfo(int)
+-    private AppInfo getAppInfo(int n) {
++    private AppStatus getAppInfo(int n) {
+@@
+-        return this.apps[n - 1];
++        return this.getAppStateManager().getAppStatus(n - 1);
+add after StartupManager/getAppInfo(int)
++    private AppStatus getAppInfo(String string) {
++        return this.getAppStateManager().getAppStatus(string);
++    }
++    private void updateBundleState(String string, int n) {
++        this.getAppStateManager().updateBundleState(string, n);
++    }
++    private void markAppAsStarted(String string) {
++        this.getAppStateManager().markAppAsStarted(string);
++    }
+edit StartupManager/getBundleName(Bundle)
+-        return bundle == null ? null : (String)bundle.getHeaders().get((Object)MNFST_HDR_BUNDLE_NAME);
++        return this.getBundleHandler().getBundleName(bundle);
+edit StartupManager/getStartupUtils()
+-    private StartupUtils getStartupUtils() {
++    StartupUtils getStartupUtils() {
+edit StartupManager/enqueueList(ArrayList, String[], boolean)
+-            final Bundle bundle = this.getBundle(s);
++            final Bundle bundle = this.getBundleHandler().getBundle(s);
+@@
+-                if ("AppSDSManager".equals(s)) {
+-                    if (SysConst.getSysConst(33) == 1) {
+-                        this.enqueue(list, new ChangeTargetDomain(13));
+-                        this.enqueue(list, new StartDomain(13, 4));
+@@
+-                        this.enqueue(list, new WaitForDomain(13, 4));
+-                    }
+-                }
+-                else {
+-                    this.enqueue(list, new StartBundle(bundle, true));
+-                }
+@@
+-                final AppInfo appInfo = this.getAppInfo(int1);
++                final AppStatus appInfo = this.getAppInfo(int1);
+replace StartupManager/startBundle(Bundle) =bf35bee4
++    void startBundle(Bundle bundle) throws BundleException {
++        if (bundle == null) {
++            return;
++        }
++        if (bundle.getState() < 4) {
++            throw new BundleException((String)("Bundle " + bundle.getBundleId() + " is not (yet) resolved!"));
++        }
++        if (bundle.getState() == 8) {
++            this.logStartup.log((int)100000, (int)2031660, (long)bundle.getBundleId());
++        }
++        this.logBundleState((Bundle)bundle);
++        if (bundle.getState() != 32) {
++            this.logStartup.log((int)10000000, (int)2031661, (long)bundle.getBundleId());
++            bundle.start();
++        }
++        this.logBundleState((Bundle)bundle);
++    }
+add after StartupManager/postEvent(ATIPEvent)
++    void enqueueBundle(ArrayList arrayList, Bundle bundle, boolean bl) {
++        if (bundle != null) {
++            this.enqueue(arrayList, new StartBundle(bundle, bl));
++        }
++    }
++    void enqueueBundle(ArrayList arrayList, Bundle bundle, boolean bl, boolean bl2) {
++        if (bundle != null) {
++            this.enqueue(arrayList, new StartBundle(bundle, bl, bl2));
++        }
++    }
+edit StartupManager/enqueue(ArrayList, Runnable)
+-    private void enqueue(ArrayList arrayList, Runnable runnable) {
++    void enqueue(ArrayList arrayList, Runnable runnable) {
+edit StartupManager/enqueueLastmodeAudio()
+-        this.enqueue((ArrayList)this.lowPrio, (Runnable)this.new ChangeTargetDomain((int)this.lastmodeAudio));
+-        this.enqueue((ArrayList)this.lowPrio, (Runnable)this.new StartDomain((int)this.lastmodeAudio, (int)2));
+replace StartupManager/initQueuesForFullStart() =c9efbbf2
++    private synchronized void initQueuesForFullStart() throws BundleException {
++        int n;
++        this.lowPrio.clear();
++        this.highPrio.clear();
++        if (this.getStartupUtils().isApplicationEnabled((String)this.getAppInfo((int)this.lastmodeApp).getAppName())) {
++            this.getAppInfo(this.lastmodeApp).startAppFull(this.highPrio);
++        } else {
++            this.getAppInfo(this.lastmodeAudio).startAppFull(this.highPrio);
++        }
++        this.enqueueList(this.highPrio, this.appStateManager.getFullStart(), true);
++        this.getAppInfo((int)this.lastmodeAudio).startFull((ArrayList)this.lowPrio);
++        for (n = 0; n < this.lastmodeOrder.length; ++n) {
++            this.getAppStateManager().getAppStatus(this.lastmodeOrder[n] - 1).startFull(this.lowPrio);
++        }
++        for (n = 0; n < this.appStateManager.getNrApps(); ++n) {
++            this.getAppStateManager().getAppStatus(n).startallskins(this.lowPrio);
++        }
++        this.enqueueList(this.lowPrio, this.appStateManager.getAddon(), true);
++    }
+edit StartupManager/initQueuesForAudio()
+-        this.enqueueList((ArrayList)this.highPrio, this.beforeAudio, (boolean)false);
++        this.enqueueList(this.highPrio, this.appStateManager.getBeforeAudio(), false);
+edit StartupManager/initQueuesForLastmode()
+-        this.enqueueList((ArrayList)this.highPrio, this.beforeApp, (boolean)true);
++        this.enqueueList(this.highPrio, this.appStateManager.getBeforeApp(), true);
+edit StartupManager/initQueuesForSWDL()
+-        this.enqueueList((ArrayList)this.highPrio, this.swdl, (boolean)true);
++        this.enqueueList(this.highPrio, this.appStateManager.getSwdl(), true);
+@@
+-        this.enqueueList((ArrayList)this.highPrio, this.swdlAddon, (boolean)true);
++        this.enqueueList(this.highPrio, this.appStateManager.getSwdlAddon(), true);
+edit StartupManager/initQueuesForUserSWDL()
+-        this.enqueueList((ArrayList)this.highPrio, this.swdlUser, (boolean)true);
++        this.enqueueList(this.highPrio, this.appStateManager.getSwdlUser(), true);
+edit StartupManager/enqueueLastmodeChange(ATIPEvent, KeyEvent)
+                             this.pending = keyEvent;
+                             this.highPrio.clear();
+-                            this.enqueueList((ArrayList)this.highPrio, this.fullStart, (boolean)true);
++                            this.enqueueList(this.highPrio, this.appStateManager.getFullStart(), true);
+                             this.enqueue((ArrayList)this.highPrio, (Runnable)this.new SendEvent((ATIPEvent)aTIPEvent, (ATIPEvent)keyEvent));
+                         }
+@@
+                     this.pending = keyEvent;
+                     this.highPrio.clear();
+-                    this.enqueueList((ArrayList)this.highPrio, this.fullStart, (boolean)true);
++                    this.enqueueList(this.highPrio, this.appStateManager.getFullStart(), true);
+                     this.enqueue((ArrayList)this.highPrio, (Runnable)this.new SendEvent((ATIPEvent)aTIPEvent, (ATIPEvent)keyEvent));
+                     this.getAppInfo((int)keyEvent.getKeyCode()).startFull((ArrayList)this.highPrio);
+edit StartupManager/activateLastmodeAudio(int)
+         this.getPhasedStartupHandler((String)"AppTone").startAudio();
++        this.getAppInfo("AppTone").setAppState(2);
+@@
+         this.getPhasedStartupHandler((String)string).startAudio();
++        this.getAppInfo(n).setAppState(2);
+edit StartupManager/activateLastmodeApp(int)
+         this.getPhasedStartupHandler((String)string).startLastmode();
++        this.getAppInfo(n).setAppState(3);
+@@
+-        this.logStartup.log((int)1000000, (int)2031688);
+-        if (!this.getStartupUtils().waitForAppSM((int)n)) {
+-            this.logStartup.log((int)10000, (int)2031689);
+-        }
+edit StartupManager/run()
+-            this.getStartLevelService().setStartLevel((int)3);
+@@
+-            while (this.active) {
+-                synchronized (this) {
+-                    try {
+-                        this.wait((long)10000L);
+-                    }
+-                    catch (InterruptedException interruptedException) {
+-                        Thread.interrupted();
+-                    }
+-                }
+-            }

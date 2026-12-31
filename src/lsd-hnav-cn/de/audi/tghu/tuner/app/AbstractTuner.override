@@ -1,0 +1,38 @@
+drop import de.audi.tghu.tuner.app.MemoryListToolTipHandler =f2dadbff
+add after import de.audi.tghu.tuner.app.TunerStorage
++import de.audi.tghu.tuner.app.AnnouncementHandler;
++import de.audi.tghu.tuner.app.AppTuner;
++import de.audi.tghu.tuner.app.TunerAudioMgmt;
++import de.audi.tghu.tuner.ifc.IAMFMTuner;
+drop AbstractTuner/logTunerAmFmHD =e99ec6ab
+drop AbstractTuner/logTunerAmFmList =c439a314
+drop AbstractTuner/memListToolTipHandler =b5052861
+drop AbstractTuner/setModelPool(TunerModelBank) =adbf1e3a
+drop AbstractTuner/setBandState(BandListHandler) =171bd5c7
+drop AbstractTuner/getBandState() =e9855188
+drop AbstractTuner/setMemoryState(MemoryListHandler) =8fba6aaf
+drop AbstractTuner/getMemoryState() =9ff9be07
+drop AbstractTuner/setMemoryTTH(MemoryListToolTipHandler) =d3915456
+drop AbstractTuner/getMemoryTTH() =b34a7e7f
+drop AbstractTuner/setTunerSetup(TunerSetupHandler) =a06a1807
+drop AbstractTuner/getTunerSetup() =1d84ddf5
+drop AbstractTuner/setStorage(TunerStorage) =886627de
+drop AbstractTuner/getStorage() =cd3c0453
+add after AbstractTuner/COMBI_CURSOR_POSITION_LIST
++    public static AppTuner appTuner;
++    public static IAMFMTuner amFmTuner;
++    public static TunerAudioMgmt audio;
++    public static AnnouncementHandler announce;
+replace AbstractTuner/modelPool =9e612f6b
++    public static TunerModelBank modelPool;
+replace AbstractTuner/bandState =1db808ff
++    public static BandListHandler bandState;
+replace AbstractTuner/memoryState =47ee4754
++    public static MemoryListHandler memoryState;
+replace AbstractTuner/tunerSetup =6f8a8fb0
++    public static TunerSetupHandler tunerSetup;
+replace AbstractTuner/storage =524b586c
++    public static TunerStorage storage;
+edit AbstractTuner/getModel(int)
+-        return AbstractTuner.getModelPool().getModel(n);
++        return modelPool.getModel(n);

@@ -1,0 +1,3 @@
+edit ATIPNotifyEvent/toString()
+-        return "de.audi.atip.hmi.event.ATIPNotifyEvent: [" + this.getPosted() + "] type = " + this.type2Text() + " (" + this.getID() + ")";
++        return "ATIPNotifyEvent: type = " + this.type2Text() + " (" + this.getID() + ") receiver: " + this.getReceiver();

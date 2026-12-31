@@ -1,0 +1,49 @@
+edit DSITelephoneListenerImpl/updateTelEmerNumsAttr(DSIStream)
+-        String[] elementStringArray_;
+-        String[] elementStringArray = elementStringArray_ = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiTelephoneListener.updateTelEmerNumsAttr(elementStringArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateTelEmerNumsAttr' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiTelephoneListener.updateTelEmerNumsAttr(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateTelEmerNumsAttr' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSITelephoneListenerImpl/responseEmergencyNumbers(DSIStream)
+-        final String[] elementStringArray = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int j = 0; j < super.listeners.size(); ++j) {
+@@
+-                dsiTelephoneListener = (DSITelephoneListener)super.listeners.get(i);
++                dsiTelephoneListener = (DSITelephoneListener)super.listeners.get(j);
+@@
+-                        dsiTelephoneListener.responseEmergencyNumbers(elementStringArray, elementInt);
++                        dsiTelephoneListener.responseEmergencyNumbers(array, elementInt2);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);

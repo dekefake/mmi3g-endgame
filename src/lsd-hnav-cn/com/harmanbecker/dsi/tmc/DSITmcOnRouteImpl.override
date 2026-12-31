@@ -1,0 +1,3 @@
+edit DSITmcOnRouteImpl/getServiceAdapterVersion()
+-        return "6.0G1.138.3";
++        return "6.0G1.137.11";

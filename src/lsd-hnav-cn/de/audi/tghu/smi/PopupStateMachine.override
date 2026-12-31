@@ -1,0 +1,12 @@
+edit PopupStateMachine/showScreen(int, int[], boolean, boolean, boolean)
+-        this.smi.showPopupScreen(this.data.terminalID, this.popup, this.lastScrID, n, nArray, bl, bl2, bl3);
++        int n2 = this.lastScrID;
+@@
+         this.lastScrID = n;
++        try {
++            this.smi.showPopupScreen(this.data.terminalID, this.popup, n2, n, nArray, bl, bl2, bl3);
++        }
++        catch (RuntimeException runtimeException) {
++            this.lastScrID = n2;
++            throw runtimeException;
++        }

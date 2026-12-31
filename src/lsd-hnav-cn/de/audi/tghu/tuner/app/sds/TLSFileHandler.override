@@ -1,0 +1,127 @@
+edit TLSFileHandler/fillInAmList(ListModelApp, StringBuffer, int)
+-        final ListCell[] array = new ListCell[11];
++        ListCell[] array = new ListCell[6];
+@@
+-            final int indexByStation = AbstractTuner.getMemoryState().getIndexByStation(AbstractTuner.getModelPool().memoryList, 0, (Station)((ObjectListCell)array[3]).value);
++            int indexByStation = AbstractTuner.memoryState.getIndexByStation(AbstractTuner.modelPool.memoryList, 0, (Station)((ObjectListCell)array[3]).value);
+@@
+-                sb.append(AbstractTuner.getMemoryState().getIntValueByIndex(10064, 3, indexByStation));
++                sb.append(AbstractTuner.memoryState.getIntValueByIndex(10064, 3, indexByStation));
+edit TLSFileHandler/writeTSLSServiceContent()
+-        final int activeTuner = AbstractTuner.getBandState().getActiveTuner();
++        final int activeTuner = AbstractTuner.bandState.getActiveTuner();
+@@
+-                    final int indexByLongValue = AbstractTuner.getMemoryState().getIndexByLongValue(10064, 2, n3);
++                    final int indexByLongValue = AbstractTuner.memoryState.getIndexByLongValue(10064, 2, n3);
+@@
+-                        final int intValueByIndex = AbstractTuner.getMemoryState().getIntValueByIndex(10064, 3, indexByLongValue);
++                        final int intValueByIndex = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, indexByLongValue);
+@@
+-                final int length2 = AbstractTuner.getModelPool().fmStationBufferedFolderList.getLength();
+-                final ListCell[] array = new ListCell[20];
++                final int length2 = AbstractTuner.modelPool.fmStationBufferedFolderList.getLength();
++                final ListCell[] array = new ListCell[13];
+@@
+-                    AbstractTuner.getModelPool().fmStationBufferedFolderList.getRow(j, array);
++                    AbstractTuner.modelPool.fmStationBufferedFolderList.getRow(j, array);
+@@
+-                    final int indexByStation = AbstractTuner.getMemoryState().getIndexByStation(AbstractTuner.getModelPool().memoryList, 0, (Station)((ObjectListCell)array[12]).value);
++                    final int indexByStation = AbstractTuner.memoryState.getIndexByStation(AbstractTuner.modelPool.memoryList, 0, (Station)((ObjectListCell)array[12]).value);
+@@
+-                        final int intValueByIndex2 = AbstractTuner.getMemoryState().getIntValueByIndex(10064, 3, indexByStation);
++                        final int intValueByIndex2 = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, indexByStation);
+@@
+-                n = this.fillInAmList(AbstractTuner.getModelPool().lwStationList, sb, n);
++                n = this.fillInAmList(AbstractTuner.modelPool.lwStationList, sb, n);
+@@
+-                n = this.fillInAmList(AbstractTuner.getModelPool().swStationList, sb, n);
++                n = this.fillInAmList(AbstractTuner.modelPool.swStationList, sb, n);
+@@
+-                n = this.fillInAmList(AbstractTuner.getModelPool().mwStationList, sb, n);
++                n = this.fillInAmList(AbstractTuner.modelPool.mwStationList, sb, n);
+@@
+-        final ListCell[] array2 = new ListCell[16];
+-        for (int length3 = AbstractTuner.getModelPool().memoryList.getLength(), k = 0; k < length3; ++k) {
+-            AbstractTuner.getModelPool().memoryList.getRow(k, array2);
++        final ListCell[] array2 = new ListCell[12];
++        for (int length3 = AbstractTuner.modelPool.memoryList.getLength(), k = 0; k < length3; ++k) {
++            AbstractTuner.modelPool.memoryList.getRow(k, array2);
+edit TLSFileHandler/TSLComponentHandler/tuneStationById(int)
+                 AbstractTuner.logTunerSDS.log(1000000, 65994);
++                for (int i = 0; i < this.dabComponents.length; ++i) {
++                    if (this.dabComponents[i] != null && this.dabComponents[i].getTslId() == n) {
++                        int n2 = 2;
++                        if (this.dabComponents[i].scidi != -1) {
++                            n2 = 3;
++                        }
++                        TunerProxyManager.getInstance().getDABTuner().selectServiceAndHighlight(n2, this.dabComponents[i].sId, this.dabComponents[i].ensId, this.dabComponents[i].ensEcc, this.dabComponents[i].scidi);
++                        return 0;
++                    }
++                }
+@@
+-                for (int i = 0; i < this.fmComponents.length; ++i) {
+-                    if (this.fmComponents[i] != null && this.fmComponents[i].getTslId() == n) {
++                for (int j = 0; j < this.fmComponents.length; ++j) {
++                    if (this.fmComponents[j] != null && this.fmComponents[j].getTslId() == n) {
+@@
+-                        station.rds = (this.fmComponents[i].pi > 0);
+-                        station.frequency = this.fmComponents[i].freq;
+-                        station.pi = this.fmComponents[i].pi;
+-                        final int indexByStation = AbstractTuner.getMemoryState().getIndexByStation(AbstractTuner.getModelPool().fmStationBufferedFolderList, 0, station);
++                        station.rds = (this.fmComponents[j].pi > 0);
++                        station.frequency = this.fmComponents[j].freq;
++                        station.pi = this.fmComponents[j].pi;
++                        final int indexByStation = AbstractTuner.memoryState.getIndexByStation(AbstractTuner.modelPool.fmStationBufferedFolderList, 0, station);
+@@
+-                            AMFMTuner.getInstance().tuneStation(this.fmComponents[i].freq, this.fmComponents[i].pi, 1);
++                            AbstractTuner.amFmTuner.tuneStation(this.fmComponents[j].freq, this.fmComponents[j].pi);
+@@
+-                            ((ListListener)AMFMTuner.getInstance().getGUIHandler()).itemSelected(10152, indexByStation, 0);
+-                            AMFMTuner.getInstance().getGUIHandler().itemReleased(10152, indexByStation, 0);
++                            ((de.audi.atip.hmi.model.ListListener)AbstractTuner.amFmTuner.getGUIHandler()).itemSelected(10152, indexByStation, 0);
++                            AbstractTuner.amFmTuner.getGUIHandler().itemReleased(10152, indexByStation, 0);
+@@
+-                final int indexByIntValue = AbstractTuner.getMemoryState().getIndexByIntValue(10064, 3, n);
++                final int indexByIntValue = AbstractTuner.memoryState.getIndexByIntValue(10064, 3, n);
+@@
+-                    for (int j = 0; j < this.memComponents.length; ++j) {
+-                        if (this.memComponents[j] != null && this.memComponents[j].getTslId() == n) {
+-                            if (this.memComponents[j].tunerComponent != 5 && this.memComponents[j].tunerComponent != 7) {
+-                                final int indexByIntValue2 = AbstractTuner.getMemoryState().getIndexByIntValue(10064, 2, this.memComponents[j].freq);
++                    for (int k = 0; k < this.memComponents.length; ++k) {
++                        if (this.memComponents[k] != null && this.memComponents[k].getTslId() == n) {
++                            if (this.memComponents[k].tunerComponent != 5 && this.memComponents[k].tunerComponent != 7) {
++                                final int indexByIntValue2 = AbstractTuner.memoryState.getIndexByIntValue(10064, 2, this.memComponents[k].freq);
+@@
+-                                final int componentByFrequency = AbstractTuner.getBandState().getComponentByFrequency(this.memComponents[j].freq);
++                                final int componentByFrequency = AbstractTuner.bandState.getComponentByFrequency(this.memComponents[k].freq);
+@@
+-                                AMFMTuner.getInstance().tuneStation(this.memComponents[j].freq, this.memComponents[j].pi, 1);
+-                                if (AbstractTuner.getBandState().getActiveTuner() != componentByFrequency) {
++                                AbstractTuner.amFmTuner.tuneStation(this.memComponents[k].freq, this.memComponents[k].pi);
++                                if (AbstractTuner.bandState.getActiveTuner() != componentByFrequency) {
+@@
+-                                            AMFMTuner.getActiveStationFM().pi = this.memComponents[j].pi;
+-                                            AMFMTuner.getActiveStationFM().frequency = this.memComponents[j].freq;
++                                            AMFMTuner.activeStationFM.pi = this.memComponents[k].pi;
++                                            AMFMTuner.activeStationFM.frequency = this.memComponents[k].freq;
+@@
+-                                            AMFMTuner.getActiveStationLW().frequency = this.memComponents[j].freq;
++                                            AMFMTuner.activeStationLW.frequency = this.memComponents[k].freq;
+@@
+-                                            AMFMTuner.getActiveStationMW().frequency = this.memComponents[j].freq;
++                                            AMFMTuner.activeStationMW.frequency = this.memComponents[k].freq;
+@@
+-                                    AppTuner.getInstance().itemSelected(10006, componentByFrequency, 0);
++                                    AbstractTuner.appTuner.itemSelected(10006, componentByFrequency, 0);
+@@
+-                            else if (this.memComponents[j].tunerComponent == 5) {
+-                                final int indexByLongValue = AbstractTuner.getMemoryState().getIndexByLongValue(10064, 2, this.memComponents[j].sId);
++                            else if (this.memComponents[k].tunerComponent == 5) {
++                                final int indexByLongValue = AbstractTuner.memoryState.getIndexByLongValue(10064, 2, this.memComponents[k].sId);
+@@
+-                                if (AbstractTuner.getBandState().getActiveTuner() != 5) {
+-                                    AppTuner.getInstance().itemSelected(10006, 5, 0);
++                                TunerProxyManager.getInstance().getDABTuner().selectServiceAndHighlight(2, this.memComponents[k].sId, this.memComponents[k].ensId, (short)0, 0);
++                                if (AbstractTuner.bandState.getActiveTuner() != 5) {
++                                    AbstractTuner.appTuner.itemSelected(10006, 5, 0);

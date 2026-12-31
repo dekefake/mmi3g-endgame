@@ -1,0 +1,1 @@
+com/harmanbecker/dsi/	^( *DSI\w+Listener \w+) = null;$	\1;

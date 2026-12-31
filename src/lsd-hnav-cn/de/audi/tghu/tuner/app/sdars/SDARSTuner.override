@@ -1,0 +1,305 @@
+drop import de.audi.tghu.tuner.app.MemoryListToolTipHandler =f2dadbff
+edit SDARSTuner/SDARSTuner(int)
+-        AppTuner.getInstance();
++        if (AbstractTuner.appTuner == null) {
++            AbstractTuner.appTuner = AppTuner.getInstance();
++        }
+@@
+-        this.loadedTunerActivationState = AbstractTuner.getStorage().loadSDARSActivationState();
++        this.loadedTunerActivationState = AbstractTuner.storage.loadSDARSActivationState();
+@@
+-        this.setup.setSetupArray(AbstractTuner.getStorage().loadSDARSetup());
+-        Utilities.getSysApp().getModelBank().tunerSdarsFunctionWheelChoice.forceUpdate(true);
+-        AbstractTuner.getMemoryTTH().initSDARSPart(this);
++        this.setup.setSetupArray(AbstractTuner.storage.loadSDARSetup());
+replace SDARSTuner/sdarsSelected() =dc31ec5e
++    public void sdarsSelected() {
++        if (activeStation != null) {
++            AbstractTuner.modelPool.sdarsStationNameLabel.setText(activeStation.getFullLabel());
++            AbstractTuner.modelPool.combiStationNameLabel.setText(activeStation.getFullLabel());
++        }
++        AbstractTuner.modelPool.moveCursorReplacementChoice.setValue(7);
++        AbstractTuner.memoryState.unblockList();
++        AbstractTuner.memoryState.highlightInMemoryList(activeStation, true);
++        AbstractTuner.audio.requestAudioChannel(28);
++        AbstractTuner.audio.demute();
++        if (TunerStatus.scanModeActive) {
++            AbstractTuner.modelPool.scanModeLabel.setText(" Scan");
++        }
++        SDARSTuner.guiHandler.flushModelGroup();
++        if (this.tunerDeactivated) {
++            // empty if block
++        }
++    }
+replace SDARSTuner/init() =9c3ad4f5
++    public void init() {
++        activeStation = AbstractTuner.storage.loadLastSDARSStation();
++        if (activeStation != null) {
++            if (SDARSTuner.activeStation.StationNumber != 0) {
++                this.selectStation(4, SDARSTuner.activeStation.SID);
++            }
++            this.currentStationList = new StationInfo[] { SDARSTuner.activeStation };
++            this.receivedStationList = null;
++        }
++        if (this.loadedTunerActivationState == 0) {
++            logTunerSDARsDSI.log(1000000, "Loaded Activation state is FALSE, deaktivating tuner");
++            this.deactivateTuner(this.currentStationList);
++        }
++        this.setNotification(this.attributes);
++    }
+edit SDARSTuner/seekStation(int)
+-        TunerAudioMgmt.getInstance().demute();
++        AbstractTuner.audio.demute();
+edit SDARSTuner/updateSelectedStation(StationInfo, int)
+-            AbstractTuner.getModelPool().sdarsStationList.setSelected(selected);
++            AbstractTuner.modelPool.sdarsStationList.setSelected(selected);
+@@
+-            AbstractTuner.getModelPool().combiSDARSStationList.setSelected(selected);
+-            AbstractTuner.getModelPool().sdarsStationNameLabel.setText(stationInfo.FullLabel);
+-            AbstractTuner.getModelPool().sdarsChannelLabel.setText(Utilities.getFormatedStationNumber(stationInfo.StationNumber));
+-            AbstractTuner.getModelPool().sdarsCategoryNameLabel.setText(GUIHandlerSDARS.stationListHandler.getCategoryName(stationInfo.CategoryNumber, false));
+-            if (AbstractTuner.getModelPool().bandChoice.getValue() == 7) {
+-                AbstractTuner.getModelPool().combiStationNameLabel.setText(stationInfo.FullLabel);
++            AbstractTuner.modelPool.combiSDARSStationList.setSelected(selected);
++            AbstractTuner.modelPool.sdarsStationNameLabel.setText(stationInfo.FullLabel);
++            AbstractTuner.modelPool.sdarsChannelLabel.setText(Utilities.getFormatedStationNumber(stationInfo.StationNumber));
++            AbstractTuner.modelPool.sdarsCategoryNameLabel.setText(GUIHandlerSDARS.stationListHandler.getCategoryName(stationInfo.CategoryNumber, false));
++            if (AbstractTuner.modelPool.bandChoice.getValue() == 7) {
++                AbstractTuner.modelPool.combiStationNameLabel.setText(stationInfo.FullLabel);
+@@
+-            if (AbstractTuner.getModelPool().bandChoice.getValue() == 7) {
+-                AbstractTuner.getMemoryState().highlightInMemoryList(stationInfo, false);
++            if (AbstractTuner.modelPool.bandChoice.getValue() == 7) {
++                AbstractTuner.memoryState.highlightInMemoryList(stationInfo, false);
+@@
+-                    AbstractTuner.getModelPool().funcSDARSTextChoice.setValue(-2);
+-                    AbstractTuner.getModelPool().funcSDARSTextChoice.setStatus(0);
+-                    AbstractTuner.getModelPool().funcSDARSInfoTextLabel.setText("");
++                    AbstractTuner.modelPool.funcSDARSTextChoice.setValue(-2);
++                    AbstractTuner.modelPool.funcSDARSTextChoice.setStatus(0);
++                    AbstractTuner.modelPool.funcSDARSInfoTextLabel.setText("");
+@@
+                     SDARSTuner.guiHandler.currentToolTipData = generateToolTipContent;
+-                    if (AbstractTuner.getModelPool().bandChoice.getValue() == 7) {
++                    if (AbstractTuner.modelPool.bandChoice.getValue() == 7) {
+@@
+-                        AbstractTuner.getModelPool().sdarsStationList.addHint(4);
+-                        AbstractTuner.getModelPool().memoryList.addHint(4);
+-                        AbstractTuner.getModelPool().sdarsStationTooltip.setData(generateToolTipContent);
+-                        AbstractTuner.getModelPool().sdarsStationTooltip.setStatus(1);
++                        AbstractTuner.modelPool.sdarsStationList.addHint(4);
++                        AbstractTuner.modelPool.memoryList.addHint(4);
++                        AbstractTuner.modelPool.sdarsStationTooltip.setData(generateToolTipContent);
++                        AbstractTuner.modelPool.sdarsStationTooltip.setStatus(1);
+@@
+-            AbstractTuner.getStorage().storeLastSDARSService(stationInfo);
++            AbstractTuner.storage.storeLastSDARSService(stationInfo);
+edit SDARSTuner/removeSIDsFromMemoryList(int[])
+-                    AbstractTuner.getMemoryState().deleteServiceBySID(array[i]);
++                    AbstractTuner.memoryState.deleteServiceBySID(array[i]);
+edit SDARSTuner/synchronizeStation(StationInfo)
+-        while (i < AbstractTuner.getModelPool().memoryList.getLength()) {
+-            final ListCell[] array = new ListCell[16];
+-            AbstractTuner.getModelPool().memoryList.getRow(i, array);
++        while (i < AbstractTuner.modelPool.memoryList.getLength()) {
++            final ListCell[] array = new ListCell[12];
++            AbstractTuner.modelPool.memoryList.getRow(i, array);
+@@
+-                if (array[7] != null) {
+-                    StationInfo sdarsService = ((TunerObjectContainer)((ObjectListCell)array[7]).value).getSDARSService();
+-                    sdarsService.CategoryNumber = stationInfo.CategoryNumber;
+-                }
+@@
+-                    AbstractTuner.getModelPool().memoryList.setRow(i, array);
++                    AbstractTuner.modelPool.memoryList.setRow(i, array);
+edit SDARSTuner/activateTuner()
+-        Utilities.getSysApp().getModelBank().tunerSdarsFunctionWheelChoice.setValue(0);
+@@
+-        AbstractTuner.getStorage().storeSDARSActivationState(1);
+-        SDARSTuner.logTunerSDARsDSI.log(10000000, "Tuner is activated");
++        AbstractTuner.storage.storeSDARSActivationState(1);
++        logTunerSDARsDSI.log(10000000, "Tuner is activated");
+edit SDARSTuner/deactivateTuner(StationInfo[])
+-        if (AbstractTuner.getBandState().getActiveTuner() == 7) {
+-            Utilities.getSysApp().getModelBank().tunerSdarsFunctionWheelChoice.setValue(1);
++        if (AbstractTuner.bandState.getActiveTuner() == 7) {
++            // empty if block
+@@
+-        int[] nArray = AbstractTuner.getMemoryState().getStoredSiriusSID();
++        int[] nArray = AbstractTuner.memoryState.getStoredSiriusSID();
+@@
+-            AbstractTuner.getStorage().storeList(10064);
++            AbstractTuner.storage.storeList(10064);
+@@
+-        AbstractTuner.getModelPool().tunSetupSDARCategoryList.clear();
+-        AbstractTuner.getStorage().storeSDARSActivationState(0);
++        AbstractTuner.modelPool.tunSetupSDARCategoryList.clear();
++        if (GUIHandlerSDARS.stationListHandler.currentCategoryList != null) {
++            int n2 = this.getCatIdBySID(0);
++        }
++        AbstractTuner.storage.storeSDARSActivationState(0);
+edit SDARSTuner/updateStationList(StationInfo[], int)
+-            final int[] storedSiriusSID = AbstractTuner.getMemoryState().getStoredSiriusSID();
++            final int[] storedSiriusSID = AbstractTuner.memoryState.getStoredSiriusSID();
+@@
+-                    AbstractTuner.getModelPool().sdarsChannelNullLabel.setText(array[i].FullLabel);
++                    AbstractTuner.modelPool.sdarsChannelNullLabel.setText(array[i].FullLabel);
+@@
+-            if (AbstractTuner.getBandState().getActiveTuner() == 7) {
+-                AbstractTuner.getMemoryState().highlightInMemoryList(SDARSTuner.activeStation, true);
++            if (AbstractTuner.bandState.getActiveTuner() == 7) {
++                AbstractTuner.memoryState.highlightInMemoryList(SDARSTuner.activeStation, true);
+@@
+-                AbstractTuner.getStorage().storeList(10064);
++                AbstractTuner.storage.storeList(10064);
+@@
+-            ((ChoiceModelApp)AbstractTuner.getModelPool().getModel(10078)).setValue(1);
+edit SDARSTuner/updateRadioText(RadioText, int)
+-                AbstractTuner.getModelPool().funcSDARSInfoTextLabel.setText(sb.toString());
+-                AbstractTuner.getModelPool().funcSDARSTextChoice.setValue(1);
+-                AbstractTuner.getModelPool().funcSDARSTextChoice.setStatus(1);
++                AbstractTuner.modelPool.funcSDARSInfoTextLabel.setText(sb.toString());
++                AbstractTuner.modelPool.funcSDARSTextChoice.setValue(1);
++                AbstractTuner.modelPool.funcSDARSTextChoice.setStatus(1);
+@@
+-            final MemoryListToolTipHandler memoryTTH = AbstractTuner.getMemoryTTH();
+-            if (memoryTTH.getActiveTooltipStationNumber() == radioText.StationNumber && !TunerStatus.sdarsTooltipDisabled && !this.tunerDeactivated) {
++            this.logRadioText.log(10000000, 65957, SDARSTuner.guiHandler.activeTooltipStationNumber, radioText.StationNumber);
++            if (!this.selectRunning && !GUIHandlerSDARS.stationListHandler.linkingActive && (SDARSTuner.guiHandler.activeTooltipStationNumber == radioText.StationNumber || (SDARSTuner.guiHandler.checkCursorsForTooltip() && radioText.StationNumber == SDARSTuner.activeStation.StationNumber)) && !GUIHandlerSDARS.tooltipDisabled && !this.tunerDeactivated) {
+@@
+-                memoryTTH.setCurrentToolTipData(generateToolTipContent);
+-                ((ListModelApp)this.getModel(10064)).addHint(4);
+-                ((TooltipModelApp)this.getModel(10172)).setData(generateToolTipContent);
+-                ((TooltipModelApp)this.getModel(10172)).setStatus(1);
+-            }
+-            if (!this.selectRunning && !GUIHandlerSDARS.stationListHandler.linkingActive && (SDARSTuner.guiHandler.activeTooltipStationNumber == radioText.StationNumber || (SDARSTuner.guiHandler.checkCursorsForTooltip() && radioText.StationNumber == SDARSTuner.activeStation.StationNumber)) && !TunerStatus.sdarsTooltipDisabled && !this.tunerDeactivated) {
+-                final ListRow[] generateToolTipContent2 = SDARSTuner.guiHandler.generateToolTipContent(radioText, SDARSTuner.activeStation.FullLabel);
+-                SDARSTuner.guiHandler.currentToolTipData = generateToolTipContent2;
+-                if (AbstractTuner.getModelPool().bandChoice.getValue() == 7) {
++                SDARSTuner.guiHandler.currentToolTipData = generateToolTipContent;
++                if (AbstractTuner.modelPool.bandChoice.getValue() == 7) {
+@@
+-                    AbstractTuner.getModelPool().sdarsStationList.addHint(4);
+-                    AbstractTuner.getModelPool().memoryList.addHint(4);
+-                    AbstractTuner.getModelPool().sdarsStationTooltip.setData(generateToolTipContent2);
+-                    AbstractTuner.getModelPool().sdarsStationTooltip.setStatus(1);
++                    AbstractTuner.modelPool.sdarsStationList.addHint(4);
++                    AbstractTuner.modelPool.memoryList.addHint(4);
++                    AbstractTuner.modelPool.sdarsStationTooltip.setData(generateToolTipContent);
++                    AbstractTuner.modelPool.sdarsStationTooltip.setStatus(1);
+edit SDARSTuner/responseSelectStation(int)
+-            if (TunerStatus.scanModeIsActive) {
++            if (TunerStatus.scanModeActive) {
+edit SDARSTuner/selectStationAndHighlight(StationInfo, boolean)
+-            AbstractTuner.getModelPool().sdarsStationList.addHint(1);
++            AbstractTuner.modelPool.sdarsStationList.addHint(1);
+@@
+-        AbstractTuner.getModelPool().sdarsStationList.setSelected(n);
+-        AbstractTuner.getModelPool().sdarsStationList.removeHint(1);
++        AbstractTuner.modelPool.sdarsStationList.setSelected(n);
++        AbstractTuner.modelPool.sdarsStationList.removeHint(1);
+@@
+-        AbstractTuner.getModelPool().combiSDARSStationList.setSelected(n);
++        AbstractTuner.modelPool.combiSDARSStationList.setSelected(n);
+@@
+-        AbstractTuner.getModelPool().memoryList.setSelected(n);
++        AbstractTuner.modelPool.memoryList.setSelected(n);
+replace SDARSTuner/setPDTInformation(int) =04aa2689
++    void setPDTInformation(final int n) {
++        final RadioText pdTforStation = this.getPDTforStation(n);
++        if (pdTforStation != null) {
++            final StringBuffer sb = new StringBuffer();
++            sb.append(pdTforStation.LongArtistName);
++            sb.append("\n");
++            sb.append(pdTforStation.LongProgramTitle);
++            sb.append("\n");
++            sb.append(pdTforStation.Composer);
++            AbstractTuner.modelPool.funcSDARSInfoTextLabel.setText(sb.toString());
++            AbstractTuner.modelPool.funcSDARSTextChoice.setValue(1);
++            AbstractTuner.modelPool.funcSDARSTextChoice.setStatus(1);
++        } else {
++            AbstractTuner.modelPool.funcSDARSTextChoice.setValue(-2);
++            AbstractTuner.modelPool.funcSDARSTextChoice.setStatus(0);
++        }
++    }
+edit SDARSTuner/selectStation(int, int)
+-        TunerAudioMgmt.getInstance().demute();
++        AbstractTuner.audio.demute();
+edit SDARSTuner/updateElectronicSerialCode(String, int)
+-            AbstractTuner.getModelPool().sdarsSerialnumber1Label.setText(s);
++            AbstractTuner.modelPool.sdarsSerialnumber1Label.setText(s);
+@@
+-            if (AbstractTuner.getModelPool().sdarsSerialnumber2Label.getText().length() == 0) {
+-                SDARSTuner.logTunerSDARsDSI.log(10000000, "use Audio SN as Data SN");
+-                AbstractTuner.getModelPool().sdarsSerialnumber2Label.setText(s);
+-                SysApp.getInstance().getModelBank().infoTmcSiriusESN2Label.setText(s);
+-            }
+replace SDARSTuner/updateElectronicSerialCodeDataModule(String, int) =48246f24
++    public void updateElectronicSerialCodeDataModule(final String text, final int n) {
++        if (n == 1) {
++            SDARSTuner.logTunerSDARsDSI.log(10000000, 65964, text);
++            AbstractTuner.modelPool.sdarsSerialnumber2Label.setText(text);
++        }
++        else {
++            SDARSTuner.logTunerSDARsDSI.log(1000000, 65965);
++        }
++    }
+edit SDARSTuner/updateDetectedDevice(int, int)
+-                if (AbstractTuner.getBandState().getActiveTuner() == 7) {
+-                    SDARSTuner.guiHandler.occupyCommonModels();
+-                }
+@@
+-                    Utilities.getSysApp().getModelBank().sdarsAvailableChoice.setValue(1);
+-                    Utilities.getSysApp().getModelBank().sdarsAvailableChoice.setStatus(1);
+-                    AbstractTuner.getBandState().addToBandList(7);
++                    AbstractTuner.modelPool.sdarsAvailableChoice.setValue(1);
++                    AbstractTuner.modelPool.sdarsAvailableChoice.setStatus(1);
++                    AbstractTuner.bandState.addToBandList(7);
+@@
+-                for (int length = AbstractTuner.getModelPool().combiBandList.getLength(), i = 0; i < length; ++i) {
+-                    if (((IntegerListCell)AbstractTuner.getModelPool().combiBandList.getCell(i, 0)).getValue() == 7) {
+-                        AbstractTuner.getModelPool().combiBandList.removeRow(i);
++                for (int length = AbstractTuner.modelPool.combiBandList.getLength(), i = 0; i < length; ++i) {
++                    if (((IntegerListCell)AbstractTuner.modelPool.combiBandList.getCell(i, 0)).getValue() == 7) {
++                        AbstractTuner.modelPool.combiBandList.removeRow(i);
+@@
+-                }
+-                Utilities.getSysApp().getModelBank().sdarsAvailableChoice.setValue(0);
+-                Utilities.getSysApp().getModelBank().sdarsAvailableChoice.setStatus(0);
+-                if (Utilities.isNAR()) {
+-                    AbstractTuner.logTunerMain.log(1000000, "System is NAR, but no Sirius RU is installed");
+-                    Utilities.getSysApp().getModelBank().infoTmcSiriusAvailableChoice.setValue(0);
+edit SDARSTuner/fireTimer(Timer)
+-        if (timer.equals(SDARSTuner.radioTextTimer)) {
+-            if (AbstractTuner.getModelPool().funcSDARSTextChoice.getStatus() == 0) {
+-                AbstractTuner.getModelPool().funcSDARSTextChoice.setValue(-2);
+-                AbstractTuner.getModelPool().funcSDARSTextChoice.setStatus(1);
++        if (timer.equals(radioTextTimer)) {
++            if (AbstractTuner.modelPool.funcSDARSTextChoice.getStatus() == 0) {
++                AbstractTuner.modelPool.funcSDARSTextChoice.setValue(-2);
++                AbstractTuner.modelPool.funcSDARSTextChoice.setStatus(1);
+edit SDARSTuner/updateServiceStatus3(ServiceStatus3, int)
+-                AbstractTuner.getModelPool().tunSatUpdateChDoneLabel.setText(Short.toString(currentStatus.ListUpdatePercentage));
++                AbstractTuner.modelPool.tunSatUpdateChDoneLabel.setText(Short.toString(currentStatus.ListUpdatePercentage));
+@@
+-                    if (SDARSTuner.pdtBuffer.get(SDARSTuner.activeStation.StationNumber) != null) {
+-                        AbstractTuner.getModelPool().funcSDARSTextChoice.setStatus(1);
+-                    }
+-                }
+-                else {
+-                    SDARSTuner.logTunerSDARsDSI.log(1000000, 65974);
++                } else {
++                    logTunerSDARsDSI.log(1000000, 65974);
+@@
+-                    AbstractTuner.getModelPool().funcSDARSTextChoice.setStatus(0);
+replace SDARSTuner/updateVolumelock() =91ca5495
++    public void updateVolumelock() {
++        AbstractTuner.logTunerAudio.log(10000000, "SDARSTuner.updateVolumelock() --> sdarsDetected:%1, AudioStatus:%2", sdarsDetected, (Object)(currentStatus != null ? String.valueOf(SDARSTuner.currentStatus.AudioStatus) : "null"));
++        if (!sdarsDetected) {
++            AbstractTuner.audio.lockVolume(7);
++        } else if (currentStatus != null && SDARSTuner.currentStatus.AudioStatus == 2) {
++            AbstractTuner.audio.unlockVolume(7);
++        } else {
++            AbstractTuner.audio.lockVolume(7);
++        }
++    }

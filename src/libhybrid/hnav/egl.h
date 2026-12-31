@@ -16,4 +16,12 @@ extern EGLBoolean eglDestroyContext(EGLDisplay dpy, EGLContext ctx);
 extern EGLBoolean eglMakeCurrent(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLContext ctx);
 extern EGLBoolean eglWaitGL(void);
 
+#ifdef REPORT_OUT_OF_MEMORY
+#define OUT_OF_MEMORY_PARAM , int *outOfMemory
+#define OUT_OF_MEMORY_ARG , outOfMemory
+#else
+#define OUT_OF_MEMORY_PARAM
+#define OUT_OF_MEMORY_ARG
+#endif
+
 #endif

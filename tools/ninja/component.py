@@ -67,6 +67,8 @@ def declare(ninja):
         ninja.variable(name, value)
     for name, (command, settings) in RULES.items():
         ninja.rule(name, command, **settings)
+    ninja.rule("translate", "$python -I tools/fwmap.py apply $map . $name $tree $tree.sources", keep=True,
+               restat="1", description="translate $tree", rspfile="$tree.sources", rspfile_content="$in")
 
 
 def python_tool(path):

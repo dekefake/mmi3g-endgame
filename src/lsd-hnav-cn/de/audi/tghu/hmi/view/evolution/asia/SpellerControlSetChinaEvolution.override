@@ -1,0 +1,74 @@
+add after import fi.hybrid.hwg.Drawable
++import de.audi.atip.i18n.I18NTarget;
++import de.audi.atip.i18n.Language;
++import de.audi.tghu.hmi.view.ISpellerController;
+add after SpellerControlSetChinaEvolution/CONTROL_LABEL_LATIN
++    private static int currentLanguageIndex = -1;
++    private static String[] currentLanguageLabels = null;
++    private static String[] controlSetLabelsChina = null;
++    private static String[] controlSetLabelsEnglishChina = null;
++    private boolean controlLabelsDirty = true;
+edit SpellerControlSetChinaEvolution/setCharSet(int)
+         }
++        if (this.controlLabelsDirty) {
++            this.refreshControlButtons();
+     }
++    }
+add after SpellerControlSetChinaEvolution/setCharSet(int)
++    public void setLanguage(int n) {
++        super.setLanguage(n);
++        this.controlLabelsDirty = true;
++    }
++    public void setCountry(String string) {
++        super.setCountry(string);
++        this.controlLabelsDirty = true;
++    }
++    private void refreshControlButtons() {
++        if (0 <= this.language && this.language < I18NTarget.LANGUAGES.length) {
++            if (this.controlSetLabels[this.language] == null) {
++                this.controlSetLabels[this.language] = this.loadControlSetLabels(this.language);
++            }
++            this.currentControlSetLabels = this.controlSetLabels[this.language];
++        } else {
++            ISpellerController.spellerLogCh.log(10000, "SpellerControlSetChinaEvolution#setCharSet cannot determine characterSet for language with index: %1 - taking default language", (long)this.language);
++        }
++        this.controlLabelsDirty = false;
++    }
+replace SpellerControlSetChinaEvolution/loadControlSetLabels(int) =28a6e3bb
++    protected String[] loadControlSetLabels(final int currentLanguageIndex) {
++        String[] array = null;
++        if (0 <= currentLanguageIndex && currentLanguageIndex < I18NTarget.LANGUAGES.length) {
++            if (SpellerControlSetChinaEvolution.currentLanguageIndex != currentLanguageIndex) {
++                final Language language = I18NTarget.LANGUAGES[currentLanguageIndex];
++                if (language != null) {
++                    String code;
++                    if ((code = language.getCode()).indexOf("en") != -1) {
++                        SpellerControlSetChinaEvolution.currentLanguageLabels = getControlSetLabelsEnglishChina();
++                    }
++                    else {
++                        SpellerControlSetChinaEvolution.currentLanguageLabels = getControlSetLabelsChina();
++                    }
++                    SpellerControlSetChinaEvolution.currentLanguageIndex = currentLanguageIndex;
++                }
++            }
++            array = SpellerControlSetChinaEvolution.currentLanguageLabels;
++        }
++        else {
++            ISpellerController.spellerLogCh.log(10000, "SpellerControlSetChinaEvolution#loadControlSetLabels language index: %1 out of range: %2", currentLanguageIndex, I18NTarget.LANGUAGES.length);
++            array = getControlSetLabelsChina();
++        }
++        return array;
++    }
+add after SpellerControlSetChinaEvolution/loadControlSetLabels(int)
++    private static String[] getControlSetLabelsEnglishChina() {
++        if (controlSetLabelsEnglishChina == null) {
++            controlSetLabelsEnglishChina = new String[]{"\u62fc\u97f3", "0-9", "A-Z"};
++        }
++        return controlSetLabelsEnglishChina;
++    }
++    private static String[] getControlSetLabelsChina() {
++        if (controlSetLabelsChina == null) {
++            controlSetLabelsChina = new String[]{"\u62fc\u97f3", "0-9", "A-Z"};
++        }
++        return controlSetLabelsChina;
++    }

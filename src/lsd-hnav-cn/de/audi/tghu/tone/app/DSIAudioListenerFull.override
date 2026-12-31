@@ -1,0 +1,18 @@
+edit DSIAudioListenerFull/startConnection(int)
+-            case 87: 
+-            case 90: {
++case 87: {
+@@
+         }
++this.tone.menuVolumeHandler.startConnection(n);
+         this.tone.volSliderController.startConnection((int)n);
+@@
+-        this.tone.showroom.startConnection((int)n);
+edit DSIAudioListenerFull/stopConnection(int)
+         this.stopSample((int)n);
++this.tone.menuVolumeHandler.stopConnection(n);
+@@
+-        this.tone.showroom.stopConnection((int)n);
+edit DSIAudioListenerFull/errorConnection(int, int)
+         this.stopSample((int)n);
++this.tone.menuVolumeHandler.stopConnection(n);

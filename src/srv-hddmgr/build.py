@@ -6,7 +6,7 @@ UNITS = {
              "hnav/ctp_pool.c", "hnav/msg_queue.c", "timestamp.c", "hnav/state.c"],
     "bnav": ["main.c", "bnav/confparser.c", "bnav/hddmgrio.c", "timestamp.c", "bnav/state.c"],
 }
-UNITS["hnav-us"] = UNITS["hnav"]
+UNITS["hnav-us"] = UNITS["hnav-cn"] = UNITS["hnav"]
 FLAGS = ("-Os -fno-strict-aliasing -fno-unit-at-a-time -fno-crossjumping "
          "-fno-rerun-cse-after-loop -ffunction-sections -fdata-sections")
 EXTRA = {"confparser": "-funit-at-a-time", "state": "-fno-data-sections"}

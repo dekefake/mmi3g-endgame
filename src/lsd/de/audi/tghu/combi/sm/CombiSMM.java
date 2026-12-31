@@ -565,8 +565,15 @@ extends AbstractSysSMM {
 
     private void initStreamList() {
         int n = this.addState(9, 190097, 0, null, null);
-        this.transTrgtStateList[10] = new int[]{n, 8, 4, 11, 2, 7, 130, 130};
-        this.transTrgtFlagList[10] = new int[]{64, 64, 64, 64, 64, 0, 64, 64};
+        this.transTrgtStateList[10] = CombiSMM.withFirst(n, this.transTrgtStateList[10]);
+        this.transTrgtFlagList[10] = CombiSMM.withFirst(64, this.transTrgtFlagList[10]);
+    }
+
+    private static int[] withFirst(int n, int[] nArray) {
+        int[] nArray2 = new int[nArray.length + 1];
+        nArray2[0] = n;
+        System.arraycopy(nArray, 0, nArray2, 1, nArray.length);
+        return nArray2;
     }
 
     public boolean checkGuard(int n, int n2) {

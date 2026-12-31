@@ -1,0 +1,25 @@
+add after SysApp/getStateApp(String)
++    public void applicationStarted(String string) {
++        this.logSysAppMain.log(1000000, "SysApp: Application %1 is started!", (Object)string);
++        ChoiceModelApp choiceModelApp = this.getStateApp(string);
++        if (choiceModelApp != null && choiceModelApp.getValue() == 0) {
++            choiceModelApp.setValue(1);
++            choiceModelApp.setStatus(1);
++        }
++    }
++    public void applicationFailed(String string) {
++        this.logSysAppMain.log(1000000, "SysApp: start of Application %1 failed!", (Object)string);
++        ChoiceModelApp choiceModelApp = this.getStateApp(string);
++        if (choiceModelApp != null) {
++            choiceModelApp.setValue(256);
++            choiceModelApp.setStatus(1);
++        }
++    }
++    public void applicationNotPresent(String string) {
++        this.logSysAppMain.log(1000000, "SysApp: Application %1 not present!", (Object)string);
++        ChoiceModelApp choiceModelApp = this.getStateApp(string);
++        if (choiceModelApp != null) {
++            choiceModelApp.setValue(1024);
++            choiceModelApp.setStatus(1);
++        }
++    }

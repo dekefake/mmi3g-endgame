@@ -1,0 +1,8 @@
+edit SideBarRangeActionWidget/setOnScreen(boolean)
+     public void setOnScreen(boolean bl) {
++        if (!bl) {
++            this.consumeTurnEvent = false;
++        }
+add after SideBarRangeActionWidget/isSelected()
++    public void setSelected(boolean bl) {
++    }

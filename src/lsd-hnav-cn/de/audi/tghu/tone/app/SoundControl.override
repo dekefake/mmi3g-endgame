@@ -1,0 +1,25 @@
+add after import de.audi.atip.hmi.model.ButtonListener
++import de.audi.atip.sysapp.SysConst;
+edit SoundControl/keyTyped(int)
+             case 100011: {
++                if (this.noNavi()) {
+                 this.tone.toggleOnOffButton();
++                    break;
++                }
+                 break;
+add after SoundControl/changeVolume(int)
++    private boolean noNavi() {
++        int n = SysConst.getSysConst(23);
++        switch (n) {
++            case 1: {
++                this.tone.logger.app.log(10000000, 655591);
++                return false;
++            }
++            case 0: {
++                this.tone.logger.app.log(10000000, 655592);
++                return true;
++            }
++        }
++        this.tone.logger.app.log(100000, 655593);
++        return false;
++    }

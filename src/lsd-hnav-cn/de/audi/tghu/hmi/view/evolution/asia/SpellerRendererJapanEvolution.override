@@ -1,0 +1,140 @@
+add after import fi.hybrid.a2dg.Paint
++import de.audi.tghu.hmi.view.asia.ISpellerControllerJapan;
++import de.audi.tghu.hmi.view.asia.SpellerControllerJapan;
++import java.io.IOException;
+drop SpellerRendererJapanEvolution/setController(ISpellerController) =c8e0d24f
+add first SpellerRendererJapanEvolution
++    private static final String EDIT_MODE_BITMAP_PATH = "/lsd/SpellerCharacterSets/spellerbackground.png";
+add after SpellerRendererJapanEvolution/COMPOSITE_COUNT
++    private static final String MATCHCOUNT_MAX = ">9999";
+add after SpellerRendererJapanEvolution/BITMAP_LIST_FRAME_Y
++    private static final int BITMAP_LIST_FRAME_NO_SUBCHARS_Y = 116;
+replace SpellerRendererJapanEvolution/spellerController =b281ff35
++    protected ISpellerControllerJapan spellerController = null;
+add after SpellerRendererJapanEvolution/conversionAreaLineTexture
++    private Bitmap editModeBackgroundBitmap = null;
++    private TextElement editModeTextElement = null;
+edit SpellerRendererJapanEvolution/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+         if (this.previewList != null) {
++            if (this.showSubChars) {
+@@
+             this.previewList.setVisibleRowsPerPage(3);
++            } else {
++                this.previewList.setVisibleRowsPerPage(4);
++            }
+edit SpellerRendererJapanEvolution/disconnecting()
+         }
++        if (this.subtitleWidget != null) {
++            this.subtitleWidget.disconnecting();
+     }
++        this.cleanUpEditMode();
++    }
+edit SpellerRendererJapanEvolution/render(RedrawContext)
+         }
++        if (this.parent != null && ((SpellerControllerJapan)this.parent).editMode != -1) {
++            this.renderEditModeBackground(redrawContext);
+     }
++    }
+edit SpellerRendererJapanEvolution/renderSubCharacters(RedrawContext)
+             this.characterSet.renderSubelement(redrawContext);
++        } else {
++            this.composites[11].setPosition(0, 50);
+edit SpellerRendererJapanEvolution/setSubelementPosition(int)
+-        if (!this.isAnimating) {
++        if (!this.isAnimating && this.characterSet != null) {
+edit SpellerRendererJapanEvolution/renderMatchCount(RedrawContext)
+-            if (this.matchCount > 99999) {
+-                string = ">99999";
++            if (this.matchCount > 9999) {
++                string = ">9999";
+edit SpellerRendererJapanEvolution/showListFrame(boolean)
+             bitmap.setPosition(n2, 0);
++            if (this.showSubChars) {
+@@
+             this.composites[9].setPosition(n, 159);
++            } else {
++                this.composites[9].setPosition(n, 118);
++            }
+edit SpellerRendererJapanEvolution/listSizeChanged(ListWidget)
+-        if (this.showList && this.previewList != null) {
++        ISpellerController.spellerLogCh.log(10000000, "SpellerRendererJapanEvolution#listSizeChanged is called, showList: %1 previewList: %2", this.showList, (Object)this.previewList);
++        if (this.spellerController != null) {
++            this.spellerController.previewListChanged();
++        } else if (this.showList && this.previewList != null) {
+edit SpellerRendererJapanEvolution/refreshListRows()
+-        int n = this.previewList.getNumberOfRows() < this.previewList.getVisibleRowsPerPage() ? this.previewList.getNumberOfRows() : this.previewList.getVisibleRowsPerPage();
+-        this.previewList.setVisibleRows(n);
++        int n = this.previewList.getNumberOfRows();
++        int n2 = this.previewList.getVisibleRowsPerPage();
++        ISpellerController.spellerLogCh.log(10000000, "SpellerRendererJapanEvolution#refreshListRows is called, numberOfRows: %1 visibleRowsPerPage: %2", (long)n, (long)n2);
++        int n3 = n < n2 ? n : n2;
++        this.previewList.setVisibleRows(n3);
+add after SpellerRendererJapanEvolution/refreshListRows()
++    public void setController(ISpellerControllerJapan iSpellerControllerJapan) {
++        this.spellerController = iSpellerControllerJapan;
++    }
+edit SpellerRendererJapanEvolution/refreshView(String, int)
+-        if (this.textFieldCursorPosition != n || !this.enteredChars.equalsIgnoreCase(string)) {
++        if (this.textFieldCursorPosition != n || !this.enteredChars.equalsIgnoreCase(string) || this.spellerController.isKanjiConversionActive()) {
+@@
+-            this.usageInformationLabel.setVisible(!this.usageInformationShown && !this.showList);
++            this.usageInformationLabel.setVisible(!this.usageInformationShown && !this.showList && this.spellerMode == 0);
+edit SpellerRendererJapanEvolution/calculateConversionAreaLineX()
+-            return this.terminal.getStringUtility().getStringWidth(this.conversionGroupString.substring(0, this.conversionStartIndex), this.textfieldTextElement.getFont());
++            return this.terminal.getStringUtility().getStringWidth(this.conversionGroupString.substring(0, this.conversionStartIndex), this.conversionTextElement.getFont());
+edit SpellerRendererJapanEvolution/calculateConversionAreaLineWidth()
+-            return this.terminal.getStringUtility().getStringWidth(this.conversionGroupString.substring(this.conversionStartIndex, this.conversionEndIndex), this.textfieldTextElement.getFont());
++            return this.terminal.getStringUtility().getStringWidth(this.conversionGroupString.substring(this.conversionStartIndex, this.conversionEndIndex), this.conversionTextElement.getFont());
+add after SpellerRendererJapanEvolution/setUsageInformation(LabelWidget)
++    private void renderEditModeBackground(RedrawContext redrawContext) {
++        if (this.editModeBackgroundBitmap == null) {
++            HWGManager hwgManager = super.terminal.getHWGManager();
++            this.editModeBackgroundBitmap = this.getCustomBitmap("/lsd/SpellerCharacterSets/spellerbackground.png");
++            hwgManager.addDrawable(this.editModeBackgroundBitmap, 150);
++        }
++        String string = null;
++        switch (((SpellerControllerJapan)super.parent).editMode) {
++            case 0:
++            default: {
++                string = "Edit: Nothing";
++                break;
++            }
++            case 1: {
++                string = "Edit: Character positions";
++                break;
++            }
++            case 2: {
++                string = "Edit: Angles";
++                break;
++            }
++        }
++        if (this.editModeTextElement == null) {
++            HWGManager hwgManager = super.terminal.getHWGManager();
++            this.editModeTextElement = hwgManager.getTextElement(redrawContext.getFont(1), string, -1);
++            this.editModeTextElement.setPosition(380, 140);
++            hwgManager.addDrawable(this.editModeTextElement, 150);
++        } else {
++            this.editModeTextElement.setString(string);
++        }
++    }
++    private Bitmap getCustomBitmap(String string) {
++        try {
++            Bitmap bitmap = this.terminal.getHWGManager().getGraphicsHWG().createBitmap(1, string, false);
++            return bitmap;
++        }
++        catch (IOException iOException) {
++            AbstractWidget.logChannel.log(10000, "SpellerRendererEvolution#getCustomBitmap unable to find bitmap at path: %1 \nor bitmap has wrong type. ", (Object)string);
++            return null;
++        }
++    }
++    private void cleanUpEditMode() {
++        HWGManager hWGManager = this.terminal.getHWGManager();
++        if (this.editModeBackgroundBitmap != null) {
++            hWGManager.destroyDrawable(this.editModeBackgroundBitmap);
++            this.editModeBackgroundBitmap = null;
++        }
++        if (this.editModeTextElement != null) {
++            hWGManager.destroyDrawable(this.editModeTextElement);
++            this.editModeTextElement = null;
++        }
++    }

@@ -1,0 +1,11 @@
+edit CombiHandler/updateTitleLines()
+                     if (this.mediaPlayer.modelBank.mp3TrackDisplaySettingChoice.getValue() == 1 || activeSourceType == 6 || activeSourceType == 9) {
+-                        text = this.mediaPlayer.modelBank.trackNameLabel.getText();
++                        text = this.mediaPlayer.modelBank.combiTrackNameLabel.getText();
+@@
+-                        text = this.mediaPlayer.modelBank.dataFilenameLabel.getText();
++                        text = this.mediaPlayer.modelBank.combiDataFilenameLabel.getText();
+@@
+                 default:
+-                    text = this.mediaPlayer.modelBank.trackNameLabel.getText();
++                    text = this.mediaPlayer.modelBank.combiTrackNameLabel.getText();

@@ -1,0 +1,2 @@
+add after I18NTarget/ENGLISH_US
++    public static final int CHINESE = 14;

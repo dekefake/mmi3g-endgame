@@ -18,7 +18,8 @@ Order file, one item per line:
 Names are those of the assembly after the `asmtree-syms` line of the source. Items no line names are dropped, except
 file-local ones that a named item of the same source uses: they follow it.
 
---without names items a firmware does not have, one per line: their lines are left out.
+--without names items a firmware does not have, one per line: their lines are left out. A line `before <item> <name>...`
+puts the names in front of an item (and its `section` line) instead, each with its own line if the order has one.
 
 usage: regroup.py [--function-sections] [--without=<file>] <order> <outdir> {<source>=<in.s>... | @<file with them>}"""
 import copy
@@ -217,12 +218,19 @@ def main():
     if args[-1:] and args[-1].startswith("@"):
         args[-1:] = open(args[-1][1:]).read().split()
     own = "--function-sections" in args
-    dropped = {n for a in args if a.startswith("--without=") for n in open(a[10:]).read().split()}
+    changes = [l.split() for a in args if a.startswith("--without=") for l in open(a[10:]) if l.strip()]
+    dropped = {n for p in changes if p[0] != "before" for n in p}
     args = [a for a in args if not a.startswith("--")]
     if len(args) < 3:
         sys.exit(__doc__.strip().splitlines()[-1])
     lines = [l.split() for l in open(args[0]) if l.strip() and not l.startswith("#")]
     lines = [p for p in lines if dropped.isdisjoint(n for x in p for n in x.split("="))]
+    for _, successor, *names in (p for p in changes if p[0] == "before"):
+        moved = [next((p for p in lines if p[0] == n), [n]) for n in names]
+        lines = [p for p in lines if p not in moved]
+        at = next(i for i, p in enumerate(lines) if p[0] == successor)
+        at -= lines[at - 1] == ["section"]
+        lines[at:at] = moved
     joined = [p[0] == "+" for p in lines]
     lines = [p[p[0] == "+":] for p in lines]
     known = {p[0] for p in lines} | {x.split("=")[0] for p in lines for x in p[1:]}

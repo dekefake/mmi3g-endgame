@@ -1,0 +1,7 @@
+drop TunerObjectContainer/hdChannel =4b650045
+edit TunerObjectContainer/TunerObjectContainer(int, Object, int, int)
+-        if (this.type == 3) {
+-            this.hdChannel = n2;
+@@
+         }
+-    }

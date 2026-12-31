@@ -1,0 +1,16 @@
+edit SetupViewListener/SetupViewListener()
+         this.modelBank.adrSetupSDSDeleteSingleList.setListListener((ListListener)this);
++        this.modelBank.adrSetupDeleteOPP1DeleteYesButton.setButtonListener(this);
+edit SetupViewListener/keyPressed(int)
+             }
++            case 70212: {
++                this.appAdr.triggerDeleteAllOpp();
++                this.appAdr.jumpToMainList();
++                this.modelBank.getModel(n).fireEvent(0);
++                break;
++            }
+             default: {
+edit SetupViewListener/keyTyped(int)
+-            case 70201: {
++            case 70201:
++            case 70212: {

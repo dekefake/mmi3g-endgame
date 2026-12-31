@@ -1,0 +1,111 @@
+add after import org.dsi.ifc.addressbook.ADBPhoneData
++import de.audi.atip.hmi.modelaccess.SpellerModelAsiaApp;
+edit AddressBookHandlerModelListener/AddressBookHandlerModelListener(LogChannel, AddressBookHandler)
+         this.modelBank.telMemAdrSearchMatchspeller.setSpellerListener(this);
++        this.modelBank.telMemAdrSearchPreviewList.setListListener(this);
+edit AddressBookHandlerModelListener/keyPressed(int)
+                 this.getEditNameSpellerModel().setMaxLength(40);
++                if (SysConst.getSysConst(29) == 3) {
++                    ((SpellerModelAsiaApp)this.getEditNameSpellerModel()).setText(this.adbHandler.getCurrentEntry().getPersonalData().getLastName(), this.adbHandler.getCurrentEntry().getPersonalData().getLastNameSnd());
++                } else {
+                 this.getEditNameSpellerModel().setText(this.adbHandler.getCurrentEntry().getPersonalData().getLastName());
++                }
+@@
+                 this.getEditNameSpellerModel().setMaxLength(40);
++                if (SysConst.getSysConst(29) == 3) {
++                    ((SpellerModelAsiaApp)this.getEditNameSpellerModel()).setText(this.adbHandler.getCurrentEntry().getPersonalData().getFirstName(), this.adbHandler.getCurrentEntry().getPersonalData().getFirstNameSnd());
++                } else {
+                 this.getEditNameSpellerModel().setText(this.adbHandler.getCurrentEntry().getPersonalData().getFirstName());
++                }
+edit AddressBookHandlerModelListener/keyTyped(int)
+             case 30321:
++                if (this.modelBank.telMemAdrSearchPreviewList.getLength() == 0) {
++                    this.log.log(10000000, "AddressBookHandlerModelListener#keyTyped(): speller preview list is empty, leaving speller");
++                    this.modelBank.getModel(n).fireEvent(0);
++                    break;
++                }
+@@
+-            case 30366: {
++            case 30366:
+@@
+                         this.adbHandler.getCurrentEntry().getPersonalData().lastName = this.getEditNameSpellerModel().getText();
++                        if (SysConst.getSysConst(29) == 3) {
++                            this.adbHandler.getCurrentEntry().getPersonalData().lastNameSnd = ((SpellerModelAsiaApp)this.getEditNameSpellerModel()).getPhonetic();
++                        }
+@@
+                         this.adbHandler.getCurrentEntry().getPersonalData().firstName = this.getEditNameSpellerModel().getText();
++                        if (SysConst.getSysConst(29) == 3) {
++                            this.adbHandler.getCurrentEntry().getPersonalData().firstNameSnd = ((SpellerModelAsiaApp)this.getEditNameSpellerModel()).getPhonetic();
++                        }
+@@
+                 break;
+-            }
+             case 30016: 
+@@
+-            case 30335: {
++            case 30335:
+@@
+-            }
+-            default: {
++            default:
+@@
+             }
+         }
+-    }
+edit AddressBookHandlerModelListener/itemSelected(int, int, int)
+-            case 30032: {
++            case 30322:
++                long l = ((LongListCell)this.modelBank.telMemAdrSearchPreviewList.getCell(n2, 2)).getValue();
++                this.modelBank.telMemAdrSearchMatchspeller.setStatus(0);
++                this.adbHandler.matchspellerWaitForDSIResponses(1);
++                this.adbHandler.triggerGetAddressEntry(l);
++                AddressBookListRow addressBookListRow = new AddressBookListRow(new ADBDataSet(l, 0, 0L, "", 0, 0, 0, 0));
++                this.adbHandler.getADBListHandler().itemFocused(0, addressBookListRow, 0, 0);
++                this.adbHandler.matchspellerWaitForDSIResponses(1);
++                this.adbHandler.triggerViewWindow(l, 3);
++                this.modelBank.telMemAdrSearchMatchspeller.setMatchCount(1, 0);
++                this.modelBank.telMemAdrSearchMatchspeller.fireEvent(0);
++                break;
++            case 30032:
+@@
+-            }
+-            case 30018: {
++            case 30018:
+@@
+-            }
+-            case 30034: {
++            case 30034:
+@@
+-            }
+-            case 30312: {
++            case 30312:
+@@
+-            }
+-            case 30024: {
++            case 30024:
+@@
+-            }
+-            case 30334: {
++            case 30334:
+@@
+-            }
+-            case 30328: {
++            case 30328:
+@@
+-            }
+-            case 30329: {
++            case 30329:
+@@
+-            }
+-            case 30320: {
++            case 30320:
+@@
+                 break;
+-            }
+-            default: {
++            default:
+                 this.log.log(10000000, 198081, (long)n);
+@@
+             }
+         }
+-    }

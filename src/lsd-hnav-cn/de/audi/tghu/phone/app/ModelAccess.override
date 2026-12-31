@@ -1,0 +1,201 @@
+add after import de.audi.atip.hmi.modelaccess.HMIModelApp
++import de.audi.atip.base.Framework;
++import java.util.StringTokenizer;
+replace ModelAccess/setActiveNameModel(String) =6e618d44
++    static void setActiveNameModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.activeNameLabel.setText(string2);
++        mod.log(10000000, 197806, (Object)string2);
++    }
+add after ModelAccess/setActiveNameModel(String)
++    static void setActiveNameModelCombi(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.telCombiActiveNameLabel.setText(string2);
++        mod.log(10000000, "setActiveNameModelCombi: telCombiActiveNameLabel.text=%1", (Object)string2);
++    }
+replace ModelAccess/setDialingNameModel(String) =0db72058
++    static void setDialingNameModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.dialingNameLabel.setText(string2);
++        mod.log(10000000, 197807, (Object)string2);
++    }
+add after ModelAccess/setDialingNameModel(String)
++    static void setDialingNameModelCombi(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.telCombiDialingNameLabel.setText(string2);
++        mod.log(10000000, "setDialingNameModelCombi: telCombiDialingNameLabel.text=%1", (Object)string2);
++    }
+replace ModelAccess/setDisconnectingNameModel(String) =5089882b
++    static void setDisconnectingNameModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.disconnectingNameLabel.setText(string2);
++        mod.log(10000000, 197808, (Object)string2);
++    }
+add after ModelAccess/setDisconnectingNameModel(String)
++    static void setDisconnectingNameModelCombi(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.telCombiDisconnectingNameLabel.setText(string2);
++        mod.log(10000000, "setDisconnectingNameModelCombi: telCombiDisconnectingNameLabel.text=%1", (Object)string2);
++    }
+replace ModelAccess/setIncomingNameModel(String) =6e279b07
++    static void setIncomingNameModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.incomingNameLabel.setText(string2);
++        mod.log(10000000, 197809, (Object)string2);
++    }
+add after ModelAccess/setIncomingNameModel(String)
++    static void setIncomingNameModelCombi(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.telCombiIncomingNameLabel.setText(string2);
++        mod.log(10000000, "setIncomingNameModelCombi: telCombiIncomingNameLabel.text=%1", (Object)string2);
++    }
+replace ModelAccess/setOnHoldNameModel(String) =d1bc8731
++    static void setOnHoldNameModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.onHoldNameLabel.setText(string2);
++        mod.log(10000000, 197810, (Object)string2);
++    }
+add after ModelAccess/setOnHoldNameModel(String)
++    static void setOnHoldNameModelCombi(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.telCombiOnHoldNameLabel.setText(string2);
++        mod.log(10000000, "setOnHoldNameModelCombi: telCombiOnHoldNameLabel.text=%1", (Object)string2);
++    }
+replace ModelAccess/setActiveNumberModel(String) =9e51f28a
++    static void setActiveNumberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.activeNumberLabel.setText(string2);
++        mod.log(10000000, 197811, (Object)string2);
++    }
+replace ModelAccess/setDialingNumberModel(String) =9610b6aa
++    static void setDialingNumberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.dialingNumberLabel.setText(string2);
++        mod.log(10000000, 197812, (Object)string2);
++    }
+replace ModelAccess/setDisconnectingNumberModel(String) =485a6ca2
++    static void setDisconnectingNumberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.disconnectingNumberLabel.setText(string2);
++        mod.log(10000000, 197813, (Object)string2);
++    }
+replace ModelAccess/setIncomingNumberModel(String) =e37ca70a
++    static void setIncomingNumberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.incomingNumberLabel.setText(string2);
++        mod.log(10000000, 197814, (Object)string2);
++    }
+replace ModelAccess/setOnHoldNumberModel(String) =57932009
++    static void setOnHoldNumberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.onHoldNumberLabel.setText(string2);
++        mod.log(10000000, 197815, (Object)string2);
++    }
+replace ModelAccess/setDivertMessageNumberModel(String) =40b6621a
++    public static void setDivertMessageNumberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.telSetupDivertMessageNumberLabel.setText(string2);
++        mod.log(10000000, 197816, (Object)string2);
++    }
+add after ModelAccess/setCallActiveStateModel(int)
++    static void updateProviderNameModel() {
++        String string = ModelAccess.models.providerNameLabel.getText();
++        mod.log(10000000, "[ModelAccess#updateProviderNameModel] Update provider name models, name: '%1'", (Object)string);
++        ModelAccess.setProviderNameModel(string);
++    }
++    static void updateNetworkSelectedModel() {
++        String string = ModelAccess.models.networkSelectedLabel.getText();
++        mod.log(10000000, "[ModelAccess#updateNetworkSelectedModel] Update selected provider name model, name: '%1'", (Object)string);
++        ModelAccess.setNetworkSelectedModel(string);
++    }
++    static void updateNetworkSelectionList() {
++        mod.log(10000000, "[ModelAccess#updateNetworkSelectionList] Called.");
++        ListModelApp listModelApp = (ListModelApp)((Object)models.getModel(30188));
++        int n = listModelApp.getLength();
++        ListCell[] listCellArray = new ListCell[3];
++        for (int i = 0; i < n; ++i) {
++            listModelApp.getRow(i, listCellArray);
++            TextListCell textListCell = (TextListCell)listCellArray[0];
++            mod.log(10000000, "[ModelAccess#updateNetworkSelectionList] Update text list cell '%1'.", (Object)textListCell);
++            String string = ModelAccess.getCustomProviderString(textListCell.getText());
++            textListCell.setText(string);
++            mod.log(10000000, "[ModelAccess#updateNetworkSelectionList] Set new provider name: '%1'", (Object)string);
++            listModelApp.setRow(i, listCellArray);
++        }
++        mod.log(10000000, "[ModelAccess#updateNetworkSelectionList] Left.");
++    }
+replace ModelAccess/setProviderNameModel(String) =d843bfc7
++    static void setProviderNameModel(String string) {
++        String string2 = ModelAccess.getCustomProviderString(string);
++        ModelAccess.models.providerNameHULabel.setText(string2);
++        ModelAccess.models.providerNameLabel.setText(string);
++        mod.log(10000000, "[ModelAccess#setProviderNameModel] providerNameHULabel.text='%1'", (Object)string2);
++        mod.log(10000000, "[ModelAccess#setProviderNameModel] providerNameLabel.text='%1'", (Object)string);
++    }
+replace ModelAccess/setNetworkSelectedModel(String) =39f9855c
++    static void setNetworkSelectedModel(String string) {
++        String string2 = ModelAccess.getCustomProviderString(string);
++        ModelAccess.models.networkSelectedLabel.setText(string2);
++        mod.log(10000000, "[ModelAccess#setNetworkSelectedModel] networkSelectedLabel.text=%1", (Object)string2);
++    }
+add after ModelAccess/setNetworkSelectedModel(String)
++    static String getCustomProviderString(String string) {
++        mod.log(10000000, "[ModelAccess#getCustomProviderString] Called, provider name: '%1'", (Object)string);
++        if (SysConst.getSysConst(29) == 2) {
++            int n = Framework.getLanguageManager().getHMILanguageIndex();
++            mod.log(10000000, "[ModelAccess#getCustomProviderString] China version is active, language='%1'.", (long)n);
++            if (n == 14) {
++                mod.log(10000000, "[ModelAccess#getCustomProviderString] Menu language is chinese, check provider name.");
++                String string2 = ModelAccess.removeSpaces(string).toLowerCase();
++                if (string2.equals("chinamobile")) {
++                    string2 = Framework.getHMIService().getText(37000);
++                    mod.log(10000000, "[ModelAccess#getCustomProviderString] Return chinese provider name: '%1'", (Object)string2);
++                    return string2;
++                }
++                if (string2.equals("chinaunicom")) {
++                    string2 = Framework.getHMIService().getText(37002);
++                    mod.log(10000000, "[ModelAccess#getCustomProviderString] Return chinese provider name: '%1'", (Object)string2);
++                    return string2;
++                }
++                if (string2.equals("chinatelecom")) {
++                    string2 = Framework.getHMIService().getText(37001);
++                    mod.log(10000000, "[ModelAccess#getCustomProviderString] Return chinese provider name: '%1'", (Object)string2);
++                    return string2;
++                }
++                if (string2.equals("cmcc")) {
++                    string2 = Framework.getHMIService().getText(37003);
++                    mod.log(10000000, "[ModelAccess#getCustomProviderString] Return chinese provider name: '%1'", (Object)string2);
++                    return string2;
++                }
++                mod.log(10000000, "[ModelAccess#getCustomProviderString] Return unchanged provider name: '%1'", (Object)string);
++                return string;
++            }
++            mod.log(10000000, "[ModelAccess#getCustomProviderString] Menu language is not chinese, return unchanged provider name: '%1'.", (Object)string);
++            return string;
++        }
++        mod.log(10000000, "[ModelAccess#getCustomProviderString] No china version, return unchanged provider name: '%1'.", (Object)string);
++        return string;
++    }
++    private static String removeSpaces(String string) {
++        if (string != null && !string.equals("")) {
++            StringTokenizer stringTokenizer = new StringTokenizer(string, " ", false);
++            StringBuffer stringBuffer = new StringBuffer(100);
++            while (stringTokenizer.hasMoreElements()) {
++                stringBuffer.append(stringTokenizer.nextElement());
++            }
++            return stringBuffer.toString();
++        }
++        return "";
++    }
+replace ModelAccess/setConferenceMemberModel(String) =3fd9c0c1
++    static void setConferenceMemberModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.conferenceMemberLabel.setText(string2);
++        mod.log(10000000, 197922, (Object)string2);
++    }
+replace ModelAccess/setNumberSpellerContentModel(String) =4d207130
++    static void setNumberSpellerContentModel(String string) {
++        String string2 = PhoneUtils.privatize(string);
++        ModelAccess.models.numberSpellerContentLabel.setText(string2);
++        mod.log(10000000, 197932, (Object)string2);
++    }

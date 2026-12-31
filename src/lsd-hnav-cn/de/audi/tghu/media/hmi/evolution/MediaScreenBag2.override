@@ -1,0 +1,40 @@
+edit MediaScreenBag2/mediaSourcesMain(MediaScreenFactory)
+-        listWidget7.setLabelData(new int[]{27228, 27229, 27230, 27231, 27210, 27211, 27212, 27213, 27232, 27215, 27216, 27217, 27233, 27219, 27220, 27221, 27234, 27223, 27235, 27236, 27226, 27227});
++listWidget7.setLabelData(new int[]{27231, 27232, 27233, 27234, 27213, 27214, 27215, 27216, 27235, 27218, 27236, 27220, 27237, 27222, 27223, 27224, 27238, 27226, 27239, 27240, 27229, 27230});
+@@
+-        listWidget8.setLabelData(new int[]{27228, 27229, 27230, 27231, 27210, 27211, 27212, 27213, 27232, 27215, 27216, 27217, 27233, 27219, 27220, 27221, 27234, 27223, 27235, 27236, 27226, 27227});
++listWidget8.setLabelData(new int[]{27231, 27232, 27233, 27234, 27213, 27214, 27215, 27216, 27235, 27218, 27236, 27220, 27237, 27222, 27223, 27224, 27238, 27226, 27239, 27240, 27229, 27230});
+@@
+-        listWidget9.setLabelData(new int[]{27228, 27229, 27230, 27231, 27210, 27211, 27212, 27213, 27232, 27215, 27216, 27217, 27233, 27219, 27220, 27221, 27234, 27223, 27235, 27236, 27226, 27227});
++listWidget9.setLabelData(new int[]{27231, 27232, 27233, 27234, 27213, 27214, 27215, 27216, 27235, 27218, 27236, 27220, 27237, 27222, 27223, 27224, 27238, 27226, 27239, 27240, 27229, 27230});
+@@
+-        ListLineDescription listLineDescription30 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{9, 1}, new int[][]{{-1, 1, 50, 0, -1, 1, 0, 0}, {60, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10}, new int[]{0}, new int[]{0}, CommonWidgetTemplates.getDefault2ColListLineAlignment(), new int[]{-1, -1});
+-        ListLineDescription[] listLineDescriptionArray12 = new ListLineDescription[]{listLineDescription30};
+-        ListWidget listWidget12 = new ListWidget();
+-        listWidget12.setBitmaps(new int[]{8041, 8239, 8378, 8379});
+-        listWidget12.setLabelData(new int[]{27238});
+-        listWidget12.setLineDescriptions(listLineDescriptionArray12);
+-        listWidget12.setEnabledStateColumn(0);
+-        listWidget12.setModelID(20371);
+@@
+-        menuWidget.add(listWidget12);
+@@
+-        screenWidget.setViews(new HMIView[]{listWidget, listWidget2, listWidget3, listWidget4, listWidget5, listWidget6, listWidget7, listWidget8, listWidget9, listWidget10, listWidget11, listWidget12, listWidget13, MediaScreenFactory.refWidgets[13], MediaScreenFactory.refWidgets[14], MediaScreenFactory.refWidgets[15], MediaScreenFactory.refWidgets[16], MediaScreenFactory.refWidgets[17], MediaScreenFactory.refWidgets[18], MediaScreenFactory.refWidgets[19], MediaScreenFactory.refWidgets[20], MediaScreenFactory.refWidgets[21], MediaScreenFactory.refWidgets[22], MediaScreenFactory.refWidgets[23], MediaScreenFactory.refWidgets[24], MediaScreenFactory.refWidgets[25], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[27], MediaScreenFactory.refWidgets[7], MediaScreenFactory.refWidgets[8], MediaScreenFactory.refWidgets[10], MediaScreenFactory.refWidgets[11]});
++screenWidget.setViews(new HMIView[]{listWidget, listWidget2, listWidget3, listWidget4, listWidget5, listWidget6, listWidget7, listWidget8, listWidget9, listWidget10, listWidget11, listWidget13, MediaScreenFactory.refWidgets[13], MediaScreenFactory.refWidgets[14], MediaScreenFactory.refWidgets[15], MediaScreenFactory.refWidgets[16], MediaScreenFactory.refWidgets[17], MediaScreenFactory.refWidgets[18], MediaScreenFactory.refWidgets[19], MediaScreenFactory.refWidgets[20], MediaScreenFactory.refWidgets[21], MediaScreenFactory.refWidgets[22], MediaScreenFactory.refWidgets[23], MediaScreenFactory.refWidgets[24], MediaScreenFactory.refWidgets[25], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[27], MediaScreenFactory.refWidgets[7], MediaScreenFactory.refWidgets[8], MediaScreenFactory.refWidgets[10], MediaScreenFactory.refWidgets[11]});
+edit MediaScreenBag2/videoPlayDvdv(MediaScreenFactory)
+-        screenWidget.setConditionWidgets(new int[]{65, 86, 20065}, new AbstractWidget[][]{{temperatureCellWidget}, {temperatureCellWidget, temperatureCellWidget, temperatureCellWidget}, {decoratorWidget}});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 20030, 20054, 20065}, new AbstractWidget[][]{{softKeyWidgetEvolution}, {temperatureCellWidget}, {temperatureCellWidget, temperatureCellWidget, temperatureCellWidget}, {softKeyWidgetEvolution}, {softKeyWidgetEvolution}, {decoratorWidget}});
+edit MediaScreenBag2/mediaMvDdtFuncMain(MediaScreenFactory)
+-        choiceLabelWidget2.setContent(new int[]{27060, 27252, 27253, 27063, 27254, 27065, 27255, 27256});
++        choiceLabelWidget2.setContent(new int[]{27062, 27063, 27255, 27065, 27256, 27067, 27257, 27258});
+edit MediaScreenBag2/mediaMvFileinfo1(MediaScreenFactory)
+         screenWidget.setDefaultSK(10);
++        screenWidget.setKeyCode(1);
++        screenWidget.setEvent(1037);
+edit MediaScreenBag2/mediaMvFileinfo2(MediaScreenFactory)
+         screenWidget.setDefaultSK(10);
++        screenWidget.setKeyCode(1);
++        screenWidget.setEvent(1037);
+edit MediaScreenBag2/mediaMvComprVidFunc(MediaScreenFactory)
+-        choiceLabelWidget2.setContent(new int[]{27274, 27275, 27252, 27276, 27064, 27277, 27278, 27279, 27280});
++        choiceLabelWidget2.setContent(new int[]{27276, 27277, 27063, 27278, 27066, 27279, 27280, 27281, 27282});

@@ -1,0 +1,16 @@
+drop AddressBookApplication/updateSortOrder(int, int) =1d5c8eb8
+edit AddressBookApplication/savePhoneNumberChanges()
+-        if (!aDBPhoneData.number.equals(string) || aDBPhoneData.type != l || bl && this.currentEntry.preferedNumber != this.currentlyEditedPhoneNumber || !bl && this.currentEntry.preferedNumber == this.currentlyEditedPhoneNumber) {
++        if (!aDBPhoneData.number.equals(string) || aDBPhoneData.type != l && string != null && string.length() > 0 || bl && this.currentEntry.preferedNumber != this.currentlyEditedPhoneNumber || !bl && this.currentEntry.preferedNumber == this.currentlyEditedPhoneNumber) {
+add after AddressBookApplication/triggerSetLanguage(String)
++    public void triggerDeleteAllOpp() {
++        this.log.log(10000000, "AddressBookApplication#triggerDeleteAllOpp()");
++        try {
++            this.getDSIAdr().deleteAllOpp();
++        }
++        catch (Exception exception) {
++            this.handleDSIException(exception, "AddressBookApplication#triggerDeleteAllOpp(): Exception calling #delteAllOpp().");
++        }
++    }
+edit AddressBookApplication/invalidData(int)
+-        this.modelBank.adrSetupSDSDeleteSingleListEmptyChoice.setValue(this.modelBank.adrSetupSDSDeleteSingleListEmptyChoice.getValue() == 0 ? 1 : 0);

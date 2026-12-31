@@ -1,0 +1,9 @@
+edit I18NEntryTypeMap/getEntryString(int)
+-                return ATIPServices.getHMIService().getText((int)7017);
++                return "i18n";
+@@
+-                return ATIPServices.getHMIService().getText((int)7028);
++                return ATIPServices.getHMIService().getText(7030);
+@@
+-                return ATIPServices.getHMIService().getText((int)7030);
++                return ATIPServices.getHMIService().getText(7032);

@@ -13,7 +13,8 @@ public class VolumePopupTexts {
         {"it", "Volume entertainment", "Volume suoneria", "Volume conversazione telefonica", "Volume memo TP", "Volume istruzioni navigazione", "Volume comunicato sul traffico TMC", "Volume sistema vocale interattivo", "Volume notiziari traffico", "non disponibile al momento"},
         {"nl", "Volume entertainment", "Volume beltoon", "Volume telefoongesprek", "Volume TP-memo", "Vol. gesproken nav.-aanwijzingen", "Volume TMC verkeersmelding", "Volume spraakbedieningssysteem", "Volume verkeersinformatie", "momenteel niet beschikbaar"},
         {"pt", "Volume Entertainment", "Volume do toque do telefone", "Volume da conversação telefónica", "Volume da memória TP", "Volume instruções de navegação", "Volume das informações de trânsito TMC", "Volume do sist. de comando por voz", "Volume das informações de trânsito", "de momento indisponível"},
-        {"ru", "Развлекательная громкость", "Громкость сигнала вызова", "Громкость телефонного разговора", "Громкость TP-памяти", "Громкость навигационных сообщений", "Громкость дорожных сообщений TMC", "Громкость системы голосового управления", "Громкость дорожного вещания", "сейчас нет доступа"}};
+        {"ru", "Развлекательная громкость", "Громкость сигнала вызова", "Громкость телефонного разговора", "Громкость TP-памяти", "Громкость навигационных сообщений", "Громкость дорожных сообщений TMC", "Громкость системы голосового управления", "Громкость дорожного вещания", "сейчас нет доступа"},
+        {"zh", "娱乐系统音量", "铃音音量", "通话音量", "交通广播备忘音量", "导航语音音量", "TMC交通信息音量", "语音对话系统音量", "交通广播音量", "当前不可用"}};
 
     public static boolean contains(int textId) {
         return textId >= FIRST && textId <= UNAVAILABLE;

@@ -1,0 +1,14 @@
+drop DSIAMFMTunerImpl/ET_ADDITIONALSTATIONINFO =c0917022
+drop DSIAMFMTunerImpl/ET_HDPSDINFO =a45c524b
+drop DSIAMFMTunerImpl/selectStationHD(long, int, int) =31cfe13e
+drop DSIAMFMTunerImpl/setModeHD(int) =33526633
+replace DSIAMFMTunerImpl/ET_RADIOTEXT =030ea75b
++    public static final short ET_RADIOTEXT = 5;
+replace DSIAMFMTunerImpl/ET_WAVEBANDINFO =5dcc756f
++    public static final short ET_WAVEBANDINFO = 6;
+edit DSIAMFMTunerImpl/getServiceAdapterVersion()
+-        return "8.0G1.138.3";
++        return "7.0G1.137.11";
+edit DSIAMFMTunerImpl/getAllAttributes()
+-            short[] sArray = new short[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
++            short[] sArray = new short[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};

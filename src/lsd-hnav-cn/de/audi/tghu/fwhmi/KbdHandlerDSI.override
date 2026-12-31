@@ -1,0 +1,98 @@
+drop KbdHandlerDSI/noNavi =e4e96c07
+drop KbdHandlerDSI/mflTypeBitAddressIntArray =51521729
+drop KbdHandlerDSI/hasPAMFL =102b242f
+drop KbdHandlerDSI/getRollerRightKey() =c29a1a59
+replace KbdHandlerDSI/tableDSI =f231fb38
++    private static final int[][] tableDSI = new int[][]{{17, 16}, {15, 1}, {1, 2}, {2, 3}, {3, 4}, {8, 9}, {9, 10}, {10, 13}, {16, 17}, {13, 15}, {11, 11}, {12, 12}, {14, 14}, {4, 5}, {5, 6}, {6, 7}, {7, 8}, {19, 18}, {18, 19}, {21, 20}, {22, 21}, {128, 24}, {129, 25}, {130, 26}, {131, 27}};
+replace KbdHandlerDSI/joystickTableDSI =995d3b61
++    private static final int[][] joystickTableDSI = new int[][]{{31, 1}, {24, 2}, {25, 3}, {26, 4}, {27, 5}, {28, 6}, {29, 7}, {30, 8}, {23, 0}};
+replace KbdHandlerDSI/KbdHandlerDSI(KeyListener, BundleContext) =b42dd7a0
++    public KbdHandlerDSI(KeyListener keyListener, BundleContext bundleContext) {
++        this.bundleContext = bundleContext;
++        this.dsiKeyPanelListener = this;
++        this.lcDSIKeyPanel = Framework.getLogChannel("Fw.HMIService.DSI.Keypanel");
++        this.dsiKeyPanelTracker = new ServiceTracker(bundleContext, DSIKeyPanel.class.getName(), new ServiceTrackerCustomizer() {
++                    public Object addingService(final ServiceReference serviceReference) {
++                        Object service = null;
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032357, service);
++                        Object property = serviceReference.getProperty("DEVICE_NAME");
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032358, property);
++                        Object property2 = serviceReference.getProperty("DEVICE_INSTANCE");
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032359, property2);
++                        if (property != null) {
++                            if (((String)property).equals(DSIKeyPanel.class.getName())) {
++                                service = KbdHandlerDSI.this.bundleContext.getService(serviceReference);
++                                KbdHandlerDSI.this.dsiKeyPanel = (DSIKeyPanel)service;
++                                try {
++                                    FwHMI.logHMIServiceHMI.log(10000000, 2032360);
++                                    KbdHandlerDSI.this.dsiKeyPanel.setNotification(new short[] { 1, 2 }, KbdHandlerDSI.this.dsiKeyPanelListener);
++                        }
++                                catch (final DSINonFatalException ex) {
++                                    FwHMI.logHMIServiceHMI.log(10000000, 2032361);
++                                    ex.printStackTrace();
++                        }
++                                catch (final DSIFatalException ex2) {
++                                    FwHMI.logHMIServiceHMI.log(10000000, 2032362);
++                                    ex2.printStackTrace();
++                        }
++                    }
++                }
++                        else {
++                            FwHMI.logHMIServiceHMI.log(10000000, 2032363);
++                }
++                        return service;
++            }
++                    public void modifiedService(final ServiceReference serviceReference, final Object o) {
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032364, o);
++            }
++                    public void removedService(final ServiceReference serviceReference, final Object o) {
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032365, o);
++                        Object property = serviceReference.getProperty("DEVICE_NAME");
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032366, property);
++                        Object property2 = serviceReference.getProperty("DEVICE_INSTANCE");
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032367, property2);
++                        if (property != null) {
++                            if (((String)property).equals(DSIKeyPanel.class.getName())) {
++                                try {
++                                    ((DSIBase)o).clearNotification((short)1, KbdHandlerDSI.this.dsiKeyPanelListener);
++                                    ((DSIBase)o).clearNotification((short)2, KbdHandlerDSI.this.dsiKeyPanelListener);
++                        }
++                                catch (final DSINonFatalException ex) {
++                                    FwHMI.logHMIServiceHMI.log(10000000, 2031885);
++                                    ex.printStackTrace();
++                        }
++                                catch (final DSIFatalException ex2) {
++                                    FwHMI.logHMIServiceHMI.log(10000000, 2031886);
++                                    ex2.printStackTrace();
++                        }
++                    }
++                }
++                        else {
++                            FwHMI.logHMIServiceHMI.log(10000000, 2032368);
++                }
++            }
++        });
++        this.dsiKeyPanelTracker.open();
++        this.sdsServiceTracker = new ServiceTracker(bundleContext, SDSService.class.getName(), new ServiceTrackerCustomizer() {
++                    public Object addingService(final ServiceReference serviceReference) {
++                        Object o = null;
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032357, o);
++                        KbdHandlerDSI.sdsService = (SDSService)KbdHandlerDSI.this.bundleContext.getService(serviceReference);
++                        return o;
++            }
++                    public void modifiedService(final ServiceReference serviceReference, final Object o) {
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032364, o);
++            }
++                    public void removedService(final ServiceReference serviceReference, final Object o) {
++                        FwHMI.logHMIServiceHMI.log(10000000, 2032365, o);
++            }
++        });
++        this.sdsServiceTracker.open();
++        this.comboKeyDetector = new ComboKeyDetector(this);
++        Framework.getSysApp().registerClampStateListener(this);
++        int sysConst = SysConst.getSysConst(30);
++        this.isB8orQ5 = (sysConst == 3 || sysConst == 4);
++    }
+edit KbdHandlerDSI/updateKey(KeyInfo)
+-                if (keyInfo.getKeyEvent() == 34) {
++                if (keyInfo.getKeyEvent() == 33) {

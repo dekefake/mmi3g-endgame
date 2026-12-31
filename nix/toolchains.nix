@@ -400,4 +400,24 @@ rec {
     bsdtar -xf $src -C $out/sss/general --strip-components 4 sss/general/0/default
     (cd $out && sha256sum -c --quiet ${../layout/hnav-us.fw.sha256})
   '';
+  fw-k0377 = pkgs.runCommand "k0377-update" {
+    src = (pkgs.requireFile {
+      name = "hnav-cn-k0377.rar";
+      sha256 = "b905c54fa1b74375a969fe090e3e93872ec7927e4b79753315b540ac700faae6";
+      message = ''
+        The stock HNav_CN_K0377 update (AUDI K0377固件，4S.rar) is not in the store. Add it:
+          nix store add --mode flat --name hnav-cn-k0377.rar "AUDI K0377固件，4S.rar"
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.libarchive pkgs.python3 ];
+    preferLocalBuild = true;
+    LC_ALL = "C.UTF-8";
+  } ''
+    mkdir -p $out/sss/general
+    bsdtar -xf $src -C $out --strip-components 1 "*/metainfo2.txt" "*/MU9307/*" "*/MU9308/*"
+    chmod u+w $out/metainfo2.txt
+    python3 -I ${../tools/fw_metainfo.py} $out/metainfo2.txt MU9308 only=MU9307,MU9308
+    bsdtar -xf $src -C $out/sss/general --strip-components 5 "*/sss/general/0/default/*"
+    (cd $out && sha256sum -c --quiet ${../layout/hnav-cn.fw.sha256})
+  '';
 }

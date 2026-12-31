@@ -1,0 +1,88 @@
+add after SideBarMenuWidgetEvolution/longPressReceived
++    private boolean consumeKeyReleased = false;
+edit SideBarMenuWidgetEvolution/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+-        if (this.openItems != null) {
+-            for (int i = 0; i < this.openItems.length; ++i) {
+-                if (this.openItems[i].isSelected()) {
++        if (super.openItems != null) {
++            for (int i = 0; i < super.openItems.length; ++i) {
++                final SideBarItem sideBarItem = super.openItems[i];
++                if (sideBarItem.isSelected()) {
+@@
+                     break;
++                }
++                if (sideBarItem.isFocusable()) {
++                    sideBarItem.setActive(true);
+@@
+         this.longPressTimer = new Timer(600L, true, new TimerSyncer(this));
++        this.consumeKeyReleased = false;
+edit SideBarMenuWidgetEvolution/keyPressed(KeyEvent)
+                         this.longPressReceived = false;
+                     }
++                    this.consumeKeyReleased = true;
+                     break;
+edit SideBarMenuWidgetEvolution/keyReleased(KeyEvent)
+-            if (!keyEvent.isConsumed() && this.hasState(37)) {
++            if (!keyEvent.isConsumed() && this.consumeKeyReleased && this.hasState(37)) {
++                this.consumeKeyReleased = false;
+@@
+-                    if (keyEvent.getKeyCode() == 15) {
++                    if (keyEvent.getKeyCode() == 15 || keyEvent.getKeyCode() == 17) {
+@@
+                             }
+                         }
+-                    }
+                     else if (keyEvent.getKeyCode() == 17) {
+                         final SideBarItem item = this.getItem(super.focusedPosition);
+@@
+                             item.keyReleased(keyEvent);
++                            }
+edit SideBarMenuWidgetEvolution/updateValue()
+             AbstractWidget.logChannel.log(10000, "SideBarMenuWidget#processModelUpdateEvent longpress sent via model: %1", (long)n);
++            return;
++        }
++        if (!this.isVisible() && this.openCloseBehavior == 5) {
++            AbstractWidget.logChannel.log(10000000, "SideBarMenuWidgetEvolution#updateValue: ignoring value update as sidebar is invisible");
+edit SideBarMenuWidgetEvolution/selectionChanged(SideBarItem)
+             itemByID = this.getItemByID(super.redirectionSourceID);
++            if (itemByID == null) {
++                AbstractWidget.logChannel.log(10000, "SideBarMenuWidgetEvolution#selectionChanged no item for redirectionSourceID: %1 in state: %2 ", super.redirectionSourceID, super.openState);
++            }
+@@
+-            this.getItemByID(super.redirectionMapping[super.redirectionSourceID]).setClosedConsumerActive(false);
++            final SideBarItem itemByID2 = this.getItemByID(super.redirectionMapping[super.redirectionSourceID]);
++            if (itemByID2 != null) {
++                itemByID2.setClosedConsumerActive(false);
++            }
+@@
+         }
++        if (itemByID != null) {
+         final boolean selected = itemByID.isSelected();
+@@
+-                final SideBarItem itemByID2 = this.getItemByID(super.redirectionMapping[itemID]);
+-                itemByID2.setClosedConsumerActive(true);
+-                itemByID2.setActive(true);
++                    final SideBarItem itemByID3 = this.getItemByID(super.redirectionMapping[itemID]);
++                    if (itemByID3 != null) {
++                        itemByID3.setClosedConsumerActive(true);
++                        itemByID3.setActive(true);
++                    }
++                    else {
++                        AbstractWidget.logChannel.log(10000, "SideBarMenuWidgetEvolution#selectionChanged no redirected item in state: %1 for itemID: %2 and redirectedID: %3", super.openState, itemID, super.redirectionMapping[itemID]);
++                    }
+@@
+                 super.redirectionSourceID = -1;
+             }
+         }
+     }
++    }
+add after SideBarMenuWidgetEvolution/cancelTimer(Timer)
++    protected void barClosed() {
++        this.selectedPosition = -1;
++        this.redirectionSourceID = -1;
++        super.barClosed();
++    }
++    protected void barOpened() {
++        this.selectedPosition = -1;
++        super.barOpened();
++    }

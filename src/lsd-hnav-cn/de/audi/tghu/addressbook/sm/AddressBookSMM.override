@@ -1,0 +1,162 @@
+edit AddressBookSMM/initStates()
+-        this.stateSuperstateList = new int[]{-1, -10, 70051, 70072, 70070, 70004, 70004, 70006, 70006, 70001, 70013, 70159, 70005, -10, 70013, 70045, 70015, 70015, 70178, 70177, 70045, 70013, 70046, 70022, 70022, 70033, 70033, 70150, 70150, 70163, 70028, 70028, 70046, 70046, 70035, 70004, 70021, -10, 70037, 70037, 70036, 70036, 70036, 70037, 70037, 70021, 70021, 70028, 70058, 70050, 70058, 70072, 70051, 70051, 70053, 70053, 70051, 70166, 70009, 70072, 70149, 70062, 70059, 70059, 70072, 70059, 70065, 70169, 70065, 70001, 70058, 70005, 70135, 70072, 70135, 70070, 70074, 70074, 70074, 70074, 70001, 70135, 70081, 70089, 70089, 70089, 70089, 70089, 70089, 70081, 70009, 70090, 70112, 70112, 70124, 70094, 70094, 70090, 70132, 70172, -1, 70124, 70101, 70101, 70101, 70101, 70133, 70124, 70107, 70107, 70107, 70107, 70124, 70094, 70094, 70106, 70094, 70094, 70094, 70123, 70123, 70123, 70123, 70107, 70106, 70133, 70125, 70125, 70125, 70125, 70133, 70179, 70090, 70132, 70090, 70058, 70156, 70135, 70137, 70137, 70137, 70048, 70036, 70038, 70145, -1, 70147, -1, 70081, 70059, 70046, 70070, 70153, -1, 70156, 70156, 70004, 70159, 70159, 70021, 70159, 70163, 70163, 70028, 70166, 70166, 70051, 70169, 70169, 70149, 70172, 70172, 70124, 70178, 70178, 70177, 70177, 70045, 70045, 70090};
+-        this.stateDHSList = new int[]{-1, -1, -1, 70008, -1, 70005, -1, 70005, 70033, -1, 70005, 70003, 70093, -1, 70013, -1, 70023, 70024, 70003, 70053, 70021, -1, -1, 70019, 70020, 70017, 70016, 70015, -1, 70012, 70027, 70028, 70014, -1, -1, -1, -1, -1, -1, 70080, 70063, 70064, 70062, 70081, 70079, -1, -1, 70029, -1, 70094, -1, -1, 70060, -1, 70070, 70069, 70059, 70061, 70070, -1, 70056, 70055, -1, 70006, 70068, -1, 70067, 70057, 70058, 18, 70004, 70002, -1, 70007, -1, -1, 70066, 70065, -1, 70001, 70030, -1, 70034, 70039, 70037, 70038, 70098, 70035, 70036, -1, -1, -1, 70045, 70046, -1, 70047, 70092, -1, 70031, 70040, -1, -1, 70043, 70041, 70042, 70044, -1, -1, 70086, 70091, 70087, 70096, -1, 70048, 70049, 70082, 70052, 70051, 70050, 70090, 70084, 70083, 70089, -1, -1, -1, 70075, 70076, 70074, 70073, 70085, -1, 70132, -1, -1, -1, 70004, -1, -1, 70025, 70026, 70095, -1, -1, 70054, -1, 70097, -1, 70098, -1, -1, 70099, 70100, -1, 70102, 70101, -1, 70104, 70105, -1, 70103, 70106, 70107, -1, 70110, 70111, -1, 70108, 70109, -1, 70112, 70113, -1, 70104, 70105, 70114, 70115, -1, -1, -1};
+-        this.stateFlagList = new int[]{0, 3, 593, 0, 9, 49, 1, 8, 8, 7, 0, 0, 14, 257, 4, 1, 0, 8, 0, 0, 0, 1, 1, 0, 8, 8, 0, 8, 1, 0, 0, 0, 0, 1, 593, 1, 1, 267, 9, 8, 0, 8, 12, 0, 0, 1, 1, 0, 1, 8, 1, 1, 0, 1, 8, 8, 8, 0, 95, 1, 8, 0, 9, 8, 8, 1, 8, 0, 8, 8, 81, 14, 7, 8, 7, 593, 0, 0, 1, 0, 0, 7, 0, 8, 8, 8, 8, 0, 8, 1, 7, 593, 8, 8, 1, 0, 8, 593, 10, 0, 0, 1, 8, 0, 0, 8, 1, 1, 0, 0, 8, 8, 1, 0, 8, 0, 8, 8, 0, 8, 8, 0, 0, 1, 1, 9, 0, 8, 0, 8, 0, 593, 81, 1, 593, 1, 0, 7, 1, 8, 0, 8, 593, 593, 0, 1, 0, 1, 8, 9, 5, 0, 0, 1, 0, 0, 9, 0, 0, 9, 0, 0, 0, 9, 0, 0, 9, 0, 0, 9, 0, 0, 1, 0, 0, 0, 0, 9, 9, 1};
+-        this.stateTriggerEventList = new int[180][];
+-        this.stateOutTransList = new int[180][];
++        this.stateSuperstateList = new int[]{-1, -10, 70051, 70072, 70070, 70004, 70004, 70006, 70006, 70001, 70013, 70159, 70005, -10, 70013, 70045, 70015, 70015, 70178, 70177, 70045, 70013, 70046, 70022, 70022, 70033, 70033, 70150, 70150, 70163, 70028, 70028, 70046, 70046, 70035, 70004, 70021, -10, 70037, 70037, 70036, 70036, 70036, 70037, 70037, 70021, 70021, 70028, 70058, 70050, 70058, 70072, 70051, 70051, 70053, 70053, 70051, 70166, 70009, 70072, 70149, 70062, 70059, 70059, 70072, 70059, 70065, 70169, 70065, 70001, 70058, 70005, 70135, 70072, 70135, 70070, 70074, 70074, 70074, 70074, 70001, 70135, 70081, 70089, 70089, 70089, 70089, 70089, 70089, 70081, 70009, 70090, 70112, 70112, 70124, 70094, 70094, 70090, 70132, 70172, -1, 70124, 70101, 70101, 70101, 70101, 70133, 70124, 70107, 70107, 70107, 70107, 70124, 70094, 70094, 70106, 70094, 70094, 70094, 70123, 70123, 70123, 70123, 70107, 70106, 70133, 70125, 70125, 70125, 70125, 70133, 70179, 70090, 70132, 70090, 70058, 70156, 70135, 70137, 70137, 70137, 70048, 70036, 70038, 70145, -1, 70147, -1, 70081, 70059, 70046, 70070, 70153, -1, 70156, 70156, 70004, 70159, 70159, 70021, 70159, 70163, 70163, 70028, 70166, 70166, 70051, 70169, 70169, 70149, 70172, 70172, 70124, 70178, 70178, 70177, 70177, 70045, 70045, 70090, 70182, 70182, 70124};
++        this.stateDHSList = new int[]{-1, -1, -1, 70008, -1, 70005, -1, 70005, 70033, -1, 70005, 70003, 70093, -1, 70013, -1, 70023, 70024, 70003, 70053, 70021, -1, -1, 70019, 70020, 70017, 70016, 70015, -1, 70012, 70027, 70028, 70014, -1, -1, -1, -1, -1, -1, 70080, 70063, 70064, 70062, 70081, 70079, -1, -1, 70029, -1, 70094, -1, -1, 70060, -1, 70070, 70069, 70059, 70061, 70070, -1, 70056, 70055, -1, 70006, 70068, -1, 70067, 70057, 70058, 18, 70004, 70002, -1, 70007, -1, -1, 70066, 70065, -1, 70001, 70030, -1, 70034, 70039, 70037, 70038, 70098, 70035, 70036, -1, -1, -1, 70045, 70046, -1, 70047, 70092, -1, 70031, 70040, -1, -1, 70043, 70041, 70042, 70044, -1, -1, 70086, 70091, 70087, 70096, -1, 70048, 70049, 70082, 70052, 70051, 70050, 70090, 70084, 70083, 70089, -1, -1, -1, 70075, 70076, 70074, 70073, 70085, -1, 70132, -1, -1, -1, 70004, -1, -1, 70025, 70026, 70095, -1, -1, 70054, -1, 70097, -1, 70098, -1, -1, 70099, 70100, -1, 70102, 70101, -1, 70104, 70105, -1, 70103, 70106, 70107, -1, 70110, 70111, -1, 70108, 70109, -1, 70112, 70113, -1, 70104, 70105, 70114, 70115, -1, -1, -1, 70116, 70117, -1};
++        this.stateFlagList = new int[]{0, 3, 593, 0, 9, 49, 1, 8, 8, 7, 0, 0, 14, 257, 4, 1, 0, 8, 0, 0, 0, 1, 1, 0, 8, 8, 0, 8, 1, 0, 0, 0, 0, 1, 593, 1, 1, 267, 1, 8, 0, 8, 12, 0, 0, 1, 1, 0, 1, 8, 1, 1, 0, 1, 8, 8, 8, 0, 95, 1, 8, 0, 9, 8, 8, 1, 8, 0, 8, 8, 81, 14, 7, 8, 7, 593, 0, 0, 1, 0, 0, 7, 0, 8, 8, 8, 8, 0, 8, 1, 7, 593, 8, 8, 1, 0, 8, 593, 10, 0, 0, 1, 8, 0, 0, 8, 1, 1, 0, 0, 8, 8, 1, 0, 8, 0, 8, 8, 0, 8, 8, 0, 0, 1, 1, 1, 0, 8, 8, 8, 0, 593, 81, 1, 593, 1, 0, 7, 1, 8, 0, 8, 593, 593, 0, 1, 0, 1, 8, 9, 5, 0, 0, 1, 0, 0, 9, 0, 0, 9, 0, 0, 0, 9, 0, 0, 9, 0, 0, 9, 0, 0, 1, 0, 0, 0, 0, 9, 9, 1, 8, 8, 1};
++        this.stateTriggerEventList = new int[183][];
++        this.stateOutTransList = new int[183][];
+@@
+-        this.stateTriggerEventList[26] = new int[]{70024, 70025};
+-        this.stateOutTransList[26] = new int[]{70070, 70071};
++        this.stateTriggerEventList[26] = new int[]{70024, 70025, 121};
++        this.stateOutTransList[26] = new int[]{70070, 70071, 70392};
+@@
+-        this.stateTriggerEventList[38] = new int[]{70163};
+-        this.stateOutTransList[38] = new int[]{70384};
+@@
+-        this.stateTriggerEventList[115] = new int[]{70124, 70125, 70122, 70126, 70127, 70123};
+-        this.stateOutTransList[115] = new int[]{70289, 70290, 70291, 70292, 70293, 70294};
++        this.stateTriggerEventList[115] = new int[]{70163, 70124, 70125, 70122, 70126, 70127, 70123};
++        this.stateOutTransList[115] = new int[]{70384, 70289, 70290, 70291, 70292, 70293, 70294};
+@@
+-        this.stateTriggerEventList[125] = new int[]{1, 2, 70144};
+-        this.stateOutTransList[125] = new int[]{70313, 70314, 70322};
++        this.stateTriggerEventList[125] = new int[]{1, 2};
++        this.stateOutTransList[125] = new int[]{70313, 70314};
+@@
+-        this.stateTriggerEventList[128] = new int[]{70104, 121};
+-        this.stateOutTransList[128] = new int[]{70321, 70323};
++        this.stateTriggerEventList[128] = new int[]{70104, 70144, 121};
++        this.stateOutTransList[128] = new int[]{70321, 70322, 70323};
+@@
+-        this.stateMediatorList = new int[180][];
++        this.stateTriggerEventList[180] = new int[]{70166, 70164, 70165};
++        this.stateOutTransList[180] = new int[]{70387, 70385, 70386};
++        this.stateTriggerEventList[181] = new int[]{70167, 1037};
++        this.stateOutTransList[181] = new int[]{70389, 70388};
++        this.stateTriggerEventList[182] = new int[]{1, 2};
++        this.stateOutTransList[182] = new int[]{70390, 70391};
++        this.stateMediatorList = new int[183][];
+@@
+-        this.stateMediatorList[38] = new int[]{70068};
+@@
+-        this.stateMediatorList[125] = new int[]{70006};
+@@
+         this.stateMediatorList[127] = new int[]{70062};
++        this.stateMediatorList[128] = new int[]{70006};
+@@
+         this.stateMediatorList[178] = new int[]{70019};
++        this.stateMediatorList[180] = new int[]{70068};
++        this.stateMediatorList[181] = new int[]{70069};
+edit AddressBookSMM/initMediators()
+-        this.mediatorList = new EventMediator[69];
++        this.mediatorList = new EventMediator[70];
+@@
+-        this.mediatorList[68] = new ChangeMediator((MediatorManager)this, 70163, new int[]{33});
++        this.mediatorList[68] = new WaitSyncMediator((MediatorManager)this, 70166, 70212);
++        this.mediatorList[69] = new WaitTimerMediator(this, 70167);
+edit AddressBookSMM/initTransitions()
+-        this.transFlagList = new int[]{0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 4, 2, 0, 1, 0, 1, 0, 2, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 0, 4, 2, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 2, 4, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 8, 0, 2, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 5, 0, 0, 0, 0, 1, 1, 0, 9, 0, 0, 0, 4, 0, 0, 0, 2, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 4, 0, 0, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 4};
+-        this.transTrgtStateList = new int[385][];
++        this.transFlagList = new int[]{0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 4, 2, 0, 1, 0, 1, 0, 2, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 0, 4, 2, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 2, 4, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 8, 0, 2, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 5, 0, 0, 0, 0, 1, 1, 0, 9, 0, 0, 0, 4, 0, 0, 0, 2, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 4, 0, 0, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 4, 4, 4, 4, 4, 4, 4, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0};
++        this.transTrgtStateList = new int[393][];
+@@
+-        this.transTrgtStateList[71] = this.transTrgtStateList[68];
++        this.transTrgtStateList[71] = new int[]{70027};
+@@
+-        this.transTrgtStateList[77] = new int[]{70027};
++        this.transTrgtStateList[77] = this.transTrgtStateList[71];
+@@
+-        this.transTrgtStateList[83] = this.transTrgtStateList[77];
++        this.transTrgtStateList[83] = this.transTrgtStateList[71];
+@@
+-        this.transTrgtStateList[85] = this.transTrgtStateList[77];
++        this.transTrgtStateList[85] = this.transTrgtStateList[71];
+@@
+-        this.transTrgtStateList[113] = new int[]{70037, 70143};
+-        this.transTrgtStateList[114] = this.transTrgtStateList[113];
++        this.transTrgtStateList[113] = this.transTrgtStateList[98];
++        this.transTrgtStateList[114] = this.transTrgtStateList[98];
+@@
+-        this.transTrgtStateList[150] = this.transTrgtStateList[77];
++        this.transTrgtStateList[150] = this.transTrgtStateList[71];
+@@
+-        this.transTrgtStateList[376] = new int[]{70162, 70161, 70029};
++        this.transTrgtStateList[376] = new int[]{70161, 70029, 70029};
+@@
+-        this.transTrgtStateList[384] = this.transTrgtStateList[99];
+-        this.transTrgtFlagList = new int[385][];
++        this.transTrgtStateList[384] = new int[]{70182};
++        this.transTrgtStateList[385] = this.transTrgtStateList[171];
++        this.transTrgtStateList[386] = this.transTrgtStateList[384];
++        this.transTrgtStateList[387] = new int[]{70181};
++        this.transTrgtStateList[388] = this.transTrgtStateList[384];
++        this.transTrgtStateList[389] = this.transTrgtStateList[384];
++        this.transTrgtStateList[390] = new int[]{70180};
++        this.transTrgtStateList[391] = this.transTrgtStateList[243];
++        this.transTrgtStateList[392] = this.transTrgtStateList[71];
++        this.transTrgtFlagList = new int[393][];
+@@
+-        this.transTrgtFlagList[71] = this.transTrgtFlagList[16];
++        this.transTrgtFlagList[71] = this.transTrgtFlagList[2];
+@@
+-        this.transTrgtFlagList[113] = new int[]{32, 0};
+-        this.transTrgtFlagList[114] = this.transTrgtFlagList[113];
++        this.transTrgtFlagList[113] = this.transTrgtFlagList[2];
++        this.transTrgtFlagList[114] = this.transTrgtFlagList[2];
+@@
+-        this.transTrgtFlagList[384] = this.transTrgtFlagList[16];
++        this.transTrgtFlagList[384] = this.transTrgtFlagList[2];
++        this.transTrgtFlagList[386] = this.transTrgtFlagList[16];
++        this.transTrgtFlagList[387] = this.transTrgtFlagList[9];
++        this.transTrgtFlagList[388] = this.transTrgtFlagList[16];
++        this.transTrgtFlagList[389] = this.transTrgtFlagList[16];
++        this.transTrgtFlagList[390] = this.transTrgtFlagList[9];
++        this.transTrgtFlagList[391] = this.transTrgtFlagList[16];
++        this.transTrgtFlagList[392] = this.transTrgtFlagList[2];
+edit AddressBookSMM/checkGuard(int, int)
+-                        }
+-                        case 1: {
+-                            return true;
+-                        }
+-                    }
+-                    return false;
+-                }
+-                case 70113: {
+-                    switch (n2) {
+-                        case 0: {
+-                            return ((ChoiceModel)this.getModel(33)).getValue() == 0;
+-                        }
+-                        case 1: {
+-                            return true;
+-                        }
+-                    }
+-                    return false;
+-                }
+-                case 70114: {
+-                    switch (n2) {
+-                        case 0: {
+-                            return ((ChoiceModel)this.getModel(33)).getValue() == 0;
+@@
+                 case 70376: {
+                     switch (n2) {
+                         case 0: {
+-                            return SysConst.getSysConst(52) == 7;
++                            return SysConst.getSysConst(52) == 8;
+                         }
+                         case 1: {
+-                            return SysConst.getSysConst(52) == 8;
++                            return SysConst.getSysConst(52) == 7;
+                         }
+                         case 2: {
+                             return true;
+                         }
+                     }
+@@
+-                case 70384: {
+-                    return ((ChoiceModel)this.getModel(33)).getValue() == 0;
+-                }

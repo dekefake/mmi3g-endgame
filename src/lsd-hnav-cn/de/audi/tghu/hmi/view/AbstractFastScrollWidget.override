@@ -1,0 +1,3 @@
+edit AbstractFastScrollWidget/disconnecting()
+-        this.propagateDisconnecting();
++        super.disconnecting();

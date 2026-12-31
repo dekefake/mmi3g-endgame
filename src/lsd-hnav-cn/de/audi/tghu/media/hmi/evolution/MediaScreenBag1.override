@@ -1,0 +1,67 @@
+edit MediaScreenBag1/tvSelect(MediaScreenFactory)
+-        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 129, 115, 271);
++        CursorBarWidgetEvolution cursorBarWidgetEvolution = new CursorBarWidgetEvolution(61, 79, 115, 321);
+@@
+-        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 2}, new int[][]{{-1, 0, 350, 0, -1, 1, 0, 0}, {350, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10}, new int[]{4}, new int[]{0}, CommonWidgetTemplates.getDefault2ColListLineAlignment(), new int[]{0, 1});
+-        ListLineDescription[] listLineDescriptionArray = new ListLineDescription[]{listLineDescription};
++        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 2}, new int[][]{{-1, 0, 346, 0, -1, 1, 0, 0}, {346, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10}, new int[]{4}, new int[]{0}, CommonWidgetTemplates.getDefault2ColListLineAlignment(), new int[]{0, 1});
++        ListLineDescription listLineDescription2 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 4}, new int[][]{{-1, 0, 346, 0, -1, 1, 0, 0}, {346, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10}, new int[]{0}, new int[]{14}, CommonWidgetTemplates.getDefault2ColListLineAlignment(), new int[]{0, 3});
++        ListLineDescription[] listLineDescriptionArray = new ListLineDescription[]{listLineDescription, listLineDescription2};
+@@
+         ListWidget listWidget = new ListWidget();
++        listWidget.setBitmaps(new int[]{8041, 8041, 8041, 8041, 8041, 8041, 8041, 28210, 28211, 28209, 28212, 8041, 8041, 8041, 8041});
+@@
+         listWidget.setLineDescriptions(listLineDescriptionArray);
++        listWidget.setRecordSetColumn(2);
+@@
+-        MenuWidget menuWidget = new MenuWidget(59, 142, 594, 271);
++        MenuWidget menuWidget = new MenuWidget(59, 92, 594, 321);
++        menuWidget.setVisibleRows(6);
+@@
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27118);
+-        labelWidget.setPaints(MediaScreenFactory.getPaintArray(1));
+-        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
++        FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(0, 100, 60, 600, 362);
+@@
+-        fishcanWidgetEvolution.add(labelWidget);
+edit MediaScreenBag1/tvPlay(MediaScreenFactory)
+-        oSDWidgetEvolution.setTextIDs(new int[]{27119, 27120, 27105});
+-        oSDWidgetEvolution.setContentGroupTextIDs(new int[0]);
++        oSDWidgetEvolution.setTextIDs(new int[]{27118, 27119, 27105});
++        oSDWidgetEvolution.setContentGroupTextIDs(new int[]{27120, 27121, 27122, 27123, 27124, 27125, 27126, 27127, 27128, 27129, 27130, 27131});
+edit MediaScreenBag1/tvSetupMain(MediaScreenFactory)
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 20063, 20357}, new AbstractWidget[][]{{MediaScreenFactory.refWidgets[35], MediaScreenFactory.refWidgets[34], comboBoxWidget3, comboBoxWidget2, rotaryActionWidget4}, {MediaScreenFactory.refWidgets[32], MediaScreenFactory.refWidgets[30], MediaScreenFactory.refWidgets[33], MediaScreenFactory.refWidgets[34]}, {MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[31], MediaScreenFactory.refWidgets[30]}, {MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26]}, {rotaryActionWidget4}, {actionWidget}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 20063, 20357, 20377}, new AbstractWidget[][]{{MediaScreenFactory.refWidgets[35], MediaScreenFactory.refWidgets[34], comboBoxWidget3, comboBoxWidget2, rotaryActionWidget4}, {MediaScreenFactory.refWidgets[32], MediaScreenFactory.refWidgets[30], MediaScreenFactory.refWidgets[33], MediaScreenFactory.refWidgets[34]}, {MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[31], MediaScreenFactory.refWidgets[30]}, {MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26]}, {rotaryActionWidget4}, {actionWidget}, {comboBoxWidget, rotaryActionWidget4, rotaryActionWidget3, rotaryActionWidget2, rotaryActionWidget}});
+edit MediaScreenBag1/pictureSetBrightness(MediaScreenFactory)
+-        choiceLabelWidget.setContent(new int[]{27139, 27094, 27140, 27141, 27097, 27098, 27099, 27142});
++        choiceLabelWidget.setContent(new int[]{27150, 27096, 27097, 27097, 27097, 27098, 27099, 27151});
+edit MediaScreenBag1/pictureSetContrast(MediaScreenFactory)
+-        choiceLabelWidget.setContent(new int[]{27143, 27094, 27144, 27096, 27097, 27098, 27099, 27142});
++        choiceLabelWidget.setContent(new int[]{27152, 27096, 27097, 27097, 27097, 27098, 27099, 27151});
+edit MediaScreenBag1/pictureSetTint(MediaScreenFactory)
+-        choiceLabelWidget.setContent(new int[]{27143, 27094, 27145, 27146, 27097, 27098, 27099, 27147});
++        choiceLabelWidget.setContent(new int[]{27152, 27096, 27097, 27097, 27097, 27098, 27099, 27153});
+edit MediaScreenBag1/tvFuncMain(MediaScreenFactory)
+-        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, 28063});
++        buttonWidget4.setBitmaps(new int[]{-1, 28060, 28061, 28062, -1});
+edit MediaScreenBag1/avSetupMain(MediaScreenFactory)
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 20063}, new AbstractWidget[][]{{MediaScreenFactory.refWidgets[35], MediaScreenFactory.refWidgets[34], submenuWidget}, {MediaScreenFactory.refWidgets[34], MediaScreenFactory.refWidgets[32], MediaScreenFactory.refWidgets[30], MediaScreenFactory.refWidgets[33]}, {MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[31], MediaScreenFactory.refWidgets[30]}, {MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26]}, {rotaryActionWidget4}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 20063}, new AbstractWidget[][]{{MediaScreenFactory.refWidgets[35], MediaScreenFactory.refWidgets[34], submenuWidget, rotaryActionWidget4}, {MediaScreenFactory.refWidgets[34], MediaScreenFactory.refWidgets[32], MediaScreenFactory.refWidgets[30], MediaScreenFactory.refWidgets[33]}, {MediaScreenFactory.refWidgets[26]}, {MediaScreenFactory.refWidgets[31], MediaScreenFactory.refWidgets[30]}, {MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26], MediaScreenFactory.refWidgets[26]}, {rotaryActionWidget4}});
+edit MediaScreenBag1/tvSetupMemoryList(MediaScreenFactory)
+-        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 80, 0, -1, 1, 0, 0}, {90, 0, 300, 0, -1, 1, 0, 0}, {310, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{7}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{0, 1, 2});
++        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 80, 0, -1, 1, 0, 0}, {80, 0, 346, 0, -1, 1, 0, 0}, {346, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{7}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{0, 1, 2});
+@@
+-        listWidget.setLabelData(new int[]{27171, 27172, 27105, 27173, 27174, 27175, 27109});
++        listWidget.setLabelData(new int[]{27177, 27178, 27179, 27180, 27181, 27182, 27131, 27131, 27066, 27066, 27066, 27183, 27184, 27185, 27186});
+edit MediaScreenBag1/tvMemoryLoad(MediaScreenFactory)
+-        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 80, 0, -1, 1, 0, 0}, {90, 0, 300, 0, -1, 1, 0, 0}, {310, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{6}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{0, 1, 2});
++        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 80, 0, -1, 1, 0, 0}, {80, 0, 346, 0, -1, 1, 0, 0}, {346, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{6}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{0, 1, 2});
+@@
+-        listWidget.setLabelData(new int[]{27180, 27181, 27182, 27183, 27184, 27185, 27109, 27064, 27064, 27064, 27064, 27186, 27187, 27188, 27189});
++        listWidget.setLabelData(new int[]{27177, 27178, 27179, 27191, 27192, 27182, 27131, 27066, 27066, 27066, 27066, 27193, 27194, 27185, 27186});
+edit MediaScreenBag1/tvMemorySave(MediaScreenFactory)
+-        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 80, 0, -1, 1, 0, 0}, {90, 0, 300, 0, -1, 1, 0, 0}, {310, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{6}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{0, 1, 2});
++        ListLineDescription listLineDescription = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 80, 0, -1, 1, 0, 0}, {80, 0, 346, 0, -1, 1, 0, 0}, {346, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{6}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{0, 1, 2});
+@@
+-        listWidget.setLabelData(new int[]{27180, 27181, 27182, 27190, 27191, 27185, 27109, 27109, 27064, 27064, 27064, 27186, 27187, 27188, 27189});
++        listWidget.setLabelData(new int[]{27177, 27178, 27179, 27180, 27181, 27182, 27131, 27131, 27066, 27066, 27066, 27183, 27184, 27185, 27186});

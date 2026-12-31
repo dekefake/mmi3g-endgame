@@ -1,0 +1,5 @@
+add first AppPhoneTextConstants
++    public static final int TEXT_CONSTANT_CN_PROVIDER_NAME_CHINA_MOBILE = 37000;
++    public static final int TEXT_CONSTANT_CN_PROVIDER_NAME_CHINA_TELECOM = 37001;
++    public static final int TEXT_CONSTANT_CN_PROVIDER_NAME_CHINA_UNICOM = 37002;
++    public static final int TEXT_CONSTANT_CN_PROVIDER_NAME_CMCC = 37003;

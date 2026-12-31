@@ -1,0 +1,7 @@
+edit CombiMultiline/addDirtyCombiElements(CombiElementBank, boolean)
+-                    combiTextElement.setText(this.multiLineParts[this.lineOffset + i]);
++                    String string = this.multiLineParts[this.lineOffset + i];
++                    combiTextElement.setText(string == null ? "" : string);
+@@
+-                combiTextElement.setText(this.text);
++                combiTextElement.setText(this.text == null ? "" : this.text);

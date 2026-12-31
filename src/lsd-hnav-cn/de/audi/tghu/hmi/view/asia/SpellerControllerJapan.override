@@ -1,0 +1,526 @@
+drop SpellerControllerJapan/processMatchingNAV() =4d690d50
+drop SpellerControllerJapan/processMatchingADB() =23906e8b
+drop SpellerControllerJapan/ensureValidCirclePosition() =d5290576
+drop SpellerControllerJapan/switchToMode(int) =3c70808c
+add after SpellerControllerJapan/allKatakanaChars
++    private static final char LONG_VOWEL_CHAR = '\u30fc';
+replace SpellerControllerJapan/editMode =f8d1fffd
++    public int editMode = -1;
+edit SpellerControllerJapan/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+-        super.connected(hmiTerminalImpl, abstractScreenFactory, b);
+-        this.initializeStructure();
+-        this.initializeEditMode();
+-        if (this.spellerType == 8 || this.spellerType == 7) {
++        if (this.spellerType == 8 || this.spellerType == 7 || this.spellerType == 2) {
+@@
+         }
++        super.connected(hmiTerminalImpl, abstractScreenFactory, b);
++        this.initializeStructure();
++        this.initializeEditMode();
+         if (super.model != null) {
+@@
+-                    this.spelledInConversionSource.delete(0, 0);
+@@
+                     this.restoreState();
++                    if (this.spellerMode == 0) {
++                        this.spellerRenderer.updatePreviewList(this.spelledInConversionSource.length() > 0);
++                        break;
++                    }
+@@
+                     }
++                    if (b) {
++                        this.resetPreviewListFocus();
++                    }
+                     this.focusedSubElement = 0;
+edit SpellerControllerJapan/initializeStructure()
+     private void initializeStructure() {
++        this.spellerRenderer.setController(this);
+edit SpellerControllerJapan/initializeSpellerType()
+             case 0: {
++                if (this.spelledInRomajis.length() > 0) {
++                    this.currentCharacterSet = 16;
++                }
++                else {
+@@
+                 this.currentCharacterSet = 1;
++                }
+@@
+                 }
++                if (this.spellerMode == 0) {
+                 this.refreshView();
+@@
+-            case 3: {
+-                this.controlSet.setEnabled((int)1, (boolean)false);
+-                this.controlSet.setEnabled((int)2, (boolean)false);
+-                this.controlSet.setEnabled((int)4, (boolean)false);
+-                this.controlSet.setEnabled((int)0, (boolean)false);
+-                this.controlSet.setEnabled((int)8, (boolean)false);
+-                this.processMatchingNAV();
+-                this.refreshView();
+@@
+             }
++            case 3:
+             case 4: {
+@@
+-                this.processMatchingADB();
++                this.processMatchingNAVADB();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+@@
+                 this.processMatchingMapCode();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+@@
+                 this.processMatchingZipPhoneChome();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
++                break;
++            }
++            case 9: {
++                this.currentCharacterSet = 128;
++                this.characterSet.enableAll();
++                this.controlSet.setEnabled(3, true);
++                this.controlSet.setEnabled(4, false);
++                this.controlSet.setEnabled(0, false);
++                this.controlSet.setEnabled(8, false);
++                this.controlSet.setEnabled(5, false);
++                if (this.enteredChars.length() == 0) {
++                    this.circlePosition = this.controlSet.getPositionOfControl(3);
++                }
++                this.refreshView();
+                 break;
+edit SpellerControllerJapan/initializePhoneCharacterSet()
+         }
++        if (((SpellerModelAsiaGUI)this.model).getCommandAvailable(1)) {
++            string = string + '+';
++        }
+         this.characterSet.processMatching((String)string, PHONE_SPELLER_MATCH_SETS);
+edit SpellerControllerJapan/restoreState()
+-            this.switchToMode((int)this.spellerMode);
++            this.switchToMode(this.spellerMode, false);
+edit SpellerControllerJapan/changeFocusedElement(JoystickEvent)
+-                        if (this.previewList.isOnScreen() && this.focusedPreviewListRow < this.matchCount - 1) {
+-                            if (this.focusedPreviewListRow + 1 < this.previewList.getVisibleRowsPerPage()) {
++                        final int n = (this.previewList.getNumberOfRows() <= this.previewList.getVisibleRowsPerPage()) ? this.previewList.getNumberOfRows() : this.previewList.getVisibleRowsPerPage();
++                        if (this.previewList.isOnScreen() && this.focusedPreviewListRow < n) {
++                            if (this.focusedPreviewListRow + 1 < n) {
+@@
+-                                this.exitPressed();
+edit SpellerControllerJapan/keyPressed(KeyEvent)
+     public void keyPressed(KeyEvent keyEvent) {
++        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed evt.isConsumed = %1 locked = %2 ", keyEvent.isConsumed(), this.locked);
+@@
+                         keyEvent.consume();
++                        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed spellerMode = MODE_SPELLER, INC_MENU_ENTER pressed, focusedPreviewListRow: %1 editMode: %2", this.focusedPreviewListRow, this.editMode);
+                         if (this.focusedPreviewListRow == -1) {
+@@
+                                 this.handleEditModeIncMenuEnter();
+-                                break;
+-                            }
++                            } else {
+@@
+                                 this.pressedControl((int)this.controlSet.getControlType((int)this.circlePosition), (boolean)true);
+-                                break;
++                                } else if (this.circlePosition < this.controlSet.getLength() + this.characterSet.getLength()) {
++                                    this.getLongPressTimer().restart();
++                                } else {
++                                    ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerJapan#keyPressed invalid circle position: %1", (long)((long)this.circlePosition));
+@@
+-                            if (this.circlePosition < this.controlSet.getLength() + this.characterSet.getLength()) {
+-                                this.getLongPressTimer().restart();
+-                                break;
+@@
+-                            ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerJapan#keyPressed invalid circle position: %1", (long)((long)this.circlePosition));
+-                            break;
++                        } else if (this.previewList != null) {
++                            this.previewList.keyPressed(keyEvent, this.focusedPreviewListRow);
++                        } else {
+@@
+-                        this.previewList.keyPressed((KeyEvent)keyEvent, (int)this.focusedPreviewListRow);
+-                        break;
+-                    }
+-                    if (n == 15) {
++                    } else if (n == 15) {
++                        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed spellerMode = MODE_SPELLER, KEY_BACK pressed, focusedPreviewListRow: %1 enteredCharactersLength: %2", this.focusedPreviewListRow, this.enteredChars.length());
+@@
+-                        ISpellerController.spellerLogCh.log((int)10000000, (String)"SpellerControllerJapan#keyPressed enter pressed spellerMode: %1 switch to spellerMode: %2", (long)((long)this.spellerMode), (long)((long)this.spellerMode));
++                        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed INC_MENU_ENTER pressed spellerMode: MODE_KANJI_CONV menu: %1", this.menu);
+@@
+                         if (this.conversionCharIndexEndGlobal - this.conversionCharIndexStartGlobal > 0) {
++                            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed calling kanjiConversion");
+@@
+                             this.kanjiConversion();
+-                            break;
++                        } else {
++                            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed calling returnToSpellerMode");
++                            this.returnToSpellerMode();
+@@
+-                        this.returnToSpellerMode();
+-                        break;
+-                    }
+-                    if (n == 15) {
++                    } else if (n == 15) {
+@@
+-                        ISpellerController.spellerLogCh.log((int)10000000, (String)"SpellerControllerJapan#keyPressed HK_RETURN pressed spellerMode: %1 switch to spellerMode: %2", (long)((long)this.spellerMode), (long)0L);
++                        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#keyPressed KEY_BACK pressed spellerMode: %1 switch to spellerMode: %2", this.spellerMode, 0L);
+edit SpellerControllerJapan/returnToSpellerMode()
+     private void returnToSpellerMode() {
++        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#returnToSpellerMode is called textFieldCursorPosition: %1", (long)this.conversionCharIndexEndGlobal);
+@@
+-        this.switchToMode((int)0);
++        this.switchToMode(0, true);
+edit SpellerControllerJapan/keyReleased(KeyEvent)
+     public void keyReleased(KeyEvent keyEvent) {
++        if (this.spellerMode == 0) {
+@@
+-                            ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerEuropre#keyReleased invalid circle position: %1", (long)((long)this.circlePosition));
++                                ISpellerController.spellerLogCh.log(10000, "SpellerControllerJapan#keyReleased invalid circle position: %1", (long)this.circlePosition);
+@@
+                 }
+             }
+         }
++        } else {
++            this.pressedPosition = -1;
+     }
++    }
+edit SpellerControllerJapan/processModelUpdateEvent(ModelUpdateEvent)
+-        AbstractWidget.logChannelEvent.log((int)10000000, (String)"SpellerControllerJapan#processModelUpdateEvent modelType: %1 ", (long)((long)modelUpdateEvent.getModelType()));
+-        if (this.model == null) {
++        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#processModelUpdateEvent modelType: %1 ", modelUpdateEvent.getModelType());
++        if (super.model == null) {
+@@
+-                if (!(this.locked != 0 || !this.isMatchSpeller())) {
++                if (this.locked == 0 && this.isMatchSpeller()) {
++                    final int currentCharacterSet = this.currentCharacterSet;
+@@
+                     this.processMatching();
+                     this.refreshView();
++                    if (this.textFieldCursorPosition == 0) {
++                        this.resetCursorPosition(false);
++                    }
++                    this.ensureValidCirclePosition(this.currentCharacterSet != currentCharacterSet);
++                    break;
+                 }
+edit SpellerControllerJapan/processMatching()
+-            case 3: {
+-                this.processMatchingNAV();
+-                break;
+-            }
++            case 3:
+@@
+-                this.processMatchingADB();
++                this.processMatchingNAVADB();
+add after SpellerControllerJapan/isMatchSpeller()
++    private void processMatchingNAVADB() {
++        this.characterSet.processMatching(this.validChars, MATCH_SPELLER_HIRAGANA_SETS);
++        this.validRomajiChars = this.getValidRomajiChars(this.validChars, "");
++        if (this.validRomajiChars != null) {
++            this.characterSet.processRomajiMatching(this.validRomajiChars);
++        }
++        if (!(this.currentCharacterSet == 48 && this.characterSet.isMatchOnSet(48) || this.currentCharacterSet == 1 && this.characterSet.isMatchOnSet(1) || this.currentCharacterSet == 128 && this.characterSet.isMatchOnSet(128) || this.currentCharacterSet == 4 && this.characterSet.isMatchOnSet(4) || this.currentCharacterSet == 64 && this.characterSet.isMatchOnSet(64))) {
++            if (this.romajiSelected && this.characterSet.isMatchOnSet(48)) {
++                this.currentCharacterSet = 16;
++            } else if (this.characterSet.isMatchOnSet(1)) {
++                this.currentCharacterSet = 1;
++            } else if (this.characterSet.isMatchOnSet(4)) {
++                this.currentCharacterSet = 4;
++            } else if (this.characterSet.isMatchOnSet(64)) {
++                this.currentCharacterSet = 64;
++            } else if (this.characterSet.isMatchOnSet(128)) {
++                this.currentCharacterSet = 128;
++            } else {
++                ISpellerController.spellerLogCh.log(1000000, "SpellerControllerJapan#processMatchingNAV no match found - don't change set");
++            }
++        }
++    }
+add after SpellerControllerJapan/processMatchingZipPhoneChome()
++    public void previewListChanged() {
++        this.updateMatchCount();
++    }
+edit SpellerControllerJapan/updateMatchCount()
+             this.matchCount = matchspellerModelGUI.getMatchCount();
++            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#updateMatchCount called - matchCount: %1", (long)this.matchCount);
+@@
+-            this.spellerRenderer.updatePreviewList((boolean)true);
++            int n = 0;
++            if (this.previewList != null) {
++                n = this.previewList.getNumberOfRows();
++            }
++            this.spellerRenderer.updatePreviewList(n > 0);
+edit SpellerControllerJapan/releasedChar(char)
+-        if ((this.currentCharacterSet & 0x30) != 0 && c != ' ') {
++        if ((this.currentCharacterSet & 0x30) != 0 && c != ' ' && c != '\u30fc') {
+edit SpellerControllerJapan/pressedControl(int, boolean)
+     private void pressedControl(int n, boolean bl) {
++        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#pressedControl controlType = %1", (long)n);
+@@
+                 this.charsetToggle();
+                 this.refreshView();
++                this.ensureValidCirclePosition(false);
+                 break;
+edit SpellerControllerJapan/abortKanjiConversion()
+             this.controlSet.setEnabled((int)8, (boolean)true);
++            this.controlSet.setExitType(this.configuredExitType);
+edit SpellerControllerJapan/exitPressed()
+-        if (this.controlSet.isEnabled((int)3)) {
++        boolean bl = this.controlSet.isEnabled(3);
++        ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#exitPressed exit enabled: %1, model: %2", bl, (Object)this.model);
++        if (bl) {
+@@
+-                                this.switchToMode((int)1);
++                                ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#exitPressed spelledInConversionSource.length() is > 0 - switch to kanji conversion");
++                                this.switchToMode(1, true);
+@@
+                             }
++                            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#exitPressed calling textChanged and keyTyped at asia speller model");
+                             ((SpellerModelAsiaGUI)this.model).textChanged((String)this.enteredChars.toString(), (String)this.phoneticBuffer.toString(), (char)'\u0000');
+@@
+                         if (this.model.getModelType() == 7) {
++                            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerJapan#exitPressed calling keyTyped at match speller model");
+edit SpellerControllerJapan/clearTextfield()
+         this.spelledInRomajis.delete((int)0, (int)this.spelledInRomajis.length());
++        this.spelledInConversionSource.delete(0, this.spelledInConversionSource.length());
+edit SpellerControllerJapan/removeChar()
+-                if (n >= 0) {
++                if (0 <= n && n < this.spelledInConversionSource.length()) {
+@@
+             if (this.textFieldCursorPosition == 0) {
++                if (this.isMatchSpeller()) {
++                    if (bl) {
+@@
+                 this.resetCursorPosition((boolean)false);
++                        this.ensureValidCirclePosition(false);
++                    }
++                } else {
++                    this.resetCursorPosition(false);
++                }
+edit SpellerControllerJapan/initializeKanjiConversionModel()
+             this.kanjiConversionListModel = (BufferedListModel)AbstractWidget.hmiService.getModel((int)302);
++        }
++        if (this.kanjiConversionListModel != null) {
+@@
+             this.kanjiConversionListModel.setListListener((ListListener)this);
++        } else {
++            ISpellerController.spellerLogCh.log(10000, "SpellerControllerJapan#initializeKanjiConversionModel kanjiConversionListModel is null - no kanji conversion possible");
+edit SpellerControllerJapan/resetCursorPosition(boolean)
+         this.spellerRenderer.setPosition((int)this.oldCirclePosition, (int)this.circlePosition, (int)0, (boolean)bl);
++        this.updateFocusedSubelement();
+edit SpellerControllerJapan/charsetToggle()
+             }
++            case 9: {
++                if ((this.currentCharacterSet & 3) != 0 || (this.currentCharacterSet & 0xC) != 0) {
++                    this.currentCharacterSet = 128;
++                    break;
++                }
++                if ((this.currentCharacterSet & 0x3C0) != 0) {
++                    this.currentCharacterSet = 4;
++                    break;
++                }
++                ISpellerController.spellerLogCh.log(10000, "SpellerControllerJapan#charsetToogle (import speller) invalid main set: %1", (long)this.currentCharacterSet);
++                this.currentCharacterSet = 4;
++                break;
++            }
+             default: {
+edit SpellerControllerJapan/hiKaRoToggle()
+-            case 3: {
++            case 3:
++            case 4: {
+@@
+-            case 4: {
+-                switch (this.currentCharacterSet) {
+-                    case 1: {
+-                        if (this.characterSet.isMatchOnSet((int)2)) {
+-                            this.currentCharacterSet = 2;
+-                            break block0;
+-                        }
+-                        ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerJapanEvolution#hiKaRoToggle cannot switch character set, button should not be enabled. CurrentCharacterSet: %1", (long)((long)this.currentCharacterSet));
+-                        break block0;
+-                    }
+-                    case 2: {
+-                        if (this.characterSet.isMatchOnSet((int)1)) {
+-                            this.currentCharacterSet = 1;
+-                            break block0;
+-                        }
+-                        ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerJapanEvolution#hiKaRoToggle cannot switch character set, button should not be enabled. CurrentCharacterSet: %1", (long)((long)this.currentCharacterSet));
+-                        break block0;
+-                    }
+-                    case 16: 
+-                    case 32: {
+-                        ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerJapanEvolution#hiKaRoToggle romaji shouldn't be the current character set in MATCH_SPELLER_ADB. CurrentCharacterSet: %1", (long)((long)this.currentCharacterSet));
+-                        break block0;
+-                    }
+-                    case 4: 
+-                    case 8: 
+-                    case 64: 
+-                    case 128: {
+-                        if (this.characterSet.isMatchOnSet((int)1)) {
+-                            this.currentCharacterSet = 1;
+-                            break block0;
+-                        }
+-                        if (this.characterSet.isMatchOnSet((int)2)) {
+-                            this.currentCharacterSet = 2;
+-                            break block0;
+-                        }
+-                        ISpellerController.spellerLogCh.log((int)10000, (String)"SpellerControllerJapanEvolution#hiKaRoToggle cannot switch character set, button should not be enabled. CurrentCharacterSet: %1", (long)((long)this.currentCharacterSet));
+-                        break block0;
+-                    }
+-                }
+-                break;
+-            }
+edit SpellerControllerJapan/refreshView()
+                 this.refreshViewTextSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewPinSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewPhoneSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+                 this.refreshViewMatchSpeller();
++                if (this.spelledInRomajis.length() > 0) {
++                    this.ensureValidCirclePosition(false);
++                    break;
++                }
+@@
+                 this.refreshViewPhoneticEditSpeller();
++                this.ensureValidCirclePosition(false);
++                break;
++            }
++            case 9: {
++                this.refreshViewImportSpeller();
++                this.ensureValidCirclePosition(false);
+@@
+-        this.ensureValidCirclePosition();
+add after SpellerControllerJapan/refreshView()
++    private void ensureValidCirclePosition(final boolean b) {
++        final int length = this.controlSet.getLength();
++        final int circlePosition = this.characterSet.getLength() + length - 1;
++        if (this.circlePosition > circlePosition) {
++            this.circlePosition = circlePosition;
++        }
++        boolean b2 = false;
++        if (this.circlePosition < length) {
++            if (!this.controlSet.isPositionEnabled(this.circlePosition)) {
++                this.incCirclePosition(1);
++                if (this.oldCirclePosition != this.circlePosition) {
++                    this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++                    b2 = true;
++                }
++                this.updateFocusedSubelement();
++            }
++        }
++        else {
++            if (!this.characterSet.isPositionEnabled(this.circlePosition - length)) {
++                int circlePosition2 = this.characterSet.getNearestCharacterPosition(this.circlePosition - length);
++                if (circlePosition2 != -1) {
++                    this.oldCirclePosition = this.circlePosition;
++                    this.circlePosition = circlePosition2 + length;
++                    this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++                    b2 = true;
++                }
++                else {
++                    if (this.controlSet.isEnabled(3)) {
++                        circlePosition2 = this.controlSet.getPositionOfControl(3);
++                    }
++                    else {
++                        for (int i = 0; i < length; ++i) {
++                            if (this.controlSet.isPositionEnabled(i)) {
++                                circlePosition2 = i;
++                                break;
++                            }
++                        }
++                    }
++                    if (circlePosition2 != -1) {
++                        this.oldCirclePosition = this.circlePosition;
++                        this.circlePosition = circlePosition2;
++                        this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++                        b2 = true;
++                    }
++                }
++            }
++            this.updateFocusedSubelement();
++        }
++        if (b && !b2) {
++            this.spellerRenderer.setPosition(this.oldCirclePosition, this.circlePosition, 0, false);
++        }
++    }
+edit SpellerControllerJapan/refreshViewTextSpeller()
+-            this.controlSet.setEnabled((int)5, (!this.kanjiConversionActive && n < this.textFieldMaxLength));
++            this.controlSet.setEnabled(5, !this.kanjiConversionActive && n < this.textFieldMaxLength && n != 0 && this.textFieldCursorPosition > 0);
+add after SpellerControllerJapan/refreshViewPinSpeller()
++    private void refreshViewImportSpeller() {
++        this.characterSet.setCharSet(this.currentCharacterSet);
++        this.controlSet.setCharSet(this.currentCharacterSet);
++        this.controlSet.setEnabled(6, this.textFieldCursorPosition > 0);
++        int n = this.enteredChars.length();
++        if (n > 0) {
++            this.controlSet.setEnabled(1, true);
++            this.controlSet.setEnabled(2, true);
++            this.controlSet.setExitType(0);
++            this.spellerRenderer.updatePreviewList(false);
++        } else {
++            this.controlSet.setEnabled(1, false);
++            this.controlSet.setEnabled(2, false);
++            this.controlSet.setExitType(this.configuredExitType);
++            if (this.configuredExitType != 0) {
++                this.spellerRenderer.updatePreviewList(true);
++            }
++        }
++        if ((this.currentCharacterSet & 0x3C0) != 0) {
++            this.controlSet.setControlState(7, 3);
++        } else {
++            this.controlSet.setControlState(7, 4);
++        }
++        this.controlSet.setEnabled(7, n < this.textFieldMaxLength);
++        this.checkDisableAll();
++    }
+edit SpellerControllerJapan/checkDisableAll()
+-        if (this.locked != 2 && this.enteredChars.length() < this.textFieldMaxLength) {
++        if (this.locked != 2 && this.enteredChars.length() < this.textFieldMaxLength && this.spelledInConversionSource.length() < 12) {
+edit SpellerControllerJapan/getValidRomajiChars(String, String)
+-                char c = string.charAt((int)i);
+-                boolean bl = false;
++                char c = string.charAt(i);
+@@
+-                        this.addCharacterToConversionArray((char)ROMAJI_KANA_CONVERSION_TABLE[j][2]);
+-                        bl = true;
++                        this.addCharacterToConversionArray(ROMAJI_KANA_CONVERSION_TABLE[j][2]);
+add after SpellerControllerJapan/combinePronunciationElement(char)
++    private void switchToMode(int n, boolean bl) {
++        this.spellerMode = n;
++        switch (this.spellerMode) {
++            default: {
++                ISpellerController.spellerLogCh.log(10000, "SpellerControllerJapan#switchToMode unsupported mode: %1", (long)this.spellerMode);
++            }
++            case 0: {
++                this.spellerRenderer.updatePreviewList(true);
++                if (this.fullScreenList != null) {
++                    this.fullScreenList.setVisible(false);
++                }
++                this.conversionCharIndexEndLocal = this.conversionCharIndexEndGlobal - this.conversionCharIndexStartGlobal;
++                this.spellerRenderer.setConversionGroup(this.spelledInConversionSource.toString(), this.conversionCharIndexStartGlobal, this.conversionCharIndexEndGlobal);
++                break;
++            }
++            case 1: {
++                this.spellerRenderer.updatePreviewList(false);
++                this.kanjiConversion();
++                this.updateFullScreenList();
++                if (this.fullScreenList != null) {
++                    this.fullScreenList.setVisible(true);
++                }
++                if (bl) {
++                    this.spellerRenderer.setConversionGroup(this.spelledInConversionSource.toString(), 0, this.conversionCharIndexEndLocal);
++                }
++            }
++        }
++        this.spellerRenderer.setSpellerMode(this.spellerMode);
++    }
+replace SpellerControllerJapan/updateFullScreenList() =b0d421a8
++    private void updateFullScreenList() {
++        if (this.menu != null) {
++            this.menu.resetFocusedLine();
++        }
++    }

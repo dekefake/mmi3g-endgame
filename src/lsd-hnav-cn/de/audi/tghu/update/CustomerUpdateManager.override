@@ -1,0 +1,137 @@
+drop CustomerUpdateManager/NO_PENDING_CUSTOMER_UPDATE =2a810658
+drop CustomerUpdateManager/PENDING_CUSTOMER_UPDATE_REBOOT =b39ceb81
+drop CustomerUpdateManager/PENDING_CUSTOMER_UPDATE_NO_REBOOT =8d121530
+drop CustomerUpdateManager/pendingCU =a6a7d1f5
+drop CustomerUpdateManager/downloadCompleted() =b2306e94
+drop CustomerUpdateManager/triggerPendingCustomerUpdate() =bb79ef10
+drop CustomerUpdateManager/setSwdlActive() =5220b1d3
+drop CustomerUpdateManager/setSwdlInactive() =4abbd8fd
+drop CustomerUpdateManager/isModelAccessAvailable() =2a4eee61
+add first CustomerUpdateManager
++    public static final int ERROR_OK = 0;
++    public static final int ERROR_SWDL_NOT_READY = 5;
+add after CustomerUpdateManager/logCustSwdl
++    private int error = 0;
+replace CustomerUpdateManager/modelAccess =71a3217e
++    private CustomerUpdateModelAccess modelAccess;
+replace CustomerUpdateManager/setCustomerUpdate(CustomerUpdate) =0a64fa4e
++    void setCustomerUpdate(CustomerUpdate customerUpdate) {
++        this.swdl = customerUpdate;
++    }
+add after CustomerUpdateManager/setCustomerUpdate(CustomerUpdate)
++    private CustomerUpdate getCustomerUpdate() {
++        return this.swdl;
++    }
+edit CustomerUpdateManager/setModelAccess(CustomerUpdateModelAccess)
+-        this.triggerPendingCustomerUpdate();
+edit CustomerUpdateManager/prepareJumpToCustomerUpdate()
+-        if (this.isSwdlAvailable() && this.isModelAccessAvailable()) {
++        if (this.isSwdlAvailable()) {
+@@
+-            this.logCustSwdl.log(100000, "CustomerUpdateManager.prepareJumpToCustomerUpdate: Services not yet available!");
++            this.logCustSwdl.log(100000, "SWDL not yet available!");
+replace CustomerUpdateManager/resetJumpToCustomerUpdate() =21193207
++    public void resetJumpToCustomerUpdate() {
++        this.modelAccess.getDirectJumpChoice().setValue(0);
++    }
+add after CustomerUpdateManager/resetJumpToCustomerUpdate()
++    public int getErrorCode() {
++        return this.error;
++    }
++    public void setErrorCode(int n) {
++        this.error = n;
++    }
++    public void downloadCompleted(int n) {
++        this.logCustSwdl.log(1000000, 2032598, (long)n);
++        this.setErrorCode(n);
++        this.getSwdlInProgressChoice().setValue(0);
++        this.swdlActive = false;
++    }
+replace CustomerUpdateManager/abortProgress() =86bf97bf
++    public void abortProgress() {
++        this.logCustSwdl.log(1000000, 2033351);
++        this.swdl.abortProgress();
++    }
+replace CustomerUpdateManager/abortProgressError() =9e68b349
++    public void abortProgressError() {
++        this.logCustSwdl.log(1000000, 2033352);
++        this.swdl.abortProgressError();
++    }
+replace CustomerUpdateManager/abortProgressInterrupt() =47132ca8
++    public void abortProgressInterrupt() {
++        this.logCustSwdl.log(1000000, 2033353);
++        this.swdl.abortProgressInterrupt();
++    }
+replace CustomerUpdateManager/abortSelection() =fb84e006
++    public void abortSelection() {
++        this.logCustSwdl.log(1000000, 2033354);
++        this.swdl.abortSelection();
++    }
+replace CustomerUpdateManager/leaveCustomerUpdate() =668f4a20
++    public void leaveCustomerUpdate() {
++        this.logCustSwdl.log(1000000, 2033355);
++        this.swdl.leaveCustomerUpdate();
++    }
+replace CustomerUpdateManager/readyForCustomerUpdate() =50be8dd6
++    public void readyForCustomerUpdate() {
++        this.logCustSwdl.log(1000000, 2033356);
++        this.swdl.readyForCustomerUpdate();
++    }
+replace CustomerUpdateManager/startCustomerUpdate(boolean) =b9f09e3d
++    public void startCustomerUpdate(boolean bl) {
++        this.logCustSwdl.log(1000000, "startCustomerUpdate( %1 )", bl);
++        if (this.isSwdlAvailable() && this.modelAccess != null) {
++            if (this.isSwdlActive()) {
++                this.logCustSwdl.log(100000, 2033349);
++            } else {
++                this.setErrorCode(0);
++                this.swdlActive = true;
++                this.getSwdlInProgressChoice().setValue(1);
++                this.swdl.initCustomerUpdate(this.modelAccess, 0, -1, bl);
++            }
++        } else {
++            this.logCustSwdl.log(100000, 2033350);
++            this.downloadCompleted(5);
++        }
++    }
+replace CustomerUpdateManager/startNavDBCopy() =5dc017ad
++    public boolean startNavDBCopy() {
++        if (this.isSwdlAvailable()) {
++            if (this.isSwdlActive()) {
++                this.logCustSwdl.log(100000, 2033349);
++                return false;
++            }
++            this.setErrorCode(0);
++            this.swdlActive = true;
++            this.getSwdlInProgressChoice().setValue(1);
++            this.swdl.initCustomerUpdate(this.modelAccess, 2, 0, false);
++            return true;
++        }
++        this.logCustSwdl.log(100000, 2033350);
++        this.downloadCompleted(5);
++        return false;
++    }
+edit CustomerUpdateManager/activateNavDB(String)
+-        this.logCustSwdl.log(1000000, "CustomerUpdateManager.activateNavDB(path=%1)", (Object)string);
+-        if (this.isSwdlAvailable() && this.isModelAccessAvailable()) {
++        if (this.isSwdlAvailable()) {
+@@
+-                this.logCustSwdl.log(100000, "CustomerUpdateManager.activateNavDB: A customer update is already active!");
++                this.logCustSwdl.log(100000, 2033349);
+@@
+-                this.logCustSwdl.log(100000, "CustomerUpdateManager.activateNavDB: Illegal path %1!", (Object)string);
++                this.logCustSwdl.log(100000, "Illegal path %1 for NavDB activation!", (Object)string);
+@@
+-            this.setSwdlActive();
++            this.setErrorCode(0);
++            this.swdlActive = true;
++            this.getSwdlInProgressChoice().setValue(1);
+@@
+-        this.logCustSwdl.log(100000, "CustomerUpdateManager.activateNavDB: Services are not yet available!");
+-        this.setSwdlInactive();
++        this.logCustSwdl.log(100000, 2033350);
++        this.downloadCompleted(5);
+replace CustomerUpdateManager/isSwdlAvailable() =dd10f6d0
++    public boolean isSwdlAvailable() {
++        return this.getCustomerUpdate() != null;
++    }

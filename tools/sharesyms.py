@@ -6,7 +6,9 @@ lists the functions (names or addresses there) the binary takes from the file; i
 way to a definition in the binary's own sources (`names <dir> own`). An import or library function has its name instead of
 the address here; names without a line stay as they are.
 
-usage: sharesyms.py <map> <source> <in.s> <data start> <out.s>"""
+With --partial the source may lack functions of its `defines` line.
+
+usage: sharesyms.py [--partial] <map> <source> <in.s> <data start> <out.s>"""
 import os
 import re
 import sys
@@ -43,6 +45,9 @@ def load(path, source):
 
 
 def main():
+    partial = "--partial" in sys.argv[1:2]
+    if partial:
+        del sys.argv[1]
     if len(sys.argv) != 6:
         sys.exit(__doc__.strip().splitlines()[-1])
     path, source, src, data, out = sys.argv[1:]
@@ -104,7 +109,7 @@ def main():
         if not mine and not line.startswith("\t.global\tFUN_"):
             line = line.replace("\t.global\t", "\t.weak\t")
         text.append(line)
-    if missing:
+    if missing and not partial:
         sys.exit("%s does not define %s" % (source, " ".join(sorted(missing))))
     with open(out, "w", encoding="latin-1") as f:
         f.write("\n".join(text).rstrip("\n") + "\n")

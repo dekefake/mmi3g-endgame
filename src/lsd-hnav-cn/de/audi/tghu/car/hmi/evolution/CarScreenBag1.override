@@ -1,0 +1,197 @@
+edit CarScreenBag1/carSystemMain(CarScreenFactory)
+-        submenuWidget6.setEvent(60088);
+-        submenuWidget6.setEnabled(false);
+-        submenuWidget6.setVisible(false);
++        submenuWidget6.setEvent(60054);
+@@
+-        submenuWidget7.setEvent(60054);
++        submenuWidget7.setEvent(60056);
+@@
+-        submenuWidget8.setEvent(60056);
++        submenuWidget8.setEvent(60011);
+@@
+-        submenuWidget9.setEvent(60011);
++        submenuWidget9.setEvent(60012);
+@@
+-        submenuWidget10.setEvent(60012);
++        submenuWidget10.setEvent(60003);
+@@
+-        submenuWidget11.setEvent(60003);
++        submenuWidget11.setEvent(60010);
+@@
+-        submenuWidget12.setEvent(60010);
++        submenuWidget12.setEvent(60007);
+@@
+-        submenuWidget13.setEvent(60007);
++        submenuWidget13.setModelID(60258);
+@@
+-        submenuWidget14.setModelID(60258);
++        submenuWidget14.setEvent(60013);
+@@
+-        submenuWidget15.setEvent(60013);
++        submenuWidget15.setEvent(60008);
+@@
+-        submenuWidget16.setEvent(60008);
++        submenuWidget16.setEvent(60001);
+@@
+-        submenuWidget17.setEvent(60001);
++        submenuWidget17.setEvent(60002);
+@@
+-        submenuWidget18.setEvent(60002);
+-        SubmenuWidget submenuWidget19 = new SubmenuWidget();
+-        submenuWidget19.setLabelId(67036);
+-        submenuWidget19.setBitmaps(new int[]{-1, 8140, 8103, 8104});
+-        submenuWidget19.setEvent(60004);
+-        ComboBoxWidget comboBoxWidget = new ComboBoxWidget();
+-        comboBoxWidget.setLabelId(67037);
+-        comboBoxWidget.setContent(new int[]{67038, 67039});
+-        comboBoxWidget.setBitmaps(new int[]{8135, 8136, 8137, 8138, -1});
+-        comboBoxWidget.setFonts(FontFactory.getFonts(4));
+-        comboBoxWidget.setModelID(60396);
+-        comboBoxWidget.setEnabled(false);
+-        comboBoxWidget.setVisible(false);
++        submenuWidget18.setEvent(60004);
+@@
+-        menuWidget.add(submenuWidget19);
+-        menuWidget.add(comboBoxWidget);
+@@
+-        screenWidget.setViews(new HMIView[]{submenuWidget14, comboBoxWidget, CarScreenFactory.refWidgets[1], CarScreenFactory.refWidgets[2], CarScreenFactory.refWidgets[3], CarScreenFactory.refWidgets[4], CarScreenFactory.refWidgets[5], CarScreenFactory.refWidgets[6], CarScreenFactory.refWidgets[7], CarScreenFactory.refWidgets[8], CarScreenFactory.refWidgets[9], CarScreenFactory.refWidgets[10], CarScreenFactory.refWidgets[11], CarScreenFactory.refWidgets[12], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[14]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 60074, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269, 60270, 60271, 60272, 60273, 60274, 60275, 60276, 60345, 60351, 60395, 60397}, new AbstractWidget[][]{{CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[17], CarScreenFactory.refWidgets[16]}, {submenuWidget2, submenuWidget2}, {submenuWidget14, submenuWidget14}, {submenuWidget3, submenuWidget3}, {submenuWidget, submenuWidget}, {submenuWidget5, submenuWidget5}, {submenuWidget4, submenuWidget4}, {submenuWidget7, submenuWidget7}, {submenuWidget18, submenuWidget18}, {submenuWidget12, submenuWidget12}, {submenuWidget13, submenuWidget13}, {submenuWidget17, submenuWidget17}, {submenuWidget8, submenuWidget8}, {submenuWidget19, submenuWidget19}, {submenuWidget9, submenuWidget9}, {submenuWidget15, submenuWidget15}, {submenuWidget10, submenuWidget10}, {submenuWidget16, submenuWidget16}, {submenuWidget11, submenuWidget11}, {CarScreenFactory.refWidgets[19], CarScreenFactory.refWidgets[18]}, {CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {comboBoxWidget, comboBoxWidget}, {submenuWidget6, submenuWidget6}});
++        screenWidget.setViews(new HMIView[]{submenuWidget13, CarScreenFactory.refWidgets[1], CarScreenFactory.refWidgets[2], CarScreenFactory.refWidgets[3], CarScreenFactory.refWidgets[4], CarScreenFactory.refWidgets[5], CarScreenFactory.refWidgets[6], CarScreenFactory.refWidgets[7], CarScreenFactory.refWidgets[8], CarScreenFactory.refWidgets[9], CarScreenFactory.refWidgets[10], CarScreenFactory.refWidgets[11], CarScreenFactory.refWidgets[12], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[14]});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 60074, 60259, 60260, 60261, 60262, 60263, 60264, 60265, 60266, 60267, 60268, 60269, 60270, 60271, 60272, 60273, 60274, 60275, 60276, 60345, 60351}, new AbstractWidget[][]{{CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}, {CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13], CarScreenFactory.refWidgets[13]}, {CarScreenFactory.refWidgets[17], CarScreenFactory.refWidgets[16]}, {submenuWidget2, submenuWidget2}, {submenuWidget13, submenuWidget13}, {submenuWidget3, submenuWidget3}, {submenuWidget, submenuWidget}, {submenuWidget5, submenuWidget5}, {submenuWidget4, submenuWidget4}, {submenuWidget6, submenuWidget6}, {submenuWidget17, submenuWidget17}, {submenuWidget11, submenuWidget11}, {submenuWidget12, submenuWidget12}, {submenuWidget16, submenuWidget16}, {submenuWidget7, submenuWidget7}, {submenuWidget18, submenuWidget18}, {submenuWidget8, submenuWidget8}, {submenuWidget14, submenuWidget14}, {submenuWidget9, submenuWidget9}, {submenuWidget15, submenuWidget15}, {submenuWidget10, submenuWidget10}, {CarScreenFactory.refWidgets[19], CarScreenFactory.refWidgets[18]}, {CarScreenFactory.refWidgets[21], CarScreenFactory.refWidgets[20]}});
+edit CarScreenBag1/carSystemProtectMain(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67036);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67035);
+edit CarScreenBag1/carSystemProtectError(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67036);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67035);
+edit CarScreenBag1/carSystemLock(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67034);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67033);
+edit CarScreenBag1/carSystemWiper(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67028);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67027);
+edit CarScreenBag1/acAirDistributionFS(CarScreenFactory)
+-        imageRotaryWidgetEvolution.setBitmaps(new int[]{-1, 68001, -1, 68002, 68003, 68004, 68005, 68006, 68007, 68008, 68009, 68010, 68011, 68012, 68013, 68014, 68015});
++        imageRotaryWidgetEvolution.setBitmaps(new int[]{-1, 68280, -1, 68002, 68003, 68004, 68005, 68006, 68007, 68008, 68009, 68010, 68011, 68012, 68013, 68014, 68015});
+@@
+-        imageRotaryWidgetEvolution.setPositions(new int[]{35, 17, 205, 17, 375, 17, 375, 160, 375, 270, 205, 303, 35, 238, 10, 160});
+-        imageRotaryWidgetEvolution.setBaseRadius(104.0f);
+-        imageRotaryWidgetEvolution.setArrowHeadRadius(121.0f);
++        imageRotaryWidgetEvolution.setPositions(new int[]{92, 46, 193, 9, 299, 46, 329, 142, 297, 234, 191, 278, 91, 225, 43, 182});
++        imageRotaryWidgetEvolution.setBaseRadius(82.0f);
++        imageRotaryWidgetEvolution.setArrowHeadRadius(94.0f);
+@@
+-        softKeyWidgetClimate.setEvent(1066);
++        softKeyWidgetClimate.setEvent(131);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 306, 62, 106);
+@@
+-        screenWidget.setRemoteControlled(true);
+edit CarScreenBag1/acAirDistributionBFS(CarScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67066);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67055);
+@@
+-        imageRotaryWidgetEvolution.setBitmaps(new int[]{-1, 68001, -1, 68002, 68003, 68004, 68005, 68006, 68007, 68008, 68009, 68010, 68011, 68012, 68013, 68014, 68015});
++        imageRotaryWidgetEvolution.setBitmaps(new int[]{-1, 68280, -1, 68002, 68003, 68004, 68005, 68006, 68007, 68008, 68009, 68010, 68011, 68012, 68013, 68014, 68015});
+@@
+-        imageRotaryWidgetEvolution.setPositions(new int[]{35, 17, 205, 17, 375, 17, 375, 160, 375, 270, 205, 303, 35, 238, 10, 183});
+-        imageRotaryWidgetEvolution.setBaseRadius(104.0f);
+-        imageRotaryWidgetEvolution.setArrowHeadRadius(121.0f);
++        imageRotaryWidgetEvolution.setPositions(new int[]{92, 46, 193, 9, 299, 46, 329, 142, 297, 234, 191, 278, 91, 225, 43, 182});
++        imageRotaryWidgetEvolution.setBaseRadius(82.0f);
++        imageRotaryWidgetEvolution.setArrowHeadRadius(94.0f);
+@@
+-        softKeyWidgetClimate.setEvent(1065);
++        softKeyWidgetClimate.setEvent(132);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 306, 62, 106);
+@@
+-        screenWidget.setRemoteControlled(true);
+edit CarScreenBag1/acAirflowFS(CarScreenFactory)
+-        softKeyWidgetClimate.setEvent(1068);
++        softKeyWidgetClimate.setEvent(133);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 306, 62, 106);
+@@
+-        screenWidget.setRemoteControlled(true);
+edit CarScreenBag1/acAirflowBFS(CarScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67066);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67055);
+@@
+-        softKeyWidgetClimate.setEvent(1067);
++        softKeyWidgetClimate.setEvent(134);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 306, 62, 106);
+@@
+-        screenWidget.setRemoteControlled(true);
+edit CarScreenBag1/acSeatheaterFS(CarScreenFactory)
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 306, 62, 106);
+edit CarScreenBag1/acSeatheaterBFS(CarScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67066);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67055);
+@@
+-        softKeyWidgetClimate.setListenEvent(10);
++        softKeyWidgetClimate.setListenEvent(38);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 306, 62, 106);
+@@
+-        screenWidget.setDefaultSK(9);
++        screenWidget.setDefaultSK(37);
+edit CarScreenBag1/acSeatventilationFS(CarScreenFactory)
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 306, 62, 106);
+edit CarScreenBag1/acSeatventilationBFS(CarScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67066);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67055);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 306, 62, 106);
+edit CarScreenBag1/acTempFS(CarScreenFactory)
+-        labelWidget6.setTextId(67067);
++        labelWidget6.setTextId(67062);
+@@
+-        labelWidget7.setTextId(67068);
++        labelWidget7.setTextId(67063);
+@@
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 287, 62, 106);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(26, 306, 62, 106);
+@@
+-        choiceLabelWidget.setContent(new int[]{67012, 67067, 67068});
++        choiceLabelWidget.setContent(new int[]{67012, 67062, 67063});
+@@
+-        screenWidget.setRemoteControlled(true);
+edit CarScreenBag1/acTempBFS(CarScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67066);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(67055);
+@@
+-        labelWidget6.setTextId(67067);
++        labelWidget6.setTextId(67062);
+@@
+-        labelWidget7.setTextId(67068);
+-        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 287, 62, 106);
++        labelWidget7.setTextId(67063);
++        ChoiceImageWidget choiceImageWidget = new ChoiceImageWidget(735, 306, 62, 106);
+@@
+-        choiceLabelWidget.setContent(new int[]{67012, 67067, 67068});
++        choiceLabelWidget.setContent(new int[]{67012, 67062, 67063});
+@@
+-        screenWidget.setRemoteControlled(true);
+edit CarScreenBag1/carSystemAccMain(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67019);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67064);
+@@
+-        comboBoxWidget3.setContent(new int[]{67079, 67080, 67081});
++        comboBoxWidget3.setContent(new int[]{67075, 67076, 67077});
+edit CarScreenBag1/carSystemAccError(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67019);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67064);
+edit CarScreenBag1/carSystemCabinLightD3(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67031);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67030);

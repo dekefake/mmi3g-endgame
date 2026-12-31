@@ -10,8 +10,6 @@ import de.audi.atip.sysapp.SysConst;
 import de.audi.atip.timer.Timer;
 import de.audi.atip.timer.TimerListener;
 import de.audi.tghu.media.app.SourceController;
-import de.audi.tghu.navi.app.HMIListenerManager;
-import de.audi.tghu.navi.app.command.DSIResponseContainer;
 import de.audi.tghu.navi.app.guidance.ClusterService;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -746,7 +744,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         }
         try {
             ClusterService clusterService = ClusterService.getInstance();
-            if (DSIResponseContainer.getInstance().isRgActive()) {
+            if (clusterService.isRgActive()) {
                 clusterService.setExternalGuidance(false);
                 return;
             }
@@ -844,9 +842,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         if (c == 'N') {
             int n3 = 117;
             try {
-                if (HMIListenerManager.getInstance().getSetupListener().announcementOnCall()) {
-                    n3 = 116;
-                }
+                n3 = ClusterService.getInstance().getVoiceConnection();
             }
             catch (Throwable throwable) {
             }

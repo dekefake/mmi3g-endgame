@@ -1,0 +1,3 @@
+edit DSICarParkingSystemImpl/getServiceAdapterVersion()
+-        return "2.4G1.138.3";
++        return "2.4G1.137.11";

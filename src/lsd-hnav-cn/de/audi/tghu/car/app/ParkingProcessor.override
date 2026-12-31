@@ -1,0 +1,292 @@
+drop ParkingProcessor/hmiReadySent =d6a8b4a1
+add after ParkingProcessor/OPS_RVC_SCREEN_SELECTOR_RVC
++    private static final int LAST_REQUESTED_NONE = 0;
++    private static final int LAST_REQUESTED_PARKING = 1;
++    private static final int LAST_REQUESTED_SIDEVIEW = 2;
+replace ParkingProcessor/attributes =80d595f5
++    private short[] attributes = new short[]{16, 2, 3, 4, 10, 5, 6, 8, 9, 1, 11, 13, 12, 7};
+replace ParkingProcessor/startupManagerStateParkingActive =d701c184
++    private boolean startupManagerStateParkingActive = true;
+replace ParkingProcessor/startupManagerStateSideviewActive =520cba21
++    private boolean startupManagerStateSideviewActive = true;
+add after ParkingProcessor/startupManagerStateSideviewActive
++    private int lastRequestedPopup = 0;
+add after ParkingProcessor/lastParkingSystemCapabilities
++    private boolean normalRvMode;
++    private boolean normalSvMode;
+add after ParkingProcessor/popupRequested
++    private short[] attributesLastSVC = new short[]{14, 15};
++    private short[] attributesLastRVC = new short[]{15, 14};
++    private int lastSvcRvcActivateSequence = -1;
+add after ParkingProcessor/setPowerStateInactive()
++    private void setStartupManagerStateActive() {
++        this.carMenus.logChannel.log(10000000, "ParkingProcessor.setStartupManagerStateActive(): setRVCActive -> true");
++        Framework.getStartupManager().setRVCActive(true);
++    }
+edit ParkingProcessor/setStartupManagerStateInactive()
+             Framework.getStartupManager().setRVCActive(false);
++        } else {
++            this.carMenus.logChannel.log(10000000, "ParkingProcessor.setStartupManagerStateInactive(): ignored");
+edit ParkingProcessor/popupVisible(int)
+-                if (this.carMenus.modelBank.carOpsRvcScreenSelectorChoice.getValue() == 1) {
++                if (this.inSettings) {
++                    this.popupAction(60013, 5);
++                } else if (this.carMenus.modelBank.carOpsRvcScreenSelectorChoice.getValue() == 1) {
+@@
+                         this.popupAction(60014, 1);
+                     }
++                    this.carMenus.modelBank.displayContextChoice.setValue(11);
++                    this.carMenus.logChannel.log(10000000, "ParkingProcessor.popupVisible(RV): set display context --> CONTEXT_REARVIEW_CAMERA");
+                 } else {
+@@
+                 this.sideviewPopupAction(n, 1);
++                this.carMenus.modelBank.displayContextChoice.setValue(11);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.popupVisible(SV): set display context --> CONTEXT_REARVIEW_CAMERA");
+edit ParkingProcessor/popupAction(int, int)
+     void popupAction(int n, int n2) {
+-        try {
+@@
+-        catch (Throwable throwable) {
+-            System.err.println("ParkingProcessor.popupAction: state t reached");
+-            System.err.println("ParkingProcessor.popupAction: logChannel          == " + this.carMenus.logChannel);
+-            System.err.println("ParkingProcessor.popupAction: lcDSIParking        == " + this.carMenus.lcDSIParking);
+-            System.err.println("ParkingProcessor.popupAction: dsiCarParkingSystem == " + this.carMenus.dsiCarParkingSystem);
+-        }
+-    }
+edit ParkingProcessor/updateActiveOpsRvcMode(int, int)
+             ((HMIServicePopin)((Object)this.carMenus.hmiService)).removeAllPopins(0);
++            if (this.normalRvMode && this.sideviewPopupActive && !this.parkingPopupActive) {
++                this.carMenus.modelBank.displayContextChoice.setValue(0);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.updateActiveOpsRvcMode(): set display context --> CONTEXT_HMI");
++                if (this.sideviewPopupRequestedAtHMIService) {
++                    this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.updateActiveOpsRvcMode(): sending QUEUE sideview");
++                    this.sideviewPopupAction(this.sideviewPopupId, 3);
+@@
+-        if (this.hmiReadySent) {
++            }
++        }
++        if (this.normalRvMode) {
+@@
+                     this.popupAction(60014, 1);
+-                    Framework.getStartupManager().setRVCActive(true);
+                     this.startupManagerStateParkingActive = true;
++                    this.setStartupManagerStateActive();
+                     break;
+                 }
+@@
+                     this.popupAction(60013, 1);
+-                    Framework.getStartupManager().setRVCActive(true);
+                     this.startupManagerStateParkingActive = true;
++                    this.setStartupManagerStateActive();
+                     break;
+                 }
+@@
+-            this.hmiReadySent = true;
++            this.normalRvMode = true;
+@@
+                 case 2: {
+-                    Framework.getStartupManager().setRVCActive(true);
+                     this.startupManagerStateParkingActive = true;
++                    this.setStartupManagerStateActive();
+                     break;
+                 }
+@@
+                 case 3: {
+-                    Framework.getStartupManager().setRVCActive(true);
+                     this.startupManagerStateParkingActive = true;
++                    this.setStartupManagerStateActive();
+                     break;
+                 }
+edit ParkingProcessor/sendHMIReady()
+     private void sendHMIReady() {
++        if (!this.normalRvMode && !this.normalSvMode) {
+@@
+         }
++        } else {
++            this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.sendHMIReady(): already done --> ignored");
+     }
++    }
+edit ParkingProcessor/cancelPopup(int)
+             this.carMenus.logChannel.log(10000000, 393693);
+-            if (!this.sideviewPopupActive) {
++            if (this.lastRequestedPopup == 1) {
+                 this.carMenus.modelBank.displayContextChoice.setValue(0);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.cancelPopup(): set display context --> CONTEXT_HMI");
+             }
+             this.popupAction(60013, 2);
+@@
+             this.carMenus.logChannel.log(100000, 393694);
+-            if (!this.sideviewPopupActive) {
++            if (this.lastRequestedPopup == 1) {
+                 this.carMenus.modelBank.displayContextChoice.setValue(0);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.cancelPopup(): set display context --> CONTEXT_HMI");
+             }
+             this.popupAction(60013, 2);
+replace ParkingProcessor/acknowledgePopup(int) =46ee6858
++    public void acknowledgePopup(int n) {
++        this.carMenus.lcDSIParking.log(1000000, 393696, (long)n);
++        this.doAcknowledgePopup(n);
++        if (n == 1 || n == 2 || n == 3) {
++            this.carMenus.logChannel.log(10000000, 393697);
++            this.powerManager.setExtendedPowerState(100);
++            this.powerStateParkingActive = true;
++            if (this.sideviewPopupRequestedAtHMIService) {
++                this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.acknowledgePopup: sending QUEUE sideview");
++                this.sideviewPopupAction(this.sideviewPopupId, 3);
++            }
++        }
++    }
+edit ParkingProcessor/doAcknowledgePopup(int)
+                     this.carMenus.modelBank.displayContextChoice.setValue(11);
++                    this.carMenus.logChannel.log(10000000, "ParkingProcessor.doAcknowledgePopup(): set display context --> CONTEXT_REARVIEW_CAMERA");
+                 } else {
+@@
+                     this.parkingPopupId = 60012;
++                    this.lastRequestedPopup = 1;
+@@
+                     this.parkingPopupId = 60013;
++                    this.lastRequestedPopup = 1;
+                 }
+@@
+             case 3: {
+                 this.carMenus.modelBank.displayContextChoice.setValue(11);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.doAcknowledgePopup(): set display context --> CONTEXT_REARVIEW_CAMERA");
+                 if (this.parkingPopupActive) {
+@@
+                 this.parkingPopupId = 60013;
+                 this.parkingPopupActive = true;
++                this.lastRequestedPopup = 1;
+                 break;
+@@
+             case 2: {
+                 this.carMenus.modelBank.displayContextChoice.setValue(11);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.doAcknowledgePopup(): set display context --> CONTEXT_REARVIEW_CAMERA");
+                 if (this.parkingPopupActive) {
+@@
+                     this.parkingPopupId = 60016;
++                    this.lastRequestedPopup = 1;
+                 } else if (this.parkingSystemType == 2) {
+@@
+                     this.parkingPopupId = 60014;
++                    this.lastRequestedPopup = 1;
+@@
+                     this.parkingPopupId = 60013;
++                    this.lastRequestedPopup = 1;
+                 } else if (this.parkingSystemType == 4) {
+@@
+                     this.parkingPopupId = 60013;
++                    this.lastRequestedPopup = 1;
+                 } else {
+@@
+                     this.parkingPopupId = 60016;
++                    this.lastRequestedPopup = 1;
+                 }
+edit ParkingProcessor/doAcknowledgeSideviewPopup(int)
+                 this.carMenus.modelBank.displayContextChoice.setValue(11);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.doAcknowledgeSideviewPopup(): set display context --> CONTEXT_REARVIEW_CAMERA");
+@@
+                 this.sideviewPopupId = 60017;
++                this.lastRequestedPopup = 2;
+edit ParkingProcessor/updateActiveSvcMode(int, int)
+             ((HMIServicePopin)((Object)this.carMenus.hmiService)).removeAllPopins(0);
++            if (this.normalSvMode && this.parkingPopupActive) {
++                this.carMenus.modelBank.displayContextChoice.setValue(0);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.updateActiveSvcMode(): set display context --> CONTEXT_HMI");
++                if (this.popupRequestedAtHMIService) {
++                    this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.updateActiveSvcMode(): sending QUEUE parking");
++                    this.popupAction(this.parkingPopupId, 3);
+@@
+-        if (this.hmiReadySent) {
++            }
++        }
++        if (this.normalSvMode) {
+@@
+                     this.sideviewPopupAction(60017, 1);
+-                    this.startupManagerStateSideviewActive = false;
+-                    this.setStartupManagerStateInactive();
++                    this.startupManagerStateSideviewActive = true;
++                    this.setStartupManagerStateActive();
+@@
+-            this.hmiReadySent = true;
++            this.normalSvMode = true;
+@@
+-                    Framework.getStartupManager().setRVCActive(true);
+@@
+                     this.startupManagerStateSideviewActive = true;
++                    this.setStartupManagerStateActive();
+edit ParkingProcessor/cancelPopupSvc(int)
+     public void cancelPopupSvc(int n) {
+-        this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.cancelPopupSvc: popupSvc = %1", (long)n);
+@@
+             this.carMenus.logChannel.log(10000000, "ParkingProcessor.cancelPopupSvc(): sideviewPopupActive --> removing sideview popup");
+-            if (!this.parkingPopupActive) {
++            if (this.lastRequestedPopup == 2) {
+                 this.carMenus.modelBank.displayContextChoice.setValue(0);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.cancelPopupSvc(): set display context --> CONTEXT_HMI");
+             }
+             this.sideviewPopupAction(60017, 2);
+@@
+             this.carMenus.logChannel.log(100000, "WRN: ParkingProcessor.cancelPopup(): ! sideviewPopupActive, but sideviewPopupRequestedAtHMIService --> removing sideview popup");
+-            if (!this.parkingPopupActive) {
++            if (this.lastRequestedPopup == 2) {
+                 this.carMenus.modelBank.displayContextChoice.setValue(0);
++                this.carMenus.logChannel.log(10000000, "ParkingProcessor.cancelPopupSvc(): set display context --> CONTEXT_HMI");
+             }
+             this.sideviewPopupAction(60017, 2);
+replace ParkingProcessor/acknowledgePopupSvc(int) =08583d35
++    public void acknowledgePopupSvc(int n) {
++        this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.acknowledgePopupSvc: popupSvc = %1", (long)n);
++        this.doAcknowledgeSideviewPopup(n);
++        if (n == 1) {
++            this.carMenus.logChannel.log(10000000, "ParkingProcessor.acknowledgePopup(): set EXTENDED_POWERSTATE_REARVIEW_ACTIVE");
++            this.powerManager.setExtendedPowerState(100);
++            this.powerStateSideviewActive = true;
++            if (this.popupRequestedAtHMIService) {
++                this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.acknowledgePopupSvc: sending QUEUE parking");
++                this.popupAction(this.parkingPopupId, 3);
++            }
++        }
++    }
+replace ParkingProcessor/updateSvcRvcActivateSequence(int, int) =b9920308
++    public void updateSvcRvcActivateSequence(int n, int n2) {
++        this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.updateSvcRvcActivateSequence: svcRvcActivateSequence = %1", (long)n);
++        if (n2 != 1) {
++            this.carMenus.lcDSIParking.log(1000000, "invalid");
++            return;
++        }
++        if (this.lastSvcRvcActivateSequence != -1) {
++            this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.updateSvcRvcActivateSequence: ignored");
++            return;
++        }
++        this.lastSvcRvcActivateSequence = n;
++        short[] sArray = this.attributesLastSVC;
++        switch (n) {
++            case 0: {
++                break;
++            }
++            case 1: {
++                sArray = this.attributesLastSVC;
++                break;
++            }
++            case 2: {
++                sArray = this.attributesLastRVC;
++                break;
++            }
++            default: {
++                this.carMenus.lcDSIParking.log(10000, "ParkingProcessor.updateSvcRvcActivateSequence: svcRvcActivateSequence = %1 INVALID", (long)n);
++            }
++        }
++        try {
++            this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.updateSvcRvcActivateSequence: dsiCarParkingSystem.setNotification() for activationAttributes");
++            this.carMenus.dsiCarParkingSystem.setNotification(sArray, (DSIListener)this);
++            this.carMenus.lcDSIParking.log(1000000, "ParkingProcessor.updateSvcRvcActivateSequence: dsiCarParkingSystem.setNotification() finished");
++        }
++        catch (DSINonFatalException dSINonFatalException) {
++            this.carMenus.logChannel.log(10000000, 393218);
++            dSINonFatalException.printStackTrace();
++        }
++        catch (DSIFatalException dSIFatalException) {
++            this.carMenus.logChannel.log(10000000, 393219);
++            dSIFatalException.printStackTrace();
++        }
++    }

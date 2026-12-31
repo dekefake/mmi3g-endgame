@@ -1,0 +1,23 @@
+edit DSIBluetoothListenerImpl/responseGetServices(DSIStream)
+-        final int[] elementIntArray = dsiStream.getElementIntArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int j = 0; j < super.listeners.size(); ++j) {
+@@
+-                dsiBluetoothListener = (DSIBluetoothListener)super.listeners.get(i);
++                dsiBluetoothListener = (DSIBluetoothListener)super.listeners.get(j);
+@@
+-                        dsiBluetoothListener.responseGetServices(elementString, elementString2, elementIntArray, elementInt);
++                        dsiBluetoothListener.responseGetServices(elementString, elementString2, array, elementInt2);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);

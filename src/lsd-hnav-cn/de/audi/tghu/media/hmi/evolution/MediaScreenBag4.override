@@ -1,0 +1,15 @@
+edit MediaScreenBag4/mediaDvdSubtitleSelect(MediaScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27391);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27273);
+edit MediaScreenBag4/mediaDvdAudioSelect(MediaScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27392);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27385);
+@@
+-        listWidget.setLabelData(new int[]{27393, 27394, 27395, 27396, 27397, 27398, 27399, 27400});
++        listWidget.setLabelData(new int[]{27386, 27387, 27388, 27389, 27390, 27391, 27392, 27393});
+edit MediaScreenBag4/mediaTvNormSelect(MediaScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27127);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(27394);
+edit MediaScreenBag4/mediaTempHddImportErr(MediaScreenFactory)
+-        ChoiceLabelWidget choiceLabelWidget = new ChoiceLabelWidget(144, 241, 506, 95);
++        ChoiceLabelWidget choiceLabelWidget = new ChoiceLabelWidget(144, 246, 506, 95);

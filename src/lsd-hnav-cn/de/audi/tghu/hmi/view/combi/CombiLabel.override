@@ -1,0 +1,5 @@
+edit CombiLabel/addDirtyCombiElements(CombiElementBank, boolean)
+                         CombiTextElement combiTextElement = combiElementBank.getTextElementAt(this.logicalID);
+-                        combiTextElement.setText(this.text);
++                        combiTextElement.setText(this.text == null ? "" : this.text);
+                         break;

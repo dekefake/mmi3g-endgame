@@ -1,0 +1,71 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package org.dsi.ifc.navservicesapi;
+import org.dsi.ifc.base.DSIFatalException;
+import org.dsi.ifc.base.DSINonFatalException;
+import org.dsi.ifc.global.DSIGlobal;
+import org.dsi.ifc.navservicesapi.ADBAddressData;
+import org.dsi.ifc.navservicesapi.ADBPersonalData;
+import org.dsi.ifc.navservicesapi.ADBPhoneData;
+public interface DSINavServicesAPI
+extends DSIGlobal {
+    public static final int VERSION_MAJOR = 10;
+    public static final int VERSION_MINOR = 0;
+    public static final int VERSION_BUILD = 0;
+    public static final int GENERATOR_MAJOR = 1;
+    public static final int GENERATOR_MINOR = 137;
+    public static final int GENERATOR_PATCH = 11;
+    public static final int ATTR_LANGUAGE = 1;
+    public static final int ATTR_AVAILABLELANGUAGES = 2;
+    public static final int ATTR_ICONDIRECTORY = 3;
+    public static final int ATTR_RECEIVABLESTATIONS = 4;
+    public static final int ATTR_NAVIGATIONSTATE = 5;
+    public static final int SDS_EVENT_ID_SDS_EVENT_CROSSHAIR_STARTED = 0;
+    public static final int SDS_EVENT_ID_SDS_EVENT_CROSSHAIR_STOPPED = 1;
+    public static final int SDS_EVENT_ID_SDS_EVENT_DEST_CONFIRM = 2;
+    public static final int SDS_EVENT_ID_SDS_EVENT_MEMORY_POINT_CHANGED = 3;
+    public static final int SDS_EVENT_ID_SDS_EVENT_SELECT = 4;
+    public static final int SDS_EVENT_ID_SDS_EVENT_TOP_POI_CHANGED = 5;
+    public static final int SDS_EVENT_ID_SDS_EVENT_VE_READOUT = 6;
+    public static final int SDS_EVENT_ID_SDS_EVENT_ABORT = 7;
+    public static final int SDS_EVENT_ID_SDS_EVENT_SILENT_ABORT = 8;
+    public static final int SDS_EVENT_ID_SDS_EVENT_PAUSE = 9;
+    public static final int SDS_EVENT_ID_SDS_EVENT_PAUSE_RELEASE = 10;
+    public static final int NAVCORE_STATE_NAVCORE_STATE_NOT_READY = 0;
+    public static final int NAVCORE_STATE_NAVCORE_STATE_READY = 1;
+    public static final short RT_ADBNAVIGATETO = 1000;
+    public static final short RT_SDSPROCESSCOMMAND = 1001;
+    public static final short RT_AUDIOSTART = 1002;
+    public static final short RT_AUDIOSTOP = 1003;
+    public static final short RT_SETDISTANCEUNIT = 1004;
+    public static final short RT_SETLANGUAGE = 1005;
+    public static final short RT_CREATEEXPORTFILE = 1006;
+    public static final short RT_IMPORTFILE = 1007;
+    public static final short RT_UPDATEENGINEERINGMENUSTATE = 1008;
+    public static final short RT_RESETTOFACTORYSETTINGS = 1009;
+    public static final short RT_DELETECUSTOMERDATA = 1010;
+    public static final short RT_SDSSESSIONENDED = 1011;
+    public static final short RT_SDSSESSIONSTARTED = 1012;
+    public static final short RP_PHONEDIALNUMBER = 2000;
+    public static final short RP_SDSRESULT = 2001;
+    public static final short RP_AUDIOREQUEST = 2002;
+    public static final short RP_UPDATECREATEEXPORTFILE = 2003;
+    public static final short RP_UPDATEIMPORTFILE = 2004;
+    public static final short RP_RESETTOFACTORYSETTINGSRESULT = 2005;
+    public static final short RP_DELETECUSTOMERDATARESULT = 2006;
+    public static final short RP_SENDSDSEVENT = 2007;
+    public void adbNavigateTo(ADBPersonalData var1, ADBPhoneData[] var2, ADBAddressData[] var3, int var4) throws DSINonFatalException, DSIFatalException;
+    public void sdsProcessCommand(String var1) throws DSINonFatalException, DSIFatalException;
+    public void audioStart() throws DSINonFatalException, DSIFatalException;
+    public void audioStop() throws DSINonFatalException, DSIFatalException;
+    public void setDistanceUnit(int var1) throws DSINonFatalException, DSIFatalException;
+    public void setLanguage(String var1) throws DSINonFatalException, DSIFatalException;
+    public void createExportFile(String var1, int var2) throws DSINonFatalException, DSIFatalException;
+    public void importFile(String var1, int var2) throws DSINonFatalException, DSIFatalException;
+    public void updateEngineeringMenuState(int var1) throws DSINonFatalException, DSIFatalException;
+    public void resetToFactorySettings() throws DSINonFatalException, DSIFatalException;
+    public void deleteCustomerData() throws DSINonFatalException, DSIFatalException;
+    public void sdsSessionEnded() throws DSINonFatalException, DSIFatalException;
+    public void sdsSessionStarted() throws DSINonFatalException, DSIFatalException;
+}

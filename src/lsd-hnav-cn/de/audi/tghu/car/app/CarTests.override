@@ -1,0 +1,7 @@
+drop import org.dsi.ifc.cardriverassistance.MKECapabilities =ef71455c
+replace CarTests/endOfActivatorStartTests(CarMenus) =36ef23f3
++    static void endOfActivatorStartTests(CarMenus carMenus) {
++        CarTests.carMenus = carMenus;
++        CarTests.startDelayedTests(carMenus);
++        System.err.println("####################### EOA-Tests finished");
++    }

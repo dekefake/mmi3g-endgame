@@ -1,0 +1,20 @@
+add after ISpellerControllerEurope/LETTERS_LOWER_CASE
++    public static final int LETTERS_VANITY_NUMBERS = 4;
+replace ISpellerControllerEurope/SPECIAL_CHARS_UC =52de122b
++    public static final int SPECIAL_CHARS_UC = 8;
+replace ISpellerControllerEurope/SPECIAL_CHARS_LC =33bf7ee5
++    public static final int SPECIAL_CHARS_LC = 16;
+replace ISpellerControllerEurope/DIGITS_LARGE =bf71643f
++    public static final int DIGITS_LARGE = 32;
+replace ISpellerControllerEurope/DIGITS_SMALL =378e2d6f
++    public static final int DIGITS_SMALL = 64;
+replace ISpellerControllerEurope/DIGITS_SMALL_MAILBOX =4a79fd4c
++    public static final int DIGITS_SMALL_MAILBOX = 128;
+add after ISpellerControllerEurope/DIGITS_SMALL_MAILBOX
++    public static final int DIGITS_SMALL_CHINA = 256;
+replace ISpellerControllerEurope/LETTERS =dea6757f
++    public static final int LETTERS = 7;
+replace ISpellerControllerEurope/SPECIAL =2579d2ba
++    public static final int SPECIAL = 24;
+replace ISpellerControllerEurope/DIGITS =0df992e0
++    public static final int DIGITS = 480;

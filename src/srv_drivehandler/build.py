@@ -2,7 +2,7 @@ out = "srv_drivehandler"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/srv_drivehandler"
 
 BASE = "src/MMI3GEmergencyApp/framework/core/base/private/"
-DEFINES = {"hnav": "", "hnav-us": "-DPROCESS_CHECKSUM=0x6fbee5cb", "bnav": "-DPROCESS_CHECKSUM=0xb799ff54"}
+DEFINES = {"hnav": "", "hnav-cn": "", "hnav-us": "-DPROCESS_CHECKSUM=0x6fbee5cb", "bnav": "-DPROCESS_CHECKSUM=0xb799ff54"}
 
 
 def build(b):

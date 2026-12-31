@@ -1,6 +1,6 @@
 out = "thogs"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/thogs"
-fw = "hnav hnav-us"
+fw = "hnav hnav-us hnav-cn"
 
 UNITS = ("main.cc", "SignalHandler.cc", "THBVector.cc", "tbox_log.c", "proc_utils.c", "tbox_spot_commander.c",
          "tbox_partitions.c")

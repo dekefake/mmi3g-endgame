@@ -235,7 +235,7 @@ public:
     virtual void v17();
     virtual void v18();
     virtual void v19();
-#ifndef HNAV_US
+#ifndef OLD_ADDRESSBOOK_API
     virtual void v20();
     virtual void v21();
 #endif

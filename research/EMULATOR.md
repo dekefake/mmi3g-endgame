@@ -1,12 +1,13 @@
 # Emulator
 
 `emu/` is a QEMU machine for the 3G High (`-M mmi3g`) and the 3G Basic (`-M mmi3g-basic`, below): the SH7785 with its on-chip devices, and in time the board's
-chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav|hnav-us|bnav [ifs]`
-boots the EU High, the US High or the BNav; without a name it asks in a terminal and fails in a script. It takes the built card
+chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav|hnav-us|hnav-cn|bnav [ifs]`
+boots the EU, US or Chinese High or the BNav; without a name it asks in a terminal and fails in a script. It takes the built card
 (`out/build-hnav/fw/card`, `FW=` another firmware directory; the stock `fw/` or `fw-bnav/` when no card is built) with the
 console on SCIF1 at stdio; Ctrl-A x quits. Without an `ifs` argument (or with `''`) the board boots what the flash
 holds, as the IPL does: each reset loads ifs-root from 0x780000, or ifs-emg from 0x1c0000 when ifs-root has no
-valid header, so an update written to the flash runs after its reboot. `SD=<img>` inserts an SD card. The NOR flash is `out/emu-hnav/flash-card.bin` (`out/emu-hnav/flash.bin` for stock),
+valid header, so an update written to the flash runs after its reboot. The Chinese ifs-root is too large for a `-kernel` boot
+next to its unpacked copy, so it only boots from the flash, where the stored image stays in place. `SD=<img>` inserts an SD card. The NOR flash is `out/emu-hnav/flash-card.bin` (`out/emu-hnav/flash.bin` for stock),
 which `emu/mkflash.py` builds from the firmware's partitions on first run and again when the card's efs-system is
 newer, so `make fw hnav` and the next run test the card's aad, adblink, A2DP and HMI changes. It keeps what the firmware
 writes to it, so delete it for a fresh unit. With the card, PSSBSSProcess.sh starts `aad` and `adblink` from
@@ -132,6 +133,8 @@ clock, so `-icount` needs no care), and the mic it receives saved as a 16 kHz WA
 - Steps run in guest seconds: `guide:S[:HZ]` and `system:S[:HZ]` stream S seconds (default 880 Hz),
   `media:S[:HZ]` asks for audio focus and streams (0: until `stop:media`), `voice:1|0` the voice session,
   `mic:S` opens the mic, `focus:N` an audio focus request, `-v` logs the frames.
+- `nav:EVENT:METRES` sends a turn to the right for the cluster (event 4 is a normal turn), `nav:0` ends guidance; the `cluster:`
+  lines of `-d unimp` show the result.
 - `-V CLIP.264` adds the picture: the clip (Annex B, 800x480 Baseline level 3.1, starting with SPS, PPS and an IDR)
   loops at 30 fps of the guest's clock on the video channel and starts over at each video focus. Without it the video
   channel stays closed and the MMI never shows an Android Auto picture. `play`, `pause`, `next` and `prev` are the
@@ -831,7 +834,7 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     `-global mmi3g-fpga.rhd=on` answers 0x15 with 1 (right-hand drive, SysConst 54). Nothing is persisted on the SH4
     side to set: SysConstManager reads the coding from the IOC at every start.
   - Region: RpC id 0x39 is persistence key 0x11000f HB_REGIONCODE, 0 Europe, 2 North America, 3 and 5 Asia, 4 Japan.
-    `-global mmi3g-fpga.region=N` sets it, and `FW_REGION` in `layout/<fw>.fw` sets it for `emu/run.sh` (`hnav-us` 2).
+    `-global mmi3g-fpga.region=N` sets it, and `FW_REGION` in `layout/<fw>.fw` sets it for `emu/run.sh` (`hnav-us` 2, `hnav-cn` 3).
     `CPersistencePresCtrl` picks the visible languages by it when persistence has none yet: 2 gives en_US, fr_CA and
     es_US, anything unknown the eight European ones. The US firmware has texts for the first three only, so with another
     region its menus are empty. The list and the language are then stored on the disk: after a change of region

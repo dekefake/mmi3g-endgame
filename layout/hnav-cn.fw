@@ -1,0 +1,15 @@
+FW_NAME=HNav_CN_K0377
+FW_TREE=3gh-cn-k0377/HNav_CN_K0377_MU9308_
+FW_MU=MU9308
+FW_CARD=MU9307,MU9308
+FW_PKG_LINK=fw-hnav-cn
+FW_PKG_ATTR=fw-k0377
+FW_PKG_SUMS=layout/hnav-cn.fw.sha256
+FW_SUMS=layout/hnav-cn.firmware.sha256
+FW_OUT=out/build-hnav-cn
+FW_VERSION=version-hnav-cn.txt
+MLDR_DATE='Jul 26 2011'
+MLDR_TIME=17:40:01
+FW_MACHINE=mmi3g
+FW_REGION=3
+FW_HDD_EXTRA=2

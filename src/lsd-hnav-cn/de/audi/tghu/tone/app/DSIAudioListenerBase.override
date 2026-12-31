@@ -1,0 +1,11 @@
+replace DSIAudioListenerBase/pauseConnection(int) =16b422c5
++    public void pauseConnection(int n) {
++        this.toneBase.logger.dsiaudio.log(10000000, 655413, (long)n);
++        this.toneBase.connStore.pauseConnection(n);
++        this.callStopAudioDone(n);
++    }
+edit DSIAudioListenerBase/callStopAudioDone(int)
+-            case 90: 
+-            case 96: 
+-            case 97: {
++            case 96: {

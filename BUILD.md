@@ -6,11 +6,12 @@ All you need is Nix and the stock update of the unit in the Nix store (`research
 nix develop
 make fw hnav           # the card in out/build-hnav/fw/card: metainfo2.txt, MU9307, MU9308
 make fw hnav-us        # the same for the US 3G High, in out/build-hnav-us/fw/card
+make fw hnav-cn        # the same for the Chinese 3G High, in out/build-hnav-cn/fw/card
 make fw bnav           # the same for the 3G Basic, in out/build-bnav/fw/card: metainfo2.txt, MU9303, MU9304
 ```
 
-- `version-hnav.txt`, `version-hnav-us.txt` and `version-bnav.txt` set each firmware's `ifs-root` and `efs-system`
-  versions. The car only offers a module whose version differs from the installed one, so bump it for every card you
+- `version-hnav.txt`, `version-hnav-us.txt`, `version-hnav-cn.txt` and `version-bnav.txt` set each firmware's `ifs-root`
+  and `efs-system` versions. The car only offers a module whose version differs from the installed one, so bump it for every card you
   flash.
 - `make fw hnav ADBLINK_BIN=<file>` packs that adblink instead of the one built from `src/adblink`: a card keeps the
   adblink already proven on the car until the new one ran there from RAM (`DEBUGGING.md`, "adblink from RAM").

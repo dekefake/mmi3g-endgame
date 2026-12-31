@@ -1,0 +1,24 @@
+edit PinYinFreeTextConverter/getCompleteNextValidCharsString(char)
+         }
++        if (loadPinYinString == null) {
++            loadPinYinString = "";
++        }
+         return loadPinYinString;
+edit PinYinFreeTextConverter/getPossibleKanjis(StringBuffer, int)
+-        for (int i = 0; i < n; ++i) {
+-            index = loadPinYinString.indexOf(currentDelimiter, index);
++        String string = currentDelimiter + ':';
++        if (getCompleteNextValidCharsString(char1).indexOf(string) >= 0) {
++            char c2 = '\0';
++            while (PinYinFreeTextConverter.numberOfKanjis < n) {
++                index = loadPinYinString.indexOf(string, index);
+@@
+-            loadPinYinString.getChars(++index, index + 1, PinYinFreeTextConverter.possibleKanjis, i);
+-            PinYinFreeTextConverter.numberOfKanjis = i + 1;
++                ++index;
++                char char2 = loadPinYinString.charAt(index);
++                if (char2 != c2) {
++                    c2 = char2;
++                    PinYinFreeTextConverter.possibleKanjis[PinYinFreeTextConverter.numberOfKanjis++] = char2;
++                }
++            }

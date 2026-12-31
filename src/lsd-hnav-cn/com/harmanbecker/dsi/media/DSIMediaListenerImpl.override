@@ -1,0 +1,26 @@
+edit DSIMediaListenerImpl/updateSubtitleList(DSIStream)
+-        long[] elementLongArray_;
+-        long[] elementLongArray = elementLongArray_ = dsiStream.getElementLongArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final long[] array = new long[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementLong();
++            }
++        }
++        final long[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiMediaListener.updateSubtitleList(elementLongArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateSubtitleList' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiMediaListener.updateSubtitleList(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateSubtitleList' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {

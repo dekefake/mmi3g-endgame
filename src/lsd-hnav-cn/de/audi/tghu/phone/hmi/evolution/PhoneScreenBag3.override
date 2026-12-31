@@ -1,0 +1,263 @@
+edit PhoneScreenBag3/telNumberEditConnectedMp2(PhoneScreenFactory)
+-        labelWidget5.setTextId(37011);
++        labelWidget5.setTextId(37071);
+@@
+-        labelWidget8.setTextId(37011);
++        labelWidget8.setTextId(37071);
+@@
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(40);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(43);
+edit PhoneScreenBag3/telSetupVoiceMailboxMain(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupVoiceMailboxEdit(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telIncomingCall11(PhoneScreenFactory)
+-        LabelWidget labelWidget4 = new LabelWidget(155, 141, 490, 45);
++        LabelWidget labelWidget4 = new LabelWidget(155, 146, 490, 45);
+@@
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(51);
+@@
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(49);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(52);
+edit PhoneScreenBag3/telIncomingCall21(PhoneScreenFactory)
+-        LabelWidget labelWidget2 = new LabelWidget(155, 141, 490, 45);
++        LabelWidget labelWidget2 = new LabelWidget(155, 146, 490, 45);
+@@
+-        LabelWidget labelWidget3 = new LabelWidget(144, 341, 506, 45);
++        LabelWidget labelWidget3 = new LabelWidget(144, 346, 506, 45);
+@@
+-        LabelWidget labelWidget4 = new LabelWidget(144, 341, 506, 45);
++        LabelWidget labelWidget4 = new LabelWidget(144, 346, 506, 45);
+@@
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(49);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(52);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(51);
+edit PhoneScreenBag3/telIncomingCall3Off(PhoneScreenFactory)
+-        LabelWidget labelWidget2 = new LabelWidget(155, 141, 490, 45);
++        LabelWidget labelWidget2 = new LabelWidget(155, 146, 490, 45);
+@@
+-        LabelWidget labelWidget3 = new LabelWidget(144, 341, 506, 45);
++        LabelWidget labelWidget3 = new LabelWidget(144, 346, 506, 45);
+@@
+-        LabelWidget labelWidget4 = new LabelWidget(144, 341, 506, 45);
++        LabelWidget labelWidget4 = new LabelWidget(144, 346, 506, 45);
+@@
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(49);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(52);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(51);
+edit PhoneScreenBag3/telIncomingCall4Off(PhoneScreenFactory)
+-        LabelWidget labelWidget2 = new LabelWidget(144, 291, 506, 45);
++        LabelWidget labelWidget2 = new LabelWidget(144, 296, 506, 45);
+@@
+-        LabelWidget labelWidget3 = new LabelWidget(144, 291, 506, 45);
++        LabelWidget labelWidget3 = new LabelWidget(144, 296, 506, 45);
+@@
+-        LabelWidget labelWidget4 = new LabelWidget(144, 341, 506, 45);
++        LabelWidget labelWidget4 = new LabelWidget(144, 346, 506, 45);
+@@
+-        LabelWidget labelWidget5 = new LabelWidget(144, 341, 506, 45);
++        LabelWidget labelWidget5 = new LabelWidget(144, 346, 506, 45);
+@@
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(49);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(52);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(51);
+edit PhoneScreenBag3/telMemAdrSearch(PhoneScreenFactory)
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(32);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(35);
+@@
+-        screenWidget.setViews(new HMIView[]{spellerControllerEurope, listWidget, softKeyWidgetEvolution, softKeyWidgetEvolution2, choiceLabelWidget, PhoneScreenFactory.refWidgets[10], PhoneScreenFactory.refWidgets[11], PhoneScreenFactory.refWidgets[12], PhoneScreenFactory.refWidgets[13], PhoneScreenFactory.refWidgets[14], PhoneScreenFactory.refWidgets[15], PhoneScreenFactory.refWidgets[16], PhoneScreenFactory.refWidgets[17], PhoneScreenFactory.refWidgets[18], PhoneScreenFactory.refWidgets[19], PhoneScreenFactory.refWidgets[20], PhoneScreenFactory.refWidgets[21], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[23], PhoneScreenFactory.refWidgets[34], PhoneScreenFactory.refWidgets[35]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 30048, 30224, 30338, 30353}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[4], PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}, {softKeyWidgetEvolution2, softKeyWidgetEvolution}, {PhoneScreenFactory.refWidgets[33]}, {PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[3]}});
+-        screenWidget.setReplacementWidgets(new int[]{68, 30216}, new AbstractWidget[]{PhoneScreenFactory.getRefWidget(19), PhoneScreenFactory.getRefWidget(34)});
++        screenWidget.setViews(new HMIView[]{spellerControllerEurope, listWidget, softKeyWidgetEvolution, softKeyWidgetEvolution2, choiceLabelWidget, PhoneScreenFactory.refWidgets[10], PhoneScreenFactory.refWidgets[11], PhoneScreenFactory.refWidgets[12], PhoneScreenFactory.refWidgets[13], PhoneScreenFactory.refWidgets[14], PhoneScreenFactory.refWidgets[15], PhoneScreenFactory.refWidgets[16], PhoneScreenFactory.refWidgets[17], PhoneScreenFactory.refWidgets[18], PhoneScreenFactory.refWidgets[19], PhoneScreenFactory.refWidgets[20], PhoneScreenFactory.refWidgets[21], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[23], PhoneScreenFactory.refWidgets[37], PhoneScreenFactory.refWidgets[38]});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 30048, 30224, 30338, 30353}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[4], PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}, {softKeyWidgetEvolution2, softKeyWidgetEvolution}, {PhoneScreenFactory.refWidgets[36]}, {PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[3]}});
++        screenWidget.setReplacementWidgets(new int[]{68, 30380}, new AbstractWidget[]{PhoneScreenFactory.getRefWidget(19), PhoneScreenFactory.getRefWidget(37)});
+edit PhoneScreenBag3/telMemAdrNum(PhoneScreenFactory)
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(32);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(35);
+@@
+-        screenWidget.setViews(new HMIView[]{listWidget, choiceImageCellWidget, labelCellWidget, softKeyWidgetEvolution, softKeyWidgetEvolution2, choiceLabelWidget, PhoneScreenFactory.refWidgets[10], PhoneScreenFactory.refWidgets[11], PhoneScreenFactory.refWidgets[12], PhoneScreenFactory.refWidgets[13], PhoneScreenFactory.refWidgets[14], PhoneScreenFactory.refWidgets[15], PhoneScreenFactory.refWidgets[16], PhoneScreenFactory.refWidgets[17], PhoneScreenFactory.refWidgets[18], PhoneScreenFactory.refWidgets[19], PhoneScreenFactory.refWidgets[20], PhoneScreenFactory.refWidgets[21], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[23], PhoneScreenFactory.refWidgets[34], PhoneScreenFactory.refWidgets[35]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 30048, 30224, 30229, 30338, 30353}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[4], PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}, {softKeyWidgetEvolution}, {PhoneScreenFactory.refWidgets[33]}, {softKeyWidgetEvolution2}, {PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[3]}});
+-        screenWidget.setReplacementWidgets(new int[]{68, 30216}, new AbstractWidget[]{PhoneScreenFactory.getRefWidget(19), PhoneScreenFactory.getRefWidget(34)});
++        screenWidget.setViews(new HMIView[]{listWidget, choiceImageCellWidget, labelCellWidget, softKeyWidgetEvolution, softKeyWidgetEvolution2, choiceLabelWidget, PhoneScreenFactory.refWidgets[10], PhoneScreenFactory.refWidgets[11], PhoneScreenFactory.refWidgets[12], PhoneScreenFactory.refWidgets[13], PhoneScreenFactory.refWidgets[14], PhoneScreenFactory.refWidgets[15], PhoneScreenFactory.refWidgets[16], PhoneScreenFactory.refWidgets[17], PhoneScreenFactory.refWidgets[18], PhoneScreenFactory.refWidgets[19], PhoneScreenFactory.refWidgets[20], PhoneScreenFactory.refWidgets[21], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[23], PhoneScreenFactory.refWidgets[37], PhoneScreenFactory.refWidgets[38]});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86, 30048, 30224, 30229, 30338, 30353}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[4], PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}, {softKeyWidgetEvolution}, {PhoneScreenFactory.refWidgets[36]}, {softKeyWidgetEvolution2}, {PhoneScreenFactory.refWidgets[3]}, {PhoneScreenFactory.refWidgets[3]}});
++        screenWidget.setReplacementWidgets(new int[]{68, 30380}, new AbstractWidget[]{PhoneScreenFactory.getRefWidget(19), PhoneScreenFactory.getRefWidget(37)});
+edit PhoneScreenBag3/telSetupSecurityMain(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringMain(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringOut(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringIn(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringOutAll(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringOutInt(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringOutIntAbroad(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringInAll(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBaringInAbroad(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringActivateMain(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringCancelMain(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringActivateReq(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
+edit PhoneScreenBag3/telSetupBarringCancelReq(PhoneScreenFactory)
+-        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(47);
+-        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(42);
+-        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(45);
+-        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(44);
++        AbstractWidget abstractWidget = PhoneScreenFactory.getRefWidget(50);
++        AbstractWidget abstractWidget2 = PhoneScreenFactory.getRefWidget(45);
++        AbstractWidget abstractWidget3 = PhoneScreenFactory.getRefWidget(48);
++        AbstractWidget abstractWidget4 = PhoneScreenFactory.getRefWidget(47);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[44], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[42], PhoneScreenFactory.refWidgets[47]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[43], PhoneScreenFactory.refWidgets[42]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86}, new AbstractWidget[][]{{PhoneScreenFactory.refWidgets[49], PhoneScreenFactory.refWidgets[48]}, {PhoneScreenFactory.refWidgets[47], PhoneScreenFactory.refWidgets[48], PhoneScreenFactory.refWidgets[45], PhoneScreenFactory.refWidgets[50]}, {PhoneScreenFactory.refWidgets[22]}, {PhoneScreenFactory.refWidgets[46], PhoneScreenFactory.refWidgets[45]}, {PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22], PhoneScreenFactory.refWidgets[22]}});

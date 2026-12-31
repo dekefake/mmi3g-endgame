@@ -1,0 +1,3 @@
+edit DSIDABTunerImpl/getServiceAdapterVersion()
+-        return "5.3G1.138.3";
++        return "5.3G1.137.11";

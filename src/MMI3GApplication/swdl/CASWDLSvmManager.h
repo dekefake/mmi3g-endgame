@@ -44,10 +44,16 @@ public:
     int isRetryNeeded() __asm__("FUN_086d8f7c");
     bool isIgnored(CSWModule *module) __asm__("FUN_086d8fa0");
     int checkModule(CSWModule *module, CASWDLSvmDtcInfo *info) __asm__("FUN_086d9da0");
-    int checkVersion(CSWModule *module, CASWDLSvmDtcInfo *info, CSWString &text) __asm__("FUN_086d9ec8");
     void setConfirmed(bool confirmed) __asm__("FUN_086da44c");
+#ifdef OLD_HMI
+    int checkVersion(CSWModule *module, CSWString &text) __asm__("FUN_086d9ec8");
+    void store(CSWModule *module) __asm__("FUN_0841604c");
+    void checkDevices(CSWDeviceList &devices, CSWDeviceList &errors) __asm__("FUN_086da568");
+#else
+    int checkVersion(CSWModule *module, CASWDLSvmDtcInfo *info, CSWString &text) __asm__("FUN_086d9ec8");
     void checkDevices(CSWDeviceList &devices, CASWDLSvmDtcInfo *info, CSWDeviceList &errors)
         __asm__("FUN_086da568");
+#endif
     void collectErrors(CSWDeviceList &errors) __asm__("FUN_086da630");
 
 private:

@@ -1,0 +1,3 @@
+edit SwdlProgressDSIHandler/getDlProgressAsText(int)
+-                return SwdlBaseDSIHandler.getI18nText(177235);
++                return SwdlBaseDSIHandler.getI18nText(177125);

@@ -504,7 +504,7 @@ extends AbstractScreenFactory {
         combiController.add(combiChoiceLabel3);
         combiController.add(combiChoiceLabel4);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190010);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel4, combiProgressBar});
@@ -658,7 +658,7 @@ extends AbstractScreenFactory {
         combiController.add(combiLabel2);
         combiController.add(combiMenu);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190014);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiProgressBar});
@@ -696,7 +696,7 @@ extends AbstractScreenFactory {
         combiController.add(combiChoiceLabel2);
         combiController.add(combiLabel2);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190015);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiProgressBar});
@@ -747,7 +747,7 @@ extends AbstractScreenFactory {
         combiController.add(combiChoiceLabel3);
         combiController.add(combiChoiceLabel4);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190016);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel4, combiProgressBar});
@@ -3857,7 +3857,7 @@ extends AbstractScreenFactory {
         combiController.add(combiChoiceLabel2);
         combiController.add(combiChoiceLabel3);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190075);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiProgressBar});
@@ -4559,7 +4559,7 @@ extends AbstractScreenFactory {
         combiController.add(combiChoiceLabel2);
         combiController.add(combiLabel2);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190085);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiProgressBar});
@@ -4606,7 +4606,7 @@ extends AbstractScreenFactory {
         combiController.add(combiLabel2);
         combiController.add(combiMenu);
         CombiProgressBar combiProgressBar = new CombiProgressBar();
-        combiProgressBar.setModelID(20373);
+        combiProgressBar.setModelID(20379);
         combiController.add(combiProgressBar);
         CombiScreen combiScreen = new CombiScreen(190086);
         combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiProgressBar});

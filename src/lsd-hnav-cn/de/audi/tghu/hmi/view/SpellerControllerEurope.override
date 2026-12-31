@@ -1,0 +1,244 @@
+replace SpellerControllerEurope/MATCH_SPELLER_MATCH_SETS =f1d4093d
++    private static final int[] MATCH_SPELLER_MATCH_SETS = new int[]{1, 8, 32};
+replace SpellerControllerEurope/PIN_SPELLER_MATCH_SETS =2f3fce35
++    private static final int[] PIN_SPELLER_MATCH_SETS = new int[]{64};
+replace SpellerControllerEurope/PHONE_SPELLER_MATCH_SETS =a92b7006
++    private static final int[] PHONE_SPELLER_MATCH_SETS = new int[]{128, 4};
+add after SpellerControllerEurope/PHONE_SPELLER_MATCH_SETS
++    private static final int[] IMPORT_SPELLER_MATCH_SETS = new int[]{64, 4};
+edit SpellerControllerEurope/initializeSpellerType()
+             case 2: {
+                 if (this.currentCharacterSet == -1) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                    this.currentCharacterMainSet = this.currentCharacterSet = this.getPhoneDigitsIndex();
+                 }
+@@
+                 this.spellerRenderer.setCamouflage(1);
+                 if (this.currentCharacterSet == -1) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 32;
++                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
+                 }
+@@
+             case 8: {
+                 if (this.currentCharacterSet == -1) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 32;
++                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                    this.characterSet.processMatching("0123456789+*#ABCDEFGHIJKLMNOPQRSTUVWXYZ", IMPORT_SPELLER_MATCH_SETS);
+                 }
+@@
+-                this.characterSet.processMatching("0123456789+*#ABCDEFGHIJKLMNOPQRSTUVWXYZ", PHONE_SPELLER_MATCH_SETS);
+@@
+             case 9: {
+                 if (this.currentCharacterSet == -1) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 32;
++                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
+                 }
+@@
+             case 6: {
+                 if (this.currentCharacterSet == -1) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 32;
++                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
+                 }
+@@
+             case 4: {
+                 if (this.currentCharacterSet == -1) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                    this.currentCharacterMainSet = this.currentCharacterSet = this.getPhoneDigitsIndex();
+                 }
+@@
+-                this.characterSet.processMatching("0123456789*#ABCD", PHONE_SPELLER_MATCH_SETS);
++                this.processPhoneCharSetMatching("0123456789*#ABCD");
+edit SpellerControllerEurope/initializePhoneCharacterSet()
+         if (((SpellerModelGUI)this.model).getCommandAvailable(0)) {
++            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerEurope#initializePhoneCharacterSet - mailbox symbol is available");
+@@
+             string = string + '\ue000';
++        } else {
++            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerEurope#initializePhoneCharacterSet - mailbox symbol is not available");
+@@
+         if (((SpellerModelGUI)this.model).getCommandAvailable(1)) {
++            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerEurope#initializePhoneCharacterSet - '+' symbol is available");
+@@
+             string = string + '+';
++        } else {
++            ISpellerController.spellerLogCh.log(10000000, "SpellerControllerEurope#initializePhoneCharacterSet - '+' symbol is not available");
+@@
+-        this.characterSet.processMatching(string, PHONE_SPELLER_MATCH_SETS);
++        this.processPhoneCharSetMatching(string);
+add after SpellerControllerEurope/initializePhoneCharacterSet()
++    private void processPhoneCharSetMatching(String string) {
++        this.characterSet.processMatching(string, PHONE_SPELLER_MATCH_SETS);
++    }
+edit SpellerControllerEurope/processMatching()
+-        boolean[] blArray = this.characterSet.processMatching(this.validChars, MATCH_SPELLER_MATCH_SETS);
+-        if (!(this.currentCharacterSet == 4 && blArray[1] || this.currentCharacterSet == 16 && blArray[2])) {
++        final boolean[] blArray = this.characterSet.processMatching(this.validChars, SpellerControllerEurope.MATCH_SPELLER_MATCH_SETS);
++        if ((this.currentCharacterSet != 8 || !blArray[1]) && (this.currentCharacterSet != 32 || !blArray[2])) {
+@@
+-            } else if (blArray[1]) {
+-                this.currentCharacterSet = 4;
++            }
++            else if (blArray[1]) {
++                this.currentCharacterSet = 8;
+@@
+-                } else {
+-                    this.currentCharacterMainSet = 16;
+@@
+-            } else if (blArray[2]) {
+-                this.currentCharacterSet = 16;
++                else {
++                    this.currentCharacterMainSet = 32;
++                }
++            }
++            else if (blArray[2]) {
++                this.currentCharacterSet = 32;
+edit SpellerControllerEurope/charsetToggle()
+-                if ((this.currentCharacterMainSet & 3) != 0) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 16;
++                if ((this.currentCharacterMainSet & 7) != 0) {
++                    this.currentCharacterMainSet = this.currentCharacterSet = 32;
+@@
+                 }
+-                if ((this.currentCharacterMainSet & 0x70) != 0) {
++                if ((this.currentCharacterMainSet & 0x1E0) != 0) {
+                     if (this.charSetShifted) {
+@@
+-                if ((this.currentCharacterMainSet & 3) != 0) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 32;
++                if ((this.currentCharacterMainSet & 7) != 0) {
++                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
+                     break;
+                 }
+-                if ((this.currentCharacterMainSet & 0x70) != 0) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 1;
++                if ((this.currentCharacterMainSet & 0x1E0) != 0) {
++                    this.currentCharacterMainSet = this.currentCharacterSet = 4;
+                     break;
+                 }
+@@
+                 ISpellerController.spellerLogCh.log(10000, "SpellerControllerEurope#charsetToogle (search speller) invalid main set: %1", (long)this.currentCharacterMainSet);
+-                this.currentCharacterMainSet = this.currentCharacterSet = 1;
++                this.currentCharacterMainSet = this.currentCharacterSet = 4;
+@@
+-                if ((this.currentCharacterMainSet & 3) != 0) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                if ((this.currentCharacterMainSet & 7) != 0) {
++                    this.currentCharacterMainSet = this.currentCharacterSet = this.getPhoneDigitsIndex();
+                     break;
+                 }
+-                if ((this.currentCharacterMainSet & 0x70) != 0) {
+-                    this.currentCharacterMainSet = this.currentCharacterSet = 1;
++                if ((this.currentCharacterMainSet & 0x1E0) != 0) {
++                    this.currentCharacterMainSet = this.currentCharacterSet = 4;
+                     break;
+                 }
+@@
+                 ISpellerController.spellerLogCh.log(10000, "SpellerControllerEurope#charsetToogle (phone speller) invalid main set: %1", (long)this.currentCharacterMainSet);
+-                this.currentCharacterMainSet = this.currentCharacterSet = 1;
++                this.currentCharacterMainSet = this.currentCharacterSet = 4;
+@@
+-                    if (this.characterSet.isMatchOnSet(16)) {
+-                        this.currentCharacterMainSet = this.currentCharacterSet = 16;
++                    if (this.characterSet.isMatchOnSet(32)) {
++                        this.currentCharacterMainSet = this.currentCharacterSet = 32;
+@@
+-                    ISpellerController.spellerLogCh.log(10000, "SpellerControllerEurope#charsetToogle (match speller) control must not be enabled (focusable) if no match on this set: %1", 16L);
++                    ISpellerController.spellerLogCh.log(10000, "SpellerControllerEurope#charsetToogle (match speller) control must not be enabled (focusable) if no match on this set: %1", 32L);
+@@
+-                if ((this.currentCharacterMainSet & 0x10) != 0) {
++                if ((this.currentCharacterMainSet & 0x20) != 0) {
+edit SpellerControllerEurope/specialCharSet()
+-                    this.currentCharacterSet = 4;
+-                    this.currentCharacterMainSet = 16;
++                    this.currentCharacterSet = 8;
++                    this.currentCharacterMainSet = 32;
+@@
+-                this.currentCharacterSet = 8;
+-                this.currentCharacterMainSet = 16;
++                this.currentCharacterSet = 16;
++                this.currentCharacterMainSet = 32;
+@@
+             case 3: {
+-                this.currentCharacterSet = 4;
++                this.currentCharacterSet = 8;
+@@
+                 if (this.characterSet.isMatchOnSet(1)) {
+-                    this.currentCharacterMainSet = 16;
++                    this.currentCharacterMainSet = 32;
+@@
+-                if (this.characterSet.isMatchOnSet(16)) {
++                if (this.characterSet.isMatchOnSet(32)) {
+@@
+                 }
+-                this.currentCharacterMainSet = 16;
++                this.currentCharacterMainSet = 32;
+edit SpellerControllerEurope/checkAutomaticShift()
+-        if (!this.userPressedShift && (this.currentCharacterSet & 3) != 0) {
++        if (!this.userPressedShift && (this.currentCharacterSet & 7) != 0) {
++            int n = this.currentCharacterSet;
+@@
+                 this.charSetShifted = false;
+             }
++            if (this.connected && n != this.currentCharacterSet) {
++                this.ensureValidCirclePosition(true);
+         }
+     }
++    }
+edit SpellerControllerEurope/shiftToggle()
+-            case 16: {
++            case 32: {
+@@
+-                        this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                        this.currentCharacterMainSet = this.currentCharacterSet = this.getPhoneDigitsIndex();
+@@
+                 }
++                this.currentCharacterMainSet = this.currentCharacterSet = 64;
++                break;
++            }
++            case 64:
++            case 128:
++            case 256: {
+                 this.currentCharacterMainSet = this.currentCharacterSet = 32;
+@@
+-            case 32: 
+-            case 64: {
+-                this.currentCharacterMainSet = this.currentCharacterSet = 16;
+-                break;
+-            }
+-            case 4: {
+-                this.currentCharacterSet = 8;
++            case 8: {
++                this.currentCharacterSet = 16;
+@@
+-            case 8: {
+-                this.currentCharacterSet = 4;
++            case 16: {
++                this.currentCharacterSet = 8;
+add after SpellerControllerEurope/shiftToggle()
++    private int getPhoneDigitsIndex() {
++        return 128;
++    }
+edit SpellerControllerEurope/refreshViewTextSpeller()
+-            this.controlSet.setEnabled(3, (this.currentCharacterSet & 0xC) == 0);
++            this.controlSet.setEnabled(3, (this.currentCharacterSet & 0x18) == 0);
+edit SpellerControllerEurope/refreshViewMatchSpeller()
+-            if ((this.currentCharacterSet & 3) != 0) {
+-                this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(16));
+-                this.controlSet.setEnabled(3, this.characterSet.isMatchOnSet(4));
+-            } else if ((this.currentCharacterSet & 0x70) != 0) {
++            if ((this.currentCharacterSet & 7) != 0) {
++                this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(32));
++                this.controlSet.setEnabled(3, this.characterSet.isMatchOnSet(8));
++            } else if ((this.currentCharacterSet & 0x1E0) != 0) {
+@@
+                 this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(1));
+-                this.controlSet.setEnabled(3, this.characterSet.isMatchOnSet(4));
++                this.controlSet.setEnabled(3, this.characterSet.isMatchOnSet(8));
+@@
+-                if ((this.currentCharacterMainSet & 3) != 0) {
+-                    this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(16));
++                if ((this.currentCharacterMainSet & 7) != 0) {
++                    this.controlSet.setEnabled(5, this.characterSet.isMatchOnSet(32));
+edit SpellerControllerEurope/refreshViewTextListSpeller()
+-            this.controlSet.setEnabled(3, (this.currentCharacterSet & 0xC) == 0);
++            this.controlSet.setEnabled(3, (this.currentCharacterSet & 0x18) == 0);

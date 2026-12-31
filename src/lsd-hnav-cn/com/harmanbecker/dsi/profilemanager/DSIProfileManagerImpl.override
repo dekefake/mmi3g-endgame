@@ -1,0 +1,9 @@
+edit DSIProfileManagerImpl/deleteProfiles(long[])
+-        dSIStream.addElement(lArray);
++        dSIStream.addElement(lArray.length);
++        for (int i = 0; i < lArray.length; ++i) {
++            dSIStream.addElement(lArray[i]);
++        }
+edit DSIProfileManagerImpl/getServiceAdapterVersion()
+-        return "6.0G1.138.3";
++        return "6.0G1.137.11";

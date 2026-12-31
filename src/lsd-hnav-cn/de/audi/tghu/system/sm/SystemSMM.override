@@ -1,0 +1,119 @@
+edit SystemSMM/init()
+-        this.popupIDList = new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18};
+-        this.popupPriorityList = new int[]{101, 100, 65, 55, 55, 55, 56, 54, 99, 102, 84, 20, 99, 100, 50, 80, 55};
+-        this.popupTopLevelStateIDList = new int[]{22, 24, 26, 28, 29, 31, 33, 35, 37, 62, 97, 100, 102, 104, 106, 132, 133};
++this.popupIDList = new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16};
++this.popupPriorityList = new int[]{101, 100, 65, 55, 55, 55, 56, 54, 99, 102, 84, 20, 99, 100, 50};
++this.popupTopLevelStateIDList = new int[]{22, 24, 26, 28, 29, 31, 33, 35, 37, 62, 97, 100, 102, 104, 106};
+edit SystemSMM/initStates()
+-        this.stateSuperstateList = new int[]{-1, 43, -10, 43, 43, 43, 43, 45, 46, 46, -10, 42, 55, 43, 47, 91, 41, 42, 44, 45, 46, 22, -1, 24, -1, 26, -1, 28, -1, -1, 31, -1, 33, -1, 35, -1, 37, -1, -1, 29, 29, 43, 38, 92, 43, 43, 43, 43, 47, 41, 44, 45, 46, 55, 56, 92, 43, 55, 56, -1, -1, 62, -1, 43, 71, 78, 93, 89, 71, 68, 68, 47, 68, 68, 77, 77, 77, 78, 44, 77, 83, 83, 129, 93, 83, 88, 88, 88, 89, 55, 88, 42, 91, 46, 43, 43, 97, -1, 42, 100, -1, 102, -1, 104, -1, 107, -1, 106, 107, 107, 107, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1, 132, -1, -1, 133, 133, 133};
+-        this.stateDHSList = new int[]{-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 18, -1, 19, 8, 22, 21, 16, 30, -1, 5, -1, 6, -1, 14, -1, -1, 12, -1, 10, -1, 11, -1, 13, -1, -1, 14, 9, -1, -1, 43, -1, -1, -1, -1, 26, 28, 29, 24, 27, 25, 23, -1, -1, 17, 20, -1, -1, 32, -1, -1, 35, 33, 34, 36, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 92, -1, -1, 8, 38, -1, 39, 40, -1, 42, -1, 41, -1, 43, -1, -1, 46, 45, 44, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 47, -1, -1, 49, 50, 48};
+-        this.stateFlagList = new int[]{0, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 0, 593, 0, 0, 0, 2, 0, 0, 1, 2, 1, 2, 1, 0, 1, 9, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 11, 9, 81, 11, 11, 11, 11, 0, 0, 0, 0, 0, 0, 0, 11, 11, 0, 2, 0, 0, 0, 1, 129, 0, 0, 0, 0, 1, 593, 593, 7, 593, 593, 593, 593, 593, 1, 7, 593, 593, 593, 593, 1, 593, 593, 593, 593, 1, 7, 593, 89, 81, 7, 1, 0, 8, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0};
+-        this.stateTriggerEventList = new int[137][];
+-        this.stateOutTransList = new int[137][];
++        this.stateSuperstateList = new int[]{-1, 43, -10, 43, 43, 43, 43, 45, 46, 46, -10, 42, 55, 43, 47, 91, 41, 42, 44, 45, 46, 22, -1, 24, -1, 26, -1, 28, -1, -1, 31, -1, 33, -1, 35, -1, 37, -1, -1, 29, 29, 43, 38, 92, 43, 43, 43, 43, 47, 41, 44, 45, 46, 55, 56, 92, 43, 55, 56, -1, -1, 62, -1, 43, 71, 78, 93, 89, 71, 68, 68, 47, 68, 68, 77, 77, 77, 78, 44, 77, 83, 83, 129, 93, 83, 88, 88, 88, 89, 55, 88, 42, 91, 46, 43, 43, 97, -1, 42, 100, -1, 102, -1, 104, -1, 107, -1, 106, 107, 107, 107, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 83, -1};
++        this.stateDHSList = new int[]{-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 18, -1, 19, 8, 22, 21, 16, 30, -1, 5, -1, 6, -1, 14, -1, -1, 12, -1, 10, -1, 11, -1, 13, -1, -1, 14, 9, -1, -1, 43, -1, -1, -1, -1, 26, 28, 29, 24, 27, 25, 23, -1, -1, 17, 20, -1, -1, 32, -1, -1, 35, 33, 34, 36, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 92, -1, -1, 8, 38, -1, 39, 40, -1, 42, -1, 41, -1, 43, -1, -1, 46, 45, 44, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
++        this.stateFlagList = new int[]{0, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 0, 593, 0, 0, 0, 2, 0, 0, 1, 2, 1, 2, 1, 0, 1, 9, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 11, 9, 81, 11, 11, 11, 11, 0, 0, 0, 0, 0, 0, 0, 11, 11, 0, 2, 0, 0, 0, 1, 129, 0, 0, 0, 0, 1, 593, 593, 7, 593, 593, 593, 593, 593, 1, 7, 593, 593, 593, 593, 1, 593, 593, 593, 593, 1, 7, 593, 89, 81, 7, 1, 0, 8, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0};
++        this.stateTriggerEventList = new int[131][];
++        this.stateOutTransList = new int[131][];
+@@
+-        this.stateTriggerEventList[131] = new int[]{121, 1037};
+-        this.stateOutTransList[131] = new int[]{305, 304};
+-        this.stateTriggerEventList[132] = new int[]{1};
+-        this.stateOutTransList[132] = new int[]{306};
+-        this.stateTriggerEventList[133] = new int[]{1, 1071, 121};
+-        this.stateOutTransList[133] = new int[]{307, 308, 309};
+-        this.stateMediatorList = new int[137][];
++        this.stateMediatorList = new int[131][];
+edit SystemSMM/initTransitions()
+-        this.transFlagList = new int[]{0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 4, 1, 5, 0, 5, 1, 1, 1, 0, 1, 0, 0, 0, 4, 2, 5, 5, 1, 0, 1, 5, 1, 1, 5, 0, 0, 0, 1, 4, 0, 0, 4, 4, 4, 4, 0, 0, 0, 4, 0, 0, 4, 4, 5, 4, 0, 4, 4, 0, 0, 5, 0, 5, 5, 5, 5, 5, 5, 5, 5, 0, 5, 5, 0, 5, 8, 8, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 4, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 8, 0, 0, 5, 4, 0, 0, 0, 0, 0, 0, 8, 2, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 4, 5, 0, 0, 0, 0, 0, 4, 0, 0};
+-        this.transTrgtStateList = new int[310][];
++        this.transFlagList = new int[]{0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 4, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 4, 1, 5, 0, 5, 1, 1, 1, 0, 1, 0, 0, 0, 4, 2, 5, 5, 1, 0, 1, 5, 1, 1, 5, 0, 0, 0, 1, 4, 0, 0, 4, 4, 4, 4, 0, 0, 0, 4, 0, 0, 4, 4, 5, 4, 0, 4, 4, 0, 0, 5, 0, 5, 5, 5, 5, 5, 5, 5, 5, 0, 5, 5, 0, 5, 8, 8, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 4, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 8, 0, 0, 5, 4, 0, 0, 0, 0, 0, 0, 8, 2, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 4, 5, 0, 0};
++        this.transTrgtStateList = new int[304][];
+@@
+-        this.transTrgtStateList[102] = new int[]{44, 63, 18, 50, 94, 50};
++        this.transTrgtStateList[102] = new int[]{44, 63, 18, 50, 63, 50};
+@@
+-        this.transTrgtStateList[128] = new int[]{50, 18, -43, 50};
++        this.transTrgtStateList[128] = new int[]{50, 18, -43, 63, 50};
+@@
+-        this.transTrgtStateList[214] = this.transTrgtStateList[100];
++        this.transTrgtStateList[214] = this.transTrgtStateList[16];
+@@
+-        this.transTrgtStateList[304] = new int[]{132};
+-        this.transTrgtStateList[305] = this.transTrgtStateList[304];
+-        this.transTrgtStateList[306] = new int[]{131};
+-        this.transTrgtStateList[307] = new int[]{135, 134, 136};
+-        this.transTrgtStateList[308] = new int[]{133};
+-        this.transTrgtStateList[309] = this.transTrgtStateList[308];
+-        this.transTrgtFlagList = new int[310][];
++        this.transTrgtFlagList = new int[304][];
+@@
+-        this.transTrgtFlagList[128] = new int[]{64, 64, 0, 64};
++        this.transTrgtFlagList[128] = new int[]{64, 64, 0, 0, 64};
+@@
+-        this.transTrgtFlagList[304] = this.transTrgtFlagList[39];
+-        this.transTrgtFlagList[305] = this.transTrgtFlagList[39];
+-        this.transTrgtFlagList[306] = this.transTrgtFlagList[2];
+-        this.transTrgtFlagList[307] = this.transTrgtFlagList[124];
+-        this.transTrgtFlagList[308] = this.transTrgtFlagList[39];
+-        this.transTrgtFlagList[309] = this.transTrgtFlagList[39];
+edit SystemSMM/checkGuard(int, int)
+                     switch (n2) {
+                         case 0: {
+                             return SysConst.getSysConst(48) == 0;
+                         }
+                         case 1: {
+                             return ((ChoiceModel)this.getModel(56)).getValue() == 0 && SysConst.getSysConst(48) == 1;
+                         }
+                         case 2: {
+-                            return ((ChoiceModel)this.getModel(56)).getValue() == 1;
++return ((ChoiceModel)this.getModel(56)).getValue() == 1 && SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7;
+                         }
+                         case 3: {
++return ((ChoiceModel)this.getModel(56)).getValue() == 1 && (SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7);
++}
++case 4: {
+                             return true;
+                         }
+                     }
+                     return false;
+                 }
+                 case 129: {
+@@
+                     switch (n2) {
+                         case 0: {
+                             return SysConst.getSysConst(48) == 0;
+                         }
+                         case 1: {
+                             return ((ChoiceModel)this.getModel(56)).getValue() == 0 && SysConst.getSysConst(48) == 1;
+                         }
+                         case 2: {
+-                            return ((ChoiceModel)this.getModel(56)).getValue() == 1;
++return ((ChoiceModel)this.getModel(56)).getValue() == 1 && SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7;
+                         }
+                         case 3: {
++return ((ChoiceModel)this.getModel(56)).getValue() == 1 && (SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7);
++}
++case 4: {
+                             return true;
+                         }
+                     }
+                     return false;
+                 }
+                 case 133: {
+@@
+-                case 307: {
+-                    switch (n2) {
+-                        case 0: {
+-                            return SysConst.getSysConst(33) == 1 && SysConst.getSysConst(28) != 2 && ((ChoiceModel)this.getModel(304)).getValue() != 1;
+-                        }
+-                        case 1: {
+-                            return SysConst.getSysConst(33) == 1 && SysConst.getSysConst(28) == 2 && ((ChoiceModel)this.getModel(304)).getValue() != 1;
+-                        }
+-                        case 2: {
+-                            return true;
+-                        }
+-                    }
+-                    return false;
+-                }

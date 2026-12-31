@@ -1,0 +1,3 @@
+drop LayoutEvolution/initializeApplicationInformation() =064ec248
+edit LayoutEvolution/static {}
+-        LayoutEvolution.initializeApplicationInformation();

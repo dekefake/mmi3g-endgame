@@ -1815,7 +1815,7 @@ uses, unconverted. MME owns the graph and the controls.
 | HMI source, changer, list model | 12, 9, 20362 | 11, 8, 20014 |
 | HMI installed flag (`MediaConfiguration`) | `SysConst` 63, default 1, no coding behind it | `SysConst` 59 |
 | HMI audio connection | 20 | 20 |
-| Source list icons | 28209-28211 (`src/aad/icons.py`) | 8235, 8433, 8434 |
+| Source list icons | 28221-28223 (`src/aad/icons.py`) | 8235, 8433, 8434 |
 
 The pieces:
 

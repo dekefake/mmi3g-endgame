@@ -1,0 +1,6 @@
+edit AddressBookSDSHandlerImpl/sdsDestByIDOpen(ADBEntry)
+-            this.sds.log(100000, "sdsDestByIDOpen: No matching location found, NOT displaying poup!");
+@@
+-        } else {
+-            this.pickListHandler.showADRNavMainPopup();
+-            this.sdsService.addVideoContext(48);

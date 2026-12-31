@@ -1,0 +1,63 @@
+edit PopupHandler/getPopupTemplateText(int)
+             }
++            case 130: {
++                return PopupHandler.getI18nText(177199);
++            }
+         }
+add after PopupHandler/getPopupTemplateText(int)
++    static String getFileErrorText(int n) {
++        switch (n) {
++            case 1: {
++                return PopupHandler.getI18nText(177167);
++            }
++            case 2: {
++                return PopupHandler.getI18nText(177168);
++            }
++            case 3: {
++                return PopupHandler.getI18nText(177165);
++            }
++            case 4: {
++                return PopupHandler.getI18nText(177168);
++            }
++            case 5: {
++                return PopupHandler.getI18nText(177165);
++            }
++            case 6: {
++                return PopupHandler.getI18nText(177168);
++            }
++            case 7: {
++                return PopupHandler.getI18nText(177170);
++            }
++            case 8: {
++                return PopupHandler.getI18nText(177171);
++            }
++            case 9: {
++                return PopupHandler.getI18nText(177166);
++            }
++            case 10: {
++                return PopupHandler.getI18nText(177166);
++            }
++            case 11: {
++                return PopupHandler.getI18nText(177167);
++            }
++            case 12: {
++                return PopupHandler.getI18nText(177167);
++            }
++            case 13: {
++                return PopupHandler.getI18nText(177166);
++            }
++            case 14: {
++                return PopupHandler.getI18nText(177169);
++            }
++            case 15: {
++                return PopupHandler.getI18nText(177170);
++            }
++            case 16: {
++                return PopupHandler.getI18nText(177167);
++            }
++            case 17: {
++                return PopupHandler.getI18nText(177168);
++            }
++        }
++        return "";
++    }

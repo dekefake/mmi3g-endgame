@@ -24,7 +24,7 @@
 extern const char aa_hu_cert[];
 extern const char aa_hu_key[];
 
-enum { CH_CONTROL = 0, CH_INPUT = 1, CH_VIDEO = 3, CH_MEDIA = 4, CH_SPEECH = 5, CH_SYSTEM = 6, CH_MIC = 7, CH_STATUS = 10, NCH = 12 };
+enum { CH_CONTROL = 0, CH_INPUT = 1, CH_VIDEO = 3, CH_MEDIA = 4, CH_SPEECH = 5, CH_SYSTEM = 6, CH_MIC = 7, CH_NAV = 9, CH_STATUS = 10, NCH = 12 };
 enum { KEY_TOGGLE = 0x55, KEY_NEXT = 0x57, KEY_PREV = 0x58, KEY_PLAY = 0x7e, KEY_PAUSE = 0x7f };
 enum { LEAD_MS = 300, CHUNK_MS = 20, AMP = 8192, VIDEO_FPS = 30, VIDEO_UNACKED = 4 };
 
@@ -671,6 +671,7 @@ static void message(int ch, const uint8_t *m, size_t n)
 		open_channel(CH_INPUT);
 		if (P.video.n)
 			open_channel(CH_VIDEO);
+		open_channel(CH_NAV);
 		open_channel(CH_STATUS);
 	} else if (ch == CH_CONTROL && id == 0x0b) {
 		double h = host_s();
@@ -770,6 +771,37 @@ static int channel_of(const char *name)
 	       !strcmp(name, "system") ? CH_SYSTEM : -1;
 }
 
+static void nav(int event, int metres)
+{
+	uint8_t buf[128], sub[64], leaf[32];
+	pbw w, m, l;
+
+	pbw_init(&w, buf, sizeof(buf));
+	pbw_uint(&w, 1, event > 0 ? 1 : 2);
+	send_pbw(CH_NAV, 0, 0x8003, &w);
+	if (event <= 0)
+		return;
+	pbw_init(&w, buf, sizeof(buf));
+	pbw_str(&w, 1, "Teststrasse");
+	pbw_uint(&w, 2, 2);
+	pbw_uint(&w, 3, event);
+	send_pbw(CH_NAV, 0, 0x8004, &w);
+	pbw_init(&w, buf, sizeof(buf));
+	pbw_init(&m, sub, sizeof(sub));
+	pbw_init(&l, leaf, sizeof(leaf));
+	pbw_uint(&l, 1, metres);
+	pbw_msg(&m, 1, &l);
+	pbw_uint(&m, 2, metres / 14);
+	pbw_msg(&w, 1, &m);
+	pbw_init(&m, sub, sizeof(sub));
+	pbw_init(&l, leaf, sizeof(leaf));
+	pbw_uint(&l, 1, 12500);
+	pbw_msg(&m, 1, &l);
+	pbw_uint(&m, 3, 900);
+	pbw_msg(&w, 2, &m);
+	send_pbw(CH_NAV, 0, 0x8007, &w);
+}
+
 static int step(const char *cmd, double *until)
 {
 	char name[16] = "";
@@ -787,6 +819,8 @@ static int step(const char *cmd, double *until)
 	} else if (!strcmp(name, "mic")) {
 		mic(1);
 		P.mic_close_at = a > 0 ? gt() + a : 0;
+	} else if (!strcmp(name, "nav")) {
+		nav((int)a, (int)hz);
 	} else if (!strcmp(name, "stop")) {
 		ch = channel_of(cmd + 5);
 		if (ch >= 0)
@@ -869,7 +903,8 @@ int main(int argc, char **argv)
 				"usage: aa-phone [-v] [-p port] [-o mic.wav] [-V clip.264] step...\n"
 				"steps (seconds of the head unit's clock): wait:S, media:S[:HZ], guide:S[:HZ], "
 				"system:S[:HZ] (S 0: until stop:<name>), stop:media|guide|system, focus:N (1 gain, "
-				"2 transient, 3 may duck, 4 release), voice:1|0, mic:S, play, pause, next, prev, quit\n");
+				"2 transient, 3 may duck, 4 release), voice:1|0, mic:S, "
+				"nav:EVENT:METRES (4 right turn, 0 ends guidance), play, pause, next, prev, quit\n");
 			return 2;
 		}
 		i++;

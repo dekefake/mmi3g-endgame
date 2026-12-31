@@ -1,0 +1,6 @@
+edit MediaSlot/getMediaTypeName(int)
+-                return ATIPServices.getHMIService().getText(7029);
++                return ATIPServices.getHMIService().getText(7031);
+@@
+-                return ATIPServices.getHMIService().getText(7027);
++                return ATIPServices.getHMIService().getText(7029);

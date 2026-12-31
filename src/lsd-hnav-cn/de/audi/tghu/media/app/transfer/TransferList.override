@@ -1,0 +1,9 @@
+edit TransferList/updateTransferList(ListEntry[], int)
+-            this.lastFocusedRowComparator.setEntry(transferListRow.getEntryID(), transferListRow.getEntryType());
+-            transferDynamicList.setFocusedCursorPosition(transferListRow, transferListRow.getRecordIndex() % 5);
++            if (((TransferListRow)transferListRow).getRecordIndex() == 1) {
++                this.lastFocusedRowComparator.setSelectAllEntry();
++            } else {
++                this.lastFocusedRowComparator.setEntry(((TransferListRow)transferListRow).getEntryID(), ((TransferListRow)transferListRow).getEntryType());
++            }
++            transferDynamicList.setFocusedCursorPosition(transferListRow, ((TransferListRow)transferListRow).getRecordIndex() % 5);

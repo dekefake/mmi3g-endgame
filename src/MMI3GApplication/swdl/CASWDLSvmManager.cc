@@ -39,12 +39,21 @@ extern const char s_writeRandom[] __asm__("s_095c749c");
 extern const char s_wroteRandom[] __asm__("s_095c74bc");
 extern const char s_saveNew[] __asm__("s_095c74dc");
 extern const char s_noNew[] __asm__("s_095c750c");
+#ifdef OLD_HMI
+static const char s_separator[] = ": ";
+static const char s_newDevice[] = ": not found in table (new device)";
+static const char s_checkStart[] = "SVM checkAllDevices NOK <start> %d";
+static const char s_notOk[] = "SVM NOK %s %s";
+static const char s_checkEnd[] = "SVM checkAllDevices NOK <end>";
+static const char s_checkOk[] = "SVM checkAllDevices OK";
+#else
 extern const char s_separator[] __asm__("s_095c7528");
 extern const char s_newDevice[] __asm__("s_095c752c");
 extern const char s_checkStart[] __asm__("s_095c7550");
 extern const char s_notOk[] __asm__("s_095c7574");
 extern const char s_checkEnd[] __asm__("s_095c7584");
 extern const char s_checkOk[] __asm__("s_095c75a4");
+#endif
 extern const char s_setStatus[] __asm__("s_095c75bc");
 extern const char s_notified[] __asm__("s_095c75dc");
 extern const char s_status[] __asm__("s_095c75f4");
@@ -70,6 +79,7 @@ static inline unsigned short ackOf(unsigned short random)
     return random ^ 0xc9d2;
 }
 
+#ifndef OLD_HMI
 CASWDLSvmManager::CASWDLSvmManager()
     : m_table(new CASWDLSvmTable(CSWString(s_infoFile), CSWString(s_oldFile))), m_devices(1, 1), m_messages(1, 1),
       m_written(1, 1), m_container(swdlContainer()), m_isOk(1), m_dtcInfo(0),
@@ -281,10 +291,16 @@ void CASWDLSvmManager::saveNewRandomValue()
     m_messages.append(message);
 }
 
+#endif
+
 bool CASWDLSvmManager::isListMissing()
 {
     CSWFileReader reader;
+#ifdef OLD_HMI
+    return !reader.CSWFileReader::exists(CSWString(s_infoFile), 0);
+#else
     return !m_table->isRetryNeeded() && !reader.CSWFileReader::exists(CSWString(s_infoFile) + CSWString(s_packed), 0);
+#endif
 }
 
 void CASWDLSvmManager::adoptVersions()
@@ -302,7 +318,11 @@ void CASWDLSvmManager::checkDevice(const CSWString &id)
     int result = m_table->checkModule(module, m_dtcInfo);
     if (result) {
         CSWString error;
+#ifdef OLD_HMI
+        int isOk = m_table->checkVersion(module, error);
+#else
         int isOk = m_table->checkVersion(module, m_dtcInfo, error);
+#endif
         if (!isOk && s_isAdopting) {
             adoptVersions();
             return;
@@ -315,6 +335,9 @@ void CASWDLSvmManager::checkDevice(const CSWString &id)
             m_isOk = isOk;
             update();
         }
+#ifdef OLD_HMI
+        m_table->store(module);
+#endif
     } else if (s_isAdopting) {
         adoptVersions();
     } else if (m_devices.find(name) == -1) {
@@ -335,7 +358,11 @@ bool CASWDLSvmManager::checkAllDevices()
         s_isAdopting = 1;
     CSWDeviceList devices(1, 1);
     CSWDeviceList errors(1, 1);
+#ifdef OLD_HMI
+    m_table->checkDevices(devices, errors);
+#else
     m_table->checkDevices(devices, m_dtcInfo, errors);
+#endif
     if (devices.count() > 0 && s_isAdopting) {
         adoptVersions();
         return true;
@@ -362,6 +389,7 @@ bool CASWDLSvmManager::checkAllDevices()
     return true;
 }
 
+#ifndef OLD_HMI
 void CASWDLSvmManager::setStatus(const CHBList<int> &codes, const int &state)
 {
     CHBTrace trace(&s_trace);
@@ -394,3 +422,4 @@ void CASWDLSvmManager::setStatus(const CHBList<int> &codes, const int &state)
         break;
     }
 }
+#endif

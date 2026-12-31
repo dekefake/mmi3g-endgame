@@ -1,0 +1,11 @@
+add after import de.audi.atip.hmi.modelaccess.HMIModelApp
++import de.audi.atip.hmi.combi.CombiUtils;
+edit MediaController/initModels()
+         this.mediaPlayer.modelBank.mediaNameLabel.setText("");
++this.mediaPlayer.modelBank.combiMediaNameLabel.setText("");
+edit MediaController/markActiveMedia(int, int)
+         this.mediaPlayer.modelBank.mediaNameLabel.setText(string);
++        this.mediaPlayer.modelBank.combiMediaNameLabel.setText(this.mediaPlayer.getConfiguration().isAsianVariant() ? MediaSlot.getMediaTypeName(n3) : string);
+edit MediaController/updateActiveMediaInfo()
+             this.mediaPlayer.modelBank.mediaNameLabel.setText(string);
++            this.mediaPlayer.modelBank.combiMediaNameLabel.setText(CombiUtils.isDisplayable(string) ? string : MediaSlot.getMediaTypeName(n3));

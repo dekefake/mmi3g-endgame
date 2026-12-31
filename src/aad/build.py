@@ -1,13 +1,13 @@
 out = "aad"
 outs = "iomplay vidctl tlsbench"
-fw = "hnav hnav-us"
+fw = "hnav hnav-us hnav-cn"
 files = {
     "efs+:bin/aad": "aad",
     "efs+:bin/vcapctl": "vcapctl",
     "efs+:bin/aaudio": "aaudio",
-    "efs+:lsd/images/HMIMediaEvolution/28209.png": "28209.png",
-    "efs+:lsd/images/HMIMediaEvolution/28210.png": "28210.png",
-    "efs+:lsd/images/HMIMediaEvolution/28211.png": "28211.png",
+    "efs+:lsd/images/HMIMediaEvolution/28221.png": "28221.png",
+    "efs+:lsd/images/HMIMediaEvolution/28222.png": "28222.png",
+    "efs+:lsd/images/HMIMediaEvolution/28223.png": "28223.png",
 }
 
 LIBGCC = "_udivsi3_i4", "_sdivsi3_i4", "_movstr_i4", "_udivmoddi4", "_ashldi3", "divdi"
@@ -49,4 +49,4 @@ def build(b):
     link("vcapctl", ("vcapctl",))
     link("tlsbench", ("tlsbench",), mbedtls)
     link("aaudio", ("aaudio", "mixroute", "iom"))
-    b.run(["28209.png", "28210.png", "28211.png"], "$python -I src/aad/icons.py $outdir", needs=["src/aad/icons.py"])
+    b.run(["28221.png", "28222.png", "28223.png"], "$python -I src/aad/icons.py $outdir", needs=["src/aad/icons.py"])

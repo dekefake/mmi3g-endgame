@@ -1,0 +1,2 @@
+edit ScreenCacheImpl/handleScreenChange(Screen)
+-        this.insertIntoCache(screen);

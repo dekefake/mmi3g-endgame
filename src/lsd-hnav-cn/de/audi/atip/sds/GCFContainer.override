@@ -1,0 +1,2478 @@
+drop GCFContainer/NAVI_LISTISEMPTY =4b50c4f5
+drop GCFContainer/NAVI_LIST_IS_EMPTY_RESULT =f52a5d7f
+drop GCFContainer/NAVI_LIST_AVAILABLE =9a9b00b3
+replace GCFContainer/NOT_FOUND =79e47efe
++    public static final GCFConst NOT_FOUND;
+replace GCFContainer/SDS_OK =47c051a9
++    public static final GCFConst SDS_OK;
+replace GCFContainer/SDS_ERROR =57109a9e
++    public static final GCFConst SDS_ERROR;
+replace GCFContainer/SDS_BUSY =a01be59e
++    public static final GCFConst SDS_BUSY;
+replace GCFContainer/SDS_INVALID =f5bcb2ac
++    public static final GCFConst SDS_INVALID;
+replace GCFContainer/SDS_NO_DVD =75229193
++    public static final GCFConst SDS_NO_DVD;
+replace GCFContainer/SDS_NOT_READABLE =66bebb2c
++    public static final GCFConst SDS_NOT_READABLE;
+replace GCFContainer/SDS_RESULT_NAME =a58a5a52
++    public static final GCFConst SDS_RESULT_NAME;
+replace GCFContainer/INT =76020d65
++    public static final GCFConst INT;
+replace GCFContainer/STRING =4e2f1602
++    public static final GCFConst STRING;
+replace GCFContainer/FALSE =ffeb2b7b
++    public static final GCFConst FALSE;
+replace GCFContainer/TRUE =843514e4
++    public static final GCFConst TRUE;
+replace GCFContainer/ABORT =8bc0f156
++    public static final GCFConst ABORT;
+replace GCFContainer/ADB_CHANGED =cf395e49
++    public static final GCFConst ADB_CHANGED;
+replace GCFContainer/CAR_MOVING =4a1afb6c
++    public static final GCFConst CAR_MOVING;
+replace GCFContainer/DIALOG_SHUTDOWN =913f012b
++    public static final GCFConst DIALOG_SHUTDOWN;
+add after GCFContainer/DIALOG_SHUTDOWN
++    public static final GCFConst MEMORY_POINT_CHANGED;
++    public static final GCFConst TOP_POI_CHANGED;
++    public static final GCFConst ROUTE_PROFILE_ENUM;
++    public static final GCFConst DESTINATION_MODE_ENUM;
++    public static final GCFConst LOCATION_CHECK_ENUM;
++    public static final GCFConst ICON_SET_MODE_ENUM;
++    public static final GCFConst NAVI_LOCATION_CONFIRM_ENUM;
++    public static final GCFConst NAVI_NUMBER_TYPE_ENUM;
++    public static final GCFConst NAVI_DELETE_COMMAND_ENUM;
++    public static final GCFConst STOPOVER_CHECK_ENUM;
++    public static final GCFConst NAVI_VICS_OPTION_ENUM;
++    public static final GCFConst ASIA_NAVI_ALTERNATIVEROUTE_CALCULATE;
++    public static final GCFConst NAVI_CALCULATE_ROUTE_RESULT;
++    public static final GCFConst ASIA_NAVI_ALTERNATIVEROUTECHECK;
++    public static final GCFConst ASIA_NAVI_ALTERNATIVEROUTESET;
++    public static final GCFConst ROUTE_PROFILE;
++    public static final GCFConst ASIA_NAVI_DEFAULTROUTE_CALCULATE;
++    public static final GCFConst ASIA_NAVI_DEMOMODECHECK;
++    public static final GCFConst ASIA_NAVI_DEPARTURESET;
++    public static final GCFConst NAVI_DEPARTURE_SET_RESULT;
++    public static final GCFConst ASIA_NAVI_DESTINATIONCHECK;
++    public static final GCFConst DESTINATION_MODE;
++    public static final GCFConst NAVI_DESTINATION_CHECK_RESULT;
++    public static final GCFConst LOCATION_CHECK;
++    public static final GCFConst ASIA_NAVI_DESTINATIONCONFIRM;
++    public static final GCFConst NAVI_DESTINATION_CONFIRM_RESULT;
++    public static final GCFConst ASIA_NAVI_DESTINATIONDATATYPEGET;
++    public static final GCFConst ASIA_NAVI_DESTINATIONGET;
++    public static final GCFConst NAVI_DESTINATION_GET_STATUS;
++    public static final GCFConst ASIA_NAVI_DESTINATIONSET;
++    public static final GCFConst ASIA_NAVI_DESTINATIONSTATUS;
++    public static final GCFConst ASIA_NAVI_DESTINATIONSTORE;
++    public static final GCFConst NAVI_DESTINATION_STORE_RESULT;
++    public static final GCFConst ASIA_NAVI_FILEFROMDBIDGET;
++    public static final GCFConst ASIA_NAVI_FILEGET;
++    public static final GCFConst ASIA_NAVI_FILEINFO;
++    public static final GCFConst ASIA_NAVI_FILESTATUS;
++    public static final GCFConst ASIA_NAVI_FILEWAIT;
++    public static final GCFConst ASIA_NAVI_GUIDANCESET;
++    public static final GCFConst NAVI_GUIDANCE_RESULT;
++    public static final GCFConst ASIA_NAVI_GUIDANCESTATUS;
++    public static final GCFConst ASIA_NAVI_HOMESET;
++    public static final GCFConst NAVI_HOME_SET_RESULT;
++    public static final GCFConst ASIA_NAVI_ICONSET;
++    public static final GCFConst ICON_SET_MODE;
++    public static final GCFConst POI_CATEGORY_ID;
++    public static final GCFConst NAVI_ICON_SET_RESULT;
++    public static final GCFConst ASIA_NAVI_LOCATIONCONFIRM;
++    public static final GCFConst NAVI_LOCATION_CONFIRM;
++    public static final GCFConst NAVI_LOCATION_CONFIRM_RESULT;
++    public static final GCFConst ASIA_NAVI_MAPOPTIONSSET;
++    public static final GCFConst ASIA_NAVI_MAPSCALESET;
++    public static final GCFConst ASIA_NAVI_MAPZOOM;
++    public static final GCFConst ASIA_NAVI_NUMBERADD;
++    public static final GCFConst NAVI_NUMBER_TYPE;
++    public static final GCFConst NAVI_NUMBER_SEQUENCE;
++    public static final GCFConst NAVI_NUMBER_ADD_RESULT;
++    public static final GCFConst ASIA_NAVI_NUMBERDELETE;
++    public static final GCFConst NAVI_DELETE_CMD;
++    public static final GCFConst NAVI_NUMBER_DELETE_RESULT;
++    public static final GCFConst ASIA_NAVI_NUMBERGET;
++    public static final GCFConst NAVI_NUMBER_GET_RESULT;
++    public static final GCFConst NAVI_NUMBER_STRING_LIST;
++    public static final GCFConst ASIA_NAVI_ONEROUTE_CALCULATE;
++    public static final GCFConst ASIA_NAVI_POIMODESET;
++    public static final GCFConst NAVI_POI_MODE_SET_RESULT;
++    public static final GCFConst ASIA_NAVI_POISHORTCUTSET;
++    public static final GCFConst ASIA_NAVI_ROUTEOPTIONSSET;
++    public static final GCFConst ASIA_NAVI_ROUTEPROFILESET;
++    public static final GCFConst NAVI_ROUTE_PROFILE_GET_RESULT;
++    public static final GCFConst ASIA_NAVI_STATE;
++    public static final GCFConst ASIA_NAVI_STOPOVERCHECK;
++    public static final GCFConst NAVI_STOPOVER_CHECK_RESULT;
++    public static final GCFConst STOPOVER_CHECK;
++    public static final GCFConst ASIA_NAVI_VICSOPTIONSET;
++    public static final GCFConst NAVI_VICS_OPTION;
++    public static final GCFConst NAVI_VICS_OPTION_SET_RESULT;
++    public static final GCFConst ASIA_NAVI_VOICEGUIDANCESET;
++    public static final GCFConst ASIA_NAVI_WAYPOINTCHECK;
++    public static final GCFConst NAVI_WAYPOINT_EXISTS;
++    public static final GCFConst ASIA_MP_DESTBYIDOPEN;
++    public static final GCFConst MP_ENTRY_ID;
++    public static final GCFConst MP_DEST_BY_ID_OPEN_RESULT;
++    public static final GCFConst ASIA_MP_DESTSET;
++    public static final GCFConst MP_DEST_SET_RESULT;
++    public static final GCFConst ASIA_MP_ENTRYBYIDOPEN;
++    public static final GCFConst MP_ENTRY_BY_ID_OPEN_RESULT;
++    public static final GCFConst ASIA_MP_ENTRYIDGET;
++    public static final GCFConst MP_ENTRY_ID_GET_RESULT;
++    public static final GCFConst ASIA_MP_LISTHIDE;
++    public static final GCFConst ASIA_MP_LISTSHOW;
++    public static final GCFConst MP_LIST_MODE;
++    public static final GCFConst MP_ENTRY_ID_LIST;
++    public static final GCFConst MP_LIST_SHOW_RESULT;
++    public static final GCFConst ASIA_TUNER_TIACTIVATE;
++    public static final GCFConst TUNER_TI_ACTIVATE_RESULT;
+replace GCFContainer/ENSEMBLES_CHANGED =84e6b6f7
++    public static final GCFConst ENSEMBLES_CHANGED;
+replace GCFContainer/LANGUAGE_CHANGE =8026896b
++    public static final GCFConst LANGUAGE_CHANGE;
+replace GCFContainer/PAUSE =00ad5c88
++    public static final GCFConst PAUSE;
+replace GCFContainer/PAUSE_RELEASE =c9db3130
++    public static final GCFConst PAUSE_RELEASE;
+replace GCFContainer/POSTTRAINING =b5d24bff
++    public static final GCFConst POSTTRAINING;
+replace GCFContainer/POSTTRAINING_ABORT =205ed740
++    public static final GCFConst POSTTRAINING_ABORT;
+replace GCFContainer/POSTTRAINING_DELETE =5b2cbe81
++    public static final GCFConst POSTTRAINING_DELETE;
+replace GCFContainer/PTT =090f13a6
++    public static final GCFConst PTT;
+replace GCFContainer/SELECT =2aac27c2
++    public static final GCFConst SELECT;
+replace GCFContainer/SETTINGS_CHANGE =7b578f97
++    public static final GCFConst SETTINGS_CHANGE;
+replace GCFContainer/SILENT_ABORT =6a6e364b
++    public static final GCFConst SILENT_ABORT;
+replace GCFContainer/STATIONS_CHANGED =09f7d005
++    public static final GCFConst STATIONS_CHANGED;
+replace GCFContainer/VE_DELETE =7264f7c3
++    public static final GCFConst VE_DELETE;
+replace GCFContainer/VE_DELETE_ALL =693515f3
++    public static final GCFConst VE_DELETE_ALL;
+replace GCFContainer/VE_READOUT =fcd12af6
++    public static final GCFConst VE_READOUT;
+replace GCFContainer/VOLUME =bc1b9bca
++    public static final GCFConst VOLUME;
+replace GCFContainer/ADB_CATEGORY_LOCATION_ENUM =40b9baa6
++    public static final GCFConst ADB_CATEGORY_LOCATION_ENUM;
+replace GCFContainer/ADB_RESULT_ENUM =1609c206
++    public static final GCFConst ADB_RESULT_ENUM;
+replace GCFContainer/NAVI_DESTINATION_STATUS_ENUM =a7d26663
++    public static final GCFConst NAVI_DESTINATION_STATUS_ENUM;
+replace GCFContainer/ADB_LISTMODE_ENUM =6da8c7c7
++    public static final GCFConst ADB_LISTMODE_ENUM;
+replace GCFContainer/ADB_CATEGORY_PHONE_ENUM =95aec0d6
++    public static final GCFConst ADB_CATEGORY_PHONE_ENUM;
+replace GCFContainer/PHONE_NUMBER_STATUS_ENUM =ad3b4546
++    public static final GCFConst PHONE_NUMBER_STATUS_ENUM;
+replace GCFContainer/MEDIA_DEVICE_ENUM =06b91663
++    public static final GCFConst MEDIA_DEVICE_ENUM;
+replace GCFContainer/MEDIA_RESULT_ENUM =6365d0ca
++    public static final GCFConst MEDIA_RESULT_ENUM;
+replace GCFContainer/MEDIA_STORE_RESULT_ENUM =aa85cbef
++    public static final GCFConst MEDIA_STORE_RESULT_ENUM;
+replace GCFContainer/MEDIA_PLAYMODE_ENUM =348b493a
++    public static final GCFConst MEDIA_PLAYMODE_ENUM;
+replace GCFContainer/NAVI_RESULT_ENUM =7b76b9b0
++    public static final GCFConst NAVI_RESULT_ENUM;
+replace GCFContainer/DESTINATION_TYPE_ENUM =b86b68c0
++    public static final GCFConst DESTINATION_TYPE_ENUM;
+replace GCFContainer/DESTINATION_DATA_TYPE_ENUM =8bc82def
++    public static final GCFConst DESTINATION_DATA_TYPE_ENUM;
+replace GCFContainer/COLUMN_NAME_ENUM =223ba86f
++    public static final GCFConst COLUMN_NAME_ENUM;
+replace GCFContainer/DESTINATION_SET_ENUM =11d513ee
++    public static final GCFConst DESTINATION_SET_ENUM;
+replace GCFContainer/CODING_TYPE_ENUM =be91b45f
++    public static final GCFConst CODING_TYPE_ENUM;
+replace GCFContainer/FILE_TYPE_ENUM =392bd3a7
++    public static final GCFConst FILE_TYPE_ENUM;
+replace GCFContainer/INPUT_MODE_ENUM =bbbeb69b
++    public static final GCFConst INPUT_MODE_ENUM;
+replace GCFContainer/FILE_STATUS_ENUM =c73b9275
++    public static final GCFConst FILE_STATUS_ENUM;
+replace GCFContainer/NAVI_GUIDANCE_ENUM =f238c17e
++    public static final GCFConst NAVI_GUIDANCE_ENUM;
+replace GCFContainer/NAVI_GUIDANCE_STATUS_ENUM =c368dd43
++    public static final GCFConst NAVI_GUIDANCE_STATUS_ENUM;
+replace GCFContainer/MAP_OPTIONS_ENUM =1bb806ea
++    public static final GCFConst MAP_OPTIONS_ENUM;
+replace GCFContainer/NAVI_MAPSCALE_ENUM =3aa54cbb
++    public static final GCFConst NAVI_MAPSCALE_ENUM;
+replace GCFContainer/NAVI_MAPZOOM_ENUM =2dc74bd6
++    public static final GCFConst NAVI_MAPZOOM_ENUM;
+replace GCFContainer/POI_MODE_ENUM =62d29a1a
++    public static final GCFConst POI_MODE_ENUM;
+replace GCFContainer/POI_CATEGORY_ENUM =b56f2055
++    public static final GCFConst POI_CATEGORY_ENUM;
+replace GCFContainer/ITEM_CHECK_ENUM =5e4ac87f
++    public static final GCFConst ITEM_CHECK_ENUM;
+replace GCFContainer/ROUTE_OPTIONS_ENUM =e61d29f2
++    public static final GCFConst ROUTE_OPTIONS_ENUM;
+replace GCFContainer/NAVI_VOICEGUIDANCE_ENUM =49b49044
++    public static final GCFConst NAVI_VOICEGUIDANCE_ENUM;
+replace GCFContainer/PHONE_RESULT_ENUM =954640b5
++    public static final GCFConst PHONE_RESULT_ENUM;
+replace GCFContainer/PHONE_NUMBER_TYPE_ENUM =81d8f6ee
++    public static final GCFConst PHONE_NUMBER_TYPE_ENUM;
+replace GCFContainer/PHONE_DELETE_COMMAND_ENUM =64623482
++    public static final GCFConst PHONE_DELETE_COMMAND_ENUM;
+replace GCFContainer/SYSTEM_VIDEO_ENUM =b3d2d3a1
++    public static final GCFConst SYSTEM_VIDEO_ENUM;
+replace GCFContainer/SYSTEM_RESULT_ENUM =a38ce885
++    public static final GCFConst SYSTEM_RESULT_ENUM;
+replace GCFContainer/SYSTEM_AUDIO_ENUM =bd77f5b1
++    public static final GCFConst SYSTEM_AUDIO_ENUM;
+replace GCFContainer/SYSTEM_DEVICE_ENUM =76a9a024
++    public static final GCFConst SYSTEM_DEVICE_ENUM;
+replace GCFContainer/SYSTEM_LISTRESULT_ENUM =3fd944ab
++    public static final GCFConst SYSTEM_LISTRESULT_ENUM;
+replace GCFContainer/SYSTEM_LISTPAGE_ENUM =2f2f4711
++    public static final GCFConst SYSTEM_LISTPAGE_ENUM;
+replace GCFContainer/SYSTEM_LISTMODE_ENUM =5595a392
++    public static final GCFConst SYSTEM_LISTMODE_ENUM;
+replace GCFContainer/SYSTEM_MAPSCALE_ENUM =13f32d06
++    public static final GCFConst SYSTEM_MAPSCALE_ENUM;
+replace GCFContainer/SYSTEM_STATE_ENUM =2426a69c
++    public static final GCFConst SYSTEM_STATE_ENUM;
+replace GCFContainer/SYSTEM_STATEACTION_ENUM =a1c78162
++    public static final GCFConst SYSTEM_STATEACTION_ENUM;
+replace GCFContainer/TE_CATEGORY_ENUM =97deb4bd
++    public static final GCFConst TE_CATEGORY_ENUM;
+replace GCFContainer/SYSTEM_TE_FILE_REQUEST_RESULT_ENUM =5f5aa2a3
++    public static final GCFConst SYSTEM_TE_FILE_REQUEST_RESULT_ENUM;
+replace GCFContainer/TEXT_TYPE_ENUM =9c53128d
++    public static final GCFConst TEXT_TYPE_ENUM;
+replace GCFContainer/SYSTEM_VARIANT_ENUM =2c69bb0a
++    public static final GCFConst SYSTEM_VARIANT_ENUM;
+replace GCFContainer/VE_CATEGORY_ENUM =def73824
++    public static final GCFConst VE_CATEGORY_ENUM;
+replace GCFContainer/TUNER_RESULT_ENUM =9585e595
++    public static final GCFConst TUNER_RESULT_ENUM;
+replace GCFContainer/TUNER_WAVEBAND_ENUM =5758d2e3
++    public static final GCFConst TUNER_WAVEBAND_ENUM;
+replace GCFContainer/TUNER_STATIONSTORE_RESULT_ENUM =f0543416
++    public static final GCFConst TUNER_STATIONSTORE_RESULT_ENUM;
+replace GCFContainer/STRING_LIST =8d1b0389
++    public static final GCFConst STRING_LIST;
+replace GCFContainer/FILE_TYPE_ENUM_LIST =15df3625
++    public static final GCFConst FILE_TYPE_ENUM_LIST;
+replace GCFContainer/SYSTEM_DEVICE_ENUM_LIST =57737b57
++    public static final GCFConst SYSTEM_DEVICE_ENUM_LIST;
+replace GCFContainer/INT_LIST =4caa30c0
++    public static final GCFConst INT_LIST;
+replace GCFContainer/ADB_ALTERNATIVEROUTEGET =07c8a9d1
++    public static final GCFConst ADB_ALTERNATIVEROUTEGET;
+replace GCFContainer/ADB_ENTRY_ID =db7d9554
++    public static final GCFConst ADB_ENTRY_ID;
+replace GCFContainer/ADB_CATEGORY_LOCATION =ccbb037f
++    public static final GCFConst ADB_CATEGORY_LOCATION;
+replace GCFContainer/ADB_ROUTE_GET_RESULT =31c2260f
++    public static final GCFConst ADB_ROUTE_GET_RESULT;
+replace GCFContainer/NAVI_DESTINATION_STATUS =edc531f3
++    public static final GCFConst NAVI_DESTINATION_STATUS;
+replace GCFContainer/ADB_CREATEVE =e69eba0a
++    public static final GCFConst ADB_CREATEVE;
+replace GCFContainer/VE_ID =cc16ad79
++    public static final GCFConst VE_ID;
+replace GCFContainer/ADB_CREATE_VE_RESULT =1dcee312
++    public static final GCFConst ADB_CREATE_VE_RESULT;
+replace GCFContainer/ADB_DESTBYIDOPEN =cd59ddcf
++    public static final GCFConst ADB_DESTBYIDOPEN;
+replace GCFContainer/ADB_DEST_BY_ID_OPEN_RESULT =23f17ce9
++    public static final GCFConst ADB_DEST_BY_ID_OPEN_RESULT;
+replace GCFContainer/ADB_ACTUAL_DEST_CATEGORY =32430162
++    public static final GCFConst ADB_ACTUAL_DEST_CATEGORY;
+replace GCFContainer/ADB_DESTSET =20f16b1e
++    public static final GCFConst ADB_DESTSET;
+replace GCFContainer/ADB_DEST_SET_RESULT =e1f217f6
++    public static final GCFConst ADB_DEST_SET_RESULT;
+replace GCFContainer/ADB_ENTRYBYIDOPEN =f4936588
++    public static final GCFConst ADB_ENTRYBYIDOPEN;
+replace GCFContainer/ADB_ENTRY_BY_ID_OPEN_RESULT =34f99595
++    public static final GCFConst ADB_ENTRY_BY_ID_OPEN_RESULT;
+replace GCFContainer/ADB_ENTRYIDGET =1a4c8d71
++    public static final GCFConst ADB_ENTRYIDGET;
+replace GCFContainer/ADB_ENTRY_ID_GET_RESULT =898bef94
++    public static final GCFConst ADB_ENTRY_ID_GET_RESULT;
+replace GCFContainer/ADB_ENTRYNAVIGATE =7f5d0fb0
++    public static final GCFConst ADB_ENTRYNAVIGATE;
+replace GCFContainer/ADB_ENTRY_NAVIGATE_RESULT =52dc2e16
++    public static final GCFConst ADB_ENTRY_NAVIGATE_RESULT;
+replace GCFContainer/ADB_LISTSHOW =5525837e
++    public static final GCFConst ADB_LISTSHOW;
+replace GCFContainer/ADB_LIST_MODE =ded19561
++    public static final GCFConst ADB_LIST_MODE;
+replace GCFContainer/ADB_ENTRY_ID_LIST =e251de4b
++    public static final GCFConst ADB_ENTRY_ID_LIST;
+replace GCFContainer/ADB_LIST_SHOW_RESULT =22071283
++    public static final GCFConst ADB_LIST_SHOW_RESULT;
+replace GCFContainer/ADB_NUMBERBYIDOPEN =875ef633
++    public static final GCFConst ADB_NUMBERBYIDOPEN;
+replace GCFContainer/ADB_CATEGORY_PHONE =e70fea49
++    public static final GCFConst ADB_CATEGORY_PHONE;
+replace GCFContainer/ADB_NUMBER_BY_ID_OPEN_RESULT =8ba445a1
++    public static final GCFConst ADB_NUMBER_BY_ID_OPEN_RESULT;
+replace GCFContainer/ADB_NUMBER_STATUS =69028571
++    public static final GCFConst ADB_NUMBER_STATUS;
+replace GCFContainer/ADB_STATE =7d59aa9f
++    public static final GCFConst ADB_STATE;
+replace GCFContainer/ADB_STATE_RESULT =479638d6
++    public static final GCFConst ADB_STATE_RESULT;
+replace GCFContainer/MEDIA_DEVICESET =ccefc0b8
++    public static final GCFConst MEDIA_DEVICESET;
+replace GCFContainer/MEDIA_DEVICE =d7ecb795
++    public static final GCFConst MEDIA_DEVICE;
+replace GCFContainer/MEDIA_DEVICE_SET_RESULT =8319dd5a
++    public static final GCFConst MEDIA_DEVICE_SET_RESULT;
+replace GCFContainer/MEDIA_GROUPNEXT =27151584
++    public static final GCFConst MEDIA_GROUPNEXT;
+replace GCFContainer/MEDIA_GROUP_NEXT_RESULT =25abf9b9
++    public static final GCFConst MEDIA_GROUP_NEXT_RESULT;
+replace GCFContainer/MEDIA_GROUPPREVIOUS =d1be0010
++    public static final GCFConst MEDIA_GROUPPREVIOUS;
+replace GCFContainer/MEDIA_GROUP_PREVIOUS_RESULT =58d61039
++    public static final GCFConst MEDIA_GROUP_PREVIOUS_RESULT;
+replace GCFContainer/MEDIA_GROUPUP =a348f912
++    public static final GCFConst MEDIA_GROUPUP;
+replace GCFContainer/MEDIA_GROUP_BACK_RESULT =492d280a
++    public static final GCFConst MEDIA_GROUP_BACK_RESULT;
+replace GCFContainer/MEDIA_MEDIUMNEXT =1bdf9554
++    public static final GCFConst MEDIA_MEDIUMNEXT;
+replace GCFContainer/MEDIA_MEDIUM_NEXT_RESULT =9a790613
++    public static final GCFConst MEDIA_MEDIUM_NEXT_RESULT;
+replace GCFContainer/MEDIA_MEDIUMPREVIOUS =9f968eff
++    public static final GCFConst MEDIA_MEDIUMPREVIOUS;
+replace GCFContainer/MEDIA_MEDIUM_PREVIOUS_RESULT =b47f2c62
++    public static final GCFConst MEDIA_MEDIUM_PREVIOUS_RESULT;
+replace GCFContainer/MEDIA_MEDIUMSELECT =bbdac476
++    public static final GCFConst MEDIA_MEDIUMSELECT;
+replace GCFContainer/MEDIA_MEDIUM_NUMBER =62578d7e
++    public static final GCFConst MEDIA_MEDIUM_NUMBER;
+replace GCFContainer/MEDIA_MEDIUM_SELECT_RESULT =4af65cae
++    public static final GCFConst MEDIA_MEDIUM_SELECT_RESULT;
+replace GCFContainer/MEDIA_MEDIUMSTORE =b496f065
++    public static final GCFConst MEDIA_MEDIUMSTORE;
+replace GCFContainer/MEDIA_MEDIUM_STORE_RESULT =bcadbd59
++    public static final GCFConst MEDIA_MEDIUM_STORE_RESULT;
+replace GCFContainer/MEDIA_PLAYMODESET =0cc4406a
++    public static final GCFConst MEDIA_PLAYMODESET;
+replace GCFContainer/MEDIA_PLAYMODE =b93a9198
++    public static final GCFConst MEDIA_PLAYMODE;
+replace GCFContainer/MEDIA_PLAYMODE_SET_RESULT =5ce8affa
++    public static final GCFConst MEDIA_PLAYMODE_SET_RESULT;
+replace GCFContainer/MEDIA_TRACKNEXT =20d16863
++    public static final GCFConst MEDIA_TRACKNEXT;
+replace GCFContainer/MEDIA_TRACK_NEXT_RESULT =dbe4113e
++    public static final GCFConst MEDIA_TRACK_NEXT_RESULT;
+replace GCFContainer/MEDIA_TRACKPREVIOUS =4b091757
++    public static final GCFConst MEDIA_TRACKPREVIOUS;
+replace GCFContainer/MEDIA_TRACK_PREVIOUS_RESULT =89193840
++    public static final GCFConst MEDIA_TRACK_PREVIOUS_RESULT;
+replace GCFContainer/MEDIA_TRACKSELECT =1522756f
++    public static final GCFConst MEDIA_TRACKSELECT;
+replace GCFContainer/MEDIA_TRACK_NUMBER =7281068a
++    public static final GCFConst MEDIA_TRACK_NUMBER;
+replace GCFContainer/MEDIA_TRACK_SELECT_RESULT =5cb2fc76
++    public static final GCFConst MEDIA_TRACK_SELECT_RESULT;
+replace GCFContainer/MEDIA_VECREATE =63ae8cc3
++    public static final GCFConst MEDIA_VECREATE;
+replace GCFContainer/MEDIA_VE_CREATE_RESULT =5e3ce669
++    public static final GCFConst MEDIA_VE_CREATE_RESULT;
+replace GCFContainer/MEDIA_VESELECT =aa0ae74f
++    public static final GCFConst MEDIA_VESELECT;
+replace GCFContainer/MEDIA_VE_SELECT_RESULT =1701030b
++    public static final GCFConst MEDIA_VE_SELECT_RESULT;
+replace GCFContainer/NAVI_ALTERNATIVEROUTECHECK =766b62e5
++    public static final GCFConst NAVI_ALTERNATIVEROUTECHECK;
+replace GCFContainer/NAVI_MODE_CHECK_RESULT =c8ed79de
++    public static final GCFConst NAVI_MODE_CHECK_RESULT;
+replace GCFContainer/NAVI_ALTERNATIVE_ROUTE =a810371c
++    public static final GCFConst NAVI_ALTERNATIVE_ROUTE;
+replace GCFContainer/NAVI_ALTERNATIVEROUTEGET =a8144417
++    public static final GCFConst NAVI_ALTERNATIVEROUTEGET;
+replace GCFContainer/NAVI_ROUTE_GET_RESULT =f1f2b8a1
++    public static final GCFConst NAVI_ROUTE_GET_RESULT;
+replace GCFContainer/NAVI_ALTERNATIVEROUTESET =22d80f72
++    public static final GCFConst NAVI_ALTERNATIVEROUTESET;
+replace GCFContainer/ROUTE_NUMBER =e27d2d38
++    public static final GCFConst ROUTE_NUMBER;
+replace GCFContainer/NAVI_ROUTE_SET_RESULT =20214ab3
++    public static final GCFConst NAVI_ROUTE_SET_RESULT;
+replace GCFContainer/NAVI_DEMOMODECHECK =443c2c4c
++    public static final GCFConst NAVI_DEMOMODECHECK;
+replace GCFContainer/NAVI_DEMO_MODE =dac75a98
++    public static final GCFConst NAVI_DEMO_MODE;
+replace GCFContainer/NAVI_DESTINATIONDATATYPEGET =c44f6ff7
++    public static final GCFConst NAVI_DESTINATIONDATATYPEGET;
+replace GCFContainer/DESTINATION_TYPE =50aa0fb2
++    public static final GCFConst DESTINATION_TYPE;
+replace GCFContainer/NAVI_DATA_TYPE_GET_RESULT =f70a3550
++    public static final GCFConst NAVI_DATA_TYPE_GET_RESULT;
+replace GCFContainer/DESTINATION_DATA_TYPE =4b60aba9
++    public static final GCFConst DESTINATION_DATA_TYPE;
+replace GCFContainer/NAVI_DESTINATIONDELETE =91409499
++    public static final GCFConst NAVI_DESTINATIONDELETE;
+replace GCFContainer/NAVI_DESTINATION_DELETE_RESULT =b88bb90a
++    public static final GCFConst NAVI_DESTINATION_DELETE_RESULT;
+replace GCFContainer/NAVI_DESTINATIONGET =555c1f5a
++    public static final GCFConst NAVI_DESTINATIONGET;
+replace GCFContainer/LANGUAGE =b65b81cd
++    public static final GCFConst LANGUAGE;
+replace GCFContainer/NAVI_DESTINATION_GET_RESULT =ebce5c36
++    public static final GCFConst NAVI_DESTINATION_GET_RESULT;
+replace GCFContainer/NAVI_DESTINATION_VALUE =98e3e96e
++    public static final GCFConst NAVI_DESTINATION_VALUE;
+replace GCFContainer/NAVI_DESTINATION_PHONETIC =2c4f6409
++    public static final GCFConst NAVI_DESTINATION_PHONETIC;
+replace GCFContainer/NAVI_DESTINATIONSET =698c08ae
++    public static final GCFConst NAVI_DESTINATIONSET;
+replace GCFContainer/REFINEMENT_LEVEL =e866669c
++    public static final GCFConst REFINEMENT_LEVEL;
+replace GCFContainer/FILE_NAME =9b7c51e6
++    public static final GCFConst FILE_NAME;
+replace GCFContainer/COLUMNS =a21f4d3c
++    public static final GCFConst COLUMNS;
+replace GCFContainer/NAVI_DESTINATION_SET_RESULT =7ebf4c6c
++    public static final GCFConst NAVI_DESTINATION_SET_RESULT;
+replace GCFContainer/NAVI_DESTINATION_SET =122361e3
++    public static final GCFConst NAVI_DESTINATION_SET;
+replace GCFContainer/FILE_SIZE =c88f4ee3
++    public static final GCFConst FILE_SIZE;
+replace GCFContainer/NAVI_DESTINATIONSTATUS =b1ef350c
++    public static final GCFConst NAVI_DESTINATIONSTATUS;
+replace GCFContainer/NAVI_DESTINATION_STATUS_RESULT =2891a2e1
++    public static final GCFConst NAVI_DESTINATION_STATUS_RESULT;
+replace GCFContainer/NAVI_FILEFROMDBIDGET =0bafd623
++    public static final GCFConst NAVI_FILEFROMDBIDGET;
+replace GCFContainer/CODING =7225a717
++    public static final GCFConst CODING;
+replace GCFContainer/DATABASE_ID =46c82b62
++    public static final GCFConst DATABASE_ID;
+replace GCFContainer/NAVI_FILE_RESULT =8d52a6a2
++    public static final GCFConst NAVI_FILE_RESULT;
+replace GCFContainer/NAVI_FILEGET =36e38ff8
++    public static final GCFConst NAVI_FILEGET;
+replace GCFContainer/FILE_TYPE =586dc106
++    public static final GCFConst FILE_TYPE;
+replace GCFContainer/INPUT_MODE =a005cea7
++    public static final GCFConst INPUT_MODE;
+replace GCFContainer/NAVI_FILEINFO =c8e0a7ba
++    public static final GCFConst NAVI_FILEINFO;
+replace GCFContainer/FILE_TYPE_LIST =ec77cc01
++    public static final GCFConst FILE_TYPE_LIST;
+replace GCFContainer/LANGUAGE_LIST =ec382118
++    public static final GCFConst LANGUAGE_LIST;
+replace GCFContainer/NAVI_FILESTATUS =950cf426
++    public static final GCFConst NAVI_FILESTATUS;
+replace GCFContainer/FILE_STATUS =beb9a64c
++    public static final GCFConst FILE_STATUS;
+replace GCFContainer/NAVI_FILEWAIT =c455d31a
++    public static final GCFConst NAVI_FILEWAIT;
+replace GCFContainer/NAVI_GUIDANCESET =3dd07dfd
++    public static final GCFConst NAVI_GUIDANCESET;
+replace GCFContainer/NAVI_GUIDANCE =014d6918
++    public static final GCFConst NAVI_GUIDANCE;
+replace GCFContainer/NAVI_GUIDANCE_SET_RESULT =02682937
++    public static final GCFConst NAVI_GUIDANCE_SET_RESULT;
+replace GCFContainer/NAVI_GUIDANCESTATUS =045ca264
++    public static final GCFConst NAVI_GUIDANCESTATUS;
+replace GCFContainer/NAVI_GUIDANCE_STATUS_RESULT =abb77f3d
++    public static final GCFConst NAVI_GUIDANCE_STATUS_RESULT;
+replace GCFContainer/NAVI_GUIDANCE_STATUS =760b8ab9
++    public static final GCFConst NAVI_GUIDANCE_STATUS;
+replace GCFContainer/NAVI_INFO =f77c156a
++    public static final GCFConst NAVI_INFO;
+replace GCFContainer/NAVI_INFO_RESULT =3e8b3f74
++    public static final GCFConst NAVI_INFO_RESULT;
+replace GCFContainer/NAVI_INPUTCOMPLETED =74551d67
++    public static final GCFConst NAVI_INPUTCOMPLETED;
+replace GCFContainer/NAVI_INPUT_COMPLETED_RESULT =395f2b82
++    public static final GCFConst NAVI_INPUT_COMPLETED_RESULT;
+replace GCFContainer/NAVI_MAPOPTIONSSET =f46a893a
++    public static final GCFConst NAVI_MAPOPTIONSSET;
+replace GCFContainer/MAP_OPTIONS =af2e27a6
++    public static final GCFConst MAP_OPTIONS;
+replace GCFContainer/NAVI_MAP_SET_RESULT =dd28ac60
++    public static final GCFConst NAVI_MAP_SET_RESULT;
+replace GCFContainer/NAVI_MAPSCALESET =29810318
++    public static final GCFConst NAVI_MAPSCALESET;
+replace GCFContainer/NAVI_MAPSCALE =4105967e
++    public static final GCFConst NAVI_MAPSCALE;
+replace GCFContainer/NAVI_MAP_SCALEUNIT =4c1b18ac
++    public static final GCFConst NAVI_MAP_SCALEUNIT;
+replace GCFContainer/NAVI_MAPZOOM =b25739a4
++    public static final GCFConst NAVI_MAPZOOM;
+replace GCFContainer/NAVI_MAP_ZOOM =eebcdb37
++    public static final GCFConst NAVI_MAP_ZOOM;
+replace GCFContainer/NAVI_MAP_ZOOM_RESULT =1beb3375
++    public static final GCFConst NAVI_MAP_ZOOM_RESULT;
+replace GCFContainer/NAVI_POIMODESET =55a4af86
++    public static final GCFConst NAVI_POIMODESET;
+replace GCFContainer/POI_MODE =c7c97321
++    public static final GCFConst POI_MODE;
+replace GCFContainer/NAVI_POISHORTCUTSET =3d7cbf92
++    public static final GCFConst NAVI_POISHORTCUTSET;
+replace GCFContainer/POI_CATEGORY =af2bdc4a
++    public static final GCFConst POI_CATEGORY;
+replace GCFContainer/NAVI_POI_SHORTCUT_SET_RESULT =42b0988b
++    public static final GCFConst NAVI_POI_SHORTCUT_SET_RESULT;
+replace GCFContainer/ITEM_CHECK =6fe45537
++    public static final GCFConst ITEM_CHECK;
+replace GCFContainer/NAVI_POITYPESET =791053b4
++    public static final GCFConst NAVI_POITYPESET;
+replace GCFContainer/POI_ATTRIBUTE_TYPE =e9af9cd3
++    public static final GCFConst POI_ATTRIBUTE_TYPE;
+replace GCFContainer/INPUT_LEVEL =688b6115
++    public static final GCFConst INPUT_LEVEL;
+replace GCFContainer/NAVI_POIVALUESET =66ace985
++    public static final GCFConst NAVI_POIVALUESET;
+replace GCFContainer/POI_ATTRIBUTE_VALUE =81dff9d3
++    public static final GCFConst POI_ATTRIBUTE_VALUE;
+replace GCFContainer/NAVI_ROUTEMODECHECK =6d54ae1f
++    public static final GCFConst NAVI_ROUTEMODECHECK;
+replace GCFContainer/NAVI_ROUTE_MODE_CHECK_RESULT =48846b01
++    public static final GCFConst NAVI_ROUTE_MODE_CHECK_RESULT;
+replace GCFContainer/ROUTE_MODE =191aa2c5
++    public static final GCFConst ROUTE_MODE;
+replace GCFContainer/NAVI_ROUTEOPTIONSSET =3b3fbb1b
++    public static final GCFConst NAVI_ROUTEOPTIONSSET;
+replace GCFContainer/ROUTE_OPTIONS =ca60b240
++    public static final GCFConst ROUTE_OPTIONS;
+replace GCFContainer/OPTION_ACTIVATED =79fdd586
++    public static final GCFConst OPTION_ACTIVATED;
+replace GCFContainer/NAVI_SCRIPTFILEGET =ab1128cc
++    public static final GCFConst NAVI_SCRIPTFILEGET;
+replace GCFContainer/NAVI_SCRIPT_FILE_GET_RESULT =a71cbc71
++    public static final GCFConst NAVI_SCRIPT_FILE_GET_RESULT;
+replace GCFContainer/NAVI_STATE =b8207d54
++    public static final GCFConst NAVI_STATE;
+replace GCFContainer/NAVI_STATE_RESULT =b0c5209b
++    public static final GCFConst NAVI_STATE_RESULT;
+replace GCFContainer/NAVI_TMCREADOUT =5365d7d0
++    public static final GCFConst NAVI_TMCREADOUT;
+replace GCFContainer/NAVI_TMC_READOUT_RESULT =bb1d098d
++    public static final GCFConst NAVI_TMC_READOUT_RESULT;
+replace GCFContainer/NAVI_VOICEGUIDANCESET =1a07fccd
++    public static final GCFConst NAVI_VOICEGUIDANCESET;
+replace GCFContainer/NAVI_VOICEGUIDANCE =6c295316
++    public static final GCFConst NAVI_VOICEGUIDANCE;
+replace GCFContainer/NAVI_VOICEGUIDANCE_RESULT =ec4e2cbe
++    public static final GCFConst NAVI_VOICEGUIDANCE_RESULT;
+replace GCFContainer/PHONE_LISTNUMBERGET =1d439d9d
++    public static final GCFConst PHONE_LISTNUMBERGET;
+replace GCFContainer/PHONE_LIST_LINE_NUMBER =5950de24
++    public static final GCFConst PHONE_LIST_LINE_NUMBER;
+replace GCFContainer/PHONE_LIST_NUMBER_GET_RESULT =45616681
++    public static final GCFConst PHONE_LIST_NUMBER_GET_RESULT;
+replace GCFContainer/PHONE_NUMBER_STRING =4bd08287
++    public static final GCFConst PHONE_NUMBER_STRING;
+replace GCFContainer/PHONE_NUMBERADD =04042f4b
++    public static final GCFConst PHONE_NUMBERADD;
+replace GCFContainer/PHONE_NUMBER_SEQUENCE =3c00fdff
++    public static final GCFConst PHONE_NUMBER_SEQUENCE;
+replace GCFContainer/PHONE_NUMBER_TYPE =afaa2985
++    public static final GCFConst PHONE_NUMBER_TYPE;
+replace GCFContainer/PHONE_NUMBER_ADD_RESULT =27392501
++    public static final GCFConst PHONE_NUMBER_ADD_RESULT;
+replace GCFContainer/PHONE_NUMBERDELETE =53262e87
++    public static final GCFConst PHONE_NUMBERDELETE;
+replace GCFContainer/PHONE_DELETE_CMD =68805d91
++    public static final GCFConst PHONE_DELETE_CMD;
+replace GCFContainer/PHONE_NUMBER_DELETE_RESULT =c1a6aa44
++    public static final GCFConst PHONE_NUMBER_DELETE_RESULT;
+replace GCFContainer/PHONE_NUMBERDIAL =4fddf64b
++    public static final GCFConst PHONE_NUMBERDIAL;
+replace GCFContainer/PHONE_NUMBER_DIAL_RESULT =e86b6594
++    public static final GCFConst PHONE_NUMBER_DIAL_RESULT;
+replace GCFContainer/PHONE_NUMBERGET =738590e6
++    public static final GCFConst PHONE_NUMBERGET;
+replace GCFContainer/PHONE_NUMBER_GET_RESULT =7955f5b5
++    public static final GCFConst PHONE_NUMBER_GET_RESULT;
+replace GCFContainer/PHONE_NUMBER_STRING_LIST =75df4b4b
++    public static final GCFConst PHONE_NUMBER_STRING_LIST;
+replace GCFContainer/PHONE_REDIALNUMBER =3d061026
++    public static final GCFConst PHONE_REDIALNUMBER;
+replace GCFContainer/PHONE_REDIAL_NUMBER_RESULT =f3426d04
++    public static final GCFConst PHONE_REDIAL_NUMBER_RESULT;
+replace GCFContainer/PHONE_STATE =02833018
++    public static final GCFConst PHONE_STATE;
+replace GCFContainer/PHONE_STATE_RESULT =5893742a
++    public static final GCFConst PHONE_STATE_RESULT;
+replace GCFContainer/SYSTEM_APPSET =e5dc5411
++    public static final GCFConst SYSTEM_APPSET;
+replace GCFContainer/SYSTEM_APPLICATION_SET =1fe7a232
++    public static final GCFConst SYSTEM_APPLICATION_SET;
+replace GCFContainer/SYSTEM_APP_SET_RESULT =a1ea9239
++    public static final GCFConst SYSTEM_APP_SET_RESULT;
+replace GCFContainer/SYSTEM_AUDIOGET =4964d41c
++    public static final GCFConst SYSTEM_AUDIOGET;
+replace GCFContainer/SYSTEM_AUDIO_GET_RESULT =21a6c58a
++    public static final GCFConst SYSTEM_AUDIO_GET_RESULT;
+replace GCFContainer/SYSTEM_AUDIO_APPLICATION =9a5996c1
++    public static final GCFConst SYSTEM_AUDIO_APPLICATION;
+replace GCFContainer/SYSTEM_DEVICESGET =49bb0164
++    public static final GCFConst SYSTEM_DEVICESGET;
+replace GCFContainer/SYSTEM_DEVICES_GET_RESULT =aa3d8ecd
++    public static final GCFConst SYSTEM_DEVICES_GET_RESULT;
+replace GCFContainer/SYSTEM_DEVICES_LIST =cd2066ff
++    public static final GCFConst SYSTEM_DEVICES_LIST;
+replace GCFContainer/SYSTEM_LANGUAGEGET =9c20911f
++    public static final GCFConst SYSTEM_LANGUAGEGET;
+replace GCFContainer/SYSTEM_LANGUAGE_GET_RESULT =e938920b
++    public static final GCFConst SYSTEM_LANGUAGE_GET_RESULT;
+replace GCFContainer/SYSTEM_LANGUAGE =516fea55
++    public static final GCFConst SYSTEM_LANGUAGE;
+replace GCFContainer/SYSTEM_LISTHIDE =67a026ab
++    public static final GCFConst SYSTEM_LISTHIDE;
+replace GCFContainer/SYSTEM_LIST_HIDE_RESULT =263349ef
++    public static final GCFConst SYSTEM_LIST_HIDE_RESULT;
+replace GCFContainer/SYSTEM_LISTLINEDATAGET =22bce8d8
++    public static final GCFConst SYSTEM_LISTLINEDATAGET;
+replace GCFContainer/LINE_NUMBER =cc146f2b
++    public static final GCFConst LINE_NUMBER;
+replace GCFContainer/SYSTEM_LIST_LINE_DATA_GET_RESULT =5c082be1
++    public static final GCFConst SYSTEM_LIST_LINE_DATA_GET_RESULT;
+replace GCFContainer/LINE_TEXT =654251f6
++    public static final GCFConst LINE_TEXT;
+replace GCFContainer/LINE_INDEX =ede772f2
++    public static final GCFConst LINE_INDEX;
+replace GCFContainer/SYSTEM_LISTLINEGET =f7802f16
++    public static final GCFConst SYSTEM_LISTLINEGET;
+replace GCFContainer/SYSTEM_LIST_LINE_GET_RESULT =8d4d410d
++    public static final GCFConst SYSTEM_LIST_LINE_GET_RESULT;
+replace GCFContainer/SYSTEM_LISTLINESET =5df617e2
++    public static final GCFConst SYSTEM_LISTLINESET;
+replace GCFContainer/SYSTEM_LIST_LINE_NUMBER =6474d774
++    public static final GCFConst SYSTEM_LIST_LINE_NUMBER;
+replace GCFContainer/SYSTEM_LIST_LINE_SET_RESULT =1e76bfbe
++    public static final GCFConst SYSTEM_LIST_LINE_SET_RESULT;
+replace GCFContainer/SYSTEM_LIST_LINE_STRING =cac6f12a
++    public static final GCFConst SYSTEM_LIST_LINE_STRING;
+replace GCFContainer/SYSTEM_LISTPAGESET =32f57d68
++    public static final GCFConst SYSTEM_LISTPAGESET;
+replace GCFContainer/SYSTEM_LIST_PAGE =8cd811ac
++    public static final GCFConst SYSTEM_LIST_PAGE;
+replace GCFContainer/SYSTEM_LIST_PAGE_SET_RESULT =2eb309b1
++    public static final GCFConst SYSTEM_LIST_PAGE_SET_RESULT;
+replace GCFContainer/SYSTEM_LISTSHOW =2e8f8854
++    public static final GCFConst SYSTEM_LISTSHOW;
+replace GCFContainer/LIST_COLUMN =64159c76
++    public static final GCFConst LIST_COLUMN;
+replace GCFContainer/LIST_MODE =ee05c804
++    public static final GCFConst LIST_MODE;
+replace GCFContainer/SYSTEM_LIST_SHOW_RESULT =fdb16830
++    public static final GCFConst SYSTEM_LIST_SHOW_RESULT;
+replace GCFContainer/SYSTEM_SESSIONEND =dcc890d5
++    public static final GCFConst SYSTEM_SESSIONEND;
+replace GCFContainer/SYSTEM_SESSION_END_RESULT =288094d7
++    public static final GCFConst SYSTEM_SESSION_END_RESULT;
+replace GCFContainer/SYSTEM_SESSIONSTART =55f20aa7
++    public static final GCFConst SYSTEM_SESSIONSTART;
+replace GCFContainer/SYSTEM_SESSION_START_RESULT =f65ed8bd
++    public static final GCFConst SYSTEM_SESSION_START_RESULT;
+replace GCFContainer/SYSTEM_SESSIONSTARTEXTENDED =26cb7472
++    public static final GCFConst SYSTEM_SESSIONSTARTEXTENDED;
+replace GCFContainer/SYSTEM_VIDEO_APPLICATION =ac12f0c4
++    public static final GCFConst SYSTEM_VIDEO_APPLICATION;
+replace GCFContainer/SYSTEM_SESSIONWAIT =081494b9
++    public static final GCFConst SYSTEM_SESSIONWAIT;
+replace GCFContainer/SYSTEM_SESSION_WAIT_RESULT =44d1ea2b
++    public static final GCFConst SYSTEM_SESSION_WAIT_RESULT;
+replace GCFContainer/SYSTEM_SETTINGSGET =de94552d
++    public static final GCFConst SYSTEM_SETTINGSGET;
+replace GCFContainer/SYSTEM_SETTINGS_GET_RESULT =9c6ef504
++    public static final GCFConst SYSTEM_SETTINGS_GET_RESULT;
+replace GCFContainer/SYSTEM_SETTINGS_BEEP =b1f4cde5
++    public static final GCFConst SYSTEM_SETTINGS_BEEP;
+replace GCFContainer/SYSTEM_SETTINGS_EXPERT =118d912d
++    public static final GCFConst SYSTEM_SETTINGS_EXPERT;
+replace GCFContainer/SYSTEM_SETTINGS_QUICKMODE =d1b6d79e
++    public static final GCFConst SYSTEM_SETTINGS_QUICKMODE;
+replace GCFContainer/SYSTEM_SETTINGS_MAPSCALE =e1ef922b
++    public static final GCFConst SYSTEM_SETTINGS_MAPSCALE;
+replace GCFContainer/SYSTEM_STATESET =9fc8f17f
++    public static final GCFConst SYSTEM_STATESET;
+replace GCFContainer/SYSTEM_STATE =78384c77
++    public static final GCFConst SYSTEM_STATE;
+replace GCFContainer/SYSTEM_STATE_ACTION =9c12d792
++    public static final GCFConst SYSTEM_STATE_ACTION;
+replace GCFContainer/SYSTEM_STATE_RESULT =9182ce4d
++    public static final GCFConst SYSTEM_STATE_RESULT;
+replace GCFContainer/SYSTEM_TEFILERELEASE =f49bec4a
++    public static final GCFConst SYSTEM_TEFILERELEASE;
+replace GCFContainer/TE_CATEGORY =00df54c1
++    public static final GCFConst TE_CATEGORY;
+replace GCFContainer/SYSTEM_TE_FILE_RELEASE_RESULT =6bf81b8e
++    public static final GCFConst SYSTEM_TE_FILE_RELEASE_RESULT;
+replace GCFContainer/SYSTEM_TEFILEREQUEST =26dcf91e
++    public static final GCFConst SYSTEM_TEFILEREQUEST;
+replace GCFContainer/SYSTEM_TE_FILE_REQUEST_RESULT =9cad3b2e
++    public static final GCFConst SYSTEM_TE_FILE_REQUEST_RESULT;
+replace GCFContainer/SYSTEM_TEXTCLEAR =eb283365
++    public static final GCFConst SYSTEM_TEXTCLEAR;
+replace GCFContainer/TEXT_TYPE =33abeef7
++    public static final GCFConst TEXT_TYPE;
+replace GCFContainer/SYSTEM_TEXT_CLEAR_RESULT =18ff1491
++    public static final GCFConst SYSTEM_TEXT_CLEAR_RESULT;
+replace GCFContainer/SYSTEM_TEXTDISPLAY =4fa801f4
++    public static final GCFConst SYSTEM_TEXTDISPLAY;
+replace GCFContainer/HEADLINE =823fbbbf
++    public static final GCFConst HEADLINE;
+replace GCFContainer/TEXT =b5b4456f
++    public static final GCFConst TEXT;
+replace GCFContainer/SYSTEM_TEXT_DISPLAY_RESULT =e699bc6c
++    public static final GCFConst SYSTEM_TEXT_DISPLAY_RESULT;
+replace GCFContainer/SYSTEM_TEXTHIGHLIGHT =a30b1b6c
++    public static final GCFConst SYSTEM_TEXTHIGHLIGHT;
+replace GCFContainer/SYSTEM_TEXT_HIGHLIGHT_RESULT =70b4a2a0
++    public static final GCFConst SYSTEM_TEXT_HIGHLIGHT_RESULT;
+replace GCFContainer/SYSTEM_VARIANTGET =2e29ab96
++    public static final GCFConst SYSTEM_VARIANTGET;
+replace GCFContainer/SYSTEM_VARIANT_GET_RESULT =a4078620
++    public static final GCFConst SYSTEM_VARIANT_GET_RESULT;
+replace GCFContainer/SYSTEM_VARIANT =c67adef2
++    public static final GCFConst SYSTEM_VARIANT;
+replace GCFContainer/SYSTEM_VEDATAGET =2f2f9deb
++    public static final GCFConst SYSTEM_VEDATAGET;
+replace GCFContainer/SYSTEM_VE_DATA_GET_RESULT =a2524840
++    public static final GCFConst SYSTEM_VE_DATA_GET_RESULT;
+replace GCFContainer/VE_CATEGORY =78b423fb
++    public static final GCFConst VE_CATEGORY;
+replace GCFContainer/SYSTEM_VEDELETE =1f1310c5
++    public static final GCFConst SYSTEM_VEDELETE;
+replace GCFContainer/SYSTEM_VE_DELETE_RESULT =52ad64cd
++    public static final GCFConst SYSTEM_VE_DELETE_RESULT;
+replace GCFContainer/SYSTEM_VELISTGET =bf7738e5
++    public static final GCFConst SYSTEM_VELISTGET;
+replace GCFContainer/SYSTEM_VE_LIST_GET_RESULT =ecaa8542
++    public static final GCFConst SYSTEM_VE_LIST_GET_RESULT;
+replace GCFContainer/VE_ID_LIST =691964c6
++    public static final GCFConst VE_ID_LIST;
+replace GCFContainer/SYSTEM_VIDEOGET =67609f17
++    public static final GCFConst SYSTEM_VIDEOGET;
+replace GCFContainer/SYSTEM_VIDEO_GET_RESULT =dddbad9c
++    public static final GCFConst SYSTEM_VIDEO_GET_RESULT;
+replace GCFContainer/SYSTEM_VIDEOSET =d5783b91
++    public static final GCFConst SYSTEM_VIDEOSET;
+replace GCFContainer/SYSTEM_VIDEO_SET_RESULT =d8c983df
++    public static final GCFConst SYSTEM_VIDEO_SET_RESULT;
+replace GCFContainer/TUNER_CATEGORYSEARCHNEXT =8313e61b
++    public static final GCFConst TUNER_CATEGORYSEARCHNEXT;
+replace GCFContainer/TUNER_CATEGORY_SEARCH_NEXT_RESULT =9b81cf28
++    public static final GCFConst TUNER_CATEGORY_SEARCH_NEXT_RESULT;
+replace GCFContainer/TUNER_CATEGORYSEARCHPREVIOUS =67d297ec
++    public static final GCFConst TUNER_CATEGORYSEARCHPREVIOUS;
+replace GCFContainer/TUNER_CATEGORY_SEARCH_PREVIOUS_RESULT =ae49042c
++    public static final GCFConst TUNER_CATEGORY_SEARCH_PREVIOUS_RESULT;
+replace GCFContainer/TUNER_CATEGORYSET =e643ec06
++    public static final GCFConst TUNER_CATEGORYSET;
+replace GCFContainer/TUNER_CATEGORY_ID =9569c531
++    public static final GCFConst TUNER_CATEGORY_ID;
+replace GCFContainer/TUNER_CATEGORY_SET_RESULT =ae4e04d8
++    public static final GCFConst TUNER_CATEGORY_SET_RESULT;
+replace GCFContainer/TUNER_FREQUENCYSET =7c9e00d4
++    public static final GCFConst TUNER_FREQUENCYSET;
+replace GCFContainer/TUNER_FREQUENCY =ff0a11e7
++    public static final GCFConst TUNER_FREQUENCY;
+replace GCFContainer/TUNER_WAVEBAND =dc9cbb0a
++    public static final GCFConst TUNER_WAVEBAND;
+replace GCFContainer/TUNER_FREQUENCY_SET_RESULT =cc7a9f40
++    public static final GCFConst TUNER_FREQUENCY_SET_RESULT;
+replace GCFContainer/TUNER_STATIONLISTRESCAN =a3b1266b
++    public static final GCFConst TUNER_STATIONLISTRESCAN;
+replace GCFContainer/TUNER_STATION_LIST_RESCAN_RESULT =1a9fcf96
++    public static final GCFConst TUNER_STATION_LIST_RESCAN_RESULT;
+replace GCFContainer/TUNER_STATIONSEARCHNEXT =8cab7925
++    public static final GCFConst TUNER_STATIONSEARCHNEXT;
+replace GCFContainer/TUNER_STATION_SEARCH_NEXT_RESULT =0c537c76
++    public static final GCFConst TUNER_STATION_SEARCH_NEXT_RESULT;
+replace GCFContainer/TUNER_STATIONSEARCHPREVIOUS =7e78c2b8
++    public static final GCFConst TUNER_STATIONSEARCHPREVIOUS;
+replace GCFContainer/TUNER_STATION_SEARCH_PREVIOUS_RESULT =a1752f9b
++    public static final GCFConst TUNER_STATION_SEARCH_PREVIOUS_RESULT;
+replace GCFContainer/TUNER_STATIONSET =23f39935
++    public static final GCFConst TUNER_STATIONSET;
+replace GCFContainer/TUNER_STATION_ID =4b9e7633
++    public static final GCFConst TUNER_STATION_ID;
+replace GCFContainer/TUNER_STATION_SET_RESULT =29280309
++    public static final GCFConst TUNER_STATION_SET_RESULT;
+replace GCFContainer/TUNER_STATIONSTORE =e3da946c
++    public static final GCFConst TUNER_STATIONSTORE;
+replace GCFContainer/TUNER_STATION_STORE_RESULT =b5005ac4
++    public static final GCFConst TUNER_STATION_STORE_RESULT;
+replace GCFContainer/TUNER_TRAFFICPROGRAMREADOUT =e3b59a49
++    public static final GCFConst TUNER_TRAFFICPROGRAMREADOUT;
+replace GCFContainer/TUNER_TRAFFIC_PROGRAM_READOUT_RESULT =98a3dad7
++    public static final GCFConst TUNER_TRAFFIC_PROGRAM_READOUT_RESULT;
+replace GCFContainer/TUNER_TRAFFICPROGRAMSET =f078e996
++    public static final GCFConst TUNER_TRAFFICPROGRAMSET;
+replace GCFContainer/TUNER_TP_SET =f86e9a58
++    public static final GCFConst TUNER_TP_SET;
+replace GCFContainer/TUNER_TRAFFIC_PROGRAM_SET_RESULT =226be2fb
++    public static final GCFConst TUNER_TRAFFIC_PROGRAM_SET_RESULT;
+replace GCFContainer/TUNER_VECREATE =d55926ea
++    public static final GCFConst TUNER_VECREATE;
+replace GCFContainer/TUNER_VE_CREATE_RESULT =b95bd41a
++    public static final GCFConst TUNER_VE_CREATE_RESULT;
+replace GCFContainer/TUNER_WAVEBANDSET =462429f6
++    public static final GCFConst TUNER_WAVEBANDSET;
+replace GCFContainer/TUNER_WAVEBAND_SET_RESULT =c413efb8
++    public static final GCFConst TUNER_WAVEBAND_SET_RESULT;
+replace GCFContainer/TV_STATIONSEARCHNEXT =723e0b5f
++    public static final GCFConst TV_STATIONSEARCHNEXT;
+replace GCFContainer/TV_STATIONSEARCHPREVIOUS =e06017ad
++    public static final GCFConst TV_STATIONSEARCHPREVIOUS;
+add after GCFContainer/TV_STATIONSEARCHPREVIOUS
++    public static final GCFConst CURSOR_START;
++    public static final GCFConst CURSOR_STOP;
++    public static final GCFConst DEST_CONFIRM;
+replace GCFContainer/ADB_CATEGORY_LOC_NONE =09c7b052
++    public static final GCFConst ADB_CATEGORY_LOC_NONE;
+replace GCFContainer/ADB_CATEGORY_LOC_PRIVATE =82520bf9
++    public static final GCFConst ADB_CATEGORY_LOC_PRIVATE;
+replace GCFContainer/ADB_CATEGORY_LOC_WORK =03c4c78e
++    public static final GCFConst ADB_CATEGORY_LOC_WORK;
+replace GCFContainer/ADB_RESULT_BUSY =49643714
++    public static final GCFConst ADB_RESULT_BUSY;
+replace GCFContainer/ADB_RESULT_DISABLED =574aa73b
++    public static final GCFConst ADB_RESULT_DISABLED;
+replace GCFContainer/ADB_RESULT_EMPTY =06b4408b
++    public static final GCFConst ADB_RESULT_EMPTY;
+replace GCFContainer/ADB_RESULT_ERROR =0939f00d
++    public static final GCFConst ADB_RESULT_ERROR;
+replace GCFContainer/ADB_RESULT_NO_NAVI_DVD =a0a0e644
++    public static final GCFConst ADB_RESULT_NO_NAVI_DVD;
+replace GCFContainer/ADB_RESULT_OK =4136b571
++    public static final GCFConst ADB_RESULT_OK;
+replace GCFContainer/ADB_RESULT_TIMEOUT =8c8d11fa
++    public static final GCFConst ADB_RESULT_TIMEOUT;
+replace GCFContainer/DESTINATION_STATUS_AVAILABLE =0b19b655
++    public static final GCFConst DESTINATION_STATUS_AVAILABLE;
+replace GCFContainer/DESTINATION_STATUS_NAVIGABLE =57ed65ef
++    public static final GCFConst DESTINATION_STATUS_NAVIGABLE;
+replace GCFContainer/DESTINATION_STATUS_NOT_AVAILABLE =cf76bf9e
++    public static final GCFConst DESTINATION_STATUS_NOT_AVAILABLE;
+replace GCFContainer/DESTINATION_STATUS_NOT_NAVIGABLE =6d636428
++    public static final GCFConst DESTINATION_STATUS_NOT_NAVIGABLE;
+replace GCFContainer/ADB_LIST_MODE_ADB =7679e04c
++    public static final GCFConst ADB_LIST_MODE_ADB;
+replace GCFContainer/ADB_LIST_MODE_MP =195e1f83
++    public static final GCFConst ADB_LIST_MODE_MP;
+replace GCFContainer/ADB_LIST_MODE_NAVI =2b68fd8c
++    public static final GCFConst ADB_LIST_MODE_NAVI;
+replace GCFContainer/ADB_LIST_MODE_PHONE =794fe558
++    public static final GCFConst ADB_LIST_MODE_PHONE;
+replace GCFContainer/ADB_CATEGORY_PHONE_FIX =63edbf8d
++    public static final GCFConst ADB_CATEGORY_PHONE_FIX;
+replace GCFContainer/ADB_CATEGORY_PHONE_MOBILE =53617358
++    public static final GCFConst ADB_CATEGORY_PHONE_MOBILE;
+replace GCFContainer/ADB_CATEGORY_PHONE_NONE =d1434e92
++    public static final GCFConst ADB_CATEGORY_PHONE_NONE;
+replace GCFContainer/PHONE_NUMBER_AMBIGUOUS =f458eedb
++    public static final GCFConst PHONE_NUMBER_AMBIGUOUS;
+replace GCFContainer/PHONE_NUMBER_NOT_AMBIGUOUS =0935a99b
++    public static final GCFConst PHONE_NUMBER_NOT_AMBIGUOUS;
+replace GCFContainer/PHONE_NUMBER_NOT_AVAILABLE =68782057
++    public static final GCFConst PHONE_NUMBER_NOT_AVAILABLE;
+replace GCFContainer/MEDIA_DEVICE_ALL =492d6698
++    public static final GCFConst MEDIA_DEVICE_ALL;
+replace GCFContainer/MEDIA_DEVICE_BT =04cd3db4
++    public static final GCFConst MEDIA_DEVICE_BT;
+replace GCFContainer/MEDIA_DEVICE_CD =d543aa14
++    public static final GCFConst MEDIA_DEVICE_CD;
+replace GCFContainer/MEDIA_DEVICE_CDC =0d87da49
++    public static final GCFConst MEDIA_DEVICE_CDC;
+replace GCFContainer/MEDIA_DEVICE_DVD =93f2f327
++    public static final GCFConst MEDIA_DEVICE_DVD;
+replace GCFContainer/MEDIA_DEVICE_DVDC =1964d890
++    public static final GCFConst MEDIA_DEVICE_DVDC;
+replace GCFContainer/MEDIA_DEVICE_EXT =fee54a10
++    public static final GCFConst MEDIA_DEVICE_EXT;
+replace GCFContainer/MEDIA_DEVICE_JUKEBOX =f766252b
++    public static final GCFConst MEDIA_DEVICE_JUKEBOX;
+replace GCFContainer/MEDIA_DEVICE_SD =daae0e51
++    public static final GCFConst MEDIA_DEVICE_SD;
+replace GCFContainer/MEDIA_RESULT_BUSY =2ca171a0
++    public static final GCFConst MEDIA_RESULT_BUSY;
+replace GCFContainer/MEDIA_RESULT_DISABLED =809a03ad
++    public static final GCFConst MEDIA_RESULT_DISABLED;
+replace GCFContainer/MEDIA_RESULT_EMPTY =74826e6e
++    public static final GCFConst MEDIA_RESULT_EMPTY;
+replace GCFContainer/MEDIA_RESULT_ERROR =bc79fb2e
++    public static final GCFConst MEDIA_RESULT_ERROR;
+replace GCFContainer/MEDIA_RESULT_INVALID =ecf0fe5e
++    public static final GCFConst MEDIA_RESULT_INVALID;
+replace GCFContainer/MEDIA_RESULT_NOT_READABLE =7667f47c
++    public static final GCFConst MEDIA_RESULT_NOT_READABLE;
+replace GCFContainer/MEDIA_RESULT_OK =91ab7206
++    public static final GCFConst MEDIA_RESULT_OK;
+replace GCFContainer/MEDIA_RESULT_RANGE_ERROR =49958ff4
++    public static final GCFConst MEDIA_RESULT_RANGE_ERROR;
+replace GCFContainer/MEDIA_RESULT_TIMEOUT =436ab8d8
++    public static final GCFConst MEDIA_RESULT_TIMEOUT;
+replace GCFContainer/MEDIA_MEDIUMSTORE_RESULT_ERROR =5beed692
++    public static final GCFConst MEDIA_MEDIUMSTORE_RESULT_ERROR;
+replace GCFContainer/MEDIA_MEDIUMSTORE_RESULT_NO_ID =17cc5702
++    public static final GCFConst MEDIA_MEDIUMSTORE_RESULT_NO_ID;
+replace GCFContainer/MEDIA_MEDIUMSTORE_RESULT_NO_MEMORY =42d00e63
++    public static final GCFConst MEDIA_MEDIUMSTORE_RESULT_NO_MEMORY;
+replace GCFContainer/MEDIA_MEDIUMSTORE_RESULT_OK =e4d131e1
++    public static final GCFConst MEDIA_MEDIUMSTORE_RESULT_OK;
+replace GCFContainer/MEDIA_MEDIUMSTORE_RESULT_STORED =05d6f7a3
++    public static final GCFConst MEDIA_MEDIUMSTORE_RESULT_STORED;
+replace GCFContainer/MEDIA_MEDIUMSTORE_RESULT_TIMEOUT =436e7707
++    public static final GCFConst MEDIA_MEDIUMSTORE_RESULT_TIMEOUT;
+replace GCFContainer/PLAYMODE_INTRO_OFF =46dbc343
++    public static final GCFConst PLAYMODE_INTRO_OFF;
+replace GCFContainer/PLAYMODE_INTRO_ON =8a685c26
++    public static final GCFConst PLAYMODE_INTRO_ON;
+replace GCFContainer/PLAYMODE_MIX_OFF =fb0b2e4b
++    public static final GCFConst PLAYMODE_MIX_OFF;
+replace GCFContainer/PLAYMODE_MIX_ON =9a254815
++    public static final GCFConst PLAYMODE_MIX_ON;
+replace GCFContainer/PLAYMODE_REPEAT_DEVICE =f9a9b2aa
++    public static final GCFConst PLAYMODE_REPEAT_DEVICE;
+replace GCFContainer/PLAYMODE_REPEAT_DIRECTORY =536b3fd7
++    public static final GCFConst PLAYMODE_REPEAT_DIRECTORY;
+replace GCFContainer/PLAYMODE_REPEAT_OFF =879ef7f2
++    public static final GCFConst PLAYMODE_REPEAT_OFF;
+replace GCFContainer/PLAYMODE_REPEAT_TRACK =980dce7f
++    public static final GCFConst PLAYMODE_REPEAT_TRACK;
+replace GCFContainer/NAVI_RESULT_DISABLED =98239c6c
++    public static final GCFConst NAVI_RESULT_DISABLED;
+replace GCFContainer/NAVI_RESULT_ERROR =18fbd579
++    public static final GCFConst NAVI_RESULT_ERROR;
+replace GCFContainer/NAVI_RESULT_INVALID =7fcc77a7
++    public static final GCFConst NAVI_RESULT_INVALID;
+replace GCFContainer/NAVI_RESULT_NO_DVD =6b70515c
++    public static final GCFConst NAVI_RESULT_NO_DVD;
+replace GCFContainer/NAVI_RESULT_OK =638ab0b4
++    public static final GCFConst NAVI_RESULT_OK;
+replace GCFContainer/NAVI_RESULT_SEASONAL_RESTRICTION =74f8271f
++    public static final GCFConst NAVI_RESULT_SEASONAL_RESTRICTION;
+replace GCFContainer/NAVI_RESULT_TIMEOUT =e50adec5
++    public static final GCFConst NAVI_RESULT_TIMEOUT;
+replace GCFContainer/NAVI_RESULT_TOO_LONG =e19920aa
++    public static final GCFConst NAVI_RESULT_TOO_LONG;
+replace GCFContainer/DESTINATION_TYPE_CENTER =fb33283c
++    public static final GCFConst DESTINATION_TYPE_CENTER;
+replace GCFContainer/DESTINATION_TYPE_CHOME_OR_SUB =7fcf0b92
++    public static final GCFConst DESTINATION_TYPE_CHOME_OR_SUB;
+replace GCFContainer/DESTINATION_TYPE_CITY =f41850d3
++    public static final GCFConst DESTINATION_TYPE_CITY;
+replace GCFContainer/DESTINATION_TYPE_CITY_FOR_COUNTRY =23e4d197
++    public static final GCFConst DESTINATION_TYPE_CITY_FOR_COUNTRY;
+replace GCFContainer/DESTINATION_TYPE_CITY_FOR_PREFECTURE =6bfdae87
++    public static final GCFConst DESTINATION_TYPE_CITY_FOR_PREFECTURE;
+replace GCFContainer/DESTINATION_TYPE_CITY_FOR_PROVINCE =baa76a9c
++    public static final GCFConst DESTINATION_TYPE_CITY_FOR_PROVINCE;
+replace GCFContainer/DESTINATION_TYPE_COUNTRY =f5df8d4f
++    public static final GCFConst DESTINATION_TYPE_COUNTRY;
+replace GCFContainer/DESTINATION_TYPE_DISTRICT =30889b1a
++    public static final GCFConst DESTINATION_TYPE_DISTRICT;
+replace GCFContainer/DESTINATION_TYPE_HOUSENR =0b6870b0
++    public static final GCFConst DESTINATION_TYPE_HOUSENR;
+replace GCFContainer/DESTINATION_TYPE_HOUSENR_I =e655c15d
++    public static final GCFConst DESTINATION_TYPE_HOUSENR_I;
+replace GCFContainer/DESTINATION_TYPE_HOUSENR_II =b1b33d93
++    public static final GCFConst DESTINATION_TYPE_HOUSENR_II;
+replace GCFContainer/DESTINATION_TYPE_HOUSENR_III =958f8026
++    public static final GCFConst DESTINATION_TYPE_HOUSENR_III;
+replace GCFContainer/DESTINATION_TYPE_INTERSECTION =df0382fb
++    public static final GCFConst DESTINATION_TYPE_INTERSECTION;
+replace GCFContainer/DESTINATION_TYPE_LAST_DEST =eda69dc0
++    public static final GCFConst DESTINATION_TYPE_LAST_DEST;
+replace GCFContainer/DESTINATION_TYPE_MAP_CODE =6c6cdbfb
++    public static final GCFConst DESTINATION_TYPE_MAP_CODE;
+replace GCFContainer/DESTINATION_TYPE_PHONE_NUMBER =365c50cf
++    public static final GCFConst DESTINATION_TYPE_PHONE_NUMBER;
+replace GCFContainer/DESTINATION_TYPE_PLACE_NAME =444f5fbb
++    public static final GCFConst DESTINATION_TYPE_PLACE_NAME;
+replace GCFContainer/DESTINATION_TYPE_POI_CATEGORY =0e667c39
++    public static final GCFConst DESTINATION_TYPE_POI_CATEGORY;
+replace GCFContainer/DESTINATION_TYPE_POI_FOR_PREFECTURE =91ea2b5d
++    public static final GCFConst DESTINATION_TYPE_POI_FOR_PREFECTURE;
+replace GCFContainer/DESTINATION_TYPE_POI_FOR_PROVINCE =8da70a6e
++    public static final GCFConst DESTINATION_TYPE_POI_FOR_PROVINCE;
+replace GCFContainer/DESTINATION_TYPE_POI_NAME =17ac9b94
++    public static final GCFConst DESTINATION_TYPE_POI_NAME;
+replace GCFContainer/DESTINATION_TYPE_POI_TYPE =c5db5df2
++    public static final GCFConst DESTINATION_TYPE_POI_TYPE;
+replace GCFContainer/DESTINATION_TYPE_POI_VALUE =6d0d3f82
++    public static final GCFConst DESTINATION_TYPE_POI_VALUE;
+replace GCFContainer/DESTINATION_TYPE_POICITY =dfcde1fe
++    public static final GCFConst DESTINATION_TYPE_POICITY;
+replace GCFContainer/DESTINATION_TYPE_PREFECTURE =0d0dd039
++    public static final GCFConst DESTINATION_TYPE_PREFECTURE;
+replace GCFContainer/DESTINATION_TYPE_PREFECTURE_AND_CITY =c5d31fee
++    public static final GCFConst DESTINATION_TYPE_PREFECTURE_AND_CITY;
+replace GCFContainer/DESTINATION_TYPE_PROVINCE =b5888df6
++    public static final GCFConst DESTINATION_TYPE_PROVINCE;
+replace GCFContainer/DESTINATION_TYPE_STREET =2ac9a705
++    public static final GCFConst DESTINATION_TYPE_STREET;
+replace GCFContainer/DESTINATION_TYPE_STREET_FOR_CITY =999a1dc4
++    public static final GCFConst DESTINATION_TYPE_STREET_FOR_CITY;
+replace GCFContainer/DESTINATION_TYPE_STREET_FOR_DISTRICT =6856a8e0
++    public static final GCFConst DESTINATION_TYPE_STREET_FOR_DISTRICT;
+replace GCFContainer/DESTINATION_TYPE_STREET_FOR_VICINITY =7372e179
++    public static final GCFConst DESTINATION_TYPE_STREET_FOR_VICINITY;
+replace GCFContainer/DESTINATION_TYPE_TOP_DEST =7ede1044
++    public static final GCFConst DESTINATION_TYPE_TOP_DEST;
+replace GCFContainer/DESTINATION_TYPE_ZIP =803b3238
++    public static final GCFConst DESTINATION_TYPE_ZIP;
+replace GCFContainer/DESTINATION_TYPE_ZIP_FOR_COUNTRY =019e4a7d
++    public static final GCFConst DESTINATION_TYPE_ZIP_FOR_COUNTRY;
+replace GCFContainer/DESTINATION_DATA_TYPE_ALPHA_NUMERIC =bd43acc0
++    public static final GCFConst DESTINATION_DATA_TYPE_ALPHA_NUMERIC;
+replace GCFContainer/DESTINATION_DATA_TYPE_NUMERIC =ec46c253
++    public static final GCFConst DESTINATION_DATA_TYPE_NUMERIC;
+replace GCFContainer/DESTINATION_DATA_TYPE_UNKNOWN =6d3ea089
++    public static final GCFConst DESTINATION_DATA_TYPE_UNKNOWN;
+replace GCFContainer/COLUMN_ORTHO =833eab70
++    public static final GCFConst COLUMN_ORTHO;
+replace GCFContainer/COLUMN_ORTHO_PHONETICS =91542ba6
++    public static final GCFConst COLUMN_ORTHO_PHONETICS;
+replace GCFContainer/NAVI_DESTINATION_AMBIGUOUS =e32e763a
++    public static final GCFConst NAVI_DESTINATION_AMBIGUOUS;
+replace GCFContainer/NAVI_DESTINATION_INVALID =bad072f8
++    public static final GCFConst NAVI_DESTINATION_INVALID;
+replace GCFContainer/NAVI_DESTINATION_NOT_AMBIGUOUS =1b6ae821
++    public static final GCFConst NAVI_DESTINATION_NOT_AMBIGUOUS;
+replace GCFContainer/CODING_BASE64 =21228a68
++    public static final GCFConst CODING_BASE64;
+replace GCFContainer/CODING_HEX =a2e32e64
++    public static final GCFConst CODING_HEX;
+replace GCFContainer/FILE_TYPE_SCL =ce2ec0bc
++    public static final GCFConst FILE_TYPE_SCL;
+replace GCFContainer/FILE_TYPE_SCT =835dfffa
++    public static final GCFConst FILE_TYPE_SCT;
+replace GCFContainer/FILE_TYPE_SML =aa1a718c
++    public static final GCFConst FILE_TYPE_SML;
+replace GCFContainer/FILE_TYPE_TEF =1e9104fa
++    public static final GCFConst FILE_TYPE_TEF;
+replace GCFContainer/FILE_TYPE_UNKNOWN =2a20c8fc
++    public static final GCFConst FILE_TYPE_UNKNOWN;
+replace GCFContainer/FULL_WORD =22afeced
++    public static final GCFConst FULL_WORD;
+replace GCFContainer/SPELLING =e31d5be3
++    public static final GCFConst SPELLING;
+replace GCFContainer/FILE_STATUS_AVAILABLE =afb583cb
++    public static final GCFConst FILE_STATUS_AVAILABLE;
+replace GCFContainer/FILE_STATUS_PROVIDING_NOT_FINISHED =56a93ad1
++    public static final GCFConst FILE_STATUS_PROVIDING_NOT_FINISHED;
+replace GCFContainer/NAVI_GUIDANCE_START =76f0a5bb
++    public static final GCFConst NAVI_GUIDANCE_START;
+replace GCFContainer/NAVI_GUIDANCE_STOP =3186c269
++    public static final GCFConst NAVI_GUIDANCE_STOP;
+replace GCFContainer/NAVI_GUIDANCE_STATUS_ACTIVE =3e0529f7
++    public static final GCFConst NAVI_GUIDANCE_STATUS_ACTIVE;
+replace GCFContainer/NAVI_GUIDANCE_STATUS_INACTIVE =238564fb
++    public static final GCFConst NAVI_GUIDANCE_STATUS_INACTIVE;
+replace GCFContainer/MAP_OPTIONS_BIRDVIEW =4386a01c
++    public static final GCFConst MAP_OPTIONS_BIRDVIEW;
+replace GCFContainer/MAP_OPTIONS_DAY =7308538e
++    public static final GCFConst MAP_OPTIONS_DAY;
+replace GCFContainer/MAP_OPTIONS_DESTINATION =54090be0
++    public static final GCFConst MAP_OPTIONS_DESTINATION;
+replace GCFContainer/MAP_OPTIONS_DETAIL =0043c086
++    public static final GCFConst MAP_OPTIONS_DETAIL;
+replace GCFContainer/MAP_OPTIONS_DIRECTION_AUTOMATIC =19f0f4da
++    public static final GCFConst MAP_OPTIONS_DIRECTION_AUTOMATIC;
+replace GCFContainer/MAP_OPTIONS_DIRECTION_DRIVING =c6698c00
++    public static final GCFConst MAP_OPTIONS_DIRECTION_DRIVING;
+replace GCFContainer/MAP_OPTIONS_DIRECTION_NORTH =7dd3c0f5
++    public static final GCFConst MAP_OPTIONS_DIRECTION_NORTH;
+replace GCFContainer/MAP_OPTIONS_FRONT_WIDE =3b3015c2
++    public static final GCFConst MAP_OPTIONS_FRONT_WIDE;
+replace GCFContainer/MAP_OPTIONS_NIGHT =6443f321
++    public static final GCFConst MAP_OPTIONS_NIGHT;
+replace GCFContainer/MAP_OPTIONS_OVERVIEW =bff34ff7
++    public static final GCFConst MAP_OPTIONS_OVERVIEW;
+replace GCFContainer/MAP_OPTIONS_OVERVIEW_3D =9ab9aa78
++    public static final GCFConst MAP_OPTIONS_OVERVIEW_3D;
+replace GCFContainer/MAP_OPTIONS_POSITION =0be5902a
++    public static final GCFConst MAP_OPTIONS_POSITION;
+replace GCFContainer/MAP_OPTIONS_POSITION_3D =5b6e3b72
++    public static final GCFConst MAP_OPTIONS_POSITION_3D;
+replace GCFContainer/MAP_OPTIONS_SPLIT_OFF =4be70680
++    public static final GCFConst MAP_OPTIONS_SPLIT_OFF;
+replace GCFContainer/MAP_OPTIONS_SPLIT_ON =aa7162aa
++    public static final GCFConst MAP_OPTIONS_SPLIT_ON;
+replace GCFContainer/MAP_OPTIONS_ZOOM_AUTOMATIC_OFF =9956fa1b
++    public static final GCFConst MAP_OPTIONS_ZOOM_AUTOMATIC_OFF;
+replace GCFContainer/MAP_OPTIONS_ZOOM_AUTOMATIC_ON =d09ea6bb
++    public static final GCFConst MAP_OPTIONS_ZOOM_AUTOMATIC_ON;
+replace GCFContainer/MAP_OPTIONS_ZOOM_CROSSING_ON =f273fbe7
++    public static final GCFConst MAP_OPTIONS_ZOOM_CROSSING_ON;
+replace GCFContainer/MAP_OPTIONS_ZOOM_OFF =f60bdf14
++    public static final GCFConst MAP_OPTIONS_ZOOM_OFF;
+replace GCFContainer/NAVI_MAPSCALE_FEET =ef1d1631
++    public static final GCFConst NAVI_MAPSCALE_FEET;
+replace GCFContainer/NAVI_MAPSCALE_KM =07f274c8
++    public static final GCFConst NAVI_MAPSCALE_KM;
+replace GCFContainer/NAVI_MAPSCALE_METER =e725ec5f
++    public static final GCFConst NAVI_MAPSCALE_METER;
+replace GCFContainer/NAVI_MAPSCALE_MILE =8f1a1758
++    public static final GCFConst NAVI_MAPSCALE_MILE;
+replace GCFContainer/NAVI_MAPSCALE_YARD =56fa677e
++    public static final GCFConst NAVI_MAPSCALE_YARD;
+replace GCFContainer/NAVI_MAP_ZOOM_IN =ed31fb30
++    public static final GCFConst NAVI_MAP_ZOOM_IN;
+replace GCFContainer/NAVI_MAP_ZOOM_OUT =8207d5bc
++    public static final GCFConst NAVI_MAP_ZOOM_OUT;
+replace GCFContainer/CURRENT_POSITION =54e733c3
++    public static final GCFConst CURRENT_POSITION;
+replace GCFContainer/NATIONWIDE =06ee0f4e
++    public static final GCFConst NATIONWIDE;
+replace GCFContainer/ON_ROUTE =0d58bedd
++    public static final GCFConst ON_ROUTE;
+replace GCFContainer/OTHER_TOWN =dfe7665e
++    public static final GCFConst OTHER_TOWN;
+replace GCFContainer/POI_PHONE_NUMBER =f01cc40a
++    public static final GCFConst POI_PHONE_NUMBER;
+replace GCFContainer/POI_SHORTCUT =398c022c
++    public static final GCFConst POI_SHORTCUT;
+replace GCFContainer/STOPOVER_POSITION =3d6339aa
++    public static final GCFConst STOPOVER_POSITION;
+replace GCFContainer/TARGET_POSITION =54deabe6
++    public static final GCFConst TARGET_POSITION;
+replace GCFContainer/ACCOMODATION_NAR =0c247d32
++    public static final GCFConst ACCOMODATION_NAR;
+replace GCFContainer/AIRPORT =962952ab
++    public static final GCFConst AIRPORT;
+replace GCFContainer/ATM_NAR =3eb6e270
++    public static final GCFConst ATM_NAR;
+replace GCFContainer/AUDI_DEALER =835e000b
++    public static final GCFConst AUDI_DEALER;
+replace GCFContainer/AUDIDEALER_NAR =ce39e8b5
++    public static final GCFConst AUDIDEALER_NAR;
+replace GCFContainer/CAR_PARK =459a2503
++    public static final GCFConst CAR_PARK;
+replace GCFContainer/COFFEESHOP_NAR =f13d6f1e
++    public static final GCFConst COFFEESHOP_NAR;
+replace GCFContainer/GAS_STATION =2e965084
++    public static final GCFConst GAS_STATION;
+replace GCFContainer/HOSPITAL =d3c3622e
++    public static final GCFConst HOSPITAL;
+replace GCFContainer/HOSPITAL_NAR =89fc6e52
++    public static final GCFConst HOSPITAL_NAR;
+replace GCFContainer/HOTEL =09f165e1
++    public static final GCFConst HOTEL;
+replace GCFContainer/PARKING_NAR =56a2cd9a
++    public static final GCFConst PARKING_NAR;
+replace GCFContainer/PETROLSTATION_DIESEL_NAR =ca7a9cae
++    public static final GCFConst PETROLSTATION_DIESEL_NAR;
+replace GCFContainer/PETROLSTATION_NAR =fad0b67c
++    public static final GCFConst PETROLSTATION_NAR;
+replace GCFContainer/POLICE_NAR =0061342a
++    public static final GCFConst POLICE_NAR;
+replace GCFContainer/RESTAURANT =5f9cbc5e
++    public static final GCFConst RESTAURANT;
+replace GCFContainer/RESTAURANT_NAR =25a17e36
++    public static final GCFConst RESTAURANT_NAR;
+replace GCFContainer/SERVICE_AREA =c11fc9af
++    public static final GCFConst SERVICE_AREA;
+replace GCFContainer/TRAIN_STATION =2d85917e
++    public static final GCFConst TRAIN_STATION;
+replace GCFContainer/ITEM_CHECK_AMBIGUOUS =a0b3e27d
++    public static final GCFConst ITEM_CHECK_AMBIGUOUS;
+replace GCFContainer/ITEM_CHECK_HIERARCHICAL =08c672dc
++    public static final GCFConst ITEM_CHECK_HIERARCHICAL;
+replace GCFContainer/ITEM_CHECK_INVALID =332acee7
++    public static final GCFConst ITEM_CHECK_INVALID;
+replace GCFContainer/ITEM_CHECK_NOT_AMBIGUOUS =294abb77
++    public static final GCFConst ITEM_CHECK_NOT_AMBIGUOUS;
+replace GCFContainer/NAVI_ROUTE_DYNAMIC =e68f5379
++    public static final GCFConst NAVI_ROUTE_DYNAMIC;
+replace GCFContainer/NAVI_ROUTE_FASTEST =c97cb683
++    public static final GCFConst NAVI_ROUTE_FASTEST;
+replace GCFContainer/NAVI_ROUTE_MIXED =f7820509
++    public static final GCFConst NAVI_ROUTE_MIXED;
+replace GCFContainer/NAVI_ROUTE_SHORTEST =376e5673
++    public static final GCFConst NAVI_ROUTE_SHORTEST;
+replace GCFContainer/NAVI_ROUTE_TMC =742f7b23
++    public static final GCFConst NAVI_ROUTE_TMC;
+replace GCFContainer/NAVI_VOICEGUIDANCE_COMPLETE =70d5d222
++    public static final GCFConst NAVI_VOICEGUIDANCE_COMPLETE;
+replace GCFContainer/NAVI_VOICEGUIDANCE_OFF =998d890a
++    public static final GCFConst NAVI_VOICEGUIDANCE_OFF;
+replace GCFContainer/NAVI_VOICEGUIDANCE_ON =5da93918
++    public static final GCFConst NAVI_VOICEGUIDANCE_ON;
+replace GCFContainer/NAVI_VOICEGUIDANCE_REDUCED =5a521162
++    public static final GCFConst NAVI_VOICEGUIDANCE_REDUCED;
+replace GCFContainer/PHONE_RESULT_ERROR =acde62cd
++    public static final GCFConst PHONE_RESULT_ERROR;
+replace GCFContainer/PHONE_RESULT_INVALID =d8cd0c8c
++    public static final GCFConst PHONE_RESULT_INVALID;
+replace GCFContainer/PHONE_RESULT_NO_NET =82c34a1f
++    public static final GCFConst PHONE_RESULT_NO_NET;
+replace GCFContainer/PHONE_RESULT_NO_PHONE =18ae7bab
++    public static final GCFConst PHONE_RESULT_NO_PHONE;
+replace GCFContainer/PHONE_RESULT_NO_PIN =183cb457
++    public static final GCFConst PHONE_RESULT_NO_PIN;
+replace GCFContainer/PHONE_RESULT_NO_PUK =f16d245b
++    public static final GCFConst PHONE_RESULT_NO_PUK;
+replace GCFContainer/PHONE_RESULT_NO_SIM =54012c07
++    public static final GCFConst PHONE_RESULT_NO_SIM;
+replace GCFContainer/PHONE_RESULT_OK =bb443caf
++    public static final GCFConst PHONE_RESULT_OK;
+replace GCFContainer/PHONE_RESULT_PIN_WAIT =063cb8c2
++    public static final GCFConst PHONE_RESULT_PIN_WAIT;
+replace GCFContainer/PHONE_RESULT_TIMEOUT =b3f25043
++    public static final GCFConst PHONE_RESULT_TIMEOUT;
+replace GCFContainer/PHONE_RESULT_TOO_LONG =2a759ed9
++    public static final GCFConst PHONE_RESULT_TOO_LONG;
+replace GCFContainer/PHONE_RESULT_TOO_SHORT =8b644960
++    public static final GCFConst PHONE_RESULT_TOO_SHORT;
+replace GCFContainer/PHONE_NUMBER =46f9c097
++    public static final GCFConst PHONE_NUMBER;
+replace GCFContainer/PIN_NUMBER =a3f96e0a
++    public static final GCFConst PIN_NUMBER;
+replace GCFContainer/PHONE_DELETE_ALL =3b1556ea
++    public static final GCFConst PHONE_DELETE_ALL;
+replace GCFContainer/PHONE_DELETE_SEQUENCE =f48c5ae6
++    public static final GCFConst PHONE_DELETE_SEQUENCE;
+replace GCFContainer/SYSTEM_VIDEO_ADDB =6abe8299
++    public static final GCFConst SYSTEM_VIDEO_ADDB;
+replace GCFContainer/SYSTEM_VIDEO_ADDB_ADDRESS_LIST =f86c31b0
++    public static final GCFConst SYSTEM_VIDEO_ADDB_ADDRESS_LIST;
+replace GCFContainer/SYSTEM_VIDEO_ADDB_DETAIL =5ab783f7
++    public static final GCFConst SYSTEM_VIDEO_ADDB_DETAIL;
+replace GCFContainer/SYSTEM_VIDEO_ADDB_LIST =08bf2018
++    public static final GCFConst SYSTEM_VIDEO_ADDB_LIST;
+replace GCFContainer/SYSTEM_VIDEO_DEFAULT =57acabf7
++    public static final GCFConst SYSTEM_VIDEO_DEFAULT;
+replace GCFContainer/SYSTEM_VIDEO_MAP =0055023a
++    public static final GCFConst SYSTEM_VIDEO_MAP;
+replace GCFContainer/SYSTEM_VIDEO_MAP_IMPERIAL_UK =c03d8c4c
++    public static final GCFConst SYSTEM_VIDEO_MAP_IMPERIAL_UK;
+replace GCFContainer/SYSTEM_VIDEO_MAP_IMPERIAL_US =1c2d3182
++    public static final GCFConst SYSTEM_VIDEO_MAP_IMPERIAL_US;
+replace GCFContainer/SYSTEM_VIDEO_MAP_METRIC =88d37779
++    public static final GCFConst SYSTEM_VIDEO_MAP_METRIC;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA =43ca2cf5
++    public static final GCFConst SYSTEM_VIDEO_MEDIA;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_ALBUMS =43903126
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_ALBUMS;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_ARTISTS =61fc484d
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_ARTISTS;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_AUDIOBOOKS =644c1543
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_AUDIOBOOKS;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_COMPOSERS =f28e7f06
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_COMPOSERS;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_GENRES =9abe5ae8
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_GENRES;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_INFO =0dccabb5
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_INFO;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_JUKEBOX =e9c283ca
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_JUKEBOX;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_LIST =5a4b2936
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_LIST;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_MOVIES =f069f965
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_MOVIES;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_PICTURES =98bd22ba
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_PICTURES;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_PLAYLISTS =8a9422f8
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_PLAYLISTS;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_SONGS =8520474b
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_SONGS;
+replace GCFContainer/SYSTEM_VIDEO_MEDIA_VOICE_MEMOS =07f93855
++    public static final GCFConst SYSTEM_VIDEO_MEDIA_VOICE_MEMOS;
+replace GCFContainer/SYSTEM_VIDEO_NAVI =324eabfa
++    public static final GCFConst SYSTEM_VIDEO_NAVI;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_ADB_LIST =bb4b68a3
++    public static final GCFConst SYSTEM_VIDEO_NAVI_ADB_LIST;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_ADD_DEST_FORM =db315962
++    public static final GCFConst SYSTEM_VIDEO_NAVI_ADD_DEST_FORM;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_ALTERNATIVE_ROUTE =826788d5
++    public static final GCFConst SYSTEM_VIDEO_NAVI_ALTERNATIVE_ROUTE;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_DEMO_MODE =e55e5ad2
++    public static final GCFConst SYSTEM_VIDEO_NAVI_DEMO_MODE;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_DEST_FORM =686cbccf
++    public static final GCFConst SYSTEM_VIDEO_NAVI_DEST_FORM;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_DEST_FORM_ADDRESS =1a52ae00
++    public static final GCFConst SYSTEM_VIDEO_NAVI_DEST_FORM_ADDRESS;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_DEST_POI_MODE_LIST =b7b4c295
++    public static final GCFConst SYSTEM_VIDEO_NAVI_DEST_POI_MODE_LIST;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_LAST_DESTINATION =66f04b86
++    public static final GCFConst SYSTEM_VIDEO_NAVI_LAST_DESTINATION;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_LIST =8bf8a74c
++    public static final GCFConst SYSTEM_VIDEO_NAVI_LIST;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_MAP_MENU =6f268fe2
++    public static final GCFConst SYSTEM_VIDEO_NAVI_MAP_MENU;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_MAPCODE_SPELLER =2a56c268
++    public static final GCFConst SYSTEM_VIDEO_NAVI_MAPCODE_SPELLER;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_MEMORY_POINT_DETAIL =197b0968
++    public static final GCFConst SYSTEM_VIDEO_NAVI_MEMORY_POINT_DETAIL;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_MEMORY_POINT_LIST =bb3b3e40
++    public static final GCFConst SYSTEM_VIDEO_NAVI_MEMORY_POINT_LIST;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_POI_AREA =225b6c25
++    public static final GCFConst SYSTEM_VIDEO_NAVI_POI_AREA;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_POI_INPUT_ADDRESS =877b94f7
++    public static final GCFConst SYSTEM_VIDEO_NAVI_POI_INPUT_ADDRESS;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_ROUTE_LIST =f74d9e87
++    public static final GCFConst SYSTEM_VIDEO_NAVI_ROUTE_LIST;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_ROUTE_PROFILE =28d69fcb
++    public static final GCFConst SYSTEM_VIDEO_NAVI_ROUTE_PROFILE;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_TEL_NUMBER_SPELLER =fe334778
++    public static final GCFConst SYSTEM_VIDEO_NAVI_TEL_NUMBER_SPELLER;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_TMC =80d6eb6d
++    public static final GCFConst SYSTEM_VIDEO_NAVI_TMC;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_TOP_DESTINATION =532200a8
++    public static final GCFConst SYSTEM_VIDEO_NAVI_TOP_DESTINATION;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_VICS_FIGURE_INFO =44b27e2e
++    public static final GCFConst SYSTEM_VIDEO_NAVI_VICS_FIGURE_INFO;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_VICS_SETUP_MAIN_2 =cf4a43bd
++    public static final GCFConst SYSTEM_VIDEO_NAVI_VICS_SETUP_MAIN_2;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_VICS_SHORTCUT =b88e6103
++    public static final GCFConst SYSTEM_VIDEO_NAVI_VICS_SHORTCUT;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_VICS_TEXT =a701b78a
++    public static final GCFConst SYSTEM_VIDEO_NAVI_VICS_TEXT;
+replace GCFContainer/SYSTEM_VIDEO_NAVI_VICS_TRAFFIC_JAM =74857b88
++    public static final GCFConst SYSTEM_VIDEO_NAVI_VICS_TRAFFIC_JAM;
+replace GCFContainer/SYSTEM_VIDEO_NONE =0320c4b2
++    public static final GCFConst SYSTEM_VIDEO_NONE;
+replace GCFContainer/SYSTEM_VIDEO_PHONE =77502919
++    public static final GCFConst SYSTEM_VIDEO_PHONE;
+replace GCFContainer/SYSTEM_VIDEO_PHONE_ADB_LIST =35ccc120
++    public static final GCFConst SYSTEM_VIDEO_PHONE_ADB_LIST;
+replace GCFContainer/SYSTEM_VIDEO_PHONE_ANSWERED_CALLS =c7bcfe27
++    public static final GCFConst SYSTEM_VIDEO_PHONE_ANSWERED_CALLS;
+replace GCFContainer/SYSTEM_VIDEO_PHONE_LAST_CALLS =db1fe18c
++    public static final GCFConst SYSTEM_VIDEO_PHONE_LAST_CALLS;
+replace GCFContainer/SYSTEM_VIDEO_PHONE_MISSED_CALLS =847ce7fc
++    public static final GCFConst SYSTEM_VIDEO_PHONE_MISSED_CALLS;
+replace GCFContainer/SYSTEM_VIDEO_PHONE_NUMBER_SPELLER =d8424c7a
++    public static final GCFConst SYSTEM_VIDEO_PHONE_NUMBER_SPELLER;
+replace GCFContainer/SYSTEM_VIDEO_PHONE_PIN_SPELLER =afa9adba
++    public static final GCFConst SYSTEM_VIDEO_PHONE_PIN_SPELLER;
+replace GCFContainer/SYSTEM_VIDEO_POI_NAMES =e05791e8
++    public static final GCFConst SYSTEM_VIDEO_POI_NAMES;
+replace GCFContainer/SYSTEM_VIDEO_POSTTRAINING_ACTION =b45d7e20
++    public static final GCFConst SYSTEM_VIDEO_POSTTRAINING_ACTION;
+replace GCFContainer/SYSTEM_VIDEO_POSTTRAINING_FAILED =b5f11944
++    public static final GCFConst SYSTEM_VIDEO_POSTTRAINING_FAILED;
+replace GCFContainer/SYSTEM_VIDEO_POSTTRAINING_SUCCESSFUL =ba27f316
++    public static final GCFConst SYSTEM_VIDEO_POSTTRAINING_SUCCESSFUL;
+replace GCFContainer/SYSTEM_VIDEO_TUNER =cf6cec06
++    public static final GCFConst SYSTEM_VIDEO_TUNER;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_AM =a304ddf6
++    public static final GCFConst SYSTEM_VIDEO_TUNER_AM;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_DAB =088b0d55
++    public static final GCFConst SYSTEM_VIDEO_TUNER_DAB;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_DAB_SLIDESHOW =634be478
++    public static final GCFConst SYSTEM_VIDEO_TUNER_DAB_SLIDESHOW;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_DAB_WEB =6b8aeba5
++    public static final GCFConst SYSTEM_VIDEO_TUNER_DAB_WEB;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_FM =9e19704a
++    public static final GCFConst SYSTEM_VIDEO_TUNER_FM;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_MEMORYLIST =9634f9ba
++    public static final GCFConst SYSTEM_VIDEO_TUNER_MEMORYLIST;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_RADIO_TEXT =a79d346b
++    public static final GCFConst SYSTEM_VIDEO_TUNER_RADIO_TEXT;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_SAT =02ff41c3
++    public static final GCFConst SYSTEM_VIDEO_TUNER_SAT;
+replace GCFContainer/SYSTEM_VIDEO_TUNER_STATIONLIST =663501f9
++    public static final GCFConst SYSTEM_VIDEO_TUNER_STATIONLIST;
+replace GCFContainer/SYSTEM_VIDEO_TV =04b28f5f
++    public static final GCFConst SYSTEM_VIDEO_TV;
+replace GCFContainer/SYSTEM_RESULT_DISABLED =a6229c21
++    public static final GCFConst SYSTEM_RESULT_DISABLED;
+replace GCFContainer/SYSTEM_RESULT_ERROR =f81447f8
++    public static final GCFConst SYSTEM_RESULT_ERROR;
+replace GCFContainer/SYSTEM_RESULT_NO_DEVICE =4006d4a1
++    public static final GCFConst SYSTEM_RESULT_NO_DEVICE;
+replace GCFContainer/SYSTEM_RESULT_OK =b847eb2e
++    public static final GCFConst SYSTEM_RESULT_OK;
+replace GCFContainer/SYSTEM_RESULT_TIMEOUT =b998502d
++    public static final GCFConst SYSTEM_RESULT_TIMEOUT;
+replace GCFContainer/SYSTEM_AUDIO_DEFAULT =bdafd6dc
++    public static final GCFConst SYSTEM_AUDIO_DEFAULT;
+replace GCFContainer/SYSTEM_AUDIO_MEDIA =dcc7d555
++    public static final GCFConst SYSTEM_AUDIO_MEDIA;
+replace GCFContainer/SYSTEM_AUDIO_MEDIA_CDC =8015dfba
++    public static final GCFConst SYSTEM_AUDIO_MEDIA_CDC;
+replace GCFContainer/SYSTEM_AUDIO_MEDIA_DVDC =aecbedcb
++    public static final GCFConst SYSTEM_AUDIO_MEDIA_DVDC;
+replace GCFContainer/SYSTEM_AUDIO_MEDIA_TV =72bf125a
++    public static final GCFConst SYSTEM_AUDIO_MEDIA_TV;
+replace GCFContainer/SYSTEM_AUDIO_NONE =006b8e02
++    public static final GCFConst SYSTEM_AUDIO_NONE;
+replace GCFContainer/SYSTEM_AUDIO_TUNER_AM =0d8883af
++    public static final GCFConst SYSTEM_AUDIO_TUNER_AM;
+replace GCFContainer/SYSTEM_AUDIO_TUNER_DAB =a380497b
++    public static final GCFConst SYSTEM_AUDIO_TUNER_DAB;
+replace GCFContainer/SYSTEM_AUDIO_TUNER_FM =52e8cc8d
++    public static final GCFConst SYSTEM_AUDIO_TUNER_FM;
+replace GCFContainer/SYSTEM_AUDIO_TUNER_SAT =5f9fa3d9
++    public static final GCFConst SYSTEM_AUDIO_TUNER_SAT;
+replace GCFContainer/SYSTEM_DEVICE_ADDB =351a6cc5
++    public static final GCFConst SYSTEM_DEVICE_ADDB;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA =e839f38d
++    public static final GCFConst SYSTEM_DEVICE_MEDIA;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_CD =c1fb97c2
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_CD;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_CDC_1 =60d83cf1
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_CDC_1;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_CDC_2 =009a3e15
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_CDC_2;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_DVD =a7e2c8a3
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_DVD;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_DVDC_1 =a161178b
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_DVDC_1;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_DVDC_2 =9f3ad698
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_DVDC_2;
+replace GCFContainer/SYSTEM_DEVICE_MEDIA_JUKEBOX =0b6a9765
++    public static final GCFConst SYSTEM_DEVICE_MEDIA_JUKEBOX;
+replace GCFContainer/SYSTEM_DEVICE_NAVI =815f296f
++    public static final GCFConst SYSTEM_DEVICE_NAVI;
+replace GCFContainer/SYSTEM_DEVICE_PHONE =cf252b64
++    public static final GCFConst SYSTEM_DEVICE_PHONE;
+replace GCFContainer/SYSTEM_DEVICE_TUNER =224cffd8
++    public static final GCFConst SYSTEM_DEVICE_TUNER;
+replace GCFContainer/SYSTEM_DEVICE_TUNER_DAB =22333d09
++    public static final GCFConst SYSTEM_DEVICE_TUNER_DAB;
+replace GCFContainer/SYSTEM_DEVICE_TUNER_SAT =5a05619a
++    public static final GCFConst SYSTEM_DEVICE_TUNER_SAT;
+replace GCFContainer/SYSTEM_DEVICE_TV =801565a9
++    public static final GCFConst SYSTEM_DEVICE_TV;
+replace GCFContainer/SYSTEM_LIST_RESULT_DISABLED =3512d400
++    public static final GCFConst SYSTEM_LIST_RESULT_DISABLED;
+replace GCFContainer/SYSTEM_LIST_RESULT_ERROR =f6279fbb
++    public static final GCFConst SYSTEM_LIST_RESULT_ERROR;
+replace GCFContainer/SYSTEM_LIST_RESULT_INVALID =92ef5d32
++    public static final GCFConst SYSTEM_LIST_RESULT_INVALID;
+replace GCFContainer/SYSTEM_LIST_RESULT_OK =13392949
++    public static final GCFConst SYSTEM_LIST_RESULT_OK;
+replace GCFContainer/SYSTEM_LIST_RESULT_TIMEOUT =68f6b4b4
++    public static final GCFConst SYSTEM_LIST_RESULT_TIMEOUT;
+replace GCFContainer/SYSTEM_LIST_PAGE_DOWN =f74d4313
++    public static final GCFConst SYSTEM_LIST_PAGE_DOWN;
+replace GCFContainer/SYSTEM_LIST_PAGE_FIRST =dc1de71c
++    public static final GCFConst SYSTEM_LIST_PAGE_FIRST;
+replace GCFContainer/SYSTEM_LIST_PAGE_LAST =ab2f3c16
++    public static final GCFConst SYSTEM_LIST_PAGE_LAST;
+replace GCFContainer/SYSTEM_LIST_PAGE_UP =32cf2576
++    public static final GCFConst SYSTEM_LIST_PAGE_UP;
+replace GCFContainer/SYSTEM_LIST_MODE_NAVI =6fcc5804
++    public static final GCFConst SYSTEM_LIST_MODE_NAVI;
+replace GCFContainer/SYSTEM_LIST_MODE_POI =15aaf8fb
++    public static final GCFConst SYSTEM_LIST_MODE_POI;
+replace GCFContainer/SYSTEM_MAPSCALE_IMPERIAL =ca4ea20b
++    public static final GCFConst SYSTEM_MAPSCALE_IMPERIAL;
+replace GCFContainer/SYSTEM_MAPSCALE_METRIC =4a3e80b5
++    public static final GCFConst SYSTEM_MAPSCALE_METRIC;
+replace GCFContainer/SYSTEM_STATE_ADB_LOAD =50bdb8ca
++    public static final GCFConst SYSTEM_STATE_ADB_LOAD;
+replace GCFContainer/SYSTEM_STATE_CURSOR_MOVING =2ebf0f1d
++    public static final GCFConst SYSTEM_STATE_CURSOR_MOVING;
+replace GCFContainer/SYSTEM_STATE_DELETE_VE =b80c9811
++    public static final GCFConst SYSTEM_STATE_DELETE_VE;
+replace GCFContainer/SYSTEM_STATE_LANGUAGE_LOAD =2838b6a7
++    public static final GCFConst SYSTEM_STATE_LANGUAGE_LOAD;
+replace GCFContainer/SYSTEM_STATE_MP_LOAD =a103217d
++    public static final GCFConst SYSTEM_STATE_MP_LOAD;
+replace GCFContainer/SYSTEM_STATE_PAUSE =ba4e4a16
++    public static final GCFConst SYSTEM_STATE_PAUSE;
+replace GCFContainer/SYSTEM_STATE_RECOGNITION =5238c9db
++    public static final GCFConst SYSTEM_STATE_RECOGNITION;
+replace GCFContainer/SYSTEM_STATE_WAITING_FOR_LANGUAGE =f6f7c78e
++    public static final GCFConst SYSTEM_STATE_WAITING_FOR_LANGUAGE;
+replace GCFContainer/SYSTEM_STATE_BEGIN =ccff8293
++    public static final GCFConst SYSTEM_STATE_BEGIN;
+replace GCFContainer/SYSTEM_STATE_END =788e92d9
++    public static final GCFConst SYSTEM_STATE_END;
+replace GCFContainer/TE_CATEGORY_ADDRESS =30d93351
++    public static final GCFConst TE_CATEGORY_ADDRESS;
+replace GCFContainer/TE_CATEGORY_KNOWN_NUMBERS =521edf3b
++    public static final GCFConst TE_CATEGORY_KNOWN_NUMBERS;
+replace GCFContainer/TE_CATEGORY_MEMORYPOINT =a5d57e10
++    public static final GCFConst TE_CATEGORY_MEMORYPOINT;
+replace GCFContainer/TE_CATEGORY_NAVI_PICKLIST =0b0ee6ac
++    public static final GCFConst TE_CATEGORY_NAVI_PICKLIST;
+replace GCFContainer/TE_CATEGORY_TOP_POI =f2e16e8f
++    public static final GCFConst TE_CATEGORY_TOP_POI;
+replace GCFContainer/TE_CATEGORY_TUNER_ENSEMBLE =cf3efaad
++    public static final GCFConst TE_CATEGORY_TUNER_ENSEMBLE;
+replace GCFContainer/TE_CATEGORY_TUNER_FM =9f7e07c1
++    public static final GCFConst TE_CATEGORY_TUNER_FM;
+replace GCFContainer/SYSTEM_FILE_REQUEST_ERROR =99ac38e3
++    public static final GCFConst SYSTEM_FILE_REQUEST_ERROR;
+replace GCFContainer/SYSTEM_FILE_REQUEST_NOT_AVAILABLE =d2c3f500
++    public static final GCFConst SYSTEM_FILE_REQUEST_NOT_AVAILABLE;
+replace GCFContainer/SYSTEM_FILE_REQUEST_OK =acb6ba47
++    public static final GCFConst SYSTEM_FILE_REQUEST_OK;
+replace GCFContainer/SYSTEM_FILE_REQUEST_TIMEOUT =76b63a52
++    public static final GCFConst SYSTEM_FILE_REQUEST_TIMEOUT;
+replace GCFContainer/TEXT_TYPE_ADB_HELP =4359412c
++    public static final GCFConst TEXT_TYPE_ADB_HELP;
+replace GCFContainer/TEXT_TYPE_ALL_HELP =df554a26
++    public static final GCFConst TEXT_TYPE_ALL_HELP;
+replace GCFContainer/TEXT_TYPE_MEDIA_HELP =af46db25
++    public static final GCFConst TEXT_TYPE_MEDIA_HELP;
+replace GCFContainer/TEXT_TYPE_NAVI_HELP =01db0781
++    public static final GCFConst TEXT_TYPE_NAVI_HELP;
+replace GCFContainer/TEXT_TYPE_PHONE_HELP =2acfb35e
++    public static final GCFConst TEXT_TYPE_PHONE_HELP;
+replace GCFContainer/TEXT_TYPE_POSTTRAINING =6849f20e
++    public static final GCFConst TEXT_TYPE_POSTTRAINING;
+replace GCFContainer/TEXT_TYPE_SDS_HELP =2d5b80ef
++    public static final GCFConst TEXT_TYPE_SDS_HELP;
+replace GCFContainer/TEXT_TYPE_TUNER_HELP =109ee4a7
++    public static final GCFConst TEXT_TYPE_TUNER_HELP;
+replace GCFContainer/SYSTEM_VARIANT_BASIC =4ef32b53
++    public static final GCFConst SYSTEM_VARIANT_BASIC;
+replace GCFContainer/SYSTEM_VARIANT_HIGH =394e9f60
++    public static final GCFConst SYSTEM_VARIANT_HIGH;
+replace GCFContainer/VE_CATEGORY_ADDRESS =ed956f35
++    public static final GCFConst VE_CATEGORY_ADDRESS;
+replace GCFContainer/VE_CATEGORY_MEDIA =6e638e6c
++    public static final GCFConst VE_CATEGORY_MEDIA;
+replace GCFContainer/VE_CATEGORY_MEDIA_CURRENT =134e81d7
++    public static final GCFConst VE_CATEGORY_MEDIA_CURRENT;
+replace GCFContainer/VE_CATEGORY_MEMORYPOINT =d94b5fe1
++    public static final GCFConst VE_CATEGORY_MEMORYPOINT;
+replace GCFContainer/VE_CATEGORY_TUNER =e75fd2e4
++    public static final GCFConst VE_CATEGORY_TUNER;
+replace GCFContainer/TUNER_RESULT_DISABLED =9300b137
++    public static final GCFConst TUNER_RESULT_DISABLED;
+replace GCFContainer/TUNER_RESULT_ERROR =50906d86
++    public static final GCFConst TUNER_RESULT_ERROR;
+replace GCFContainer/TUNER_RESULT_OK =268ce7cb
++    public static final GCFConst TUNER_RESULT_OK;
+replace GCFContainer/TUNER_RESULT_TIMEOUT =716e561e
++    public static final GCFConst TUNER_RESULT_TIMEOUT;
+replace GCFContainer/TUNER_WAVEBAND_AM =6cd20bf6
++    public static final GCFConst TUNER_WAVEBAND_AM;
+replace GCFContainer/TUNER_WAVEBAND_DAB =b3a1e966
++    public static final GCFConst TUNER_WAVEBAND_DAB;
+replace GCFContainer/TUNER_WAVEBAND_FM =5efacca6
++    public static final GCFConst TUNER_WAVEBAND_FM;
+replace GCFContainer/TUNER_WAVEBAND_LW =0acfe5d9
++    public static final GCFConst TUNER_WAVEBAND_LW;
+replace GCFContainer/TUNER_WAVEBAND_SAT =ff6a0479
++    public static final GCFConst TUNER_WAVEBAND_SAT;
+replace GCFContainer/TUNER_WAVEBAND_SW =ba57fbbe
++    public static final GCFConst TUNER_WAVEBAND_SW;
+replace GCFContainer/TUNER_STATIONSTORE_RESULT_ERROR =4e848652
++    public static final GCFConst TUNER_STATIONSTORE_RESULT_ERROR;
+replace GCFContainer/TUNER_STATIONSTORE_RESULT_NO_MEMORY =34645d73
++    public static final GCFConst TUNER_STATIONSTORE_RESULT_NO_MEMORY;
+replace GCFContainer/TUNER_STATIONSTORE_RESULT_OK =ce84a9c0
++    public static final GCFConst TUNER_STATIONSTORE_RESULT_OK;
+replace GCFContainer/TUNER_STATIONSTORE_RESULT_STORED =8f0bfe1f
++    public static final GCFConst TUNER_STATIONSTORE_RESULT_STORED;
+replace GCFContainer/TUNER_STATIONSTORE_RESULT_TIMEOUT =2e1c3cee
++    public static final GCFConst TUNER_STATIONSTORE_RESULT_TIMEOUT;
+add after GCFContainer/TUNER_STATIONSTORE_RESULT_TIMEOUT
++    public static final GCFConst ROUTE_PROFILE_AVOID_TOLL;
++    public static final GCFConst ROUTE_PROFILE_DEFAULT;
++    public static final GCFConst ROUTE_PROFILE_NORMAL_ROADS;
++    public static final GCFConst ROUTE_PROFILE_PREFER_TOLL;
++    public static final GCFConst ROUTE_PROFILE_RECOMMENDED;
++    public static final GCFConst ROUTE_PROFILE_SHORT;
++    public static final GCFConst DESTINATION_MODE_MAIN;
++    public static final GCFConst DESTINATION_MODE_STOPOVER;
++    public static final GCFConst LOCATION_BRIDGE;
++    public static final GCFConst LOCATION_FERRY;
++    public static final GCFConst LOCATION_HIGHWAY;
++    public static final GCFConst LOCATION_OK;
++    public static final GCFConst LOCATION_OVERPASS;
++    public static final GCFConst LOCATION_TOLL;
++    public static final GCFConst LOCATION_TUNNEL;
++    public static final GCFConst DESTINATION_TYPE_PREFECTURE_FOR_POI;
++    public static final GCFConst ICON_HIDE;
++    public static final GCFConst ICON_SHOW;
++    public static final GCFConst LOCATION_CONFIRM;
++    public static final GCFConst LOCATION_CORRECT;
++    public static final GCFConst NAVI_MAPCODE;
++    public static final GCFConst NAVI_TEL_NUMBER;
++    public static final GCFConst NAVI_DELETE_ALL;
++    public static final GCFConst NAVI_DELETE_SEQUENCE;
++    public static final GCFConst STOPOVER_NO_MAINTARGET;
++    public static final GCFConst STOPOVER_NO_MEMORY;
++    public static final GCFConst STOPOVER_OK;
++    public static final GCFConst NAVI_VICS_OPTION_ALL;
++    public static final GCFConst NAVI_VICS_OPTION_AUTO;
++    public static final GCFConst NAVI_VICS_OPTION_NONE;
++    public static final GCFConst NAVI_VICS_OPTION_NORMAL;
++    public static final GCFConst NAVI_VICS_OPTION_TOLL;
++    static {
++        NOT_FOUND = new GCFConst();
++        SDS_OK = new GCFConst();
++        SDS_ERROR = new GCFConst();
++        SDS_BUSY = new GCFConst();
++        SDS_INVALID = new GCFConst();
++        SDS_NO_DVD = new GCFConst();
++        SDS_NOT_READABLE = new GCFConst();
++        SDS_RESULT_NAME = new GCFConst();
++        INT = new GCFConst("INT");
++        STRING = new GCFConst("STRING");
++        FALSE = new GCFConst("false");
++        TRUE = new GCFConst("true");
++        ABORT = new GCFConst("ABORT");
++        ADB_CHANGED = new GCFConst("ADB_CHANGED");
++        CAR_MOVING = new GCFConst("CAR_MOVING");
++        ENSEMBLES_CHANGED = new GCFConst("ENSEMBLES_CHANGED");
++        LANGUAGE_CHANGE = new GCFConst("LANGUAGE_CHANGE");
++        PAUSE = new GCFConst("PAUSE");
++        PAUSE_RELEASE = new GCFConst("PAUSE_RELEASE");
++        POSTTRAINING = new GCFConst("POSTTRAINING");
++        POSTTRAINING_ABORT = new GCFConst("POSTTRAINING_ABORT");
++        POSTTRAINING_DELETE = new GCFConst("POSTTRAINING_DELETE");
++        PTT = new GCFConst("PTT");
++        SELECT = new GCFConst("SELECT");
++        SETTINGS_CHANGE = new GCFConst("SETTINGS_CHANGE");
++        SILENT_ABORT = new GCFConst("SILENT_ABORT");
++        STATIONS_CHANGED = new GCFConst("STATIONS_CHANGED");
++        VE_DELETE = new GCFConst("VE_DELETE");
++        VE_DELETE_ALL = new GCFConst("VE_DELETE_ALL");
++        VE_READOUT = new GCFConst("VE_READOUT");
++        VOLUME = new GCFConst("VOLUME");
++        ADB_CATEGORY_LOCATION_ENUM = new GCFConst("Adb_Category_Location_enum");
++        ADB_RESULT_ENUM = new GCFConst("Adb_Result_enum");
++        NAVI_DESTINATION_STATUS_ENUM = new GCFConst("Navi_Destination_Status_enum");
++        ADB_LISTMODE_ENUM = new GCFConst("Adb_ListMode_enum");
++        ADB_CATEGORY_PHONE_ENUM = new GCFConst("Adb_Category_Phone_enum");
++        PHONE_NUMBER_STATUS_ENUM = new GCFConst("Phone_Number_Status_enum");
++        MEDIA_DEVICE_ENUM = new GCFConst("Media_Device_enum");
++        MEDIA_RESULT_ENUM = new GCFConst("Media_Result_enum");
++        MEDIA_STORE_RESULT_ENUM = new GCFConst("Media_Store_Result_enum");
++        MEDIA_PLAYMODE_ENUM = new GCFConst("Media_Playmode_enum");
++        NAVI_RESULT_ENUM = new GCFConst("Navi_Result_enum");
++        DESTINATION_TYPE_ENUM = new GCFConst("Destination_Type_enum");
++        DESTINATION_DATA_TYPE_ENUM = new GCFConst("Destination_Data_Type_enum");
++        COLUMN_NAME_ENUM = new GCFConst("Column_Name_enum");
++        DESTINATION_SET_ENUM = new GCFConst("Destination_Set_enum");
++        CODING_TYPE_ENUM = new GCFConst("Coding_Type_enum");
++        FILE_TYPE_ENUM = new GCFConst("File_Type_enum");
++        INPUT_MODE_ENUM = new GCFConst("Input_Mode_enum");
++        FILE_STATUS_ENUM = new GCFConst("File_Status_enum");
++        NAVI_GUIDANCE_ENUM = new GCFConst("Navi_Guidance_enum");
++        NAVI_GUIDANCE_STATUS_ENUM = new GCFConst("Navi_Guidance_Status_enum");
++        MAP_OPTIONS_ENUM = new GCFConst("Map_Options_enum");
++        NAVI_MAPSCALE_ENUM = new GCFConst("Navi_Mapscale_enum");
++        NAVI_MAPZOOM_ENUM = new GCFConst("Navi_Mapzoom_enum");
++        POI_MODE_ENUM = new GCFConst("POI_Mode_enum");
++        POI_CATEGORY_ENUM = new GCFConst("POI_Category_enum");
++        ITEM_CHECK_ENUM = new GCFConst("Item_Check_enum");
++        ROUTE_OPTIONS_ENUM = new GCFConst("Route_Options_enum");
++        NAVI_VOICEGUIDANCE_ENUM = new GCFConst("Navi_Voiceguidance_enum");
++        PHONE_RESULT_ENUM = new GCFConst("Phone_Result_enum");
++        PHONE_NUMBER_TYPE_ENUM = new GCFConst("Phone_Number_Type_enum");
++        PHONE_DELETE_COMMAND_ENUM = new GCFConst("Phone_Delete_Command_enum");
++        SYSTEM_VIDEO_ENUM = new GCFConst("System_Video_enum");
++        SYSTEM_RESULT_ENUM = new GCFConst("System_Result_enum");
++        SYSTEM_AUDIO_ENUM = new GCFConst("System_Audio_enum");
++        SYSTEM_DEVICE_ENUM = new GCFConst("System_Device_enum");
++        SYSTEM_LISTRESULT_ENUM = new GCFConst("System_ListResult_enum");
++        SYSTEM_LISTPAGE_ENUM = new GCFConst("System_ListPage_enum");
++        SYSTEM_LISTMODE_ENUM = new GCFConst("System_ListMode_enum");
++        SYSTEM_MAPSCALE_ENUM = new GCFConst("System_Mapscale_enum");
++        SYSTEM_STATE_ENUM = new GCFConst("System_State_enum");
++        SYSTEM_STATEACTION_ENUM = new GCFConst("System_StateAction_enum");
++        TE_CATEGORY_ENUM = new GCFConst("TE_Category_enum");
++        SYSTEM_TE_FILE_REQUEST_RESULT_ENUM = new GCFConst("System_TE_File_Request_Result_enum");
++        TEXT_TYPE_ENUM = new GCFConst("Text_Type_enum");
++        SYSTEM_VARIANT_ENUM = new GCFConst("System_Variant_enum");
++        VE_CATEGORY_ENUM = new GCFConst("VE_Category_enum");
++        TUNER_RESULT_ENUM = new GCFConst("Tuner_Result_enum");
++        TUNER_WAVEBAND_ENUM = new GCFConst("Tuner_Waveband_enum");
++        TUNER_STATIONSTORE_RESULT_ENUM = new GCFConst("Tuner_StationStore_Result_enum");
++        STRING_LIST = new GCFConst("string_list");
++        FILE_TYPE_ENUM_LIST = new GCFConst("File_Type_enum_list");
++        SYSTEM_DEVICE_ENUM_LIST = new GCFConst("System_Device_enum_list");
++        INT_LIST = new GCFConst("int_list");
++        ADB_ALTERNATIVEROUTEGET = new GCFConst("ADB_AlternativeRouteGet");
++        ADB_ENTRY_ID = new GCFConst("adb_entry_id");
++        ADB_CATEGORY_LOCATION = new GCFConst("adb_category_location");
++        ADB_ROUTE_GET_RESULT = new GCFConst("adb_route_get_result");
++        NAVI_DESTINATION_STATUS = new GCFConst("navi_destination_status");
++        ADB_CREATEVE = new GCFConst("Adb_CreateVE");
++        VE_ID = new GCFConst("ve_id");
++        ADB_CREATE_VE_RESULT = new GCFConst("adb_create_ve_result");
++        ADB_DESTBYIDOPEN = new GCFConst("Adb_DestByIDOpen");
++        ADB_DEST_BY_ID_OPEN_RESULT = new GCFConst("adb_dest_by_id_open_result");
++        ADB_ACTUAL_DEST_CATEGORY = new GCFConst("adb_actual_dest_category");
++        ADB_DESTSET = new GCFConst("Adb_DestSet");
++        ADB_DEST_SET_RESULT = new GCFConst("adb_dest_set_result");
++        ADB_ENTRYBYIDOPEN = new GCFConst("Adb_EntryByIDOpen");
++        ADB_ENTRY_BY_ID_OPEN_RESULT = new GCFConst("adb_entry_by_id_open_result");
++        ADB_ENTRYIDGET = new GCFConst("Adb_EntryIDGet");
++        ADB_ENTRY_ID_GET_RESULT = new GCFConst("adb_entry_id_get_result");
++        ADB_ENTRYNAVIGATE = new GCFConst("Adb_EntryNavigate");
++        ADB_ENTRY_NAVIGATE_RESULT = new GCFConst("adb_entry_navigate_result");
++        ADB_LISTSHOW = new GCFConst("Adb_ListShow");
++        ADB_LIST_MODE = new GCFConst("adb_list_mode");
++        ADB_ENTRY_ID_LIST = new GCFConst("adb_entry_id_list");
++        ADB_LIST_SHOW_RESULT = new GCFConst("adb_list_show_result");
++        ADB_NUMBERBYIDOPEN = new GCFConst("Adb_NumberByIDOpen");
++        ADB_CATEGORY_PHONE = new GCFConst("adb_category_phone");
++        ADB_NUMBER_BY_ID_OPEN_RESULT = new GCFConst("adb_number_by_id_open_result");
++        ADB_NUMBER_STATUS = new GCFConst("adb_number_status");
++        ADB_STATE = new GCFConst("Adb_State");
++        ADB_STATE_RESULT = new GCFConst("adb_state_result");
++        MEDIA_DEVICESET = new GCFConst("Media_DeviceSet");
++        MEDIA_DEVICE = new GCFConst("media_device");
++        MEDIA_DEVICE_SET_RESULT = new GCFConst("media_device_set_result");
++        MEDIA_GROUPNEXT = new GCFConst("Media_GroupNext");
++        MEDIA_GROUP_NEXT_RESULT = new GCFConst("media_group_next_result");
++        MEDIA_GROUPPREVIOUS = new GCFConst("Media_GroupPrevious");
++        MEDIA_GROUP_PREVIOUS_RESULT = new GCFConst("media_group_previous_result");
++        MEDIA_GROUPUP = new GCFConst("Media_GroupUp");
++        MEDIA_GROUP_BACK_RESULT = new GCFConst("media_group_back_result");
++        MEDIA_MEDIUMNEXT = new GCFConst("Media_MediumNext");
++        MEDIA_MEDIUM_NEXT_RESULT = new GCFConst("media_medium_next_result");
++        MEDIA_MEDIUMPREVIOUS = new GCFConst("Media_MediumPrevious");
++        MEDIA_MEDIUM_PREVIOUS_RESULT = new GCFConst("media_medium_previous_result");
++        MEDIA_MEDIUMSELECT = new GCFConst("Media_MediumSelect");
++        MEDIA_MEDIUM_NUMBER = new GCFConst("media_medium_number");
++        MEDIA_MEDIUM_SELECT_RESULT = new GCFConst("media_medium_select_result");
++        MEDIA_MEDIUMSTORE = new GCFConst("Media_MediumStore");
++        MEDIA_MEDIUM_STORE_RESULT = new GCFConst("media_medium_store_result");
++        MEDIA_PLAYMODESET = new GCFConst("Media_PlaymodeSet");
++        MEDIA_PLAYMODE = new GCFConst("media_playmode");
++        MEDIA_PLAYMODE_SET_RESULT = new GCFConst("media_playmode_set_result");
++        MEDIA_TRACKNEXT = new GCFConst("Media_TrackNext");
++        MEDIA_TRACK_NEXT_RESULT = new GCFConst("media_track_next_result");
++        MEDIA_TRACKPREVIOUS = new GCFConst("Media_TrackPrevious");
++        MEDIA_TRACK_PREVIOUS_RESULT = new GCFConst("media_track_previous_result");
++        MEDIA_TRACKSELECT = new GCFConst("Media_TrackSelect");
++        MEDIA_TRACK_NUMBER = new GCFConst("media_track_number");
++        MEDIA_TRACK_SELECT_RESULT = new GCFConst("media_track_select_result");
++        MEDIA_VECREATE = new GCFConst("Media_VECreate");
++        MEDIA_VE_CREATE_RESULT = new GCFConst("media_ve_create_result");
++        MEDIA_VESELECT = new GCFConst("Media_VESelect");
++        MEDIA_VE_SELECT_RESULT = new GCFConst("media_ve_select_result");
++        NAVI_ALTERNATIVEROUTECHECK = new GCFConst("Navi_AlternativeRouteCheck");
++        NAVI_MODE_CHECK_RESULT = new GCFConst("navi_mode_check_result");
++        NAVI_ALTERNATIVE_ROUTE = new GCFConst("navi_alternative_route");
++        NAVI_ALTERNATIVEROUTEGET = new GCFConst("Navi_AlternativeRouteGet");
++        NAVI_ROUTE_GET_RESULT = new GCFConst("navi_route_get_result");
++        NAVI_ALTERNATIVEROUTESET = new GCFConst("Navi_AlternativeRouteSet");
++        ROUTE_NUMBER = new GCFConst("route_number");
++        NAVI_ROUTE_SET_RESULT = new GCFConst("navi_route_set_result");
++        NAVI_DEMOMODECHECK = new GCFConst("Navi_DemoModeCheck");
++        NAVI_DEMO_MODE = new GCFConst("navi_demo_mode");
++        NAVI_DESTINATIONDATATYPEGET = new GCFConst("Navi_DestinationDataTypeGet");
++        DESTINATION_TYPE = new GCFConst("destination_type");
++        NAVI_DATA_TYPE_GET_RESULT = new GCFConst("navi_data_type_get_result");
++        DESTINATION_DATA_TYPE = new GCFConst("destination_data_type");
++        NAVI_DESTINATIONDELETE = new GCFConst("Navi_DestinationDelete");
++        NAVI_DESTINATION_DELETE_RESULT = new GCFConst("navi_destination_delete_result");
++        NAVI_DESTINATIONGET = new GCFConst("Navi_DestinationGet");
++        LANGUAGE = new GCFConst("language");
++        NAVI_DESTINATION_GET_RESULT = new GCFConst("navi_destination_get_result");
++        NAVI_DESTINATION_VALUE = new GCFConst("navi_destination_value");
++        NAVI_DESTINATION_PHONETIC = new GCFConst("navi_destination_phonetic");
++        NAVI_DESTINATIONSET = new GCFConst("Navi_DestinationSet");
++        REFINEMENT_LEVEL = new GCFConst("refinement_level");
++        FILE_NAME = new GCFConst("file_name");
++        COLUMNS = new GCFConst("columns");
++        NAVI_DESTINATION_SET_RESULT = new GCFConst("navi_destination_set_result");
++        NAVI_DESTINATION_SET = new GCFConst("navi_destination_set");
++        FILE_SIZE = new GCFConst("file_size");
++        NAVI_DESTINATIONSTATUS = new GCFConst("Navi_DestinationStatus");
++        NAVI_DESTINATION_STATUS_RESULT = new GCFConst("navi_destination_status_result");
++        NAVI_FILEFROMDBIDGET = new GCFConst("Navi_FileFromDBIDGet");
++        CODING = new GCFConst("coding");
++        DATABASE_ID = new GCFConst("database_ID");
++        NAVI_FILE_RESULT = new GCFConst("navi_file_result");
++        NAVI_FILEGET = new GCFConst("Navi_FileGet");
++        FILE_TYPE = new GCFConst("file_type");
++        INPUT_MODE = new GCFConst("input_mode");
++        NAVI_FILEINFO = new GCFConst("Navi_FileInfo");
++        FILE_TYPE_LIST = new GCFConst("file_type_list");
++        LANGUAGE_LIST = new GCFConst("language_list");
++        NAVI_FILESTATUS = new GCFConst("Navi_FileStatus");
++        FILE_STATUS = new GCFConst("file_status");
++        NAVI_FILEWAIT = new GCFConst("Navi_FileWait");
++        NAVI_GUIDANCESET = new GCFConst("Navi_GuidanceSet");
++        NAVI_GUIDANCE = new GCFConst("navi_guidance");
++        NAVI_GUIDANCE_SET_RESULT = new GCFConst("navi_guidance_set_result");
++        NAVI_GUIDANCESTATUS = new GCFConst("Navi_GuidanceStatus");
++        NAVI_GUIDANCE_STATUS_RESULT = new GCFConst("navi_guidance_status_result");
++        NAVI_GUIDANCE_STATUS = new GCFConst("navi_guidance_status");
++        NAVI_INFO = new GCFConst("Navi_Info");
++        NAVI_INFO_RESULT = new GCFConst("navi_info_result");
++        NAVI_INPUTCOMPLETED = new GCFConst("Navi_InputCompleted");
++        NAVI_INPUT_COMPLETED_RESULT = new GCFConst("navi_input_completed_result");
++        NAVI_MAPOPTIONSSET = new GCFConst("Navi_MapOptionsSet");
++        MAP_OPTIONS = new GCFConst("map_options");
++        NAVI_MAP_SET_RESULT = new GCFConst("navi_map_set_result");
++        NAVI_MAPSCALESET = new GCFConst("Navi_MapScaleSet");
++        NAVI_MAPSCALE = new GCFConst("navi_mapscale");
++        NAVI_MAP_SCALEUNIT = new GCFConst("navi_map_scaleunit");
++        NAVI_MAPZOOM = new GCFConst("Navi_MapZoom");
++        NAVI_MAP_ZOOM = new GCFConst("navi_map_zoom");
++        NAVI_MAP_ZOOM_RESULT = new GCFConst("navi_map_zoom_result");
++        NAVI_POIMODESET = new GCFConst("Navi_POIModeSet");
++        POI_MODE = new GCFConst("poi_mode");
++        NAVI_POISHORTCUTSET = new GCFConst("Navi_POIShortcutSet");
++        POI_CATEGORY = new GCFConst("poi_category");
++        NAVI_POI_SHORTCUT_SET_RESULT = new GCFConst("navi_poi_shortcut_set_result");
++        ITEM_CHECK = new GCFConst("item_check");
++        NAVI_POITYPESET = new GCFConst("Navi_POITypeSet");
++        POI_ATTRIBUTE_TYPE = new GCFConst("poi_attribute_type");
++        INPUT_LEVEL = new GCFConst("input_level");
++        NAVI_POIVALUESET = new GCFConst("Navi_POIValueSet");
++        POI_ATTRIBUTE_VALUE = new GCFConst("poi_attribute_value");
++        NAVI_ROUTEMODECHECK = new GCFConst("Navi_RouteModeCheck");
++        NAVI_ROUTE_MODE_CHECK_RESULT = new GCFConst("navi_route_mode_check_result");
++        ROUTE_MODE = new GCFConst("route_mode");
++        NAVI_ROUTEOPTIONSSET = new GCFConst("Navi_RouteOptionsSet");
++        ROUTE_OPTIONS = new GCFConst("route_options");
++        OPTION_ACTIVATED = new GCFConst("option_activated");
++        NAVI_SCRIPTFILEGET = new GCFConst("Navi_ScriptFileGet");
++        NAVI_SCRIPT_FILE_GET_RESULT = new GCFConst("navi_script_file_get_result");
++        NAVI_STATE = new GCFConst("Navi_State");
++        NAVI_STATE_RESULT = new GCFConst("navi_state_result");
++        NAVI_TMCREADOUT = new GCFConst("Navi_TMCReadout");
++        NAVI_TMC_READOUT_RESULT = new GCFConst("navi_tmc_readout_result");
++        NAVI_VOICEGUIDANCESET = new GCFConst("Navi_VoiceGuidanceSet");
++        NAVI_VOICEGUIDANCE = new GCFConst("navi_voiceguidance");
++        NAVI_VOICEGUIDANCE_RESULT = new GCFConst("navi_voiceguidance_result");
++        PHONE_LISTNUMBERGET = new GCFConst("Phone_ListNumberGet");
++        PHONE_LIST_LINE_NUMBER = new GCFConst("phone_list_line_number");
++        PHONE_LIST_NUMBER_GET_RESULT = new GCFConst("phone_list_number_get_result");
++        PHONE_NUMBER_STRING = new GCFConst("phone_number_string");
++        PHONE_NUMBERADD = new GCFConst("Phone_NumberAdd");
++        PHONE_NUMBER_SEQUENCE = new GCFConst("phone_number_sequence");
++        PHONE_NUMBER_TYPE = new GCFConst("phone_number_type");
++        PHONE_NUMBER_ADD_RESULT = new GCFConst("phone_number_add_result");
++        PHONE_NUMBERDELETE = new GCFConst("Phone_NumberDelete");
++        PHONE_DELETE_CMD = new GCFConst("phone_delete_cmd");
++        PHONE_NUMBER_DELETE_RESULT = new GCFConst("phone_number_delete_result");
++        PHONE_NUMBERDIAL = new GCFConst("Phone_NumberDial");
++        PHONE_NUMBER_DIAL_RESULT = new GCFConst("phone_number_dial_result");
++        PHONE_NUMBERGET = new GCFConst("Phone_NumberGet");
++        PHONE_NUMBER_GET_RESULT = new GCFConst("phone_number_get_result");
++        PHONE_NUMBER_STRING_LIST = new GCFConst("phone_number_string_list");
++        PHONE_REDIALNUMBER = new GCFConst("Phone_RedialNumber");
++        PHONE_REDIAL_NUMBER_RESULT = new GCFConst("phone_redial_number_result");
++        PHONE_STATE = new GCFConst("Phone_State");
++        PHONE_STATE_RESULT = new GCFConst("phone_state_result");
++        SYSTEM_APPSET = new GCFConst("System_AppSet");
++        SYSTEM_APPLICATION_SET = new GCFConst("system_application_set");
++        SYSTEM_APP_SET_RESULT = new GCFConst("system_app_set_result");
++        SYSTEM_AUDIOGET = new GCFConst("System_AudioGet");
++        SYSTEM_AUDIO_GET_RESULT = new GCFConst("system_audio_get_result");
++        SYSTEM_AUDIO_APPLICATION = new GCFConst("system_audio_application");
++        SYSTEM_DEVICESGET = new GCFConst("System_DevicesGet");
++        SYSTEM_DEVICES_GET_RESULT = new GCFConst("system_devices_get_result");
++        SYSTEM_DEVICES_LIST = new GCFConst("system_devices_list");
++        SYSTEM_LANGUAGEGET = new GCFConst("System_LanguageGet");
++        SYSTEM_LANGUAGE_GET_RESULT = new GCFConst("system_language_get_result");
++        SYSTEM_LANGUAGE = new GCFConst("system_language");
++        SYSTEM_LISTHIDE = new GCFConst("System_ListHide");
++        SYSTEM_LIST_HIDE_RESULT = new GCFConst("system_list_hide_result");
++        SYSTEM_LISTLINEDATAGET = new GCFConst("System_ListLineDataGet");
++        LINE_NUMBER = new GCFConst("line_number");
++        SYSTEM_LIST_LINE_DATA_GET_RESULT = new GCFConst("system_list_line_data_get_result");
++        LINE_TEXT = new GCFConst("line_text");
++        LINE_INDEX = new GCFConst("line_index");
++        SYSTEM_LISTLINEGET = new GCFConst("System_ListLineGet");
++        SYSTEM_LIST_LINE_GET_RESULT = new GCFConst("system_list_line_get_result");
++        SYSTEM_LISTLINESET = new GCFConst("System_ListLineSet");
++        SYSTEM_LIST_LINE_NUMBER = new GCFConst("system_list_line_number");
++        SYSTEM_LIST_LINE_SET_RESULT = new GCFConst("system_list_line_set_result");
++        SYSTEM_LIST_LINE_STRING = new GCFConst("system_list_line_string");
++        SYSTEM_LISTPAGESET = new GCFConst("System_ListPageSet");
++        SYSTEM_LIST_PAGE = new GCFConst("system_list_page");
++        SYSTEM_LIST_PAGE_SET_RESULT = new GCFConst("system_list_page_set_result");
++        SYSTEM_LISTSHOW = new GCFConst("System_ListShow");
++        LIST_COLUMN = new GCFConst("list_column");
++        LIST_MODE = new GCFConst("list_mode");
++        SYSTEM_LIST_SHOW_RESULT = new GCFConst("system_list_show_result");
++        SYSTEM_SESSIONEND = new GCFConst("System_SessionEnd");
++        SYSTEM_SESSION_END_RESULT = new GCFConst("system_session_end_result");
++        SYSTEM_SESSIONSTART = new GCFConst("System_SessionStart");
++        SYSTEM_SESSION_START_RESULT = new GCFConst("system_session_start_result");
++        SYSTEM_SESSIONSTARTEXTENDED = new GCFConst("System_SessionStartExtended");
++        SYSTEM_VIDEO_APPLICATION = new GCFConst("system_video_application");
++        SYSTEM_SESSIONWAIT = new GCFConst("System_SessionWait");
++        SYSTEM_SESSION_WAIT_RESULT = new GCFConst("system_session_wait_result");
++        SYSTEM_SETTINGSGET = new GCFConst("System_SettingsGet");
++        SYSTEM_SETTINGS_GET_RESULT = new GCFConst("system_settings_get_result");
++        SYSTEM_SETTINGS_BEEP = new GCFConst("system_settings_beep");
++        SYSTEM_SETTINGS_EXPERT = new GCFConst("system_settings_expert");
++        SYSTEM_SETTINGS_QUICKMODE = new GCFConst("system_settings_quickmode");
++        SYSTEM_SETTINGS_MAPSCALE = new GCFConst("system_settings_mapscale");
++        SYSTEM_STATESET = new GCFConst("System_StateSet");
++        SYSTEM_STATE = new GCFConst("system_state");
++        SYSTEM_STATE_ACTION = new GCFConst("system_state_action");
++        SYSTEM_STATE_RESULT = new GCFConst("system_state_result");
++        SYSTEM_TEFILERELEASE = new GCFConst("System_TEFileRelease");
++        TE_CATEGORY = new GCFConst("te_category");
++        SYSTEM_TE_FILE_RELEASE_RESULT = new GCFConst("system_te_file_release_result");
++        SYSTEM_TEFILEREQUEST = new GCFConst("System_TEFileRequest");
++        SYSTEM_TE_FILE_REQUEST_RESULT = new GCFConst("system_te_file_request_result");
++        SYSTEM_TEXTCLEAR = new GCFConst("System_TextClear");
++        TEXT_TYPE = new GCFConst("text_type");
++        SYSTEM_TEXT_CLEAR_RESULT = new GCFConst("system_text_clear_result");
++        SYSTEM_TEXTDISPLAY = new GCFConst("System_TextDisplay");
++        HEADLINE = new GCFConst("headline");
++        TEXT = new GCFConst("text");
++        SYSTEM_TEXT_DISPLAY_RESULT = new GCFConst("system_text_display_result");
++        SYSTEM_TEXTHIGHLIGHT = new GCFConst("System_TextHighlight");
++        SYSTEM_TEXT_HIGHLIGHT_RESULT = new GCFConst("system_text_highlight_result");
++        SYSTEM_VARIANTGET = new GCFConst("System_VariantGet");
++        SYSTEM_VARIANT_GET_RESULT = new GCFConst("system_variant_get_result");
++        SYSTEM_VARIANT = new GCFConst("system_variant");
++        SYSTEM_VEDATAGET = new GCFConst("System_VEDataGet");
++        SYSTEM_VE_DATA_GET_RESULT = new GCFConst("system_ve_data_get_result");
++        VE_CATEGORY = new GCFConst("ve_category");
++        SYSTEM_VEDELETE = new GCFConst("System_VEDelete");
++        SYSTEM_VE_DELETE_RESULT = new GCFConst("system_ve_delete_result");
++        SYSTEM_VELISTGET = new GCFConst("System_VEListGet");
++        SYSTEM_VE_LIST_GET_RESULT = new GCFConst("system_ve_list_get_result");
++        VE_ID_LIST = new GCFConst("ve_id_list");
++        SYSTEM_VIDEOGET = new GCFConst("System_VideoGet");
++        SYSTEM_VIDEO_GET_RESULT = new GCFConst("system_video_get_result");
++        SYSTEM_VIDEOSET = new GCFConst("System_VideoSet");
++        SYSTEM_VIDEO_SET_RESULT = new GCFConst("system_video_set_result");
++        TUNER_CATEGORYSEARCHNEXT = new GCFConst("Tuner_CategorySearchNext");
++        TUNER_CATEGORY_SEARCH_NEXT_RESULT = new GCFConst("tuner_category_search_next_result");
++        TUNER_CATEGORYSEARCHPREVIOUS = new GCFConst("Tuner_CategorySearchPrevious");
++        TUNER_CATEGORY_SEARCH_PREVIOUS_RESULT = new GCFConst("tuner_category_search_previous_result");
++        TUNER_CATEGORYSET = new GCFConst("Tuner_CategorySet");
++        TUNER_CATEGORY_ID = new GCFConst("tuner_category_id");
++        TUNER_CATEGORY_SET_RESULT = new GCFConst("tuner_category_set_result");
++        TUNER_FREQUENCYSET = new GCFConst("Tuner_FrequencySet");
++        TUNER_FREQUENCY = new GCFConst("tuner_frequency");
++        TUNER_WAVEBAND = new GCFConst("tuner_waveband");
++        TUNER_FREQUENCY_SET_RESULT = new GCFConst("tuner_frequency_set_result");
++        TUNER_STATIONLISTRESCAN = new GCFConst("Tuner_StationlistRescan");
++        TUNER_STATION_LIST_RESCAN_RESULT = new GCFConst("tuner_station_list_rescan_result");
++        TUNER_STATIONSEARCHNEXT = new GCFConst("Tuner_StationSearchNext");
++        TUNER_STATION_SEARCH_NEXT_RESULT = new GCFConst("tuner_station_search_next_result");
++        TUNER_STATIONSEARCHPREVIOUS = new GCFConst("Tuner_StationSearchPrevious");
++        TUNER_STATION_SEARCH_PREVIOUS_RESULT = new GCFConst("tuner_station_search_previous_result");
++        TUNER_STATIONSET = new GCFConst("Tuner_StationSet");
++        TUNER_STATION_ID = new GCFConst("tuner_station_id");
++        TUNER_STATION_SET_RESULT = new GCFConst("tuner_station_set_result");
++        TUNER_STATIONSTORE = new GCFConst("Tuner_StationStore");
++        TUNER_STATION_STORE_RESULT = new GCFConst("tuner_station_store_result");
++        TUNER_TRAFFICPROGRAMREADOUT = new GCFConst("Tuner_TrafficProgramReadout");
++        TUNER_TRAFFIC_PROGRAM_READOUT_RESULT = new GCFConst("tuner_traffic_program_readout_result");
++        TUNER_TRAFFICPROGRAMSET = new GCFConst("Tuner_TrafficProgramSet");
++        TUNER_TP_SET = new GCFConst("tuner_tp_set");
++        TUNER_TRAFFIC_PROGRAM_SET_RESULT = new GCFConst("tuner_traffic_program_set_result");
++        TUNER_VECREATE = new GCFConst("Tuner_VECreate");
++        TUNER_VE_CREATE_RESULT = new GCFConst("tuner_ve_create_result");
++        TUNER_WAVEBANDSET = new GCFConst("Tuner_WavebandSet");
++        TUNER_WAVEBAND_SET_RESULT = new GCFConst("tuner_waveband_set_result");
++        TV_STATIONSEARCHNEXT = new GCFConst("TV_StationSearchNext");
++        TV_STATIONSEARCHPREVIOUS = new GCFConst("TV_StationSearchPrevious");
++        CURSOR_START = new GCFConst("CURSOR_START");
++        CURSOR_STOP = new GCFConst("CURSOR_STOP");
++        DEST_CONFIRM = new GCFConst("DEST_CONFIRM");
++        DIALOG_SHUTDOWN = new GCFConst("DIALOG_SHUTDOWN");
++        MEMORY_POINT_CHANGED = new GCFConst("MEMORY_POINT_CHANGED");
++        TOP_POI_CHANGED = new GCFConst("TOP_POI_CHANGED");
++        ROUTE_PROFILE_ENUM = new GCFConst("Route_Profile_enum");
++        DESTINATION_MODE_ENUM = new GCFConst("Destination_Mode_enum");
++        LOCATION_CHECK_ENUM = new GCFConst("Location_Check_enum");
++        ICON_SET_MODE_ENUM = new GCFConst("Icon_Set_Mode_enum");
++        NAVI_LOCATION_CONFIRM_ENUM = new GCFConst("Navi_Location_Confirm_enum");
++        NAVI_NUMBER_TYPE_ENUM = new GCFConst("Navi_Number_Type_enum");
++        NAVI_DELETE_COMMAND_ENUM = new GCFConst("Navi_Delete_Command_enum");
++        STOPOVER_CHECK_ENUM = new GCFConst("Stopover_Check_enum");
++        NAVI_VICS_OPTION_ENUM = new GCFConst("Navi_VICS_Option_enum");
++        ASIA_NAVI_ALTERNATIVEROUTE_CALCULATE = new GCFConst("Asia_Navi_AlternativeRoute_Calculate");
++        NAVI_CALCULATE_ROUTE_RESULT = new GCFConst("navi_calculate_route_result");
++        ASIA_NAVI_ALTERNATIVEROUTECHECK = new GCFConst("Asia_Navi_AlternativeRouteCheck");
++        ASIA_NAVI_ALTERNATIVEROUTESET = new GCFConst("Asia_Navi_AlternativeRouteSet");
++        ROUTE_PROFILE = new GCFConst("route_profile");
++        ASIA_NAVI_DEFAULTROUTE_CALCULATE = new GCFConst("Asia_Navi_DefaultRoute_Calculate");
++        ASIA_NAVI_DEMOMODECHECK = new GCFConst("Asia_Navi_DemoModeCheck");
++        ASIA_NAVI_DEPARTURESET = new GCFConst("Asia_Navi_DepartureSet");
++        NAVI_DEPARTURE_SET_RESULT = new GCFConst("navi_departure_set_result");
++        ASIA_NAVI_DESTINATIONCHECK = new GCFConst("Asia_Navi_DestinationCheck");
++        DESTINATION_MODE = new GCFConst("destination_mode");
++        NAVI_DESTINATION_CHECK_RESULT = new GCFConst("navi_destination_check_result");
++        LOCATION_CHECK = new GCFConst("location_check");
++        ASIA_NAVI_DESTINATIONCONFIRM = new GCFConst("Asia_Navi_DestinationConfirm");
++        NAVI_DESTINATION_CONFIRM_RESULT = new GCFConst("navi_destination_confirm_result");
++        ASIA_NAVI_DESTINATIONDATATYPEGET = new GCFConst("Asia_Navi_DestinationDataTypeGet");
++        ASIA_NAVI_DESTINATIONGET = new GCFConst("Asia_Navi_DestinationGet");
++        NAVI_DESTINATION_GET_STATUS = new GCFConst("navi_destination_get_status");
++        ASIA_NAVI_DESTINATIONSET = new GCFConst("Asia_Navi_DestinationSet");
++        ASIA_NAVI_DESTINATIONSTATUS = new GCFConst("Asia_Navi_DestinationStatus");
++        ASIA_NAVI_DESTINATIONSTORE = new GCFConst("Asia_Navi_DestinationStore");
++        NAVI_DESTINATION_STORE_RESULT = new GCFConst("navi_destination_store_result");
++        ASIA_NAVI_FILEFROMDBIDGET = new GCFConst("Asia_Navi_FileFromDBIDGet");
++        ASIA_NAVI_FILEGET = new GCFConst("Asia_Navi_FileGet");
++        ASIA_NAVI_FILEINFO = new GCFConst("Asia_Navi_FileInfo");
++        ASIA_NAVI_FILESTATUS = new GCFConst("Asia_Navi_FileStatus");
++        ASIA_NAVI_FILEWAIT = new GCFConst("Asia_Navi_FileWait");
++        ASIA_NAVI_GUIDANCESET = new GCFConst("Asia_Navi_GuidanceSet");
++        NAVI_GUIDANCE_RESULT = new GCFConst("navi_guidance_result");
++        ASIA_NAVI_GUIDANCESTATUS = new GCFConst("Asia_Navi_GuidanceStatus");
++        ASIA_NAVI_HOMESET = new GCFConst("Asia_Navi_HomeSet");
++        NAVI_HOME_SET_RESULT = new GCFConst("navi_home_set_result");
++        ASIA_NAVI_ICONSET = new GCFConst("Asia_Navi_IconSet");
++        ICON_SET_MODE = new GCFConst("icon_set_mode");
++        POI_CATEGORY_ID = new GCFConst("poi_category_id");
++        NAVI_ICON_SET_RESULT = new GCFConst("navi_icon_set_result");
++        ASIA_NAVI_LOCATIONCONFIRM = new GCFConst("Asia_Navi_LocationConfirm");
++        NAVI_LOCATION_CONFIRM = new GCFConst("navi_location_confirm");
++        NAVI_LOCATION_CONFIRM_RESULT = new GCFConst("navi_location_confirm_result");
++        ASIA_NAVI_MAPOPTIONSSET = new GCFConst("Asia_Navi_MapOptionsSet");
++        ASIA_NAVI_MAPSCALESET = new GCFConst("Asia_Navi_MapScaleSet");
++        ASIA_NAVI_MAPZOOM = new GCFConst("Asia_Navi_MapZoom");
++        ASIA_NAVI_NUMBERADD = new GCFConst("Asia_Navi_NumberAdd");
++        NAVI_NUMBER_TYPE = new GCFConst("navi_number_type");
++        NAVI_NUMBER_SEQUENCE = new GCFConst("navi_number_sequence");
++        NAVI_NUMBER_ADD_RESULT = new GCFConst("navi_number_add_result");
++        ASIA_NAVI_NUMBERDELETE = new GCFConst("Asia_Navi_NumberDelete");
++        NAVI_DELETE_CMD = new GCFConst("navi_delete_cmd");
++        NAVI_NUMBER_DELETE_RESULT = new GCFConst("navi_number_delete_result");
++        ASIA_NAVI_NUMBERGET = new GCFConst("Asia_Navi_NumberGet");
++        NAVI_NUMBER_GET_RESULT = new GCFConst("navi_number_get_result");
++        NAVI_NUMBER_STRING_LIST = new GCFConst("navi_number_string_list");
++        ASIA_NAVI_ONEROUTE_CALCULATE = new GCFConst("Asia_Navi_OneRoute_Calculate");
++        ASIA_NAVI_POIMODESET = new GCFConst("Asia_Navi_POIModeSet");
++        NAVI_POI_MODE_SET_RESULT = new GCFConst("navi_poi_mode_set_result");
++        ASIA_NAVI_POISHORTCUTSET = new GCFConst("Asia_Navi_POIShortcutSet");
++        ASIA_NAVI_ROUTEOPTIONSSET = new GCFConst("Asia_Navi_RouteOptionsSet");
++        ASIA_NAVI_ROUTEPROFILESET = new GCFConst("Asia_Navi_RouteProfileSet");
++        NAVI_ROUTE_PROFILE_GET_RESULT = new GCFConst("navi_route_profile_get_result");
++        ASIA_NAVI_STATE = new GCFConst("Asia_Navi_State");
++        ASIA_NAVI_STOPOVERCHECK = new GCFConst("Asia_Navi_StopoverCheck");
++        NAVI_STOPOVER_CHECK_RESULT = new GCFConst("navi_stopover_check_result");
++        STOPOVER_CHECK = new GCFConst("stopover_check");
++        ASIA_NAVI_VICSOPTIONSET = new GCFConst("Asia_Navi_VICSOptionSet");
++        NAVI_VICS_OPTION = new GCFConst("navi_vics_option");
++        NAVI_VICS_OPTION_SET_RESULT = new GCFConst("navi_vics_option_set_result");
++        ASIA_NAVI_VOICEGUIDANCESET = new GCFConst("Asia_Navi_VoiceGuidanceSet");
++        ASIA_NAVI_WAYPOINTCHECK = new GCFConst("Asia_Navi_WaypointCheck");
++        NAVI_WAYPOINT_EXISTS = new GCFConst("navi_waypoint_exists");
++        ASIA_MP_DESTBYIDOPEN = new GCFConst("Asia_MP_DestByIDOpen");
++        MP_ENTRY_ID = new GCFConst("mp_entry_id");
++        MP_DEST_BY_ID_OPEN_RESULT = new GCFConst("mp_dest_by_id_open_result");
++        ASIA_MP_DESTSET = new GCFConst("Asia_MP_DestSet");
++        MP_DEST_SET_RESULT = new GCFConst("mp_dest_set_result");
++        ASIA_MP_ENTRYBYIDOPEN = new GCFConst("Asia_MP_EntryByIDOpen");
++        MP_ENTRY_BY_ID_OPEN_RESULT = new GCFConst("mp_entry_by_id_open_result");
++        ASIA_MP_ENTRYIDGET = new GCFConst("Asia_MP_EntryIDGet");
++        MP_ENTRY_ID_GET_RESULT = new GCFConst("mp_entry_id_get_result");
++        ASIA_MP_LISTHIDE = new GCFConst("Asia_MP_ListHide");
++        ASIA_MP_LISTSHOW = new GCFConst("Asia_MP_ListShow");
++        MP_LIST_MODE = new GCFConst("mp_list_mode");
++        MP_ENTRY_ID_LIST = new GCFConst("mp_entry_id_list");
++        MP_LIST_SHOW_RESULT = new GCFConst("mp_list_show_result");
++        ASIA_TUNER_TIACTIVATE = new GCFConst("Asia_Tuner_TIActivate");
++        TUNER_TI_ACTIVATE_RESULT = new GCFConst("tuner_ti_activate_result");
++        ADB_CATEGORY_LOC_NONE = new GCFConst("ADB_CATEGORY_LOC_NONE");
++        ADB_CATEGORY_LOC_PRIVATE = new GCFConst("ADB_CATEGORY_LOC_PRIVATE");
++        ADB_CATEGORY_LOC_WORK = new GCFConst("ADB_CATEGORY_LOC_WORK");
++        ADB_RESULT_BUSY = new GCFConst("ADB_RESULT_BUSY");
++        ADB_RESULT_DISABLED = new GCFConst("ADB_RESULT_DISABLED");
++        ADB_RESULT_EMPTY = new GCFConst("ADB_RESULT_EMPTY");
++        ADB_RESULT_ERROR = new GCFConst("ADB_RESULT_ERROR");
++        ADB_RESULT_NO_NAVI_DVD = new GCFConst("ADB_RESULT_NO_NAVI_DVD");
++        ADB_RESULT_OK = new GCFConst("ADB_RESULT_OK");
++        ADB_RESULT_TIMEOUT = new GCFConst("ADB_RESULT_TIMEOUT");
++        DESTINATION_STATUS_AVAILABLE = new GCFConst("DESTINATION_STATUS_AVAILABLE");
++        DESTINATION_STATUS_NAVIGABLE = new GCFConst("DESTINATION_STATUS_NAVIGABLE");
++        DESTINATION_STATUS_NOT_AVAILABLE = new GCFConst("DESTINATION_STATUS_NOT_AVAILABLE");
++        DESTINATION_STATUS_NOT_NAVIGABLE = new GCFConst("DESTINATION_STATUS_NOT_NAVIGABLE");
++        ADB_LIST_MODE_ADB = new GCFConst("ADB_LIST_MODE_ADB");
++        ADB_LIST_MODE_MP = new GCFConst("ADB_LIST_MODE_MP");
++        ADB_LIST_MODE_NAVI = new GCFConst("ADB_LIST_MODE_NAVI");
++        ADB_LIST_MODE_PHONE = new GCFConst("ADB_LIST_MODE_PHONE");
++        ADB_CATEGORY_PHONE_FIX = new GCFConst("ADB_CATEGORY_PHONE_FIX");
++        ADB_CATEGORY_PHONE_MOBILE = new GCFConst("ADB_CATEGORY_PHONE_MOBILE");
++        ADB_CATEGORY_PHONE_NONE = new GCFConst("ADB_CATEGORY_PHONE_NONE");
++        PHONE_NUMBER_AMBIGUOUS = new GCFConst("PHONE_NUMBER_AMBIGUOUS");
++        PHONE_NUMBER_NOT_AMBIGUOUS = new GCFConst("PHONE_NUMBER_NOT_AMBIGUOUS");
++        PHONE_NUMBER_NOT_AVAILABLE = new GCFConst("PHONE_NUMBER_NOT_AVAILABLE");
++        MEDIA_DEVICE_ALL = new GCFConst("MEDIA_DEVICE_ALL");
++        MEDIA_DEVICE_BT = new GCFConst("MEDIA_DEVICE_BT");
++        MEDIA_DEVICE_CD = new GCFConst("MEDIA_DEVICE_CD");
++        MEDIA_DEVICE_CDC = new GCFConst("MEDIA_DEVICE_CDC");
++        MEDIA_DEVICE_DVD = new GCFConst("MEDIA_DEVICE_DVD");
++        MEDIA_DEVICE_DVDC = new GCFConst("MEDIA_DEVICE_DVDC");
++        MEDIA_DEVICE_EXT = new GCFConst("MEDIA_DEVICE_EXT");
++        MEDIA_DEVICE_JUKEBOX = new GCFConst("MEDIA_DEVICE_JUKEBOX");
++        MEDIA_DEVICE_SD = new GCFConst("MEDIA_DEVICE_SD");
++        MEDIA_RESULT_BUSY = new GCFConst("MEDIA_RESULT_BUSY");
++        MEDIA_RESULT_DISABLED = new GCFConst("MEDIA_RESULT_DISABLED");
++        MEDIA_RESULT_EMPTY = new GCFConst("MEDIA_RESULT_EMPTY");
++        MEDIA_RESULT_ERROR = new GCFConst("MEDIA_RESULT_ERROR");
++        MEDIA_RESULT_INVALID = new GCFConst("MEDIA_RESULT_INVALID");
++        MEDIA_RESULT_NOT_READABLE = new GCFConst("MEDIA_RESULT_NOT_READABLE");
++        MEDIA_RESULT_OK = new GCFConst("MEDIA_RESULT_OK");
++        MEDIA_RESULT_RANGE_ERROR = new GCFConst("MEDIA_RESULT_RANGE_ERROR");
++        MEDIA_RESULT_TIMEOUT = new GCFConst("MEDIA_RESULT_TIMEOUT");
++        MEDIA_MEDIUMSTORE_RESULT_ERROR = new GCFConst("MEDIA_MEDIUMSTORE_RESULT_ERROR");
++        MEDIA_MEDIUMSTORE_RESULT_NO_ID = new GCFConst("MEDIA_MEDIUMSTORE_RESULT_NO_ID");
++        MEDIA_MEDIUMSTORE_RESULT_NO_MEMORY = new GCFConst("MEDIA_MEDIUMSTORE_RESULT_NO_MEMORY");
++        MEDIA_MEDIUMSTORE_RESULT_OK = new GCFConst("MEDIA_MEDIUMSTORE_RESULT_OK");
++        MEDIA_MEDIUMSTORE_RESULT_STORED = new GCFConst("MEDIA_MEDIUMSTORE_RESULT_STORED");
++        MEDIA_MEDIUMSTORE_RESULT_TIMEOUT = new GCFConst("MEDIA_MEDIUMSTORE_RESULT_TIMEOUT");
++        PLAYMODE_INTRO_OFF = new GCFConst("PLAYMODE_INTRO_OFF");
++        PLAYMODE_INTRO_ON = new GCFConst("PLAYMODE_INTRO_ON");
++        PLAYMODE_MIX_OFF = new GCFConst("PLAYMODE_MIX_OFF");
++        PLAYMODE_MIX_ON = new GCFConst("PLAYMODE_MIX_ON");
++        PLAYMODE_REPEAT_DEVICE = new GCFConst("PLAYMODE_REPEAT_DEVICE");
++        PLAYMODE_REPEAT_DIRECTORY = new GCFConst("PLAYMODE_REPEAT_DIRECTORY");
++        PLAYMODE_REPEAT_OFF = new GCFConst("PLAYMODE_REPEAT_OFF");
++        PLAYMODE_REPEAT_TRACK = new GCFConst("PLAYMODE_REPEAT_TRACK");
++        NAVI_RESULT_DISABLED = new GCFConst("NAVI_RESULT_DISABLED");
++        NAVI_RESULT_ERROR = new GCFConst("NAVI_RESULT_ERROR");
++        NAVI_RESULT_INVALID = new GCFConst("NAVI_RESULT_INVALID");
++        NAVI_RESULT_NO_DVD = new GCFConst("NAVI_RESULT_NO_DVD");
++        NAVI_RESULT_OK = new GCFConst("NAVI_RESULT_OK");
++        NAVI_RESULT_SEASONAL_RESTRICTION = new GCFConst("NAVI_RESULT_SEASONAL_RESTRICTION");
++        NAVI_RESULT_TIMEOUT = new GCFConst("NAVI_RESULT_TIMEOUT");
++        NAVI_RESULT_TOO_LONG = new GCFConst("NAVI_RESULT_TOO_LONG");
++        DESTINATION_TYPE_CENTER = new GCFConst("DESTINATION_TYPE_CENTER");
++        DESTINATION_TYPE_CHOME_OR_SUB = new GCFConst("DESTINATION_TYPE_CHOME_OR_SUB");
++        DESTINATION_TYPE_CITY = new GCFConst("DESTINATION_TYPE_CITY");
++        DESTINATION_TYPE_CITY_FOR_COUNTRY = new GCFConst("DESTINATION_TYPE_CITY_FOR_COUNTRY");
++        DESTINATION_TYPE_CITY_FOR_PREFECTURE = new GCFConst("DESTINATION_TYPE_CITY_FOR_PREFECTURE");
++        DESTINATION_TYPE_CITY_FOR_PROVINCE = new GCFConst("DESTINATION_TYPE_CITY_FOR_PROVINCE");
++        DESTINATION_TYPE_COUNTRY = new GCFConst("DESTINATION_TYPE_COUNTRY");
++        DESTINATION_TYPE_DISTRICT = new GCFConst("DESTINATION_TYPE_DISTRICT");
++        DESTINATION_TYPE_HOUSENR = new GCFConst("DESTINATION_TYPE_HOUSENR");
++        DESTINATION_TYPE_HOUSENR_I = new GCFConst("DESTINATION_TYPE_HOUSENR_I");
++        DESTINATION_TYPE_HOUSENR_II = new GCFConst("DESTINATION_TYPE_HOUSENR_II");
++        DESTINATION_TYPE_HOUSENR_III = new GCFConst("DESTINATION_TYPE_HOUSENR_III");
++        DESTINATION_TYPE_INTERSECTION = new GCFConst("DESTINATION_TYPE_INTERSECTION");
++        DESTINATION_TYPE_LAST_DEST = new GCFConst("DESTINATION_TYPE_LAST_DEST");
++        DESTINATION_TYPE_MAP_CODE = new GCFConst("DESTINATION_TYPE_MAP_CODE");
++        DESTINATION_TYPE_PHONE_NUMBER = new GCFConst("DESTINATION_TYPE_PHONE_NUMBER");
++        DESTINATION_TYPE_PLACE_NAME = new GCFConst("DESTINATION_TYPE_PLACE_NAME");
++        DESTINATION_TYPE_POI_CATEGORY = new GCFConst("DESTINATION_TYPE_POI_CATEGORY");
++        DESTINATION_TYPE_POI_FOR_PREFECTURE = new GCFConst("DESTINATION_TYPE_POI_FOR_PREFECTURE");
++        DESTINATION_TYPE_POI_FOR_PROVINCE = new GCFConst("DESTINATION_TYPE_POI_FOR_PROVINCE");
++        DESTINATION_TYPE_POI_NAME = new GCFConst("DESTINATION_TYPE_POI_NAME");
++        DESTINATION_TYPE_POI_TYPE = new GCFConst("DESTINATION_TYPE_POI_TYPE");
++        DESTINATION_TYPE_POI_VALUE = new GCFConst("DESTINATION_TYPE_POI_VALUE");
++        DESTINATION_TYPE_POICITY = new GCFConst("DESTINATION_TYPE_POICITY");
++        DESTINATION_TYPE_PREFECTURE = new GCFConst("DESTINATION_TYPE_PREFECTURE");
++        DESTINATION_TYPE_PREFECTURE_AND_CITY = new GCFConst("DESTINATION_TYPE_PREFECTURE_AND_CITY");
++        DESTINATION_TYPE_PROVINCE = new GCFConst("DESTINATION_TYPE_PROVINCE");
++        DESTINATION_TYPE_STREET = new GCFConst("DESTINATION_TYPE_STREET");
++        DESTINATION_TYPE_STREET_FOR_CITY = new GCFConst("DESTINATION_TYPE_STREET_FOR_CITY");
++        DESTINATION_TYPE_STREET_FOR_DISTRICT = new GCFConst("DESTINATION_TYPE_STREET_FOR_DISTRICT");
++        DESTINATION_TYPE_STREET_FOR_VICINITY = new GCFConst("DESTINATION_TYPE_STREET_FOR_VICINITY");
++        DESTINATION_TYPE_TOP_DEST = new GCFConst("DESTINATION_TYPE_TOP_DEST");
++        DESTINATION_TYPE_ZIP = new GCFConst("DESTINATION_TYPE_ZIP");
++        DESTINATION_TYPE_ZIP_FOR_COUNTRY = new GCFConst("DESTINATION_TYPE_ZIP_FOR_COUNTRY");
++        DESTINATION_DATA_TYPE_ALPHA_NUMERIC = new GCFConst("DESTINATION_DATA_TYPE_ALPHA_NUMERIC");
++        DESTINATION_DATA_TYPE_NUMERIC = new GCFConst("DESTINATION_DATA_TYPE_NUMERIC");
++        DESTINATION_DATA_TYPE_UNKNOWN = new GCFConst("DESTINATION_DATA_TYPE_UNKNOWN");
++        COLUMN_ORTHO = new GCFConst("COLUMN_ORTHO");
++        COLUMN_ORTHO_PHONETICS = new GCFConst("COLUMN_ORTHO_PHONETICS");
++        NAVI_DESTINATION_AMBIGUOUS = new GCFConst("NAVI_DESTINATION_AMBIGUOUS");
++        NAVI_DESTINATION_INVALID = new GCFConst("NAVI_DESTINATION_INVALID");
++        NAVI_DESTINATION_NOT_AMBIGUOUS = new GCFConst("NAVI_DESTINATION_NOT_AMBIGUOUS");
++        CODING_BASE64 = new GCFConst("CODING_BASE64");
++        CODING_HEX = new GCFConst("CODING_HEX");
++        FILE_TYPE_SCL = new GCFConst("FILE_TYPE_SCL");
++        FILE_TYPE_SCT = new GCFConst("FILE_TYPE_SCT");
++        FILE_TYPE_SML = new GCFConst("FILE_TYPE_SML");
++        FILE_TYPE_TEF = new GCFConst("FILE_TYPE_TEF");
++        FILE_TYPE_UNKNOWN = new GCFConst("FILE_TYPE_UNKNOWN");
++        FULL_WORD = new GCFConst("FULL_WORD");
++        SPELLING = new GCFConst("SPELLING");
++        FILE_STATUS_AVAILABLE = new GCFConst("FILE_STATUS_AVAILABLE");
++        FILE_STATUS_PROVIDING_NOT_FINISHED = new GCFConst("FILE_STATUS_PROVIDING_NOT_FINISHED");
++        NAVI_GUIDANCE_START = new GCFConst("NAVI_GUIDANCE_START");
++        NAVI_GUIDANCE_STOP = new GCFConst("NAVI_GUIDANCE_STOP");
++        NAVI_GUIDANCE_STATUS_ACTIVE = new GCFConst("NAVI_GUIDANCE_STATUS_ACTIVE");
++        NAVI_GUIDANCE_STATUS_INACTIVE = new GCFConst("NAVI_GUIDANCE_STATUS_INACTIVE");
++        MAP_OPTIONS_BIRDVIEW = new GCFConst("MAP_OPTIONS_BIRDVIEW");
++        MAP_OPTIONS_DAY = new GCFConst("MAP_OPTIONS_DAY");
++        MAP_OPTIONS_DESTINATION = new GCFConst("MAP_OPTIONS_DESTINATION");
++        MAP_OPTIONS_DETAIL = new GCFConst("MAP_OPTIONS_DETAIL");
++        MAP_OPTIONS_DIRECTION_AUTOMATIC = new GCFConst("MAP_OPTIONS_DIRECTION_AUTOMATIC");
++        MAP_OPTIONS_DIRECTION_DRIVING = new GCFConst("MAP_OPTIONS_DIRECTION_DRIVING");
++        MAP_OPTIONS_DIRECTION_NORTH = new GCFConst("MAP_OPTIONS_DIRECTION_NORTH");
++        MAP_OPTIONS_FRONT_WIDE = new GCFConst("MAP_OPTIONS_FRONT_WIDE");
++        MAP_OPTIONS_NIGHT = new GCFConst("MAP_OPTIONS_NIGHT");
++        MAP_OPTIONS_OVERVIEW = new GCFConst("MAP_OPTIONS_OVERVIEW");
++        MAP_OPTIONS_OVERVIEW_3D = new GCFConst("MAP_OPTIONS_OVERVIEW_3D");
++        MAP_OPTIONS_POSITION = new GCFConst("MAP_OPTIONS_POSITION");
++        MAP_OPTIONS_POSITION_3D = new GCFConst("MAP_OPTIONS_POSITION_3D");
++        MAP_OPTIONS_SPLIT_OFF = new GCFConst("MAP_OPTIONS_SPLIT_OFF");
++        MAP_OPTIONS_SPLIT_ON = new GCFConst("MAP_OPTIONS_SPLIT_ON");
++        MAP_OPTIONS_ZOOM_AUTOMATIC_OFF = new GCFConst("MAP_OPTIONS_ZOOM_AUTOMATIC_OFF");
++        MAP_OPTIONS_ZOOM_AUTOMATIC_ON = new GCFConst("MAP_OPTIONS_ZOOM_AUTOMATIC_ON");
++        MAP_OPTIONS_ZOOM_CROSSING_ON = new GCFConst("MAP_OPTIONS_ZOOM_CROSSING_ON");
++        MAP_OPTIONS_ZOOM_OFF = new GCFConst("MAP_OPTIONS_ZOOM_OFF");
++        NAVI_MAPSCALE_FEET = new GCFConst("NAVI_MAPSCALE_FEET");
++        NAVI_MAPSCALE_KM = new GCFConst("NAVI_MAPSCALE_KM");
++        NAVI_MAPSCALE_METER = new GCFConst("NAVI_MAPSCALE_METER");
++        NAVI_MAPSCALE_MILE = new GCFConst("NAVI_MAPSCALE_MILE");
++        NAVI_MAPSCALE_YARD = new GCFConst("NAVI_MAPSCALE_YARD");
++        NAVI_MAP_ZOOM_IN = new GCFConst("NAVI_MAP_ZOOM_IN");
++        NAVI_MAP_ZOOM_OUT = new GCFConst("NAVI_MAP_ZOOM_OUT");
++        CURRENT_POSITION = new GCFConst("CURRENT_POSITION");
++        NATIONWIDE = new GCFConst("NATIONWIDE");
++        ON_ROUTE = new GCFConst("ON_ROUTE");
++        OTHER_TOWN = new GCFConst("OTHER_TOWN");
++        POI_PHONE_NUMBER = new GCFConst("POI_PHONE_NUMBER");
++        POI_SHORTCUT = new GCFConst("POI_SHORTCUT");
++        STOPOVER_POSITION = new GCFConst("STOPOVER_POSITION");
++        TARGET_POSITION = new GCFConst("TARGET_POSITION");
++        ACCOMODATION_NAR = new GCFConst("ACCOMODATION_NAR");
++        AIRPORT = new GCFConst("AIRPORT");
++        ATM_NAR = new GCFConst("ATM_NAR");
++        AUDI_DEALER = new GCFConst("AUDI_DEALER");
++        AUDIDEALER_NAR = new GCFConst("AUDIDEALER_NAR");
++        CAR_PARK = new GCFConst("CAR_PARK");
++        COFFEESHOP_NAR = new GCFConst("COFFEESHOP_NAR");
++        GAS_STATION = new GCFConst("GAS_STATION");
++        HOSPITAL = new GCFConst("HOSPITAL");
++        HOSPITAL_NAR = new GCFConst("HOSPITAL_NAR");
++        HOTEL = new GCFConst("HOTEL");
++        PARKING_NAR = new GCFConst("PARKING_NAR");
++        PETROLSTATION_DIESEL_NAR = new GCFConst("PETROLSTATION_DIESEL_NAR");
++        PETROLSTATION_NAR = new GCFConst("PETROLSTATION_NAR");
++        POLICE_NAR = new GCFConst("POLICE_NAR");
++        RESTAURANT = new GCFConst("RESTAURANT");
++        RESTAURANT_NAR = new GCFConst("RESTAURANT_NAR");
++        SERVICE_AREA = new GCFConst("SERVICE_AREA");
++        TRAIN_STATION = new GCFConst("TRAIN_STATION");
++        ITEM_CHECK_AMBIGUOUS = new GCFConst("ITEM_CHECK_AMBIGUOUS");
++        ITEM_CHECK_HIERARCHICAL = new GCFConst("ITEM_CHECK_HIERARCHICAL");
++        ITEM_CHECK_INVALID = new GCFConst("ITEM_CHECK_INVALID");
++        ITEM_CHECK_NOT_AMBIGUOUS = new GCFConst("ITEM_CHECK_NOT_AMBIGUOUS");
++        NAVI_ROUTE_DYNAMIC = new GCFConst("NAVI_ROUTE_DYNAMIC");
++        NAVI_ROUTE_FASTEST = new GCFConst("NAVI_ROUTE_FASTEST");
++        NAVI_ROUTE_MIXED = new GCFConst("NAVI_ROUTE_MIXED");
++        NAVI_ROUTE_SHORTEST = new GCFConst("NAVI_ROUTE_SHORTEST");
++        NAVI_ROUTE_TMC = new GCFConst("NAVI_ROUTE_TMC");
++        NAVI_VOICEGUIDANCE_COMPLETE = new GCFConst("NAVI_VOICEGUIDANCE_COMPLETE");
++        NAVI_VOICEGUIDANCE_OFF = new GCFConst("NAVI_VOICEGUIDANCE_OFF");
++        NAVI_VOICEGUIDANCE_ON = new GCFConst("NAVI_VOICEGUIDANCE_ON");
++        NAVI_VOICEGUIDANCE_REDUCED = new GCFConst("NAVI_VOICEGUIDANCE_REDUCED");
++        PHONE_RESULT_ERROR = new GCFConst("PHONE_RESULT_ERROR");
++        PHONE_RESULT_INVALID = new GCFConst("PHONE_RESULT_INVALID");
++        PHONE_RESULT_NO_NET = new GCFConst("PHONE_RESULT_NO_NET");
++        PHONE_RESULT_NO_PHONE = new GCFConst("PHONE_RESULT_NO_PHONE");
++        PHONE_RESULT_NO_PIN = new GCFConst("PHONE_RESULT_NO_PIN");
++        PHONE_RESULT_NO_PUK = new GCFConst("PHONE_RESULT_NO_PUK");
++        PHONE_RESULT_NO_SIM = new GCFConst("PHONE_RESULT_NO_SIM");
++        PHONE_RESULT_OK = new GCFConst("PHONE_RESULT_OK");
++        PHONE_RESULT_PIN_WAIT = new GCFConst("PHONE_RESULT_PIN_WAIT");
++        PHONE_RESULT_TIMEOUT = new GCFConst("PHONE_RESULT_TIMEOUT");
++        PHONE_RESULT_TOO_LONG = new GCFConst("PHONE_RESULT_TOO_LONG");
++        PHONE_RESULT_TOO_SHORT = new GCFConst("PHONE_RESULT_TOO_SHORT");
++        PHONE_NUMBER = new GCFConst("PHONE_NUMBER");
++        PIN_NUMBER = new GCFConst("PIN_NUMBER");
++        PHONE_DELETE_ALL = new GCFConst("PHONE_DELETE_ALL");
++        PHONE_DELETE_SEQUENCE = new GCFConst("PHONE_DELETE_SEQUENCE");
++        SYSTEM_VIDEO_ADDB = new GCFConst("SYSTEM_VIDEO_ADDB");
++        SYSTEM_VIDEO_ADDB_ADDRESS_LIST = new GCFConst("SYSTEM_VIDEO_ADDB_ADDRESS_LIST");
++        SYSTEM_VIDEO_ADDB_DETAIL = new GCFConst("SYSTEM_VIDEO_ADDB_DETAIL");
++        SYSTEM_VIDEO_ADDB_LIST = new GCFConst("SYSTEM_VIDEO_ADDB_LIST");
++        SYSTEM_VIDEO_DEFAULT = new GCFConst("SYSTEM_VIDEO_DEFAULT");
++        SYSTEM_VIDEO_MAP = new GCFConst("SYSTEM_VIDEO_MAP");
++        SYSTEM_VIDEO_MAP_IMPERIAL_UK = new GCFConst("SYSTEM_VIDEO_MAP_IMPERIAL_UK");
++        SYSTEM_VIDEO_MAP_IMPERIAL_US = new GCFConst("SYSTEM_VIDEO_MAP_IMPERIAL_US");
++        SYSTEM_VIDEO_MAP_METRIC = new GCFConst("SYSTEM_VIDEO_MAP_METRIC");
++        SYSTEM_VIDEO_MEDIA = new GCFConst("SYSTEM_VIDEO_MEDIA");
++        SYSTEM_VIDEO_MEDIA_ALBUMS = new GCFConst("SYSTEM_VIDEO_MEDIA_ALBUMS");
++        SYSTEM_VIDEO_MEDIA_ARTISTS = new GCFConst("SYSTEM_VIDEO_MEDIA_ARTISTS");
++        SYSTEM_VIDEO_MEDIA_AUDIOBOOKS = new GCFConst("SYSTEM_VIDEO_MEDIA_AUDIOBOOKS");
++        SYSTEM_VIDEO_MEDIA_COMPOSERS = new GCFConst("SYSTEM_VIDEO_MEDIA_COMPOSERS");
++        SYSTEM_VIDEO_MEDIA_GENRES = new GCFConst("SYSTEM_VIDEO_MEDIA_GENRES");
++        SYSTEM_VIDEO_MEDIA_INFO = new GCFConst("SYSTEM_VIDEO_MEDIA_INFO");
++        SYSTEM_VIDEO_MEDIA_JUKEBOX = new GCFConst("SYSTEM_VIDEO_MEDIA_JUKEBOX");
++        SYSTEM_VIDEO_MEDIA_LIST = new GCFConst("SYSTEM_VIDEO_MEDIA_LIST");
++        SYSTEM_VIDEO_MEDIA_MOVIES = new GCFConst("SYSTEM_VIDEO_MEDIA_MOVIES");
++        SYSTEM_VIDEO_MEDIA_PICTURES = new GCFConst("SYSTEM_VIDEO_MEDIA_PICTURES");
++        SYSTEM_VIDEO_MEDIA_PLAYLISTS = new GCFConst("SYSTEM_VIDEO_MEDIA_PLAYLISTS");
++        SYSTEM_VIDEO_MEDIA_SONGS = new GCFConst("SYSTEM_VIDEO_MEDIA_SONGS");
++        SYSTEM_VIDEO_MEDIA_VOICE_MEMOS = new GCFConst("SYSTEM_VIDEO_MEDIA_VOICE_MEMOS");
++        SYSTEM_VIDEO_NAVI = new GCFConst("SYSTEM_VIDEO_NAVI");
++        SYSTEM_VIDEO_NAVI_ADB_LIST = new GCFConst("SYSTEM_VIDEO_NAVI_ADB_LIST");
++        SYSTEM_VIDEO_NAVI_ADD_DEST_FORM = new GCFConst("SYSTEM_VIDEO_NAVI_ADD_DEST_FORM");
++        SYSTEM_VIDEO_NAVI_ALTERNATIVE_ROUTE = new GCFConst("SYSTEM_VIDEO_NAVI_ALTERNATIVE_ROUTE");
++        SYSTEM_VIDEO_NAVI_DEMO_MODE = new GCFConst("SYSTEM_VIDEO_NAVI_DEMO_MODE");
++        SYSTEM_VIDEO_NAVI_DEST_FORM = new GCFConst("SYSTEM_VIDEO_NAVI_DEST_FORM");
++        SYSTEM_VIDEO_NAVI_DEST_FORM_ADDRESS = new GCFConst("SYSTEM_VIDEO_NAVI_DEST_FORM_ADDRESS");
++        SYSTEM_VIDEO_NAVI_DEST_POI_MODE_LIST = new GCFConst("SYSTEM_VIDEO_NAVI_DEST_POI_MODE_LIST");
++        SYSTEM_VIDEO_NAVI_LAST_DESTINATION = new GCFConst("SYSTEM_VIDEO_NAVI_LAST_DESTINATION");
++        SYSTEM_VIDEO_NAVI_LIST = new GCFConst("SYSTEM_VIDEO_NAVI_LIST");
++        SYSTEM_VIDEO_NAVI_MAP_MENU = new GCFConst("SYSTEM_VIDEO_NAVI_MAP_MENU");
++        SYSTEM_VIDEO_NAVI_MAPCODE_SPELLER = new GCFConst("SYSTEM_VIDEO_NAVI_MAPCODE_SPELLER");
++        SYSTEM_VIDEO_NAVI_MEMORY_POINT_DETAIL = new GCFConst("SYSTEM_VIDEO_NAVI_MEMORY_POINT_DETAIL");
++        SYSTEM_VIDEO_NAVI_MEMORY_POINT_LIST = new GCFConst("SYSTEM_VIDEO_NAVI_MEMORY_POINT_LIST");
++        SYSTEM_VIDEO_NAVI_POI_AREA = new GCFConst("SYSTEM_VIDEO_NAVI_POI_AREA");
++        SYSTEM_VIDEO_NAVI_POI_INPUT_ADDRESS = new GCFConst("SYSTEM_VIDEO_NAVI_POI_INPUT_ADDRESS");
++        SYSTEM_VIDEO_NAVI_ROUTE_LIST = new GCFConst("SYSTEM_VIDEO_NAVI_ROUTE_LIST");
++        SYSTEM_VIDEO_NAVI_ROUTE_PROFILE = new GCFConst("SYSTEM_VIDEO_NAVI_ROUTE_PROFILE");
++        SYSTEM_VIDEO_NAVI_TEL_NUMBER_SPELLER = new GCFConst("SYSTEM_VIDEO_NAVI_TEL_NUMBER_SPELLER");
++        SYSTEM_VIDEO_NAVI_TMC = new GCFConst("SYSTEM_VIDEO_NAVI_TMC");
++        SYSTEM_VIDEO_NAVI_TOP_DESTINATION = new GCFConst("SYSTEM_VIDEO_NAVI_TOP_DESTINATION");
++        SYSTEM_VIDEO_NAVI_VICS_FIGURE_INFO = new GCFConst("SYSTEM_VIDEO_NAVI_VICS_FIGURE_INFO");
++        SYSTEM_VIDEO_NAVI_VICS_SETUP_MAIN_2 = new GCFConst("SYSTEM_VIDEO_NAVI_VICS_SETUP_MAIN_2");
++        SYSTEM_VIDEO_NAVI_VICS_SHORTCUT = new GCFConst("SYSTEM_VIDEO_NAVI_VICS_SHORTCUT");
++        SYSTEM_VIDEO_NAVI_VICS_TEXT = new GCFConst("SYSTEM_VIDEO_NAVI_VICS_TEXT");
++        SYSTEM_VIDEO_NAVI_VICS_TRAFFIC_JAM = new GCFConst("SYSTEM_VIDEO_NAVI_VICS_TRAFFIC_JAM");
++        SYSTEM_VIDEO_NONE = new GCFConst("SYSTEM_VIDEO_NONE");
++        SYSTEM_VIDEO_PHONE = new GCFConst("SYSTEM_VIDEO_PHONE");
++        SYSTEM_VIDEO_PHONE_ADB_LIST = new GCFConst("SYSTEM_VIDEO_PHONE_ADB_LIST");
++        SYSTEM_VIDEO_PHONE_ANSWERED_CALLS = new GCFConst("SYSTEM_VIDEO_PHONE_ANSWERED_CALLS");
++        SYSTEM_VIDEO_PHONE_LAST_CALLS = new GCFConst("SYSTEM_VIDEO_PHONE_LAST_CALLS");
++        SYSTEM_VIDEO_PHONE_MISSED_CALLS = new GCFConst("SYSTEM_VIDEO_PHONE_MISSED_CALLS");
++        SYSTEM_VIDEO_PHONE_NUMBER_SPELLER = new GCFConst("SYSTEM_VIDEO_PHONE_NUMBER_SPELLER");
++        SYSTEM_VIDEO_PHONE_PIN_SPELLER = new GCFConst("SYSTEM_VIDEO_PHONE_PIN_SPELLER");
++        SYSTEM_VIDEO_POI_NAMES = new GCFConst("SYSTEM_VIDEO_POI_NAMES");
++        SYSTEM_VIDEO_POSTTRAINING_ACTION = new GCFConst("SYSTEM_VIDEO_POSTTRAINING_ACTION");
++        SYSTEM_VIDEO_POSTTRAINING_FAILED = new GCFConst("SYSTEM_VIDEO_POSTTRAINING_FAILED");
++        SYSTEM_VIDEO_POSTTRAINING_SUCCESSFUL = new GCFConst("SYSTEM_VIDEO_POSTTRAINING_SUCCESSFUL");
++        SYSTEM_VIDEO_TUNER = new GCFConst("SYSTEM_VIDEO_TUNER");
++        SYSTEM_VIDEO_TUNER_AM = new GCFConst("SYSTEM_VIDEO_TUNER_AM");
++        SYSTEM_VIDEO_TUNER_DAB = new GCFConst("SYSTEM_VIDEO_TUNER_DAB");
++        SYSTEM_VIDEO_TUNER_DAB_SLIDESHOW = new GCFConst("SYSTEM_VIDEO_TUNER_DAB_SLIDESHOW");
++        SYSTEM_VIDEO_TUNER_DAB_WEB = new GCFConst("SYSTEM_VIDEO_TUNER_DAB_WEB");
++        SYSTEM_VIDEO_TUNER_FM = new GCFConst("SYSTEM_VIDEO_TUNER_FM");
++        SYSTEM_VIDEO_TUNER_MEMORYLIST = new GCFConst("SYSTEM_VIDEO_TUNER_MEMORYLIST");
++        SYSTEM_VIDEO_TUNER_RADIO_TEXT = new GCFConst("SYSTEM_VIDEO_TUNER_RADIO_TEXT");
++        SYSTEM_VIDEO_TUNER_SAT = new GCFConst("SYSTEM_VIDEO_TUNER_SAT");
++        SYSTEM_VIDEO_TUNER_STATIONLIST = new GCFConst("SYSTEM_VIDEO_TUNER_STATIONLIST");
++        SYSTEM_VIDEO_TV = new GCFConst("SYSTEM_VIDEO_TV");
++        SYSTEM_RESULT_DISABLED = new GCFConst("SYSTEM_RESULT_DISABLED");
++        SYSTEM_RESULT_ERROR = new GCFConst("SYSTEM_RESULT_ERROR");
++        SYSTEM_RESULT_NO_DEVICE = new GCFConst("SYSTEM_RESULT_NO_DEVICE");
++        SYSTEM_RESULT_OK = new GCFConst("SYSTEM_RESULT_OK");
++        SYSTEM_RESULT_TIMEOUT = new GCFConst("SYSTEM_RESULT_TIMEOUT");
++        SYSTEM_AUDIO_DEFAULT = new GCFConst("SYSTEM_AUDIO_DEFAULT");
++        SYSTEM_AUDIO_MEDIA = new GCFConst("SYSTEM_AUDIO_MEDIA");
++        SYSTEM_AUDIO_MEDIA_CDC = new GCFConst("SYSTEM_AUDIO_MEDIA_CDC");
++        SYSTEM_AUDIO_MEDIA_DVDC = new GCFConst("SYSTEM_AUDIO_MEDIA_DVDC");
++        SYSTEM_AUDIO_MEDIA_TV = new GCFConst("SYSTEM_AUDIO_MEDIA_TV");
++        SYSTEM_AUDIO_NONE = new GCFConst("SYSTEM_AUDIO_NONE");
++        SYSTEM_AUDIO_TUNER_AM = new GCFConst("SYSTEM_AUDIO_TUNER_AM");
++        SYSTEM_AUDIO_TUNER_DAB = new GCFConst("SYSTEM_AUDIO_TUNER_DAB");
++        SYSTEM_AUDIO_TUNER_FM = new GCFConst("SYSTEM_AUDIO_TUNER_FM");
++        SYSTEM_AUDIO_TUNER_SAT = new GCFConst("SYSTEM_AUDIO_TUNER_SAT");
++        SYSTEM_DEVICE_ADDB = new GCFConst("SYSTEM_DEVICE_ADDB");
++        SYSTEM_DEVICE_MEDIA = new GCFConst("SYSTEM_DEVICE_MEDIA");
++        SYSTEM_DEVICE_MEDIA_CD = new GCFConst("SYSTEM_DEVICE_MEDIA_CD");
++        SYSTEM_DEVICE_MEDIA_CDC_1 = new GCFConst("SYSTEM_DEVICE_MEDIA_CDC_1");
++        SYSTEM_DEVICE_MEDIA_CDC_2 = new GCFConst("SYSTEM_DEVICE_MEDIA_CDC_2");
++        SYSTEM_DEVICE_MEDIA_DVD = new GCFConst("SYSTEM_DEVICE_MEDIA_DVD");
++        SYSTEM_DEVICE_MEDIA_DVDC_1 = new GCFConst("SYSTEM_DEVICE_MEDIA_DVDC_1");
++        SYSTEM_DEVICE_MEDIA_DVDC_2 = new GCFConst("SYSTEM_DEVICE_MEDIA_DVDC_2");
++        SYSTEM_DEVICE_MEDIA_JUKEBOX = new GCFConst("SYSTEM_DEVICE_MEDIA_JUKEBOX");
++        SYSTEM_DEVICE_NAVI = new GCFConst("SYSTEM_DEVICE_NAVI");
++        SYSTEM_DEVICE_PHONE = new GCFConst("SYSTEM_DEVICE_PHONE");
++        SYSTEM_DEVICE_TUNER = new GCFConst("SYSTEM_DEVICE_TUNER");
++        SYSTEM_DEVICE_TUNER_DAB = new GCFConst("SYSTEM_DEVICE_TUNER_DAB");
++        SYSTEM_DEVICE_TUNER_SAT = new GCFConst("SYSTEM_DEVICE_TUNER_SAT");
++        SYSTEM_DEVICE_TV = new GCFConst("SYSTEM_DEVICE_TV");
++        SYSTEM_LIST_RESULT_DISABLED = new GCFConst("SYSTEM_LIST_RESULT_DISABLED");
++        SYSTEM_LIST_RESULT_ERROR = new GCFConst("SYSTEM_LIST_RESULT_ERROR");
++        SYSTEM_LIST_RESULT_INVALID = new GCFConst("SYSTEM_LIST_RESULT_INVALID");
++        SYSTEM_LIST_RESULT_OK = new GCFConst("SYSTEM_LIST_RESULT_OK");
++        SYSTEM_LIST_RESULT_TIMEOUT = new GCFConst("SYSTEM_LIST_RESULT_TIMEOUT");
++        SYSTEM_LIST_PAGE_DOWN = new GCFConst("SYSTEM_LIST_PAGE_DOWN");
++        SYSTEM_LIST_PAGE_FIRST = new GCFConst("SYSTEM_LIST_PAGE_FIRST");
++        SYSTEM_LIST_PAGE_LAST = new GCFConst("SYSTEM_LIST_PAGE_LAST");
++        SYSTEM_LIST_PAGE_UP = new GCFConst("SYSTEM_LIST_PAGE_UP");
++        SYSTEM_LIST_MODE_NAVI = new GCFConst("SYSTEM_LIST_MODE_NAVI");
++        SYSTEM_LIST_MODE_POI = new GCFConst("SYSTEM_LIST_MODE_POI");
++        SYSTEM_MAPSCALE_IMPERIAL = new GCFConst("SYSTEM_MAPSCALE_IMPERIAL");
++        SYSTEM_MAPSCALE_METRIC = new GCFConst("SYSTEM_MAPSCALE_METRIC");
++        SYSTEM_STATE_ADB_LOAD = new GCFConst("SYSTEM_STATE_ADB_LOAD");
++        SYSTEM_STATE_CURSOR_MOVING = new GCFConst("SYSTEM_STATE_CURSOR_MOVING");
++        SYSTEM_STATE_DELETE_VE = new GCFConst("SYSTEM_STATE_DELETE_VE");
++        SYSTEM_STATE_LANGUAGE_LOAD = new GCFConst("SYSTEM_STATE_LANGUAGE_LOAD");
++        SYSTEM_STATE_MP_LOAD = new GCFConst("SYSTEM_STATE_MP_LOAD");
++        SYSTEM_STATE_PAUSE = new GCFConst("SYSTEM_STATE_PAUSE");
++        SYSTEM_STATE_RECOGNITION = new GCFConst("SYSTEM_STATE_RECOGNITION");
++        SYSTEM_STATE_WAITING_FOR_LANGUAGE = new GCFConst("SYSTEM_STATE_WAITING_FOR_LANGUAGE");
++        SYSTEM_STATE_BEGIN = new GCFConst("SYSTEM_STATE_BEGIN");
++        SYSTEM_STATE_END = new GCFConst("SYSTEM_STATE_END");
++        TE_CATEGORY_ADDRESS = new GCFConst("TE_CATEGORY_ADDRESS");
++        TE_CATEGORY_KNOWN_NUMBERS = new GCFConst("TE_CATEGORY_KNOWN_NUMBERS");
++        TE_CATEGORY_MEMORYPOINT = new GCFConst("TE_CATEGORY_MEMORYPOINT");
++        TE_CATEGORY_NAVI_PICKLIST = new GCFConst("TE_CATEGORY_NAVI_PICKLIST");
++        TE_CATEGORY_TOP_POI = new GCFConst("TE_CATEGORY_TOP_POI");
++        TE_CATEGORY_TUNER_ENSEMBLE = new GCFConst("TE_CATEGORY_TUNER_ENSEMBLE");
++        TE_CATEGORY_TUNER_FM = new GCFConst("TE_CATEGORY_TUNER_FM");
++        SYSTEM_FILE_REQUEST_ERROR = new GCFConst("SYSTEM_FILE_REQUEST_ERROR");
++        SYSTEM_FILE_REQUEST_NOT_AVAILABLE = new GCFConst("SYSTEM_FILE_REQUEST_NOT_AVAILABLE");
++        SYSTEM_FILE_REQUEST_OK = new GCFConst("SYSTEM_FILE_REQUEST_OK");
++        SYSTEM_FILE_REQUEST_TIMEOUT = new GCFConst("SYSTEM_FILE_REQUEST_TIMEOUT");
++        TEXT_TYPE_ADB_HELP = new GCFConst("TEXT_TYPE_ADB_HELP");
++        TEXT_TYPE_ALL_HELP = new GCFConst("TEXT_TYPE_ALL_HELP");
++        TEXT_TYPE_MEDIA_HELP = new GCFConst("TEXT_TYPE_MEDIA_HELP");
++        TEXT_TYPE_NAVI_HELP = new GCFConst("TEXT_TYPE_NAVI_HELP");
++        TEXT_TYPE_PHONE_HELP = new GCFConst("TEXT_TYPE_PHONE_HELP");
++        TEXT_TYPE_POSTTRAINING = new GCFConst("TEXT_TYPE_POSTTRAINING");
++        TEXT_TYPE_SDS_HELP = new GCFConst("TEXT_TYPE_SDS_HELP");
++        TEXT_TYPE_TUNER_HELP = new GCFConst("TEXT_TYPE_TUNER_HELP");
++        SYSTEM_VARIANT_BASIC = new GCFConst("SYSTEM_VARIANT_BASIC");
++        SYSTEM_VARIANT_HIGH = new GCFConst("SYSTEM_VARIANT_HIGH");
++        VE_CATEGORY_ADDRESS = new GCFConst("VE_CATEGORY_ADDRESS");
++        VE_CATEGORY_MEDIA = new GCFConst("VE_CATEGORY_MEDIA");
++        VE_CATEGORY_MEDIA_CURRENT = new GCFConst("VE_CATEGORY_MEDIA_CURRENT");
++        VE_CATEGORY_MEMORYPOINT = new GCFConst("VE_CATEGORY_MEMORYPOINT");
++        VE_CATEGORY_TUNER = new GCFConst("VE_CATEGORY_TUNER");
++        TUNER_RESULT_DISABLED = new GCFConst("TUNER_RESULT_DISABLED");
++        TUNER_RESULT_ERROR = new GCFConst("TUNER_RESULT_ERROR");
++        TUNER_RESULT_OK = new GCFConst("TUNER_RESULT_OK");
++        TUNER_RESULT_TIMEOUT = new GCFConst("TUNER_RESULT_TIMEOUT");
++        TUNER_WAVEBAND_AM = new GCFConst("TUNER_WAVEBAND_AM");
++        TUNER_WAVEBAND_DAB = new GCFConst("TUNER_WAVEBAND_DAB");
++        TUNER_WAVEBAND_FM = new GCFConst("TUNER_WAVEBAND_FM");
++        TUNER_WAVEBAND_LW = new GCFConst("TUNER_WAVEBAND_LW");
++        TUNER_WAVEBAND_SAT = new GCFConst("TUNER_WAVEBAND_SAT");
++        TUNER_WAVEBAND_SW = new GCFConst("TUNER_WAVEBAND_SW");
++        TUNER_STATIONSTORE_RESULT_ERROR = new GCFConst("TUNER_STATIONSTORE_RESULT_ERROR");
++        TUNER_STATIONSTORE_RESULT_NO_MEMORY = new GCFConst("TUNER_STATIONSTORE_RESULT_NO_MEMORY");
++        TUNER_STATIONSTORE_RESULT_OK = new GCFConst("TUNER_STATIONSTORE_RESULT_OK");
++        TUNER_STATIONSTORE_RESULT_STORED = new GCFConst("TUNER_STATIONSTORE_RESULT_STORED");
++        TUNER_STATIONSTORE_RESULT_TIMEOUT = new GCFConst("TUNER_STATIONSTORE_RESULT_TIMEOUT");
++        ROUTE_PROFILE_AVOID_TOLL = new GCFConst("ROUTE_PROFILE_AVOID_TOLL");
++        ROUTE_PROFILE_DEFAULT = new GCFConst("ROUTE_PROFILE_DEFAULT");
++        ROUTE_PROFILE_NORMAL_ROADS = new GCFConst("ROUTE_PROFILE_NORMAL_ROADS");
++        ROUTE_PROFILE_PREFER_TOLL = new GCFConst("ROUTE_PROFILE_PREFER_TOLL");
++        ROUTE_PROFILE_RECOMMENDED = new GCFConst("ROUTE_PROFILE_RECOMMENDED");
++        ROUTE_PROFILE_SHORT = new GCFConst("ROUTE_PROFILE_SHORT");
++        DESTINATION_MODE_MAIN = new GCFConst("DESTINATION_MODE_MAIN");
++        DESTINATION_MODE_STOPOVER = new GCFConst("DESTINATION_MODE_STOPOVER");
++        LOCATION_BRIDGE = new GCFConst("LOCATION_BRIDGE");
++        LOCATION_FERRY = new GCFConst("LOCATION_FERRY");
++        LOCATION_HIGHWAY = new GCFConst("LOCATION_HIGHWAY");
++        LOCATION_OK = new GCFConst("LOCATION_OK");
++        LOCATION_OVERPASS = new GCFConst("LOCATION_OVERPASS");
++        LOCATION_TOLL = new GCFConst("LOCATION_TOLL");
++        LOCATION_TUNNEL = new GCFConst("LOCATION_TUNNEL");
++        DESTINATION_TYPE_PREFECTURE_FOR_POI = new GCFConst("DESTINATION_TYPE_PREFECTURE_FOR_POI");
++        ICON_HIDE = new GCFConst("ICON_HIDE");
++        ICON_SHOW = new GCFConst("ICON_SHOW");
++        LOCATION_CONFIRM = new GCFConst("LOCATION_CONFIRM");
++        LOCATION_CORRECT = new GCFConst("LOCATION_CORRECT");
++        NAVI_MAPCODE = new GCFConst("NAVI_MAPCODE");
++        NAVI_TEL_NUMBER = new GCFConst("NAVI_TEL_NUMBER");
++        NAVI_DELETE_ALL = new GCFConst("NAVI_DELETE_ALL");
++        NAVI_DELETE_SEQUENCE = new GCFConst("NAVI_DELETE_SEQUENCE");
++        STOPOVER_NO_MAINTARGET = new GCFConst("STOPOVER_NO_MAINTARGET");
++        STOPOVER_NO_MEMORY = new GCFConst("STOPOVER_NO_MEMORY");
++        STOPOVER_OK = new GCFConst("STOPOVER_OK");
++        NAVI_VICS_OPTION_ALL = new GCFConst("NAVI_VICS_OPTION_ALL");
++        NAVI_VICS_OPTION_AUTO = new GCFConst("NAVI_VICS_OPTION_AUTO");
++        NAVI_VICS_OPTION_NONE = new GCFConst("NAVI_VICS_OPTION_NONE");
++        NAVI_VICS_OPTION_NORMAL = new GCFConst("NAVI_VICS_OPTION_NORMAL");
++        NAVI_VICS_OPTION_TOLL = new GCFConst("NAVI_VICS_OPTION_TOLL");
++    }

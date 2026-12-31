@@ -1,0 +1,536 @@
+drop import de.audi.tghu.tuner.app.MemoryListToolTipHandler =f2dadbff
+drop AppTuner/instance =04a59c87
+replace AppTuner/AppTuner(int) =2696023d
++    private AppTuner(int n) {
++        AbstractTuner.logTunerHMI = Utilities.getLogChannel("App.Tuner.HMI");
++        AbstractTuner.logTunerAmFmDSI = Utilities.getLogChannel("App.Tuner.AMFM.DSI");
++        AbstractTuner.logTunerMain = Utilities.getLogChannel("App.Tuner.Main");
++        AbstractTuner.logTunerSM = Utilities.getLogChannel("App.Tuner.SM");
++        AbstractTuner.logTunerDd = Utilities.getLogChannel("App.Tuner.DeepDebug");
++        AbstractTuner.logTunerTimer = Utilities.getLogChannel("App.Tuner.Timer");
++        AbstractTuner.ap = TunerActionProxyImpl.getInstance();
++        AbstractTuner.modelPool = new TunerModelBank();
++        AbstractTuner.modelPool.hkTunerSwitchActivateChoice.setValue(1);
++        AbstractTuner.modelPool.tunerEnableSOP2FeaturesChoice.setValue(0);
++        Utilities.getSysApp().getModelBank().tpTitleChoice.setValue(0);
++        AbstractTuner.modelPool.tunSetupFMFilterDeactivateChoice.setValue(1);
++        AbstractTuner.modelPool.nextStationButton.setButtonListener(this);
++        AbstractTuner.modelPool.previousStationButton.setButtonListener(this);
++        AbstractTuner.modelPool.scanModeButton.setButtonListener(this);
++        AbstractTuner.modelPool.storeStationButton.setButtonListener(this);
++        AbstractTuner.modelPool.taAbortButton.setButtonListener(this);
++        SysApp.getInstance().getModelBank().combiTAPTYStatusChoice.setChoiceListener(this);
++        AbstractTuner.modelPool.autostoreButton.setButtonListener(this);
++        AbstractTuner.modelPool.clearLastStationsButton.setButtonListener(this);
++        AbstractTuner.modelPool.clearMemoryListButton.setButtonListener(this);
++        AbstractTuner.modelPool.hkNextButton.setButtonListener(this);
++        AbstractTuner.modelPool.hkPrevButton.setButtonListener(this);
++        AbstractTuner.modelPool.functionAbortButton.setButtonListener(this);
++        AbstractTuner.modelPool.storeAbortButton.setButtonListener(this);
++        AbstractTuner.modelPool.tunMemLoadModeChoice.setValue(1);
++        AbstractTuner.modelPool.combiStationNameLabel.setText("");
++        AbstractTuner.modelPool.combiStationListAutoexitButton.setButtonListener(this);
++        AbstractTuner.modelPool.combiBandList.setMaxRows(8);
++        AbstractTuner.modelPool.combiBandList.setMaxColumns(1);
++        AbstractTuner.modelPool.combiBandList.setListListener(this);
++        AbstractTuner.modelPool.combiMemoryButton.setButtonListener(this);
++        AbstractTuner.modelPool.bandChoice.setChoiceListener(this);
++        AbstractTuner.modelPool.moveCursorReplacementChoice.setChoiceListener(this);
++        AbstractTuner.modelPool.combiStationListCursorChoice.forceUpdate(true);
++        AbstractTuner.modelPool.dabAvailableChoice.setStatus(0);
++        AbstractTuner.modelPool.sdarsAvailableChoice.setStatus(0);
++        AbstractTuner.modelPool.tunSetupAnnFilterFilterDeactivateChoice.setChoiceListener(this);
++        AbstractTuner.modelPool.tunSetupAnnFilterFilterDeactivateChoice.setValue(1);
++        AbstractTuner.modelPool.developerModeChoice.setValue(1);
++        AbstractTuner.modelPool.combiMemoryList.setListListener(this);
++        AbstractTuner.modelPool.memoryList.setListListener(this);
++        AbstractTuner.modelPool.bandSelectList.setListListener(this);
++        AbstractTuner.modelPool.tunSetupAnnFilterList.setListListener(this);
++        AbstractTuner.storage = new TunerStorage();
++        AbstractTuner.modelPool.bandChoice.setStatus(0);
++        int n2 = AbstractTuner.storage.loadLastMode();
++        switch (n2) {
++            case 5: {
++                if (SysConst.getSysConst(31) == 1) {
++                    AbstractTuner.logTunerMain.log(1000000, 65542);
++                    TunerStatus.activeScreen = 10024;
++                    break;
++                }
++                AbstractTuner.logTunerMain.log(1000000, 65543);
++                TunerStatus.activeScreen = 10152;
++                n2 = 1;
++                break;
++            }
++            case 7: {
++                if (SysConst.getSysConst(32) == 1) {
++                    TunerStatus.activeScreen = 10081;
++                } else {
++                    TunerStatus.activeScreen = 10152;
++                    n2 = 1;
++                }
++                TunerStatus.activeScreen = 10081;
++                break;
++            }
++            case 3: {
++                TunerStatus.activeScreen = 10063;
++                break;
++            }
++            case 2: {
++                TunerStatus.activeScreen = 10066;
++                break;
++            }
++            default: {
++                TunerStatus.activeScreen = 10152;
++            }
++        }
++        AbstractTuner.modelPool.bandChoice.setValue(n2);
++        Utilities.getSysApp().getModelBank().tunerTitleBandChoice.setValue(n2);
++        AbstractTuner.modelPool.combiBandChoice.setValue(n2 + TunerConfiguration.combiBandChoiceOffset);
++        AbstractTuner.modelPool.moveCursorReplacementChoice.setValue(n2);
++        AbstractTuner.tunerSetup = new TunerSetupHandler();
++        AbstractTuner.memoryState = new MemoryListHandler();
++        AbstractTuner.ap.deleteModeDeactivated();
++        AbstractTuner.modelPool.scanModeLabel.setText("");
++        AbstractTuner.modelPool.stationNameLabel.setText("");
++        AbstractTuner.modelPool.frequencyUnitLabel.setText("");
++        AbstractTuner.modelPool.frequencyLabel.setText("");
++        AbstractTuner.modelPool.frequenceNameLabel.setText("");
++        AbstractTuner.bandState = new BandListHandler();
++        AbstractTuner.modelPool.amDoubleTunerChoice.setValue(TunerConfiguration.isAMDoubleTuner() ? 0 : 1);
++    }
+replace AppTuner/getInstance() =071a3b57
++    public static synchronized AppTuner getInstance() {
++        if (AbstractTuner.appTuner == null) {
++            AbstractTuner.appTuner = new AppTuner(0);
++        }
++        return AbstractTuner.appTuner;
++    }
+edit AppTuner/init(int)
+-            final TunerAudioMgmt instance = TunerAudioMgmt.getInstance();
++            TunerAudioMgmt.getInstance();
+@@
+                     Utilities.getSysApp().getModelBank().combiCurrentAudioSourceChoice.setValue(0);
+-                    switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++                    switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                                AbstractTuner.getBandState().switchBand(5, false, true, false);
++                                AbstractTuner.bandState.switchBand(5, false, true, false);
+@@
+-                                AbstractTuner.getBandState().switchBand(7, false, true, false);
++                                AbstractTuner.bandState.switchBand(7, false, true, false);
+                                 break;
+                             }
+                             break;
+                         }
+                         case 1: {
+                             AMFMTuner.getInstance().getGUIHandler();
+                             TunerActivator.registerDSIListener(1);
+-                            if (!AMFMTuner.getInstance().getDsiState()) {
++                            if (!AbstractTuner.amFmTuner.getDsiState()) {
+                                 Utilities.getJDSIAdmin().startDSIService(DSIAMFMTuner.class.getName(), 0);
+                             }
+-                            instance.requestAudioChannel(instance.getConnectionByComponentId(1));
++                            AbstractTuner.audio.requestAudioChannel(AbstractTuner.audio.getConnectionByComponentId(1));
+                             break;
+                         }
+                         case 2:
+                         case 3:
+                         case 4: {
+                             AMFMTuner.getInstance().getGUIHandler();
+                             TunerActivator.registerDSIListener(1);
+-                            if (!AMFMTuner.getInstance().getDsiState()) {
++                            if (!AbstractTuner.amFmTuner.getDsiState()) {
+                                 Utilities.getJDSIAdmin().startDSIService(DSIAMFMTuner.class.getName(), 0);
+                             }
+-                            instance.requestAudioChannel(instance.getConnectionByComponentId(2));
++                            AbstractTuner.audio.requestAudioChannel(AbstractTuner.audio.getConnectionByComponentId(2));
+                             break;
+                         }
+                     }
+                     break;
+                 }
+                 case 1001: {
+-                    switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++                    switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                                instance.requestAudioChannel(instance.getConnectionByComponentId(5));
++                                AbstractTuner.audio.requestAudioChannel(AbstractTuner.audio.getConnectionByComponentId(5));
+@@
+-                                instance.requestAudioChannel(instance.getConnectionByComponentId(7));
++                                AbstractTuner.audio.requestAudioChannel(AbstractTuner.audio.getConnectionByComponentId(7));
+                                 break;
+                             }
+                             break;
+                         }
+                         case 1: {
+                             AMFMTuner.getInstance().getGUIHandler();
+                             TunerActivator.registerDSIListener(1);
+-                            if (!AMFMTuner.getInstance().getDsiState()) {
++                            if (!AbstractTuner.amFmTuner.getDsiState()) {
+                                 Utilities.getJDSIAdmin().startDSIService(DSIAMFMTuner.class.getName(), 0);
+                             }
+-                            instance.requestAudioChannel(instance.getConnectionByComponentId(1));
++                            AbstractTuner.audio.requestAudioChannel(AbstractTuner.audio.getConnectionByComponentId(1));
+                             break;
+                         }
+                         case 2:
+                         case 3:
+                         case 4: {
+                             AMFMTuner.getInstance().getGUIHandler();
+                             TunerActivator.registerDSIListener(1);
+-                            if (!AMFMTuner.getInstance().getDsiState()) {
++                            if (!AbstractTuner.amFmTuner.getDsiState()) {
+                                 Utilities.getJDSIAdmin().startDSIService(DSIAMFMTuner.class.getName(), 0);
+                             }
+-                            instance.requestAudioChannel(instance.getConnectionByComponentId(2));
++                            AbstractTuner.audio.requestAudioChannel(AbstractTuner.audio.getConnectionByComponentId(2));
+                             break;
+                         }
+                     }
+                     break;
+                 }
+                 default: {
+@@
+-                    AnnouncementHandler.getInstance();
++                    AbstractTuner.announce = AnnouncementHandler.getInstance();
+@@
+-                    AbstractTuner.getMemoryState().initMemoryList();
++                    AbstractTuner.memoryState.initMemoryList();
+                     TunerActivator.registerDSIListener(1);
+-                    if (!AMFMTuner.getInstance().getDsiState()) {
++                    if (!AbstractTuner.amFmTuner.getDsiState()) {
+                         Utilities.getJDSIAdmin().startDSIService(DSIAMFMTuner.class.getName(), 0);
+@@
+-                    AbstractTuner.getTunerSetup().setSetup(AbstractTuner.getStorage().loadAMFMSetup());
++                    AbstractTuner.tunerSetup.setSetup(AbstractTuner.storage.loadAMFMSetup());
++                    if (AMFMTuner.activeStation != null) {
++                        final int indexByStation = AbstractTuner.memoryState.getIndexByStation(AbstractTuner.modelPool.memoryList, 0, AMFMTuner.activeStation);
++                        int n2 = -1;
++                        if (indexByStation != -1) {
++                            n2 = AbstractTuner.memoryState.getIndexOfStaionInCombiListByIndexInMainList(indexByStation);
++                        }
++                    }
+edit AppTuner/setScanMode(boolean)
+-        TunerStatus.scanModeIsActive = bl;
++        TunerStatus.scanModeActive = bl;
+@@
+-        switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++        switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                AMFMTuner.getInstance().getGUIHandler().scan(bl ? 1 : 0);
++                AbstractTuner.amFmTuner.getGUIHandler().scan(bl ? 1 : 0);
+edit AppTuner/getVirtualButton(int)
+-                return (ButtonModelGUI)((Object)AbstractTuner.getModelPool().getModel(10062));
++                return (ButtonModelGUI)((Object)AbstractTuner.modelPool.getModel(10062));
+@@
+-                return (ButtonModelGUI)((Object)AbstractTuner.getModelPool().getModel(10061));
++                return (ButtonModelGUI)((Object)AbstractTuner.modelPool.getModel(10061));
+edit AppTuner/deinit()
+     public void deinit() {
++        AbstractTuner.audio = null;
++        AbstractTuner.amFmTuner = null;
++        AbstractTuner.appTuner = null;
+edit AppTuner/fireTimer(Timer)
+-                switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++                switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                        AMFMTuner.getInstance().getGUIHandler().scan(2);
++                        AbstractTuner.amFmTuner.getGUIHandler().scan(2);
+@@
+-                this.scanNms(TunerConfiguration.getTimeIntervallScanMode());
++                AbstractTuner.appTuner.scanNms(TunerConfiguration.getTimeIntervallScanMode());
+@@
+-            AbstractTuner.getModelPool().memoryListExitTypeChoice.setValue(0);
++            AbstractTuner.modelPool.memoryListExitTypeChoice.setValue(0);
+@@
+-                    AbstractTuner.getModelPool().tunMemSaveConfirmScreenShownChoice.setValue(0);
+-                    AMFMTuner.getInstance().getGUIHandler().itemLongSelected(this.longPressListId, this.longPressListIndex);
++                    AbstractTuner.modelPool.tunMemSaveConfirmScreenShownChoice.setValue(0);
++                    AbstractTuner.amFmTuner.getGUIHandler().itemLongSelected(this.longPressListId, this.longPressListIndex);
+@@
+                 case 10024: {
+-                    AbstractTuner.getModelPool().tunMemSaveConfirmScreenShownChoice.setValue(0);
++                    AbstractTuner.modelPool.tunMemSaveConfirmScreenShownChoice.setValue(0);
+@@
+                 case 10081: {
+-                    AbstractTuner.getModelPool().tunMemSaveConfirmScreenShownChoice.setValue(0);
++                    AbstractTuner.modelPool.tunMemSaveConfirmScreenShownChoice.setValue(0);
+@@
+-                    AbstractTuner.getModelPool().memoryList.fireEvent(0);
++                    AbstractTuner.modelPool.memoryList.fireEvent(0);
+@@
+-            AbstractTuner.getModelPool().bandChoice.setStatus(1);
++            AbstractTuner.modelPool.bandChoice.setStatus(1);
+edit AppTuner/itemFocused(int, int, int)
+-                String string = ((TextListCell)AbstractTuner.getModelPool().memoryList.getCell(n2, 8)).getText();
+-                AbstractTuner.getModelPool().moveCursorCurrentEntryLabel.setText(string);
+-                if (AbstractTuner.getModelPool().memoryList.getSelected() == n2) {
++                String string = ((TextListCell)AbstractTuner.modelPool.memoryList.getCell(n2, 8)).getText();
++                AbstractTuner.modelPool.moveCursorCurrentEntryLabel.setText(string);
++                if (AbstractTuner.modelPool.memoryList.getSelected() == n2) {
+@@
+-            if (AbstractTuner.getModelPool().combiMemoryList.getSelected() == n2) {
++            if (AbstractTuner.modelPool.combiMemoryList.getSelected() == n2) {
+replace AppTuner/itemSelected(int, int, int) =a97b2b9d
++public void itemSelected(int n, int n2, int n3) {
++AbstractTuner.logTunerHMI.log(10000000, 65549, (long)n, (long)n2);
++switch (n) {
++case 10016: {
++AbstractTuner.modelPool.combiStationListCursorChoice.setValue(1);
++AbstractTuner.modelPool.combiStationListCursorChoice.setStatus(3);
++AbstractTuner.logTunerHMI.log(10000000, 65550);
++TunerProxyManager.getInstance().getSDSHandler().silentAbort();
++AbstractTuner.memoryState.tuneFromMemoryList(n2, n);
++break;
++}
++case 10064:
++int n4 = AbstractTuner.memoryState.getOperationMode();
++AbstractTuner.logTunerHMI.log(10000000, 65551, (long)n4);
++try {
++AbstractTuner.logTunerHMI.log(10000000, 65550);
++TunerProxyManager.getInstance().getSDSHandler().silentAbort();
++switch (n4) {
++case 1:
++int n5 = AbstractTuner.modelPool.bandChoice.getValue();
++AbstractTuner.logTunerHMI.log(10000000, 65552, (long)n5);
++if (n5 == 5) {
++AbstractTuner.logTunerHMI.log(10000000, 65553);
++AbstractTuner.memoryState.storeStationAtIndex(n2, new TunerObjectContainer(0, DABTuner.activeService, 0, 0), -1);
++} else if (n5 == 7) {
++AbstractTuner.logTunerHMI.log(10000000, 65554);
++AbstractTuner.memoryState.storeStationAtIndex(n2, new TunerObjectContainer(5, SDARSTuner.activeStation, 0, 0), -1);
++} else {
++AbstractTuner.logTunerHMI.log(10000000, 65555);
++AbstractTuner.memoryState.storeStationAtIndex(n2, new TunerObjectContainer(3, AMFMTuner.activeStation, 0, 0), -1);
++}
++AbstractTuner.logTunerSM.log(10000000, 65556);
++AbstractTuner.modelPool.memoryList.fireEvent(0);
++break;
++case 2:
++int n6 = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, n2);
++if (n6 != -1) {
++TunerProxyManager.getInstance().getSDSHandler().sendVEDeleteEvent(n6);
++}
++AbstractTuner.memoryState.deleteStationAtIndex(n2);
++AbstractTuner.storage.storeList(10064);
++break;
++case 3:
++int n7 = -1;
++int n8 = -1;
++switch (AbstractTuner.modelPool.bandChoice.getValue()) {
++case 5: {
++n8 = AbstractTuner.memoryState.getIndexByLongValue(10064, 2, DABTuner.activeService.SID);
++n7 = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, n8);
++AbstractTuner.memoryState.deleteStationAtIndex(n8);
++AbstractTuner.memoryState.storeStationAtIndex(n2, new TunerObjectContainer(0, DABTuner.activeService, 0, 0), n7);
++break;
++}
++case 7: {
++n8 = AbstractTuner.memoryState.getIndexByIntValue(10064, 4, SDARSTuner.activeStation.SID);
++n7 = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, n8);
++AbstractTuner.memoryState.deleteStationAtIndex(n8);
++AbstractTuner.memoryState.storeStationAtIndex(n2, new TunerObjectContainer(5, SDARSTuner.activeStation, 0, 0), n7);
++break;
++}
++default: {
++n8 = AbstractTuner.memoryState.getIndexByStation(AbstractTuner.modelPool.memoryList, 0, AMFMTuner.activeStation);
++n7 = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, n8);
++AbstractTuner.memoryState.deleteStationAtIndex(n8);
++AbstractTuner.memoryState.storeStationAtIndex(n2, new TunerObjectContainer(3, AMFMTuner.activeStation, 0, 0), n7);
++}
++}
++AbstractTuner.logTunerHMI.log(10000000, 65557, (long)n7);
++if (TunerStatus.memoryLongpressActive) {
++TunerStatus.memoryLongpressActive = false;
++AbstractTuner.modelPool.tunMemSaveConfirmScreenShownChoice.setValue(1);
++AbstractTuner.modelPool.memoryListExitTypeChoice.setValue(1);
++}
++AbstractTuner.modelPool.memoryList.fireEvent(0);
++break;
++default: {
++if (n3 != 1) {
++AbstractTuner.appTuner.startListLongPessTimer(n, n2);
++}
++AbstractTuner.memoryState.tuneFromMemoryList(n2, n);
++break;
++}
++}
++}
++catch (Exception exception) {
++AbstractTuner.logTunerMain.log(10000, 65558, (Throwable)exception);
++}
++break;
++case 10126:
++IntegerListCell integerListCell = (IntegerListCell)AbstractTuner.modelPool.tunSetupAnnFilterList.getCell(n2, 1);
++integerListCell.setValue(integerListCell.getValue() == 1 ? 0 : 1);
++AbstractTuner.modelPool.tunSetupAnnFilterList.setCell(n2, 1, integerListCell);
++break;
++case 10127: {
++AbstractTuner.modelPool.tunSetupAnnFilterFilterDeactivateChoice.setValue(AbstractTuner.modelPool.tunSetupAnnFilterFilterDeactivateChoice.getValue() == 1 ? 0 : 1);
++break;
++}
++case 10006: {
++boolean bl = false;
++if (n3 == -1) {
++TunerStatus.bandChangeTriggeredByCombi = false;
++bl = true;
++} else {
++if (n3 == 1) {
++TunerStatus.bandChangeTriggeredByCombi = true;
++} else {
++TunerStatus.bandChangeTriggeredByCombi = false;
++}
++}
++AbstractTuner.bandState.switchBand(n2, false, bl, false);
++break;
++}
++case 10012: {
++if (((IntegerListCell)AbstractTuner.getModelPool().combiBandList.getCell(n2, 0)).getValue() == BandListHandler.DISPLAY_OFF) {
++Framework.getPowerManager().displayButtonTyped();
++break;
++}
++TunerStatus.bandChangeTriggeredByCombi = true;
++AbstractTuner.bandState.switchBand(((IntegerListCell)AbstractTuner.modelPool.combiBandList.getCell(n2, 0)).getValue(), false, false, false);
++AbstractTuner.modelPool.combiBandList.fireEvent(1);
++TunerActionProxyImpl.getInstance().setCombiEnterByMode(false);
++AbstractTuner.logTunerHMI.log(1000000, "switchBand, bandChangeTriggeredByCombi-> setting combiStationListCursorChoice ");
++AbstractTuner.modelPool.combiStationListCursorChoice.setValue(1);
++AbstractTuner.modelPool.combiStationListCursorChoice.setStatus(3);
++break;
++}
++default: {
++AbstractTuner.logTunerMain.log(100000, 65559, (long)n);
++}
++}
++}
+edit AppTuner/keyPressed(int)
+-        if (TunerStatus.scanModeIsActive && n != 10071) {
++        if (TunerStatus.scanModeActive && n != 10071) {
+@@
+-        switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++        switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                AMFMTuner.getInstance().getGUIHandler().keyPressed(n);
++                AbstractTuner.amFmTuner.getGUIHandler().keyPressed(n);
+edit AppTuner/keyReleased(int)
+-        switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++        switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                AMFMTuner.getInstance().getGUIHandler().keyReleased(n);
++                AbstractTuner.amFmTuner.getGUIHandler().keyReleased(n);
+edit AppTuner/keyTyped(int)
+-                AbstractTuner.getModelPool().combiStationListAutoexitButton.fireEvent(1);
++                AbstractTuner.modelPool.combiStationListAutoexitButton.fireEvent(1);
+@@
+-                AbstractTuner.getModelPool().storeStationButton.fireEvent(0);
++                AbstractTuner.modelPool.storeStationButton.fireEvent(0);
+@@
+-                if (TunerStatus.combiMemListActive) {
+-                    AbstractTuner.getModelPool().combiMemoryListCursorChoice.setValue(1);
+-                    AbstractTuner.getModelPool().combiMemoryListCursorChoice.setStatus(3);
+-                }
+-                AbstractTuner.getModelPool().combiMemoryButton.fireEvent(1);
++                AbstractTuner.modelPool.combiMemoryButton.fireEvent(1);
+@@
+-                AbstractTuner.getMemoryState().clearMemoryList();
++                AbstractTuner.memoryState.clearMemoryList();
+@@
+-                AbstractTuner.getModelPool().clearMemoryListButton.fireEvent(0);
++                AbstractTuner.modelPool.clearMemoryListButton.fireEvent(0);
+@@
+-                AbstractTuner.getModelPool().moveCursorReplacementChoice.fireEvent(0);
++                AbstractTuner.modelPool.moveCursorReplacementChoice.fireEvent(0);
+@@
+-                if (TunerStatus.scanModeIsActive) {
+-                    this.setScanMode(false);
++                if (TunerStatus.scanModeActive) {
++                    AbstractTuner.appTuner.setScanMode(false);
+@@
+-                switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++                switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                AMFMTuner.getInstance().getGUIHandler().keyTyped(n);
++                AbstractTuner.amFmTuner.getGUIHandler().keyTyped(n);
+edit AppTuner/processMessage(int)
+-                AMFMTuner.getInstance().resetToDefaultSettings();
++                AbstractTuner.amFmTuner.resetToDefaultSettings();
+@@
+-                AbstractTuner.getTunerSetup().setSetup(null);
+-                AbstractTuner.getMemoryState().clearMemoryList();
++                AbstractTuner.tunerSetup.setSetup(null);
++                AbstractTuner.memoryState.clearMemoryList();
+edit AppTuner/processPowerEvent(int)
+-                    TunerAudioMgmt tunerAudioMgmt = TunerAudioMgmt.getInstance();
+@@
+-                            tunerAudioMgmt.requestAudioChannel(34);
++                            AbstractTuner.audio.requestAudioChannel(34);
+@@
+-                            tunerAudioMgmt.requestAudioChannel(32);
++                            AbstractTuner.audio.requestAudioChannel(32);
+@@
+-                            tunerAudioMgmt.requestAudioChannel(33);
++                            AbstractTuner.audio.requestAudioChannel(33);
+@@
+-                            tunerAudioMgmt.requestAudioChannel(31);
++                            AbstractTuner.audio.requestAudioChannel(31);
+edit AppTuner/screenHidden(int)
+-            AbstractTuner.getModelPool().hkTunerSwitchActivateChoice.setValue(1);
++            AbstractTuner.modelPool.hkTunerSwitchActivateChoice.setValue(1);
+edit AppTuner/screenVisible(int)
+-            AbstractTuner.getModelPool().hkTunerSwitchActivateChoice.setValue(0);
++            AbstractTuner.modelPool.hkTunerSwitchActivateChoice.setValue(0);
+edit AppTuner/searchBkwd()
+-        switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++        switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                AMFMTuner.getInstance().seekStep(2, TunerConfiguration.getTuningStepWidth(AMFMTuner.getActiveStation().waveband, false));
++                AbstractTuner.amFmTuner.seekStep(2, TunerConfiguration.getTuningStepWidth(AMFMTuner.activeStation.waveband, false));
+edit AppTuner/searchFwd()
+-        switch (AbstractTuner.getModelPool().bandChoice.getValue()) {
++        switch (AbstractTuner.modelPool.bandChoice.getValue()) {
+@@
+-                AMFMTuner.getInstance().seekStep(1, TunerConfiguration.getTuningStepWidth(AMFMTuner.getActiveStation().waveband, false));
++                AbstractTuner.amFmTuner.seekStep(1, TunerConfiguration.getTuningStepWidth(AMFMTuner.activeStation.waveband, false));
+edit AppTuner/stopActiveActions()
+-        if (TunerStatus.scanModeIsActive) {
++        if (TunerStatus.scanModeActive) {
+@@
+-        if (TunerStatus.seekActive) {
+-            AMFMTuner.getInstance().abortSeek();
+-            TunerStatus.seekActive = false;
++        if (AMFMTuner.seekActive) {
++            AbstractTuner.amFmTuner.abortSeek();
++            AMFMTuner.seekActive = false;
+edit AppTuner/handleHkPrevHkNext(boolean)
+-                    int n = TunerAudioMgmt.getInstance().getActiveEntCon();
+-                    if (n != 13 && n != 14 && n != 12 && n != 26 && n != 28) {
++                    if (AbstractTuner.audio.activeEntCon != 13 && AbstractTuner.audio.activeEntCon != 14 && AbstractTuner.audio.activeEntCon != 12 && AbstractTuner.audio.activeEntCon != 26 && AbstractTuner.audio.activeEntCon != 28) {
+@@
+-                    int n2 = AbstractTuner.getMemoryState().getOperationMode();
++                    final int n2 = AbstractTuner.memoryState.getOperationMode();
+@@
+-                        AbstractTuner.getMemoryState().resetSelection();
+-                        AbstractTuner.getModelPool().tunMemSaveConfirmScreenShownChoice.setValue(1);
+-                        AbstractTuner.getModelPool().memoryList.fireEvent(0);
++                        AbstractTuner.memoryState.resetSelection();
++                        AbstractTuner.modelPool.tunMemSaveConfirmScreenShownChoice.setValue(1);
++                        AbstractTuner.modelPool.memoryList.fireEvent(0);
+@@
+-                        n3 = AbstractTuner.getMemoryState().getIndexOfPrevStation();
+-                    } else {
+-                        n3 = AbstractTuner.getMemoryState().getIndexOfNextStation();
++                        n3 = AbstractTuner.memoryState.getIndexOfPrevStation();
++                    }
++                    else {
++                        n3 = AbstractTuner.memoryState.getIndexOfNextStation();
+@@
+-                    this.itemSelected(10064, n3, 0);
+-                    this.itemReleased(10064, n3, 0);
++                    AbstractTuner.appTuner.itemSelected(10064, n3, 0);
++                    AbstractTuner.appTuner.itemReleased(10064, n3, 0);
+@@
+-                        AMFMTuner.getInstance().getGUIHandler().keyTyped(10062);
++                        AbstractTuner.amFmTuner.getGUIHandler().keyTyped(10062);
+@@
+-                    AMFMTuner.getInstance().getGUIHandler().keyTyped(10061);
++                    AbstractTuner.amFmTuner.getGUIHandler().keyTyped(10061);

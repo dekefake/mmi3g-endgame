@@ -1,0 +1,152 @@
+drop MediaScreenFactory/evaluateTvSetupMainScreenTintGreyout42Condition() =dee5fdb0
+drop MediaScreenFactory/executeConditionmediaSlideShowOptionsScreen(int, HMIView[]) =bff49fc4
+replace MediaScreenFactory/SIZE =76f2fe31
++    private static final int SIZE = 131;
+edit MediaScreenFactory/MediaScreenFactory()
+-        super(2, 133);
++        super(2, 131);
+edit MediaScreenFactory/createScreen(int)
+-            case 20131: {
+-                return MediaScreenBag5.mediaSlideShowPlay(this);
+-            }
+-            case 20132: {
+-                return MediaScreenBag5.mediaSlideShowOptions(this);
+-            }
+add after MediaScreenFactory/evaluateAvSetupMainScreenTintGreyOutCondition()
++    private static boolean evaluateAvSetupMainScreenTintHideInJapanCondition() {
++        try {
++            return SysConst.getSysConst(29) == 3;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+add after MediaScreenFactory/evaluateTvSetupMainScreenTraceChannelHUVariantAsiaCondition()
++    private static boolean evaluateTvSetupMainScreenTintGreyoutCondition() {
++        try {
++            return ((RangeModel)MediaScreenFactory.getModel(20063)).getStatus() == 0 || ((ChoiceModel)MediaScreenFactory.getModel(20377)).getValue() == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+add after MediaScreenFactory/evaluateTvSetupMainScreenDebugJumpToTTShowCondition()
++    private static boolean evaluateTvSetupMainScreenImageFormatGreyoutCondition() {
++        try {
++            return ((ChoiceModel)MediaScreenFactory.getModel(20377)).getValue() == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateTvSetupMainScreenColourGreyoutCondition() {
++        try {
++            return ((ChoiceModel)MediaScreenFactory.getModel(20377)).getValue() == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateTvSetupMainScreenContrastGreyoutCondition() {
++        try {
++            return ((ChoiceModel)MediaScreenFactory.getModel(20377)).getValue() == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateTvSetupMainScreenBrightnessGreyoutCondition() {
++        try {
++            return ((ChoiceModel)MediaScreenFactory.getModel(20377)).getValue() == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateVideoPlayDvdvScreenSkNWNohddforimportCondition() {
++        try {
++            return SysConst.getSysConst(57) == 0 && SysConst.getSysConst(58) == 0 && ((ChoiceModel)MediaScreenFactory.getModel(20030)).getValue() != 5 || ((ChoiceModel)MediaScreenFactory.getModel(20030)).getValue() == 6 || ((ChoiceModel)MediaScreenFactory.getModel(20030)).getValue() == 7 || SysConst.getSysConst(35) == 0 && ((ChoiceModel)MediaScreenFactory.getModel(20030)).getValue() != 5 || ((ChoiceModel)MediaScreenFactory.getModel(20030)).getValue() != 5 && ((ChoiceModel)MediaScreenFactory.getModel(20054)).getValue() == 1;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit MediaScreenFactory/executeCondition(int, int, HMIView[])
+-            case 20132: {
+-                this.executeConditionmediaSlideShowOptionsScreen(n, hMIViewArray);
+-                break;
+-            }
+edit MediaScreenFactory/executeConditionavSetupMainScreen(int, HMIView[])
+                 ((SubmenuWidget)hMIViewArray[2]).setVisible(!MediaScreenFactory.evaluateAvSetupMainScreenAvNormHideINJPCondition());
++                ((RotaryActionWidget)hMIViewArray[3]).setVisible(!MediaScreenFactory.evaluateAvSetupMainScreenTintHideInJapanCondition());
+replace MediaScreenFactory/executeConditionmediaSetupDeleteWaitScreen(int, HMIView[]) =468a62b7
++    public void executeConditionmediaSetupDeleteWaitScreen(final int n, final HMIView[] array) {
++        switch (n) {
++            case -1: {
++                ((LabelWidget)array[0]).setVisible(evaluateDELETEMEREFTEMPLATEScreenSkSELabelEOLBluetoothpresentCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateDELETEMEREFTEMPLATEScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                break;
++            }
++            case 61: {
++                ((SoftKeyWidgetEvolution)array[0]).setEnabled(evaluateDELETEMEREFTEMPLATEScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateDELETEMEREFTEMPLATEScreenSkSWAppSettingsInitializedCondition());
++                ((SoftKeyWidgetEvolution)array[2]).setEnabled(!evaluateDELETEMEREFTEMPLATEScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                ((SoftKeyWidgetEvolution)array[3]).setEnabled(evaluateDELETEMEREFTEMPLATEScreenSkNEAppSettingsInitializedCondition());
++                break;
++            }
++            case 65: {
++                ((TemperatureCellWidget)array[0]).setVisible(evaluateCdaFuncMainScreenTemperatureCellTemperatureVisibleCondition());
++                break;
++            }
++            case 79: {
++                ((LabelWidget)array[0]).setVisible(!evaluateDELETEMEREFTEMPLATEScreenSkNWLabelTimeSettingsSoftleyhideCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateDELETEMEREFTEMPLATEScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 86: {
++                if (evaluateCdaFuncMainScreenTemperatureCellTemperatureShowHighCondition()) {
++                    ((TemperatureCellWidget)array[0]).setFormat(2);
++                }
++                if (evaluateCdaFuncMainScreenTemperatureCellTemperatureShowLowCondition()) {
++                    ((TemperatureCellWidget)array[1]).setFormat(1);
++                }
++                if (evaluateCdaFuncMainScreenTemperatureCellTemperatureShowValueCondition()) {
++                    ((TemperatureCellWidget)array[2]).setFormat(0);
++                    break;
++                }
++                break;
++            }
++            default:
++        }
++    }
+edit MediaScreenFactory/executeConditiontvSetupMainScreen(int, HMIView[])
+-                ((RotaryActionWidget)hMIViewArray[0]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenTintGreyout42Condition());
++                ((RotaryActionWidget)hMIViewArray[0]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenTintGreyoutCondition());
+@@
+             }
++            case 20377: {
++                ((ComboBoxWidget)hMIViewArray[0]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenImageFormatGreyoutCondition());
++                ((RotaryActionWidget)hMIViewArray[1]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenTintGreyoutCondition());
++                ((RotaryActionWidget)hMIViewArray[2]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenColourGreyoutCondition());
++                ((RotaryActionWidget)hMIViewArray[3]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenContrastGreyoutCondition());
++                ((RotaryActionWidget)hMIViewArray[4]).setEnabled(!MediaScreenFactory.evaluateTvSetupMainScreenBrightnessGreyoutCondition());
++                break;
++            }
+             default:
+edit MediaScreenFactory/executeConditionvideoPlayDvdvScreen(int, HMIView[])
+         switch (n) {
++            case -1: {
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!MediaScreenFactory.evaluateVideoPlayDvdvScreenSkNWNohddforimportCondition());
++                break;
++            }
+@@
+             }
++            case 20030: {
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!MediaScreenFactory.evaluateVideoPlayDvdvScreenSkNWNohddforimportCondition());
++                break;
++            }
++            case 20054: {
++                ((SoftKeyWidgetEvolution)hMIViewArray[0]).setEnabled(!MediaScreenFactory.evaluateVideoPlayDvdvScreenSkNWNohddforimportCondition());
++                break;
++            }
+             case 20065: {

@@ -1,0 +1,43 @@
+replace SysConstManager/readCarCodingOptions() =8f92e5b5
++    private boolean readCarCodingOptions() {
++        boolean b = false;
++        int eolFlagSteeringWheel = -1;
++        int eolFlagVehicleLine = -1;
++        int eolFlagVehicleType = -1;
++        int eolFlagVehicleSubType = -1;
++        int eolFlagMFL = -1;
++        int eolFlagSDS = -1;
++        int eolFlagHWVersion = -1;
++        this.getCarCodingOptions();
++        eolFlagSteeringWheel = this.carCodingOptions.getEOLFlagSteeringWheel();
++        eolFlagVehicleLine = this.carCodingOptions.getEOLFlagVehicleLine();
++        eolFlagVehicleType = this.carCodingOptions.getEOLFlagVehicleType();
++        eolFlagVehicleSubType = this.carCodingOptions.getEOLFlagVehicleSubType();
++        eolFlagMFL = this.carCodingOptions.getEOLFlagMFL();
++        eolFlagSDS = this.carCodingOptions.getEOLFlagSDS();
++        eolFlagHWVersion = this.carCodingOptions.getEOLFlagHWVersion();
++        this.hfpActivation = this.carCodingOptions.getEOLFlagHFPActivation();
++        int eolFlagBTActivation = this.carCodingOptions.getEOLFlagBTActivation();
++        int eolFlagNADActivation = this.carCodingOptions.getEOLFlagNADActivation();
++        if ((eolFlagHWVersion == 12 || eolFlagHWVersion == 2 || eolFlagHWVersion == 3) && this.hfpActivation == 0) {
++            eolFlagSDS = 0;
++        }
++        int[] sysConstData = SysConst.getSysConstData();
++        b = sysConstData[54] != eolFlagSteeringWheel || sysConstData[49] != eolFlagVehicleLine || sysConstData[30] != eolFlagVehicleType || sysConstData[27] != eolFlagVehicleSubType || sysConstData[52] != eolFlagHWVersion || sysConstData[55] != this.hfpActivation || sysConstData[43] != eolFlagBTActivation || sysConstData[56] != eolFlagNADActivation || sysConstData[47] != eolFlagMFL || sysConstData[33] != eolFlagSDS;
++        sysConstData[54] = eolFlagSteeringWheel;
++        sysConstData[49] = eolFlagVehicleLine;
++        sysConstData[30] = eolFlagVehicleType;
++        sysConstData[27] = eolFlagVehicleSubType;
++        sysConstData[52] = eolFlagHWVersion;
++        sysConstData[55] = this.hfpActivation;
++        sysConstData[43] = eolFlagBTActivation;
++        sysConstData[56] = eolFlagNADActivation;
++        sysConstData[47] = eolFlagMFL;
++        sysConstData[33] = eolFlagSDS;
++        if (eolFlagVehicleType == 3 || eolFlagVehicleType == 4) {
++            sysConstData[61] = 1;
++        } else {
++            sysConstData[61] = 0;
++        }
++        return b;
++    }

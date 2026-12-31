@@ -1,3 +1,4 @@
+import functools
 import re
 
 PIC = "--defsym __PIC__=1"
@@ -16,6 +17,8 @@ LIBGCC2_FLAGS = {
                 DEFINES, LIBGCC2),
 }
 LIBGCC2_SOURCE = {"3.4": "$GCC_3_4_4_SRC/gcc/libgcc2.c", "2.95": "$GCC_2_95_QNX_SRC/gcc/libgcc2.c"}
+
+HIDE_DYNAMIC = r"printf '\t.hidden %s\n\t.long %s\n' _DYNAMIC _DYNAMIC _GLOBAL_OFFSET_TABLE_ _GLOBAL_OFFSET_TABLE_ >>"
 
 
 class Runtime:
@@ -94,7 +97,8 @@ class Runtime:
     def sizes(self, name):
         return name if "/" in name else "layout/so/" + name
 
-    def stubs(self, *libraries, sizes=None):
+    def stubs(self, *libraries, sizes=None, stub=None):
+        stub = stub or functools.partial(self.stub, sizes=sizes)
         stubs = []
         for library in libraries:
             path = "layout/so/" + library
@@ -102,7 +106,7 @@ class Runtime:
             spec = self.run(library + ".spec", "tac $in > $out", path)
             edit = ""
             if re.search(r"^_DYNAMIC .* 0x1 0xfff1", text, re.M):
-                edit = r"printf '\t.hidden %s\n\t.long %s\n' _DYNAMIC _DYNAMIC _GLOBAL_OFFSET_TABLE_ _GLOBAL_OFFSET_TABLE_ >>"
-            stubs.append(self.stub(library, sizes,
-                                   any(len(line.split()) > 5 for line in text.splitlines()), spec, edit))
+                edit = HIDE_DYNAMIC
+            stubs.append(stub(library, versions=any(len(line.split()) > 5 for line in text.splitlines()), spec=spec,
+                              edit=edit))
         return stubs

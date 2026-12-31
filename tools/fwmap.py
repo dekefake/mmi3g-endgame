@@ -2,8 +2,9 @@
 """Build a component from sources and layouts that name another firmware's addresses. `derive` compares the two
 firmware files and writes the address map: 'run <start> <end> <shift>' for ranges found in both, 'point <from> <to>'
 for functions that differ but whose address is known, 'asm <address>' for functions no C source of ours matches, and
-the F and R records (as in layout/*.bodies) of the target's own code. `apply` writes a source tree with every address
-translated, its layouts under the same names; a file that stays the same is not written, others in the tree are removed.
+the F and R records (as in layout/*.bodies) of the target's own code, the import, export and gcname lines (as in
+layout/*.link) of its own dynamic symbols, 'absent <name>' for an import it does not have. Lines added by hand: 'keep <constant>' for a number in
+the sources that only looks like an address, and 'gcname' for a name whose place in .dynstr differs. `apply` writes a source tree with every address translated, its layouts under the same names; a file that stays the same is not written, others in the tree are removed.
 An address without a counterpart gets a leading f."""
 import argparse
 import bisect
@@ -67,6 +68,15 @@ class Image:
         return out
 
 
+    def symbols(self):
+        out = {}
+        for i in range(self.word(self.dyn[4] + 4)):
+            name, value, size, info, _, sec = struct.unpack("<IIIBBH", self.get(self.dyn[6] + 16 * i, self.dyn[6] + 16 * i + 16))
+            s = self.off(self.dyn[5]) + name
+            out[self.d[s:self.d.index(b"\0", s)].decode()] = (value, size, info & 15, sec)
+        return out
+
+
 class Map:
     def __init__(self, runs=(), points=()):
         self.runs = sorted(runs)
@@ -90,6 +100,13 @@ class Map:
             v = None if v is None else v + 1
         return v
 
+    def placed(self, start, end):
+        v = self.bound(start)
+        if v is None:
+            _, last, move = self.runs[bisect.bisect_right(self.starts, start) - 1]
+            v = last + move
+        return v, v + end - start
+
 
 def load_bodies(path):
     funcs, ranges, cur = {}, [], None
@@ -104,8 +121,57 @@ def load_bodies(path):
     return funcs, ranges
 
 
+def starts_in(x, y, ranges):
+    heads = {x.get(a, a + 24) for a, b, _ in ranges if b - a >= 24}
+    found = {}
+    lo, hi = y.off(y.dyn[12]), y.off(y.dyn[13])
+    for o in range(lo, hi, 2):
+        head = y.d[o:o + 24]
+        if head in heads:
+            found.setdefault(head, []).append(o - lo + y.dyn[12])
+    return found
+
+
+def anywhere(x, same, ranges, found, i, limit):
+    best = (0, None)
+    a, b, _ = ranges[i]
+    at = found.get(x.get(a, a + 24), ()) if b - a >= 24 else ()
+    for h in at[:64]:
+        k, total = i, 0
+        while k < limit and k < i + 64 and same(ranges[k], h - a):
+            total += ranges[k][1] - ranges[k][0]
+            k += 1
+        if (total >= 200 and k >= i + 4 or total >= 600) and total > best[0]:
+            best = (total, h - a)
+    return best[1]
+
+
+def moved(x, y, ranges, shift, same, found):
+    n, i = len(ranges), 0
+    while i < n:
+        c = anywhere(x, same, ranges, found, i, n) if ranges[i][0] not in shift else None
+        if c is None:
+            i += 1
+        while c is not None and i < n and ranges[i][0] not in shift and same(ranges[i], c):
+            shift[ranges[i][0]] = c
+            i += 1
+    size = {}
+    for a, b, _ in ranges:
+        if a in shift:
+            size[shift[a]] = size.get(shift[a], 0) + b - a
+    kept = []
+    for a, b, _ in sorted((r for r in ranges if r[0] in shift), key=lambda r: r[0] + shift[r[0]]):
+        while kept and kept[-1][1] > a + shift[a] and size[shift[kept[-1][0]]] < size[shift[a]]:
+            del shift[kept.pop()[0]]
+        if kept and kept[-1][1] > a + shift[a]:
+            del shift[a]
+        else:
+            kept.append((a, b + shift[a]))
+    return shift
+
+
 def align(x, y, ranges):
-    shift, lost = {}, set()
+    shift, lost, everywhere = {}, set(), None
     s, i, n = y.dyn[12] - x.dyn[12], 0, len(ranges)
 
     def same(r, c):
@@ -139,6 +205,13 @@ def align(x, y, ranges):
             if found:
                 break
         if not found:
+            everywhere = everywhere or starts_in(x, y, ranges)
+            for j in range(i, n):
+                c = anywhere(x, same, ranges, everywhere, j, n)
+                if c is not None:
+                    found = (j, c)
+                    break
+        if not found:
             break
         j, c = found
         for r in ranges[i:j]:
@@ -147,6 +220,8 @@ def align(x, y, ranges):
             elif same(r, s) and not same(r, c) and r[1] - r[0] > 12:
                 shift[r[0]] = s
         s, i = c, j
+    if everywhere:
+        return moved(x, y, ranges, shift, same, everywhere)
     top, last = 0, None
     for r in ranges:
         if r[0] in shift:
@@ -158,6 +233,21 @@ def align(x, y, ranges):
             if r[1] + shift[r[0]] > top:
                 top, last = r[1] + shift[r[0]], shift[r[0]]
     return {a: s for a, s in shift.items() if a not in lost}
+
+
+def beside(x, y, ranges, shift):
+    taken = {a + s for a, s in shift.items()}
+    i = 1
+    while i < len(ranges):
+        j, before = i, shift.get(ranges[i - 1][0])
+        while j < len(ranges) and shift.get(ranges[j][0]) == shift.get(ranges[i][0]):
+            j += 1
+        run = ranges[i:j]
+        if before not in (None, shift.get(run[0][0])) and run[0][0] in shift and sum(b - a for a, b, _ in run) < 64 \
+                and all(x.get(a, b) == y.get(a + before, b + before) and a + before not in taken for a, b, _ in run):
+            shift.update((r[0], before) for r in run)
+        i = j
+    return shift
 
 
 def merge(points):
@@ -206,7 +296,7 @@ def data_runs(x, y, ranges, shift, text_end):
         if shift.get(q[0]) != s:
             continue
         v, w = x.word(a), y.word(a + s)
-        if v != w and text_end <= v <= x.hi and text_end - WINDOW <= w <= y.hi:
+        if v != w and text_end <= v <= x.hi and min(text_end, y.dyn[13]) - WINDOW <= w <= y.hi:
             votes[v] = w - v
     pts = sorted(votes.items())
     pts = [p for i, p in enumerate(pts) if not (0 < i < len(pts) - 1 and pts[i - 1][1] == pts[i + 1][1] != p[1])]
@@ -237,17 +327,19 @@ def close(x, y, runs, ends, text):
         return None
 
     out, i, runs = [], 0, list(runs)
+    heads = sorted(a + s for a, _, s in runs)
     while i < len(runs):
         a, b, s = runs[i]
         nxt = runs[i + 1] if i + 1 < len(runs) else None
         limit = nxt[0] if nxt else ends[1]
-        if nxt:
-            limit = min(limit, nxt[0] + nxt[2] - s)
+        k = bisect.bisect_right(heads, b + s)
+        top = heads[k] if k < len(heads) else y.hi + 1
+        limit = min(limit, top - s)
         e = (b + 4) & ~3
         while e < limit and fits(e, s):
             e += 4
         out.append([a if i else ends[0], min(e, max(limit, b + 1)), s])
-        more = e < limit and resume(e, limit, s, nxt[0] + nxt[2] if nxt else y.hi)
+        more = e < limit and resume(e, limit, s, top)
         if more:
             runs.insert(i + 1, more)
         i += 1
@@ -255,6 +347,24 @@ def close(x, y, runs, ends, text):
         while q[0] - 4 >= max(p[1], p[1] + p[2] - q[2]) and like(x, y, m, (q[0] & ~3) - 4, q[2]):
             q[0] = (q[0] & ~3) - 4
     return out
+
+
+def table_at(y, words):
+    va, _, size, _ = y.segs[-1]
+    at = [a for a in range(va, va + size - 3, 4) if y.word(a) in words]
+    runs = []
+    for a in at:
+        if runs and a - runs[-1][-1] <= 0x40:
+            runs[-1].append(a)
+        else:
+            runs.append([a])
+    best = max(runs, key=len)
+    lo, hi = best[0], best[-1]
+    while y.dyn[12] <= (y.word(lo - 4) or 0) < y.dyn[13]:
+        lo -= 4
+    while y.dyn[12] <= (y.word(hi + 4) or 0) < y.dyn[13]:
+        hi += 4
+    return [lo, hi]
 
 
 def hole_code(y, a, b, entries, before):
@@ -302,7 +412,7 @@ def derive(args):
     plt = {a: names[n] - a for a, n in xplt.items() if n in names}
     stub = {a + k for a in xplt for k in range(0, 28, 2)}
     ranges = [r for r in ranges if r[0] not in stub]
-    shift = align(x, y, ranges)
+    shift = beside(x, y, ranges, align(x, y, ranges))
     lost = [r for r in ranges if r[0] not in shift]
     data = data_runs(x, y, ranges, shift, text_end)
 
@@ -318,10 +428,12 @@ def derive(args):
     data = close(x, y, data, (fini_end, x.hi + 1), [tuple(t) for t in text])
     m = Map([tuple(t) for t in text] + [tuple(d) for d in data])
     rstart = [r[0] for r in ranges]
-    for i, t in enumerate(text):
+    follow = sorted(t[0] + t[2] for t in text)
+    for t in text:
         k = bisect.bisect_left(rstart, t[1])
         lim = min([fini_end] + rstart[k:k + 1] + sorted(stub)[:1] * (t[1] <= min(stub)))
-        ylim = text[i + 1][0] + text[i + 1][2] if i + 1 < len(text) else fini_end + t[2]
+        j = bisect.bisect_right(follow, t[0] + t[2])
+        ylim = follow[j] if j < len(follow) else y.dyn[13]
         while t[1] < lim and t[1] + t[2] < ylim:
             a = t[1]
             step = 4 if a % 4 == 0 else 2
@@ -340,17 +452,20 @@ def derive(args):
         if p[:2] in (["section", ".ctors"], ["section", ".dtors"]):
             table = range(int(p[2], 16), int(p[3], 16), 4)
             at = [m.at(a) for a in table if m.at(a) is not None]
+            if 2 * len(at) < len(table):
+                at += table_at(y, {m.at(x.word(a)) for a in table} - {None})
             slots = {y.word(a): a for a in range(min(at), max(at) + 4, 4)}
             found = {a: slots.get(m.at(x.word(a))) for a in table if m.at(a) is None}
             runs += [(a, a + 4, w - a) for a, w in found.items() if w is not None]
-    runs = [tuple(r) for r in merge_spans(runs)]
+    runs = headed(x, y, [tuple(r) for r in merge_spans(runs)], text_end, {
+        x.word(a): y.word(a + s) for _, _, a, s in pools(ranges, shift)})
     m = Map(runs)
 
     points, asm = {}, {r[2] for r in lost}
     pairs = [(r, q, s, x.word(a), y.word(a + s)) for r, q, a, s in pools(ranges, shift)]
     pairs = [p for p in pairs if p[3] != p[4] and p[4] is not None]
     for r, q, s, v, w in pairs:
-        if m.at(v) is None and v in funcs and (shift.get(q[0]) == s or v == q[0]) and y.lo <= w < text_end:
+        if m.at(v) is None and v in funcs and (shift.get(q[0]) == s or v == q[0]) and y.lo <= w < min(text_end, y.dyn[13]):
             points[v] = w
     ends = list(points.values())
     taken = {m.at(f) for f in funcs} | {w for w in ends if ends.count(w) > 1}
@@ -360,6 +475,9 @@ def derive(args):
     asm |= {r[2] for r in short_pools(x, y, ranges, shift)}
     asm |= set(thunks(x, y, ranges, shift))
     asm |= {f for f in funcs if f not in xplt and f < text_end and f not in asm and (m.at(f) is None or f in points)}
+
+    points.update((a - 8, a + s - 8) for a, _, s in runs if text_end <= a < sum(x.segs[0][::3]) and m.at(a - 8) is None
+                  and x.get(a - 8, a) == y.get(a + s - 8, a + s) == bytes(8))
 
     known = sorted((r[0] + shift[r[0]], r[1] + shift[r[0]]) for r in ranges if r[0] in shift)
     holes, pos = [], y.dyn[12]
@@ -375,12 +493,39 @@ def derive(args):
             f.write("point %08x %08x\n" % (a, b))
         for a in sorted(asm):
             f.write("asm %08x\n" % a)
+        old, new, stubs = x.symbols(), y.symbols(), {n: a for a, n in xplt.items()}
+        for n, (value, size, kind, sec) in old.items():
+            if n not in new and not sec and not value:
+                f.write("absent %s\n" % n)
+        for n, (value, size, kind, sec) in new.items():
+            if not sec and n in stubs and n not in names:
+                word = x.d.find(struct.pack("<I", stubs[n]), x.off(ranges[0][0]))
+                first = m.placed(word - x.off(ranges[0][0]) + ranges[0][0], 0)[0]
+                f.write("import %s 00000000\ngcname %s %08x\n" % (n, n, first | 1))
+            elif n in old and (not sec or not old[n][3] or old[n][1] == size):
+                continue
+            elif n in names:
+                f.write("import %s %08x\n" % (n, names[n]))
+            elif sec:
+                f.write("export %s %08x %s %d\n" % (n, value, {1: "object", 2: "function"}[kind], size))
         for a, b in holes:
             before = known[max(0, bisect.bisect_left(known, (a, 0)) - 64):bisect.bisect_left(known, (a, 0))]
             for r in hole_code(y, a, b, set(points.values()), before) if b - a >= 2 else ():
                 f.write("F %08x FUN_%08x\n" % (r[1], r[1]) if r[0] == "F" else "R %08x %08x\n" % (r[1], r[2]))
     print("%d of %d code ranges, %d runs, %d points, %d functions stay asm, %d bytes in %d holes" % (
         len(shift), len(ranges), len(runs), len(points), len(asm), sum(b - a for a, b in holes), len(holes)))
+
+
+def headed(x, y, runs, text_end, used):
+    out = []
+    for a, b, s in runs:
+        if out and text_end <= a - 8 and out[-1][1] == a and out[-1][0] < a - 8 \
+                and x.get(a - 8, a) == y.get(a + s - 8, a + s) == bytes(8) and x.word(a) \
+                and all(used.get(v, v + s) == v + s for v in (a - 8, a - 4)):
+            out[-1] = (out[-1][0], a - 8, out[-1][2])
+            a -= 8
+        out.append((a, b, s))
+    return out
 
 
 def merge_spans(runs):
@@ -394,7 +539,7 @@ def merge_spans(runs):
 
 
 def load_map(path):
-    runs, points, asm, extra = [], {}, set(), []
+    runs, points, asm, keep, extra = [], {}, set(), set(), []
     for line in open(path):
         p = line.split("#", 1)[0].split()
         if not p:
@@ -405,35 +550,43 @@ def load_map(path):
             points[int(p[1], 16)] = int(p[2], 16)
         elif p[0] == "asm":
             asm.add(int(p[1], 16))
+        elif p[0] == "keep":
+            keep.add(int(p[1], 16))
         else:
             extra.append(" ".join(p) + "\n")
-    return Map(runs, points), asm, extra
+    return Map(runs, points), asm, keep, extra
 
 
 class Translation:
     def __init__(self, path):
-        self.map, self.asm, self.extra = load_map(path)
-        self.low = self.map.starts[0]
+        self.map, self.asm, self.keep, self.extra = load_map(path)
+        self.low, self.high = self.map.starts[0], max(r[1] for r in self.map.runs)
 
     def to(self, h, find=None):
         a = (find or self.map.at)(int(h, 16))
         return "f" + h[-7:] if a is None else "%08x" % a
 
-    def source(self, t):
-        m = self.map
-        t = NAME.sub(lambda r: r.group(1) + "_" + self.to(r.group(2), m.at if r.group(1) == "FUN" else m.bound), t)
-        t = DECLIT.sub(lambda r: str(m.at(int(r.group(1))) or r.group(1)), t)
-        return HEXLIT.sub(lambda r: "0x" + self.to(r.group(1).rjust(8, "0")) if int(r.group(1), 16) >= self.low else r.group(0), t)
+    def known(self, a):
+        return self.low <= a <= self.high and a not in self.keep
 
-    def line(self, line, find=None):
-        return self.source(BARE.sub(lambda r: self.to(r.group(1), find), line))
+    def line(self, t, find=None):
+        m = self.map
+        t = BARE.sub(lambda r: self.to(r.group(1), find) if self.known(int(r.group(1), 16)) else r.group(0), t)
+        t = NAME.sub(lambda r: r.group(0) if int(r.group(2), 16) in self.keep else r.group(1) + "_" + self.to(r.group(2), m.at if r.group(1) == "FUN" else m.bound), t)
+        t = DECLIT.sub(lambda r: str(m.at(int(r.group(1))) or r.group(1)), t)
+        return HEXLIT.sub(lambda r: "0x" + self.to(r.group(1).rjust(8, "0")) if self.known(int(r.group(1), 16)) else r.group(0), t)
 
     def cobjects(self, lines):
         out = []
         for line in lines:
             p = line.split()
-            if p and re.fullmatch("[0-9a-f]{8}", p[0]) and (int(p[0], 16) in self.asm or self.map.at(int(p[0], 16)) is None):
+            unit = p and re.fullmatch("(v_)?([0-9a-f]{8})", p[0])
+            if unit and (self.map.at(int(unit.group(2), 16)) is None or not unit.group(1) and int(unit.group(2), 16) in self.asm):
                 continue
+            gone = re.search(r"\.ctors=([0-9a-f]{8})", line)
+            if gone and self.map.at(int(gone.group(1), 16)) is None:
+                continue
+            line = re.sub("^v_([0-9a-f]{8})", lambda r: "v_" + self.to(r.group(1)), line)
             out.append(self.line(re.sub(r"(?<=\.bss=)0[0-9a-f]{7}", lambda r: "%08x" % self.map.start(int(r.group(0), 16)), line)))
         return out
 
@@ -443,7 +596,18 @@ class Translation:
             r = re.match("#: patch FUN_([0-9a-f]{8})", line)
             if r and (int(r.group(1), 16) in self.asm or self.map.at(int(r.group(1), 16)) is None):
                 sys.exit("FUN_%s of the .pinned list differs in the other firmware" % r.group(1))
+            w = re.match("#: word ([0-9a-f]{8})", line)
+            if w and self.map.at(int(w.group(1), 16)) is None:
+                continue
             out.append(re.sub("^f0000000", "00000000", self.line(line)))
+        return out
+
+    def stock(self, lines):
+        out = []
+        for line in lines:
+            address, offset, rest = line.split(" ", 2)
+            to = self.map.at(int(address, 16))
+            out.append("%08x %d %s" % (to, int(offset) + to - int(address, 16), rest))
         return out
 
 
@@ -464,37 +628,49 @@ def apply(args):
             os.replace(path + ".new", path)
 
     def layout(ext):
-        return open(os.path.join(root, "layout", name + ext))
+        return os.path.join(root, "layout", name + ext)
 
     def write(ext, lines):
         save("layout/" + name + ext, "".join(lines))
 
     for path in open(args.sources).read().split():
         with open(os.path.join(root, path), encoding="latin-1", newline="") as i:
-            save(path, t.source(i.read()))
+            save(path, t.line(i.read()))
 
-    out, live = [], True
-    for line in layout(".bodies"):
-        p = line.split()
-        a = m.at(int(p[1], 16))
-        if p[0] == "F":
-            live = a is not None and int(p[1], 16) not in m.points
-            if live:
-                n = "FUN_%08x" % a if p[2] == "FUN_" + p[1] else t.source(p[2])
-                out.append("F %08x %s\n" % (a, n))
-        elif a is not None and m.at(int(p[2], 16) - 1) == a + int(p[2], 16) - 1 - int(p[1], 16):
-            if not live:
-                out.append("F %08x FUN_%08x\n" % (a, a))
-                live = True
-            out.append("R %08x %08x\n" % (a, a + int(p[2], 16) - int(p[1], 16)))
-    write(".bodies", out + extra)
-    write(".cobjects", t.cobjects(layout(".cobjects")))
+    if os.path.exists(layout(".bodies")):
+        out, live = [], True
+        for line in open(layout(".bodies")):
+            p = line.split()
+            a = m.at(int(p[1], 16))
+            if p[0] == "F":
+                live = a is not None and int(p[1], 16) not in m.points
+                if live:
+                    n = "FUN_%08x" % a if p[2] == "FUN_" + p[1] else t.line(p[2])
+                    out.append("F %08x %s\n" % (a, n))
+            elif a is not None and m.at(int(p[2], 16) - 1) == a + int(p[2], 16) - 1 - int(p[1], 16):
+                if not live:
+                    out.append("F %08x FUN_%08x\n" % (a, a))
+                    live = True
+                out.append("R %08x %08x\n" % (a, a + int(p[2], 16) - int(p[1], 16)))
+        write(".bodies", out + [line for line in extra if line[0] in "FR"])
+        write(".asm", ["%s\n" % t.to("%08x" % a) for a in sorted(asm)])
+    write(".cobjects", t.cobjects(open(layout(".cobjects"))))
     for ext in (".link", ".placement", ".extern", ".jpegsyms"):
-        out = [t.line(line, m.bound if re.match("(section|object) |#", line) else m.at) for line in layout(ext)]
-        write(ext, [line for line in out if not re.match(r"(import|gcname) \S+ f", line)])
-    if os.path.exists(os.path.join(root, "layout", name + ".pinned")):
-        write(".pinned", t.pinned(layout(".pinned")))
-    write(".asm", ["%s\n" % t.to("%08x" % a) for a in sorted(asm)])
+        if not os.path.exists(layout(ext)):
+            continue
+        out = [re.sub("(0[0-9a-f]{7}) (0[0-9a-f]{7})(?![0-9a-f])", lambda r: "%08x %08x" % m.placed(*(int(h, 16) for h in r.groups())), line)
+               if line.startswith("object ") else re.sub("(?<= )0[0-9a-f]{7}", lambda r: t.to(r.group(0), m.bound).replace(
+                   "f" + r.group(0)[1:], "%08x" % (m.placed(int(r.group(0), 16), 0)[0] | 1)), line)
+               if line.startswith("gcname ") else t.line(line, m.bound if re.match("section |#", line) else m.at) for line in open(layout(ext))]
+        new = [line for line in extra if line[0] in "ieg"] if ext == ".link" else []
+        gone = {line.split()[1] for line in extra if line.startswith("absent ")}
+        own = {tuple(line.split()[:2]) for line in extra if re.match("(gcname|export) ", line)}
+        out = [line for line in out if tuple(line.split()[:2]) not in own and not (re.match("(import|gcname) ", line) and line.split()[1] in gone)]
+        write(ext, [line for line in out if not re.match(r"import \S+ f", line)] + new)
+    if os.path.exists(layout(".stock")):
+        write(".stock", t.stock(open(layout(".stock"))))
+    if os.path.exists(layout(".pinned")):
+        write(".pinned", t.pinned(open(layout(".pinned"))))
     for at, _, files in os.walk(args.tree):
         for f in files:
             if os.path.join(at, f) not in written:

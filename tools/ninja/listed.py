@@ -13,17 +13,19 @@ ASOUND = ("{ echo soname libasound.so.2; awk 'FNR == 1 { file++ } NF < 5 { next 
           "$$1 in libc { $$2 = \"0x0\"; $$5 = \"0x0\" } { print }' $in; } | tac > $out")
 
 
-def units(b, path, header="", default=""):
-    for address, source, *rest in b.words(path):
+def units(b, path, header="", default="", at=None):
+    for address, source, *rest in at.cobjects(path) if at else b.words(path):
         sections = [word for word in rest if word.startswith(".") and "=" in word]
         words = [word for word in rest if word not in sections]
         for old, new in FOLDERS.items():
             source, *words = [word.replace(old, new) for word in (source, *words)]
         if not words:
             line = cflags(b.source(source))
+            line = at.text(line) if at and line else line
             words = (header + line if line else default).split()
         unit = SimpleNamespace(name=b.unit_name(address, source), source=b.source(source),
                                address=address.removeprefix("v_"), sections=sections, flags=[], options={})
+        unit.source = at.source(unit.source) if at else unit.source
         for word in words:
             option, given, value = word[1:].partition("=")
             if given and option in OPTIONS:

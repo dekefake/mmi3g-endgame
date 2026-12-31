@@ -1,0 +1,2 @@
+# sources only this firmware has, in its own addresses
+082ecca4 src/getTime/hbsystime_shm.c .rodata=08d9ce04 .bss=09137620 .dtors=090fb080 -redefine-sym=HBSysTimeMinorVersion=d_08d9ce04 -redefine-sym=HBSysTimeMajorVersion=d_08d9ce06 -redefine-sym=hb_time=FUN_082ece38 -redefine-sym=hb_clock_gettime=FUN_082ecea8 -redefine-sym=hb_tzset=FUN_082ecf38 -DHMI -O2 -fPIC -falign-functions=1 -falign-jumps=1 -fno-regmove -frename-registers -fno-gcse -fno-defer-pop

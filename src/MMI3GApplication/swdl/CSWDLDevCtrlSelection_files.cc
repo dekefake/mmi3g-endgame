@@ -39,8 +39,13 @@ extern const char sHWSkipConsistencyCheckFor[] __asm__("s_095a611c");
 extern const char sInconsistent[] __asm__("s_095a6144");
 extern const char sSss[] __asm__("s_095a615c");
 extern const char sMU93[] __asm__("s_095a6164");
+#ifdef OLD_HMI
+static const char sMU94[] = "MU94";
+static const char sCheckImageVersionFailed[] = "checkImageVersion %s %d failed";
+#else
 extern const char sMU94[] __asm__("s_095a616c");
 extern const char sCheckImageVersionFailed[] __asm__("s_095a6174");
+#endif
 extern const char sCSWDLDevCtrlSelectionCpp[] __asm__("s_095a59a4");
 extern const char sCRC[] __asm__("s_095a6194");
 extern const char sSkipCrcTrue[] __asm__("s_095a619c");

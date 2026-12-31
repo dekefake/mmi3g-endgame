@@ -1,0 +1,9 @@
+edit ADBUtils/packPhoneNumbers(ADBEntry)
+             aDBPhoneDataArray2[n] = new ADBPhoneData();
++            aDBPhoneDataArray2[n].phoneID = aDBPhoneDataArray[n].phoneID;
+edit ADBUtils/getEntryTypeChoiceModelValue(int)
+             }
++            case 3: {
++                return 0;
++            }
+         }

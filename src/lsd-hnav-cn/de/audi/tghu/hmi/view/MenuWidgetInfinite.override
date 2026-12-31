@@ -1,0 +1,15 @@
+edit MenuWidgetInfinite/keyTurned(WheelButtonEvent)
+         final int n2 = wheelButtonEvent.getClickCount() * this.raster;
++        final MenuItem menuItem = this.getMenuItem(n);
++        if (menuItem != null) {
++            menuItem.keyTurned(wheelButtonEvent);
++            if (!wheelButtonEvent.isConsumed()) {
+@@
+-                final MenuItem menuItem = this.getMenuItem(n);
+-                if (menuItem != null && menuItem.isHighlighted(this.getMenuItemLine(n))) {
+-                    menuItem.setHighlighted(-1);
++                        final MenuItem menuItem2 = this.getMenuItem(n);
++                        if (menuItem2 != null && menuItem2.isHighlighted(this.getMenuItemLine(n))) {
++                            menuItem2.setHighlighted(-1);
++                        }
++                    }

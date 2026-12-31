@@ -1,6 +1,6 @@
 out = "testapp-file"
 orig = "efs-system_41/usr/sbin/testapp-file"
-fw = "hnav hnav-us"
+fw = "hnav hnav-us hnav-cn"
 
 
 def build(b):

@@ -1,0 +1,18 @@
+replace SDARSAdvisoryHandler/SDARSAdvisoryHandler() =6763bce0
++    public SDARSAdvisoryHandler() {
++        AbstractTuner.modelPool.tunSatMsgChoice.forceUpdate(true);
++        this.advisoryGroup = new ModelGroup();
++        this.advisoryGroup.add(AbstractTuner.modelPool.tunSatUpdateChDoneLabel);
++        this.advisoryGroup.add(AbstractTuner.modelPool.tunSatMsgChoice);
++    }
+edit SDARSAdvisoryHandler/flushAdvisoryGroup()
+-        if (AbstractTuner.getBandState().getActiveTuner() == 7 && this.advisoryGroup != null) {
++        if (AbstractTuner.bandState.getActiveTuner() == 7 && this.advisoryGroup != null) {
+edit SDARSAdvisoryHandler/showAdvisory(int, boolean)
+-            AbstractTuner.getModelPool().tunSatMsgChoice.setValue(n);
++            AbstractTuner.modelPool.tunSatMsgChoice.setValue(n);
+edit SDARSAdvisoryHandler/finishAdvisoryTransaction()
+-            if (AbstractTuner.getModelPool().tunSatMsgChoice.getValue() != this.activeAdvisory) {
+-                AbstractTuner.getModelPool().tunSatMsgChoice.setValue(this.activeAdvisory);
++            if (AbstractTuner.modelPool.tunSatMsgChoice.getValue() != this.activeAdvisory) {
++                AbstractTuner.modelPool.tunSatMsgChoice.setValue(this.activeAdvisory);

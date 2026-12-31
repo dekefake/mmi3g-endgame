@@ -1,0 +1,10 @@
+edit SWDLSMM/initStates()
+-        this.stateTriggerEventList[88] = new int[]{1, 133};
+-        this.stateOutTransList[88] = new int[]{170132, 170133};
++        this.stateTriggerEventList[88] = new int[]{1};
++        this.stateOutTransList[88] = new int[]{170132};
+@@
+-        this.stateTriggerEventList[92] = new int[]{121, 170002, 132};
+-        this.stateOutTransList[92] = new int[]{170138, 170139, 170140};
++        this.stateTriggerEventList[92] = new int[]{121, 170002, 132, 133};
++        this.stateOutTransList[92] = new int[]{170138, 170139, 170140, 170133};

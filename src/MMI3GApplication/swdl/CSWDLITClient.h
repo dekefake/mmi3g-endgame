@@ -50,7 +50,9 @@ public:
     virtual void responseStartUpdate(unsigned blockSize, const int &result) __asm__("FUN_086ae2e0");
     virtual void responseTransferData(const int &result) __asm__("FUN_086ae8dc");
     virtual void responseUpdateFinished(const int &result) __asm__("FUN_086ad85c");
+#ifndef OLD_HMI
     virtual void onProgressUpdate(const int &progress, const int &result) __asm__("FUN_086ad92c");
+#endif
     virtual void responseInvalidUpdate(int id, int error) __asm__("FUN_086ad98c");
     virtual void responseVersionList(const CSWVersionInfoList &versions) __asm__("FUN_086aeb98");
     virtual void responseInvalidVersion(int id) __asm__("FUN_086ada40");

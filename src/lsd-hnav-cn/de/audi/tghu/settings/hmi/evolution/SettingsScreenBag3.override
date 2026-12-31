@@ -1,0 +1,6 @@
+edit SettingsScreenBag3/bluetoothDeviceDisconnectMain(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117149);
++        multilineLabelWidget.setTextId(117148);
+edit SettingsScreenBag3/bluetoothExternalError3(SettingsScreenFactory)
+-        multilineLabelWidget.setTextId(117150);
++        multilineLabelWidget.setTextId(117149);

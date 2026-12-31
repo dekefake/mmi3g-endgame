@@ -3,6 +3,7 @@
 usage: java_override.py make <shared.java> <own.java> <class path> [ids.txt] | apply <shared.java> <file.override> <class path> [ids.txt]"""
 import difflib
 import hashlib
+import os
 import re
 import sys
 
@@ -97,6 +98,12 @@ def mark(m):
 
 def read_ids(path, cls):
     out = []
+    rewrites = os.path.join(os.path.dirname(path), "rewrites.txt")
+    if os.path.exists(rewrites):
+        for l in open(rewrites):
+            prefix, old, new = l.rstrip("\n").split("\t")
+            if cls.startswith(prefix):
+                out.append((re.compile(old, re.M), new))
     for l in open(path):
         prefix, span, shift = l.split()
         if cls.startswith(prefix):
@@ -109,11 +116,14 @@ def shift_ids(s, ids):
     def one(m):
         if m.group()[0] != '"':
             n = int(m.group())
-            for first, last, shift in ids:
+            for first, last, shift in ranges:
                 if first <= n <= last:
                     return str(n + shift)
         return m.group()
-    return NUMBER.sub(one, s) if ids else s
+    ranges = [i for i in ids if len(i) == 3]
+    for old, new in [i for i in ids if len(i) == 2]:
+        s = old.sub(new, s)
+    return NUMBER.sub(one, s) if ranges else s
 
 
 def find(have, want):

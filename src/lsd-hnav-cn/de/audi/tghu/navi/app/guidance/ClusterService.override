@@ -1,0 +1,83 @@
+drop import de.audi.tghu.navi.app.HMIListenerManager =fa4bef91
+drop import de.audi.tghu.navi.app.Navigation =08a8d44c
+drop import de.audi.tghu.navi.app.command.DSIResponseContainer =96192a33
+drop import de.audi.tghu.navi.app.util.AdaptiveDateMetrics =4094ce74
+drop import de.audi.tghu.navi.app.util.Util =3c528fa0
+drop import org.dsi.ifc.navigation.DistanceToNextManeuver =88ba88b6
+add after package de.audi.tghu.navi.app.guidance
++import de.audi.atip.base.Framework;
+add after import de.audi.atip.hmi.model.ModelGroup
++import de.audi.atip.hmi.modelaccess.HMIModelApp;
+add after import de.audi.atip.sysapp.SystemModelBank
++import de.audi.tghu.navasia.app.AudioManagementHandler;
+drop ClusterService/refreshDistanceToNextManeuver() =b7e89b44
+replace ClusterService/etaDateMetric =a64c0ede
++    private DateMetric etaDateMetric = new DateMetric(new Date(), 1);
+add after ClusterService/externalGuidance
++    private boolean rgActive = false;
++    private AudioManagementHandler audioManager;
+edit ClusterService/ClusterService()
+-        this.logChannel = Navigation.getLogChannel();
++        this.logChannel = Framework.getLogChannel("App.NavAsia.Main");
+edit ClusterService/setCombiService(CombiService)
+         this.combiService = combiService;
++        this.combiServiceNotification = false;
++        this.notifyCombiService();
+edit ClusterService/updateCurrentStreet(String)
+-            Navigation.getLogChannel().log(10000000, 262311, (Object)string);
++            this.logChannel.log(10000000, 262311, (Object)string);
+edit ClusterService/updateTurnToStreet(String)
+-            Navigation.getLogChannel().log(10000000, 262312, (Object)string);
++            this.logChannel.log(10000000, 262312, (Object)string);
+edit ClusterService/updateDistanceToNextManeuver(boolean, int, boolean, int)
+-            Util.setModelStatus(this.modelBank.combiNavDistanceToNextManeuverMetrics, 1);
++            ClusterService.setModelStatus(this.modelBank.combiNavDistanceToNextManeuverMetrics, 1);
+@@
+-            Util.setModelStatus(this.modelBank.combiNavDistanceToNextManeuverMetrics, 3);
++            ClusterService.setModelStatus(this.modelBank.combiNavDistanceToNextManeuverMetrics, 3);
+edit ClusterService/updateArrivalTime(boolean, long)
+-            Util.setModelStatus(this.modelBank.combiNavETAMetrics, 1);
++            ClusterService.setModelStatus(this.modelBank.combiNavETAMetrics, 1);
+@@
+-            Util.setModelStatus(this.modelBank.combiNavETAMetrics, 3);
++            ClusterService.setModelStatus(this.modelBank.combiNavETAMetrics, 3);
+edit ClusterService/updateDistanceToDestination(int)
+-            Util.setModelStatus(this.modelBank.combiNavDistanceToDestinationMetrics, 1);
++            ClusterService.setModelStatus(this.modelBank.combiNavDistanceToDestinationMetrics, 1);
+@@
+-            Util.setModelStatus(this.modelBank.combiNavDistanceToDestinationMetrics, 3);
++            ClusterService.setModelStatus(this.modelBank.combiNavDistanceToDestinationMetrics, 3);
+replace ClusterService/updateRouteGuidanceState(boolean) =da148cd1
++    public void updateRouteGuidanceState(boolean bl) {
++        this.logChannel.log(10000000, 262318, bl);
++        this.rgActive = bl;
++        if (bl) {
++            this.externalGuidance = false;
++            this.rgiDataValid = false;
++        }
++        this.notifyCombiService();
++    }
+add after ClusterService/updateRouteGuidanceState(boolean)
++    public void setAudioManager(AudioManagementHandler audioManagementHandler) {
++        this.audioManager = audioManagementHandler;
++    }
++    private static void setModelStatus(HMIModelApp hMIModelApp, int n) {
++        if (hMIModelApp.getStatus() != n) {
++            hMIModelApp.setStatus(n);
++        }
++    }
+edit ClusterService/setExternalGuidance(boolean)
+         this.notifyCombiService();
+-        if (!bl) {
++        if (!bl && !this.rgActive) {
+edit ClusterService/isRgActive()
+-        return DSIResponseContainer.getInstance().isRgActive();
++        return this.rgActive;
+edit ClusterService/getVoiceConnection()
+-        return HMIListenerManager.getInstance().getSetupListener().announcementOnCall() ? 116 : 117;
++        return this.audioManager.getConnectionType();
+edit ClusterService/notifyCombiService()
+-        boolean bl = this.isRgActive() || this.externalGuidance;
+-        boolean bl2 = bl & this.rgiDataValid;
++        boolean bl = this.externalGuidance;
++        boolean bl2 = this.rgActive || bl && this.rgiDataValid;

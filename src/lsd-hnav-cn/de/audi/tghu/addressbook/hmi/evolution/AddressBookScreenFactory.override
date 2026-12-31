@@ -1,0 +1,183 @@
+drop AddressBookScreenFactory/evaluateAdrDetailMainNewScreenDeleteDataLocalEntry22Condition() =ae7193c6
+drop AddressBookScreenFactory/evaluateAdrEditNavMainScreenAddDestinationDisableCondition() =96e715d2
+drop AddressBookScreenFactory/evaluateAdrEditNavMainScreenChangeDestinationDisableCondition() =5ffd995a
+drop AddressBookScreenFactory/evaluateAdrEditNavWaitScreenOkButtonGreyoutCondition() =8babf50c
+replace AddressBookScreenFactory/SIZE =449bc330
++    private static final int SIZE = 118;
+edit AddressBookScreenFactory/AddressBookScreenFactory()
+-        super(7, 116);
++        super(7, 118);
+edit AddressBookScreenFactory/createScreen(int)
+             }
++            case 70116: {
++                return AddressBookScreenBag5.adrSetupDeleteOPP1(this);
++            }
++            case 70117: {
++                return AddressBookScreenBag5.adrSetupDeleteOPP2(this);
++            }
+         }
+add after AddressBookScreenFactory/evaluateAdrDetailMainNewScreenBusinessNavDestBusinessDestAvailableCondition()
++    private static boolean evaluateAdrDetailMainNewScreenDeleteDataLocalEntryCondition() {
++        try {
++            return ((ChoiceModel)AddressBookScreenFactory.getModel(70030)).getValue() == 0 && ((ChoiceModel)AddressBookScreenFactory.getModel(70213)).getValue() == 0;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit AddressBookScreenFactory/evaluateAdrEditFormScreenNaviPrivateDestinationHUNavigInstallCondition()
+-            return SysConst.getSysConst(23) == 1 && SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7;
++            return SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7 && SysConst.getSysConst(23) != 1 || SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
+edit AddressBookScreenFactory/evaluateAdrEditFormScreenNaviBusinessDestinationNavInstalledBDCondition()
+-            return SysConst.getSysConst(23) == 1 && SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7;
++            return SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7 && SysConst.getSysConst(23) != 1 || SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
+add after AddressBookScreenFactory/evaluateAdrSetupMainTitleScreenManageProfilesDisable9Condition()
++    private static boolean evaluateAdrSetupProfileMainScreenDeleteAllOPPDisableEntryCondition() {
++        try {
++            return ((ChoiceModel)AddressBookScreenFactory.getModel(70130)).getValue() == 1 || ((ChoiceModel)AddressBookScreenFactory.getModel(70121)).getStatus() == 0;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateAdrSetupProfileMainScreenDeleteAllOPPHUVariantAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit AddressBookScreenFactory/executeCondition(int, int, HMIView[])
+             }
++            case 70116: {
++                this.executeConditionadrSetupDeleteOPP1Screen(n, hMIViewArray);
++                break;
++            }
++            case 70117: {
++                this.executeConditionadrSetupDeleteOPP2Screen(n, hMIViewArray);
++                break;
++            }
+             case 70031: {
+edit AddressBookScreenFactory/executeConditionadrDetailMainNewScreen(int, HMIView[])
+-                ((ActionWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrDetailMainNewScreenDeleteDataLocalEntry22Condition());
++                ((ActionWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrDetailMainNewScreenDeleteDataLocalEntryCondition());
+@@
+             }
++            case 70213: {
++                ((ActionWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrDetailMainNewScreenDeleteDataLocalEntryCondition());
++                break;
++            }
+             case 110190: {
+edit AddressBookScreenFactory/executeConditionadrEditFormScreen(int, HMIView[])
+-                ((SubmenuWidget)hMIViewArray[3]).setVisible(AddressBookScreenFactory.evaluateAdrEditFormScreenNaviPrivateDestinationHUNavigInstallCondition());
++                ((SubmenuWidget)hMIViewArray[3]).setVisible(!AddressBookScreenFactory.evaluateAdrEditFormScreenNaviPrivateDestinationHUNavigInstallCondition());
+@@
+-                ((SubmenuWidget)hMIViewArray[5]).setVisible(AddressBookScreenFactory.evaluateAdrEditFormScreenNaviBusinessDestinationNavInstalledBDCondition());
++                ((SubmenuWidget)hMIViewArray[5]).setVisible(!AddressBookScreenFactory.evaluateAdrEditFormScreenNaviBusinessDestinationNavInstalledBDCondition());
+edit AddressBookScreenFactory/executeConditionadrEditNavMainScreen(int, HMIView[])
+-                break;
+-            }
+-            case 33: {
+-                ((SubmenuWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrEditNavMainScreenChangeDestinationDisableCondition());
+-                ((SubmenuWidget)hMIViewArray[1]).setEnabled(!AddressBookScreenFactory.evaluateAdrEditNavMainScreenAddDestinationDisableCondition());
+edit AddressBookScreenFactory/executeConditionadrEditNavWaitScreen(int, HMIView[])
+-                break;
+-            }
+-            case 33: {
+-                ((ActionWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrEditNavWaitScreenOkButtonGreyoutCondition());
+add after AddressBookScreenFactory/executeConditionadrSetupDeleteAllOKScreen(int, HMIView[])
++    public void executeConditionadrSetupDeleteOPP1Screen(final int n, final HMIView[] array) {
++        switch (n) {
++            case -1: {
++                ((LabelWidget)array[0]).setVisible(evaluateAdrSetupMainTitleScreenSkSELabelEOLBluetoothpresentCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateAdrSetupMainTitleScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                break;
++            }
++            case 61: {
++                ((SoftKeyWidgetEvolution)array[0]).setEnabled(evaluateAdrSetupMainTitleScreenSkNEAppSettingsInitializedCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateAdrSetupMainTitleScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                ((SoftKeyWidgetEvolution)array[2]).setEnabled(evaluateAdrSetupMainTitleScreenSkSWAppSettingsInitializedCondition());
++                ((LabelWidget)array[3]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWLabelTimeSettingsSoftkeygreyoutCondition());
++                ((SoftKeyWidgetEvolution)array[4]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 65: {
++                ((TemperatureCellWidget)array[0]).setVisible(evaluateAdrNAScreenTemperatureCellTemperatureVisibleCondition());
++                break;
++            }
++            case 79: {
++                ((LabelWidget)array[0]).setVisible(!evaluateAdrSetupMainTitleScreenSkNWLabelTimeSettingsSoftleyhideCondition());
++                ((LabelWidget)array[1]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWLabelTimeSettingsSoftkeygreyoutCondition());
++                ((SoftKeyWidgetEvolution)array[2]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 86: {
++                if (evaluateAdrNAScreenTemperatureCellTemperatureShowHighCondition()) {
++                    ((TemperatureCellWidget)array[0]).setFormat(2);
++                }
++                if (evaluateAdrNAScreenTemperatureCellTemperatureShowLowCondition()) {
++                    ((TemperatureCellWidget)array[1]).setFormat(1);
++                }
++                if (evaluateAdrNAScreenTemperatureCellTemperatureShowValueCondition()) {
++                    ((TemperatureCellWidget)array[2]).setFormat(0);
++                    break;
++                }
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionadrSetupDeleteOPP2Screen(final int n, final HMIView[] array) {
++        switch (n) {
++            case -1: {
++                ((LabelWidget)array[0]).setVisible(evaluateAdrSetupMainTitleScreenSkSELabelEOLBluetoothpresentCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateAdrSetupMainTitleScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                break;
++            }
++            case 61: {
++                ((SoftKeyWidgetEvolution)array[0]).setEnabled(evaluateAdrSetupMainTitleScreenSkNEAppSettingsInitializedCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateAdrSetupMainTitleScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                ((SoftKeyWidgetEvolution)array[2]).setEnabled(evaluateAdrSetupMainTitleScreenSkSWAppSettingsInitializedCondition());
++                ((LabelWidget)array[3]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWLabelTimeSettingsSoftkeygreyoutCondition());
++                ((SoftKeyWidgetEvolution)array[4]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 65: {
++                ((TemperatureCellWidget)array[0]).setVisible(evaluateAdrNAScreenTemperatureCellTemperatureVisibleCondition());
++                break;
++            }
++            case 79: {
++                ((LabelWidget)array[0]).setVisible(!evaluateAdrSetupMainTitleScreenSkNWLabelTimeSettingsSoftleyhideCondition());
++                ((LabelWidget)array[1]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWLabelTimeSettingsSoftkeygreyoutCondition());
++                ((SoftKeyWidgetEvolution)array[2]).setEnabled(!evaluateAdrSetupMainTitleScreenSkNWTimeSettingsSoftkeygreyoutCondition());
++                break;
++            }
++            case 86: {
++                if (evaluateAdrNAScreenTemperatureCellTemperatureShowHighCondition()) {
++                    ((TemperatureCellWidget)array[0]).setFormat(2);
++                }
++                if (evaluateAdrNAScreenTemperatureCellTemperatureShowLowCondition()) {
++                    ((TemperatureCellWidget)array[1]).setFormat(1);
++                }
++                if (evaluateAdrNAScreenTemperatureCellTemperatureShowValueCondition()) {
++                    ((TemperatureCellWidget)array[2]).setFormat(0);
++                    break;
++                }
++                break;
++            }
++            default:
++        }
++    }
+edit AddressBookScreenFactory/executeConditionadrSetupProfileMainScreen(int, HMIView[])
+                 ((SoftKeyWidgetEvolution)hMIViewArray[1]).setEnabled(AddressBookScreenFactory.evaluateAdrSetupMainTitleScreenSkSEEOLBluetoothpresentANDSettingsinitializedCondition());
++                ((SubmenuWidget)hMIViewArray[2]).setVisible(AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteAllOPPHUVariantAsiaCondition());
+                 break;
+@@
+-                ((SubmenuWidget)hMIViewArray[1]).setEnabled(!AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteCurrentProfileDisableEntryCondition());
++                ((SubmenuWidget)hMIViewArray[1]).setEnabled(!AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteAllOPPDisableEntryCondition());
++                ((SubmenuWidget)hMIViewArray[2]).setEnabled(!AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteCurrentProfileDisableEntryCondition());
+@@
+-                ((SubmenuWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteCurrentProfileDisableEntryCondition());
++                ((SubmenuWidget)hMIViewArray[0]).setEnabled(!AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteAllOPPDisableEntryCondition());
++                ((SubmenuWidget)hMIViewArray[1]).setEnabled(!AddressBookScreenFactory.evaluateAdrSetupProfileMainScreenDeleteCurrentProfileDisableEntryCondition());

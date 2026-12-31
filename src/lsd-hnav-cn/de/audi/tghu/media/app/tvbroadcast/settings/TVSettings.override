@@ -1,0 +1,3 @@
+edit TVSettings/resetSettings()
+         this.tv.dsi.setTeletextZoom(this.tv.storage.loadTeletextZoom());
++        this.audioChannels.resetSelectedAudioFormat();

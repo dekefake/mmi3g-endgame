@@ -1,0 +1,12 @@
+drop TimerDispatcher/queueChanged =ba4ccc4b
+edit TimerDispatcher/TimerDispatcher(int)
+-        this.queueChanged = false;
+edit TimerDispatcher/setQueue(Timer)
+-        this.queueChanged = true;
+edit TimerDispatcher/run()
+-                            if (this.queue != null && !this.queueChanged) {
+-                                this.log.log(100000, 1966220, (Object)this, due - now);
++                            if (this.queue != null) {
++                                this.log.log(1000000, 1966220, (Object)this, due - now);
+@@
+-                    this.queueChanged = false;

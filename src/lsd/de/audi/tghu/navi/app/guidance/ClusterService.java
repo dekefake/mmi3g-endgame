@@ -10,6 +10,7 @@ import de.audi.atip.metrics.DateMetric;
 import de.audi.atip.metrics.Distance;
 import de.audi.atip.sysapp.SysApp;
 import de.audi.atip.sysapp.SystemModelBank;
+import de.audi.tghu.navi.app.HMIListenerManager;
 import de.audi.tghu.navi.app.Navigation;
 import de.audi.tghu.navi.app.command.DSIResponseContainer;
 import de.audi.tghu.navi.app.util.AdaptiveDateMetrics;
@@ -194,12 +195,20 @@ public class ClusterService {
         }
     }
 
+    public boolean isRgActive() {
+        return DSIResponseContainer.getInstance().isRgActive();
+    }
+
+    public int getVoiceConnection() {
+        return HMIListenerManager.getInstance().getSetupListener().announcementOnCall() ? 116 : 117;
+    }
+
     public boolean isExternalGuidance() {
         return this.externalGuidance;
     }
 
     private void notifyCombiService() {
-        boolean bl = DSIResponseContainer.getInstance().isRgActive() || this.externalGuidance;
+        boolean bl = this.isRgActive() || this.externalGuidance;
         boolean bl2 = bl & this.rgiDataValid;
         this.logChannel.log(10000000, 262319, bl, this.rgiDataValid);
         if (bl2 != this.combiServiceNotification) {

@@ -1,0 +1,16 @@
+edit AbstractSideBarMenuWidget/barClosed()
+-                    if (this.openItems[i] != null) {
++                    if (sideBarItem != null) {
+@@
+-                        this.openItems[i].setActive(true);
++                        sideBarItem.setActive(true);
++                        sideBarItem.setSelected(sideBarItem == this.closedConsumerItem);
+edit AbstractSideBarMenuWidget/showOpenedItems()
+                     sideBarItem.setOnScreen(true);
+                 }
++                if (sideBarItem.isFocusable()) {
++                    sideBarItem.setActive(true);
+             }
+         }
+     }
++    }

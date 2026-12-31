@@ -1,0 +1,3 @@
+edit DSICarComfortImpl/getServiceAdapterVersion()
+-        return "3.0G1.138.3";
++        return "3.0G1.137.11";

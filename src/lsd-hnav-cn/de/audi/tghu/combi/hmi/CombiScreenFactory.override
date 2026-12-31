@@ -1,0 +1,1027 @@
+add after import java.util.NoSuchElementException
++import de.audi.atip.sysapp.SysConst;
+replace CombiScreenFactory/SIZE =0b6c226f
++    private static final int SIZE = 108;
+edit CombiScreenFactory/CombiScreenFactory()
+-        super(19, 103);
++        super(19, 108);
+edit CombiScreenFactory/kombiMediaMain(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaData(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaCD(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMedia(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaTV(CombiScreenFactory)
+-        listLineDescription.setColumnMapping(new int[]{0});
++        listLineDescription.setColumnMapping(new int[]{4});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaAV(CombiScreenFactory)
+-        combiMultiline.setTextId(197067);
++        combiMultiline.setTextId(197068);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaWaitScreen(CombiScreenFactory)
+-        combiLabel.setTextId(197068);
++combiLabel.setTextId(197069);
+@@
+-        combiMultiline.setTextId(197069);
++combiMultiline.setTextId(197070);
+edit CombiScreenFactory/kombiMediaBCWaitScreen(CombiScreenFactory)
+-        combiLabel.setTextId(197068);
++combiLabel.setTextId(197069);
+edit CombiScreenFactory/kombiMediaUnavailable(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaDataEmpty(CombiScreenFactory)
+-        combiAction.setTextID(197070);
++        combiAction.setTextID(197071);
+@@
+-        combiMultiline.setTextId(197071);
++        combiMultiline.setTextId(197072);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{13, 19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiAction, combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{13, 19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiAction, combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaAux(CombiScreenFactory)
+-        combiMultiline.setTextId(197072);
++        combiMultiline.setTextId(197067);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20036, 20172, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20216, 20372, 20375}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiMediaFastScroll(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216, 20335, 20342}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel5, combiChoiceLabel5});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20335, 20342, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel5, combiChoiceLabel5, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiMediaAuxUnavailable(CombiScreenFactory)
+-        combiMultiline.setTextId(197072);
++        combiMultiline.setTextId(197067);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+add after CombiScreenFactory/kombiMediaAuxUnavailable(CombiScreenFactory)
++    public static Screen kombiMediaTVAsiaUpdate(CombiScreenFactory combiScreenFactory) {
++        CombiCursorBar combiCursorBar = new CombiCursorBar();
++        CombiMultiline combiMultiline = new CombiMultiline();
++        combiMultiline.setTextId(197077);
++        combiMultiline.setFixedNumberOfRows(3);
++        CombiAction combiAction = new CombiAction();
++        combiAction.setTextID(197078);
++        combiAction.setModelID(20310);
++        CombiMenu combiMenu = new CombiMenu();
++        combiMenu.setSeparator(new Separator());
++        combiMenu.add(combiCursorBar);
++        combiMenu.add(combiMultiline);
++        combiMenu.add(combiAction);
++        CombiChoiceLabel combiChoiceLabel = new CombiChoiceLabel();
++        combiChoiceLabel.setContent(new int[]{197001, 197002, 197003});
++        combiChoiceLabel.setType(2);
++        combiChoiceLabel.setLogicalWidgetID(9);
++        combiChoiceLabel.setModelID(22);
++        CombiChoiceLabel combiChoiceLabel2 = new CombiChoiceLabel();
++        combiChoiceLabel2.setContent(new int[]{197001, 197004, 197005, 197006, 197007, 197008, 197005, 197005});
++        combiChoiceLabel2.setType(3);
++        combiChoiceLabel2.setLogicalWidgetID(9);
++        combiChoiceLabel2.setModelID(48);
++        combiChoiceLabel2.setReplacementIDs(new int[]{19, 297});
++        CombiChoiceLabel combiChoiceLabel3 = new CombiChoiceLabel();
++        combiChoiceLabel3.setContent(new int[]{197016, 197017, 197018, 197019, 197020, 197021, 197022, 197023, 197024, 197025, 197026, 197027, 197028, 197029, 197030, 197031, 197032, 197033, 197034, 197035});
++        combiChoiceLabel3.setType(1);
++        combiChoiceLabel3.setLogicalWidgetID(9);
++        combiChoiceLabel3.setModelID(15);
++        combiChoiceLabel3.setReplacementIDs(new int[]{20004, 20010, 20372, 20216, 20375});
++        CombiChoiceLabel combiChoiceLabel4 = new CombiChoiceLabel();
++        combiChoiceLabel4.setContent(new int[]{197016, 197036, 197037, 197038, 197039, 197040, 197041, 197042, 197043, 197005, 197005, 197005, 197005, 197044, 197029, 197044, 197044, 197044});
++        combiChoiceLabel4.setLogicalWidgetID(13);
++        combiChoiceLabel4.setModelID(14);
++        combiChoiceLabel4.setReplacementIDs(new int[]{20376, 20331, 20370, 20027});
++        CombiController combiController = new CombiController();
++        combiController.setTitles(new CombiTitle[]{combiChoiceLabel3}, combiChoiceLabel, combiChoiceLabel2);
++        combiController.add(combiMenu);
++        combiController.add(combiChoiceLabel);
++        combiController.add(combiChoiceLabel2);
++        combiController.add(combiChoiceLabel3);
++        combiController.add(combiChoiceLabel4);
++        CombiScreen combiScreen = new CombiScreen(190101);
++        combiScreen.setViews(new HMIView[]{combiAction, combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel4});
++        combiScreen.add(combiController);
++        combiScreen.setLogicalWidgetID(2);
++        combiScreen.setStyle(6);
++        combiScreen.setScreenFactory(combiScreenFactory);
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20370, 20372, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4});
++        return combiScreen;
++    }
++    public static Screen kombiMediaTVAsia(CombiScreenFactory combiScreenFactory) {
++        CombiCursorBar combiCursorBar = new CombiCursorBar();
++        CombiAction combiAction = new CombiAction();
++        combiAction.setTextID(197079);
++        combiAction.setModelID(20309);
++        ListLineDescription listLineDescription = new ListLineDescription();
++        listLineDescription.evaluationDirection = 0;
++        listLineDescription.cellTypes = new int[]{1};
++        listLineDescription.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++        listLineDescription.cellSpaces = new int[]{10};
++        listLineDescription.setAlignment(new int[][]{{1, 0, 0, -1}});
++        listLineDescription.setColumnMapping(new int[]{4});
++        ListLineDescription[] listLineDescriptionArray = new ListLineDescription[]{listLineDescription};
++        CombiList combiList = new CombiList();
++        combiList.setLineDescriptions(listLineDescriptionArray);
++        combiList.setDeferredAutoExitModelID(20248);
++        combiList.setModelID(20190);
++        CombiMenu combiMenu = new CombiMenu();
++        combiMenu.setCursorMode(2);
++        combiMenu.setWrapAround(true);
++        combiMenu.setSeparator(new Separator());
++        combiMenu.add(combiCursorBar);
++        combiMenu.add(combiAction);
++        combiMenu.add(combiList);
++        CombiChoiceLabel combiChoiceLabel = new CombiChoiceLabel();
++        combiChoiceLabel.setContent(new int[]{197001, 197002, 197003});
++        combiChoiceLabel.setType(2);
++        combiChoiceLabel.setLogicalWidgetID(9);
++        combiChoiceLabel.setModelID(22);
++        CombiChoiceLabel combiChoiceLabel2 = new CombiChoiceLabel();
++        combiChoiceLabel2.setContent(new int[]{197001, 197004, 197005, 197006, 197007, 197008, 197005, 197005});
++        combiChoiceLabel2.setType(3);
++        combiChoiceLabel2.setLogicalWidgetID(9);
++        combiChoiceLabel2.setModelID(48);
++        combiChoiceLabel2.setReplacementIDs(new int[]{19, 297});
++        CombiChoiceLabel combiChoiceLabel3 = new CombiChoiceLabel();
++        combiChoiceLabel3.setContent(new int[]{197016, 197017, 197018, 197019, 197020, 197021, 197022, 197023, 197024, 197025, 197026, 197027, 197028, 197029, 197030, 197031, 197032, 197033, 197034, 197035});
++        combiChoiceLabel3.setType(1);
++        combiChoiceLabel3.setLogicalWidgetID(9);
++        combiChoiceLabel3.setModelID(15);
++        combiChoiceLabel3.setReplacementIDs(new int[]{20004, 20010, 20372, 20216, 20375});
++        CombiChoiceLabel combiChoiceLabel4 = new CombiChoiceLabel();
++        combiChoiceLabel4.setContent(new int[]{197016, 197036, 197037, 197038, 197039, 197040, 197041, 197042, 197043, 197005, 197005, 197005, 197005, 197044, 197029, 197044, 197044, 197044});
++        combiChoiceLabel4.setLogicalWidgetID(13);
++        combiChoiceLabel4.setModelID(14);
++        combiChoiceLabel4.setReplacementIDs(new int[]{20376, 20331, 20370, 20027});
++        CombiController combiController = new CombiController();
++        combiController.setTitles(new CombiTitle[]{combiChoiceLabel3}, combiChoiceLabel, combiChoiceLabel2);
++        combiController.add(combiMenu);
++        combiController.add(combiChoiceLabel);
++        combiController.add(combiChoiceLabel2);
++        combiController.add(combiChoiceLabel3);
++        combiController.add(combiChoiceLabel4);
++        CombiScreen combiScreen = new CombiScreen(190102);
++        combiScreen.setViews(new HMIView[]{combiAction, combiList, combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel4});
++        combiScreen.add(combiController);
++        combiScreen.setLogicalWidgetID(2);
++        combiScreen.setStyle(6);
++        combiScreen.setScreenFactory(combiScreenFactory);
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20370, 20372, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4});
++        return combiScreen;
++    }
++    public static Screen kombiMediaCDAsia(CombiScreenFactory combiScreenFactory) {
++        CombiCursorBar combiCursorBar = new CombiCursorBar();
++        ListLineDescription listLineDescription = new ListLineDescription();
++        listLineDescription.evaluationDirection = 0;
++        listLineDescription.cellTypes = new int[]{1, 1};
++        listLineDescription.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
++        listLineDescription.cellSpaces = new int[]{10, 10};
++        listLineDescription.setLabelIndex(new int[]{0});
++        listLineDescription.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
++        listLineDescription.setColumnMapping(new int[]{-1, 5});
++        ListLineDescription[] listLineDescriptionArray = new ListLineDescription[]{listLineDescription};
++        CombiList combiList = new CombiList();
++        combiList.setLineDescriptions(listLineDescriptionArray);
++        combiList.setLabelData(new int[]{197080});
++        combiList.setDeferredAutoExitModelID(20248);
++        combiList.setModelID(20171);
++        CombiMenu combiMenu = new CombiMenu();
++        combiMenu.setCursorMode(2);
++        combiMenu.setWrapAround(true);
++        combiMenu.setSeparator(new Separator());
++        combiMenu.add(combiCursorBar);
++        combiMenu.add(combiList);
++        CombiChoiceLabel combiChoiceLabel = new CombiChoiceLabel();
++        combiChoiceLabel.setContent(new int[]{197001, 197002, 197003});
++        combiChoiceLabel.setType(2);
++        combiChoiceLabel.setLogicalWidgetID(9);
++        combiChoiceLabel.setModelID(22);
++        CombiChoiceLabel combiChoiceLabel2 = new CombiChoiceLabel();
++        combiChoiceLabel2.setContent(new int[]{197001, 197004, 197005, 197006, 197007, 197008, 197005, 197005});
++        combiChoiceLabel2.setType(3);
++        combiChoiceLabel2.setLogicalWidgetID(9);
++        combiChoiceLabel2.setModelID(48);
++        combiChoiceLabel2.setReplacementIDs(new int[]{19, 297});
++        CombiChoiceLabel combiChoiceLabel3 = new CombiChoiceLabel();
++        combiChoiceLabel3.setContent(new int[]{197016, 197017, 197018, 197019, 197020, 197021, 197022, 197023, 197024, 197025, 197026, 197027, 197028, 197029, 197030, 197031, 197032, 197033, 197034, 197035});
++        combiChoiceLabel3.setType(1);
++        combiChoiceLabel3.setLogicalWidgetID(9);
++        combiChoiceLabel3.setModelID(15);
++        combiChoiceLabel3.setReplacementIDs(new int[]{20004, 20010, 20372, 20216, 20375});
++        CombiChoiceLabel combiChoiceLabel4 = new CombiChoiceLabel();
++        combiChoiceLabel4.setContent(new int[]{197016, 197036, 197037, 197038, 197039, 197040, 197041, 197042, 197043, 197005, 197005, 197005, 197005, 197044, 197029, 197044, 197044, 197044});
++        combiChoiceLabel4.setLogicalWidgetID(13);
++        combiChoiceLabel4.setModelID(14);
++        combiChoiceLabel4.setReplacementIDs(new int[]{20376, 20331, 20373, 20027});
++        CombiController combiController = new CombiController();
++        combiController.setTitles(new CombiTitle[]{combiChoiceLabel3}, combiChoiceLabel, combiChoiceLabel2);
++        combiController.add(combiMenu);
++        combiController.add(combiChoiceLabel);
++        combiController.add(combiChoiceLabel2);
++        combiController.add(combiChoiceLabel3);
++        combiController.add(combiChoiceLabel4);
++        CombiScreen combiScreen = new CombiScreen(190104);
++        combiScreen.setViews(new HMIView[]{combiList, combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel4});
++        combiScreen.add(combiController);
++        combiScreen.setLogicalWidgetID(2);
++        combiScreen.setStyle(6);
++        combiScreen.setScreenFactory(combiScreenFactory);
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
++        return combiScreen;
++    }
++    public static Screen kombiMediaDataAsia(CombiScreenFactory combiScreenFactory) {
++        CombiCursorBar combiCursorBar = new CombiCursorBar();
++        ListLineDescription listLineDescription = new ListLineDescription();
++        listLineDescription.evaluationDirection = 0;
++        listLineDescription.cellTypes = new int[]{11, 1};
++        listLineDescription.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
++        listLineDescription.cellSpaces = new int[]{10, 10};
++        listLineDescription.setLabelIndex(new int[]{0});
++        listLineDescription.setAlignment(new int[][]{{1, -1, -1, -1}, {1, 0, 0, -1}});
++        listLineDescription.setColumnMapping(new int[]{5, -1});
++        ListLineDescription listLineDescription2 = new ListLineDescription();
++        listLineDescription2.evaluationDirection = 0;
++        listLineDescription2.cellTypes = new int[]{1, 11, 2, 11};
++        listLineDescription2.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
++        listLineDescription2.cellSpaces = new int[]{10, 10, 10, 10};
++        listLineDescription2.setBitmapIndex(new int[]{20});
++        listLineDescription2.setLabelIndex(new int[]{1});
++        listLineDescription2.setAlignment(new int[][]{{1, 0, 0, -1}, {1, -1, -1, -1}, {1, 0, 0, -1}, {1, -1, -1, -1}});
++        listLineDescription2.setColumnMapping(new int[]{7, 5, 1, 6});
++        ListLineDescription listLineDescription3 = new ListLineDescription();
++        listLineDescription3.evaluationDirection = 0;
++        listLineDescription3.cellTypes = new int[]{1, 11, 1, 11};
++        listLineDescription3.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
++        listLineDescription3.cellSpaces = new int[]{10, 10, 10, 10};
++        listLineDescription3.setAlignment(new int[][]{{1, 0, 0, -1}, {1, -1, -1, -1}, {1, 0, 0, -1}, {1, -1, -1, -1}});
++        listLineDescription3.setColumnMapping(new int[]{7, 5, 3, 6});
++        ListLineDescription listLineDescription4 = new ListLineDescription();
++        listLineDescription4.evaluationDirection = 0;
++        listLineDescription4.cellTypes = new int[]{1, 1};
++        listLineDescription4.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
++        listLineDescription4.cellSpaces = new int[]{10, 10};
++        listLineDescription4.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
++        listLineDescription4.setColumnMapping(new int[]{7, 3});
++        ListLineDescription listLineDescription5 = new ListLineDescription();
++        listLineDescription5.evaluationDirection = 0;
++        listLineDescription5.cellTypes = new int[]{1, 1};
++        listLineDescription5.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
++        listLineDescription5.cellSpaces = new int[]{10, 10};
++        listLineDescription5.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
++        listLineDescription5.setColumnMapping(new int[]{7, 4});
++        ListLineDescription[] listLineDescriptionArray = new ListLineDescription[]{listLineDescription, listLineDescription2, listLineDescription3, listLineDescription4, listLineDescription5};
++        CombiList combiList = new CombiList();
++        combiList.setLineDescriptions(listLineDescriptionArray);
++        combiList.setLabelData(new int[]{197045, 197046, 197047, 197048, 197049, 197050, 197051, 197052, 197053, 197054, 197055, 197056, 197057, 197058, 197059, 197060, 197061, 197062, 197063, 197064, 197065, 197066});
++        combiList.setRecordSetColumn(0);
++        combiList.setDeferredAutoExitModelID(20248);
++        combiList.setModelID(20026);
++        CombiMenuInfinite combiMenuInfinite = new CombiMenuInfinite();
++        combiMenuInfinite.setCursorMode(2);
++        combiMenuInfinite.setFastScrollModelID(20334);
++        combiMenuInfinite.setSeparator(new Separator());
++        combiMenuInfinite.setModelID(20026);
++        combiMenuInfinite.add(combiCursorBar);
++        combiMenuInfinite.add(combiList);
++        CombiChoiceLabel combiChoiceLabel = new CombiChoiceLabel();
++        combiChoiceLabel.setContent(new int[]{197001, 197002, 197003});
++        combiChoiceLabel.setType(2);
++        combiChoiceLabel.setLogicalWidgetID(9);
++        combiChoiceLabel.setModelID(22);
++        CombiChoiceLabel combiChoiceLabel2 = new CombiChoiceLabel();
++        combiChoiceLabel2.setContent(new int[]{197001, 197004, 197005, 197006, 197007, 197008, 197005, 197005});
++        combiChoiceLabel2.setType(3);
++        combiChoiceLabel2.setLogicalWidgetID(9);
++        combiChoiceLabel2.setModelID(48);
++        combiChoiceLabel2.setReplacementIDs(new int[]{19, 297});
++        CombiChoiceLabel combiChoiceLabel3 = new CombiChoiceLabel();
++        combiChoiceLabel3.setContent(new int[]{197016, 197017, 197018, 197019, 197020, 197021, 197022, 197023, 197024, 197025, 197026, 197027, 197028, 197029, 197030, 197031, 197032, 197033, 197034, 197035});
++        combiChoiceLabel3.setType(1);
++        combiChoiceLabel3.setLogicalWidgetID(9);
++        combiChoiceLabel3.setModelID(15);
++        combiChoiceLabel3.setReplacementIDs(new int[]{20004, 20010, 20372, 20216, 20375});
++        CombiChoiceLabel combiChoiceLabel4 = new CombiChoiceLabel();
++        combiChoiceLabel4.setContent(new int[]{197016, 197036, 197037, 197038, 197039, 197040, 197041, 197042, 197043, 197005, 197005, 197005, 197005, 197044, 197029, 197044, 197044, 197044});
++        combiChoiceLabel4.setLogicalWidgetID(13);
++        combiChoiceLabel4.setModelID(14);
++        combiChoiceLabel4.setReplacementIDs(new int[]{20376, 20331, 20373, 20027});
++        CombiController combiController = new CombiController();
++        combiController.setTitles(new CombiTitle[]{combiChoiceLabel3}, combiChoiceLabel, combiChoiceLabel2);
++        combiController.add(combiMenuInfinite);
++        combiController.add(combiChoiceLabel);
++        combiController.add(combiChoiceLabel2);
++        combiController.add(combiChoiceLabel3);
++        combiController.add(combiChoiceLabel4);
++        CombiScreen combiScreen = new CombiScreen(190105);
++        combiScreen.setViews(new HMIView[]{combiMenuInfinite, combiList, combiChoiceLabel, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel4});
++        combiScreen.add(combiController);
++        combiScreen.setLogicalWidgetID(2);
++        combiScreen.setStyle(6);
++        combiScreen.setScreenFactory(combiScreenFactory);
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
++        return combiScreen;
++    }
+edit CombiScreenFactory/kombiMediaDVDV(CombiScreenFactory)
+     public static Screen kombiMediaDVDV(CombiScreenFactory combiScreenFactory) {
++        CombiCursorBar combiCursorBar = new CombiCursorBar();
++        CombiMultiline combiMultiline = new CombiMultiline();
++        combiMultiline.setTextId(197067);
++        combiMultiline.setFixedNumberOfRows(4);
++        CombiMenu combiMenu = new CombiMenu();
++        combiMenu.setCursorMode(2);
++        combiMenu.setWrapAround(true);
++        combiMenu.setSeparator(new Separator());
++        combiMenu.add(combiCursorBar);
++        combiMenu.add(combiMultiline);
+@@
+-        CombiCursorBar combiCursorBar = new CombiCursorBar();
+-        CombiMultiline combiMultiline = new CombiMultiline();
+-        combiMultiline.setTextId(197072);
+-        combiMultiline.setFixedNumberOfRows(4);
+-        CombiMenu combiMenu = new CombiMenu();
+-        combiMenu.setSeparator(new Separator());
+-        combiMenu.add(combiCursorBar);
+-        combiMenu.add(combiMultiline);
+@@
+-        combiController.setProcessingMode(2);
+-        combiController.setDeferredAutoExitTime(2000L);
+@@
+-        combiController.setAutoExitEvent(20124);
++        combiController.add(combiMenu);
+@@
+-        combiController.add(combiMenu);
+-        CombiScreen combiScreen = new CombiScreen(190102);
++        CombiScreen combiScreen = new CombiScreen(190011);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20036, 20103, 20134, 20172, 20184, 20216}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 20004, 20010, 20027, 20216, 20331, 20372, 20373, 20375, 20376}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4, combiChoiceLabel3, combiChoiceLabel4});
+edit CombiScreenFactory/kombiNav(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++        combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{16, 19, 281, 288, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel, combiChoiceLabel3, combiChoiceLabel, combiChoiceLabel, combiChoiceLabel3, combiLabel, combiLabel});
++        combiScreen.setReplacementWidgets(new int[]{16, 19, 281, 288, 297, 10018}, new AbstractWidget[]{combiChoiceLabel, combiChoiceLabel3, combiChoiceLabel, combiChoiceLabel, combiChoiceLabel3, combiLabel});
+edit CombiScreenFactory/kombiNavMedia(CombiScreenFactory)
+-        combiScreen.setReplacementWidgets(new int[]{16, 19, 281, 288, 297, 20004, 20010, 20036, 20172, 20216}, new AbstractWidget[]{combiChoiceLabel4, combiChoiceLabel2, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{16, 19, 281, 288, 297, 20004, 20010, 20216, 20372, 20375}, new AbstractWidget[]{combiChoiceLabel4, combiChoiceLabel2, combiChoiceLabel4, combiChoiceLabel4, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiTelMemAdrSel(CombiScreenFactory)
+         combiScreen.setReplacementWidgets(new int[]{19, 297, 30013, 30195}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiAction}});
+edit CombiScreenFactory/kombiTelBuildConnection(CombiScreenFactory)
+-        combiLabel.setModelID(30146);
++        combiLabel.setModelID(30376);
+edit CombiScreenFactory/kombiTelConnectedSingle(CombiScreenFactory)
+-        combiChoiceLabel3.setReplacementIDs(new int[]{30013, 30195});
++        combiChoiceLabel3.setReplacementIDs(new int[]{30375, 30379});
+@@
+-        combiMultiline.setModelID(30014);
++        combiMultiline.setModelID(30375);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 30013, 30195}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 30375, 30379}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiTelConnectedHold(CombiScreenFactory)
+-        combiChoiceLabel3.setReplacementIDs(new int[]{30013, 30195});
++        combiChoiceLabel3.setReplacementIDs(new int[]{30375, 30379});
+@@
+-        combiMultiline.setModelID(30196);
++        combiMultiline.setModelID(30379);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 30013, 30195}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 30375, 30379}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiTelConnectedMp2(CombiScreenFactory)
+-        combiChoiceLabel3.setReplacementIDs(new int[]{30013, 30195});
++        combiChoiceLabel3.setReplacementIDs(new int[]{30375, 30379});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 30013, 30195}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 30375, 30379}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiTelErrorMsg(CombiScreenFactory)
+-        combiLabel.setModelID(30151);
++        combiLabel.setModelID(30377);
+@@
+-        combiScreen.setConditionWidgets(new int[]{30151}, new AbstractWidget[][]{{combiLabel2, combiLabel}});
++        combiScreen.setConditionWidgets(new int[]{30377}, new AbstractWidget[][]{{combiLabel2, combiLabel}});
+edit CombiScreenFactory/kombiTelAutomaticRedial(CombiScreenFactory)
+-        combiLabel.setModelID(30151);
++        combiLabel.setModelID(30377);
+edit CombiScreenFactory/kombiTelIncomingCall11(CombiScreenFactory)
+-        combiMultiline.setModelID(30171);
++        combiMultiline.setModelID(30378);
+@@
+         combiMultiline2.setModelID(30172);
++        CombiMultiline combiMultiline3 = new CombiMultiline();
++        combiMultiline3.setTextId(197147);
++        combiMultiline3.setFixedNumberOfRows(1);
+@@
+         combiMenu.add(combiMultiline2);
++        combiMenu.add(combiMultiline3);
+@@
+         combiScreen.setReplacementWidgets(new int[]{19, 297}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiMultiline3, combiMultiline2}});
+edit CombiScreenFactory/kombiTelIncomingCall21(CombiScreenFactory)
+-        combiMultiline.setModelID(30171);
++        combiMultiline.setModelID(30378);
+@@
+         combiMultiline2.setModelID(30172);
++        CombiMultiline combiMultiline3 = new CombiMultiline();
++        combiMultiline3.setTextId(197147);
++        combiMultiline3.setFixedNumberOfRows(1);
+@@
+         combiMenu.add(combiMultiline2);
++        combiMenu.add(combiMultiline3);
+@@
+         combiScreen.setReplacementWidgets(new int[]{19, 297}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiMultiline3, combiMultiline2}});
+edit CombiScreenFactory/kombiTelIncomingCall3(CombiScreenFactory)
+-        combiMultiline.setModelID(30171);
++        combiMultiline.setModelID(30378);
+@@
+         combiMultiline2.setModelID(30172);
++        CombiMultiline combiMultiline3 = new CombiMultiline();
++        combiMultiline3.setTextId(197147);
++        combiMultiline3.setFixedNumberOfRows(1);
+@@
+         combiMenu.add(combiMultiline2);
++        combiMenu.add(combiMultiline3);
+@@
+         combiScreen.setReplacementWidgets(new int[]{19, 297}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiMultiline3, combiMultiline2}});
+edit CombiScreenFactory/kombiTelIncomingCall4(CombiScreenFactory)
+-        combiMultiline.setModelID(30171);
++        combiMultiline.setModelID(30378);
+@@
+         combiMultiline2.setModelID(30172);
++        CombiMultiline combiMultiline3 = new CombiMultiline();
++        combiMultiline3.setTextId(197147);
++        combiMultiline3.setFixedNumberOfRows(1);
+@@
+         combiMenu.add(combiMultiline2);
++        combiMenu.add(combiMultiline3);
+@@
+         combiScreen.setReplacementWidgets(new int[]{19, 297}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiMultiline3, combiMultiline2}});
+edit CombiScreenFactory/kombiTelMemDialed(CombiScreenFactory)
+-        combiLabel.setTextId(197079);
++        combiLabel.setTextId(197151);
+edit CombiScreenFactory/kombiTelMemMissed(CombiScreenFactory)
+-        combiLabel.setTextId(197079);
++        combiLabel.setTextId(197151);
+edit CombiScreenFactory/kombiTelMemReceived(CombiScreenFactory)
+-        combiLabel.setTextId(197079);
++        combiLabel.setTextId(197151);
+edit CombiScreenFactory/kombiTel(CombiScreenFactory)
+-        combiChoiceLabel3.setReplacementIDs(new int[]{30013, 30195});
++        combiChoiceLabel3.setReplacementIDs(new int[]{30375, 30379});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 30013, 30195}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 30375, 30379}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiTelIncomingCall12(CombiScreenFactory)
+-        combiMultiline.setModelID(30171);
++        combiMultiline.setModelID(30378);
+@@
+         combiMultiline2.setModelID(30172);
++        CombiMultiline combiMultiline3 = new CombiMultiline();
++        combiMultiline3.setTextId(197147);
++        combiMultiline3.setFixedNumberOfRows(1);
+@@
+         combiMenu.add(combiMultiline2);
++        combiMenu.add(combiMultiline3);
+@@
+         combiScreen.setReplacementWidgets(new int[]{19, 297}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiMultiline3, combiMultiline2}});
+edit CombiScreenFactory/kombiTelIncomingCall22(CombiScreenFactory)
+-        combiMultiline.setModelID(30171);
++        combiMultiline.setModelID(30378);
+@@
+         combiMultiline2.setModelID(30172);
++        CombiMultiline combiMultiline3 = new CombiMultiline();
++        combiMultiline3.setTextId(197147);
++        combiMultiline3.setFixedNumberOfRows(1);
+@@
+         combiMenu.add(combiMultiline2);
++        combiMenu.add(combiMultiline3);
+@@
+         combiScreen.setReplacementWidgets(new int[]{19, 297}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2});
++        combiScreen.setConditionWidgets(new int[]{-1}, new AbstractWidget[][]{{combiMultiline3, combiMultiline2}});
+edit CombiScreenFactory/kombiTelConnectedHoldCC(CombiScreenFactory)
+-        combiChoiceLabel3.setReplacementIDs(new int[]{30013, 30195});
++        combiChoiceLabel3.setReplacementIDs(new int[]{30375, 30379});
+@@
+-        CombiScreen combiScreen = new CombiScreen(190101);
++        CombiScreen combiScreen = new CombiScreen(190103);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 30013, 30195}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 30375, 30379}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiChoiceLabel3, combiChoiceLabel3});
+edit CombiScreenFactory/kombiRadio(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel3, combiChoiceLabel3, combiLabel, combiLabel});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel3, combiChoiceLabel3, combiLabel});
+edit CombiScreenFactory/kombiRadioUpdate(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++        combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel, combiLabel});
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
+edit CombiScreenFactory/kombiRadioSpeicher(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel, combiLabel});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
+edit CombiScreenFactory/kombiRadioFM(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        listLineDescription4.cellTypes = new int[]{1, 1};
+-        listLineDescription4.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription4.cellSpaces = new int[]{10, 10};
+-        listLineDescription4.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription4.setColumnMapping(new int[]{6, 17});
++listLineDescription4.cellTypes = new int[]{1};
++listLineDescription4.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription4.cellSpaces = new int[]{10};
++listLineDescription4.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription4.setColumnMapping(new int[]{6});
+@@
+-        listLineDescription5.cellTypes = new int[]{1, 1};
+-        listLineDescription5.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription5.cellSpaces = new int[]{10, 10};
+-        listLineDescription5.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription5.setColumnMapping(new int[]{6, 17});
++listLineDescription5.cellTypes = new int[]{1};
++listLineDescription5.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription5.cellSpaces = new int[]{10};
++listLineDescription5.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription5.setColumnMapping(new int[]{6});
+@@
+-        listLineDescription6.cellTypes = new int[]{1, 1};
+-        listLineDescription6.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription6.cellSpaces = new int[]{10, 10};
+-        listLineDescription6.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription6.setColumnMapping(new int[]{6, 17});
++listLineDescription6.cellTypes = new int[]{1};
++listLineDescription6.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription6.cellSpaces = new int[]{10};
++listLineDescription6.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription6.setColumnMapping(new int[]{5});
+@@
+-        listLineDescription7.cellTypes = new int[]{1, 1};
+-        listLineDescription7.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription7.cellSpaces = new int[]{10, 10};
+-        listLineDescription7.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription7.setColumnMapping(new int[]{6, 17});
++listLineDescription7.cellTypes = new int[]{1};
++listLineDescription7.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription7.cellSpaces = new int[]{10};
++listLineDescription7.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription7.setColumnMapping(new int[]{6});
+@@
+-        listLineDescription8.cellTypes = new int[]{1, 1};
+-        listLineDescription8.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription8.cellSpaces = new int[]{10, 10};
+-        listLineDescription8.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription8.setColumnMapping(new int[]{6, 17});
++listLineDescription8.cellTypes = new int[]{1};
++listLineDescription8.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription8.cellSpaces = new int[]{10};
++listLineDescription8.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription8.setColumnMapping(new int[]{6});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel, combiLabel});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
+edit CombiScreenFactory/kombiRadioSat(CombiScreenFactory)
+-        combiMenu.notifyFocused(true);
+edit CombiScreenFactory/kombiRadioMW(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        listLineDescription3.setColumnMapping(new int[]{0});
++listLineDescription3.setColumnMapping(new int[]{4});
+@@
+-        listLineDescription4.cellTypes = new int[]{1, 1};
+-        listLineDescription4.cellAttributes = new int[][]{{-1, 0, -1, 1, -1, 1, 0, 0}, {-1, 1, -1, 0, -1, 1, 0, 0}};
+-        listLineDescription4.cellSpaces = new int[]{10, 10};
+-        listLineDescription4.setAlignment(new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}});
+-        listLineDescription4.setColumnMapping(new int[]{0, 9});
++listLineDescription4.cellTypes = new int[]{1};
++listLineDescription4.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription4.cellSpaces = new int[]{10};
++listLineDescription4.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription4.setColumnMapping(new int[]{4});
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel, combiLabel});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
+edit CombiScreenFactory/kombiRadioLW(CombiScreenFactory)
+-        combiLabel.setReplacementIDs(new int[]{10018, 10169});
++combiLabel.setReplacementIDs(new int[]{10018});
+@@
+-        ListLineDescription[] listLineDescriptionArray2 = new ListLineDescription[]{listLineDescription2};
++ListLineDescription listLineDescription3 = new ListLineDescription();
++listLineDescription3.evaluationDirection = 0;
++listLineDescription3.cellTypes = new int[]{1};
++listLineDescription3.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++listLineDescription3.cellSpaces = new int[]{10};
++listLineDescription3.setAlignment(new int[][]{{1, 0, 0, -1}});
++listLineDescription3.setColumnMapping(new int[]{4});
++ListLineDescription[] listLineDescriptionArray2 = new ListLineDescription[]{listLineDescription2, listLineDescription3};
+@@
+         combiList2.setLineDescriptions(listLineDescriptionArray2);
++combiList2.setRecordSetColumn(2);
+@@
+-        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018, 10169}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel, combiLabel});
++combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
+add after CombiScreenFactory/kombiRadioSatErrorSubscriptionUpdated(CombiScreenFactory)
++    public static Screen kombiBCAudioTI(CombiScreenFactory combiScreenFactory) {
++        CombiLabel combiLabel = new CombiLabel();
++        combiLabel.setTextId(197005);
++        combiLabel.setType(1);
++        combiLabel.setLogicalWidgetID(9);
++        combiLabel.setReplacementIDs(new int[]{10018});
++        CombiChoiceLabel combiChoiceLabel = new CombiChoiceLabel();
++        combiChoiceLabel.setContent(new int[]{197001, 197002, 197003});
++        combiChoiceLabel.setType(2);
++        combiChoiceLabel.setLogicalWidgetID(9);
++        combiChoiceLabel.setModelID(22);
++        CombiChoiceLabel combiChoiceLabel2 = new CombiChoiceLabel();
++        combiChoiceLabel2.setContent(new int[]{197001, 197004, 197005, 197006, 197007, 197008, 197005, 197005});
++        combiChoiceLabel2.setType(3);
++        combiChoiceLabel2.setLogicalWidgetID(9);
++        combiChoiceLabel2.setModelID(48);
++        combiChoiceLabel2.setReplacementIDs(new int[]{19, 297});
++        CombiLabel combiLabel2 = new CombiLabel();
++        combiLabel2.setTextId(197001);
++        combiLabel2.setLogicalWidgetID(13);
++        CombiController combiController = new CombiController();
++        combiController.setTitles(new CombiTitle[]{combiLabel}, combiChoiceLabel, combiChoiceLabel2);
++        combiController.setAutoExitEvent(1038);
++        combiController.add(combiLabel);
++        combiController.add(combiChoiceLabel);
++        combiController.add(combiChoiceLabel2);
++        combiController.add(combiLabel2);
++        CombiScreen combiScreen = new CombiScreen(190106);
++        combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2});
++        combiScreen.add(combiController);
++        combiScreen.setLogicalWidgetID(3);
++        combiScreen.setStyle(0);
++        combiScreen.setScreenFactory(combiScreenFactory);
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
++        return combiScreen;
++    }
++    public static Screen kombiAudioTI(CombiScreenFactory combiScreenFactory) {
++        CombiLabel combiLabel = new CombiLabel();
++        combiLabel.setTextId(197005);
++        combiLabel.setType(1);
++        combiLabel.setLogicalWidgetID(9);
++        combiLabel.setReplacementIDs(new int[]{10018});
++        CombiChoiceLabel combiChoiceLabel = new CombiChoiceLabel();
++        combiChoiceLabel.setContent(new int[]{197001, 197002, 197003});
++        combiChoiceLabel.setType(2);
++        combiChoiceLabel.setLogicalWidgetID(9);
++        combiChoiceLabel.setModelID(22);
++        CombiChoiceLabel combiChoiceLabel2 = new CombiChoiceLabel();
++        combiChoiceLabel2.setContent(new int[]{197001, 197004, 197005, 197006, 197007, 197008, 197005, 197005});
++        combiChoiceLabel2.setType(3);
++        combiChoiceLabel2.setLogicalWidgetID(9);
++        combiChoiceLabel2.setModelID(48);
++        combiChoiceLabel2.setReplacementIDs(new int[]{19, 297});
++        CombiCursorBar combiCursorBar = new CombiCursorBar();
++        ListLineDescription listLineDescription = new ListLineDescription();
++        listLineDescription.evaluationDirection = 0;
++        listLineDescription.cellTypes = new int[]{1};
++        listLineDescription.cellAttributes = new int[][]{{-1, 0, -1, 0, -1, 1, 0, 0}};
++        listLineDescription.cellSpaces = new int[]{10};
++        listLineDescription.setAlignment(new int[][]{{1, 0, 0, -1}});
++        listLineDescription.setColumnMapping(new int[]{0});
++        ListLineDescription[] listLineDescriptionArray = new ListLineDescription[]{listLineDescription};
++        CombiList combiList = new CombiList();
++        combiList.setLineDescriptions(listLineDescriptionArray);
++        combiList.setModelID(316);
++        CombiMenu combiMenu = new CombiMenu();
++        combiMenu.notifyFocused(true);
++        combiMenu.setCursorMode(2);
++        combiMenu.setWrapAround(true);
++        combiMenu.setSeparator(new Separator());
++        combiMenu.add(combiCursorBar);
++        combiMenu.add(combiList);
++        CombiController combiController = new CombiController();
++        combiController.setTitles(new CombiTitle[]{combiLabel}, combiChoiceLabel, combiChoiceLabel2);
++        combiController.add(combiLabel);
++        combiController.add(combiChoiceLabel);
++        combiController.add(combiChoiceLabel2);
++        combiController.add(combiMenu);
++        CombiScreen combiScreen = new CombiScreen(190107);
++        combiScreen.setViews(new HMIView[]{combiChoiceLabel, combiChoiceLabel2, combiList});
++        combiScreen.add(combiController);
++        combiScreen.setLogicalWidgetID(2);
++        combiScreen.setStyle(2);
++        combiScreen.setScreenFactory(combiScreenFactory);
++        combiScreen.setReplacementWidgets(new int[]{19, 297, 10018}, new AbstractWidget[]{combiChoiceLabel2, combiChoiceLabel2, combiLabel});
++        return combiScreen;
++    }
+edit CombiScreenFactory/createScreen(int)
+             }
++case 190104: {
++return CombiScreenFactory.kombiMediaCDAsia(this);
++}
++case 190105: {
++return CombiScreenFactory.kombiMediaDataAsia(this);
++}
++case 190106: {
++return CombiScreenFactory.kombiBCAudioTI(this);
++}
++case 190107: {
++return CombiScreenFactory.kombiAudioTI(this);
++}
+             case 190096: {
+@@
+-                return CombiScreenFactory.kombiTelConnectedHoldCC(this);
++return CombiScreenFactory.kombiMediaTVAsiaUpdate(this);
+@@
+-                return CombiScreenFactory.kombiMediaDVDV(this);
++return CombiScreenFactory.kombiMediaTVAsia(this);
++}
++case 190103: {
++return CombiScreenFactory.kombiTelConnectedHoldCC(this);
+@@
+                 return CombiScreenFactory.kombiAudioTPNoMessages(this);
++}
++case 190011: {
++return CombiScreenFactory.kombiMediaDVDV(this);
+edit CombiScreenFactory/evaluateKombiTelErrorMsgScreenUnknownUnknownNumberCondition()
+-            return ((LabelModel)CombiScreenFactory.getModel(30151)).getLength() == 0;
++            return ((LabelModel)CombiScreenFactory.getModel(30377)).getLength() == 0;
+edit CombiScreenFactory/evaluateKombiTelErrorMsgScreenDisconnectingNameLabelCondition()
+-            return ((LabelModel)CombiScreenFactory.getModel(30151)).getLength() == 0;
++            return ((LabelModel)CombiScreenFactory.getModel(30377)).getLength() == 0;
+add after CombiScreenFactory/evaluateKombiTelErrorMsgScreenDisconnectingNameLabelCondition()
++    private static boolean evaluateKombiTelIncomingCall11ScreenAsiaEmptyLineHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall11ScreenNumberHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall12ScreenAsiaEmptyLineHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall12ScreenNumberHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall21ScreenAsiaEmptyLineHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall21ScreenNumberHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall22ScreenAsiaEmptyLineHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall22ScreenNumberHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall3ScreenAsiaEmptyLineHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall3ScreenNumberHideforAsiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall4ScreenAsiaEmptyLineHideforasiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelIncomingCall4ScreenNumberHideForAsiaCondition() {
++        try {
++            return SysConst.getSysConst(29) == 2 || SysConst.getSysConst(29) == 3 || SysConst.getSysConst(29) == 4;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateKombiTelMemAdrSelScreenAddressbookHUVariantAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit CombiScreenFactory/executeCondition(int, int, HMIView[])
+             }
++            case 190054: {
++                this.executeConditionkombiTelIncomingCall11Screen(n, hMIViewArray);
++                break;
++            }
++            case 190073: {
++                this.executeConditionkombiTelIncomingCall12Screen(n, hMIViewArray);
++                break;
++            }
++            case 190055: {
++                this.executeConditionkombiTelIncomingCall21Screen(n, hMIViewArray);
++                break;
++            }
++            case 190074: {
++                this.executeConditionkombiTelIncomingCall22Screen(n, hMIViewArray);
++                break;
++            }
++            case 190056: {
++                this.executeConditionkombiTelIncomingCall3Screen(n, hMIViewArray);
++                break;
++            }
++            case 190057: {
++                this.executeConditionkombiTelIncomingCall4Screen(n, hMIViewArray);
++                break;
++            }
++            case 190041: {
++                this.executeConditionkombiTelMemAdrSelScreen(n, hMIViewArray);
++                break;
++            }
+             default:
+edit CombiScreenFactory/executeConditionkombiTelErrorMsgScreen(int, HMIView[])
+-            case 30151: {
++            case 30377: {
+add after CombiScreenFactory/executeConditionkombiTelErrorMsgScreen(int, HMIView[])
++    public void executeConditionkombiTelIncomingCall11Screen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall11ScreenAsiaEmptyLineHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(true);
++                } else {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(false);
++                }
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall11ScreenNumberHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[1]).setVisible(false);
++                    break;
++                }
++                ((CombiMultiline)hMIViewArray[1]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionkombiTelIncomingCall12Screen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall12ScreenAsiaEmptyLineHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(true);
++                } else {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(false);
++                }
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall12ScreenNumberHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[1]).setVisible(false);
++                    break;
++                }
++                ((CombiMultiline)hMIViewArray[1]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionkombiTelIncomingCall21Screen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall21ScreenAsiaEmptyLineHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(true);
++                } else {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(false);
++                }
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall21ScreenNumberHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[1]).setVisible(false);
++                    break;
++                }
++                ((CombiMultiline)hMIViewArray[1]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionkombiTelIncomingCall22Screen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall22ScreenAsiaEmptyLineHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(true);
++                } else {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(false);
++                }
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall22ScreenNumberHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[1]).setVisible(false);
++                    break;
++                }
++                ((CombiMultiline)hMIViewArray[1]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionkombiTelIncomingCall3Screen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall3ScreenAsiaEmptyLineHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(true);
++                } else {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(false);
++                }
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall3ScreenNumberHideforAsiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[1]).setVisible(false);
++                    break;
++                }
++                ((CombiMultiline)hMIViewArray[1]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionkombiTelIncomingCall4Screen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall4ScreenAsiaEmptyLineHideforasiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(true);
++                } else {
++                    ((CombiMultiline)hMIViewArray[0]).setVisible(false);
++                }
++                if (CombiScreenFactory.evaluateKombiTelIncomingCall4ScreenNumberHideForAsiaCondition()) {
++                    ((CombiMultiline)hMIViewArray[1]).setVisible(false);
++                    break;
++                }
++                ((CombiMultiline)hMIViewArray[1]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }
++    public void executeConditionkombiTelMemAdrSelScreen(int n, HMIView[] hMIViewArray) {
++        switch (n) {
++            case -1: {
++                if (CombiScreenFactory.evaluateKombiTelMemAdrSelScreenAddressbookHUVariantAsiaCondition()) {
++                    ((CombiAction)hMIViewArray[0]).setVisible(false);
++                    break;
++                }
++                ((CombiAction)hMIViewArray[0]).setVisible(true);
++                break;
++            }
++            default:
++        }
++    }

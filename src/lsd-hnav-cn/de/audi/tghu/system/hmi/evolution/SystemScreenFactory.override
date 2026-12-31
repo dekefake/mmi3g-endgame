@@ -1,0 +1,185 @@
+add after import java.util.NoSuchElementException
++import de.audi.tghu.hmi.view.evolution.ProgressWidgetEvolution;
+drop SystemScreenFactory/evaluateTempPttMainBasicScreenInfoTextNoNaviNoNaviCondition() =a38f38ff
+drop SystemScreenFactory/evaluateTempPttMainBasicScreenInfoTextNaviAvailableCondition() =f8cbf218
+drop SystemScreenFactory/executeConditiontempPttMainBasicScreen(int, HMIView[]) =70bff6ab
+drop SystemScreenFactory/executeConditiontempPttMainHighScreen(int, HMIView[]) =93381165
+drop SystemScreenFactory/executeConditiontempPttMainNoSdsScreen(int, HMIView[]) =6e5ce288
+drop SystemScreenFactory/executeConditiontheftProtectionScreen(int, HMIView[]) =f58b9202
+edit SystemScreenFactory/createScreen(int)
+-            case 47: {
+-                return SystemScreenBag2.theftProtection(this);
+-            }
+-            case 48: {
+-                return SystemScreenBag2.tempPttMainNoSds(this);
+-            }
+-            case 49: {
+-                return SystemScreenBag2.tempPttMainBasic(this);
+-            }
+-            case 50: {
+-                return SystemScreenBag2.tempPttMainHigh(this);
+-            }
+edit SystemScreenFactory/getRefWidget(int)
+                 SystemScreenFactory.refWidgets[13] = labelCellWidget;
+                 ChoiceLabelCellWidget choiceLabelCellWidget = new ChoiceLabelCellWidget();
+-                choiceLabelCellWidget.setContent(new int[]{7036, 7037, 7038});
++                choiceLabelCellWidget.setContent(new int[]{7038, 7039, 7040});
+                 choiceLabelCellWidget.setPaints(SystemScreenFactory.getPaintArray(2));
+@@
+-                labelCellWidget2.setTextId(7039);
++                labelCellWidget2.setTextId(7041);
+@@
+-                choiceLabelCellWidget2.setContent(new int[]{7036, 7040, 7036, 7041, 7036, 7036, 7036});
++                choiceLabelCellWidget2.setContent(new int[]{7038, 7042, 7038, 7043, 7038, 7038, 7038});
+@@
+                 statusBarWidgetEvolution.setBitmaps(new int[]{8037, 8242});
+-                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7034, 7035});
++                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7036, 7037});
+@@
+                 SystemScreenFactory.refWidgets[28] = labelCellWidget;
+                 ChoiceLabelCellWidget choiceLabelCellWidget = new ChoiceLabelCellWidget();
+-                choiceLabelCellWidget.setContent(new int[]{7036, 7037, 7038});
++                choiceLabelCellWidget.setContent(new int[]{7038, 7039, 7040});
+                 choiceLabelCellWidget.setPaints(SystemScreenFactory.getPaintArray(2));
+@@
+-                labelCellWidget3.setTextId(7039);
++                labelCellWidget3.setTextId(7041);
+@@
+-                choiceLabelCellWidget3.setContent(new int[]{7036, 7040, 7036, 7041, 7036, 7036, 7036});
++                choiceLabelCellWidget3.setContent(new int[]{7038, 7042, 7038, 7043, 7038, 7038, 7038});
+@@
+-                temperatureCellWidget.setTextId(7050);
++                temperatureCellWidget.setTextId(7052);
+@@
+                 statusBarWidgetEvolution.setMulticolorBitmaps(new int[][]{{8037, 8038}, {8037, 8331}, {8037, 8182}, {8037, 8242}});
+-                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7034, 7035});
++                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7036, 7037});
+@@
+-                choiceLabelCellWidget.setContent(new int[]{7036, 7040, 7036, 7041, 7036, 7036, 7036});
++                choiceLabelCellWidget.setContent(new int[]{7038, 7042, 7038, 7043, 7038, 7038, 7038});
+@@
+-                labelCellWidget4.setTextId(7039);
++                labelCellWidget4.setTextId(7041);
+@@
+-                choiceLabelCellWidget4.setContent(new int[]{7036, 7037, 7038});
++                choiceLabelCellWidget4.setContent(new int[]{7038, 7039, 7040});
+@@
+                 statusBarWidgetEvolution.setBitmaps(new int[]{8037, 8331});
+-                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7034, 7035});
++                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7036, 7037});
+@@
+                 SystemScreenFactory.refWidgets[58] = labelCellWidget;
+                 ChoiceLabelCellWidget choiceLabelCellWidget = new ChoiceLabelCellWidget();
+-                choiceLabelCellWidget.setContent(new int[]{7036, 7037, 7038});
++                choiceLabelCellWidget.setContent(new int[]{7038, 7039, 7040});
+                 choiceLabelCellWidget.setPaints(SystemScreenFactory.getPaintArray(2));
+@@
+-                labelCellWidget5.setTextId(7039);
++                labelCellWidget5.setTextId(7041);
+@@
+-                choiceLabelCellWidget5.setContent(new int[]{7036, 7040, 7036, 7041, 7036, 7036, 7036});
++                choiceLabelCellWidget5.setContent(new int[]{7038, 7042, 7038, 7043, 7038, 7038, 7038});
+@@
+                 statusBarWidgetEvolution.setBitmaps(new int[]{8037, 8038});
+-                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7034, 7035});
++                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7036, 7037});
+@@
+                 SystemScreenFactory.refWidgets[73] = labelCellWidget;
+                 ChoiceLabelCellWidget choiceLabelCellWidget = new ChoiceLabelCellWidget();
+-                choiceLabelCellWidget.setContent(new int[]{7036, 7037, 7038});
++                choiceLabelCellWidget.setContent(new int[]{7038, 7039, 7040});
+                 choiceLabelCellWidget.setPaints(SystemScreenFactory.getPaintArray(2));
+@@
+-                labelCellWidget6.setTextId(7039);
++                labelCellWidget6.setTextId(7041);
+@@
+-                choiceLabelCellWidget6.setContent(new int[]{7036, 7040, 7036, 7041, 7036, 7036, 7036});
++                choiceLabelCellWidget6.setContent(new int[]{7038, 7042, 7038, 7043, 7038, 7038, 7038});
+@@
+                 statusBarWidgetEvolution.setBitmaps(new int[]{8037, 8182});
+-                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7034, 7035});
++                statusBarWidgetEvolution.setSDSHelpTextIDs(new int[]{7036, 7037});
+add after SystemScreenFactory/evaluateInfoInitSysWaitScreenSkSELabelHideIfNoNaviOrNARCondition()
++    private static boolean evaluateInfoInitSysWaitScreenSkSWLabelETCOnlyVisibleInJapanCondition() {
++        try {
++            return SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+add after SystemScreenFactory/evaluateNavInitSysWaitScreenSkSELabelInvisibleIfAsiaCondition()
++    private static boolean evaluateNavInitSysWaitScreenSkNWLabelAsiaOnlyVisibleIfAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateNavInitSysWaitScreenSkNWLabelInvisibleIfAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit SystemScreenFactory/evaluateNavInitSysWaitScreenProgressLabelInvisibleCondition()
+-            return ((ChoiceModel)SystemScreenFactory.getModel(313)).getStatus() == 0;
++            return ((ChoiceModel)SystemScreenFactory.getModel(313)).getStatus() == 0 && SysConst.getSysConst(52) != 8 && SysConst.getSysConst(52) != 7;
+add after SystemScreenFactory/evaluateNavInitSysWaitScreenProgressLabelInvisibleCondition()
++    private static boolean evaluateNavInitSysWaitScreenProgressHUVariantAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateNavInitSysWaitScreenInfoTextAsiaHUVariantAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
++    private static boolean evaluateNavInitSysWaitScreenInfoTextHUVariantAsiaCondition() {
++        try {
++            return SysConst.getSysConst(52) == 8 || SysConst.getSysConst(52) == 7;
++        }
++        catch (NoSuchElementException noSuchElementException) {
++            return false;
++        }
++    }
+edit SystemScreenFactory/executeCondition(int, int, HMIView[])
+-            case 49: {
+-                this.executeConditiontempPttMainBasicScreen(n, hMIViewArray);
+-                break;
+-            }
+-            case 50: {
+-                this.executeConditiontempPttMainHighScreen(n, hMIViewArray);
+-                break;
+-            }
+-            case 48: {
+-                this.executeConditiontempPttMainNoSdsScreen(n, hMIViewArray);
+-                break;
+-            }
+@@
+-                break;
+-            }
+-            case 47: {
+-                this.executeConditiontheftProtectionScreen(n, hMIViewArray);
+edit SystemScreenFactory/executeConditioninfoInitSysWaitScreen(int, HMIView[])
+-                ((LabelWidget)hMIViewArray[1]).setVisible(!SystemScreenFactory.evaluateInfoInitSysWaitScreenSkNWLabelHUVariantNARCondition());
++                ((LabelWidget)hMIViewArray[1]).setVisible(SystemScreenFactory.evaluateInfoInitSysWaitScreenSkSWLabelETCOnlyVisibleInJapanCondition());
++                ((LabelWidget)hMIViewArray[2]).setVisible(!SystemScreenFactory.evaluateInfoInitSysWaitScreenSkNWLabelHUVariantNARCondition());
+edit SystemScreenFactory/executeConditionnavInitSysWaitScreen(int, HMIView[])
+                 ((LabelWidget)hMIViewArray[1]).setVisible(!SystemScreenFactory.evaluateNavInitSysWaitScreenSkSELabelInvisibleIfAsiaCondition());
++                ((LabelWidget)hMIViewArray[2]).setVisible(SystemScreenFactory.evaluateNavInitSysWaitScreenSkNWLabelAsiaOnlyVisibleIfAsiaCondition());
++                ((LabelWidget)hMIViewArray[3]).setVisible(!SystemScreenFactory.evaluateNavInitSysWaitScreenSkNWLabelInvisibleIfAsiaCondition());
++                ((LabelWidget)hMIViewArray[4]).setVisible(SystemScreenFactory.evaluateNavInitSysWaitScreenProgressLabelInvisibleCondition());
++                ((ProgressWidgetEvolution)hMIViewArray[5]).setVisible(!SystemScreenFactory.evaluateNavInitSysWaitScreenProgressHUVariantAsiaCondition());
++                ((MultilineLabelWidget)hMIViewArray[6]).setVisible(SystemScreenFactory.evaluateNavInitSysWaitScreenInfoTextAsiaHUVariantAsiaCondition());
++                ((MultilineLabelWidget)hMIViewArray[7]).setVisible(!SystemScreenFactory.evaluateNavInitSysWaitScreenInfoTextHUVariantAsiaCondition());

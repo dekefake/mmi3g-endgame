@@ -68,7 +68,7 @@ def rel(path):
 
 
 def harman(f):
-    return os.path.exists(os.path.join(HARMAN, f))
+    return os.path.exists(os.path.join(HARMAN, f)) or f.startswith(("com/harmanbecker/", "org/dsi/")) and os.path.exists(os.path.join(OWN, f))
 
 
 def expand():

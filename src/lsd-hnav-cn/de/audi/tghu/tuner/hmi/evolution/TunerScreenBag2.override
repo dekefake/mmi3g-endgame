@@ -1,0 +1,287 @@
+add after import de.audi.tghu.tuner.hmi.evolution.TunerScreenFactory
++import de.audi.tghu.hmi.view.evolution.RotaryWidgetEvolution;
+edit TunerScreenBag2/tunSetupFM(TunerScreenFactory)
+-        comboBoxWidget.setModelID(10167);
++        comboBoxWidget.setModelID(10095);
+@@
+-        comboBoxWidget2.setModelID(10168);
+-        ComboBoxWidget comboBoxWidget3 = new ComboBoxWidget();
+-        comboBoxWidget3.setLabelId(17135);
+-        comboBoxWidget3.setContent(new int[]{17136, 17137});
+-        comboBoxWidget3.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
+-        comboBoxWidget3.setFonts(FontFactory.getFonts(6));
+-        comboBoxWidget3.setModelID(10095);
+-        ComboBoxWidget comboBoxWidget4 = new ComboBoxWidget();
+-        comboBoxWidget4.setLabelId(17138);
+-        comboBoxWidget4.setContent(new int[]{17136, 17137});
+-        comboBoxWidget4.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
+-        comboBoxWidget4.setFonts(FontFactory.getFonts(6));
+-        comboBoxWidget4.setModelID(10128);
++        comboBoxWidget2.setModelID(10128);
+@@
+-        rotaryActionWidget2.setLabelId(17139);
++        rotaryActionWidget2.setLabelId(17135);
+@@
+         rotaryActionWidget2.setEvent(100013);
++        ComboBoxWidget comboBoxWidget3 = new ComboBoxWidget();
++        comboBoxWidget3.setLabelId(17136);
++        comboBoxWidget3.setContent(new int[]{17132, 17133});
++        comboBoxWidget3.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
++        comboBoxWidget3.setFonts(FontFactory.getFonts(6));
++        comboBoxWidget3.setModelID(10135);
++        CheckBoxWidget checkBoxWidget = new CheckBoxWidget();
++        checkBoxWidget.setLabelId(17137);
++        checkBoxWidget.setModelID(10132);
++        ComboBoxWidget comboBoxWidget4 = new ComboBoxWidget();
++        comboBoxWidget4.setLabelId(17138);
++        comboBoxWidget4.setContent(new int[]{17139, 17140});
++        comboBoxWidget4.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
++        comboBoxWidget4.setFonts(FontFactory.getFonts(6));
++        comboBoxWidget4.setModelID(10133);
+@@
+-        comboBoxWidget5.setLabelId(17140);
+-        comboBoxWidget5.setContent(new int[]{17136, 17137});
++        comboBoxWidget5.setLabelId(17138);
++        comboBoxWidget5.setContent(new int[]{17141, 17140, 17142});
+@@
+-        comboBoxWidget5.setModelID(10135);
+-        CheckBoxWidget checkBoxWidget = new CheckBoxWidget();
+-        checkBoxWidget.setLabelId(17141);
+-        checkBoxWidget.setModelID(10132);
++        comboBoxWidget5.setModelID(10133);
++        comboBoxWidget5.setVisible(false);
+@@
+-        comboBoxWidget6.setLabelId(17142);
+-        comboBoxWidget6.setContent(new int[]{17143, 17144});
++        comboBoxWidget6.setLabelId(17138);
++        comboBoxWidget6.setContent(new int[]{1, 2}, new int[]{17140, 17142});
+@@
+-        comboBoxWidget7.setLabelId(17142);
+-        comboBoxWidget7.setContent(new int[]{17143, 17144, 17137});
++        comboBoxWidget7.setLabelId(17143);
++        comboBoxWidget7.setContent(new int[]{17144, 17145});
+@@
+-        comboBoxWidget7.setModelID(10133);
+-        comboBoxWidget7.setVisible(false);
+-        ComboBoxWidget comboBoxWidget8 = new ComboBoxWidget();
+-        comboBoxWidget8.setLabelId(17145);
+-        comboBoxWidget8.setContent(new int[]{17146, 17147});
+-        comboBoxWidget8.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
+-        comboBoxWidget8.setFonts(FontFactory.getFonts(6));
+-        comboBoxWidget8.setModelID(10134);
++        comboBoxWidget7.setModelID(10134);
+@@
+-        submenuWidget.setLabelId(17148);
++        submenuWidget.setLabelId(17146);
+@@
+         menuWidget.add(comboBoxWidget2);
++        menuWidget.add(rotaryActionWidget2);
+@@
+         menuWidget.add(comboBoxWidget3);
++        menuWidget.add(checkBoxWidget);
+@@
+-        menuWidget.add(rotaryActionWidget2);
+@@
+-        menuWidget.add(checkBoxWidget);
+@@
+-        menuWidget.add(comboBoxWidget8);
+@@
+-        screenWidget.setViews(new HMIView[]{rotaryActionWidget, comboBoxWidget, comboBoxWidget2, comboBoxWidget3, comboBoxWidget4, rotaryActionWidget2, comboBoxWidget5, checkBoxWidget, comboBoxWidget6, comboBoxWidget7, comboBoxWidget8, TunerScreenFactory.refWidgets[10], TunerScreenFactory.refWidgets[11], TunerScreenFactory.refWidgets[12], TunerScreenFactory.refWidgets[13], TunerScreenFactory.refWidgets[14], TunerScreenFactory.refWidgets[15], TunerScreenFactory.refWidgets[16], TunerScreenFactory.refWidgets[17], TunerScreenFactory.refWidgets[18], TunerScreenFactory.refWidgets[19], TunerScreenFactory.refWidgets[20], TunerScreenFactory.refWidgets[21], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[23], TunerScreenFactory.refWidgets[31]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 10006, 10019, 10154, 10166, 10167, 100022, 100025}, new AbstractWidget[][]{{TunerScreenFactory.refWidgets[28], TunerScreenFactory.refWidgets[27], comboBoxWidget8, comboBoxWidget7, comboBoxWidget6, checkBoxWidget, comboBoxWidget5, rotaryActionWidget2, comboBoxWidget3, comboBoxWidget2, comboBoxWidget}, {TunerScreenFactory.refWidgets[29], TunerScreenFactory.refWidgets[27], TunerScreenFactory.refWidgets[26], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[25], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[32]}, {comboBoxWidget4}, {comboBoxWidget4}, {comboBoxWidget2, comboBoxWidget}, {comboBoxWidget2}, {rotaryActionWidget, rotaryActionWidget}, {rotaryActionWidget2}});
++        screenWidget.setViews(new HMIView[]{rotaryActionWidget, comboBoxWidget, comboBoxWidget2, rotaryActionWidget2, comboBoxWidget3, checkBoxWidget, comboBoxWidget4, comboBoxWidget5, comboBoxWidget6, comboBoxWidget7, TunerScreenFactory.refWidgets[10], TunerScreenFactory.refWidgets[11], TunerScreenFactory.refWidgets[12], TunerScreenFactory.refWidgets[13], TunerScreenFactory.refWidgets[14], TunerScreenFactory.refWidgets[15], TunerScreenFactory.refWidgets[16], TunerScreenFactory.refWidgets[17], TunerScreenFactory.refWidgets[18], TunerScreenFactory.refWidgets[19], TunerScreenFactory.refWidgets[20], TunerScreenFactory.refWidgets[21], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[23], TunerScreenFactory.refWidgets[31]});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 10006, 10019, 10154, 100022, 100025}, new AbstractWidget[][]{{TunerScreenFactory.refWidgets[28], TunerScreenFactory.refWidgets[27], comboBoxWidget7, comboBoxWidget6, comboBoxWidget5, comboBoxWidget4, checkBoxWidget, comboBoxWidget3, rotaryActionWidget2, comboBoxWidget2, comboBoxWidget}, {TunerScreenFactory.refWidgets[29], TunerScreenFactory.refWidgets[27], TunerScreenFactory.refWidgets[26], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[25], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[32]}, {comboBoxWidget2}, {comboBoxWidget2}, {rotaryActionWidget, rotaryActionWidget}, {rotaryActionWidget2}});
+edit TunerScreenBag2/tunSetupAM(TunerScreenFactory)
+-        comboBoxWidget.setLabelId(17131);
++        comboBoxWidget.setLabelId(17159);
+@@
+-        comboBoxWidget.setModelID(10167);
++        comboBoxWidget.setModelID(10095);
+@@
+-        comboBoxWidget2.setLabelId(17160);
++        comboBoxWidget2.setLabelId(17134);
+@@
+-        comboBoxWidget2.setModelID(10168);
+-        ComboBoxWidget comboBoxWidget3 = new ComboBoxWidget();
+-        comboBoxWidget3.setLabelId(17161);
+-        comboBoxWidget3.setContent(new int[]{17136, 17137});
+-        comboBoxWidget3.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
+-        comboBoxWidget3.setFonts(FontFactory.getFonts(6));
+-        comboBoxWidget3.setModelID(10095);
+-        ComboBoxWidget comboBoxWidget4 = new ComboBoxWidget();
+-        comboBoxWidget4.setLabelId(17138);
+-        comboBoxWidget4.setContent(new int[]{17136, 17137});
+-        comboBoxWidget4.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
+-        comboBoxWidget4.setFonts(FontFactory.getFonts(6));
+-        comboBoxWidget4.setModelID(10128);
++        comboBoxWidget2.setModelID(10128);
+@@
+-        rotaryActionWidget2.setLabelId(17162);
++        rotaryActionWidget2.setLabelId(17160);
+@@
+         rotaryActionWidget2.setEvent(100013);
++        ComboBoxWidget comboBoxWidget3 = new ComboBoxWidget();
++        comboBoxWidget3.setLabelId(17138);
++        comboBoxWidget3.setContent(new int[]{1, 2}, new int[]{17161, 17133});
++        comboBoxWidget3.setBitmaps(new int[]{8131, 8132, 8133, 8134, -1});
++        comboBoxWidget3.setFonts(FontFactory.getFonts(6));
++        comboBoxWidget3.setModelID(10133);
+@@
+-        submenuWidget.setLabelId(17163);
++        submenuWidget.setLabelId(17162);
+@@
+         menuWidget.add(comboBoxWidget2);
++        menuWidget.add(rotaryActionWidget2);
+@@
+-        menuWidget.add(comboBoxWidget4);
+-        menuWidget.add(rotaryActionWidget2);
+@@
+-        screenWidget.setViews(new HMIView[]{rotaryActionWidget, comboBoxWidget, comboBoxWidget2, comboBoxWidget3, comboBoxWidget4, rotaryActionWidget2, TunerScreenFactory.refWidgets[10], TunerScreenFactory.refWidgets[11], TunerScreenFactory.refWidgets[12], TunerScreenFactory.refWidgets[13], TunerScreenFactory.refWidgets[14], TunerScreenFactory.refWidgets[15], TunerScreenFactory.refWidgets[16], TunerScreenFactory.refWidgets[17], TunerScreenFactory.refWidgets[18], TunerScreenFactory.refWidgets[19], TunerScreenFactory.refWidgets[20], TunerScreenFactory.refWidgets[21], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[23], TunerScreenFactory.refWidgets[31]});
+-        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 10006, 10019, 10154, 10166, 10167, 100022, 100025}, new AbstractWidget[][]{{TunerScreenFactory.refWidgets[28], TunerScreenFactory.refWidgets[27], rotaryActionWidget2, comboBoxWidget3, comboBoxWidget2, comboBoxWidget}, {TunerScreenFactory.refWidgets[29], TunerScreenFactory.refWidgets[27], TunerScreenFactory.refWidgets[26], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[25], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[32]}, {comboBoxWidget4}, {comboBoxWidget4}, {comboBoxWidget2, comboBoxWidget}, {comboBoxWidget2}, {rotaryActionWidget, rotaryActionWidget}, {rotaryActionWidget2}});
++        screenWidget.setViews(new HMIView[]{rotaryActionWidget, comboBoxWidget, comboBoxWidget2, rotaryActionWidget2, comboBoxWidget3, TunerScreenFactory.refWidgets[10], TunerScreenFactory.refWidgets[11], TunerScreenFactory.refWidgets[12], TunerScreenFactory.refWidgets[13], TunerScreenFactory.refWidgets[14], TunerScreenFactory.refWidgets[15], TunerScreenFactory.refWidgets[16], TunerScreenFactory.refWidgets[17], TunerScreenFactory.refWidgets[18], TunerScreenFactory.refWidgets[19], TunerScreenFactory.refWidgets[20], TunerScreenFactory.refWidgets[21], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[23], TunerScreenFactory.refWidgets[31]});
++        screenWidget.setConditionWidgets(new int[]{-1, 61, 65, 79, 86, 10006, 10019, 10154, 100022, 100025}, new AbstractWidget[][]{{TunerScreenFactory.refWidgets[28], TunerScreenFactory.refWidgets[27], comboBoxWidget3, rotaryActionWidget2, comboBoxWidget2, comboBoxWidget}, {TunerScreenFactory.refWidgets[29], TunerScreenFactory.refWidgets[27], TunerScreenFactory.refWidgets[26], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[25], TunerScreenFactory.refWidgets[24]}, {TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[32]}, {comboBoxWidget2}, {comboBoxWidget2}, {rotaryActionWidget, rotaryActionWidget}, {rotaryActionWidget2}});
+edit TunerScreenBag2/tunSetupDAB(TunerScreenFactory)
+-        comboBoxWidget.setLabelId(17135);
+-        comboBoxWidget.setContent(new int[]{17136, 17137});
++        comboBoxWidget.setLabelId(17131);
++        comboBoxWidget.setContent(new int[]{17132, 17133});
+@@
+-        comboBoxWidget2.setLabelId(17138);
+-        comboBoxWidget2.setContent(new int[]{17136, 17137});
++        comboBoxWidget2.setLabelId(17134);
++        comboBoxWidget2.setContent(new int[]{17132, 17133});
+@@
+-        rotaryActionWidget2.setLabelId(17139);
++        rotaryActionWidget2.setLabelId(17135);
+@@
+-        comboBoxWidget3.setLabelId(17164);
+-        comboBoxWidget3.setContent(new int[]{17136, 17137});
++        comboBoxWidget3.setLabelId(17163);
++        comboBoxWidget3.setContent(new int[]{17132, 17133});
+@@
+-        comboBoxWidget4.setLabelId(17165);
+-        comboBoxWidget4.setContent(new int[]{17136, 17137});
++        comboBoxWidget4.setLabelId(17164);
++        comboBoxWidget4.setContent(new int[]{17132, 17133});
+@@
+-        submenuWidget.setLabelId(17163);
++        submenuWidget.setLabelId(17162);
+edit TunerScreenBag2/tunSetupMemoryConfirm(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17163);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17162);
+@@
+-        multilineLabelWidget.setTextId(17166);
++        multilineLabelWidget.setTextId(17165);
+edit TunerScreenBag2/tunSetupMemorySelect(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17167);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17166);
+@@
+-        submenuWidget.setLabelId(17168);
++        submenuWidget.setLabelId(17167);
+@@
+-        actionWidget.setLabelId0(17169);
++        actionWidget.setLabelId0(17168);
+edit TunerScreenBag2/tunSetupMemoryList(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17167);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17166);
+@@
+-        ListLineDescription listLineDescription2 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 1, 2}, new int[][]{{-1, 0, 60, 0, -1, 1, 0, 0}, {60, 0, 177, 0, -1, 1, 0, 0}, {177, 0, 379, 0, -1, 1, 0, 0}, {379, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10, 10}, new int[]{9}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{8, 9, 0, 1});
++        ListLineDescription listLineDescription2 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2, 1}, new int[][]{{-1, 0, 60, 0, -1, 1, 0, 0}, {60, 0, 177, 0, -1, 1, 0, 0}, {177, 0, 303, 0, -1, 1, 0, 0}, {303, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10, 10}, new int[]{9}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{8, 9, 1, 0});
+@@
+-        ListLineDescription listLineDescription4 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 1, 1}, new int[][]{{-1, 0, 60, 0, -1, 1, 0, 0}, {60, 0, 177, 0, -1, 1, 0, 0}, {177, 0, 379, 0, -1, 1, 0, 0}, {379, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10, 10}, null, null, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{8, 9, 0, 15});
+-        ListLineDescription listLineDescription5 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 1}, new int[][]{{-1, 0, 60, 0, -1, 1, 0, 0}, {60, 0, 177, 0, -1, 1, 0, 0}, {177, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, null, null, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{8, 9, 15});
++        ListLineDescription listLineDescription4 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2, 1}, new int[][]{{-1, 0, 60, 0, -1, 1, 0, 0}, {60, 0, 263, 0, -1, 1, 0, 0}, {263, 0, 344, 0, -1, 1, 0, 0}, {344, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10, 10}, new int[]{9}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{8, 9, 1, 0});
++        ListLineDescription listLineDescription5 = CommonWidgetTemplates.createDefaultLLD(0, new int[]{1, 1, 2}, new int[][]{{-1, 0, 60, 0, -1, 1, 0, 0}, {60, 0, 263, 0, -1, 1, 0, 0}, {263, 0, -1, 0, -1, 1, 0, 0}}, new int[]{10, 10, 10}, new int[]{9}, new int[]{0}, new int[][]{{1, 0, 0, -1}, {1, 0, 0, -1}, {1, 0, 0, -1}}, new int[]{8, 9, 1});
+@@
+-        listWidget.setLabelData(new int[]{17118, 17119, 17120, 17121, 17170, 17123, 17124, 17171, 17172});
++        listWidget.setLabelData(new int[]{17119, 17120, 17121, 17122, 17169, 17124, 17125, 17170, 17019});
+edit TunerScreenBag2/tunSetupAnnFilter(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17173);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17171);
+@@
+-        checkBoxWidget.setLabelId(17174);
++        checkBoxWidget.setLabelId(17172);
+@@
+-        listWidget.setLabelData(new int[]{17175, 17176, 17177, 17178});
++        listWidget.setLabelData(new int[]{17173, 17174, 17175, 17176});
+edit TunerScreenBag2/tunFuncDABInfoEmpty(TunerScreenFactory)
+-        multilineLabelWidget.setTextId(17179);
++        multilineLabelWidget.setTextId(17177);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17041);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17040);
+edit TunerScreenBag2/tunFuncDABInfoIndex(TunerScreenFactory)
+-        listWidget.setLabelData(new int[]{17180, 17181});
++        listWidget.setLabelData(new int[]{17178, 17179});
+edit TunerScreenBag2/tunFuncDABInfoVThreshold(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17044);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17043);
+@@
+-        multilineLabelWidget.setTextId(17182);
++        multilineLabelWidget.setTextId(17180);
+edit TunerScreenBag2/tunFuncSDARSMain(TunerScreenFactory)
+-        choiceLabelWidget.setContent(new int[]{17183, 17184, 17185, 17186, 17187, 17188});
++        choiceLabelWidget.setContent(new int[]{17181, 17182, 17183, 17016, 17184, 17185});
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17189);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17186);
+edit TunerScreenBag2/tunFuncSatInfoWait(TunerScreenFactory)
+-        multilineLabelWidget.setTextId(17190);
++        multilineLabelWidget.setTextId(17187);
+@@
+-        actionWidget.setLabelId0(17191);
++        actionWidget.setLabelId0(17188);
+edit TunerScreenBag2/tunFuncSatInfo(TunerScreenFactory)
+-        multilineLabelWidget.setTextId(17043);
++        multilineLabelWidget.setTextId(17042);
+edit TunerScreenBag2/tunFuncSatInfoNoinfo(TunerScreenFactory)
+-        multilineLabelWidget.setTextId(17192);
++        multilineLabelWidget.setTextId(17189);
+@@
+-        actionWidget.setLabelId0(17035);
++        actionWidget.setLabelId0(17034);
+edit TunerScreenBag2/tunSatInit(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17044);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17043);
+@@
+-        multilineLabelWidget.setTextId(17193);
++        multilineLabelWidget.setTextId(17190);
+edit TunerScreenBag2/tunSelectSatCategoryOver(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17194);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17191);
+edit TunerScreenBag2/tunSelectSatSerialnumber(TunerScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17195);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17192);
+@@
+-        multilineLabelWidget.setTextId(17196);
++        multilineLabelWidget.setTextId(17193);
+@@
+-        multilineLabelWidget.setVisible(false);
+-        MultilineLabelWidget multilineLabelWidget2 = new MultilineLabelWidget();
+-        multilineLabelWidget2.setTextId(17196);
+-        multilineLabelWidget2.setFixedNumberOfRows(4);
+-        multilineLabelWidget2.setAutoWrap(true);
+-        multilineLabelWidget2.setReplacementIDs(new int[]{10079, 10080});
+@@
+-        menuWidget.add(multilineLabelWidget2);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 72, 86, 92, 312, 10006, 10119}, new AbstractWidget[][]{{TunerScreenFactory.refWidgets[1], multilineLabelWidget2, multilineLabelWidget}, {TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[8]}, {TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[7]}, {TunerScreenFactory.refWidgets[1]}, {TunerScreenFactory.refWidgets[1], TunerScreenFactory.refWidgets[6], TunerScreenFactory.refWidgets[5], TunerScreenFactory.refWidgets[2], TunerScreenFactory.refWidgets[0]}, {TunerScreenFactory.refWidgets[1], TunerScreenFactory.refWidgets[2], TunerScreenFactory.refWidgets[0]}});
+-        screenWidget.setReplacementWidgets(new int[]{68, 10079, 10079, 10080, 10080}, new AbstractWidget[]{TunerScreenFactory.getRefWidget(19), multilineLabelWidget2, multilineLabelWidget, multilineLabelWidget2, multilineLabelWidget});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 72, 86, 92, 312, 10006, 10119}, new AbstractWidget[][]{{TunerScreenFactory.refWidgets[1]}, {TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[8]}, {TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22], TunerScreenFactory.refWidgets[22]}, {TunerScreenFactory.refWidgets[7]}, {TunerScreenFactory.refWidgets[1]}, {TunerScreenFactory.refWidgets[1], TunerScreenFactory.refWidgets[6], TunerScreenFactory.refWidgets[5], TunerScreenFactory.refWidgets[2], TunerScreenFactory.refWidgets[0]}, {TunerScreenFactory.refWidgets[1], TunerScreenFactory.refWidgets[2], TunerScreenFactory.refWidgets[0]}});
++        screenWidget.setReplacementWidgets(new int[]{68, 10079, 10080}, new AbstractWidget[]{TunerScreenFactory.getRefWidget(19), multilineLabelWidget, multilineLabelWidget});
+edit TunerScreenBag2/tunSetupSDARMain(TunerScreenFactory)
+-        comboBoxWidget.setLabelId(17197);
+-        comboBoxWidget.setContent(new int[]{17136, 17137});
++        comboBoxWidget.setLabelId(17194);
++        comboBoxWidget.setContent(new int[]{17195, 17142});
+@@
+-        submenuWidget.setLabelId(17198);
++        submenuWidget.setLabelId(17196);
+@@
+-        submenuWidget2.setLabelId(17199);
++        submenuWidget2.setLabelId(17197);
+@@
+-        submenuWidget3.setLabelId(17200);
++        submenuWidget3.setLabelId(17198);
+@@
+-        submenuWidget4.setLabelId(17201);
++        submenuWidget4.setLabelId(17199);

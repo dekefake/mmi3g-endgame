@@ -35,7 +35,11 @@ struct nv_io {
 struct nv_drv {
     char pad[4];
     void *busy;
+#ifdef OLD_NVAUDIO
+    char pad1[16 - 8];
+#else
     char pad1[20 - 8];
+#endif
     char mutex[8];
     struct nv_buf *buf;
 };

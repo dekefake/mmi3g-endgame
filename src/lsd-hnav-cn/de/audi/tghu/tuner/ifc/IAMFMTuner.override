@@ -1,0 +1,9 @@
+add after import org.dsi.ifc.amfmtuner.DSIAMFMTunerListener
++import de.audi.atip.interapp.AMFMTunerService;
+edit interface IAMFMTuner
+ extends ISimpleTuner,
++AMFMTunerService,
+drop IAMFMTuner/tuneStation(long, int, int) =18ba489f
+drop IAMFMTuner/getSelectStatus() =f7d9567f
+add after IAMFMTuner/requestStationList()
++    public void tuneStation(long var1, int var3);

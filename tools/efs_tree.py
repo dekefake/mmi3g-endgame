@@ -70,7 +70,8 @@ def main():
             lines.append(f"[uid={uid} gid={gid} dperms=0{perms}] {quote(rel)}={quote(host)}")
         elif stat.S_ISLNK(mode):
             target = fs.file_data(first).decode("latin-1")
-            lines.append(f"[type=link uid={uid} gid={gid} perms=0{perms}] {quote(rel)}={quote(target)}")
+            time = f" mtime={mtime}" if mtime != rmtime else ""
+            lines.append(f"[type=link uid={uid} gid={gid} perms=0{perms}{time}] {quote(rel)}={quote(target)}")
             continue
         elif stat.S_ISREG(mode):
             host = os.path.join(tree, rel)

@@ -1,0 +1,3 @@
+edit TouchEvent/toString()
+-        return "de.audi.atip.hmi.event.TouchScreenEvent: [" + this.getPosted() + "] type = " + this.type2Text() + " (" + this.getID() + "), touchCode = " + this.touchCode2Text() + " (" + this.touchCode + ")";
++        return "TouchScreenEvent: type = " + this.type2Text() + " (" + this.getID() + "), touchCode = " + this.touchCode2Text() + " (" + this.touchCode + ")";

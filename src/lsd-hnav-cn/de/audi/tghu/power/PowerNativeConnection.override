@@ -1,0 +1,6 @@
+edit PowerNativeConnection/updatePowerManagementState(int, int)
+             final PowerManagerImpl instance = PowerManagerImpl.getInstance();
++            synchronized (instance.mutex) {
+@@
+             instance.setCurrentPowerState(currentPowerState);
++            }

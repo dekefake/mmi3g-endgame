@@ -1,0 +1,14 @@
+replace CarDiag/cmds =5fd09360
++    private static final String[] cmds = new String[]{"SHOW_POPUP", "HIDE_POPUP", "ACK_POPUP", "AC_Distribution", "AC_Temperature", "AC_Volume", "AC_SeatHeater", "AC_SeatVentilation", "SHOW_POPIN", "HIDE_POPIN", "SPEED_01", "MOTOR_STOP_TF", "CLAMP15_01", "REVOLUTION_01", "TEMP_IN_SZ_TF"};
+edit CarDiag/processCommand(String, Object)
+-            boolean bl = false;
+@@
+-        } else if (string.equals("CHARISMA_ACTIVE_PROFILE")) {
+-            int n = 0;
+-            try {
+-                n = Integer.parseInt((String)object);
+-            }
+-            catch (Exception exception) {
+-                exception.printStackTrace();
+-            }
+-            this.carMenus.suspensionControlProcessor.updateCharismaActiveProfile(n, 1);

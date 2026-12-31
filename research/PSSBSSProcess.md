@@ -1,7 +1,7 @@
 # PSSBSSProcess
 
 The phone and Bluetooth services process (`usr/bin/PSSBSSProcess`), C. `src/PSSBSSProcess/build.py` builds it from source without
-the stock file. The EU High and the Basic have the same file but for the load address. The US High has an older one: `HNAV_US`
+the stock file. The EU High and the Basic have the same file but for the load address. The US and CN Highs have an older one: `OLD_SERVICES` and `OLD_DATA_ACCESS`
 in the sources, `versions.h`, and the link order in `hnav-us/order.txt`.
 
 ## Build facts

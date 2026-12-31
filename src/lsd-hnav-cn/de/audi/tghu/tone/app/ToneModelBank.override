@@ -1,0 +1,7 @@
+drop ToneModelBank/VOLUME_TEL_CALL_RANGE =3d640900
+drop ToneModelBank/volumeTelCallRange =4cabe1d2
+edit ToneModelBank/ToneModelBank()
+-        super(10, 30, 26);
++        super(10, 27, 25);
+@@
+-        this.models[29] = (HMIModel)((Object)this.volumeTelCallRange);

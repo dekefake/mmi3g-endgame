@@ -1,0 +1,78 @@
+edit AnnouncementHandler/setActiveFilter(int)
+         AbstractTuner.logTunerAnnounce.log(1000000, 65618);
++        if (Utilities.isJapan() || Utilities.isChina()) {
++            filter = 0;
++        }
++        else {
+@@
+         filter |= 0x6;
++        }
+@@
+-            AbstractTuner.getModelPool().taActiveChoice.setValue(0);
++            AbstractTuner.modelPool.taActiveChoice.setValue(0);
+@@
+-            AbstractTuner.getModelPool().taActiveChoice.setValue(1);
++            AbstractTuner.modelPool.taActiveChoice.setValue(1);
+edit AnnouncementHandler/setTpByPowerState(boolean)
+-            this.tpPowerStateBackup = AbstractTuner.getModelPool().taActiveChoice.getValue() == 0;
++            this.tpPowerStateBackup = AbstractTuner.modelPool.taActiveChoice.getValue() == 0;
+edit AnnouncementHandler/switchAdditionalDABAnnouncements(boolean)
+-        int n = AbstractTuner.getModelPool().tunSetupAnnouncementChoice.getValue();
++        int n = AbstractTuner.modelPool.tunSetupAnnouncementChoice.getValue();
+@@
+-        AbstractTuner.getModelPool().tunSetupAnnouncementChoice.setValue(bl ? 0 : 1);
++        AbstractTuner.modelPool.tunSetupAnnouncementChoice.setValue(bl ? 0 : 1);
+edit AnnouncementHandler/switchTrafficAnnouncements(boolean)
+-        int n = AbstractTuner.getModelPool().taActiveChoice.getValue();
++        int n = AbstractTuner.modelPool.taActiveChoice.getValue();
+@@
+-        AbstractTuner.getModelPool().taActiveChoice.setValue(bl ? 0 : 1);
++        AbstractTuner.modelPool.taActiveChoice.setValue(bl ? 0 : 1);
+@@
+-        AbstractTuner.getStorage().storeTASetup(activeFilter);
++        AbstractTuner.storage.storeTASetup(activeFilter);
+edit AnnouncementHandler/updateAvailability(int, int)
+-            if (AbstractTuner.getModelPool().taActiveChoice.getValue() == 0) {
++            if (AbstractTuner.modelPool.taActiveChoice.getValue() == 0) {
+edit AnnouncementHandler/updateStationName(String, int)
+                     if (TunerAudioMgmt.activeAnnouncement == 14) {
+-                        AbstractTuner.getModelPool().taStationLabel.setText(string);
++                        AbstractTuner.modelPool.taStationLabel.setText(string);
+@@
+                 } else {
+-                    AbstractTuner.getModelPool().taStationLabel.setText(string);
++                    AbstractTuner.modelPool.taStationLabel.setText(string);
+edit AnnouncementHandler/updateStatus(int, int)
+-            TunerAudioMgmt tunerAudioMgmt = TunerAudioMgmt.getInstance();
+@@
+                     if (TunerAudioMgmt.activeAnnouncement != 14 && TunerAudioMgmt.activeAnnouncement != 1) {
+-                        tunerAudioMgmt.returnAnnouncementAudio();
++                        AbstractTuner.audio.returnAnnouncementAudio();
+@@
+-                    if (AbstractTuner.getModelPool().taActiveChoice.getValue() == 0) {
+-                        tunerAudioMgmt.requestAudioChannel(31);
++                    if (AbstractTuner.modelPool.taActiveChoice.getValue() == 0) {
++                        AbstractTuner.audio.requestAudioChannel(31);
++                        break;
+@@
+-                    tunerAudioMgmt.requestAudioChannel(33);
++                    AbstractTuner.audio.requestAudioChannel(33);
+@@
+-                    tunerAudioMgmt.requestAudioChannel(34);
++                    AbstractTuner.audio.requestAudioChannel(34);
+@@
+-                    if (AbstractTuner.getModelPool().taActiveChoice.getValue() == 0) {
+-                        tunerAudioMgmt.requestAudioChannel(32);
++                    if (AbstractTuner.modelPool.taActiveChoice.getValue() == 0) {
++                        AbstractTuner.audio.requestAudioChannel(32);
++                        break;
+@@
+-                        tunerAudioMgmt.returnAnnouncementAudio();
+-                        if (TunerStatus.scanModeIsActive) {
++                        AbstractTuner.audio.returnAnnouncementAudio();
++                        if (TunerStatus.scanModeActive) {
+edit AnnouncementHandler/setFilter(int)
+         try {
++            if (Utilities.isJapan() || Utilities.isChina()) {
++                n = 0;
++            }
