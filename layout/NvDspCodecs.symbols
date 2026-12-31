@@ -2338,6 +2338,7 @@
 809ca380 h264mp_filter_run h264mp_filter_load
 809cabc0 h264mp_fill_mv_pred
 809cad00 h264mp_one_to_one
+809caf80 h264mp_form_mb_part_info
 809ccf00 h264mp_direct_run h264mp_direct_load
 809cd400 h264mp_fill_bs_extra_top_edge
 809cd4c8 h264mp_fill_bs_extra_left_edge
