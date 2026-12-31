@@ -689,6 +689,7 @@
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085a5c0 64 src/NvDspCodecs/h264mp/alg_mp.c .const 4.32 -o2 -ml3 -mt
 8085a628 64 src/NvDspCodecs/h264mp/bufapi_mp.c .const 4.32 -o2 -ml3 -mt
+8085a68c c src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .const 4.32 -o2 -ml3 -mt
 8085a698 c src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .const 4.32 -o2 -ml3 -mt
 8085a6c8 a src/NvDspCodecs/h264mp/cabac_header_mp.c .const 4.32 -o2 -ml3 -mt
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
@@ -1162,6 +1163,8 @@
 80990ea0 4dc src/NvDspCodecs/h264/intra_mb.c .gap=_h264bp_decode_intra_mb 4.32 -o2 -ml3 -mt -mi10
 80991380 a0 src/NvDspCodecs/h264/intra_4x4_modes.c .text 4.32 -o2 -ml3 -mt -mi10
 8099b1a0 1c8 src/NvDspCodecs/h264mp/mb_info_cavlc_mp.c .gap=_h264mp_get_mb_info_cavlc_nonmbaff 4.32 -o2 -ml3 -mt
+8099b6a0 5f0 src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .gap=_h264mp_parse_imb_cavlc 4.32 -o2 -ml3 -mt
+8099bc90 3f0 src/NvDspCodecs/h264mp/i_slice_cavlc_mp.c .text=_h264mp_parse_islice_data_cavlc 4.32 -o2 -ml3 -mt
 8099c080 a0 src/NvDspCodecs/h264mp/intra_4x4_modes_mp.c .text 4.32 -o2 -ml3 -mt
 8099c120 b8 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_show_bits 4.32 -o2 -ml3 -mt -mi10
 8099c1d8 108 src/NvDspCodecs/h264/bitstream.c .gap=_h264bp_read_bits 4.32 -o2 -ml3 -mt -mi10
