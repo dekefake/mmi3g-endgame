@@ -8,7 +8,13 @@
 #include "hw/sh4/mmi3g.h"
 #include "hw/sh4/mmi3g_dm642.h"
 #include "qemu/module.h"
+#include "qemu/error-report.h"
+#include "qemu/main-loop.h"
+#include "qemu/rcu.h"
+#include "qemu/thread.h"
+#include "hw/core/qdev-properties.h"
 #include "qom/object.h"
+#include "c64x/dm642.h"
 
 OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 
@@ -67,6 +73,12 @@ OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 
 #define DSP_LATENCY_NS (100 * SCALE_US)
 
+#define REAL_NS_PER_CYCLE (NANOSECONDS_PER_SECOND / DM642_HZ)
+#define REAL_SLICE (DM642_HZ / 1000)
+#define REAL_MAX_LAG (DM642_HZ / 50)
+#define REAL_POLL_US 200
+#define REAL_IDLE_MS 10
+
 static uint32_t routes[MIXER_ROUTES][3];
 
 typedef struct {
@@ -85,6 +97,18 @@ struct MMI3GDM642 {
     QEMUTimer *timer, *alive;
     uint32_t alive_ns;
     DM642Media *media;
+
+    bool real;
+    Dm642 *soc;
+    QemuThread thread;
+    QemuMutex lock;
+    QemuCond cond;
+    QEMUBH *irq_bh;
+    bool pause, parked, failed;
+    int soc_irq, kicked;
+    int64_t origin_ns;
+    uint64_t origin_cycle, lagged;
+    uint32_t traced[NR_QUEUES];
 };
 
 static uint8_t *dsp_mem(MMI3GDM642 *s, uint32_t addr, unsigned size)
@@ -119,7 +143,173 @@ static void dsp_wr(MMI3GDM642 *s, uint32_t addr, uint32_t val)
 
 static void dm642_update_irq(MMI3GDM642 *s)
 {
-    pci_set_irq(PCI_DEVICE(s), (s->hsr & HSR_INTSRC) && !(s->hsr & HSR_INTAM));
+    bool pending = (s->hsr & HSR_INTSRC) || qatomic_read(&s->soc_irq);
+
+    pci_set_irq(PCI_DEVICE(s), pending && !(s->hsr & HSR_INTAM));
+}
+
+/*
+ * real=on: the DSP image itself runs, on the C64x core in a thread of its
+ * own. DSP time follows the guest's clock at 500 MHz; when the interpreter
+ * cannot keep up, the DSP's time falls behind instead of the guest waiting.
+ */
+static void log_msg(const char *what, unsigned prio, const uint8_t *m);
+
+/* With -d unimp: the messages on the queues the image set up. */
+static void real_trace(MMI3GDM642 *s)
+{
+    if (!qemu_loglevel_mask(LOG_UNIMP) ||
+        dsp_rd(s, BOOT_BLOCK + 4) >> 4 != BOOT_READY >> 4 ||
+        dsp_rd(s, BOOT_BLOCK + BOOT_NQUEUES) != NR_QUEUES) {
+        return;
+    }
+    for (unsigned i = 0; i < NR_QUEUES; i++) {
+        uint32_t e = BOOT_BLOCK + BOOT_QUEUES + i * 16;
+        uint32_t info = dsp_rd(s, e), len = info >> 16;
+        uint32_t wr = dsp_rd(s, dsp_rd(s, e + 8));
+
+        while (len && wr < len && s->traced[i] != wr) {
+            uint8_t *m = dsp_mem(s, dsp_rd(s, e + 4) + s->traced[i] * MSG_SIZE,
+                                 MSG_SIZE);
+
+            if (!m) {
+                break;
+            }
+            log_msg(info & 0xff ? "from dsp " : "to dsp ", info >> 8 & 0xff, m);
+            s->traced[i] = (s->traced[i] + 1) % len;
+        }
+    }
+}
+
+static void real_irq_bh(void *opaque)
+{
+    real_trace(opaque);
+    dm642_update_irq(opaque);
+}
+
+static void real_host_irq(void *opaque, bool level)
+{
+    MMI3GDM642 *s = opaque;
+
+    if (level) {
+        qatomic_set(&s->soc_irq, 1);
+        qemu_bh_schedule(s->irq_bh);
+    }
+}
+
+static bool real_pci_master(void *opaque, uint32_t addr, uint8_t *data,
+                            uint32_t size, bool to_pci)
+{
+    DMADirection dir = to_pci ? DMA_DIRECTION_FROM_DEVICE
+                              : DMA_DIRECTION_TO_DEVICE;
+
+    return pci_dma_rw(PCI_DEVICE(opaque), addr, data, size, dir,
+                      MEMTXATTRS_UNSPECIFIED) == MEMTX_OK;
+}
+
+static void real_log(void *opaque, const char *text)
+{
+    qemu_log_mask(LOG_UNIMP, "%s\n", text);
+}
+
+static void real_kick(MMI3GDM642 *s)
+{
+    qemu_mutex_lock(&s->lock);
+    s->kicked = 1;
+    qemu_cond_broadcast(&s->cond);
+    qemu_mutex_unlock(&s->lock);
+}
+
+static void real_pause(MMI3GDM642 *s, bool pause)
+{
+    qemu_mutex_lock(&s->lock);
+    s->pause = pause;
+    if (pause) {
+        dm642_kick(s->soc);
+        qemu_cond_broadcast(&s->cond);
+        while (!s->parked) {
+            qemu_cond_wait(&s->cond, &s->lock);
+        }
+    } else {
+        s->failed = false;
+        qemu_cond_broadcast(&s->cond);
+    }
+    qemu_mutex_unlock(&s->lock);
+}
+
+static void *real_thread(void *opaque)
+{
+    MMI3GDM642 *s = opaque;
+
+    rcu_register_thread();
+    for (;;) {
+        uint64_t cycle, target;
+        C64xStop stop;
+
+        qemu_mutex_lock(&s->lock);
+        while (s->pause || s->failed) {
+            s->parked = true;
+            qemu_cond_broadcast(&s->cond);
+            qemu_cond_wait(&s->cond, &s->lock);
+        }
+        s->parked = false;
+        qemu_mutex_unlock(&s->lock);
+
+        cycle = dm642_cycles(s->soc);
+        target = s->origin_cycle +
+                 (qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) - s->origin_ns) /
+                 REAL_NS_PER_CYCLE;
+        if (target <= cycle) {
+            g_usleep(REAL_POLL_US);
+            continue;
+        }
+        if (target - cycle > REAL_MAX_LAG) {
+            s->lagged += target - cycle - REAL_MAX_LAG;
+            s->origin_cycle -= target - cycle - REAL_MAX_LAG;
+            target = cycle + REAL_MAX_LAG;
+        }
+        stop = dm642_run(s->soc, MIN(target - cycle, REAL_SLICE));
+        if (stop == C64X_STOP_ERROR) {
+            error_report("dm642: the DSP stopped: %s",
+                         dm642_error(s->soc));
+            s->failed = true;
+        } else if (stop == C64X_STOP_IDLE) {
+            qemu_mutex_lock(&s->lock);
+            if (!s->kicked && !s->pause) {
+                qemu_cond_timedwait(&s->cond, &s->lock, REAL_IDLE_MS);
+            }
+            s->kicked = 0;
+            qemu_mutex_unlock(&s->lock);
+        }
+    }
+    return NULL;
+}
+
+static void real_reset(MMI3GDM642 *s)
+{
+    real_pause(s, true);
+    dm642_reset(s->soc);
+    memset(s->traced, 0, sizeof(s->traced));
+    qatomic_set(&s->soc_irq, 0);
+    s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+    s->origin_cycle = dm642_cycles(s->soc);
+    real_pause(s, false);
+}
+
+static void real_init(MMI3GDM642 *s)
+{
+    s->soc = dm642_new(&(Dm642Board) {
+        .host_irq = real_host_irq, .pci_master = real_pci_master,
+        .log = real_log, .opaque = s,
+    });
+    s->l2 = dm642_mem(s->soc, 0, L2_SIZE);
+    s->sdram = dm642_mem(s->soc, SDRAM_BASE, SDRAM_SIZE);
+    s->irq_bh = qemu_bh_new(real_irq_bh, s);
+    qemu_mutex_init(&s->lock);
+    qemu_cond_init(&s->cond);
+    s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+    qemu_thread_create(&s->thread, "dm642", real_thread, s,
+                       QEMU_THREAD_DETACHED);
 }
 
 static void dm642_boot(MMI3GDM642 *s)
@@ -312,7 +502,7 @@ static bool dm642_command(MMI3GDM642 *s, unsigned prio, uint8_t *m)
     return dm642_reply(s, m);
 }
 
-static void dm642_run(void *opaque)
+static void model_run(void *opaque)
 {
     MMI3GDM642 *s = opaque;
     bool sent = false;
@@ -348,7 +538,7 @@ static uint64_t host_reg_read(MMI3GDM642 *s, hwaddr reg)
 {
     switch (reg) {
     case HSR:
-        return s->hsr;
+        return s->hsr | (qatomic_read(&s->soc_irq) ? HSR_INTSRC : 0);
     case HDCR:
         return s->hdcr;
     case DSPP:
@@ -363,10 +553,25 @@ static void host_reg_write(MMI3GDM642 *s, hwaddr reg, uint32_t val)
     case HSR:
         s->hsr = (s->hsr & ~(HSR_INTAM | (val & HSR_INTSRC))) |
                  (val & HSR_INTAM);
+        if (val & HSR_INTSRC) {
+            qatomic_set(&s->soc_irq, 0);
+        }
         dm642_update_irq(s);
         return;
     case HDCR:
         s->hdcr = val & HDCR_WARMRESET;
+        if (s->real) {
+            if (val & HDCR_WARMRESET) {
+                real_reset(s);
+                dm642_update_irq(s);
+                qemu_log_mask(LOG_UNIMP, "dm642: warm reset\n");
+            } else if (val & HDCR_DSPINT) {
+                real_trace(s);
+                dm642_dspint(s->soc);
+                real_kick(s);
+            }
+            return;
+        }
         if (val & HDCR_WARMRESET) {
             timer_del(s->timer);
             timer_del(s->alive);
@@ -476,10 +681,14 @@ static void dm642_realize(PCIDevice *d, Error **errp)
     MMI3GDM642 *s = MMI3G_DM642(d);
 
     pci_set_byte(d->config + PCI_INTERRUPT_PIN, 1);
-    s->l2 = g_malloc0(L2_SIZE);
-    s->sdram = g_malloc0(SDRAM_SIZE);
+    if (s->real) {
+        real_init(s);
+    } else {
+        s->l2 = g_malloc0(L2_SIZE);
+        s->sdram = g_malloc0(SDRAM_SIZE);
+    }
     s->regstore = g_malloc0(REGS_SIZE);
-    s->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, dm642_run, s);
+    s->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, model_run, s);
     s->alive = timer_new_ns(QEMU_CLOCK_VIRTUAL, dm642_alive, s);
     s->media = dm642_media_new(&(DM642MediaOps) {
         .mem = media_mem, .reply = media_reply, .post = media_post,
@@ -496,10 +705,15 @@ static void dm642_realize(PCIDevice *d, Error **errp)
     pci_register_bar(d, 2, PCI_BASE_ADDRESS_SPACE_IO, &s->io);
 }
 
+static const Property dm642_properties[] = {
+    DEFINE_PROP_BOOL("real", MMI3GDM642, real, false),
+};
+
 static void dm642_class_init(ObjectClass *klass, const void *data)
 {
     PCIDeviceClass *k = PCI_DEVICE_CLASS(klass);
 
+    device_class_set_props(DEVICE_CLASS(klass), dm642_properties);
     k->realize = dm642_realize;
     k->vendor_id = 0x104c;
     k->device_id = 0x9065;

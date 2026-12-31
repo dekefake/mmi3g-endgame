@@ -122,7 +122,7 @@ struct Dm642 {
 static const uint32_t timer_base[3] = { 0x01940000u, 0x01980000u, 0x01ac0000u };
 static const uint8_t timer_source[3] = { SRC_TINT0, SRC_TINT1, SRC_TINT2 };
 
-static void note(Dm642 *s, const char *fmt, ...)
+static void __attribute__((format(printf, 2, 3))) note(Dm642 *s, const char *fmt, ...)
 {
     char text[256];
     va_list ap;
@@ -169,7 +169,8 @@ static void edma_complete(Dm642 *s, unsigned code, unsigned depth)
     }
 }
 
-static void copy_elements(Dm642 *s, uint32_t src, uint32_t dst, uint32_t count, unsigned size, int src_step, int dst_step)
+static void copy_elements(Dm642 *s, uint32_t src, uint32_t dst, uint32_t count, unsigned size, int src_step,
+                          int dst_step)
 {
     if (src_step == (int)size && dst_step == (int)size) {
         uint8_t *from = dm642_mem(s, src, count * size), *to = dm642_mem(s, dst, count * size);
@@ -194,7 +195,8 @@ static int element_step(unsigned mode, unsigned size, int index)
 /* One transfer request of a parameter set, with the updates of SPRU234 tables 1-6, 1-8 and 1-9. */
 static bool edma_request(Dm642 *s, Param *p)
 {
-    unsigned size = (p->opt >> 27 & 3) == 3 ? 4 : 4u >> (p->opt >> 27 & 3), sum = p->opt >> 24 & 3, dum = p->opt >> 21 & 3;
+    unsigned size = (p->opt >> 27 & 3) == 3 ? 4 : 4u >> (p->opt >> 27 & 3);
+    unsigned sum = p->opt >> 24 & 3, dum = p->opt >> 21 & 3;
     bool fs = p->opt & OPT_FS, twod_src = p->opt & OPT_2DS, twod_dst = p->opt & OPT_2DD;
     uint32_t elements = p->cnt & 0xffff, frames = p->cnt >> 16;
     int element_index = (int16_t)p->idx, frame_index = (int16_t)(p->idx >> 16);
