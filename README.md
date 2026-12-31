@@ -21,7 +21,6 @@ Not a conclusive list: not every report includes the head unit's part number, an
 
 | Head unit | Tested |
 | --- | :---: |
-| A5 B8 Coupé (MU9307) | ✅ |
 | 4E0 035 666 | ✅ |
 | 8T1 035 666 | ✅ |
 | 8T2 035 666 | ✅ |
