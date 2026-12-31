@@ -2370,6 +2370,7 @@
 809d2500 h264mp_read_exp_golomb h264mp_bits_run h264mp_bits_load
 809d25a0 h264mp_deblock_params
 809d2640 h264mp_update_nnz_for_skipmb
+809d2860 h264mp_get_mbaff_neighbours
 809d2a60 h264mp_luma_dc_dequant
 809d2c60 h264mp_update_qp
 809d2e00 h264mp_inter_run h264mp_inter_load
