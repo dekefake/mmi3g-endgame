@@ -2,8 +2,5 @@ out/
 .cache/
 firmware
 __pycache__/
-/fw
+/fw-*
 /orig
-/fw-bnav-eu
-/fw-hnav-us
-/fw-hnav-cn

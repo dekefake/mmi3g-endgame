@@ -3,7 +3,7 @@
 `emu/` is a QEMU machine for the 3G High (`-M mmi3g`) and the 3G Basic (`-M mmi3g-basic`, below): the SH7785 with its on-chip devices, and in time the board's
 chips as models of their registers and wire protocols, so the firmware runs unchanged. `emu/run.sh hnav-eu|hnav-us|hnav-cn|bnav-eu [ifs]`
 boots the EU, US or Chinese High or the BNav; without a name it asks in a terminal and fails in a script. It takes the built card
-(`out/build-hnav-eu/fw/card`, `FW=` another firmware directory; the stock `fw/` or `fw-bnav-eu/` when no card is built) with the
+(`out/build-hnav-eu/fw/card`, `FW=` another firmware directory; the stock `fw-<fw>/` when no card is built) with the
 console on SCIF1 at stdio; Ctrl-A x quits. Without an `ifs` argument (or with `''`) the board boots what the flash
 holds, as the IPL does: each reset loads ifs-root from 0x780000, or ifs-emg from 0x1c0000 when ifs-root has no
 valid header, so an update written to the flash runs after its reboot. The Chinese ifs-root is too large for a `-kernel` boot
@@ -155,7 +155,7 @@ The card goes onto a stock unit the way FLASHING.md does it on the car:
 
     rm -f out/emu-hnav-eu/flash.bin out/emu-hnav-eu/flash.secsi
     emu/mksd.sh
-    FW=fw SD=out/emu-hnav-eu/sd-card.img emu/run.sh hnav-eu '' -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
+    FW=fw-hnav-eu SD=out/emu-hnav-eu/sd-card.img emu/run.sh hnav-eu '' -chardev socket,id=ioc,path=/tmp/ioc.sock,server=on,wait=off \
       -monitor unix:/tmp/mon.sock,server,nowait
 
 With `emu/ioc-key.py`: `setup+back:6` opens the red engineering menu (Train Version empty, MU Software 0187;
@@ -226,12 +226,12 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
   it (`--> ERROR running SAM.` on the console) and PSSBSSProcess exits. The same boot writes
   `/HBpersistence/bdaddr.txt` from the adjust data (below), as production does. `emu/run.sh` reruns it whenever
   it rebuilds the flash. The efs partitions use 256 KB units. efs-persist is the factory image the
-  update package carries outside metainfo (`0257_6 - 5th/3/MU9308/efs-persist`, `fw/efs-persist.efs`):
+  update package carries outside metainfo (`3/MU9308/efs-persist`, `fw-hnav-eu/efs-persist.efs`):
   `/HBpersistence` with the `Splashscreen.png` link layermanager draws. Erased efs-extended gets an empty filesystem
   from mkefs, as `checkPersistence` would otherwise format it with a `flashctl` the IFS lacks, plus the update's
   `sss/general` (metainfo `[sss\general\0\default\Dir]`, installed to `/HBpersistence/sss/general`, which
   `/mnt/sss/general` links to): `pss.cfg`, SSSProcess's `default.cfg` and the speech data. mkflash takes such trees
-  as `<partition>/<path>=<dir>`; `fw/sss/general` comes from `nix/toolchains.nix`.
+  as `<partition>/<path>=<dir>`; `fw-<fw>/sss/general` comes from `tools/stock_fw.sh`.
 - Adjust data: production writes a `BIOSCTRL` block with the unit's adjust data (BT and WLAN addresses, gracenote
   key) that the update package lacks. dev-adjmanager looks for it from the last 256 KB sector down (sector 0 never),
   at sector +0 or +0x10. Header, big-endian: block size at +8, adjust area offset at +0x14 and end at +0x28, a CRC
@@ -1128,8 +1128,8 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
   icount devb-eide sent `mkqnx6fs`'s WRITE DMAs about 30 s apart, each done within a millisecond with no DMA,
   INTRQ or interrupt-rate anomaly, and the first partition did not finish within the 1200 s timeout. Given a fifth argument, an ISO image, a second boot copies its `tts` and
   `recog` trees to `/mnt/sss` (remounted read-write once hddmgr has mounted it, `/mnt/sss/.boot`); `emu/run.sh`
-  passes `.#emu-speech` (`emu/speech.nix`), which takes the update's `3/sss/tts <lang>/0/default` and
-  `recog <lang>/0/default` (metainfo destinations `/mnt/sss/tts/<lang>`, `/mnt/sss/recog/<lang>`): TTS for de_DE,
+  passes `speech.iso` from `tools/stock_fw.sh <fw> speech`, which takes the update's own `sss/tts <lang>/0/default` and
+  `recog <lang>/0/default` (metainfo destinations `/mnt/sss/tts/<lang>`, `/mnt/sss/recog/<lang>`): for EU TTS for de_DE,
   en_GB, en_SA, es_ES, fr_FR, it_IT, nl_NL, pt_PT and ru_RU, recognition for all but ru_RU, no en_US.
   SSSProcess (`default.cfg`) reads them from there; the car's slog shows `/mnt/sss/tts available` right after
   the mount. Without them SSSProcess reports no language and the HMI's SDSManager stays in state 0, which the

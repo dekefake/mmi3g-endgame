@@ -27,16 +27,23 @@ Everything is built inside the Nix flake: `nix develop` provides the reproduced 
 3.4.4 with QNX's patches), binutils 2.13.2.1, 2.15 and 2.16.1, `mkifs`/`mkefs` and the JDKs. openQNX and the upstream
 library sources are fetched by nix and the build scripts.
 
-The firmware is not in the repo. Download "B8 firmware package to 0257_6.rar" from the
-[A5OC firmware thread](https://www.a5oc.com/threads/mmi-3g-3gp-navigation-6-36-0-and-firmware-updates-currently-2023-europe.176144/)
-and add it to the Nix store once:
+The firmware is not in the repo. Each stock update is one archive named after it, zip or rar, all in one folder:
 
-```sh
-nix store add --mode flat --name b8-0257_6.rar "B8 firmware package to 0257_6.rar"
-```
+| Firmware | Archive |
+|---|---|
+| `hnav-eu` | `HNav_EU_K0257_6_D1.zip` |
+| `hnav-us` | `HNav_US_K0133_3_D1.zip` (8R0906961CP) |
+| `hnav-cn` | `HNav_CN_K0377.zip` (AUDI K0377固件，4S) |
+| `bnav-eu` | `BNav_EU_K0260_1_D1.zip` (the rar inside 8R0906961DP (BNav_EU_K0260_1_D1).zip) |
 
-The build links `fw/` to `nix build .#fw-k0257` (the archive's `0257_6 - 5th` metainfo2.txt, `MU9307/` and `MU9308/`,
-checked against `layout/hnav-eu.fw.sha256`); `FW_PKG=<dir>` points at an unpacked copy instead. `make firmware hnav-eu` unpacks
+The A5OC firmware threads for the [3G High](https://www.a5oc.com/threads/mmi-3g-3gp-navigation-6-36-0-and-firmware-updates-currently-2023-europe.176144/)
+and the [3G Basic](https://www.a5oc.com/threads/mmi-3g-basic-navigation-5-35-2-and-firmware-updates-currently-2022-2023.113473/)
+have the EU ones. The archive has the update's `metainfo2.txt` at its top or in one folder; its own checksum does not matter, the files inside are checked.
+
+The folder is `~/mmi3g-firmware/original`, or `FW_DIR=<dir>`, and is only read. The first build that needs the update unpacks it with
+`tools/stock_fw.sh <fw>` into `fw-<fw>/`: `metainfo2.txt` and the main unit's folders, checked against `layout/<fw>.fw.sha256`, and what
+only the emulator reads (`sss/general`, EU's `efs-persist.efs`), checked against `layout/<fw>.extra.sha256`. `FW_PKG=<dir>` points at an
+unpacked copy instead. `make firmware hnav-eu` unpacks
 ifs-root, ifs-emg and efs-system into `firmware/` and checks every file against `layout/hnav-eu.firmware.sha256`; a build
 that reads the firmware (a binary still partly in asm, the Java) runs it when `firmware/` is missing. Binaries fully
 in source build and verify without it.
@@ -44,17 +51,8 @@ in source build and verify without it.
 ### MMI 3G Basic (BNav)
 
 `make bnav-eu` builds the same components against the BNav_EU_K0260_1_D1 update for the MMI 3G Basic (MU9304) instead.
-Download "8R0906961DP (BNav_EU_K0260_1_D1).zip" from the
-[A5OC firmware thread](https://www.a5oc.com/threads/mmi-3g-basic-navigation-5-35-2-and-firmware-updates-currently-2022-2023.113473/)
-and add it to the Nix store once:
-
-```sh
-nix store add --mode flat --name bnav-k0260_1.zip "8R0906961DP (BNav_EU_K0260_1_D1).zip"
-```
-
-`fw-bnav-eu/` links to `nix build .#fw-k0260`: the top-level `metainfo2.txt`, `MU9303/` and `MU9304/` of the archive's
-rar (version 1079; the older base in its disc dirs `1/` and `2/` is not used), checked against
-`layout/bnav-eu.fw.sha256`. `make firmware bnav-eu` unpacks it into `firmware/3gb-k0260/` and checks it against
+`fw-bnav-eu/` has the archive's top-level `metainfo2.txt`, `MU9303/` and `MU9304/` (version 1079; the older base in its disc
+dirs `1/` and `2/` is not used). `make firmware bnav-eu` unpacks it into `firmware/3gb-k0260/` and checks it against
 `layout/bnav-eu.firmware.sha256`; builds go to `out/build-bnav-eu/`.
 
 Each firmware is described by `layout/<fw>.fw` (`hnav-eu`, `hnav-us`, `hnav-cn` and `bnav-eu`): its tree under `firmware/`, main
@@ -70,13 +68,7 @@ and `metainfo2.txt` differ from the stock update in `make fw-verify bnav-eu`.
 ### US 3G High (HNav US)
 
 `make hnav-us` builds the HNav_US_K0133_3_D1 update (8R0906961CP) for US MMI 3G High units, MU9307/MU9308 like the EU
-one. Add the archive to the Nix store once:
-
-```sh
-nix store add --mode flat --name hnav-us-k0133_3.rar 8R0906961CP.rar
-```
-
-`fw-hnav-us/` links to `nix build .#fw-k0133`; its `metainfo2.txt` lists the main unit only, as the other modules of the update are not in it. `make firmware hnav-us` unpacks it into `firmware/3gh-us-k0133/`, builds
+one. The unpacked `metainfo2.txt` lists the main unit only, as the other modules of the update are not in it. `make firmware hnav-us` unpacks it into `firmware/3gh-us-k0133/`, builds
 go to `out/build-hnav-us/`. `research/3G-HIGH-US.md` says what differs from the EU firmware. Small differences are
 `#ifdef`s in the shared source, named after what differs (`NO_EXCEPTION_RU`), larger ones are files in `src/<name>/hnav-us/`. `PSSBSSProcess` links the same
 objects in another order (`src/PSSBSSProcess/hnav-us/order.txt`). No Java class comes from the image: `src/lsd-hnav-us/`
@@ -325,4 +317,4 @@ buildfile syntax, and the staging tree's `ifs.fixups` restores the few bytes mki
 | `PLAN.md`, `research/<binary>.md` | Open work, and notes on the binaries still partly in asm |
 | `FLASHING.md` | Flashing a built card to the car |
 | `sdcard/` | Tools run from the SD card (showScreen), built like `src/` |
-| `fw/`, `firmware/`, `orig/`, `out/`, `.cache/` | Stock update, its unpacked images, SD-card originals, build output, fetched sources (ignored) |
+| `fw-<fw>/`, `firmware/`, `orig/`, `out/`, `.cache/` | Stock update, its unpacked images, SD-card originals, build output, fetched sources (ignored) |
