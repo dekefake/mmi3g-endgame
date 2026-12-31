@@ -34,7 +34,7 @@ typedef struct {
 #define MAX_BATCH_BYTES 62464
 
 void *memset(void *target, int value, unsigned size);
-void fn_808fa258(H264Decoder *decoder, int size, unsigned char field_shift);
+void fn_808fa258(H264Decoder *decoder, unsigned size, unsigned char field_shift);
 void h264mp_init_conceal_buffers(void *buffer, H264Decoder *decoder);
 
 int h264mp_init_state(H264Decoder *decoder)
