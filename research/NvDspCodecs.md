@@ -270,6 +270,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   `intra` is `ih264d_decode_spatial_direct`, `inter` `ih264d_decode_temporal_direct`, `chroma` and `luma` `ih264d_mv_pred_ref_tfr_nby2_bmb` and `_pmb`.
 - The functions that loop over a batch of macroblocks need `restrict` on all pointers stepped in the loop (`dec`, `mb_part_info`, `part`, `cur_mb_info`, `cur_deblk_mb`).
 - DM642 forms that libavc-2015 does not have: `mc_wd = (part_wd << 2) + 5`, `(part_wd << 1) + 1` for chroma, `tmp_mv_x -= (mv_x < 0)`.
+- An array element and a named field are not the same to the compiler: 0x808ec9a0 needed `state` as a struct with fields, `h264mp_alg_control` an array.
+  Take the types from matched neighbours first.
+- Loads grouped before the stores mean `restrict` on the source pointer; locals for the loads give the length but not the code.
+- To use a random search, list which choices produce one wanted instruction and fix those: 0x808ec9a0 went from 39 words to 0 that way.
 - Search several structural choices together: 0x808fa258 went from 109 differing words to 0 that way, where single changes had failed.
   Continue from the best source, not from random ones, and score a long function one window at a time.
 - Compare the call targets with the image before a search: the masked score hides a wrong callee.
@@ -353,9 +357,11 @@ Words that differ of the function's length, best draft:
 | `h264mp_end_of_picture` (0x808f12b0) | draft in `dsp-neon-main-2`: 14 of 238 (only `b10` and `b12` swapped); `restrict`, no `-mt` and 8,000 more forms tried |
 | 0x808f8238 | draft in `dsp-neon-main-3`: 208 of 209, but only shifted by one word (a load at the start), the last 80 words match (`restrict` on `slice` brings the order closer) |
 | 0x808f8578 | draft in `dsp-opus-setup`: 46 of 150, call targets of the third request, order of two loads, epilogue; 12,000 forms, 129 header combinations |
-| `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
+| `h264bp_create_buffer_pool`, `h264bp_init_state` | drafts in `dsp-opus-buffers`, both at the exact length: 77 of 121 (`chroma_stride` on the other side, 27,000 forms), 523 of 778 (needs `row_deblock_infos[2]` in the header) |
+| `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts in `dsp-opus-buffers`: 405 words for 401, 277 for 260, 797 for 775 |
 | `h264bp_init` (0x8091d980, 1,392 bytes) | right length, 60% aligned without registers: the image spills `records` at entry and reloads it at each use, `&decoder->chroma_stride` in `a14`; 60 declaration orders, 128 type and 64 structure toggles tried |
-| `h264bp_control`, `h264bp_alg_control`, `h264bp_get_frame` | 33 of 112 at its real position (`--gap h264bp_get_frame=0x478`); 173 of 173, 86%, decoder in `a11` and result in `a10` (84 forms); 274 of 286, the image reads `handle->decoder` twice and keeps 0, 20, 51 and 284 in saved registers |
+| `h264bp_alg_control`, `h264bp_control` | drafts in `dsp-opus-buffers`: 14 of 173 (the zero of case 11, two constants of case 2; 40,000 forms), 30 of 112 (registers of `nal_unit_type` and the slice pointer swapped, 8,000 forms) |
+| `h264bp_get_frame` | 274 of 286, the image reads `handle->decoder` twice and keeps 0, 20, 51 and 284 in saved registers |
 | 0x809326c4 (`h264bp_deblock_fetch_reference`) | right length, 326 of 556 words, another draft matches the first 78 words: spill slots of `luma_step` and `chroma_width`, a load that is not hoisted over a store. Compiled in one file with `output_window.c` and `deblock_reference.c`: that took 49 words off; 180 forms tried. Main's twin is 0x808f4688-0x808f4f5f, one function: 502 of 564 with the same source |
 | 0x80935820 (picture deblocking) | 736 of 995 words (image 994), 130 in a row match, stack right; compiled in one file with `output_rows.c`. Open: the `top_mb` and `left_mb` block, registers of `end_of_row`, `mb_info` and `batch_x`; 45 forms tried. The first words depend on 0x80928594 in `output_rows.c` (203 of 204): the image's keeps `b20` and `b21` and uses `a17` and `a18` |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies; 1,800 more forms |
@@ -375,10 +381,8 @@ Words that differ of the function's length, best draft:
 | `h264mp_slice_b` | draft in `dsp-neon-main-3`, 83 of 703 at the right length, all in 0x98-0x230; `restrict` on the decoder and the picture pointer in the enclosing block matched the rest; `restrict` on one or two pointers, without `-mt` and 800 more forms no better |
 | `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | drafts in `dsp-opus-slice`: 33 of 146, 46 of 144 (36 without `-mt`), order of the loads and stores at the start; 25,000 forms. An older draft of the first with 13 words passes the copy struct by value, which the image does not do |
 | Main output window, 0x809062a0-0x80906d90 | top part 10 of 81 words (`margin_y` and `top` in `b8` and `b9` swapped; 840 forms, 68 `#line` values), draft outside the tree; the bottom part is 0x80906c68 (296 bytes, 59 of 75 aligned), so the gap at 0x809068e0 covers two functions; the middle part 25 of 89, registers of the B side only (32 store orders) |
-| 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
 | `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried; 3,000 and 8,000 more forms: in the first ours shares the constant 32 between the two `> 32` tests |
-| `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
-| `h264mp_alg_control` | early draft, not worked on |
+| `h264mp_parse_sps` | draft in `dsp-opus-buffers`: 8 of 632, `a5` and `a7` swapped for `luma_stride = pic_width + 48`, order at 0x760-0x788; 50,000 forms |
 | 0x808ebf00 (`ih264d_start_of_pic`) | draft in `dsp-opus-setup`: 379 of 674 at the exact length, `a10`/`a11` and `a14`/`a15` right; a 4-byte shift at 0x140-0x198, order of the locals from 0x3d8; 2,400 forms |
 | 0x809068e0 (DMA setup of the output window, 904 bytes), 0x80906c68 (`set_bottom_part`) | drafts in `dsp-opus-setup`: 6 of 226 (`b10`/`b11` swapped for two call targets, 10,000 forms), 4 of 74 (`a18`/`a19`, 5,000 forms, 208 type combinations); both in one file tried |
 | `h264mp_init_output_window` | draft in `dsp-opus-setup`: 392 of 426 at the exact length, schedule and registers; the image loads `ready->unknown_49` once for three compares; 2,900 forms |
