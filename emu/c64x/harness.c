@@ -258,6 +258,58 @@ void dsp_stub(Dsp *d, uint32_t address, DspStub *fn, void *opaque, uint32_t valu
     c64x_set_hook(&d->cpu, address, stub_hook, (void *)(uintptr_t)i);
 }
 
+static void dat_move(Dsp *d, uint32_t from, uint32_t to, uint32_t size)
+{
+    uint8_t *source = dsp_ptr(d, from, size), *target = dsp_ptr(d, to, size);
+
+    if (!source || !target) {
+        c64x_fail(&d->cpu, "DAT copy of %x bytes from %08x to %08x is not in memory", size, from, to);
+        return;
+    }
+    memmove(target, source, size);
+    c64x_invalidate(&d->cpu, to, size);
+    d->dat_bytes += size;
+}
+
+static uint32_t dat_copy(Dsp *d, void *opaque)
+{
+    C64xCpu *c = &d->cpu;
+
+    (void)opaque;
+    d->dat_transfers++;
+    dat_move(d, c->r[C64X_A0 + 4], c->r[C64X_B0 + 4], c->r[C64X_A0 + 6] & 0xffff);
+    return 1;
+}
+
+/* CSL's DAT_copy2d(type, src, dst, lineLen, lineCnt, linePitch); type holds the 2DS and 2DD bits of OPT. */
+static uint32_t dat_copy2d(Dsp *d, void *opaque)
+{
+    C64xCpu *c = &d->cpu;
+    uint32_t type = c->r[C64X_A0 + 4], from = c->r[C64X_B0 + 4], to = c->r[C64X_A0 + 6];
+    uint32_t length = c->r[C64X_B0 + 6] & 0xffff, lines = c->r[C64X_A0 + 8] & 0xffff;
+    uint32_t pitch = length + (int16_t)(c->r[C64X_B0 + 8] - length);
+
+    (void)opaque;
+    d->dat_transfers++;
+    for (uint32_t i = 0; i < lines && !c->error[0]; i++) {
+        dat_move(d, from, to, length);
+        from += type & 1u << 26 ? pitch : length;
+        to += type & 1u << 23 ? pitch : length;
+    }
+    return 1;
+}
+
+void dsp_stub_dat(Dsp *d, uint32_t copy, uint32_t copy2d, uint32_t wait, uint32_t busy)
+{
+    dsp_stub(d, copy, dat_copy, NULL, 0);
+    dsp_stub(d, copy2d, dat_copy2d, NULL, 0);
+    dsp_stub(d, wait, NULL, NULL, 0);
+    dsp_stub(d, busy, NULL, NULL, 0);
+}
+
+uint64_t dsp_dat_transfers(Dsp *d) { return d->dat_transfers; }
+uint64_t dsp_dat_bytes(Dsp *d) { return d->dat_bytes; }
+
 uint32_t dsp_reg(Dsp *d, unsigned reg) { return d->cpu.r[reg]; }
 void dsp_set_reg(Dsp *d, unsigned reg, uint32_t value) { d->cpu.r[reg] = value; }
 void dsp_set_trace(Dsp *d, int on) { d->cpu.tracing = on; }

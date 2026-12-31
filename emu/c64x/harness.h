@@ -28,6 +28,7 @@ struct Dsp {
         uint32_t value;
     } stubs[256];
     unsigned nstubs;
+    uint64_t dat_transfers, dat_bytes;
     char error[320];
 };
 
@@ -37,6 +38,10 @@ void dsp_free(Dsp *d);
 int dsp_startup(Dsp *d, uint32_t entry, uint64_t max_cycles);
 int dsp_call(Dsp *d, uint32_t address, const uint32_t *args, unsigned nargs, uint64_t max_cycles, uint64_t *result);
 void dsp_stub(Dsp *d, uint32_t address, DspStub *fn, void *opaque, uint32_t value);
+/* CSL's DAT_copy, DAT_copy2d, DAT_wait and DAT_busy as copies that are done at once, in place of the EDMA. */
+void dsp_stub_dat(Dsp *d, uint32_t copy, uint32_t copy2d, uint32_t wait, uint32_t busy);
+uint64_t dsp_dat_transfers(Dsp *d);
+uint64_t dsp_dat_bytes(Dsp *d);
 uint8_t *dsp_ptr(Dsp *d, uint32_t address, uint32_t size);
 uint32_t dsp_reg(Dsp *d, unsigned reg);
 void dsp_set_reg(Dsp *d, unsigned reg, uint32_t value);

@@ -59,7 +59,7 @@ def largest_difference(a, b):
 class Algorithm:
     """An XDAIS algorithm of the image: memory from algAlloc, then algInit, as ALG_create does."""
 
-    def __init__(self, dsp, alloc, init, params, fxns=0, records=16, preset=False):
+    def __init__(self, dsp, alloc, init, params, fxns=0, records=16, preset=False, prepare=None):
         self.dsp = dsp
         memtab = dsp.alloc(20 * records)
         count = dsp.call32(alloc, params, 0, memtab)
@@ -73,6 +73,8 @@ class Algorithm:
         self.handle = self.records[0][0]
         dsp.write(self.handle, struct.pack("<I", fxns))
         self.fxns = fxns
+        if prepare:
+            prepare(self.handle)
         self.status = dsp.call32(init, self.handle, memtab, 0, params)
         self.memtab = memtab
 

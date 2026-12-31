@@ -42,6 +42,9 @@ class Dsp:
         lib.dsp_ptr.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
         lib.dsp_error.restype = ctypes.c_char_p
         lib.dsp_cycles.restype = lib.dsp_insns.restype = ctypes.c_uint64
+        lib.dsp_dat_transfers.restype = lib.dsp_dat_bytes.restype = ctypes.c_uint64
+        lib.dsp_dat_transfers.argtypes = lib.dsp_dat_bytes.argtypes = [ctypes.c_void_p]
+        lib.dsp_stub_dat.argtypes = [ctypes.c_void_p] + [ctypes.c_uint32] * 4
         lib.dsp_call.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint,
                                  ctypes.c_uint64, ctypes.POINTER(ctypes.c_uint64)]
         lib.dsp_step.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint64]
@@ -94,6 +97,13 @@ class Dsp:
             self.lib.dsp_stub(self.d, self.address(where), wrapped, None, 0)
         else:
             self.lib.dsp_stub(self.d, self.address(where), ctypes.cast(None, STUB), None, value)
+
+    def stub_dat(self):
+        """The EDMA copies of CSL's DAT module happen at once."""
+        self.lib.dsp_stub_dat(self.d, *[self.names[n] for n in ("DAT_copy", "DAT_copy2d", "DAT_wait", "DAT_busy")])
+
+    def dat(self):
+        return self.lib.dsp_dat_transfers(self.d), self.lib.dsp_dat_bytes(self.d)
 
     def read(self, address, size):
         p = self.lib.dsp_ptr(self.d, address, size)

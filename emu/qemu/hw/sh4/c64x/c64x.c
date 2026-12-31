@@ -56,6 +56,11 @@ typedef struct C64xPacket {
     struct {
         uint8_t op, shadow, real;
     } commit[C64X_SHADOWS];
+    uint8_t nclash;
+    struct {
+        uint8_t cond[2], z[2];
+    } clash[C64X_MAX_PACKET];
+    uint32_t clash_pc;
     C64xOp ops[C64X_MAX_PACKET];
 } C64xPacket;
 
@@ -1112,8 +1117,9 @@ static const char *unit_name(const C64xInsn *in, char *buf)
 }
 
 /* The rules of SPRU732 3.7 that an assembler enforces. A packet that breaks them is not code. */
-static bool check_packet(C64xCpu *c, const C64xInsn *in, unsigned n)
+static bool check_packet(C64xCpu *c, C64xPacket *p, const C64xInsn *in, unsigned n)
 {
+    static const uint8_t cond_reg[8] = { NO_COND, C64X_B0, C64X_B0 + 1, C64X_B0 + 2, 1, 2, 0, NO_COND };
     unsigned units = 0, loads[2] = { 0, 0 }, stores[2] = { 0, 0 }, nops = 0;
     int cross[2] = { -1, -1 };
     char name[8];
@@ -1155,10 +1161,20 @@ static bool check_packet(C64xCpu *c, const C64xInsn *in, unsigned n)
         }
         for (unsigned j = 0; j < i; j++) {
             bool exclusive = in[i].creg && in[i].creg == in[j].creg && in[i].z != in[j].z;
-            if (!exclusive && in[i].latency == in[j].latency && (writes_all(&in[i]) & writes_all(&in[j]))) {
-                c64x_fail(c, "%08x: two instructions of a packet write the same register in the same cycle", in[i].pc);
-                return false;
+            if (exclusive || in[i].latency != in[j].latency || !(writes_all(&in[i]) & writes_all(&in[j]))) {
+                continue;
             }
+            /* Conditions on two registers may exclude each other: that shows only when the packet runs. */
+            if (in[i].creg && in[j].creg && in[i].creg != in[j].creg && p->nclash < C64X_MAX_PACKET) {
+                p->clash[p->nclash].cond[0] = cond_reg[in[i].creg];
+                p->clash[p->nclash].cond[1] = cond_reg[in[j].creg];
+                p->clash[p->nclash].z[0] = in[i].z;
+                p->clash[p->nclash++].z[1] = in[j].z;
+                p->clash_pc = in[i].pc;
+                continue;
+            }
+            c64x_fail(c, "%08x: two instructions of a packet write the same register in the same cycle", in[i].pc);
+            return false;
         }
     }
     if (nops > 1) {
@@ -1207,7 +1223,8 @@ static void build(C64xCpu *c, C64xPacket *p, uint32_t pc)
             break;
         }
     }
-    if (c->check && in[0].x != X_INVALID && !check_packet(c, in, n)) {
+    if (c->check && in[0].x != X_INVALID && !check_packet(c, p, in, n)) {
+        p->nclash = 0;
         in[0].x = X_INVALID;
         in[0].creg = 0;
         n = 1;
@@ -1430,6 +1447,11 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
         p = q;
         if (unlikely(c->tracing)) {
             c->bus.trace(c->bus.opaque, c, p->pc);
+        }
+        for (unsigned i = 0; unlikely(i < p->nclash); i++) {
+            if ((c->r[p->clash[i].cond[0]] != 0) != p->clash[i].z[0] && (c->r[p->clash[i].cond[1]] != 0) != p->clash[i].z[1]) {
+                c64x_fail(c, "%08x: two instructions of a packet write the same register in the same cycle", p->clash_pc);
+            }
         }
         for (unsigned i = 0; i < p->nops; i++) {
             const C64xOp *o = &p->ops[i];
