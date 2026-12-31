@@ -73,8 +73,8 @@ int H264(decode_gaps_in_frame_num)(H264Decoder *decoder, unsigned short frame_nu
     gaps_start[gap] = start;
     dpb->gaps_end[gap] = frame_num - 1;
     gaps_per_seq = dpb->gaps_per_seq;
-    buffers = &decoder->buffers;
     gaps_per_seq[gap] = 0;
+    buffers = &decoder->buffers;
     while (next != frame_num) {
         H264(release_gap_entries)(decoder);
         if (pps->sps->pic_order_cnt_type) {
