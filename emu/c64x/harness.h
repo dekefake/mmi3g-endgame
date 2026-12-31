@@ -43,6 +43,10 @@ struct Dsp {
     char error[320];
 };
 
+/* Copies the load records of NvDspCodecs.elf (.nvidia.dspcode: address, size, data) to where ptr() says. */
+typedef uint8_t *ImagePtr(void *opaque, uint32_t address, uint32_t size);
+int image_load(const char *path, ImagePtr *ptr, void *opaque, char *error, size_t error_size);
+
 Dsp *dsp_new(const char *elf, int check);
 void dsp_free(Dsp *d);
 /* Runs c_int00 up to its call of _auto_init and copies .cinit as that would; the BIOS start is left out. */

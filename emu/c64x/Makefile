@@ -7,8 +7,8 @@ CORE = ../qemu/hw/sh4/c64x
 O ?= build
 CFLAGS ?= -O2 -g
 CFLAGS += -Wall -Wextra -fPIC -I$(CORE) -I.
-SOURCES = $(CORE)/c64x.c $(CORE)/c64x_decode.c harness.c
-HEADERS = $(CORE)/c64x.h $(CORE)/c64x_ops.h harness.h
+SOURCES = $(CORE)/c64x.c $(CORE)/c64x_decode.c $(CORE)/dm642.c harness.c machine.c
+HEADERS = $(CORE)/c64x.h $(CORE)/c64x_ops.h $(CORE)/dm642.h harness.h machine.h
 
 all: $(O)/c64x-run $(O)/libc64x.so $(O)/decode_check
 

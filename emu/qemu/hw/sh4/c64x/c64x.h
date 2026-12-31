@@ -123,11 +123,16 @@ void c64x_reset(C64xCpu *c, uint32_t pc);
 /* RAM the core reads, writes and executes directly; everything else goes through the bus. */
 void c64x_add_ram(C64xCpu *c, uint32_t base, uint32_t size, uint8_t *host);
 void c64x_set_hook(C64xCpu *c, uint32_t pc, C64xHook *fn, void *opaque);
+void c64x_clear_hooks(C64xCpu *c);
+/* For a hook: the core waits for an interrupt from here on, as after IDLE. */
+void c64x_idle(C64xCpu *c);
 /* For writers other than the core (the host loading code, the cache control registers). */
 void c64x_invalidate(C64xCpu *c, uint32_t addr, uint32_t size);
 /* Interrupt lines 1 (NMI) and 4-15: an edge sets the flag. Safe from another thread. */
 void c64x_raise_irq(C64xCpu *c, unsigned line);
 C64xStop c64x_run(C64xCpu *c, uint64_t cycles);
+/* Ends the run in progress, or the next one, early with C64X_STOP_CYCLES. Safe from another thread. */
+void c64x_stop(C64xCpu *c);
 /* Lets results that are still in flight (loads, multiplies) land, as the cycles of an interrupt entry do. */
 void c64x_settle(C64xCpu *c);
 /* Ends the run with C64X_STOP_ERROR; the first message is kept in c->error until the next reset. */

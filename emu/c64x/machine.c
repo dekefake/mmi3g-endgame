@@ -1,0 +1,208 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "harness.h"
+#include "machine.h"
+
+#define PROFILE_BUCKETS (1u << 20)
+
+struct Machine {
+    Dm642 *soc;
+    uint8_t *host;
+    uint32_t host_base, host_size;
+    unsigned irqs;
+    int verbose;
+    struct {
+        uint32_t pc;
+        uint64_t count;
+    } *profile;
+    char error[320];
+};
+
+static void host_irq(void *opaque, bool level)
+{
+    Machine *m = opaque;
+
+    m->irqs += level;
+}
+
+static bool pci_master(void *opaque, uint32_t address, uint8_t *data, uint32_t size, bool to_pci)
+{
+    Machine *m = opaque;
+    uint8_t *host = machine_host(m, address, size);
+
+    if (!host) {
+        return false;
+    }
+    if (to_pci) {
+        memcpy(host, data, size);
+    } else {
+        memcpy(data, host, size);
+    }
+    return true;
+}
+
+static void board_log(void *opaque, const char *text)
+{
+    Machine *m = opaque;
+
+    if (m->verbose) {
+        fprintf(stderr, "%s\n", text);
+    }
+}
+
+static uint8_t *load_ptr(void *opaque, uint32_t address, uint32_t size)
+{
+    return machine_ptr(opaque, address, size);
+}
+
+static Machine *profiled;
+
+static void trace(void *opaque, C64xCpu *c, uint32_t pc)
+{
+    Machine *m = profiled;
+    uint32_t i = (pc >> 2) * 2654435761u >> 12;
+
+    (void)opaque;
+    (void)c;
+    while (m->profile[i].count && m->profile[i].pc != pc) {
+        i = (i + 1) & (PROFILE_BUCKETS - 1);
+    }
+    m->profile[i].pc = pc;
+    m->profile[i].count++;
+}
+
+Machine *machine_new(const char *elf, uint32_t host_base, uint32_t host_size, int verbose)
+{
+    Machine *m = calloc(1, sizeof(*m));
+    Dm642Board board = { .host_irq = host_irq, .pci_master = pci_master, .log = board_log, .opaque = m };
+
+    m->verbose = verbose;
+    m->host_base = host_base;
+    m->host_size = host_size;
+    m->host = calloc(1, host_size ? host_size : 1);
+    m->soc = dm642_new(&board);
+    dm642_cpu(m->soc)->bus.trace = trace;
+    if (elf) {
+        image_load(elf, load_ptr, m, m->error, sizeof(m->error));
+    }
+    return m;
+}
+
+void machine_free(Machine *m)
+{
+    dm642_free(m->soc);
+    free(m->profile);
+    free(m->host);
+    free(m);
+}
+
+const char *machine_error(Machine *m)
+{
+    return m->error[0] ? m->error : dm642_error(m->soc);
+}
+
+Dm642 *machine_soc(Machine *m)
+{
+    return m->soc;
+}
+
+uint8_t *machine_ptr(Machine *m, uint32_t address, uint32_t size)
+{
+    return dm642_mem(m->soc, address, size);
+}
+
+uint8_t *machine_host(Machine *m, uint32_t address, uint32_t size)
+{
+    uint32_t offset = address - m->host_base;
+
+    return offset <= m->host_size && size <= m->host_size - offset ? m->host + offset : NULL;
+}
+
+int machine_run(Machine *m, uint64_t cycles)
+{
+    C64xStop stop = dm642_run(m->soc, cycles);
+
+    return stop == C64X_STOP_ERROR ? -1 : stop == C64X_STOP_IDLE;
+}
+
+void machine_reset(Machine *m)
+{
+    dm642_reset(m->soc);
+}
+
+void machine_dspint(Machine *m)
+{
+    dm642_dspint(m->soc);
+}
+
+unsigned machine_host_irqs(Machine *m)
+{
+    unsigned n = m->irqs;
+
+    m->irqs = 0;
+    return n;
+}
+
+uint64_t machine_cycles(Machine *m)
+{
+    return dm642_cycles(m->soc);
+}
+
+uint64_t machine_insns(Machine *m)
+{
+    return dm642_cpu(m->soc)->insns;
+}
+
+uint32_t machine_pc(Machine *m)
+{
+    return dm642_cpu(m->soc)->pc;
+}
+
+uint32_t machine_creg(Machine *m, unsigned reg)
+{
+    return dm642_cpu(m->soc)->cr[reg];
+}
+
+void machine_profile(Machine *m, int on)
+{
+    if (on) {
+        free(m->profile);
+        m->profile = calloc(PROFILE_BUCKETS, sizeof(*m->profile));
+    }
+    profiled = m;
+    dm642_cpu(m->soc)->tracing = on;
+}
+
+unsigned machine_profile_top(Machine *m, uint32_t *pcs, uint64_t *counts, unsigned max)
+{
+    unsigned n = 0;
+
+    for (unsigned k = 0; k < max; k++) {
+        unsigned best = PROFILE_BUCKETS;
+        for (unsigned i = 0; i < PROFILE_BUCKETS; i++) {
+            if (m->profile[i].count && (best == PROFILE_BUCKETS || m->profile[i].count > m->profile[best].count)) {
+                best = i;
+            }
+        }
+        if (best == PROFILE_BUCKETS) {
+            break;
+        }
+        pcs[n] = m->profile[best].pc;
+        counts[n++] = m->profile[best].count;
+        m->profile[best].count = 0;
+    }
+    return n;
+}
+
+uint64_t machine_io_read(Machine *m, uint32_t address, unsigned size)
+{
+    return c64x_read(dm642_cpu(m->soc), address, size);
+}
+
+void machine_io_write(Machine *m, uint32_t address, unsigned size, uint64_t value)
+{
+    c64x_write(dm642_cpu(m->soc), address, size, value);
+}

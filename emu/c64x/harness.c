@@ -117,7 +117,7 @@ static int fail(Dsp *d, const char *fmt, ...)
     return -1;
 }
 
-static int load(Dsp *d, const char *path)
+int image_load(const char *path, ImagePtr *ptr, void *opaque, char *error, size_t error_size)
 {
     FILE *f = fopen(path, "rb");
     uint8_t *data;
@@ -126,7 +126,8 @@ static int load(Dsp *d, const char *path)
     unsigned shnum;
 
     if (!f) {
-        return fail(d, "cannot open %s", path);
+        snprintf(error, error_size, "cannot open %s", path);
+        return -1;
     }
     fseek(f, 0, SEEK_END);
     size = ftell(f);
@@ -135,7 +136,8 @@ static int load(Dsp *d, const char *path)
     if (fread(data, 1, size, f) != (size_t)size || size < 0x34) {
         fclose(f);
         free(data);
-        return fail(d, "cannot read %s", path);
+        snprintf(error, error_size, "cannot read %s", path);
+        return -1;
     }
     fclose(f);
     memcpy(&shoff, data + 0x20, 4);
@@ -155,16 +157,22 @@ static int load(Dsp *d, const char *path)
         uint8_t *to;
         memcpy(&address, data + offset, 4);
         memcpy(&len, data + offset + 4, 4);
-        to = dsp_ptr(d, address, len);
+        to = ptr(opaque, address, len);
         if (!to || offset + 8 + len > end) {
             free(data);
-            return fail(d, "load record %08x+%x does not fit", address, len);
+            snprintf(error, error_size, "load record %08x+%x does not fit", address, len);
+            return -1;
         }
         memcpy(to, data + offset + 8, len);
         offset += 8 + len;
     }
     free(data);
     return 0;
+}
+
+static uint8_t *load_ptr(void *opaque, uint32_t address, uint32_t size)
+{
+    return dsp_ptr(opaque, address, size);
 }
 
 Dsp *dsp_new(const char *elf, int check)
@@ -181,7 +189,7 @@ Dsp *dsp_new(const char *elf, int check)
     c64x_add_ram(&d->cpu, 0, DSP_L2_SIZE, d->l2);
     c64x_set_hook(&d->cpu, DSP_RETURN, stop_hook, d);
     if (elf) {
-        load(d, elf);
+        image_load(elf, load_ptr, d, d->error, sizeof(d->error));
     }
     return d;
 }

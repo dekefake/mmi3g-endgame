@@ -1408,6 +1408,11 @@ void c64x_raise_irq(C64xCpu *c, unsigned line)
     __atomic_or_fetch(&c->attention, ATT_IRQ, __ATOMIC_RELAXED);
 }
 
+void c64x_stop(C64xCpu *c)
+{
+    __atomic_or_fetch(&c->attention, ATT_STOP, __ATOMIC_RELAXED);
+}
+
 C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
 {
     uint64_t end = c->cycle + cycles;
@@ -1422,9 +1427,12 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
             if (c->error[0]) {
                 return C64X_STOP_ERROR;
             }
-            if (c->stop_hook) {
-                c->stop_hook = false;
+            if (__atomic_load_n(&c->attention, __ATOMIC_RELAXED) & ATT_STOP) {
                 __atomic_and_fetch(&c->attention, ~ATT_STOP, __ATOMIC_RELAXED);
+                if (!c->stop_hook) {
+                    return C64X_STOP_CYCLES;
+                }
+                c->stop_hook = false;
                 return C64X_STOP_HOOK;
             }
             interrupts(c);
@@ -1534,13 +1542,8 @@ void c64x_add_ram(C64xCpu *c, uint32_t base, uint32_t size, uint8_t *host)
     m->code = calloc((size >> CODE_BLOCK) + 2, 1);
 }
 
-void c64x_set_hook(C64xCpu *c, uint32_t pc, C64xHook *fn, void *opaque)
+static void drop_packet(C64xCpu *c, uint32_t pc)
 {
-    c->hooks = realloc(c->hooks, (c->nhooks + 1) * sizeof(*c->hooks));
-    c->hooks[c->nhooks].pc = pc;
-    c->hooks[c->nhooks].fn = fn;
-    c->hooks[c->nhooks].opaque = opaque;
-    c->nhooks++;
     c64x_invalidate(c, pc, 4);
     for (unsigned i = 0; i < c->nram; i++) {
         C64xRam *m = &c->ram[i];
@@ -1549,4 +1552,27 @@ void c64x_set_hook(C64xCpu *c, uint32_t pc, C64xHook *fn, void *opaque)
             c->generation++;
         }
     }
+}
+
+void c64x_set_hook(C64xCpu *c, uint32_t pc, C64xHook *fn, void *opaque)
+{
+    c->hooks = realloc(c->hooks, (c->nhooks + 1) * sizeof(*c->hooks));
+    c->hooks[c->nhooks].pc = pc;
+    c->hooks[c->nhooks].fn = fn;
+    c->hooks[c->nhooks].opaque = opaque;
+    c->nhooks++;
+    drop_packet(c, pc);
+}
+
+void c64x_clear_hooks(C64xCpu *c)
+{
+    while (c->nhooks) {
+        drop_packet(c, c->hooks[--c->nhooks].pc);
+    }
+}
+
+void c64x_idle(C64xCpu *c)
+{
+    c->idle = true;
+    __atomic_or_fetch(&c->attention, ATT_IDLE | ATT_IRQ, __ATOMIC_RELAXED);
 }
