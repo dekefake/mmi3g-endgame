@@ -1479,7 +1479,7 @@
 808f5008 h264mp_idma2_get_channels
 808f5090 h264mp_idma2_get_channel_count
 808f5098 h264mp_idma2_change_channels
-808f510c fn_808f510c
+808f510c h264mp_configure_dma_channels
 808f54a0 h264mp_version
 808f5558 h264mp_register_sections
 808f5678 h264mp_split_nal_units
