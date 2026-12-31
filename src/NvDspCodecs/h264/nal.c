@@ -133,7 +133,7 @@ int h264bp_parse_sps(H264Decoder *decoder, Bitstream *bits, SequenceParameterSet
         SPS_ERROR(ERROR_NUM_REF_FRAMES);
     sps->max_mb_addr = sps->width_in_mbs * sps->height_in_mbs - 1;
     sps->total_mbs = sps->max_mb_addr + 1;
-    if (sps->width_in_mbs < 4 || sps->width_in_mbs > 45 || sps->height_in_mbs < 2 || sps->total_mbs > 1620)
+    if (sps->width_in_mbs < 4 || sps->width_in_mbs >= WIDTH_IN_MBS_LIMIT || sps->height_in_mbs < 2 || sps->total_mbs > 1620)
         SPS_ERROR(ERROR_UNSUPPORTED_SIZE);
     sps->mb_addr_length = h264bp_ceil_log2(sps->total_mbs);
 
