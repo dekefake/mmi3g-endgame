@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage='usage: nightly.sh <commit> <HNav_EU zip> <HNav_US zip> <BNav_EU zip>'
+usage='usage: nightly.sh <commit> <HNav_EU zip> <HNav_US zip> <HNav_CN zip> <BNav_EU zip>'
 sha=${1:?$usage}
 shift
-[ $# = 3 ] || { echo "$usage" >&2; exit 1; }
+[ $# = 4 ] || { echo "$usage" >&2; exit 1; }
 
 old=$(gh api 'repos/{owner}/{repo}/git/matching-refs/tags/nightly' --jq '.[] | select(.ref == "refs/tags/nightly") | .object.sha')
 if [ -n "$old" ]; then
@@ -17,10 +17,10 @@ trap 'rm -rf "$tmp"' EXIT
 for zip in "$@"; do
     unit=$(basename "$zip")
     unit=${unit%%_endgame_*}
-    case $unit in HNav_EU | HNav_US | BNav_EU) ;; *) echo "$zip: not a release zip" >&2; exit 1 ;; esac
+    case $unit in HNav_EU | HNav_US | HNav_CN | BNav_EU) ;; *) echo "$zip: not a release zip" >&2; exit 1 ;; esac
     cp "$zip" "$tmp/${unit}_endgame_nightly.zip"
 done
-for unit in HNav_EU HNav_US BNav_EU; do
+for unit in HNav_EU HNav_US HNav_CN BNav_EU; do
     [ -f "$tmp/${unit}_endgame_nightly.zip" ] || { echo "no $unit zip" >&2; exit 1; }
 done
 
@@ -32,6 +32,7 @@ The latest build of \`main\`, from $sha. Replaced on every merge.
 >
 > Pick the zip for your unit:
 > - BNav_EU_endgame_nightly.zip: 3G Basic
+> - HNav_CN_endgame_nightly.zip: 3G High CN
 > - HNav_EU_endgame_nightly.zip: 3G High EU
 > - HNav_US_endgame_nightly.zip: 3G High US
 >
