@@ -1140,7 +1140,7 @@
 80987c30 34 src/NvDspCodecs/aac/aac_interface.c .text:_aac_detach_tables 4.32 -o2 -ml3 -mt -ms3 -mo
 80987c64 d0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_copy_tables 4.32 -o2 -ml3 -mt -ms3 -mo
 80987d34 28 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_handle 4.32 -o2 -ml3 -mt -ms3 -mo
-80987d5c 314 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_control 4.32 -o2 -ml3 -mt -ms3 -mo
+80987d5c 314 src/NvDspCodecs/aac/aac_interface.c .text:_aac_control 4.32 -o2 -ml3 -mt -ms3 -mo
 80988070 164 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_buffers 4.32 -o2 -ml3 -mt -ms3 -mo
 809881d4 230 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
 80988404 ac src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_memory 4.32 -o2 -ml3 -mt -ms3 -mo
