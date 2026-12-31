@@ -806,6 +806,9 @@ static DM642Disposition codec_command(DM642Media *m, Slot *c, uint8_t sub,
         if (cfg && c->type == GROUP_WMA) {
             wma_configure(c, cfg);
         }
+        if ((c->type == GROUP_H264 || c->type == GROUP_H264B) && !c->h264) {
+            c->h264 = mmi3g_h264_new();
+        }
         break;
     case SUB_END:
         if (c->draining) {
