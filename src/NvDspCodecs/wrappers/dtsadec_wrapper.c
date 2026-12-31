@@ -240,7 +240,7 @@ int dtsadec_process(Codec *codec, unsigned *consumed)
             }
             codec->output_block_size = input->channels << 10;
             codec->output_bytes = header.samples * channels * (header.bits >> 3);
-            fn_807864dc(codec);
+            codec_output_audio(codec);
         } else {
             ticks = header.samples * 1000 / header.sample_rate;
             SEM_pend(var_8081cd84, ticks);

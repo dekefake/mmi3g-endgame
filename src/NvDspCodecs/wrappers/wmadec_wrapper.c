@@ -356,7 +356,7 @@ int wmadec_process(Codec *codec, unsigned *consumed)
                 codec->output_block_size = input->channels << 10;
                 codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);
                 av_audio_set_start_pts(codec, *consumed);
-                fn_807864dc(codec);
+                codec_output_audio(codec);
             } else {
                 ticks = status.numSamples * 1000 / status.sampleRate;
                 SEM_pend(var_8081cd84, ticks);
@@ -459,7 +459,7 @@ int wmaprodec_process(Codec *codec, unsigned *consumed)
                     codec->output_block_size = input->channels << 10;
                     codec->output_bytes = status.numSamples * status.numChannels * (status.bitsPerSample >> 3);
                     av_audio_set_start_pts(codec, *consumed);
-                    fn_807864dc(codec);
+                    codec_output_audio(codec);
                 } else {
                     ticks = status.numSamples * 1000 / status.sampleRate;
                     SEM_pend(var_8081cd84, ticks);
