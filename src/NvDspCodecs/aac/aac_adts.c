@@ -132,38 +132,42 @@ int aac_read_program_config(AacProgramConfig *program, AacBitBuffer *buffer)
     return error;
 }
 
+static inline void aac_read_object_type(int *object_type, AacBitBuffer *buffer)
+{
+    *object_type = aac_get_bits(buffer, 5);
+}
+
 int aac_read_audio_specific_config(AacState *state, int size, int *used, const AacSectionTables *tables, AacBitBuffer *buffer)
 {
-    int error = AAC_ERROR_ADTS_SYNC;
+    int status;
     unsigned long value, left;
     int position;
 
-    value = aac_get_bits(buffer, 5);
-    state->object_type = value;
+    aac_read_object_type(&state->object_type, buffer);
     value = aac_get_bits(buffer, 4);
     if (value > 11 && value < 15) {
         *used = 1;
-        return error;
+        return AAC_ERROR_ADTS_SYNC;
     }
     if (value == 15) {
         state->sampling_rate = aac_get_bits(buffer, 24);
     } else {
         state->sampling_rate = tables->rates[value].sampling_rate;
     }
-    state->channel_configuration = aac_get_bits(buffer, 4);
+    value = aac_get_bits(buffer, 4);
+    state->channel_configuration = value;
     if (state->object_type == 5) {
         value = aac_get_bits(buffer, 4);
         if (value > 11 && value < 15) {
             *used = 1;
-            return error;
+            return AAC_ERROR_ADTS_SYNC;
         }
         if (value == 15) {
             state->extension_sampling_rate = aac_get_bits(buffer, 24);
         } else {
             state->extension_sampling_rate = tables->rates[value].sampling_rate;
         }
-        value = aac_get_bits(buffer, 5);
-    state->object_type = value;
+        aac_read_object_type(&state->object_type, buffer);
     }
     if (state->object_type == 1 || state->object_type == 2 || state->object_type == 3 || state->object_type == 4 ||
         state->object_type == 6 || state->object_type == 7) {
@@ -171,9 +175,10 @@ int aac_read_audio_specific_config(AacState *state, int size, int *used, const A
         aac_get_bits(buffer, 1);
         aac_get_bits(buffer, 1);
         if (state->channel_configuration == 0) {
-            if (aac_read_program_config(&state->config->program, buffer)) {
+            status = aac_read_program_config(&state->config->program, buffer);
+            if (status) {
                 *used = 1;
-                return error;
+                return AAC_ERROR_ADTS_SYNC;
             }
             state->config->program_present = 1;
         }
@@ -190,7 +195,7 @@ int aac_read_audio_specific_config(AacState *state, int size, int *used, const A
                     value = aac_get_bits(buffer, 4);
                     if (value > 11 && value < 15) {
                         *used = 1;
-                        return error;
+                        return AAC_ERROR_ADTS_SYNC;
                     }
                     if (value == 15) {
                         state->extension_sampling_rate = aac_get_bits(buffer, 4);
@@ -201,13 +206,12 @@ int aac_read_audio_specific_config(AacState *state, int size, int *used, const A
             }
         }
     }
-    if (state->object_type == 2) {
-        *used = size;
-        error = 0;
-    } else {
+    if (state->object_type != 2) {
         *used = 1;
+        return AAC_ERROR_ADTS_SYNC;
     }
-    return error;
+    *used = size;
+    return 0;
 }
 
 int adif_read_header(AdifHeader *header, AacBitBuffer *buffer)

@@ -1231,7 +1231,7 @@
 809b9980 3c src/NvDspCodecs/divx3/divx3_row_copy.c .text:_fn_809b9980 4.32 -o2 -ml3
 809b9d00 40 src/NvDspCodecs/aac/aac_adts.c .text=_aac_align_bits 4.32 -o2 -ml3 -mt -ms2
 809b9d40 638 src/NvDspCodecs/aac/aac_adts.c .text=_aac_read_program_config 4.32 -o2 -ml3 -mt -ms2
-809ba378 3b0 src/NvDspCodecs/aac/aac_adts.c .gap=_aac_read_audio_specific_config 4.32 -o2 -ml3 -mt -ms2
+809ba378 3b0 src/NvDspCodecs/aac/aac_adts.c .text=_aac_read_audio_specific_config 4.32 -o2 -ml3 -mt -ms2
 809ba728 234 src/NvDspCodecs/aac/aac_adts.c .text=_adif_read_header 4.32 -o2 -ml3 -mt -ms2
 809ba95c 50 src/NvDspCodecs/aac/aac_adts.c .text=_adts_read_syncword 4.32 -o2 -ml3 -mt -ms2
 809ba9ac dc src/NvDspCodecs/aac/aac_adts.c .text=_adts_find_syncword 4.32 -o2 -ml3 -mt -ms2
