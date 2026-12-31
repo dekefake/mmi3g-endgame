@@ -98,28 +98,39 @@ void fn_809056c0(const unsigned char *prev, const unsigned char *cur, unsigned s
 
 void fn_80905ed4(const BatchWindow *window, const H264Decoder *decoder, int full, int list)
 {
-    unsigned char mbaff = ((const SliceMbaff *)decoder->slice)->mbaff_frame_flag;
-    unsigned short luma_stride = window->step[1] >> 2;
-    unsigned short chroma_stride = window->step[3] >> 2;
-    unsigned short luma_width = window->step[0] >> 2;
-    unsigned short chroma_width = window->step[2] >> 2;
-    unsigned *source = decoder->top_y[list] + (luma_stride << (4 + mbaff));
-    unsigned *source_cb = decoder->top_cb[list] + (chroma_stride << (3 + mbaff));
-    unsigned *source_cr = decoder->top_cr[list] + (chroma_stride << (3 + mbaff));
-    unsigned char columns = 1;
-    unsigned char chroma_columns = 1;
+    unsigned char mbaff;
+    unsigned char chroma_columns;
+    unsigned short luma_stride;
+    unsigned *source;
+    unsigned *source_cb;
+    unsigned char columns;
     unsigned char j;
-    unsigned *target;
     unsigned *target_cb;
+    unsigned *target;
+    unsigned short chroma_stride;
+    unsigned short luma_width;
+    unsigned short chroma_width;
+    unsigned *source_cr;
     unsigned *target_cr;
     int i;
 
+    mbaff = ((const SliceMbaff *)decoder->slice)->mbaff_frame_flag;
+    luma_width = window->step[0] >> 2;
+    chroma_stride = window->step[3] >> 2;
+    luma_stride = window->step[1] >> 2;
+    source = decoder->top_y[list] + (luma_stride << (4 + mbaff));
+    columns = 1;
+    chroma_columns = 1;
+    chroma_width = window->step[2] >> 2;
+    source_cb = decoder->top_cb[list] + (chroma_stride << (3 + mbaff));
+    source_cr = decoder->top_cr[list] + (chroma_stride << (3 + mbaff));
+
     if (window->mode) {
+        columns = window->step[0] >> 2;
+        chroma_columns = window->step[2] >> 2;
         target = decoder->top_y[1 - list];
         target_cb = decoder->top_cb[1 - list];
         target_cr = decoder->top_cr[1 - list];
-        columns = window->step[0] >> 2;
-        chroma_columns = window->step[2] >> 2;
     } else {
         target = window->edge_luma[1 - list];
         target_cb = window->edge_cb[1 - list];
