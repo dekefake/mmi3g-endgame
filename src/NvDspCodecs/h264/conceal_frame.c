@@ -7,55 +7,77 @@
 
 void *memcpy(void *target, const void *source, unsigned size);
 
-void fn_809227c0(int index, unsigned short column, unsigned short row, unsigned columns, unsigned short rows, MbCounts *counts, FrameState *frame, int width, ConcealBuffers *area, void *dma)
+void fn_809227c0(int index, unsigned short column, unsigned short row, int columns, unsigned short rows, MbCounts *counts, FrameState *frame, int width, ConcealBuffers *area, void *dma)
 {
-    unsigned char *source = area->work.unknown_38[index];
+    unsigned short y;
+    unsigned short x;
+    unsigned stride;
+    unsigned char *source;
     unsigned char *target;
-    unsigned short x = column * 2;
-    unsigned short y = row * 4;
-    unsigned short skip = width - columns + 2;
-    unsigned short stride;
+    unsigned short skip;
 
+    y = row * 4;
+    x = column * 2;
+    stride = width + 2;
+    skip = width + 2 - columns;
+    source = area->work.unknown_38[index];
     fn_807d9a00(dma, rows);
     fn_807d9a20(dma, skip * sizeof(MbCounts));
-    decoder_dma_start(dma, source, &counts[y * (width + 2) + x], (unsigned short)columns * sizeof(MbCounts) >> 2);
-    source = area->luma[index];
+    decoder_dma_start(dma, source, counts + (y * stride + x), (unsigned short)columns * sizeof(MbCounts) >> 2);
     target = frame->luma;
+    source = area->luma[index];
     stride = frame->luma_stride;
+    target += y * 16 * stride;
+    target += x * 16;
     fn_807d9a00(dma, rows * 16);
     fn_807d9a20(dma, stride - columns * 16);
-    decoder_dma_start(dma, source, target + (y * 16 * stride + x * 16), columns * 16u >> 2);
-    source = area->work.cb[index];
-    target = frame->cb;
+    decoder_dma_start(dma, source, target, (unsigned)(columns * 16) >> 2);
     stride = frame->chroma_stride;
+    target = frame->cb;
+    target += x * 8;
+    target += y * 8 * stride;
+    source = area->work.cb[index];
     fn_807d9a00(dma, rows * 8);
     fn_807d9a20(dma, stride - columns * 8);
-    decoder_dma_start(dma, source, target + (y * 8 * stride + x * 8), columns * 8u >> 2);
-    decoder_dma_start(dma, area->work.cr[index], frame->cr + (y * 8 * stride + x * 8), columns * 8u >> 2);
+    decoder_dma_start(dma, source, target, columns * 8u >> 2);
+    target = frame->cr;
+    decoder_dma_start(dma, area->work.cr[index], target + (x * 8 + y * 8 * stride), columns * 8u >> 2);
 }
 
 void fn_80922a20(int index, unsigned short column, unsigned short row, int columns, unsigned short rows, const MbCounts *counts, int *frame_luma_counts, const FrameState *frame, int width, ConcealBuffers *area, void *dma)
 {
     const unsigned char *source;
-    unsigned short x = column * 2;
-    unsigned short y = row * 4;
-    unsigned short skip = width - columns + 2;
-    unsigned short stride;
+    unsigned short skip;
+    unsigned short y;
+    unsigned words;
+    unsigned offset;
+    unsigned short x;
+    unsigned stride;
 
+    y = row * 4;
+    x = column * 2;
+    stride = width + 2;
+    skip = stride - columns;
     fn_807d9a00(dma, rows);
     fn_807d9a60(dma, skip * sizeof(MbCounts));
-    decoder_dma_start(dma, &counts[y * (width + 2) + x], area->work.unknown_38[index], (unsigned short)columns * sizeof(MbCounts) >> 2);
+    decoder_dma_start(dma, &counts[x + y * stride], area->work.unknown_38[index], (unsigned short)columns * sizeof(MbCounts) >> 2);
     source = frame->luma;
+    words = columns * 16;
     stride = frame->luma_stride;
+    offset = y * 16 * stride + x * 16;
     fn_807d9a00(dma, rows * 16);
-    fn_807d9a60(dma, stride - columns * 16);
-    decoder_dma_start(dma, source + (y * 16 * stride + x * 16), area->luma[index], columns * 16u >> 2);
+    fn_807d9a60(dma, stride - words);
+    source += offset;
+    decoder_dma_start(dma, source, area->luma[index], words >> 2);
     source = frame->cb;
+    words = columns * 8;
     stride = frame->chroma_stride;
+    offset = y * 8 * stride + x * 8;
     fn_807d9a00(dma, rows * 8);
-    fn_807d9a60(dma, stride - columns * 8);
-    decoder_dma_start(dma, source + (y * 8 * stride + x * 8), area->work.cb[index], columns * 8u >> 2);
-    decoder_dma_start(dma, frame->cr + (y * 8 * stride + x * 8), area->work.cr[index], columns * 8u >> 2);
+    fn_807d9a60(dma, stride - words);
+    decoder_dma_start(dma, source + offset, area->work.cb[index], words >> 2);
+    source = frame->cr;
+    decoder_dma_start(dma, source + (x * 8 + y * 8 * stride), area->work.cr[index], words >> 2);
     area->work.start_dma(dma);
 }
 
