@@ -11,11 +11,10 @@ from c64x import Cpu, Decoder, Halt, Memory, records
 
 OBJ, CTL, STATE = 0x80817788, 0x8001be00, 0x8001be80
 MAGIC = 0x31434950
-SCHED, SUBMIT, COMPLETE = 0x8079694c, 0x807c6068, 0x807c6254
-DONE_ISR, ABORT_ISR, TIMER, KICK = 0x807967b4, 0x8079682c, 0x80796720, 0x807968a4
+SUBMIT, COMPLETE = 0x807c6068, 0x807c6254
 MS = 500000
 SIZE = 768000
-CODE = [(0x80796720, 0x80797258), (0x807c5e20, 0x807c5e80), (0x807c6068, 0x807c6348),
+CODE = [(0x807c5e20, 0x807c5e80), (0x807c6068, 0x807c6348),
         (0x807c3dec, 0x807c3e98), (0x807d8200, 0x807d8280), (0x807d8660, 0x807d86e0), (0x807d88a0, 0x807d8920), (0x807d8be0, 0x807d8c20),
         (0x807d8de0, 0x807d8ee0), (0x807d9400, 0x807d94a0), (0x807d9760, 0x807d97a0), (0x807d9ac0, 0x807d9ae0),
         (0x807d03d0, 0x807d0414), (0x8097aca0, 0x8097ad00)]
@@ -38,7 +37,10 @@ class Rig:
                                check=True, capture_output=True, text=True).stdout.split("\n")
         names = {line.split()[2]: int(line.split()[0], 16) for line in names if line}
         self.queue, self.queue_site = names["video_display_queue_picture"], names["pcipic_queue_picture"]
-        for a, b in [*CODE, (names["pcipic_scheduler_run"], names["pcipic_scheduler_run"] + 0x80)]:
+        self.sched, self.done_isr, self.abort_isr, self.tick, self.kick = [names["transfer_scheduler_" + n] for n in (
+            "run", "transfer_done", "transfer_error", "tick", "kick")]
+        for a, b in [*CODE, (self.tick, names["transfer_scheduler_update_status"]),
+                     (names["pcipic_scheduler_run"], names["pcipic_scheduler_run"] + 0x80)]:
             dec.add(self.mem, a, b)
         dec.add(self.mem, 0x8001bf00, top)
         self.cpu = c = Cpu(self.mem, dec)
@@ -70,7 +72,7 @@ class Rig:
             h[a] = lambda c: 0
         h[self.queue] = self.on_queue
         if not real_sched:
-            h[SCHED] = self.model_sched
+            h[self.sched] = self.model_sched
         c.poll = self.poll
 
     def fail(self, c):
@@ -201,12 +203,12 @@ class Rig:
         self.engine_step()
         hit = self.is_ & self.regs.get(0xc, 0)
         if hit & 0x40:
-            return lambda: c.interrupt(DONE_ISR, [OBJ])
+            return lambda: c.interrupt(self.done_isr, [OBJ])
         if hit & 4:
-            return lambda: c.interrupt(ABORT_ISR, [OBJ])
+            return lambda: c.interrupt(self.abort_isr, [OBJ])
         if self.timer is not None and c.cycle >= self.timer:
             self.timer = None
-            return lambda: c.interrupt(TIMER, [OBJ])
+            return lambda: c.interrupt(self.tick, [OBJ])
         if self.pending_queue and self.pending_queue[0][0] <= c.cycle:
             _, codec, desc = self.pending_queue.pop(0)
             self.log["preempted"] += c.r["b3"] != 0
@@ -257,7 +259,7 @@ def scenario(image, objdump, tmp, seed, pictures, real, faults, stock, host="on"
     beat, pics, seen, checked = 1, {}, 0, 0
     if host != "never":
         mem.poke(CTL, struct.pack("<6I", MAGIC, beat, *VRAM, VSTATUS))
-    c.interrupt(TIMER, [OBJ]) if rig.word(2069) else c.interrupt(KICK, [OBJ], 1)
+    c.interrupt(rig.tick, [OBJ]) if rig.word(2069) else c.interrupt(rig.kick, [OBJ], 1)
     for n in range(pictures):
         frame = pool[n % 6]
         mem.poke(frame, rnd.randbytes(64) * (SIZE // 64))
@@ -278,7 +280,7 @@ def scenario(image, objdump, tmp, seed, pictures, real, faults, stock, host="on"
         end = c.cycle + gap
         while c.cycle < end:
             rig.idle(min(end, c.cycle + rnd.randrange(1, 3 * MS)))
-            c.interrupt(KICK, [OBJ], 1)
+            c.interrupt(rig.kick, [OBJ], 1)
             rig.log["kicks"] += 1
             if host == "on" or host == "dies" and n < pictures // 2:
                 beat += 1
