@@ -689,6 +689,7 @@
 80859ef8 46f src/NvDspCodecs/dtcp/dtcp_task.c .const
 8085a5c0 64 src/NvDspCodecs/h264mp/alg_mp.c .const 4.32 -o2 -ml3 -mt
 8085a628 64 src/NvDspCodecs/h264mp/bufapi_mp.c .const 4.32 -o2 -ml3 -mt
+8085a698 c src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .const 4.32 -o2 -ml3 -mt
 8085a6c8 a src/NvDspCodecs/h264mp/cabac_header_mp.c .const 4.32 -o2 -ml3 -mt
 8085aaf8 33d src/NvDspCodecs/wrappers/NvWrapper_MP3AudioEncoder.c .const
 8085ae38 2e3 src/NvDspCodecs/wrappers/NvWrapper_SBCAudioEncoder.c .const
@@ -1121,7 +1122,7 @@
 80972f80 9c src/NvDspCodecs/mp3dec/mp3dec_header.c .text:_mp3dec_copy_header 4.32 -o2 -ml3
 8097d4e0 144 src/NvDspCodecs/h264mp/cabac_terminate_mp.c .gap=_h264mp_cabac_terminate 4.32 -o2 -ml3 -mt
 8097d640 ff8 src/NvDspCodecs/h264mp/cabac_header_mp.c .text 4.32 -o2 -ml3 -mt
-8097f900 4a4 src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .text 4.32 -o2 -ml3 -mt
+8097f900 904 src/NvDspCodecs/h264mp/i_slice_cabac_mp.c .text 4.32 -o2 -ml3 -mt
 80980220 374 src/NvDspCodecs/h264mp/cabac_intra_mp.c .text 4.32 -o2 -ml3 -mt
 80980de0 b4 src/NvDspCodecs/mpeg4/mpeg4_vlc.c .text:_mpeg4_resync_marker_follows 4.32 -o2 -ml3 -mi10
 80983400 3c src/NvDspCodecs/mpeg4/mpeg4_vectors.c .text:_mpeg4_restore_vector_row 4.32 -o2 -ml3 -mi10

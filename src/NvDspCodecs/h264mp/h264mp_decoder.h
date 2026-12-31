@@ -206,7 +206,8 @@ struct H264Decoder {
     unsigned char unknown_3b8[26];
     unsigned short batch_luma_width;
     unsigned short batch_chroma_width[2];
-    unsigned char unknown_3d8[12];
+    MvPred *mv_cur;
+    unsigned char unknown_3dc[8];
     unsigned char *unknown_3e4;
     unsigned char *unknown_3e8;
     unsigned char *unknown_3ec;
@@ -221,7 +222,7 @@ struct H264Decoder {
     void *row_ref[2];
     unsigned char *unknown_428;
     unsigned char *unknown_42c;
-    unsigned char unknown_430[4];
+    void *deblk_mbn;
     unsigned char *unknown_434;
     unsigned char unknown_438[4];
     SeiState *sei;
@@ -242,7 +243,8 @@ struct H264Decoder {
     void (*start_dma)(void *handle);
     unsigned char unknown_4d8[16];
     int *error_env;
-    unsigned char unknown_4ec[4];
+    unsigned char mb_idx;
+    unsigned char unknown_4ed[3];
     struct PictureBuffer *col_pic;
     void (*parse_mvdirect)();
     unsigned char *unknown_4f8;
@@ -255,7 +257,8 @@ struct H264Decoder {
     unsigned char unknown_50d[3];
     SideBorder side_border;
     LineBorder line_border;
-    unsigned char unknown_530[8];
+    unsigned char unknown_530[4];
+    void (*parse_mb_post)();
     unsigned char picture_started;
     unsigned char unknown_539;
     MainSequenceFormat format;
