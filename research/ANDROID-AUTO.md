@@ -317,6 +317,15 @@ The design that follows from it:
 - Not asked: Apple (`05ac`, iofs-usb-ipod's), ASIX (`0b95`), mass storage (device or any interface of class 8,
   devb-umass's), and anything while `/HBpersistence/aa_off` exists (`PSSBSSProcess.sh` does not start `aad` then).
   One that does not speak AOA, or is skipped, is not asked again until it is replugged.
+- What each daemon attaches (`src/adblink/usb_owner.h`, used by both before they attach; watching the bus takes
+  nothing, an attach does): mass storage, ASIX and Apple devices are left alone, by adblink too unless the interface is
+  reported as adb (`devno <n> is mass storage, left alone`). adblink used to attach every device to look for an adb
+  interface, a USB stick included, while `vdev-medialaunch` was attaching it to look for storage.
+- The MMI has no phone driver on this port: `vdev-medialaunch` runs with `-I usbpfs`, so no MTP client starts, and the
+  iPod driver that runs is on the AMI's serial line.
+- An idle `aad` holds nothing another phone daemon needs. Its player answers `ENOENT` without a session, and the HMI
+  (`AndroidAutoLink`) takes the newest connection on port 37001: the one before is parked, its lines are ignored, and it
+  is closed when the newer one ends, so its daemon connects again and announces its state as after an HMI restart.
 - Loop protection: after a switch, no other device is switched for 5 s (60 s after three such tries) unless the accessory asked for service
   discovery (`aoa: the accessory runs Android Auto, no hold-off`) or stayed 30 s (`aoa: accessory devno <n> stayed
   <ms> ms` on removal). A device met in that time is asked when the hold-off is over

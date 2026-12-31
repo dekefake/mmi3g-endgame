@@ -9,6 +9,7 @@
 #include <unistd.h>
 
 #include "../adblink/aoa.h"
+#include "../adblink/usb_owner.h"
 #include "audio.h"
 #include "usb.h"
 
@@ -421,12 +422,10 @@ static int aoa_wait_gone(int ms)
 
 static const char *aoa_skip(const struct devslot *d)
 {
-	if (d->inst.ident.vendor == 0x05ac)
-		return "an Apple device";
-	if (d->inst.ident.vendor == 0x0b95)
-		return "an ASIX network adapter";
-	if (d->storage || d->inst.ident.dclass == 8)
-		return "mass storage";
+	const char *why = usb_not_ours(d->inst.ident.vendor, d->storage || d->inst.ident.dclass == 8);
+
+	if (why)
+		return why;
 	if (access(AA_OFF, F_OK) == 0)
 		return "left alone while Android Auto is off (" AA_OFF ")";
 	return NULL;

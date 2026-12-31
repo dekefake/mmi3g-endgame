@@ -58,6 +58,7 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
     private static int moving = -1;
     private static int speed = -1;
     private volatile Socket client;
+    private final Vector parked = new Vector();
     private volatile boolean session;
     private volatile boolean browse = true;
     private volatile boolean listWanted;
@@ -602,8 +603,15 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
         this.log("listening on " + PORT);
         while (true) {
             try {
-                Socket socket = serverSocket.accept();
-                this.serve(socket);
+                final Socket socket = serverSocket.accept();
+                Thread thread = new Thread("AndroidAutoClient"){
+
+                    public void run() {
+                        AndroidAutoLink.this.serve(socket);
+                    }
+                };
+                thread.setDaemon(true);
+                thread.start();
             }
             catch (Throwable throwable) {
                 this.log("accept failed: " + throwable);
@@ -613,10 +621,18 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
     }
 
     private void serve(Socket socket) {
+        boolean taken;
         synchronized (this) {
+            taken = this.client != null;
+            if (taken) {
+                this.parked.addElement(this.client);
+            }
             this.client = socket;
         }
-        this.log("aad connected");
+        this.log(taken ? "another daemon connected, the idle one is parked" : "aad connected");
+        if (taken) {
+            this.clientEnd();
+        }
         try {
             socket.setTcpNoDelay(true);
         }
@@ -640,16 +656,41 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
                     byteArrayOutputStream.write(n);
                     continue;
                 }
-                this.command(new String(byteArrayOutputStream.toByteArray(), "UTF-8").trim());
+                if (this.client == socket) {
+                    this.command(new String(byteArrayOutputStream.toByteArray(), "UTF-8").trim());
+                }
                 byteArrayOutputStream.reset();
             }
         }
         catch (Throwable throwable) {
             this.log("read failed: " + throwable);
         }
+        Vector waiting = new Vector();
         synchronized (this) {
-            this.client = null;
+            if (this.client == socket) {
+                this.client = null;
+                waiting.addAll(this.parked);
+                this.parked.removeAllElements();
+            } else {
+                this.parked.removeElement(socket);
+            }
+            taken = this.client == null;
         }
+        if (taken) {
+            this.clientEnd();
+        }
+        waiting.addElement(socket);
+        for (int i = 0; i < waiting.size(); ++i) {
+            try {
+                ((Socket)waiting.elementAt(i)).close();
+            }
+            catch (Throwable throwable) {
+            }
+        }
+        this.log("aad disconnected");
+    }
+
+    private void clientEnd() {
         AndroidAutoLink.later(new Runnable(){
 
             public void run() {
@@ -657,12 +698,6 @@ public class AndroidAutoLink implements Runnable, DSIAudioManagementListener, Ti
             }
         });
         this.amReleaseAll();
-        try {
-            socket.close();
-        }
-        catch (Throwable throwable) {
-        }
-        this.log("aad disconnected");
     }
 
     private void command(String string) {
