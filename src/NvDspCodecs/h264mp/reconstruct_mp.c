@@ -99,8 +99,8 @@ int h264mp_add_residual(RunDecoder * restrict decoder, MainMbInfo *mb, unsigned 
 void h264mp_store_mbs(RunDecoder * restrict decoder, signed char num_mbs, unsigned char end_of_row,
                       unsigned char end_of_row_next);
 
-void h264mp_reconstruct_mbs(RunDecoder * restrict decoder, unsigned char start, unsigned char end,
-                            unsigned char next_mbs, unsigned char do_store, unsigned char end_of_row)
+void h264mp_decode_recon_tfr_nmb(RunDecoder * restrict decoder, unsigned char start, unsigned char end,
+                                 unsigned char next_mbs, unsigned char do_store, unsigned char end_of_row)
 {
     signed char i;
     unsigned char type;

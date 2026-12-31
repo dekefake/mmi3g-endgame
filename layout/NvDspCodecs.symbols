@@ -1963,7 +1963,7 @@
 8095f260 h264mp_intra_4x4
 8095f7a0 h264mp_intra_16x16_chroma
 80960260 h264mp_process_intra_mb
-809610a0 h264mp_reconstruct_mbs
+809610a0 h264mp_decode_recon_tfr_nmb
 80961540 h264mp_store_mbs
 80961f60 h264mp_deblock_luma_strong_h
 80962260 h264mp_deblock_chroma_strong_h
@@ -2060,10 +2060,13 @@
 8097aea0 CLK_getltime
 8097aee0 fn_8097aee0
 8097af80 h264mp_cabac_run h264mp_cabac_load
+8097b620 h264mp_parse_bmb_non_direct_cabac
+8097bc04 h264mp_parse_bmb_cabac
 8097bee0 fn_8097bee0
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual
+8097cee0 h264mp_cabac_luma_dc
 8097d4e0 h264mp_cabac_terminate
 8097d640 h264mp_cabac_sub_mb_type
 8097d8a0 h264mp_cabac_ref_idx
@@ -2074,7 +2077,8 @@
 8097e418 h264mp_cabac_coded_block_pattern
 8097e640 fn_8097e640
 8097f278 fn_8097f278
-8097fda4 fn_8097fda4
+8097f900 h264mp_parse_imb_cabac
+8097fda4 h264mp_parse_islice_data_cabac
 80980220 h264mp_cabac_intra_4x4_modes
 80980320 h264mp_cabac_intra_mb_type
 80980510 h264mp_cabac_intra_chroma_mode
@@ -2162,13 +2166,16 @@
 80997d60 mpeg2_mc_copy_average
 80998400 mpeg2_decode_slices
 80998900 h264mp_cavlc_run h264mp_cavlc_load
+80998f20 h264mp_parse_bmb_non_direct_cavlc
+809995f0 h264mp_parse_bmb_cavlc
 809998c0 fn_809998c0
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099ab40 h264mp_cavlc_residual_block
 8099b1a0 h264mp_get_mb_info_cavlc_nonmbaff
 8099b368 fn_8099b368
-8099bc90 fn_8099bc90
+8099b6a0 h264mp_parse_imb_cavlc
+8099bc90 h264mp_parse_islice_data_cavlc
 8099c080 h264mp_cavlc_intra_4x4_modes
 8099c120 h264bp_show_bits
 8099c1d8 h264bp_read_bits
@@ -2327,6 +2334,7 @@
 809c89dc divx3_get_bits
 809c8a30 divx3_show_bits
 809ca380 h264mp_filter_run h264mp_filter_load
+809cabc0 h264mp_fill_mv_pred
 809cad00 h264mp_one_to_one
 809ccf00 h264mp_direct_run h264mp_direct_load
 809cd400 h264mp_fill_bs_extra_top_edge

@@ -34,10 +34,10 @@ int h264mp_dec_ref_pic_marking(H264Decoder *decoder);
 void h264mp_init_default_list(H264Decoder *decoder);
 void h264mp_get_mb_info_cavlc_nonmbaff();
 void fn_8099b368();
-int fn_8099bc90(H264Decoder *decoder, MainSliceHeader *slice, int first_mb);
+int h264mp_parse_islice_data_cavlc(H264Decoder *decoder, MainSliceHeader *slice, int first_mb);
 void fn_8097e640();
 void fn_8097f278();
-int fn_8097fda4(H264Decoder *decoder, MainSliceHeader *slice, int first_mb);
+int h264mp_parse_islice_data_cabac(H264Decoder *decoder, MainSliceHeader *slice, int first_mb);
 
 int h264mp_slice_i(H264Decoder *decoder, int first_mb)
 {
@@ -85,13 +85,13 @@ int h264mp_slice_i(H264Decoder *decoder, int first_mb)
             decoder->get_mb_info = fn_8097f278;
         else
             decoder->get_mb_info = fn_8097e640;
-        fn_8097fda4(decoder, slice, first_mb);
+        h264mp_parse_islice_data_cabac(decoder, slice, first_mb);
     } else {
         if (decoder->slice->mbaff_frame_flag)
             decoder->get_mb_info = fn_8099b368;
         else
             decoder->get_mb_info = h264mp_get_mb_info_cavlc_nonmbaff;
-        fn_8099bc90(decoder, slice, first_mb);
+        h264mp_parse_islice_data_cavlc(decoder, slice, first_mb);
     }
     if (NULL == decoder->ref_lists[0]) {
         h264mp_init_default_list(decoder);

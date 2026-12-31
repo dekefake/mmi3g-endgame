@@ -234,7 +234,7 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   the fields before judging the schedule.
 - Neighbouring array elements are stored in pairs (`stndw`) from a shared base, separate fields one by one. `arr[i][k]` gives
   `*++p`, `p++` gives `*p++`.
-- `restrict` on the decoder parameter changes spill slots and registers even in functions without pipelined loops (`h264mp_reconstruct_mbs`).
+- `restrict` on the decoder parameter changes spill slots and registers even in functions without pipelined loops (`h264mp_decode_recon_tfr_nmb`).
 - An `unsigned` passed to an `int` parameter inside a loop is converted before the loop and kept in a stack slot of its own: a slot
   too many points to a prototype with the wrong sign.
 - A struct passed by value: old-style (K&R) definitions give the image's entry code in `prepare_output_mp.c`.

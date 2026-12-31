@@ -17,7 +17,8 @@ typedef struct CodecTables {
     const unsigned char *sub_mb_index;
     unsigned char unknown_64[12];
     const unsigned char *cbp_inter;
-    unsigned char unknown_74[16];
+    const unsigned char *mb_mc_mode;
+    unsigned char unknown_78[12];
     const unsigned char *cbp[2];
     unsigned char unknown_8c[24];
     void *scans[3];

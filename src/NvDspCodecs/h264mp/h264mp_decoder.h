@@ -7,7 +7,10 @@ typedef struct {
     unsigned char mb_type;
     unsigned char cbp;
     unsigned char intra_chroma_pred_mode;
-    unsigned char unknown_3[7];
+    unsigned char unknown_3;
+    unsigned char yuv_dc_csbp;
+    unsigned char unknown_5;
+    signed char ref_idx[4];
     unsigned char mv[4][4];
 } CabacMbInfo;
 
@@ -47,6 +50,7 @@ struct MainSliceHeader;
 struct MainSetup;
 struct MainDisplayState;
 struct MbNeighbour;
+struct ParsePartParams;
 
 struct H264Decoder {
     unsigned char *unknown_0;
@@ -64,7 +68,8 @@ struct H264Decoder {
     const short (*level_scale)[8];
     const short *luma_scale;
     const short *chroma_scale;
-    unsigned char unknown_3c[8];
+    int left_luma_counts;
+    int left_chroma_counts;
     unsigned short mb_x;
     unsigned short mb_y;
     unsigned short luma_stride;
@@ -118,7 +123,12 @@ struct H264Decoder {
     unsigned char unknown_f8[8];
     const void *cavlc_tables[6];
     const struct CodecTables *tables;
-    unsigned char unknown_11c[40];
+    int chroma_counts[2];
+    int saved_left_luma_counts[2];
+    int saved_left_chroma_counts[2];
+    int top_left_luma_counts;
+    unsigned char unknown_138[8];
+    int top_left_chroma_counts;
     CabacContext *ctx_table;
     CabacContext *ctx_mb_type;
     CabacContext *ctx_mb_skip;
@@ -134,13 +144,19 @@ struct H264Decoder {
     CabacContext *ctx_cbp_luma;
     CabacContext *ctx_cbp_chroma;
     CabacContext *ctx_residual[15];
-    unsigned char unknown_1b8[28];
+    unsigned num_pmbair;
+    unsigned char unknown_1bc[12];
+    unsigned char *left_yuv_dc_csbp_top;
+    unsigned char *left_yuv_dc_csbp_bot;
+    unsigned char *left_yuv_dc_csbp;
     const unsigned char **cabac_init_table;
     unsigned char unknown_1d8[4];
     unsigned char *unknown_1dc;
     unsigned char *unknown_1e0;
     unsigned char *unknown_1e4;
-    unsigned char unknown_1e8[20];
+    unsigned char unknown_1e8[8];
+    signed char *left_ref_idx_ctx;
+    unsigned char unknown_1f4[8];
     MainTransfer transfer;
     unsigned char unknown_228[88];
     unsigned char slice_type;
@@ -197,7 +213,8 @@ struct H264Decoder {
     unsigned char unknown_3b8[26];
     unsigned short batch_luma_width;
     unsigned short batch_chroma_width[2];
-    unsigned char unknown_3d8[12];
+    MvPred *mv_cur;
+    unsigned char unknown_3dc[8];
     unsigned char *unknown_3e4;
     unsigned char *unknown_3e8;
     unsigned char *unknown_3ec;
@@ -212,7 +229,7 @@ struct H264Decoder {
     void *row_ref[2];
     unsigned char *unknown_428;
     unsigned char *unknown_42c;
-    unsigned char unknown_430[4];
+    void *deblk_mbn;
     unsigned char *unknown_434;
     unsigned char unknown_438[4];
     SeiState *sei;
@@ -233,12 +250,13 @@ struct H264Decoder {
     void (*start_dma)(void *handle);
     unsigned char unknown_4d8[16];
     int *error_env;
-    unsigned char unknown_4ec[4];
+    unsigned char mb_idx;
+    unsigned char unknown_4ed[3];
     struct PictureBuffer *col_pic;
     void (*parse_mvdirect)();
     unsigned char *unknown_4f8;
     unsigned char *unknown_4fc;
-    unsigned char unknown_500[4];
+    struct ParsePartParams *part;
     signed char output_delay;
     unsigned char unknown_505[3];
     int (*poc_buf_id_map)[4];
@@ -246,7 +264,8 @@ struct H264Decoder {
     unsigned char unknown_50d[3];
     SideBorder side_border;
     LineBorder line_border;
-    unsigned char unknown_530[8];
+    unsigned char unknown_530[4];
+    void (*parse_mb_post)();
     unsigned char picture_started;
     unsigned char unknown_539;
     MainSequenceFormat format;
