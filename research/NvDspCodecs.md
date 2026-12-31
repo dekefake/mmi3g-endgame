@@ -234,6 +234,9 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   the fields before judging the schedule.
 - Neighbouring array elements are stored in pairs (`stndw`) from a shared base, separate fields one by one. `arr[i][k]` gives
   `*++p`, `p++` gives `*p++`.
+- `restrict` on the decoder parameter changes spill slots and registers even in functions without pipelined loops (`h264mp_reconstruct_mbs`).
+- An `unsigned` passed to an `int` parameter inside a loop is converted before the loop and kept in a stack slot of its own: a slot
+  too many points to a prototype with the wrong sign.
 - A struct passed by value: old-style (K&R) definitions give the image's entry code in `prepare_output_mp.c`.
 - Reading `*p++` into a local `unsigned char` first avoids reloads in filter loops with several taps.
 
@@ -324,7 +327,7 @@ Words that differ of the function's length, best draft:
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count |
 | `h264mp_get_mb_info_cavlc_nonmbaff` | 82 of 114, right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
-| 0x8095d760 (`ih264d_process_inter_mb`), 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 42 of 113 words (`dsp-neon-layout-3`), 39 of 122 (as Baseline's 0x8092b040; a `.gap` function of `edge_rows_mp.c`), 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
+| 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 39 of 122 (as Baseline's 0x8092b040; a `.gap` function of `edge_rows_mp.c`), 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | `h264mp_cabac_init_contexts` | 39 of 135 words at best, eleven places of the default contexts tried |
 | `h264mp_slice_b` | draft in `dsp-neon-main-3`, 83 of 703 at the right length, all in 0x98-0x230; `restrict` on the decoder and the picture pointer in the enclosing block matched the rest |
 | `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | drafts in `dsp-neon-main-3`: 13 of 146 (order of a `[!b0]`/`[b0]` pair), 117 of 144 (`a10`/`b10`). The copy struct is passed by value: K&R definitions give the image's entry code |
@@ -337,8 +340,10 @@ Words that differ of the function's length, best draft:
 | 0x809068e0 (DMA setup of the output window, 904 bytes), `h264mp_init_output_window` | drafts in `dsp-neon-main-3`: 19 of 226; 399 of 414 (image 426: six fields are loaded again after the two halvings) |
 | 0x808f6620, 0x808f87d0 | drafts in `dsp-neon-main-3`: 170 of 333, 247 of 324, both at the right length and frame |
 | `h264mp_get_frame` | drafts in `dsp-neon-layout-3`: 220 of 296, and one with the image's 40-byte frame. As in `h264bp_get_frame` the image reads `handle->decoder` twice and loads a value signed for the interleaved format |
-| `h264mp_inter_predict` | draft in `dsp-neon-layout-3`: 253 of 533 at the exact length and frame, all chroma words match; `dx` and `dst_stride` swap `b10`/`a15` (70 forms) |
-| 0x80960260 (`ih264d_process_intra_mb` with MBAFF), 0x809610a0 (macroblock loop), 0x80961540 (`ih264d_transfer_mb_group_data` with DMA) | compiled C, `4.32 -o2 -ml3 -mt`. Drafts in `dsp-neon-layout-3`: 868 of 895; 106 of 294, the loop and epilogue match; none yet |
+| `h264mp_inter_predict` | draft in `dsp-neon-layout-4`: 254 of 533 at the exact length and frame, all chroma words match; `dx` and `dst_stride` swap `b10`/`a15`, `pass` is loaded again (100 forms) |
+| `h264mp_process_intra_mb` (0x80960260, `ih264d_process_intra_mb` with MBAFF) | draft in `dsp-neon-layout-4`: 500 of 904 the same when aligned, 5 words short: `top_available` stays in `b8`, which the image gives to `topmb` |
+| `h264mp_store_mbs` (0x80961540, `ih264d_transfer_mb_group_data` with DMA) | drafts in `dsp-neon-layout-4`: 578 of 650, and one with the exact length and frame; the image spills the strides and keeps `mbx` in `a11`, ours the reverse |
+| `h264mp_add_residual` (0x8095d760, `ih264d_process_inter_mb`) | draft in `dsp-neon-layout-4`: 8 of 113, two loads swapped (all declaration and statement orders tried) |
 | 0x809056c0 (Main's `edge_rows_mp.c`) | `dsp-neon-layout-3`: 327 of 512; an empty function of 3 words follows it at 0x80905ec8 |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
 | 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
