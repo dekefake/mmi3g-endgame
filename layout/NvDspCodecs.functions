@@ -888,7 +888,7 @@
 80909fa0 4 src/NvDspCodecs/h264mp/cabac_ctx_init_mp.c .text=_fn_80909fa0 4.32 -o2 -ml3 -mt
 8090e5c0 88 src/NvDspCodecs/wmv9/block_decode.c .text:_fn_8090e5c0 4.32 -o2 -ml3 -mt
 8091c9a0 d0 src/NvDspCodecs/h264/alg.c .text 4.32 -o2 -ml3 -mt -mi10
-8091ca80 290 src/NvDspCodecs/h264/dma.c .text 4.32 -o2 -ml3 -mt -mi10
+8091ca80 5b8 src/NvDspCodecs/h264/dma.c .text 4.32 -o2 -ml3 -mt -mi10
 8091d040 198 src/NvDspCodecs/h264/decoder_setup.c .gap=_fn_8091d040 4.32 -o2 -ml3 -mt -mi10
 8091d1d8 4c4 src/NvDspCodecs/h264/decoder_setup.c .gap=_fn_8091d1d8 4.32 -o2 -ml3 -mt -mi10
 8091d69c 2d4 src/NvDspCodecs/h264/decoder_setup.c .text=_h264bp_init_tables 4.32 -o2 -ml3 -mt -mi10
@@ -919,7 +919,7 @@
 80920dbc 264 src/NvDspCodecs/h264/dpb.c .text=_h264bp_insert_lt_node 4.32 -o2 -ml3 -mt -mi10
 80921020 214 src/NvDspCodecs/h264/dpb.c .text=_h264bp_init_ref_bufs 4.32 -o2 -ml3 -mt -mi10
 80921234 2c4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_lt_node 4.32 -o2 -ml3 -mt -mi10
-809214f8 38c src/NvDspCodecs/h264/dpb.c .gap=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
+809214f8 38c src/NvDspCodecs/h264/dpb.c .text=_h264bp_delete_st_node_or_make_lt 4.32 -o2 -ml3 -mt -mi10
 80921884 83c src/NvDspCodecs/h264/dpb.c .text=_h264bp_do_mmco_buffer 4.32 -o2 -ml3 -mt -mi10
 809220c0 18 src/NvDspCodecs/h264/dpb.c .text=_fn_809220c0 4.32 -o2 -ml3 -mt -mi10
 809220d8 3f4 src/NvDspCodecs/h264/dpb.c .text=_h264bp_layout_conceal_buffers 4.32 -o2 -ml3 -mt -mi10

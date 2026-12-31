@@ -48,7 +48,7 @@ int H264(nal_stub)(void)
 
 #ifndef H264_MAIN
 
-void fn_8091cd10(H264Decoder *decoder);
+void h264bp_configure_dma_channels(void *decoder);
 int h264bp_mark_reference(H264Decoder *decoder);
 void h264bp_strip_trailing_bits(Bitstream *bits);
 int h264bp_parse_slice_groups(H264Decoder *decoder, PictureParameterSet *pps, Bitstream *bits);
@@ -298,7 +298,7 @@ int h264bp_decode_nal(H264Decoder *decoder)
     switch (type) {
     case 1:
     case 5:
-        fn_8091cd10(decoder);
+        h264bp_configure_dma_channels(decoder);
         h264bp_strip_trailing_bits(decoder->bits);
         result = h264bp_decode_slice(type == 5, header >> 5 & 3, decoder);
         break;
