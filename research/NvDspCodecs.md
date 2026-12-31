@@ -274,6 +274,11 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   Take the types from matched neighbours first.
 - Loads grouped before the stores mean `restrict` on the source pointer; locals for the loads give the length but not the code.
 - To use a random search, list which choices produce one wanted instruction and fix those: 0x808ec9a0 went from 39 words to 0 that way.
+- The place of a declaration (function, block or `case`) decides registers as its order does. A narrow callee prototype changes the caller.
+- A value computed before a call and used after it takes a saved register and can spill another variable: `group = groups - 2` before the `memset`
+  gave `h264bp_parse_slice_groups` its length. An address kept through a function is a local pointer to the field, and its type picks the side.
+- Neighbouring halfword stores merge into `pack2` unless the value goes through a temporary.
+- Typed searches also find code with a wrong meaning: read the winner before building on it.
 - Search several structural choices together: 0x808fa258 went from 109 differing words to 0 that way, where single changes had failed.
   Continue from the best source, not from random ones, and score a long function one window at a time.
 - Compare the call targets with the image before a search: the masked score hides a wrong callee.
@@ -333,26 +338,27 @@ Words that differ of the function's length, best draft:
 | `mpeg2_alg_alloc`, `mpeg2_start_picture`, `mpeg2_decode_frame`, `mpeg2_init_buffers` | 59 of 66 (16 bytes less stack), 283 of 322, 135 of 151, 142 of 170 the same |
 | `mpeg2_video_picture_end`, `mpeg2_init_state`, `mpeg2_start_sequence`, `mpeg2_sequence_extension`, `mpeg2_picture_header`, `mpeg2_get_frame`, `mpeg2_start_input`, `mpeg2_picture_coding_extension`, `mpeg2_set_dual_prime_vectors`, `mpeg2_init_tables`, `mpeg2_buffer_records`, `mpeg2_update_quantiser_matrices` | store order, `a10`/`a11` swaps, reloads; the loop of the last one is unrolled four times in the image |
 | MPEG-2 0x80774060, 0x80774160, 0x80774320 | not in the tree; the second came closest with `-o0 -ml3` |
-| `h264bp_end_of_picture` | 129 of 185 without registers: the image keeps `previous_id` in `b13` with two conditional `mvk 254`, ours folds it; other types, `register`, an array, a struct, chained assignment and `?:` tried |
-| `h264bp_decode_intra_mb` | 280 of 304: order of the above and left flags, two register ties; 720 declaration orders and 1,024 spelling combinations tried; `chroma_counts[0] = 0` before the two mask stores is closer (63 of 311 differ) |
-| `h264bp_decode_p_mbs` | 115 of 451 words differ (draft outside the tree; `index` wants `b10`, not `b12`, `slice_end` stays in `a3`; 512 declaration and 720 statement orders); `mb_addr = next` before the batch `if`, right for I slices, breaks it |
+| `h264bp_end_of_picture` | 94 of 189: the image keeps `previous_id` in `b13` with two conditional `mvk 254`, ours folds it; other types, `register`, an array, a struct, chained assignment and `?:` tried |
+| `h264bp_decode_intra_mb` | draft in `dsp-opus-base-mb`: 32 of 311, mirrored registers in the skip arm and the head; 38 callee types, 720 declaration orders, 342 declaration places, forms of head and arm |
+| `h264bp_decode_p_mbs` | draft in `dsp-opus-base-mb`: 100 of 449, `mb` and `index` swapped (`b11`, `b10`), order at the end; `next` must be `short` (a 79-word draft has it unsigned: wrong meaning); 25 callee types, 288 declaration places, 96 forms of `index` |
 | `h264bp_decode_i_mbs` | 24 of 276 words differ: `y` and the constant 135 swapped (`a8`, `a5`), the `or` chain at the loop end in `a4` for `a5`, place of the `mv[1]` store; 700 declaration and 700 statement orders, 299 `#line` values, 39 forms of the count copy tried; 23 with 1,300 more forms (`dsp-opus-stuck`) |
-| `h264bp_parse_slice_groups` | the image keeps `width` in stack slot 44 and reloads it at each use, ours in `b10`; 1,200 declaration orders and 108 type combinations tried; no counterpart in libavc |
-| `h264bp_decode_slice`, `h264bp_start_of_picture` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried), 201 of 452 (7 instructions too long; 600 orders of the picture order copies tried; `restrict` on the decoder makes it 12 words too short) |
-| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | 318 of 493 (the image spills the three parameters before `data`; 420 orders tried), 49 of 354 (136 bytes of stack in the image, 120 in ours; the image calls 0x807d9a00 and 0x807d9a60 before it clips, that draft has 348 words) |
-| `h264bp_skip_mb` | 103 of 115 words differ, about 46 when aligned (two zero registers in the motion reset, `chroma_counts[0]` loaded early); 1,400 orders and types of the resets and saves tried; with `signed char` for `BlockMotion.unknown_5` 74 of 113 at the right length: the image keeps two zero registers and loads `chroma_counts[0]` early, 370 more forms tried |
-| `h264bp_update_slice_group_map` | right length, 171 of 224 words differ: the image loads the map pointer before width and height, computes `size` in the delay slot of the type 3 branch and keeps `pps` in `a5` (ours `a17`); the limits are `units < size ? units : size`; 1,024 declaration orders and 16 forms of the product tried |
+| `h264bp_parse_slice_groups` | draft in `dsp-opus-base-mb`: 93 of 478 at the exact length, three register pairs swapped (`pps`/`total`, `decoder`/`start`, `top_left`/`data`), each right in some form, never together; two array addresses in case 2; 3,000 declaration places |
+| `h264bp_decode_slice` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried) |
+| `h264bp_start_of_picture` | draft in `dsp-opus-base-mb`: 461 words for 460; 40 callee types |
+| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | drafts in `dsp-opus-base-mb`: 509 words for 503 (the image spills the three parameters before `data`; 72 callee types), 358 at the exact length with other registers |
+| `h264bp_skip_mb` | draft in `dsp-opus-base-mb`: 55 of 113, register sides; the image keeps two zero registers and loads `chroma_counts[0]` early; 401 declaration places, 1,800 forms of the resets |
+| `h264bp_update_slice_group_map` | draft in `dsp-opus-base-mb`: 156 of 224 at the exact length, mostly other registers; an `if` chain is worse; 2,000 declaration orders and places, 110 types and forms |
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried; 1,300 more around case 4 |
-| `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once; 25 forms tried. Baseline 166 of 242 with a local for `poc_buf_id_map` after the `num_gaps` test (draft outside the tree) |
+| `h264mp_delete_gap_frm_sliding`, `h264bp_delete_gap_frm_sliding` | Main 241 of 269 aligned: the image loads the map pointer twice, ours once. Baseline (`dsp-opus-base-mb`) 89 of 241: one load for two, the decoder on the other side; 240 orders of the head, 400 load types and places |
 | `h264mp_start_picture`, `h264mp_max_dpb_frames` | `sps` in `b12` for `b11` (13 forms); 17 of 90 words, `a4` and `a5` swapped in the product (14 forms; unsigned operands look like a match in `dspmatch.py` but call `_divu`, the image `_divi`) |
 | `h264bp_bufapi_control` | 81 words differ: two saved registers swapped, which pulls the status store into each `case`; declaration orders tried |
-| `h264bp_read_pcm_mb` | 35 of 165 differ, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms give two outcomes |
+| `h264bp_read_pcm_mb` | 31 of 165 at best, all before the loops: load order of the coefficient pointer and PCM index, place of the `coded_block_pattern` store, `a6` and `a7` swapped; 640 forms, 31 callee types |
 | 0x80927014 (`start_code.c`, access unit loop) | draft in `dsp-opus-setup`: 127 of 282 at the exact length, decoder and input in `b11`/`b12` and two locals in `a14`/`a11` swapped, the partial word block; 21,000 forms. It needs `int length` and `int zeros` in `PartialNal` (the image stays identical with them) and `(unsigned)partial->zeros > 1` |
 | 0x80928594 (batch window) | 207 words for 204, early draft |
 | 0x8091d040, 0x8091d1d8 | 77 of 97 with `unsigned char columns`; 303 of 311 words long the second |
 | `h264bp_conceal_frame` | 507 of 534 (`dsp-neon-layout-2`) |
 | 0x80922c88, 0x808fec90 (concealment, Baseline and Main) | drafts in `dsp-opus-stuck-2`: 335 words for 329, 298 for 302; the same structure, the second without motion vectors. The skips must be `unsigned`; order of the prologue open |
-| `h264mp_copy_rows_strides`, 0x808ff820 (Main's concealment) | `.gap` functions in `conceal_frame_mp.c`: 17 of 63 (`a3`/`a7` swapped, 3,800 forms), 467 of 471 (structure not found; the image clamps without branches) |
+| `h264mp_copy_rows_strides` | 17 of 63 (`a3`/`a7` swapped, 3,800 forms) |
 | `h264mp_decode_slice` | draft in `dsp-opus-slice`, 14 of 1,029: 9 words at 0x848-0x880 (the image stores `poc` after the two subtractions), 5 at 0xce8-0xd04 (`b6` and `b8` swapped in `first_mb != 0`, 800 forms) |
 | `h264mp_end_of_picture` (0x808f12b0) | draft in `dsp-neon-main-2`: 14 of 238 (only `b10` and `b12` swapped); `restrict`, no `-mt` and 8,000 more forms tried |
 | 0x808f8238 | draft in `dsp-neon-main-3`: 208 of 209, but only shifted by one word (a load at the start), the last 80 words match (`restrict` on `slice` brings the order closer) |
@@ -392,7 +398,7 @@ Words that differ of the function's length, best draft:
 | `h264mp_store_mbs` (0x80961540, `ih264d_transfer_mb_group_data` with DMA) | draft in `dsp-opus-stuck-2`: 650 words for 645; the image reloads `mbaff` from the stack at each use, ours keeps it in `b11`; 1,700 forms of the shifts, DMA prototypes, return type |
 | 0x809056c0 (Main's `edge_rows_mp.c`) | `dsp-neon-layout-3`: 327 of 512; an empty function of 3 words follows it at 0x80905ec8 |
 | `h264bp_inter_predict`, `h264bp_deblock_edge_h` | early drafts |
-| 0x8098d8a0, 0x8098fda0 | drafts outside the tree: 101 of 136 (one word too long, the image loads `mb_y` straight into `b10`; 850 forms), 87 of 144 (`mb` and `mb_y` swapped, the image has `mvk -1` and an add; 3,160 forms) |
+| 0x8098d8a0, 0x8098fda0 | drafts in `dsp-opus-base-mb`: 6 of 136 (stores of `position.y` and `position.x` and `a7`/`a8` swapped; 17,000 orders, places and types), 85 of 147 (copy of `mb_addr` in `a8`, order of the last stores; 34,000 forms) |
 | `aac_alg_free` | 6 of 48 words (a store and a load swapped; `#line` 1 to 2000, six store orders, pointer forms tried); the best other form has the image's schedule with object and instance in swapped registers |
 | `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5` |
 | `aac_control`, `aac_process` | 36 of 198 (the source words of GETSTATUS loaded into locals before the stores: right up to 0x2b8); a second draft has all 197 words in the right order, `object` in `a17` for `a9`, 39 of 140 (a `state` local gives the right instructions but computes the tables address before the size check) |
