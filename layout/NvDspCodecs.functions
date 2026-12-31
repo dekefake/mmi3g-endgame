@@ -1295,6 +1295,7 @@
 809d2400 64 src/NvDspCodecs/cal/frame_pool.c .text=_frame_pool_state 4.32 -o2 -mt -ml3
 809d24d4 24 src/NvDspCodecs/cal/buf_alg.c .switch 4.32 -o2 -mt -ml3
 809d25a0 88 src/NvDspCodecs/h264mp/deblock_params_mp.c .text 4.32 -o2 -ml3 -mt
+809d2860 1f4 src/NvDspCodecs/h264mp/mbaff_neighbours_mp.c .text 4.32 -o2 -ml3 -mt
 809d2c60 1a0 src/NvDspCodecs/h264mp/qp_mp.c .text 4.32 -o2 -ml3 -mt
 809d2e00 8e0 src/NvDspCodecs/h264mp/temporal_direct_mp.c .text 4.32 -o2 -ml3 -mt
 809d4000 8a0 src/NvDspCodecs/h264mp/mv_pred_bmb_mp.c .text 4.32 -o2 -ml3 -mt
