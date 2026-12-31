@@ -85,6 +85,7 @@ int H264(bufapi_control)(void *handle, unsigned command, void *status_handle)
         case BUFFER_SET_DISPLAY_ORDER:
             if (pool->state->params->in->buf_id < manager->count) {
                 manager->display_order[pool->state->params->in->buf_id] = pool->state->params->in->display_order;
+                manager->next_display_order++;
                 result = 0;
             } else {
                 result = -1;
