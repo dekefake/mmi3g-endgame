@@ -66,9 +66,9 @@ void fn_808feacc(int index, unsigned short column, unsigned short row, unsigned 
     decoder_dma_start(dma, source + (x * 16 + y * 16 * luma_stride), area->luma[index], columns * 16u >> 2);
     chroma_stride = frame->chroma_stride << field_pic_flag;
     source = frame->cb;
+    offset = x * 8 + y * 8 * chroma_stride;
     fn_807d9a00(dma, rows * 8);
     fn_807d9a60(dma, chroma_stride - columns * 8);
-    offset = x * 8 + y * 8 * chroma_stride;
     decoder_dma_start(dma, source + offset, area->work.cb[index], columns * 8u >> 2);
     decoder_dma_start(dma, frame->cr + offset, area->work.cr[index], columns * 8u >> 2);
     area->work.start_dma(dma);
