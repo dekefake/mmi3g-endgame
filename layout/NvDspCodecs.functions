@@ -1138,7 +1138,7 @@
 809859f4 18 src/NvDspCodecs/aac/aac_state.c .text=_aac_state_clear 4.32 -o2 -ml3 -mt -ms2
 80985a0c 1a4 src/NvDspCodecs/aac/aac_state.c .gap=_aac_state_open 4.32 -o2 -ml3 -mt -ms2
 80985bb0 190 src/NvDspCodecs/aac/aac_state.c .text=_aac_list_elements 4.32 -o2 -ml3 -mt -ms2
-809864c0 1c8 src/NvDspCodecs/aac/aac_state.c .gap=_aac_state_move 4.32 -o2 -ml3 -mt -ms2
+809864c0 1c8 src/NvDspCodecs/aac/aac_state.c .text=_aac_state_move 4.32 -o2 -ml3 -mt -ms2
 80986688 20 src/NvDspCodecs/aac/aac_state_size.c .text 4.32 -o2 -ml3 -mt -ms2
 809866c0 830 src/NvDspCodecs/aac/aac_overlap.c .text 4.32 -o2 -ml3 -mt -ms2
 80986ef0 29c src/NvDspCodecs/aac/aac_channel_stream.c .text 4.32 -o2 -ml3 -mt -ms2
