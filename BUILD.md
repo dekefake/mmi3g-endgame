@@ -1,6 +1,6 @@
 # Building a card
 
-All you need is Nix and the stock update of the unit, e.g. `~/mmi3g-firmware/original/HNav_EU_K0257_6_D1.zip`
+All you need is Nix and the stock update of the unit, e.g. `stock/HNav_EU_K0257_6_D1.zip`
 (`research/SOURCE.md`, "Setup"). Then:
 
 ```sh
