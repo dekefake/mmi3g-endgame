@@ -5,6 +5,6 @@ usage='usage: fw_pkg.sh <package> <firmware>'
 pkg=${1:?$usage}
 . "$root/tools/fw.sh" "${2:?$usage}"
 if [ ! -e "$pkg" ] && [ "$(realpath -m "$pkg")" = "$root/$FW_PKG_LINK" ]; then
-    nix build --out-link "$root/$FW_PKG_LINK" "$root#$FW_PKG_ATTR" >&2
+    "$root/tools/stock_fw.sh" "$fw_id" >&2
 fi
 echo "$pkg"

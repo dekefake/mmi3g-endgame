@@ -34,7 +34,7 @@ else
 fi
 [ -z "${1:-}" ] || [ -f "$1" ] || { echo "$1: neither a firmware (hnav-eu, hnav-us, hnav-cn, bnav-eu) nor an ifs file" >&2; exit 1; }
 . "layout/$fw_id.fw"
-[ -d "$FW_PKG_LINK/sss/general" ] || nix build --out-link "$FW_PKG_LINK" ".#$FW_PKG_ATTR"
+[ -d "$FW_PKG_LINK/sss/general" ] || nix develop -c tools/stock_fw.sh "$fw_id"
 if [ -z "$fwdir" ]; then
   fwdir=$FW_OUT/fw/card
   [ -f "$fwdir/metainfo2.txt" ] || fwdir=$FW_PKG_LINK
@@ -58,7 +58,8 @@ if [ ! -f "$flash" ] || [ ! -f "$secsi" ] || [ "$fwdir/$FW_MU/efs-system/41/defa
 fi
 hdd=
 if [ "$FW_MACHINE" = mmi3g ] && [ ! -f "${hdd:=$emu/hdd.img}" ]; then
-  speech=$(nix build --no-link --print-out-paths .#emu-speech 2>/dev/null)/speech.iso || speech=
+  speech=$emu/speech.iso
+  [ -f "$speech" ] || nix develop -c tools/stock_fw.sh "$fw_id" speech "$speech" || speech=
   FW_REGION=${FW_REGION:-0} nix develop -c python3 emu/mkhdd.py ${FW_HDD_EXTRA:+--extra "$FW_HDD_EXTRA"} "$qemu" "$ifs" "$flash" "$hdd" ${speech:+"$speech"}
 fi
 case ${ICOUNT:-1} in 0) ICOUNT= ;; 1) ICOUNT=shift=2,sleep=on ;; esac
