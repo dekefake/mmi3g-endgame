@@ -26,6 +26,12 @@ struct MMI3GH264 {
 static MMI3GH264 *showing;
 static MMI3GPicture picture;
 static uint32_t serial;
+static unsigned decoders;
+
+bool mmi3g_dm642_video(void)
+{
+    return decoders;
+}
 
 const MMI3GPicture *mmi3g_dm642_picture(void)
 {
@@ -200,6 +206,7 @@ MMI3GH264 *mmi3g_h264_new(void)
     for (unsigned i = 0; i < QUEUE; i++) {
         d->q[i] = av_frame_alloc();
     }
+    decoders++;
     return d;
 }
 
@@ -211,6 +218,7 @@ void mmi3g_h264_free(MMI3GH264 *d)
     if (showing == d) {
         showing = NULL;
     }
+    decoders--;
     close_codec(d);
     av_packet_free(&d->pkt);
     av_frame_free(&d->shown);

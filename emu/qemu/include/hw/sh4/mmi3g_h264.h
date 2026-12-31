@@ -17,6 +17,7 @@ void mmi3g_h264_feed(MMI3GH264 *d, const uint8_t *p, unsigned n,
 void mmi3g_h264_flush(MMI3GH264 *d, uint64_t *decoded_ns);
 void mmi3g_h264_show(MMI3GH264 *d, uint64_t played_ns);
 
+bool mmi3g_dm642_video(void);
 const MMI3GPicture *mmi3g_dm642_picture(void);
 
 #endif

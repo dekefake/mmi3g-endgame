@@ -430,7 +430,13 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
     lowest first, then a four-digit tag (0), highest first. io-media's capture worker parses it
     (`nv_parse_id`, 0x80a0400) into the frame's pts and serial; the card's io-media creates
     `/fs/tmpfs/aa_picture` at the first new serial of a graph, and without it `aad` never sends `VIDEO 1` and the
-    HMI keeps "Connecting to phone..." over the projection for the whole session. Capture
+    HMI keeps "Connecting to phone..." over the projection for the whole session. The
+    port carries fields only while an H.264 codec is configured (configure to unload), black before its first
+    picture; without one the capture worker gets none. In the car logs `cap ... renders` in `iom_dbg.txt` counts
+    from about 0.15 s after `vid H264`, not from the HMI's `SHOW` 0.5-1.7 s before it. Fields before the first
+    video graph since boot deadlock io-media: `rect_a`/`rect_b` are still empty (`nedl_cmd_set_video_mode` sets
+    them), so `nedl_aspect_fit` gives an empty source, `nvma_mixer_render` returns without a draw, and the fourth
+    frame waits for ever on a layer buffer the compositor never got (`iom play` hangs with it). Capture
     runs only while a capture layer is shown: with no Android Auto session `/mnt/efs-system/tools/
     ShowDisplayables 0 25` during the play shows displayable 25 (`NEDL: Switching source to 0`, `Enabling
     Capture`), which is the camera; the decoded picture needs input 1. The three celsius passes per field (`draw_tri`) then
