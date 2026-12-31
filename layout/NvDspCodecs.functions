@@ -1299,6 +1299,7 @@
 809d2860 1f4 src/NvDspCodecs/h264mp/mbaff_neighbours_mp.c .text 4.32 -o2 -ml3 -mt
 809d2c60 1a0 src/NvDspCodecs/h264mp/qp_mp.c .text 4.32 -o2 -ml3 -mt
 809d2e00 8e0 src/NvDspCodecs/h264mp/temporal_direct_mp.c .text 4.32 -o2 -ml3 -mt
+809d3700 8e0 src/NvDspCodecs/h264mp/mv_pred_pmb_mp.c .text 4.32 -o2 -ml3 -mt
 809d4000 8a0 src/NvDspCodecs/h264mp/mv_pred_bmb_mp.c .text 4.32 -o2 -ml3 -mt
 809d6360 5c0 src/NvDspCodecs/ac3/ac3_start_block.c .gap=_ac3_start_block 4.32 -o2 -ml3
 809d6920 5c0 src/NvDspCodecs/ac3/ac3dec_decode_frame.c .gap=_ac3dec_decode_frame 4.32 -o2 -ml3
