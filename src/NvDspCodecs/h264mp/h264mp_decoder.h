@@ -7,7 +7,10 @@ typedef struct {
     unsigned char mb_type;
     unsigned char cbp;
     unsigned char intra_chroma_pred_mode;
-    unsigned char unknown_3[7];
+    unsigned char unknown_3;
+    unsigned char yuv_dc_csbp;
+    unsigned char unknown_5;
+    signed char ref_idx[4];
     unsigned char mv[4][4];
 } CabacMbInfo;
 
@@ -134,13 +137,19 @@ struct H264Decoder {
     CabacContext *ctx_cbp_luma;
     CabacContext *ctx_cbp_chroma;
     CabacContext *ctx_residual[15];
-    unsigned char unknown_1b8[28];
+    unsigned num_pmbair;
+    unsigned char unknown_1bc[12];
+    unsigned char *left_yuv_dc_csbp_top;
+    unsigned char *left_yuv_dc_csbp_bot;
+    unsigned char *left_yuv_dc_csbp;
     const unsigned char **cabac_init_table;
     unsigned char unknown_1d8[4];
     unsigned char *unknown_1dc;
     unsigned char *unknown_1e0;
     unsigned char *unknown_1e4;
-    unsigned char unknown_1e8[20];
+    unsigned char unknown_1e8[8];
+    signed char *left_ref_idx_ctx;
+    unsigned char unknown_1f4[8];
     MainTransfer transfer;
     unsigned char unknown_228[88];
     unsigned char slice_type;

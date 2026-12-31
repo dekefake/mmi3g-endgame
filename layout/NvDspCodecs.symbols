@@ -2053,6 +2053,7 @@
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual
+8097cee0 h264mp_cabac_luma_dc
 8097d4e0 h264mp_cabac_terminate
 8097d640 h264mp_cabac_sub_mb_type
 8097d8a0 h264mp_cabac_ref_idx
@@ -2063,6 +2064,7 @@
 8097e418 h264mp_cabac_coded_block_pattern
 8097e640 fn_8097e640
 8097f278 fn_8097f278
+8097f900 h264mp_parse_imb_cabac
 8097fda4 fn_8097fda4
 80980220 h264mp_cabac_intra_4x4_modes
 80980320 h264mp_cabac_intra_mb_type
