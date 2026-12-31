@@ -5,6 +5,7 @@ fw_id= fwdir= FW=${FW:-}
 if [ -n "${1:-}" ] && [ -f "layout/$1.fw" ]; then
   fw_id=$1
   shift
+  [ ! -d "$FW" ] || fwdir=$FW
 elif [ -n "$FW" ] && [ -f "layout/$FW.fw" ]; then
   fw_id=$FW
 elif [ -n "$FW" ]; then
