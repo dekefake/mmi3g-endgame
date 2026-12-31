@@ -57,7 +57,7 @@ void fn_809231ac(int index, unsigned short column, unsigned short row, int colum
                  BlockMotion *target, ConcealBuffers *area, void *dma);
 void fn_809232b8(int index, int column, int row, unsigned short columns, unsigned short rows, unsigned width, int height, const unsigned short *slice_map,
                  PictureBuffer *reference, unsigned char num_references, ConcealBuffers *area, void **dma);
-void fn_80923568(int index, int column, int row, int columns, int rows, int width, int height, const unsigned short *slice_map,
+void fn_80923568(int index, unsigned short column, unsigned short row, unsigned short columns, unsigned short rows, unsigned width, unsigned height, const unsigned short *slice_map,
                  ConcealBuffers *area, void **dma);
 void h264bp_conceal_motion(int column, int row, int mb_x, int mb_y, const unsigned short *slice_map, unsigned short map_stride,
                            BlockMotion *out, const BlockMotion *motion, int width);
