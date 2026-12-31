@@ -175,12 +175,12 @@ void H264(wrap_frame_nums)(H264Decoder *decoder)
 
 void H264(output_next)(H264Decoder *decoder)
 {
-    int i;
     BufferPool *pool;
+    signed char delay = decoder->output_delay;
     int (*map)[3] = decoder->poc_buf_id_map;
     BufferStatus status;
+    int i;
     int lowest;
-    signed char delay = decoder->output_delay;
     int id;
     int index;
 
