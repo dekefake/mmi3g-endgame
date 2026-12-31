@@ -68,5 +68,4 @@ Zipped: 40 MB for the 3G Basic, 49 MB for each 3G High, 137 MB for the three tog
 
 - The zips of the units can be repacked as they are, only the root `metainfo2.txt` is new. Two releases must not share
   a variant and region.
-- `tools/nightly.sh` takes exactly two zips and cuts the unit name at the first `_`, so `HNav_US` reads as `HNav`;
-  `tools/publish.sh` knows only `HNav` and `BNav`.
+- `tools/nightly.sh` and `tools/publish.sh` take one zip per unit and name each in the notes.
