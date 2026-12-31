@@ -222,7 +222,7 @@ int pcmdec_process(Codec *codec, unsigned *consumed)
                 }
                 codec->output_block_size = input->channels << 10;
                 av_audio_set_start_pts(codec, decoder->block_size);
-                fn_807864dc(codec);
+                codec_output_audio(codec);
             } else {
                 ticks = PCM_FRAMES * 1000 / decoder->sample_rate;
                 SEM_pend(var_8081cd84, ticks);

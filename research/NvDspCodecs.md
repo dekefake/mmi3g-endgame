@@ -17,6 +17,196 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   code or data needs each reference checked.
 - `layout/NvDspCodecs.symbols` names addresses (`address name`); the generated assembly uses the names.
 
+## Improved image
+
+- On `main` the component's `NvDspCodecs.elf`, the file the firmware gets, is the improved image; the stock build is
+  `stock/NvDspCodecs.elf`, and `stock/identical.ok` fails when it is not the firmware's file. The improved image is the same
+  sources with `-DIMPROVED` for the files in
+  `layout/NvDspCodecs.improved` (`address size source section [flags]`). A line replaces that of the same source and section
+  in `NvDspCodecs.functions`; a line equal to the stock one only recompiles the file, in place and with the stock labels.
+- A file whose line differs is linked as a whole at its address: its functions move inside the file's range and take their
+  names from the object, so every name it exports needs one spelling (`layout/NvDspCodecs.symbols` against the C). The room
+  a shorter file frees is zero-filled and takes new files.
+- `tools/dspasm.py` fails the build when a unit overlaps another, when a moved or new unit is outside freed room and when
+  an aligned data word, an undecodable code word or an `mvk`/`mvkh` pair outside the C units holds an address inside a
+  relinked range as a plain number. An address built in some other way (split over registers, computed) is not found.
+- Unoptimized code is not local to a statement either: one added statement renames registers and moves `nop`s through the
+  rest of the function. A changed function does not keep its size, hence the relink per file.
+- 4.32 `-o2`: lines added to a file change code elsewhere in it, and `x > 50` compiles to other code than the `x > 45` it
+  replaces. `x >= LIMIT` with the limit in a header gives the stock compare for 46 and the same one with 51.
+- A folder `improved/units` left from a longer `NvDspCodecs.improved` shadows `units`: delete `improved/` after removing
+  lines from the list.
+- Without TI's compilers the improved image is made from the firmware's file and `src/NvDspCodecs/patches.txt`
+  (`tools/dsp_patch.py`): the changed bytes of the firmware's load records, the added records (`+address`) and the hash of the
+  image they apply to. `build.py` takes that way when an installer listed in `nix/toolchains.nix` is not in the nix store.
+  With the compilers the image is built from the sources and `improved/patches.ok` fails when the patch file gives another
+  image: make it again with `tools/dsp_patch.py --make <firmware's elf> <built improved elf> src/NvDspCodecs/patches.txt`
+  and commit it with the change. The file holds compiled code only, c64avc's (GPL-3.0) with the helpers TI's linker took
+  from `rts6400.lib` included.
+- The compilers, to build it from the sources (TI login and export form, then `nix store add` as `nix/toolchains.nix` says):
+  5.1.0 at https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_5.1.0_setup_linux_x86.bin&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/5.1.0
+  and 4.32 at https://software-dl.ti.com/dsps/forms/self_cert_export.html?prod_no=ti_cgt_c6000_4.32_setup_win32.exe&ref_url=https://software-dl.ti.com/dsps/dsps_registered_sw/sdo_ccstudio/codegen/C6000/4.32
+  (TI's list of all versions: https://software-dl.ti.com/codegen/non-esd/downloads/download_archive.htm). The stock image
+  needs both; no version TI gives out without a login makes code for the C64x (8.x is for the C64x+ and later, ELF only).
+
+## Pictures without a time in the improved image
+
+A phone's pictures carry no time, and the improved image shows each at the next field 1 instead of holding it back
+(`av_video_get_action`). Measured on the emulator (`emu/c64x/tests/test_paced.py`, one access unit every 30th of a
+second):
+
+- The stream arrives on an 8 ms grid, so a picture is queued up to 8 ms later than the one before it. The port picks
+  the picture of a frame one frame ahead. When the queueing times lie around that moment, one picture misses it and is
+  shown twice, and at the next pick two pictures wait.
+- Dropping the older of two waiting pictures, as the first version did (and the word patches of `main`), then lost a
+  picture every time: 9 of 45 at Baseline 720x480, 3 to 7 of 60 at High 800x480, in a repeat and a jump each.
+- Now one waiting picture is kept. The older is dropped when two more wait behind it, or when two have waited at 30
+  picks in a row (`STEADY_PICTURES`). No picture is lost while the times lie around the pick; the price is one frame
+  (33 ms) more on the way for as long as they do. `video_display_waiting` counts the pictures in the port's queue.
+- From its send to the port: High 51 ms, or 85 ms with a picture waiting; Baseline 85 or 118 ms, because the
+  Baseline decoder gives a picture out when the next one's data arrives (`displayDelay` 1).
+
+## Picture over PCI instead of the video port
+
+The host side is not on this branch: io-media's display of these pictures (`aa_pci.c`, switch `/fs/tmpfs/aa_vpci`) and the
+test tool `pciprobe` are in the closed pull request 17 (`git fetch origin pull/17/head`), with their notes.
+
+Desk study of 2026-12-25, measured on the car with `pciprobe` on 2026-12-26. The way from a decoded
+picture to the last captured line takes about 67 ms through the video port (0-33 ms to the next field 1, 17 ms lead, 33 ms for two fields). The
+DSP could write the picture into graphics memory instead.
+
+What is there already:
+
+- A PCI write routine. 0x807c6068 `(dsp address, PCI address, length, direction)` fills DSPMA, PCIMA and PCIMC
+  (0x01c00010-18, written by 0x807d8200): direction 0 starts a read (start code 2), anything else writes the cache
+  back (0x807c38c8) and starts a write (start code 1). Addresses are cut to 4 bytes, one transfer is at most 65532
+  bytes (0x8078c14c), so a picture takes ten.
+- One master engine, owned by the scheduler (0x8079694c), one transfer at a time. Channels have a direction (+84: 0
+  host to DSP, 1 DSP to host, dspwatch's "DSP Push") and a priority (+156, 1 first, up to 5). Audio shares it, so
+  pictures belong on a lower priority. Writing the registers past the scheduler would break its transfers.
+- Transfers that follow each other without a timer: the MASTEROK interrupt handler (0x807967b4, registered in
+  0x807c6348) calls the scheduler itself. The submit routine writes the registers, enables events 6 and 2 (0x807c3e24)
+  and only then starts (0x807d8ea0), but does not clear PCIIS first, so whoever else uses the engine must clear bits 6, 2 and 1, or the next transfer looks finished at once.
+- The graphics chip, the DSP, the USB host and the FPGA are devices on one PCI bus. io-media has the whole graphics
+  memory mapped linearly (`nvma_mem_alloc.cc`: address = `d->base` + offset), so a surface's PCI address is the
+  chip's memory BAR plus that offset.
+- A place to hand the picture over: `nvma_vip_blit` takes a buffer offset and a pitch, and `nvma_vip_read` already
+  branches to our own `aa_vip_read`. NV12 surfaces (`nvma_yuv_surf_create`) have a pitch rounded up to 128 (896 for
+  800 columns) and interleaved chroma. The decoder's planes are 800 and 400 wide and separate. The DSP need
+  not repack them: io-media has a memory copy object of the graphics chip (0x39, `nvma_dev_init.cc`) that copies with
+  a line pitch and could interleave the chroma with an output step of 2. Not tried.
+- The hook in the DSP: 0x807b1758, the H264BP wrapper's call that queues a finished picture (0x807b46c0).
+
+Speed, on the car with Android Auto stopped: 500 pictures of 576000 bytes to graphics memory took 6.18 ms on average,
+5.87 at best and 9.50 at worst (93 MB/s), no wrong words in the last one; to main memory 6.14, 5.88 and 11.96 ms.
+Nine transfers per picture, gaps between them not counted. Only the graphics chip reports itself 66 MHz capable, so
+the bus runs at 33 MHz. 30 pictures a second are 17 MB/s, about a fifth of what the bus gave.
+
+Not settled:
+
+- 0x8001be00-0x80020000, where the added code sits, is unused as far as tested. In the image it lies between the last
+  load record there and a heap of 0x8000 bytes at 0x80020000 (0x808903a0), and nothing points into it. On the car
+  (2026-12-27, `pciprobe -o`) it holds what the memory had at power-on: it repeats every 8 KB with 1.5% of the bits
+  flipped, in every 64-byte block. The sum stayed 5676374f within one power cycle through Android Auto and Bluetooth
+  audio; it differs between power cycles (061a3668 before). Disk, card and DVD playback are not tested.
+- 0x809eac00-0x80f00000 has no load record and no constant address, but it is not blank on the car after an Android
+  Auto session: long runs of values that look like picture samples. Who writes there, and whether still, is open.
+- Audio while pictures are being sent.
+- Telling io-media. A sequence word written after the picture, to the same memory, cannot arrive before it; io-media
+  would poll it once a millisecond as it polls the VIP now. `pciprobe -r` does it this way.
+
+A BMW CIC project (github.com/wdijahah/bmw-cic-mmi, `com/c64avc/shim`, GPL-3.0) sends decoded pictures this way from
+a DM642 to a Fujitsu graphics chip. It starts each piece from the MASTEROK interrupt, gives the engine to a waiting
+transfer between pieces, and writes a sequence number after the picture to a page in host memory. A comment there
+expects 40 MB/s, which would be 14 ms for our picture.
+
+### pcipic
+
+`src/NvDspCodecs/pcipic` is C code added to the improved DSP image (built with GCC for the C64x) that sends each finished
+H264BP picture over PCI. It does nothing until a program on the host asks for pictures, and
+every picture still goes to the video port, so the display path is as before.
+
+- It is one more load record of the improved image, at 0x8001be00: `build.py` compiles `pcipic.c` with GCC, links it
+  against the names of the improved image (`ld -R`) and `tools/dspelf.py` appends it. Its two entries sit at fixed
+  addresses (0x8001bf00, 0x8001bf20, `pcipic.h`); `pcipic_hook.c` calls them from the main code, where the four calls
+  of the transfer scheduler (`NvTransferScheduler.c`) and the two calls that queue a finished H264BP picture
+  (`h264bpdec.c`) go with `IMPROVED`.
+- The host writes `struct pcipic_ctl` (`pcipic.h`) at 0x8001be00 through the DSP's first BAR: PCI addresses of three
+  buffers and a status block, a beat, and the magic last. The beat has to change at least every 200 ms, or the DSP
+  stops sending. The buffers may be freed 200 ms after the magic is cleared, or 300 ms after the last beat.
+- Pictures are 800x480 planar 4:2:2, 768000 bytes, in pieces of 57600: luma, then two chroma planes of 400x480 whose
+  lines come in equal pairs (the decoder's output for the video port). The status block follows with the picture's number,
+  buffer and times. Counters are in `struct pcipic_state` at 0x8001be80.
+- A piece starts only when the stock scheduler has nothing to send, so audio and the H.264 input go first and wait for
+  one piece (0.6 ms) at most. A newer picture replaces one that waits; one older than 40 ms is dropped, because the
+  decoder may reuse its memory. A piece that takes 20 ms is flushed and its picture given up.
+- The kick (0x807968a4) looks at the scheduler's active word and then calls the scheduler with interrupts on. A piece
+  that ends in between lets a stock transfer start there, and a second one would start on top. pcipic looks again with
+  interrupts off.
+- It takes any H264BP picture for 800x480. Do not ask for pictures while something else than Android Auto plays H.264.
+
+`tools/dspsim/pcipic_test.py <image> <tic6x-elf-objdump> [seed]` runs the built image's scheduler, interrupt handlers
+and pcipic in a C64x interpreter with a cache, a PCI engine, stock transfers between the pieces, lost interrupts,
+stuck and aborted transfers, and a host that dies. It compares every picture that arrives and stops when the engine's
+registers are written during a transfer. 64 seeds passed with 576000 bytes a picture, 24 with 768000, 16 with the
+picture serial added; the longest picture took 13 ms, 9 without other transfers. The timing is a model and says
+nothing about audio.
+The improved image built from C (other code for the same source: the stock functions are called by name) passed
+16 of 16 seeds on 2026-12-31, longest picture 12 ms.
+
+Car, 2026-12-27, first image (it took the chroma for 240 lines and sent 576000 bytes; brightness and the half of the
+colour it sent were right): Android Auto on screen, 300 pictures at 29.8 a second, none skipped, dropped or failed,
+longest 7 ms from start to end, no transfer errors on the stock channels. The DSP was busy decoding about 70% of the
+time at 30 pictures a second, so 60 are out of reach.
+
+Car, 2026-12-27, image with 4:2:2 and the serial: Android Auto ran about 20 s without transfer errors, then the whole
+unit froze about 4 s into `pciprobe -r` and needed a reboot. 4:2:2 pictures over PCI are therefore not tested on the
+car. The cause is not proven; what is known:
+
+- The last log line (each one is synced) is at 90.653 s after boot, and aad's 5 s report due at about 90.65 is missing.
+- The tool then read back every pixel of its test surface twice through uncached PCI reads, about 4.1 us each. In the
+  good run (1024x424) keys were slow for the 3.6 s this took. In the bad run (1024x564, 4.7 s) keys were normal until
+  86.65 and slow from 87.28 on, so the reading should have ended at 91.4-92.4, after the freeze. Most likely the DSP
+  had not been asked for a picture yet.
+- The tool now checks about 140 pixels per colour, reads the last picture in 4 KB blocks with pauses, touches DSP memory every
+  20 ms instead of every 1 ms, and syncs a line at each phase. Redirect its output to `/mnt/efs-persist` so that a
+  freeze shows its phase. The new version is built, not run.
+- Another candidate: a DM642 user reported 4-byte host reads of SDRAM that the DSP retried for ever until it was reset
+  (TI E2E thread 28594, no answer). The errata (SPRZ196K) lists no such case, and the stock host code reads and
+  writes DSP memory all the time.
+
+## H.264 High in the improved image
+
+The stock decoders stop at Baseline (H264BP) and Main; CarPlay sends High. The improved image carries c64avc
+(github.com/wdijahah/bmw-cic-mmi, `com/c64avc`, GPL-3.0: the improved image with it is under that licence), a High
+decoder for the DM642 with hand-written C64x kernels. It decodes CABAC streams with I and P pictures, progressive, 4:2:0,
+8 bit; CAVLC, Baseline, B pictures and interlace are rejected.
+
+- The source is not in the repo: `nix/toolchains.nix` fetches it at a fixed commit (`c64avc-src`) and `build.py` compiles it
+  unchanged with TI 5.1.0 `-o3`, far data. Upstream builds with 7.4.24; 5.1.0 has no `__attribute__` (defined away on the
+  command line) and lacks `_mpy2ll`, `_hill` and `_loll`, which `src/NvDspCodecs/c64avc/intrinsics.c` supplies as functions
+  and `c6x.h` there declares (undeclared they return `int` and the 4x4 DC transform is wrong).
+- It is one more load record, 118 KB at 0x80028000, linked by TI's linker with its own run-time helpers. Uninitialised data
+  is in the record as zeros, because nothing runs `.cinit` for it. `avchigh.c` is the glue; it reaches the image through
+  the names in `C64AVC_USES` (`build.py`), and the image reaches it through the two pointers at 0x80028000 (`avchigh.h`).
+- 0x80028000-0x80100000 has no load record, heap or symbol in the image. Whether it is unused on the car is not checked.
+- `h264bpdec_process` asks the glue first. Until an SPS is seen the stock decoder runs. A Baseline SPS (profile 66) keeps
+  it for the session. Any other profile frees the stock algorithm and creates c64avc: 78 KB from `heap_internal` (92 KB
+  in all, shared with audio) and 6 MB from `heap_video`. When that fails, every `process` call fails.
+- A NAL is decoded when the next start code is in the buffer, or when the host packet is complete (`packet_left` 0): the
+  host has to send an access unit as one packet, as Android Auto does. Otherwise the call consumes nothing and sets the
+  low-water mark to what is there, so the task waits for more data.
+- Pictures go out through c64avc's row callback, from internal memory by QDMA into the display frame (planar 4:2:2,
+  800 wide, chroma lines doubled), and are queued like H264BP's, so the video port and pcipic see no difference.
+  Pictures wider than 800 or higher than 480 are decoded but not shown.
+- c64avc writes the QDMA registers itself, with interrupts off for the five writes, and waits by polling a marker copy.
+- Its code runs from SDRAM through the cache; upstream keeps 59 KB of it in internal memory, which is not free here.
+
+Tested in a C64x interpreter outside the repo, from the built image with the framework calls replaced: probe, switch,
+whole and split packets, delete; 800x480 High streams come out bit for bit as ffmpeg decodes them. A picture took 6.4 to
+6.8 million cycles for a quiet stream and 13 to 15 million at 4 Mbit/s, without cache misses and with QDMA at no cost, so
+the car will be slower. Not run on the car or in the emulator. The host side for CarPlay does not exist.
+
 ## C units
 
 - `layout/NvDspCodecs.units`: `address size source [flags]`, one object per file, sorted by address. The object must be
@@ -516,4 +706,5 @@ carry LAME's notice, with the LGPL text in `src/NvDspCodecs/mp3enc/LICENSE`; add
 **CSL** should be 4.32 too: 74 functions of `csldm642.lib` (CSL 2.31.00.16, on the CCS 3.3.83.20 disc) are in the image, its release note gives CGT 4.32 or
 5.1.0 with `-mo -al -k -qq -o3 -ml3`, and 5.1.0 does not make them. Not tried with 4.32 yet.
 
-TI's compiler, sources and libraries are under TI's licence and stay out of the repo.
+TI's compiler, sources and libraries are under TI's licence and stay out of the repo; `src/NvDspCodecs/patches.txt` has the few
+run-time helpers linked into c64avc as compiled code.

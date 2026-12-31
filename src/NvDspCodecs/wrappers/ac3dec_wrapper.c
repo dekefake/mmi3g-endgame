@@ -567,7 +567,7 @@ int ac3dec_process(Codec *codec, unsigned *consumed)
                 }
                 codec->output_block_size = channels << 10;
                 codec->output_bytes = channels << 9;
-                fn_807864dc(codec);
+                codec_output_audio(codec);
             } else {
                 return 0;
             }

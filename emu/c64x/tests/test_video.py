@@ -34,7 +34,7 @@ def planes(pictures, size, count):
 
 def shown(field, expected, size, start):
     """The index of the picture whose rows this field holds, searched from start on; None when it holds none."""
-    parity, _width, y, cb, cr = field
+    parity, pitch, y, cb, cr = field
     width, height = size
     rows = min(FIELD_ROWS, (height - parity + 1) // 2)
 
@@ -43,10 +43,10 @@ def shown(field, expected, size, start):
         for r in range(rows):
             row = 2 * r + parity
             skip = STAMP if row == 0 else 0
-            if y[r * WIDTH + skip:r * WIDTH + width] != luma[row * width + skip:(row + 1) * width]:
+            if y[r * pitch + skip:r * pitch + width] != luma[row * width + skip:(row + 1) * width]:
                 return False
             for plane, wanted in ((cb, blue), (cr, red)):
-                if plane[r * WIDTH // 2:r * WIDTH // 2 + width // 2] != wanted[r * (width // 2):(r + 1) * (width // 2)]:
+                if plane[r * pitch // 2:r * pitch // 2 + width // 2] != wanted[r * (width // 2):(r + 1) * (width // 2)]:
                     return False
         return True
 

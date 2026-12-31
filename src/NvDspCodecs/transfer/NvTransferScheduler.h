@@ -190,6 +190,7 @@ extern int transfer_scheduler_transfer_done(NVTS *pNvTS);
 extern int transfer_scheduler_transfer_error(NVTS *pNvTS);
 extern int transfer_scheduler_kick(NVTS *pNvTS);
 extern int transfer_scheduler_run(NVTS *pNvTS, int in_interrupt);
+extern int pcipic_scheduler_run(NVTS *pNvTS, int in_interrupt);
 extern int transfer_scheduler_update_status(NVTS *pNvTS, NVTS_DEBUG *pDebugStatus);
 
 #endif

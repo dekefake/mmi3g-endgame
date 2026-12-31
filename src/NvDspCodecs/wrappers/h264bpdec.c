@@ -1,28 +1,20 @@
 #line 1 "h264bpdec.c"
 #include "video_codec.h"
+#include "h264bpdec.h"
 
 #define CODEC_TYPE_H264BP 0x1000
 #define VIDEO_CODEC_ID_H264BP 1
 
-typedef struct {
-    Codec codec;
-    VideoHandle *handle;
-    unsigned unknown_508;
-    unsigned short unknown_512;
-    unsigned short width;
-    unsigned short height;
-    VideoParams params;
-    void *input_buffers[3];
-    int input_sizes[3];
-    void *output_buffers[3];
-    int output_sizes[3];
-    XDM_BufDesc input;
-    XDM_BufDesc output;
-    unsigned unknown_840[3];
-    unsigned unknown_852;
-    unsigned frame_needed;
-    unsigned unknown_860;
-} H264BpDecoder;
+#ifdef IMPROVED
+#include "../c64avc/avchigh.h"
+#define MAX_WIDTH 800
+#define FIELD_ORDER 1
+#define QUEUE_PICTURE pcipic_queue_picture
+#else
+#define MAX_WIDTH 720
+#define FIELD_ORDER 0
+#define QUEUE_PICTURE video_display_queue_picture
+#endif
 
 static VideoFrame *h264bpdec_frame;
 
@@ -113,9 +105,12 @@ int h264bpdec_create(Codec *codec)
     params->codec_id = VIDEO_CODEC_ID_H264BP;
     params->forceChromaFormat = 2;
     params->maxHeight = 480;
-    params->maxWidth = 720;
+    params->maxWidth = MAX_WIDTH;
     params->unknown_28 = 5;
     params->unknown_245 = 1;
+#ifdef IMPROVED
+    params->displayDelay = 1;
+#endif
     record_count = functions->algNumAlloc();
     records = nv_mem_calloc(heap_video, record_count * sizeof(IALG_MemRec), 4);
     used_count = functions->algAlloc(params, 0, records);
@@ -130,7 +125,7 @@ int h264bpdec_create(Codec *codec)
     handle->functions->algInit(handle, records, 0, params);
     nv_mem_free(heap_video, records, record_count * sizeof(IALG_MemRec));
     {
-        VideoDynamicParams dynamic_params = { sizeof(VideoDynamicParams), 0, 0, 720, 0, 0 };
+        VideoDynamicParams dynamic_params = { sizeof(VideoDynamicParams), 0, 0, MAX_WIDTH, 0, 0 };
 
         handle->functions->control(handle, XDM_SETPARAMS, &dynamic_params, 0);
         {
@@ -172,6 +167,10 @@ int h264bpdec_delete(Codec *codec)
     VideoHandle *handle = decoder->handle;
     void *dma_functions = var_8093e6f4;
 
+#ifdef IMPROVED
+    if (AVCHIGH->remove(codec))
+        return 0;
+#endif
     codec_event_pool_free(codec, VIDEO_EVENT_COUNT, heap_video);
     codec_base_free(codec, heap_video);
     if (codec->created == 1) {
@@ -190,6 +189,7 @@ int h264bpdec_delete(Codec *codec)
     return 0;
 }
 
+#ifndef IMPROVED
 int h264bpdec_find_start_code(unsigned char *data, unsigned size, unsigned char **start, unsigned *length)
 {
     unsigned char *position = data;
@@ -212,6 +212,7 @@ int h264bpdec_find_start_code(unsigned char *data, unsigned size, unsigned char 
     }
     return result;
 }
+#endif
 
 int h264bpdec_process(Codec *codec, unsigned *consumed)
 {
@@ -227,6 +228,10 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
     unsigned short pts_valid = 0;
     long long pts = 0;
 
+#ifdef IMPROVED
+    if (AVCHIGH->process(codec, consumed, &result))
+        return result;
+#endif
     if (!codec->flush) {
         av_stream_get_pts(codec, 0, &pts_valid, &pts);
         if (decoder->frame_needed) {
@@ -270,9 +275,9 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             h264bpdec_frame->scan = 3;
             h264bpdec_frame->pts = out_args.outputID;
             h264bpdec_frame->pts_valid = h264bpdec_frame->pts ? 1 : 0;
-            h264bpdec_frame->field_order = 0;
+            h264bpdec_frame->field_order = FIELD_ORDER;
             h264bpdec_frame->unknown_14 = 0;
-            video_display_queue_picture(codec, h264bpdec_frame);
+            QUEUE_PICTURE(codec, h264bpdec_frame);
             decoder->frame_needed = 1;
             out_args.display_count--;
             if (out_args.display_count) {
@@ -311,9 +316,9 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             h264bpdec_frame->scan = 3;
             h264bpdec_frame->pts = out_args.outputID;
             h264bpdec_frame->pts_valid = h264bpdec_frame->pts ? 1 : 0;
-            h264bpdec_frame->field_order = 0;
+            h264bpdec_frame->field_order = FIELD_ORDER;
             h264bpdec_frame->unknown_14 = 0;
-            video_display_queue_picture(codec, h264bpdec_frame);
+            QUEUE_PICTURE(codec, h264bpdec_frame);
             decoder->frame_needed = 1;
         }
         codec->flush = 0;

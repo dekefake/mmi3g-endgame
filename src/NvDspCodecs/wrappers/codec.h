@@ -147,7 +147,7 @@ typedef struct Codec {
     unsigned frame_sizes_created;
     unsigned unknown_216;
     TransferChannel *channel;
-    unsigned unknown_224;
+    unsigned packet_left;
     unsigned unknown_228[30];
     PlaybackState *playback;
     unsigned short flush;

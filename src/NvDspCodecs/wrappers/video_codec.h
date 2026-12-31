@@ -143,6 +143,7 @@ extern int video_display_open(Codec *codec, unsigned frame_rate, unsigned short 
 extern int video_display_close(Codec *codec);
 extern int video_display_get_frame(Codec *codec, VideoFrame **frame);
 extern int video_display_queue_picture(Codec *codec, VideoFrame *frame);
+extern int pcipic_queue_picture(Codec *codec, VideoFrame *frame);
 extern void av_stream_get_pts(Codec *codec, unsigned size, unsigned short *valid, long long *pts);
 
 extern void decoder_dma_configure();

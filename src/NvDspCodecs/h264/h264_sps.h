@@ -3,6 +3,12 @@
 
 #include "h264_bitstream.h"
 
+#if defined(IMPROVED) && !defined(H264_MAIN)
+#define WIDTH_IN_MBS_LIMIT 51
+#else
+#define WIDTH_IN_MBS_LIMIT 46
+#endif
+
 typedef struct {
     unsigned cpb_count;
     unsigned char bit_rate_scale;

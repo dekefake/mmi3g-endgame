@@ -51,6 +51,6 @@ extern void av_audio_set_start_pts(Codec *codec, unsigned consumed);
 extern void mixer_hold_streams(AudioInput **inputs, int unknown_388, unsigned short *count);
 extern void mixer_convert_mode(unsigned channel_mask, void *unknown_52);
 extern void mixer_store_atomic(void *stream, int count);
-extern void fn_807864dc(Codec *codec);
+extern void codec_output_audio(Codec *codec);
 
 #endif

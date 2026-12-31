@@ -176,7 +176,7 @@ int sbcdec_process(Codec *codec, unsigned *consumed)
                 }
                 codec->output_block_size = input->channels << 10;
                 codec->output_bytes = info.output_bytes;
-                fn_807864dc(codec);
+                codec_output_audio(codec);
             } else {
                 ticks = info.output_bytes * 1000 / info.sample_rate;
                 SEM_pend(var_8081cd84, ticks);

@@ -1,7 +1,9 @@
 # NvDspCodecs.elf: the patches
 
-`src/NvDspCodecs/patches.txt` holds every change to the stock DSP image (`etc/NvDspCodecs.elf`, efs-system, 3G High
-only): address, old word, new word, comment. `tools/dsp_patch.py` applies it and stops when an old word does not match.
+Until 2027-01-01 `src/NvDspCodecs/patches.txt` held every change to the stock DSP image (`etc/NvDspCodecs.elf`,
+efs-system, 3G High only) as address, old word, new word, comment. The same changes are now C under `IMPROVED` in
+`src/NvDspCodecs` ("Improved image" in `research/NvDspCodecs.md`), and `patches.txt` is the built image's difference from
+the stock file. This file keeps why each change is there; its addresses are those of the word-patched image.
 What the DSP is and how fast it runs is under "Decode hardware" in `research/ANDROID-AUTO.md`.
 
 | Addresses | What it does | Explained in |

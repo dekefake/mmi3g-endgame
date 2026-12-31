@@ -76,6 +76,7 @@ class Image:
     def __init__(self, found, layout, names):
         self.names = names
         self.aliases = []
+        self.changed, self.room = set(), []
         self.sections, self.text, self.labels = [], {}, set()
         for (name, address, size, kind), (at, blob) in zip(layout, found, strict=True):
             if (address, size) != (at, len(blob)):
@@ -100,6 +101,13 @@ class Image:
     def kind(self, address):
         i = bisect.bisect_right(self.starts, address) - 1
         return self.spans[i][2] if i >= 0 and address < self.spans[i][1] else None
+
+    def freed(self, address):
+        return any(start <= address < end for start, end in self.room)
+
+    def instruction(self, address):
+        line = self.text.get(address)
+        return bool(line) and "<undefined" not in line and "unknown" not in line
 
     def known(self, address):
         kind = self.kind(address)
@@ -156,6 +164,8 @@ def head(name, address, kind):
 
 def include(image, start, size, stem):
     lines = ["\t.global " + stem, '\t.include "%s.s"' % stem]
+    if stem in image.changed:
+        return lines
     if start in image.first:
         lines += ["\t.global " + image.first[start], "\t.set %s, %s" % (image.first[start], stem)]
     for at in sorted(a for a in image.labels if start < a < start + size):
@@ -173,6 +183,10 @@ def code(image, name, address, blob, raw, taken=()):
         if at in inside:
             if at == inside[at][0]:
                 lines += include(image, *inside[at])
+            joined = False
+            continue
+        if taken and image.freed(at):
+            lines.append("\t.word 0")
             joined = False
             continue
         if at in image.labels:
@@ -197,11 +211,15 @@ def data(image, name, address, blob, taken=()):
     marks = sorted({address, address + len(blob)}
                    | {a for a in image.labels if address <= a < address + len(blob)}
                    | {a for p in image.pairs if address <= p < address + len(blob) for a in (p, p + 4)}
-                   | {a for start, (size, _) in taken.items() for a in (start, start + size)})
+                   | {a for start, (size, _) in taken.items() for a in (start, start + size)}
+                   | {a for span in image.room for a in span if address <= a <= address + len(blob)})
     marks = [a for a in marks if a not in covered]
     for start, end in zip(marks, marks[1:]):
         if start in taken:
             lines += include(image, start, *taken[start])
+            continue
+        if image.freed(start):
+            lines.append("\t.zero %d" % (end - start))
             continue
         if start in image.labels:
             lines += ["\t.global " + image.symbol(start), image.symbol(start) + ":"]
@@ -248,8 +266,7 @@ def packet_heads(blob, address, raw):
 
 
 def settle(image, name, address, blob, path, taken):
-    raw = {address + i for i in range(0, len(blob) - 3, 4)
-           if not image.text.get(address + i) or "<undefined" in image.text[address + i] or "unknown" in image.text[address + i]}
+    raw = {address + i for i in range(0, len(blob) - 3, 4) if not image.instruction(address + i)}
     with tempfile.TemporaryDirectory() as work:
         for _ in range(40):
             raw = packet_heads(blob, address, raw)
@@ -282,6 +299,51 @@ def functions(path):
         yield address, size, ticoff.unit_name(source, section), source, flags
 
 
+def room(dropped, taken):
+    spans = []
+    for start, end in dropped:
+        for at, size, *_ in sorted(u for u in taken if start <= u[0] < end):
+            spans.append((start, at))
+            start = at + size
+        spans.append((start, end))
+    return [(start, end) for start, end in spans if start < end]
+
+
+def plain_references(image, dropped, taken):
+    inside = lambda value: any(start <= value < end for start, end in dropped)
+    compiled = {at for start, size, *_ in taken for at in range(start & ~3, start + size, 4)}
+    found = []
+    for name, address, blob, kind in image.sections:
+        lows = {}
+        for at in range(address + -address % 4, address + len(blob) - 3, 4):
+            value = struct.unpack_from("<I", blob, at - address)[0]
+            low, high = MVK.match(image.text.get(at, "")), MVKH.match(image.text.get(at, ""))
+            if low:
+                lows[low[5]] = int(low[4])
+            if at in compiled or image.pairs.get(at) == value and kind == "data":
+                continue
+            if inside(value) and not image.instruction(at) or high and high[5] in lows and at not in image.pairs and inside(int(high[4], 0) & 0xffff0000 | lows[high[5]] & 0xffff):
+                found.append(at)
+    return found
+
+
+def variant(image, path, taken):
+    stock, changed = path.partition("+")[0], ticoff.changed(path)
+    if not changed:
+        return
+    dropped = [(a, a + size) for a, size, source, section, _ in ticoff.functions(stock) if (source, section) in changed]
+    dropped = [(start, end) for start, end in dropped if image.kind(start)]
+    image.changed = {ticoff.unit_name(source, section) for source, section in changed}
+    image.room = room(dropped, taken)
+    for start, size, stem, *_ in taken:
+        if stem in image.changed and not any(a <= start and start + size <= e for a, e in dropped):
+            raise SystemExit("%s: %08x+%x is not in room that the changed files leave" % (stem, start, size))
+    stale = [name for at, name in image.aliases if any(a <= at < e for a, e in dropped)]
+    plain = plain_references(image, dropped, taken)
+    if stale or plain:
+        raise SystemExit("changed files are referred to by a plain number: %s" % " ".join(stale + ["%08x" % at for at in plain]))
+
+
 def script(image):
     lines = ["SECTIONS", "{"]
     for name, address, blob, kind in sorted(image.sections, key=lambda s: s[1]):
@@ -304,17 +366,22 @@ def main():
     args = p.parse_args()
     taken = [*units(args.units), *functions(args.functions)]
     named = dict(symbols(args.symbols))
-    names = {**named, **{start: stem for start, _, stem, *_ in taken}}
+    changed = {ticoff.unit_name(source, section) for source, section in ticoff.changed(args.functions)}
+    names = {**named, **{start: stem for start, _, stem, *_ in taken if stem not in changed}}
     if len(set(names.values())) != len(names):
         raise SystemExit("a name is used twice: %s" % ", ".join(sorted({n for n in names.values() if list(names.values()).count(n) > 1})))
     image = Image(records(open(args.elf, "rb").read()), sections(args.layout), names)
     image.labels |= set(names)
     image.aliases = [*aliases(args.symbols)]
-    image.first = {start: named[start] for start, _, stem, *_ in taken if named.get(start, stem) != stem}
+    image.first = {start: named[start] for start, _, stem, *_ in taken if named.get(start, stem) != stem and stem not in changed}
     taken = [unit for unit in taken if image.kind(unit[0])]
     for start, size, stem, *_ in taken:
         if not any(a <= start and start + size <= a + len(b) for _, a, b, _ in image.sections):
             raise SystemExit("%s: %08x+%x is not inside one section" % (stem, start, size))
+    for (start, size, stem, *_), (after, _, other, *_) in zip(sorted(taken), sorted(taken)[1:]):
+        if start + size > after:
+            raise SystemExit("%s and %s overlap" % (stem, other))
+    variant(image, args.functions, taken)
     os.makedirs(args.out, exist_ok=True)
 
     def one(section):

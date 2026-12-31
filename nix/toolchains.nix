@@ -419,4 +419,10 @@ rec {
       "$wibo/bin/wibo $out/libexec/cl6x.exe" > $out/bin/cl6x
     chmod 755 $out/bin/cl6x
   '';
+  c64avc-src = pkgs.fetchFromGitHub {
+    owner = "wdijahah";
+    repo = "bmw-cic-mmi";
+    rev = "bc395d9ae39124113efd65e2b0f1524db728eba4";
+    hash = "sha256-0fKiBD+AdfpbW8wcZ0i2B6h85IaaKXurHEXRwaB5qgo=";
+  };
 }

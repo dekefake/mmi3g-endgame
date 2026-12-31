@@ -540,7 +540,7 @@
 80784040 audio_decoder_task
 80784d68 codec_fetch_bitstream
 80785b4c audio_encoder_task
-807864dc fn_807864dc
+807864dc codec_output_audio
 80786ec4 video_decoder_task
 80787ea0 sbc_add
 80787ec4 sbc_sadd

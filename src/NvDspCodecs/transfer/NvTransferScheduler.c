@@ -9,6 +9,11 @@
 #define TICKS_PER_SECOND 1000
 #define DEBUG_MAGIC_0 0x53434844
 #define DEBUG_MAGIC_1 0x4c524454
+#ifdef IMPROVED
+#define SCHEDULER_RUN pcipic_scheduler_run
+#else
+#define SCHEDULER_RUN transfer_scheduler_run
+#endif
 
 extern void pci_transfer_hook_interrupts(NVTS *pNvTS);
 extern void debug_status_flush(void);
@@ -351,7 +356,7 @@ int transfer_scheduler_tick(NVTS *pNvTS)
     if (pNvTS->timer_running) {
         if (pNvTS->busy)
             pNvTS->busy_ticks++;
-        transfer_scheduler_run(pNvTS, 1);
+        SCHEDULER_RUN(pNvTS, 1);
     }
     return TS_OK;
 }
@@ -361,7 +366,7 @@ int transfer_scheduler_transfer_done(NVTS *pNvTS)
 {
     assert(pNvTS != 0);
     pNvTS->done_interrupts++;
-    transfer_scheduler_run(pNvTS, 1);
+    SCHEDULER_RUN(pNvTS, 1);
     return TS_OK;
 }
 
@@ -370,7 +375,7 @@ int transfer_scheduler_transfer_error(NVTS *pNvTS)
 {
     assert(pNvTS != 0);
     pNvTS->error_interrupts++;
-    transfer_scheduler_run(pNvTS, 1);
+    SCHEDULER_RUN(pNvTS, 1);
     return TS_OK;
 }
 
@@ -381,7 +386,7 @@ int transfer_scheduler_kick(NVTS *pNvTS)
     if (ts_semaphore_pend(&pNvTS->sem, SCHEDULER_TIMEOUT))
         return TS_ERROR;
     if (!pNvTS->busy)
-        transfer_scheduler_run(pNvTS, 0);
+        SCHEDULER_RUN(pNvTS, 0);
     ts_semaphore_post(&pNvTS->sem);
     return TS_OK;
 }

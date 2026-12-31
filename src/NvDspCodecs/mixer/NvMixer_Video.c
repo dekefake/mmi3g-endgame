@@ -5,9 +5,20 @@
 #define DISPLAY_PORT 2
 #define DISPLAY_525_60 0
 #define DISPLAY_625_50 2
+#ifdef IMPROVED
+#define DISPLAY_WIDTH 800
+#else
 #define DISPLAY_WIDTH 720
+#endif
 #define DISPLAY_BUFFERS 6
 #define TICKS_PER_SECOND 90000.0f
+#ifdef IMPROVED
+#define TICKS_PER_PERIOD (TICKS_PER_SECOND / 2.0f)
+#define FIELDS(rate) (rate)
+#else
+#define TICKS_PER_PERIOD TICKS_PER_SECOND
+#define FIELDS(rate) (rate * 2.0f)
+#endif
 
 #define SUCCEEDED(status) ((status) == IOM_COMPLETED)
 #define REPORT_STATE(display, value) do { \
@@ -33,18 +44,18 @@ VideoPortParams port_params = { 0, 0, 0, 0, -1, -1 };
 VideoDisplayParams params_525 = {
     0, 4, 0, 0, 1, 0, 0, 0, 1, 0,
     858, 525,
-    0, 0, 720, 240,
-    0, 0, 720, 240,
-    720, 856,
-    720, 1, 720, 21,
+    0, 0, DISPLAY_WIDTH, 240,
+    0, 0, DISPLAY_WIDTH, 240,
+    DISPLAY_WIDTH, 856,
+    DISPLAY_WIDTH, 1, DISPLAY_WIDTH, 21,
     360, 263, 360, 284,
-    720, 1, 360, 263,
+    DISPLAY_WIDTH, 1, 360, 263,
     736, 800,
     736, 4, 736, 7,
     307, 266, 307, 269,
     16, 235, 16, 240,
     16, 128, 128,
-    0, 0, 90, 6, 128, 1, 0, 1, 8
+    0, 0, DISPLAY_WIDTH / 8, 6, 128, 1, 0, 1, 8
 };
 VideoDisplayParams params_625 = {
     0, 4, 0, 0, 1, 0, 0, 0, 1, 0,
@@ -129,12 +140,12 @@ int video_display_open(VideoDisplay *display, int rate_code, unsigned short heig
         ticks = 1800;
     } else if (rate == 24.0f) {
         state.standard = DISPLAY_525_60;
-        ticks = TICKS_PER_SECOND / (rate * 2.0f);
+        ticks = TICKS_PER_PERIOD / FIELDS(rate);
     } else {
         state.standard = DISPLAY_525_60;
         state.interlaced = 0;
         state.repeat_count = 30.0f / rate;
-        ticks = TICKS_PER_SECOND / (rate * 2.0f * state.repeat_count);
+        ticks = TICKS_PER_PERIOD / (FIELDS(rate) * state.repeat_count);
     }
     if (height > 480 && rate != 25.0f) {
         state.standard = DISPLAY_625_50;
@@ -222,6 +233,18 @@ int video_display_flush(void)
     return 0;
 }
 
+#ifdef IMPROVED
+unsigned video_display_waiting(void)
+{
+    QUE_Elem *queue = &state.channel->qIn;
+    QUE_Elem *elem;
+    unsigned count = 0;
+
+    for (elem = queue->next; elem != queue; elem = elem->next)
+        count += ((VideoFrame *)elem)->first_field;
+    return count;
+}
+#else
 #line 366
 void video_display_expand_pitch(VideoFrame *frame, unsigned short width, unsigned short height)
 {
@@ -252,6 +275,7 @@ void video_display_expand_pitch(VideoFrame *frame, unsigned short width, unsigne
     }
     DAT_wait(-1);
 }
+#endif
 
 int video_display_queue_field(VideoDisplay *display, VideoFrame *frame, unsigned short scan, int first, int last)
 {

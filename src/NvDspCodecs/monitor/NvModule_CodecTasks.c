@@ -8,6 +8,12 @@
         debug_status_update(&(codec)->status); \
     }
 
+#ifdef IMPROVED
+#define VIDEO_REQUEST_SIZE 32
+#else
+#define VIDEO_REQUEST_SIZE 0x10000
+#endif
+
 #define CODEC_ERROR(event) (debug_event_send((event) | stream_id << 24, stream_id), assert(0))
 
 void audio_decoder_task(Codec *codec)
@@ -570,7 +576,7 @@ void video_decoder_task(Codec *codec)
     CodecBase *base = (CodecBase *)codec;
     AvMixer *mixer;
     U32 ticks = 100;
-    int size = 0x10000;
+    int size = VIDEO_REQUEST_SIZE;
     U32 consumed = 0;
     U32 frames = 0;
     U32 draining = 0;
@@ -608,7 +614,11 @@ void video_decoder_task(Codec *codec)
                     transfer_channel_bytes_available(codec->channel, &available);
                     CODEC_STEP(codec, STEP_FETCH);
                     codec_fetch_bitstream(codec, available);
+#ifdef IMPROVED
+                    codec->threshold = video_low_water(codec);
+#else
                     codec->threshold = codec->low_water;
+#endif
                     CODEC_STEP(codec, STEP_FETCHED);
                     break;
                 case CODEC_STATE_FLUSHED:
