@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+#ifndef C64X_HARNESS_H
+#define C64X_HARNESS_H
+
+#include <stdint.h>
+#include <stdio.h>
+
+#include "c64x.h"
+
+#define DSP_L2_SIZE 0x40000u
+#define DSP_SDRAM_BASE 0x80000000u
+#define DSP_SDRAM_SIZE 0x2000000u
+#define DSP_STATIC_BASE 0x809d8a60u
+#define DSP_STACK_TOP 0x81fffff0u
+#define DSP_RETURN 0xfffffe00u
+
+typedef struct Dsp Dsp;
+typedef uint32_t DspStub(Dsp *d, void *opaque);
+
+struct Dsp {
+    C64xCpu cpu;
+    uint8_t *l2, *sdram;
+    FILE *trace;
+    uint32_t seen[C64X_NREGS];
+    struct {
+        DspStub *fn;
+        void *opaque;
+        uint32_t value;
+    } stubs[256];
+    unsigned nstubs;
+    char error[320];
+};
+
+Dsp *dsp_new(const char *elf, int check);
+void dsp_free(Dsp *d);
+/* Runs c_int00 up to its call of _auto_init and copies .cinit as that would; the BIOS start is left out. */
+int dsp_startup(Dsp *d, uint32_t entry, uint64_t max_cycles);
+int dsp_call(Dsp *d, uint32_t address, const uint32_t *args, unsigned nargs, uint64_t max_cycles, uint64_t *result);
+void dsp_stub(Dsp *d, uint32_t address, DspStub *fn, void *opaque, uint32_t value);
+uint8_t *dsp_ptr(Dsp *d, uint32_t address, uint32_t size);
+uint32_t dsp_reg(Dsp *d, unsigned reg);
+void dsp_set_reg(Dsp *d, unsigned reg, uint32_t value);
+void dsp_set_trace(Dsp *d, int on);
+const char *dsp_error(Dsp *d);
+uint64_t dsp_cycles(Dsp *d);
+uint64_t dsp_insns(Dsp *d);
+
+#endif
