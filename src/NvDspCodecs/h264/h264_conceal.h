@@ -50,7 +50,7 @@ void h264bp_conceal_frame(unsigned width, unsigned height, const unsigned short 
                           BlockMotion *motion, void *unknown_218, int *frame_luma_counts, PictureBuffer *reference,
                           unsigned char num_references, H264Decoder *decoder);
 
-void fn_809227c0(int index, unsigned short column, unsigned short row, unsigned columns, unsigned short rows, MbCounts *counts,
+void fn_809227c0(int index, unsigned short column, unsigned short row, int columns, unsigned short rows, MbCounts *counts,
                  FrameState *frame, int width, ConcealBuffers *area, void *dma);
 void fn_80922a20(int index, unsigned short column, unsigned short row, int columns, unsigned short rows, const MbCounts *counts,
                  int *frame_luma_counts, const FrameState *frame, int width, ConcealBuffers *area, void *dma);

@@ -45,28 +45,39 @@ typedef struct {
     unsigned char unknown_15;
     unsigned char topleft_mbtype;
     unsigned char unknown_17[37];
-    MbNeighbour *curmb;
     MbNeighbour *left_mb;
     MbNeighbour *top_mb;
-    MbNeighbour *top_left_mb;
+    MbNeighbour *top_right_mb;
+    MbNeighbour *unknown_48;
 } MbPosition;
 
-int h264mp_get_mb_info_cavlc_nonmbaff(H264Decoder *decoder, const unsigned short cur_mb_address, MbPosition *cur_mb_info,
+unsigned char h264mp_read_bit(Bitstream *bits);
+void h264mp_get_mbaff_neighbours(H264Decoder *decoder, MbPosition *restrict cur_mb_info, unsigned char cur_mb_field);
+
+int h264mp_get_mb_info_cavlc_nonmbaff(H264Decoder *decoder, const unsigned short cur_mb_address, MbPosition *restrict cur_mb_info,
                                       unsigned mbskip_run)
 {
-    unsigned short mb_x;
-    unsigned short mb_y;
-    unsigned char mb_ngbr_avail = 0;
-    unsigned short frm_width_in_mb = decoder->width_in_mbs;
-    short prev_slice_mbx = decoder->prev_slice_mbx;
-    unsigned short top_right_mask = 0x5750;
-    unsigned short top_left_mask = 0xEEE0;
-    MbNeighbour *cur_mb = ++decoder->cur_mb;
-    MbNeighbour *top_mb_row;
+    unsigned short top_right_mask;
     unsigned char topleft_mbtype;
+    MbNeighbour *top_mb_row;
+    MbNeighbour *cur_mb;
+    MbNeighbour *top_mb;
+    short prev_slice_mbx;
+    unsigned short top_left_mask;
+    unsigned short mb_y;
+    unsigned short mb_x;
+    unsigned short frm_width_in_mb;
+    unsigned char mb_ngbr_avail;
 
-    mb_x = decoder->mb_x;
+    frm_width_in_mb = decoder->width_in_mbs;
     mb_y = decoder->mb_y;
+    prev_slice_mbx = decoder->prev_slice_mbx;
+    cur_mb = decoder->cur_mb + 1;
+    decoder->cur_mb = cur_mb;
+    mb_ngbr_avail = 0;
+    top_right_mask = 0x5750;
+    top_left_mask = 0xEEE0;
+    mb_x = decoder->mb_x;
 
     mb_x++;
     if (mb_x == frm_width_in_mb) {
@@ -76,48 +87,141 @@ int h264mp_get_mb_info_cavlc_nonmbaff(H264Decoder *decoder, const unsigned short
     if (mb_y > decoder->prev_slice_mby) {
         if (mb_y > (decoder->prev_slice_mby + 1))
             prev_slice_mbx = -1;
-
         if (mb_x > prev_slice_mbx) {
             mb_ngbr_avail |= 4;
             top_right_mask |= 7;
             top_left_mask |= 14;
         }
-
         if ((mb_x > (prev_slice_mbx - 1)) && (mb_x != (frm_width_in_mb - 1))) {
             mb_ngbr_avail |= 8;
             top_right_mask |= 8;
         }
-
         if (mb_x > (prev_slice_mbx + 1)) {
             mb_ngbr_avail |= 2;
             top_left_mask |= 1;
         }
         prev_slice_mbx = -1;
     }
+    cur_mb_info->topmb = 1;
     if (mb_x > (prev_slice_mbx + 1)) {
         mb_ngbr_avail |= 1;
         top_left_mask |= 0x1110;
     }
     top_mb_row = (MbNeighbour *)decoder->unknown_558;
     cur_mb_info->mbx = mb_x;
+    top_mb = top_mb_row + mb_x;
     cur_mb_info->mby = mb_y;
     cur_mb_info->top_right_avail_mask = top_right_mask;
     topleft_mbtype = decoder->topleft_mbtype;
-    decoder->topleft_mbtype = top_mb_row[mb_x].mb_type;
-    ((unsigned char *)decoder->slice_map)[(mb_y + 1) * (frm_width_in_mb + 2) + mb_x + 1] = 1;
+    decoder->topleft_mbtype = top_mb->mb_type;
+    cur_mb_info->unknown_48 = top_mb;
+    ((unsigned char *)decoder->slice_map)[(int)((mb_y + 1) * (frm_width_in_mb + 2)) + (mb_x + 1)] = 1;
     decoder->sub_mb_offset += 16;
-    cur_mb_info->left_mb = top_mb_row + mb_x;
-    decoder->mb_x = mb_x;
+    cur_mb_info->top_mb = top_mb;
+    cur_mb_info->top_right_mb = top_mb + 1;
     decoder->mb_y = mb_y;
-    cur_mb_info->curmb = cur_mb - 1;
+    decoder->mb_x = mb_x;
+    cur_mb_info->left_mb = cur_mb - 1;
     decoder->mb_ngbr_availability = mb_ngbr_avail;
     cur_mb->mb_fld = decoder->cur_mb_fld_dec_flag;
     cur_mb_info->topleft_mbtype = topleft_mbtype;
-    cur_mb_info->top_left_mb = top_mb_row + mb_x;
-    cur_mb_info->topmb = 1;
     cur_mb_info->mb_ngbr_availability = mb_ngbr_avail;
     cur_mb_info->mb_field_decoding_flag = decoder->cur_mb_fld_dec_flag;
     cur_mb_info->top_left_avail_mask = top_left_mask;
-    cur_mb_info->top_mb = top_mb_row + mb_x + 1;
+    return 0;
+}
+
+int h264mp_get_mb_info_cavlc_mbaff(H264Decoder *decoder, const unsigned short cur_mb_address, MbPosition *restrict cur_mb_info,
+                                   int mbskip_run)
+{
+    unsigned short mb_x;
+    unsigned short mb_y;
+    unsigned char mb_ngbr_avail = 0;
+    unsigned short frm_width_in_mb = decoder->width_in_mbs;
+    unsigned char top_mb = 1 - (cur_mb_address & 1);
+    short prev_slice_mbx = decoder->prev_slice_mbx;
+    unsigned char cur_mb_field = 0;
+    unsigned short top_right_mask = 0x5750;
+    unsigned short top_left_mask = 0xEEE0;
+    MbNeighbour *cur_mb;
+    mb_x = decoder->mb_x;
+    mb_y = decoder->mb_y;
+    decoder->cur_mb++;
+    cur_mb = decoder->cur_mb;
+
+    if (top_mb) {
+        mb_x++;
+        if (mb_x == frm_width_in_mb) {
+            mb_x = 0;
+            mb_y += 2;
+        }
+        if (mb_y > decoder->prev_slice_mby) {
+            if (mb_y > (decoder->prev_slice_mby + 2))
+                prev_slice_mbx = -1;
+
+            if (mb_x > prev_slice_mbx) {
+                mb_ngbr_avail |= 4;
+                cur_mb_field = ((MbNeighbour *)decoder->unknown_558)[mb_x << 1].mb_fld;
+                top_right_mask |= 7;
+                top_left_mask |= 14;
+            }
+
+            if ((mb_x > (prev_slice_mbx - 1)) && (mb_x != (frm_width_in_mb - 1))) {
+                mb_ngbr_avail |= 8;
+                top_right_mask |= 8;
+            }
+
+            if (mb_x > (prev_slice_mbx + 1)) {
+                mb_ngbr_avail |= 2;
+                top_left_mask |= 1;
+            }
+            prev_slice_mbx = -1;
+        }
+        if (mb_x > (prev_slice_mbx + 1)) {
+            mb_ngbr_avail |= 1;
+            cur_mb_field = cur_mb[-2].mb_fld;
+            top_left_mask |= 0x1110;
+        }
+        if (mbskip_run <= 1)
+            cur_mb_field = h264mp_read_bit(decoder->bits);
+
+        decoder->cur_mb_fld_dec_flag = cur_mb_field;
+        decoder->top_left_mask = top_left_mask;
+        decoder->top_right_mask = top_right_mask;
+    } else {
+        mb_ngbr_avail = decoder->mb_ngbr_availability;
+        cur_mb_field = decoder->cur_mb_fld_dec_flag;
+        top_left_mask = decoder->top_left_mask;
+        top_right_mask = decoder->top_right_mask;
+
+        if (!cur_mb_field) {
+            mb_ngbr_avail |= 4;
+            top_right_mask |= 7;
+            top_left_mask |= 14;
+            mb_ngbr_avail &= 0xF7;
+            top_right_mask &= (unsigned short)(~8);
+
+            if (mb_ngbr_avail & 1) {
+                mb_ngbr_avail |= 2;
+                top_left_mask |= 0x1110;
+                top_left_mask |= 1;
+            }
+        }
+    }
+
+    ((unsigned char *)decoder->slice_map)[(unsigned)((mb_y + !top_mb + 1) * (frm_width_in_mb + 2)) + mb_x + 1] = 1;
+    decoder->mb_y = mb_y;
+    decoder->mb_x = mb_x;
+    cur_mb_info->mbx = mb_x;
+    cur_mb_info->mby = mb_y;
+    cur_mb_info->topmb = top_mb;
+    decoder->sub_mb_offset += 16;
+    decoder->mb_ngbr_availability = mb_ngbr_avail;
+    cur_mb_info->mb_ngbr_availability = mb_ngbr_avail;
+    cur_mb_info->mb_field_decoding_flag = cur_mb_field;
+    cur_mb_info->top_left_avail_mask = top_left_mask;
+    cur_mb_info->top_right_avail_mask = top_right_mask;
+    decoder->cur_mb->mb_fld = cur_mb_field;
+    h264mp_get_mbaff_neighbours(decoder, cur_mb_info, cur_mb_field);
     return 0;
 }
