@@ -5,8 +5,8 @@ orig = "efs-system_41/lsd/libhybrid.so"
 
 EGL = "libGLES_CM.so.1", "libEGL.so.6"
 HIGH = ["", "hnav"], "20080626", "hb_high", EGL
-VARIANTS = {"hnav": HIGH, "hnav-us": HIGH, "hnav-cn": (["hnav", "", "hnav-cn"], "20080703", "hb_high", EGL),
-            "bnav": (["", "bnav"], "20081127", "hb_basic", ())}
+VARIANTS = {"hnav-eu": HIGH, "hnav-us": HIGH, "hnav-cn": (["hnav", "", "hnav-cn"], "20080703", "hb_high", EGL),
+            "bnav-eu": (["", "bnav"], "20081127", "hb_basic", ())}
 ZLIB_FOLDER = ".cache/zlib-1.2.2"
 ZLIB = ("zlib-1.2.2.tar.gz", "ebb6f4ded5d95b9c4915c60b53926e4268c4ff06079a4ee15b1714df16d61881",
         "https://zlib.net/fossils/zlib-1.2.2.tar.gz",

@@ -2,7 +2,7 @@ import listed
 
 out = "io-media-generic"
 orig = "ifs-root_41/mnt/ifs-root/sbin/io-media-generic"
-fw = "bnav"
+fw = "bnav-eu"
 differs = "Bluetooth time, track and pause events, layout/io-media-generic.pinned"
 
 LINK = "layout/io-media-generic.link"

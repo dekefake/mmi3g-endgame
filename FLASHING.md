@@ -4,22 +4,22 @@ How a card built here gets onto the 3G High (K0257). Installing a release is in 
 
 ## Card
 
-- `make fw hnav` packs the card into `out/build-hnav/fw/card`: `metainfo2.txt`, `MU9307`, `MU9308` (65 MB). It replaces
+- `make fw hnav-eu` packs the card into `out/build-hnav-eu/fw/card`: `metainfo2.txt`, `MU9307`, `MU9308` (65 MB). It replaces
   `ifs-root` and `efs-system` only.
 - The update offers a module whose version is higher than the installed one. The card's metainfo sets
   `checkUpdate` in the `ifs-root` and `efs-system` sections, which selects those two whatever version is installed,
   the same one included. The sections of the first unit (MU9307, MU9303) are links to the second's, and the update
   follows them.
-- `make restore hnav` writes `out/build-hnav/HNav_EU_K0257_6_D1_restore.zip`, `make restore hnav-us`
+- `make restore hnav-eu` writes `out/build-hnav-eu/HNav_EU_K0257_6_D1_restore.zip`, `make restore hnav-us`
   `out/build-hnav-us/HNav_US_K0133_3_D1_restore.zip`, `make restore hnav-cn`
-  `out/build-hnav-cn/HNav_CN_K0377_restore.zip` and `make restore bnav`
-  `out/build-bnav/BNav_EU_K0260_1_D1_restore.zip`: the stock update with `checkIfNotEqual`, which
+  `out/build-hnav-cn/HNav_CN_K0377_restore.zip` and `make restore bnav-eu`
+  `out/build-bnav-eu/BNav_EU_K0260_1_D1_restore.zip`: the stock update with `checkIfNotEqual`, which
   selects every module whose version differs from the installed one, to go back to stock. They are published once, as
   the `stock` release.
-- `make release hnav` writes `out/build-hnav/HNav_EU_endgame_<version>.zip`, `make release hnav-us`
+- `make release hnav-eu` writes `out/build-hnav-eu/HNav_EU_endgame_<version>.zip`, `make release hnav-us`
   `out/build-hnav-us/HNav_US_endgame_<version>.zip`, `make release hnav-cn`
-  `out/build-hnav-cn/HNav_CN_endgame_<version>.zip` and `make release bnav`
-  `out/build-bnav/BNav_EU_endgame_<version>.zip`: the whole card, to be extracted to the SD card's root. The same
+  `out/build-hnav-cn/HNav_CN_endgame_<version>.zip` and `make release bnav-eu`
+  `out/build-bnav-eu/BNav_EU_endgame_<version>.zip`: the whole card, to be extracted to the SD card's root. The same
   name is the release the update menu shows. It refuses a dirty or unknown build in `etc/endgame.txt`; a copy
   without `.git` (devbox) sets the commit with `ENDGAME_BUILD=<commit>`.
   `tools/check_release.sh` then unpacks the zip and its images and checks them against `metainfo2.txt`, the flash
@@ -52,7 +52,7 @@ The customer update (without the red menu) needs an `AudiUpdate.txt` and is not 
 
 ## Over the phone relay
 
-For quick iterations, `tools/mmi.sh flash [--no-reboot] [fw dir | release zip]` (default `out/build-hnav/fw`, after `make fw hnav`) updates
+For quick iterations, `tools/mmi.sh flash [--no-reboot] [fw dir | release zip]` (default `out/build-hnav-eu/fw`, after `make fw hnav-eu`) updates
 the running unit through the phone relay (`DEBUGGING.md`), with no card and one restart. It takes an `HNav_EU_endgame_*.zip`
 as it is, from a release, the nightly or a build run (`gh run download <run>`):
 
@@ -69,7 +69,7 @@ It does not erase files a build no longer has, run the pre/post scripts or recor
 Keep the ignition on while ifs-root is written. IPL, FPGA, ifs-emg and efs-persist are never written, so the
 emergency update stays available.
 
-Back to stock: the card from `make restore hnav`, same menu (2002 to 1076 and, on the 3G Basic, 2002 to 1079 tested in the emulator).
+Back to stock: the card from `make restore hnav-eu`, same menu (2002 to 1076 and, on the 3G Basic, 2002 to 1079 tested in the emulator).
 
 ## What the flash resets
 
@@ -89,7 +89,7 @@ Files left in the kept places survive the flash; a binary that reads a hook or o
   "Emergency application will do nothing!" and shuts down after about a minute. Write ifs-root from its shell
   (2026-12-19, card 3d3a after a relay flash was cut off; serial over a phone with a USB-TTL adapter and a
   serial-to-TCP bridge app works as well as a laptop):
-  1. A card on SD slot 1 with the image in `MU9308/ifs-root/41/default/ifs-root.ifs` (the card from `make fw hnav`).
+  1. A card on SD slot 1 with the image in `MU9308/ifs-root/41/default/ifs-root.ifs` (the card from `make fw hnav-eu`).
   2. Short MMI RxD (top pin 5) to GND and restart with SETUP + control knob + top-right soft key; IPL stops at `=>`.
      Remove the short and connect the adapter.
   3. `boot 1c0000` starts the emergency IFS; "Emergency shell started" and a `#` prompt follow. Start `ksh`, then

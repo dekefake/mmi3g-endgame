@@ -1,6 +1,6 @@
 out = "ftdendiag"
 orig = "efs-system_41/usr/bin/ftdendiag"
-fw = "bnav"
+fw = "bnav-eu"
 
 SLOG = r"""sed -e '1i\\t.file\t"slog.c"' -e 's/\$$IQ: slog.c,v 1.17 \$$/$$IQ$$/' -e '/^\t\.global\t__slog_mux$$/d' """ \
        r"-e 's/__slog_mux/mux.78/g' $in > $out"

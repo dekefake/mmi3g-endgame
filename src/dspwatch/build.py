@@ -1,6 +1,6 @@
 out = "dspwatch"
 orig = "efs-system_41/usr/sbin/dspwatch"
-fw = "hnav hnav-us hnav-cn"
+fw = "hnav-eu hnav-us hnav-cn"
 
 RPATH = "/home/rkamathankar/perforce/sw/tools/embedded/qnx/qnx630/target/qnx6/shle/lib"
 LIB1FUNCS = ("sed -e '/gcc\\/\\/\"$$/d' -e 's|/home/sysbuild/bdevereaux/cvs/tools/gcc-3.4/"

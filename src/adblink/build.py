@@ -1,5 +1,5 @@
 out = "adblink"
-fw = "hnav hnav-us hnav-cn"
+fw = "hnav-eu hnav-us hnav-cn"
 files = {"efs+:bin/adblink": "adblink"}
 
 UNITS = "adb", "chan", "cksum", "rsa", "keygen", "sha256", "entropy", "auth", "sdlog", "main"

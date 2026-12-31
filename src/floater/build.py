@@ -1,6 +1,6 @@
 out = "floater"
 orig = "ifs-root_41/mnt/ifs-root/usr/apps/floater"
-fw = "hnav hnav-us"
+fw = "hnav-eu hnav-us"
 
 
 def build(b):

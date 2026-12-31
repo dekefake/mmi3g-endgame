@@ -1,6 +1,6 @@
 # ircCtrl
 
-Command line client of the InfotainmentRecorder (`efs-system/usr/bin/ircCtrl`). `make hnav ircCtrl` and `make bnav ircCtrl`
+Command line client of the InfotainmentRecorder (`efs-system/usr/bin/ircCtrl`). `make hnav-eu ircCtrl` and `make bnav-eu ircCtrl`
 build it from the same sources.
 
 ## The two firmwares

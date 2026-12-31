@@ -188,7 +188,7 @@ case ${1:-} in
             reboot=0
             shift
         fi
-        fw=${1:-$root/out/build-hnav/fw}
+        fw=${1:-$root/out/build-hnav-eu/fw}
         tmp=$(mktemp -d)
         trap 'rm -rf "$tmp"' EXIT
         mu=MU9308

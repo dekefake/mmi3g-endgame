@@ -15,7 +15,7 @@ elif [ -n "$FW" ]; then
   done
   [ -n "$fw_id" ] || { echo "FW=$FW: neither a firmware (layout/*.fw) nor a firmware directory" >&2; exit 1; }
 elif [ -t 0 ]; then
-  ids=(hnav hnav-us hnav-cn bnav)
+  ids=(hnav-eu hnav-us hnav-cn bnav-eu)
   echo "Which firmware?"
   for i in "${!ids[@]}"; do
     (. "layout/${ids[i]}.fw"
@@ -26,15 +26,15 @@ elif [ -t 0 ]; then
   done
   while [ -z "$fw_id" ]; do
     read -rp "Choice: " n || exit 1
-    case $n in 1 | hnav) fw_id=hnav ;; 2 | hnav-us) fw_id=hnav-us ;; 3 | hnav-cn) fw_id=hnav-cn ;; 4 | bnav) fw_id=bnav ;; esac
+    case $n in 1 | hnav-eu) fw_id=hnav-eu ;; 2 | hnav-us) fw_id=hnav-us ;; 3 | hnav-cn) fw_id=hnav-cn ;; 4 | bnav-eu) fw_id=bnav-eu ;; esac
   done
 else
-  echo "name the firmware: emu/run.sh hnav|hnav-us|hnav-cn|bnav [ifs]" >&2
+  echo "name the firmware: emu/run.sh hnav-eu|hnav-us|hnav-cn|bnav-eu [ifs]" >&2
   exit 1
 fi
-[ -z "${1:-}" ] || [ -f "$1" ] || { echo "$1: neither a firmware (hnav, hnav-us, hnav-cn, bnav) nor an ifs file" >&2; exit 1; }
+[ -z "${1:-}" ] || [ -f "$1" ] || { echo "$1: neither a firmware (hnav-eu, hnav-us, hnav-cn, bnav-eu) nor an ifs file" >&2; exit 1; }
 . "layout/$fw_id.fw"
-[ -d "$FW_PKG_LINK/sss/general" ] || nix build --out-link "$FW_PKG_LINK" ".#$FW_PKG_ATTR"
+[ -d "$FW_PKG_LINK/sss/general" ] || nix develop -c tools/stock_fw.sh "$fw_id"
 if [ -z "$fwdir" ]; then
   fwdir=$FW_OUT/fw/card
   [ -f "$fwdir/metainfo2.txt" ] || fwdir=$FW_PKG_LINK
@@ -58,7 +58,8 @@ if [ ! -f "$flash" ] || [ ! -f "$secsi" ] || [ "$fwdir/$FW_MU/efs-system/41/defa
 fi
 hdd=
 if [ "$FW_MACHINE" = mmi3g ] && [ ! -f "${hdd:=$emu/hdd.img}" ]; then
-  speech=$(nix build --no-link --print-out-paths .#emu-speech 2>/dev/null)/speech.iso || speech=
+  speech=$emu/speech.iso
+  [ -f "$speech" ] || nix develop -c tools/stock_fw.sh "$fw_id" speech "$speech" || speech=
   FW_REGION=${FW_REGION:-0} nix develop -c python3 emu/mkhdd.py ${FW_HDD_EXTRA:+--extra "$FW_HDD_EXTRA"} "$qemu" "$ifs" "$flash" "$hdd" ${speech:+"$speech"}
 fi
 case ${ICOUNT:-1} in 0) ICOUNT= ;; 1) ICOUNT=shift=2,sleep=on ;; esac

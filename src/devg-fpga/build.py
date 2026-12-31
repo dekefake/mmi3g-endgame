@@ -1,6 +1,6 @@
 out = "devg-fpga.so"
 orig = "ifs-root_41/mnt/ifs-root/lib/dll/devg-fpga.so"
-fw = "bnav"
+fw = "bnav-eu"
 
 DRIVER = ["render", "state", "render_surface", "blitter", "vcap", "config", "context", "imagecopy", "core", "dmac",
           "engine2d", "i2c", "info", "init", "isr", "layer", "memory", "misc", "mode", "prim", "queue", "regmap",

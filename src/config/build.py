@@ -29,12 +29,12 @@ def files(fw):
         "efs:etc/version/efs-system-version.txt": "efs-system-version.txt",
         "efs:etc/version/MainUnit-version.txt": "MainUnit-version.txt",
     }
-    if fw != "bnav":
+    if fw != "bnav-eu":
         packed |= {
             "efs+:etc/pss_aac.cfg": "pss_aac.cfg",
             "efs+:etc/pss_aac_mon.cfg": "pss_aac_mon.cfg",
         }
-    if fw in ("hnav", "hnav-us"):
+    if fw in ("hnav-eu", "hnav-us"):
         packed |= {
             "efs+:bin/vdev-logvolmgr": "vdev-logvolmgr",
             "ifs:mnt/ifs-root/usr/bin/vdev-logvolmgr": "vdev-logvolmgr.sh",
@@ -54,10 +54,10 @@ def build(b):
 
     copy("PSSBSSProcess.sh")
     own = b.source("%s/lsd.sh" % b.fw)
-    edited(b, "lsd.sh", own if os.path.exists(own) else b.source("lsd.sh"), LSD + BASIC_MEMORY * (b.fw == "bnav"),
-           r'.*-DSLOG=\$$SLOG"', '.*-Dmedia.config.bt=installed"', *[".*-Xmo6144k .* -Xmx8192k.*"] * (b.fw == "bnav"),
+    edited(b, "lsd.sh", own if os.path.exists(own) else b.source("lsd.sh"), LSD + BASIC_MEMORY * (b.fw == "bnav-eu"),
+           r'.*-DSLOG=\$$SLOG"', '.*-Dmedia.config.bt=installed"', *[".*-Xmo6144k .* -Xmx8192k.*"] * (b.fw == "bnav-eu"),
            needs=[LSD_ADDED])
-    if b.fw != "bnav":
+    if b.fw != "bnav-eu":
         copy("mme_data.sql", "pss.cfg", "endgame-qr.png")
         if b.fw != "hnav-cn":
             copy("vdev-logvolmgr.sh")

@@ -37,14 +37,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - fw: hnav
-            out: out/build-hnav
+          - fw: hnav-eu
+            out: out/build-hnav-eu
           - fw: hnav-us
             out: out/build-hnav-us
           - fw: hnav-cn
             out: out/build-hnav-cn
-          - fw: bnav
-            out: out/build-bnav
+          - fw: bnav-eu
+            out: out/build-bnav-eu
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

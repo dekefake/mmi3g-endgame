@@ -106,7 +106,7 @@ Before rewriting control flow or shuffling locals, verify every callee and param
   tests and stores with the literal (MMI3GApplication `processEvent`: `m_state = state` kept once the reset arm
   compared with `2`, not `opening`).
 - **Check that a parked function is still parked**: before working on a list from the notes, look for its asm file
-  in the build's tree (`out/build-hnav/<name>/asm`) or grep its label in `src/`. A later generator round may have matched
+  in the build's tree (`out/build-hnav-eu/<name>/asm`) or grep its label in `src/`. A later generator round may have matched
   it, and a second definition only fails at the final link.
 - **Stack parameters**: take their types from a caller's prototype (a matched caller or another draft's) before
   sweeping store orders. Feed's four `int` stack arguments were `(long long off, void *cur, int seq)` in the
@@ -12864,7 +12864,7 @@ the test is written out in the condition. An inline helper with `&&` inside join
   for the first arm's argument register takes it from the loaded pointer; crossjumping merges the written-out tails again
   (`DynBuf_Extend`, 40 to 0).
 - **Only `mov.l` pool displacements differ, the pool one entry longer in the firmware**: two of the calls go to different
-  functions. The compare masks relocated words, so read the pool of `out/build-hnav/<name>/asm/.../FUN_<addr>.S`: the
+  functions. The compare masks relocated words, so read the pool of `out/build-hnav-eu/<name>/asm/.../FUN_<addr>.S`: the
   "unknown mode" message of `SAIP_AmxPostModeSwitchCB` goes to `SAIP_SendInfo`, its other five to `SAIP_SendError`. The note
   had it as a scheduling difference after 120 declaration orders.
 - **A load through a parameter scheduled behind stack-argument stores it does not depend on** (`dbg->trace` loaded last,

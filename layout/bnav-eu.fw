@@ -1,0 +1,17 @@
+FW_NAME=BNav_EU_K0260_1_D1
+FW_TREE=3gb-k0260/BNav_EU_K0260_1_D1_MU9304_
+FW_MU=MU9304
+FW_CARD=MU9303,MU9304
+FW_PKG_LINK=fw-bnav-eu
+FW_PKG_GENERAL=2/sssGen/data/0/default
+FW_PKG_PERSIST=
+FW_PKG_ONLY=
+FW_PKG_SUMS=layout/bnav-eu.fw.sha256
+FW_PKG_EXTRA_SUMS=layout/bnav-eu.extra.sha256
+FW_SPEECH_SUM=
+FW_SUMS=layout/bnav-eu.firmware.sha256
+FW_OUT=out/build-bnav-eu
+FW_VERSION=version-bnav-eu.txt
+MLDR_DATE='Jan 22 2013'
+MLDR_TIME=13:01:50
+FW_MACHINE=mmi3g-basic
