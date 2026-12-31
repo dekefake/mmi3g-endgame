@@ -195,6 +195,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - `int` or `short` for a callee's parameter decides the caller's spills and stack size. Storing to a parameter instead of a new local can fix a register swap.
 - `*out++ = a; *out++ = b;` with the inputs stepped per pair gives `stndw` and a shorter prolog. A negated step in a local, `p[neg_step * k]`, keeps the multiply in
   the loop. `_abs(x)` and `x < 0 ? -x : x` keep two `abs`. `status = 1; goto done;` gives the image's merged return blocks.
+- A function that does not start on a 32-byte boundary needs its real position while searching: `-mo` alone puts it at 0 mod 32 and changes the `|| nop 1` pads. Append it to the
+  file before it. Locals of a repeated decode sequence in a block inside the loop, as a macro would have them, restore the image's stack size and most of the order.
+- `_norm()` returns `unsigned`: keeping its result in an `unsigned int` moves the pointer arithmetic after it to the other side. A pointer to a struct of two small fields gives cleaner
+  addressing than a two-dimensional array.
 - Spill slots are numbered in the order of their first store. Calls with seven or more arguments use `a10`, `b10`, `a12` and `b12`, so nothing that lives across them
   is there. A `void *` parameter read into typed locals keeps the pointer in two registers. A nested member, `mb->position.x`, is not hoisted over an `if` with a
   store in it, a direct one is.
@@ -318,7 +322,8 @@ Words that differ of the function's length, best draft:
 | `aac_noise_read` | 4 of 66 words differ: `a3` and `a5` swapped for the constants 1012 and 90; 768 types and declaration orders, 3,024 forms of the field access, 204 `#line` values tried |
 | `aac_read_short_spectrum` | 31 of 230 differ, only callee-saved registers; scopes, libxaac's index form, counter types, `#line` and 1,500 combinations of `void *` tried |
 | `aac_apply_intensity`, `aac_read_stereo_mask` | 56 of 118 differ, only callee-saved registers; 81 of 114 the same without registers (112 long; the image keeps `groups` on the A side and the inner trip counter on the B side, ours the reverse, and saves `b12` too; 3,840 forms, 90 option sets). In `aac_apply_intensity` the image loads `tables->decode` in the delay slots of the codebook test, ours after the `used[band]` load; 576 scopes and orders tried |
-| `aac_read_scale_factor`, `aac_huffman_decode` | drafts outside the tree: right length, 65 of 78 differ: the image loads `tables->section` late and computes the index again in the `else`; right length, 785 of 956 the same without registers (802 in a draft of 961 words): `status = 0` at the end of the `else` merges the epilogue and puts `tables` in `a21`. A `short number` fixes the entry and breaks the branches |
+| `aac_read_scale_factor` | draft outside the tree: right length, 65 of 78 differ: the image loads `tables->section` late and computes the index again in the `else` |
+| `aac_huffman_decode` | draft outside the tree (`dsp-neon-huffman`): right length, 607 of 956 differ, 818 the same without registers. Compile it at the end of `aac_window.c`: it starts at 8 mod 32. Left: `a4` and `a5` swapped in all four pair and quad branches (120 declaration orders tried), `first` and `second` of codebook 11 on the other registers, two words too many in the unsigned quads, the order of the last two stores in the unsigned pairs. `restrict`, a `switch`, `-o3`, `-op`, `-oi` and `-on` do not help |
 | AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
 | WMV9 0x80721220, 0x80721638 | only `\|\| nop 1` pads: need 0x80721300 and 0x807217c4 in the file |
