@@ -1,0 +1,3 @@
+edit SpellerCharacterSetChinaEvolution/getDigitsSmallCS()
+-        return AbstractSpellerCharacterSet2.getSet(AbstractSpellerCharacterSet2.charSetPath + "DSPhoneAsia.scs");
++        return AbstractSpellerCharacterSet2.getSet(AbstractSpellerCharacterSet2.charSetPath + "DSDefault.scs");

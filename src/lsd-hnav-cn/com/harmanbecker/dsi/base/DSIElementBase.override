@@ -1,0 +1,14 @@
+drop DSIElementBase/ET_BYTEARRAY =a4ef57a1
+drop DSIElementBase/ET_SHORTARRAY =fb79e7de
+drop DSIElementBase/ET_INTARRAY =52c5b7ed
+drop DSIElementBase/ET_LONGARRAY =bf71a9ae
+drop DSIElementBase/ET_DOUBLEARRAY =446cc27d
+drop DSIElementBase/ET_FLOATARRAY =5a07256b
+drop DSIElementBase/ET_STRINGARRAY =0bc60b10
+drop DSIElementBase/init(byte[]) =349f8870
+drop DSIElementBase/init(int[]) =698d8732
+drop DSIElementBase/init(long[]) =e93476b2
+drop DSIElementBase/init(short[]) =44bec84e
+drop DSIElementBase/init(float[]) =33dd1d91
+drop DSIElementBase/init(double[]) =074dd022
+drop DSIElementBase/init(String[]) =ba53a8b0

@@ -33,7 +33,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(aCCCapabilities.drivingProgram));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCCCapabilities.engineFlag));
+        buffer.append(encodeBoolean(aCCCapabilities.engineFlag));
         buffer.append("}");
     }
 

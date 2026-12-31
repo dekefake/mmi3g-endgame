@@ -24,7 +24,9 @@ struct nv_drv {
     void *busy;
     int kind;
     unsigned tracks;
+#ifndef OLD_NVAUDIO
     unsigned inputs;
+#endif
     char mutex[8];
     struct nv_device *dev;
 };
@@ -60,7 +62,7 @@ struct nv_drv *nv_drv_new(struct nv_parent *p)
     unsigned n;
 
     TRACE(0, fmt_s, "nVAudio_init: IN");
-    d = (struct nv_drv *)calloc(1, 32);
+    d = (struct nv_drv *)calloc(1, sizeof(struct nv_drv));
     if (d) {
         r = pthread_mutex_init(d->mutex, 0);
         if (r == 0) {
@@ -69,14 +71,18 @@ struct nv_drv *nv_drv_new(struct nv_parent *p)
             nv_global_init();
             d->dev = new nv_device;
             d->tracks = 8;
+#ifndef OLD_NVAUDIO
             d->inputs = 10;
+#endif
             config = *p->config;
             s = config_get(config, "import-prio");
             if (s && (n = atol(s)) && n <= 0x7ffe)
                 d->tracks = n;
+#ifndef OLD_NVAUDIO
             s = config_get(config, "import-boost-prio");
             if (s && (n = atol(s)) && n <= 0x7ffe)
                 d->inputs = n;
+#endif
             return d;
         }
         free(d);

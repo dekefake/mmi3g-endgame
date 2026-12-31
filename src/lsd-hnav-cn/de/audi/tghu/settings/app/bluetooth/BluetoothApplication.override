@@ -1,0 +1,9 @@
+add after BluetoothApplication/bluetoothEntered
++    private OPPReconnectHandler oppReconnectHandler;
+edit BluetoothApplication/BluetoothApplication(LogChannel, int, BluetoothHMIApplication, BluetoothStorage)
+         this.bluetoothAccessibleHandler.register();
++        this.oppReconnectHandler = new OPPReconnectHandler(this, BluetoothConstants.OPP_RECONNECT_TIMER_VALUE, this.logger);
+add after BluetoothApplication/getAdbBtCommunicator()
++    public OPPReconnectHandler getOPPReconnectHandler() {
++        return this.oppReconnectHandler;
++    }

@@ -26,7 +26,11 @@ int conf_comment(conf_parser_t *p, char c);
 int conf_name(conf_parser_t *p, char c);
 int conf_entry(conf_parser_t *p, char c);
 int conf_begin(conf_parser_t *p, char c);
+#ifdef OLD_MULTICORED
+conf_parser_t *conf_parser_create(conf_parser_t *p);
+#else
 conf_parser_t *conf_parser_create(void);
+#endif
 void conf_parser_commit(conf_parser_t *p);
 
 #endif

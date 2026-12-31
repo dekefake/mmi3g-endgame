@@ -1,0 +1,20 @@
+edit JobRunner/getJobDefinitions()
+                     String s;
++                    while (iterator.hasNext()) {
+@@
+-                    while (iterator.hasNext()) {
+edit JobRunner/invalidateCreatedJobs(String)
+                 WeakReference weakReference;
++                while (elements.hasMoreElements()) {
+@@
+-                while (elements.hasMoreElements()) {
+edit JobRunner/invalidateAllCreatedJobs()
+                 String s;
++                while (keys.hasMoreElements()) {
+@@
+-                while (keys.hasMoreElements()) {
+@@
+                         WeakReference weakReference;
++                        while (elements.hasMoreElements()) {
+@@
+-                        while (elements.hasMoreElements()) {

@@ -1,0 +1,3 @@
+edit WheelButtonEvent/toString()
+-        return "de.audi.atip.hmi.event.WheelButtonEvent: keyCode = " + this.keycode2Text() + " (" + this.getKeyCode() + "), direction = " + this.direction2Text() + " (" + this.direction + "), count = " + this.clickCount;
++        return "WheelButtonEvent: keyCode = " + this.keycode2Text() + " (" + this.getKeyCode() + "), direction = " + this.direction2Text() + " (" + this.direction + "), count = " + this.clickCount;

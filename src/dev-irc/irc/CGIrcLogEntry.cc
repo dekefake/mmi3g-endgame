@@ -110,7 +110,7 @@ E08048364::~E08048364() {}
 E0804801c::E0804801c() {}
 E0804801c::~E0804801c() {}
 
-#ifndef HNAV_US
+#ifndef NO_EXCEPTION_RU
 E08051cbc::E08051cbc() {}
 E08051cbc::~E08051cbc() {}
 #endif

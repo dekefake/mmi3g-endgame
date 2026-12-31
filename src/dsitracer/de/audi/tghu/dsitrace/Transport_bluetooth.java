@@ -33,13 +33,13 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.bluetooth.DiscoveredDevice.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(discoveredDevice.deviceName));
+        buffer.append(encodeBase64(discoveredDevice.deviceName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(discoveredDevice.deviceAddress));
+        buffer.append(encodeBase64(discoveredDevice.deviceAddress));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(discoveredDevice.deviceClass));
+        buffer.append(encodeBase64(discoveredDevice.deviceClass));
         buffer.append(":");
-        TransportUtils.packIntArray(buffer, discoveredDevice.ServiceList);
+        packIntArray(buffer, discoveredDevice.ServiceList);
         buffer.append("}");
     }
 
@@ -66,11 +66,11 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.bluetooth.MasterRoleRequestStruct.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(masterRoleRequestStruct.DeviceAddress));
+        buffer.append(encodeBase64(masterRoleRequestStruct.DeviceAddress));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(masterRoleRequestStruct.DeviceName));
+        buffer.append(encodeBase64(masterRoleRequestStruct.DeviceName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(masterRoleRequestStruct.Requested));
+        buffer.append(encodeBoolean(masterRoleRequestStruct.Requested));
         buffer.append("}");
     }
 
@@ -99,11 +99,11 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(passkeyStateStruct.btPasskeyState));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(passkeyStateStruct.btDeviceAddress));
+        buffer.append(encodeBase64(passkeyStateStruct.btDeviceAddress));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(passkeyStateStruct.btDeviceName));
+        buffer.append(encodeBase64(passkeyStateStruct.btDeviceName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(passkeyStateStruct.btPasskey));
+        buffer.append(encodeBase64(passkeyStateStruct.btPasskey));
         buffer.append("}");
     }
 
@@ -130,9 +130,9 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.bluetooth.RequestIncomingService.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(requestIncomingService.btDeviceName));
+        buffer.append(encodeBase64(requestIncomingService.btDeviceName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(requestIncomingService.btDeviceAddress));
+        buffer.append(encodeBase64(requestIncomingService.btDeviceAddress));
         buffer.append(":");
         buffer.append(Integer.toString(requestIncomingService.btServiceType));
         buffer.append("}");
@@ -163,9 +163,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(serviceRequestStateStruct.btServiceRequestState));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(serviceRequestStateStruct.beDeviceAddress));
+        buffer.append(encodeBase64(serviceRequestStateStruct.beDeviceAddress));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(serviceRequestStateStruct.btDeviceName));
+        buffer.append(encodeBase64(serviceRequestStateStruct.btDeviceName));
         buffer.append("}");
     }
 
@@ -192,15 +192,15 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.bluetooth.TranslateElement.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(translateElement.deviceAddress));
+        buffer.append(encodeBase64(translateElement.deviceAddress));
         buffer.append(":");
         buffer.append(Integer.toString(translateElement.serviceType));
         buffer.append(":");
         buffer.append(Integer.toString(translateElement.serviceActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(translateElement.interfaceClassName));
+        buffer.append(encodeBase64(translateElement.interfaceClassName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(translateElement.roleName));
+        buffer.append(encodeBase64(translateElement.roleName));
         buffer.append("}");
     }
 
@@ -227,11 +227,11 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.bluetooth.TrustedDevice.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(trustedDevice.deviceName));
+        buffer.append(encodeBase64(trustedDevice.deviceName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(trustedDevice.deviceAddress));
+        buffer.append(encodeBase64(trustedDevice.deviceAddress));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(trustedDevice.deviceClass));
+        buffer.append(encodeBase64(trustedDevice.deviceClass));
         buffer.append(":");
         buffer.append(Integer.toString(trustedDevice.deviceSecurity));
         buffer.append(":");

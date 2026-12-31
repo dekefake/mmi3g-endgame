@@ -69,7 +69,9 @@ const char optProcessName[] = "process_name";
 const char optPath[] = "path";
 const char optAccessPathName[] = "access_path_name";
 const char optMountPathName[] = "mount_path_name";
+#ifndef OLD_HDDMGR
 const char optPartitionsWaitTimeout[] = "partitions_wait_timeout";
+#endif
 const char optAdvErrDetached[] = "adv_err_detached";
 const char optAdvErrSuspended[] = "adv_err_suspended";
 const char optDefErrDetached[] = "def_err_detached";
@@ -122,7 +124,9 @@ hddmgr_cfg_t hddMgrCfg = {
     .diagDetachDelay = 25,
     .powerModes = { 1, 2, 2, 0 },
     .checkPriority = -1,
+#ifndef OLD_HDDMGR
     .partitionsTimeout = 2,
+#endif
 };
 
 const conf_entry_t persistencyEntries[] = {
@@ -198,7 +202,9 @@ const conf_entry_t confEntries[] = {
     { CONF_INTEGER, 0, 0, 4, &hddMgrCfg.pendingSector.crit, optPendingsectorCountCrit },
     { CONF_INTEGER, 0, 0, 4, &hddMgrCfg.checkPriority, optDefCheckingRoutinesPriority },
     { CONF_INTEGER, 0, 0, 4, &hddMgrCfg.eepromFfAsZero, optEepromInterpretFfAsZero },
+#ifndef OLD_HDDMGR
     { CONF_INTEGER, 0, 0, 4, &hddMgrCfg.partitionsTimeout, optPartitionsWaitTimeout },
+#endif
     { 0 },
 };
 
@@ -284,7 +290,11 @@ char *confReadLine(char *buf, unsigned size, FILE *fp)
 
 unsigned confParseFlags(char *str)
 {
+#ifdef OLD_HDDMGR
+    const char *names[5] = { "ena_idle", "preserve_cred", "linked_mode", "resmgr_before", "check_wait_for_trigger" };
+#else
     const char *names[5] = { "ena_idle", "check_wait_for_trigger", "preserve_cred", "linked_mode", "resmgr_before" };
+#endif
     unsigned flags = 0;
 
     str = strtok(strlwr(str), " -,\t\r\n");
@@ -292,13 +302,29 @@ unsigned confParseFlags(char *str)
         if (strncmp(str, names[0], strlen(names[0])) == 0)
             flags |= 1;
         if (strncmp(str, names[1], strlen(names[1])) == 0)
-            flags |= 0x40;
-        if (strncmp(str, names[2], strlen(names[2])) == 0)
+#ifdef OLD_HDDMGR
             flags |= 2;
-        if (strncmp(str, names[3], strlen(names[3])) == 0)
+#else
+            flags |= 0x40;
+#endif
+        if (strncmp(str, names[2], strlen(names[2])) == 0)
+#ifdef OLD_HDDMGR
             flags |= 0x10;
-        if (strncmp(str, names[4], strlen(names[4])) == 0)
+#else
+            flags |= 2;
+#endif
+        if (strncmp(str, names[3], strlen(names[3])) == 0)
+#ifdef OLD_HDDMGR
             flags |= 0x20;
+#else
+            flags |= 0x10;
+#endif
+        if (strncmp(str, names[4], strlen(names[4])) == 0)
+#ifdef OLD_HDDMGR
+            flags |= 0x40;
+#else
+            flags |= 0x20;
+#endif
         str = strtok(NULL, " -,\t\r\n");
     }
     return flags;
@@ -722,6 +748,30 @@ int confParseFile(const char *path, const conf_entry_t *table)
     return count == 0 ? -1 : 0;
 }
 
+#ifdef OLD_HDDMGR
+int persistencyStore(const char *path, const hddmgr_persistency_t *data)
+{
+    FILE *fp;
+    int ret;
+
+    if (path == NULL || data == NULL)
+        return -1;
+    fp = fopen(path, "w");
+    if (fp == NULL)
+        return errno;
+    fprintf(fp, "  [ %s  ] \n", confProgramName);
+    fprintf(fp, "\n%s = %s;", optPersistencyRequest, confRequestName(data->request));
+    fprintf(fp, "\n%s = %u;", optPersistencyTimestamp, data->timestamp);
+    fprintf(fp, "\n%s = %d;", optPersistencyHeight, data->height);
+    fprintf(fp, "\n%s = %d;", optPersistencyTemperature, data->temperature);
+    fprintf(fp, "\n%s = %s;", optPersistencyDebugMode, hddMgrFsmStateName(data->debugMode));
+    ret = fprintf(fp, "\n  [ end ] \n");
+    ret = ret > 0 ? 0 : errno;
+    if (fclose(fp) != 0)
+        ret = errno;
+    return ret;
+}
+#else
 int persistencyStore(const char *path, const hddmgr_persistency_t *data)
 {
     char buf[128];
@@ -798,6 +848,7 @@ int persistencyStore(const char *path, const hddmgr_persistency_t *data)
         return EIO;
     return EOK;
 }
+#endif
 
 int hddMgrConfigure(int argc, char **argv)
 {

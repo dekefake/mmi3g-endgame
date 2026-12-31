@@ -1,0 +1,14 @@
+edit SpellerCharacterSetEuropeEvolution/setCharSet(int)
+-    public void setCharSet(int n) {
+-        if (this.characterSet != null && this.characterSet.hasBeenEdited()) {
++    public void setCharSet(final int charSet) {
++        if (super.characterSet != null && super.characterSet.hasBeenEdited()) {
+@@
+-        if (this.characterSet == null || this.characterSet.getType() != n) {
++        if (super.characterSet == null || super.characterSet.getType() != charSet) {
+@@
+-            super.setCharSet(n);
++            super.setCharSet(charSet);
+@@
+-            if ((n & 0x20) != 0) {
++            if ((charSet & 0x40) != 0x0) {

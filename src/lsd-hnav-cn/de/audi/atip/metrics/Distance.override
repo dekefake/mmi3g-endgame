@@ -1,0 +1,238 @@
+edit Distance/format(int, int)
+-        block3 : switch (n2) {
++        int n4 = 1;
++        switch (n2) {
+@@
+             case 1: {
++                if (n3 < 0) {
++                    n4 = -1;
++                    n3 *= -1;
++                }
+@@
+-                            break block3;
+-                        }
+-                        if (n3 < 95) {
+-                            n3 = this.roundDistance(n3, 10);
+-                            this.buffer.append(n3).append(" m");
+-                            break block3;
+-                        }
+-                        if (n3 < 400) {
+-                            n3 = this.roundDistance(n3, 50);
+-                            this.buffer.append(n3).append(" m");
+-                            break block3;
+-                        }
+-                        if (n3 < 950) {
+-                            n3 = this.roundDistance(n3, 100);
+-                            this.buffer.append(n3).append(" m");
+-                            break block3;
+-                        }
+-                        if (n3 < 9950) {
+-                            n3 = (int)(Math.floor((double)n3 / 100.0 + 0.5) * 100.0);
+-                            this.buffer.append(n3 / 1000).append(',').append(n3 % 1000 / 100).append(" km");
+-                            break block3;
+-                        }
+-                        n3 = (int)(Math.floor((double)n3 / 1000.0 + 0.5) * 1000.0);
+-                        this.buffer.append(n3 / 1000).append(" km");
+-                        break block3;
+-                    }
+-                    case 2: 
+-                }
+-                if (n3 == 0) {
+-                    this.buffer.append("0 yd");
+@@
+                 }
+                 if (n3 < 95) {
+                     n3 = this.roundDistance(n3, 10);
+-                    this.buffer.append(n3).append(" yd");
++                            this.buffer.append(n3 * n4).append(" m");
++                            break;
++                        }
++                        if (n3 < 400) {
++                            n3 = this.roundDistance(n3, 50);
++                            this.buffer.append(n3 * n4).append(" m");
++                            break;
++                        }
++                        if (n3 < 950) {
++                            n3 = this.roundDistance(n3, 100);
++                            this.buffer.append(n3 * n4).append(" m");
++                            break;
++                        }
++                        if (n3 < 9950) {
++                            n3 = (int)(Math.floor((double)n3 / 100.0 + 0.5) * 100.0);
++                            this.buffer.append(n3 / 1000 * n4).append('.').append(n3 % 1000 / 100).append(" km");
++                            break;
++                        }
++                        n3 = (int)(Math.floor((double)n3 / 1000.0 + 0.5) * 1000.0);
++                        this.buffer.append(n3 / 1000 * n4).append(" km");
++                        break;
++                    }
++                    case 2: {
++                        if (n3 == 0) {
++                            this.buffer.append("0 yd");
++                        } else {
++                            if (n3 < 95) {
++                                n3 = this.roundDistance(n3, 10);
++                                this.buffer.append(n3 * n4).append(" yd");
+                     break;
+                 }
+                 if (n3 < 350) {
+                     n3 = this.roundDistance(n3, 50);
+-                    this.buffer.append(n3).append(" yd");
++                                this.buffer.append(n3 * n4).append(" yd");
+                     break;
+                 }
+                 if ((double)n3 < 17512.0) {
+                     n3 = Math.round(this.km2miles(this.value) * 100.0f);
+                     n3 = (int)(Math.floor((double)n3 / 10.0 + 0.5) * 10.0);
+-                    this.buffer.append(n3 / 100).append('.').append(n3 % 100 / 10).append(" mi");
++                                this.buffer.append(n3 / 100 * n4).append('.').append(n3 % 100 / 10).append(" mi");
+                     break;
+                 }
+                 n3 = Math.round(this.km2miles(this.value) * 10.0f);
+                 n3 = (int)Math.floor((double)n3 / 10.0 + 0.5);
+-                this.buffer.append(n3).append(" mi");
++                            this.buffer.append(n3 * n4).append(" mi");
++                            break;
++                        }
++                        break;
++                    }
++                }
+                 break;
+             }
+             case 2: {
+@@
+-                        int n4 = n3 * 3;
+-                        if (n4 < 99900) {
+-                            n4 = this.roundHeight(n4, 10);
+-                            this.buffer.append(n4).append(" ft");
++                        int n5 = n3 * 3;
++                        if (n5 < 99900) {
++                            n5 = this.roundHeight(n5, 10);
++                            this.buffer.append(n5).append(" ft");
+@@
+                         if (n3 == 0) {
+                             this.buffer.append("0 m");
+-                            break block3;
++                            break;
+                         }
+                         if (n3 < 1000) {
+@@
+                             n3 = this.roundDistance(n3, 10);
+                             this.buffer.append(n3).append(" m");
+-                            break block3;
++                            break;
+                         }
+                         if (n3 < 999950) {
+@@
+                             n3 = (int)(Math.floor((double)n3 / 100.0 + 0.5) * 100.0);
+                             this.buffer.append(n3 / 1000).append(',').append(n3 % 1000 / 100).append(" km");
+-                            break block3;
++                            break;
+                         }
+                         this.buffer.append(TEXT_NO_DISTANCE_AVAILABLE);
+-                        break block3;
++                        break;
+                     }
+-                    case 2: 
+-                }
++                    case 2: {
+                 if (n3 == 0) {
+                     this.buffer.append("0 yd");
+-                    break;
+-                }
++                        } else {
+                 if (n3 < 400) {
+@@
+             }
++                        break;
++                    }
++                }
++                break;
++            }
+             case 4: {
+@@
+                             n3 = this.roundDistance(n3, 5);
+                             this.buffer.append(n3).append(" m");
+-                            break block3;
++                            break;
+                         }
+@@
+                         if (n3 < 9900) {
+                             n3 = (int)(Math.floor((double)n3 / 100.0 + 0.5) * 100.0);
+-                            this.buffer.append(n3 / 1000).append(',').append(n3 % 1000 / 100).append(" km");
+-                            break block3;
++                            this.buffer.append(n3 / 1000).append('.').append(n3 % 1000 / 100).append(" km");
++                            break;
+                         }
+@@
+                         this.buffer.append(n3).append(" km");
+-                        break block3;
++                        break;
+@@
+                     }
+-                    case 2: 
+-                }
++                    case 2: {
+                 if (n3 < 400) {
+@@
+                     this.buffer.append(n3).append(" yd");
+-                    break;
+-                }
++                        } else {
+                 if ((double)n3 < 475.20000000000005) {
+@@
+             }
++                        break;
++                    }
++                }
++                break;
++            }
+             case 5: {
+@@
+                         if (n3 == 0) {
+                             this.buffer.append("0 m");
+-                            break block3;
++                            break;
+                         }
+                         if (n3 < 400) {
+                             n3 = this.roundDistance(n3, 50);
+                             this.buffer.append(n3).append(" m");
+-                            break block3;
++                            break;
+                         }
+                         if (n3 < 950) {
+                             n3 = this.roundDistance(n3, 100);
+                             this.buffer.append(n3).append(" m");
+-                            break block3;
++                            break;
+                         }
+                         if (n3 < 9950) {
+                             n3 = (int)(Math.floor((double)n3 / 100.0 + 0.5) * 100.0);
+                             this.buffer.append(n3 / 1000).append(',').append(n3 % 1000 / 100).append(" km");
+-                            break block3;
++                            break;
+                         }
+                         n3 = (int)(Math.floor((double)n3 / 1000.0 + 0.5) * 1000.0);
+                         this.buffer.append(n3 / 1000).append(" km");
+-                        break block3;
++                        break;
+                     }
+-                    case 2: 
+-                }
++                    case 2: {
+                 if (n3 == 0) {
+                     this.buffer.append("0 yd");
+                     break;
+                 }
+                 if (n3 < 95) {
+                     n3 = this.roundDistance(n3, 10);
+                     this.buffer.append(n3).append(" yd");
+                     break;
+                 }
+                 if (n3 < 528) {
+@@
+             }
++                }
++                break;
++            }
+             default:

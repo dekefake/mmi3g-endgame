@@ -1,0 +1,2 @@
+add after LogEntry/print(PrintStream)
++    public void freezeArgs();

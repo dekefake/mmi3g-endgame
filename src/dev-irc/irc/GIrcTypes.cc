@@ -123,13 +123,17 @@ CGIrcFileIOStream::~CGIrcFileIOStream()
     m_cached = 0;
 }
 
+#ifdef OLD_IRC
+#define RETRY(result, call) result = call
+#else
+#define RETRY(result, call) do result = call; while (result == -1 && errno == EINTR)
+#endif
+
 bool CGIrcFileIOStream::open(const char *name, int mode, int buffered)
 {
     int flags = O_RDONLY;
     if (mode == Write) {
-        do
-            m_fd = creat(name, 0644);
-        while (m_fd == -1 && errno == EINTR);
+        RETRY(m_fd, creat(name, 0644));
         if (m_fd == -1 && (errno == ENOENT || errno == ENOTDIR) != 0) {
             if (ircTraceLevel > 3)
                 ircTrace("path %s does not exist\n", name);
@@ -159,9 +163,7 @@ bool CGIrcFileIOStream::open(const char *name, int mode, int buffered)
                         position[-1] = '/';
                     }
                 } while (position);
-                do
-                    m_fd = creat(name, 0644);
-                while (m_fd == -1 && errno == EINTR);
+                RETRY(m_fd, creat(name, 0644));
             }
         }
         m_cache = new CHBBuffer(writeCacheSize);
@@ -177,20 +179,17 @@ bool CGIrcFileIOStream::open(const char *name, int mode, int buffered)
             m_reader = new CGIrcTextFile(name);
             return m_reader && m_reader->data();
         }
-        do
-            m_fd = ::open(name, flags, 0644);
-        while (m_fd == -1 && errno == EINTR);
+        RETRY(m_fd, ::open(name, flags, 0644));
     }
     return m_fd != -1;
 }
 
+#ifndef OLD_IRC
 int closeFile(int fd) __asm__("FUN_08046a40");
 int closeFile(int fd)
 {
     int status;
-    do
-        status = close(fd);
-    while (status == -1 && errno == EINTR);
+    RETRY(status, close(fd));
     return status;
 }
 
@@ -245,16 +244,31 @@ void flushCache(int fd, const CHBBuffer &cache, unsigned int size)
         ircError("CGIrcFileIOStream(): Error flushing cache to file: %d of %d bytes written\n", written, size);
 }
 
+#endif
+
 void CGIrcFileIOStream::close()
 {
+#ifdef OLD_IRC
     if (m_cache) {
+        if (ircTraceLevel > 7)
+            ircTrace("close: write %d bytes from cache to file %d\n", m_cached, m_fd);
+        ::write(m_fd, m_cache->data(), m_cached);
+    }
+#endif
+    if (m_cache) {
+#ifndef OLD_IRC
         flushCache(m_fd, *m_cache, m_cached);
+#endif
         delete m_cache;
         m_cache = 0;
     }
     m_cached = 0;
     if (m_fd != -1) {
+#ifdef OLD_IRC
+        ::close(m_fd);
+#else
         closeFile(m_fd);
+#endif
         m_fd = -1;
     }
     if (m_reader) {
@@ -288,7 +302,12 @@ int CGIrcFileIOStream::read(void *data, int size)
 
 int CGIrcFileIOStream::write(const void *data, int size)
 {
+#ifdef OLD_IRC
+    register int error asm("r11");
+    register unsigned int errors asm("r10") = 0;
+#else
     unsigned int errors = 0;
+#endif
     int n;
     if (m_cache) {
         int cached = m_cache->write(data, size, m_cached);
@@ -297,7 +316,9 @@ int CGIrcFileIOStream::write(const void *data, int size)
     }
     if (ircTraceLevel > 7)
         ircTrace("writeBuffer: write to file %d\n", m_fd);
+#ifndef OLD_IRC
     int error;
+#endif
     do {
         error = 0;
         n = ::write(m_fd, data, size);
@@ -305,9 +326,13 @@ int CGIrcFileIOStream::write(const void *data, int size)
             errors++;
             error = errno;
         }
+#ifdef OLD_IRC
+    } while ((error == EINTR && errors < 10) != 0);
+#else
     } while ((errors < 10 && error == EINTR) != 0);
     if (n < size && ircTraceLevel > 0)
         ircError("CGIrcFileIOStream(): Error writing to file: %d of %d bytes written\n", n, size);
+#endif
     return n;
 }
 

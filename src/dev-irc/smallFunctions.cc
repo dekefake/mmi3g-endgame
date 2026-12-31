@@ -81,7 +81,7 @@ void f08046f00(int *p)
     p[3] = (int)d_08074e50_;
 }
 
-#ifndef HNAV_US
+#ifndef NO_EXCEPTION_RU
 int f0804813c() __asm__("FUN_0804813c");
 int f0804813c()
 {

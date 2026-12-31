@@ -1,0 +1,5 @@
+edit AudioHandler/requestAudioConnection(int)
+-    void requestAudioConnection(final int n) {
++    private void requestAudioConnection(int n) {
+edit AudioHandler/updateAMAvailable(boolean)
+-        RingtoneHandler.getInstance().updateAMAvailable(b);

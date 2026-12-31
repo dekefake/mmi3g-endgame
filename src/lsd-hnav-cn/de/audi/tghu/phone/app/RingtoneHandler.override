@@ -1,0 +1,19 @@
+drop RingtoneHandler/amAvalaible =6552dbd3
+drop RingtoneHandler/ringtoneSelectMenuActive =0c27d7e2
+drop RingtoneHandler/setRingtoneSelectMenuActive(boolean) =3e83b6b9
+drop RingtoneHandler/updateAMAvailable(boolean) =eadf368c
+edit RingtoneHandler/setRingTone(short)
+-        if (!this.amAvalaible) {
+-            this.audio.log(100000, "setRingTone: id=%1 (ignored, AM not available)", (long)s);
+-            return;
+-        }
+edit RingtoneHandler/play(int)
+-        if (!this.amAvalaible) {
+-            this.audio.log(100000, "play: mode=%2, defaultRingtone=%1 (ignored, AM not available)", this.defaultRingtone, (long)n);
+-            return;
+-        }
+edit RingtoneHandler/abortRingtone()
+-        if (!this.amAvalaible) {
+-            this.audio.log(100000, "abortRingtone: ringtonePlaying=%1 (ignored, AM not available)", (long)this.ringtonePlaying);
+-            return;
+-        }

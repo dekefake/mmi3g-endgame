@@ -1,0 +1,11 @@
+add after ToneServiceHandler/setRangeLimits(int, int, int)
++    public void navigationVolumeMenu(int n) {
++        this.tone.logger.app.log(10000000, "ToneServiceHandler.navigationVolumeMenu(%1)", (long)n);
++        int i = 0;
++        int n2 = this.toneServices.size();
++        while (i < n2) {
++            ToneService toneService = (ToneService)this.toneServices.get(i);
++            toneService.navigationVolumeMenu(n);
++            ++i;
++        }
++    }

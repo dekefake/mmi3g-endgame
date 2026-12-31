@@ -1,0 +1,2 @@
+drop SoundHandler/updateCurrentMicGainLevel(short, int) =cf487db8
+drop SoundHandler/updateMicGainRange(RangeInfo, int) =22876b89

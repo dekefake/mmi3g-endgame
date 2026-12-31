@@ -5,20 +5,19 @@ UNITS = "libpal_core", "timer", "math", "pipe", "vsnprintf", "dll", "fft", "mapf
 
 
 def build(b):
-    start, end = b.crt("crti", "crtbegin")
-    libgcc = b.archive("libgcc.a", b.lib1func("set_fpscr", "sh3e", "--defsym __PIC__=1"))
-    libasound, libm, libc = (b.stub(name, "sdk2.sizes") for name in ("libasound.so.2", "libm.so.2", "libc.so.2"))
-    libsocket = b.stub("libsocket.so.2", "sdk2.sizes", versions=True)
+    start, end = b.speech_crt()
+    libasound, libm, libc = (b.speech_stub(name) for name in ("libasound.so.2", "libm.so.2", "libc.so.2"))
+    libsocket = b.speech_stub("libsocket.so.2", versions=True)
 
     gotorder = b.run("gotorder.txt", "$python tools/gotorder.py $in > $out", b.source("libpal_core.gotorder"))
-    units = [b.cc(name + ".c", b.SPEECH_FLAGS, "sh4", headers="pal", names=[gotorder],
+    units = [b.cc(name + ".c", b.SPEECH_FLAGS, b.speech_isa("sh4"), headers="pal", names=[gotorder],
                   edit=r"sed 's/^\t\.section\t\.data\.rel.*/\t.data/' $in > $out",
                   objcopy="$$(cat %s)" % gotorder, program="$BINUTILS_2_16_1/binutils/objcopy") for name in UNITS]
     hbsystime = b.cc("hbsystime.c", "-O2 -falign-functions=1 -falign-jumps=1 -fno-regmove -frename-registers "
-                     "-fno-gcse -fno-defer-pop", "sh4", headers="pal")
+                     "-fno-gcse -fno-defer-pop", b.speech_isa("sh4"), headers="pal")
 
     exports = b.write("libpal_core.map",
                       "VERSION { global: StarRec_*; internStarRec_*; starRec_*; local: *; };\n")
     library = b.link_shared("libpal_core.elf", "libpal_core.so", *start, *units, libm, libsocket, hbsystime, libasound,
-                            libgcc, libc, *end, exports=exports)
+                            *b.speech_libgcc(), libc, *end, exports=exports)
     b.mkifs_strip(library, "libpal_core.so")

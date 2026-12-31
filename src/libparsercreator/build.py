@@ -7,7 +7,7 @@ UNITS = "gcfparse.c", "gcfstruct.c", "gcflexer.c", "gcfcreator.c", "gcflist.c", 
 def build(b):
     gotorder = b.run("gotorder.txt", "$python tools/gotorder.py $in > $out", b.source("libparsercreator.gotorder"))
     flags = b.SPEECH_FLAGS + " -Isrc/libpal_audio"
-    units = [b.cc(name, flags, "sh3e", headers="pal", edit=b.DATA_REL, objcopy="$$(cat %s)" % gotorder,
+    units = [b.cc(name, flags, b.speech_isa("sh3e"), headers="pal", edit=b.DATA_REL, objcopy="$$(cat %s)" % gotorder,
                   program="$BINUTILS_2_16_1/binutils/objcopy", names=[gotorder]) for name in UNITS]
     exports = b.write("libparsercreator.map",
                       "VERSION { global: GCFParse_*; GCFStruct_*; GCFCreator_*; local: *; };\n")

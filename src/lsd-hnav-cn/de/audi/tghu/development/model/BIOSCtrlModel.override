@@ -1,0 +1,12 @@
+edit BIOSCtrlModel/updateData(int, long, Object)
+                 {
+-                    Entry entry;
+@@
+-                        entry = (Entry)iterator.next();
++                        Entry entry = (Entry)iterator.next();
+@@
+                 Iterator iterator2 = this.entryList.iterator();
+-                Entry entry;
+@@
+-                    entry = (Entry)iterator2.next();
++                    Entry entry = (Entry)iterator2.next();

@@ -1,0 +1,42 @@
+edit DSIAddressbookListenerImpl/getAllVoiceTagsResult(DSIStream)
+-        final long[] elementLongArray = dsiStream.getElementLongArray();
++        final int elementInt2 = dsiStream.getElementInt();
++        final long[] array = new long[elementInt2];
++        if (null != array) {
++            for (int i = 0; i < elementInt2; ++i) {
++                array[i] = dsiStream.getElementLong();
++            }
++        }
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int j = 0; j < super.listeners.size(); ++j) {
+@@
+-                dsiAddressbookListener = (DSIAddressbookListener)super.listeners.get(i);
++                dsiAddressbookListener = (DSIAddressbookListener)super.listeners.get(j);
+@@
+-                        dsiAddressbookListener.getAllVoiceTagsResult(elementInt, elementLongArray);
++                        dsiAddressbookListener.getAllVoiceTagsResult(elementInt, array);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);
+edit DSIAddressbookListenerImpl/getListOfEntryIDsResult(DSIStream)
+-        final long[] elementLongArray = dsiStream.getElementLongArray();
++        final int elementInt = dsiStream.getElementInt();
++        final long[] array = new long[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementLong();
++            }
++        }
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int j = 0; j < super.listeners.size(); ++j) {
+@@
+-                dsiAddressbookListener = (DSIAddressbookListener)super.listeners.get(i);
++                dsiAddressbookListener = (DSIAddressbookListener)super.listeners.get(j);
+@@
+-                        dsiAddressbookListener.getListOfEntryIDsResult(elementLongArray);
++                        dsiAddressbookListener.getListOfEntryIDsResult(array);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);

@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: _ZN6nv_uniC1Ev=0x08062fd8 _ZN6nv_uniD1Ev=0x08062e08 _ZN6nv_uniaSEPKc=0x080b72e0 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -49,7 +51,7 @@ int nv_add_drive(void)
 {
     int rc;
 
-    nv_lock(nvidia_mutex, nvaudio_add_drive_nvidia_mutex, src_file, 1463);
+    nv_lock(nvidia_mutex, nvaudio_add_drive_nvidia_mutex, src_file, LINE(1463));
     if (CD_CHANGED == 0) {
         nv_uni dev;
         sv_vec *v;

@@ -41,7 +41,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(aCAirVolume.airVolume));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCAirVolume.airVolumeAuto));
+        buffer.append(encodeBoolean(aCAirVolume.airVolumeAuto));
         buffer.append(":");
         buffer.append(Integer.toString(aCAirVolume.airVolumeRegulated));
         buffer.append("}");
@@ -123,7 +123,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(aCConfiguration.numberOfZones));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCConfiguration.externalDisplay));
+        buffer.append(encodeBoolean(aCConfiguration.externalDisplay));
         buffer.append("}");
     }
 
@@ -150,21 +150,21 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carclimate.ACDistributionCapabilities.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_Auto));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_Auto));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_UP_DOWN));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_UP_DOWN));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_UP));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_UP));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_UP_MIDDLE));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_UP_MIDDLE));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_MIDDLE));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_MIDDLE));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_MIDDLE_DOWN));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_MIDDLE_DOWN));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_DOWN));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_DOWN));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCDistributionCapabilities.airDistribution_All));
+        buffer.append(encodeBoolean(aCDistributionCapabilities.airDistribution_All));
         buffer.append("}");
     }
 
@@ -230,7 +230,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(aCSetupInfo.dropDownBoxRow));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(aCSetupInfo.gUIDataValid));
+        buffer.append(encodeBoolean(aCSetupInfo.gUIDataValid));
         buffer.append("}");
     }
 
@@ -259,9 +259,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(aCTempMetric.tempUnit));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeFloat(aCTempMetric.min));
+        buffer.append(encodeFloat(aCTempMetric.min));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeFloat(aCTempMetric.max));
+        buffer.append(encodeFloat(aCTempMetric.max));
         buffer.append(":");
         buffer.append(Integer.toString(aCTempMetric.steps));
         buffer.append("}");

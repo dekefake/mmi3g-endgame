@@ -29,9 +29,9 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.amfmtuner.AdditionalStationInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(additionalStationInfo.digitalAudioPlaying));
+        buffer.append(encodeBoolean(additionalStationInfo.digitalAudioPlaying));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(additionalStationInfo.digitalAudioAvailable));
+        buffer.append(encodeBoolean(additionalStationInfo.digitalAudioAvailable));
         buffer.append(":");
         buffer.append(Short.toString(additionalStationInfo.programPlaying));
         buffer.append(":");
@@ -39,13 +39,13 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(additionalStationInfo.digitalQuality));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(additionalStationInfo.stationName));
+        buffer.append(encodeBase64(additionalStationInfo.stationName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(additionalStationInfo.artistName));
+        buffer.append(encodeBase64(additionalStationInfo.artistName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(additionalStationInfo.albumTitle));
+        buffer.append(encodeBase64(additionalStationInfo.albumTitle));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(additionalStationInfo.songTitle));
+        buffer.append(encodeBase64(additionalStationInfo.songTitle));
         buffer.append("}");
     }
 
@@ -72,29 +72,29 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.amfmtuner.HDPSDInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.genre));
+        buffer.append(encodeBase64(hDPSDInfo.genre));
         buffer.append(":");
         buffer.append(Long.toString(hDPSDInfo.language));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.shortDescription));
+        buffer.append(encodeBase64(hDPSDInfo.shortDescription));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.contentField));
+        buffer.append(encodeBase64(hDPSDInfo.contentField));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.price));
+        buffer.append(encodeBase64(hDPSDInfo.price));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.validUntil));
+        buffer.append(encodeBase64(hDPSDInfo.validUntil));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.contactURL));
+        buffer.append(encodeBase64(hDPSDInfo.contactURL));
         buffer.append(":");
         buffer.append(Short.toString(hDPSDInfo.receivedAs));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.nameOfSeller));
+        buffer.append(encodeBase64(hDPSDInfo.nameOfSeller));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.comrDescription));
+        buffer.append(encodeBase64(hDPSDInfo.comrDescription));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(hDPSDInfo.mimeType));
+        buffer.append(encodeBase64(hDPSDInfo.mimeType));
         buffer.append(":");
-        TransportUtils.packByteArray(buffer, hDPSDInfo.binaryData);
+        packByteArray(buffer, hDPSDInfo.binaryData);
         buffer.append("}");
     }
 
@@ -123,7 +123,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(radioText.pi));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.text));
+        buffer.append(encodeBase64(radioText.text));
         buffer.append("}");
     }
 
@@ -150,7 +150,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.amfmtuner.Station.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(station.name));
+        buffer.append(encodeBase64(station.name));
         buffer.append(":");
         buffer.append(Long.toString(station.frequency));
         buffer.append(":");
@@ -162,17 +162,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(station.waveband));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(station.rds));
+        buffer.append(encodeBoolean(station.rds));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(station.tp));
+        buffer.append(encodeBoolean(station.tp));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(station.ta));
+        buffer.append(encodeBoolean(station.ta));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(station.tmc));
+        buffer.append(encodeBoolean(station.tmc));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(station.scrollingPS));
+        buffer.append(encodeBoolean(station.scrollingPS));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(station.hd));
+        buffer.append(encodeBoolean(station.hd));
         buffer.append("}");
     }
 

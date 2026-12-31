@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: _ZN6nv_uniC1Ev=0x08062fd8 _ZN6nv_uniD1Ev=0x08062e08 _ZN6nv_uniaSEPKc=0x080b72e0 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -45,7 +47,7 @@ void nv_tracks_update(void) __asm__("FUN_08056448");
 
 void nv_tracks_update(void)
 {
-    nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 1481);
+    nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, LINE(1481));
     if (CD_CHANGED == 1) {
         sv_vec *v;
 

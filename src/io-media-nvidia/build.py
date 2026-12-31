@@ -1,11 +1,13 @@
 import listed
+from addresses import Addresses
 
-out = "io-media-nvidia"
+out = NAME = "io-media-nvidia"
 orig = "ifs-root_41/mnt/ifs-root/sbin/io-media-nvidia"
-fw = "hnav hnav-us"
+fw = "hnav hnav-us hnav-cn"
 
-LINK = "layout/io-media-nvidia.link"
-STOCK = "layout/io-media-nvidia.stock"
+LAYOUT = "layout/" + NAME
+SWITCHES = {"hnav-cn": ["-DOLD_NVAUDIO"]}
+STAMP = {"hnav-cn": ("2009/01/12-11:05:45-EST", "2039@210807")}
 LIBGCC = ("-nostdinc -Isrc/io-media-nvidia/libgcc -I$GCC_3_3_QNX_SRC/gcc -I$GCC_3_3_QNX_SRC/gcc/config "
           "-I$GCC_3_3_QNX_SRC/include -isystem $GCC_3_3_QNX/gcc/include -I$QNX_INCLUDE "
           + listed.QNX.partition("$QNX_INCLUDE ")[2] + " -DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc "
@@ -18,7 +20,7 @@ def compiled(b, unit, exports):
     name, gcc = "c/" + unit.name, listed.option(unit, "gcc", "q3.3")
     lsda_align = "-lsda-align" in unit.flags
     flags = ["-O2 -fno-delayed-branch", *(["-fno-merge-constants"] if gcc == "q3.3" and not b.pinned_list() else []),
-             *(flag for flag in unit.flags if flag != "-lsda-align")]
+             *SWITCHES.get(b.fw, []), *(flag for flag in unit.flags if flag != "-lsda-align")]
     asm = listed.compiled(b, unit, name + ".cc.s", gcc, " ".join(LIBGCC if flag == "-libgcc" else flag for flag in flags))
     head = r"""{ printf '\t.section\t.gcc_except_table,"aw",@progbits\n\t.align 2\n'; cat $in; } > $out"""
     edits, tables = [head if lsda_align else "cp $in $out"], []
@@ -39,11 +41,12 @@ def compiled(b, unit, exports):
     return (unit, b.assemble(asm, name + ".o", listed.isa(unit))), placed
 
 
-def stock(b, objects):
-    original, spans, users = b.firmware(orig), b.words(STOCK), listed.listed(b, "users", objects)
+def stock(b, at, objects):
+    original, spans, users = b.firmware(orig), at.stock(LAYOUT + ".stock"), listed.listed(b, "users", objects)
+    layout = at.layout + ".stock"
     asms = b.run(["stock/v_%s.s" % address for address, *_ in spans],
-                 "$python -I tools/stockspans.py %s %s %s %s/stock" % (original, STOCK, users, b.out),
-                 needs=[original, STOCK, users, b.out + "/users"], rule="run_changed")
+                 "$python -I tools/stockspans.py %s %s %s %s/stock" % (original, layout, users, b.out),
+                 needs=[original, layout, users, b.out + "/users"], rule="run_changed")
     return [(listed.data(address, section), b.edge("as", "stock/v_%s.o" % address, [asm], [original],
                                                    flags="--isa=sh4 --no-pad-sections"))
             for (address, _, _, section), asm in zip(spans, asms)]
@@ -53,22 +56,25 @@ def build(b):
     b.ld = "2.15"
     start, (_, crtn) = b.crt("crti", "crt1")
     begin, end = (b.source("$GCC_3_3_QNX/gcc/%s.o" % name) for name in ("crtbegin", "crtend"))
-    exports = listed.exports(b, LINK)
-    built = [compiled(b, unit, exports) for unit in listed.units(b, b.pinned_list() or "layout/io-media-nvidia.cobjects")]
+    at = Addresses(b, NAME, ["cobjects", "link", "stock"], ["src/io-media"])
+    link = at.layout + ".link"
+    exports = listed.exports(b, link)
+    built = [compiled(b, unit, exports) for unit in listed.units(b, b.pinned_list() or LAYOUT + ".cobjects", at=at)]
     objects, tables = [unit for unit, _ in built], [table for _, placed in built for table in placed]
     if b.pinned_list():
         b.pinned(out, b.firmware(orig), listed.listed(b, "cobjects", objects))
         return
-    objects += sorted(tables + stock(b, objects + tables), key=lambda entry: entry[0].name)
+    objects += sorted(tables + stock(b, at, objects + tables), key=lambda entry: entry[0].name)
     objects = listed.listed(b, "cobjects", objects)
 
     asound = listed.asound(b, "sdk18.sizes", "strcat", "__movstr_i4_odd")
     libsocket, libaoi, libmmedia, libstdcxx, libm, libc = libraries = b.stubs(
         "libsocket.so.2", "libaoi.so.1", "libmmedia.so.1", "libstdc++.so.5", "libm.so.2", "libc.so.2", sizes="sdk18.sizes")
-    order, parts = listed.place(b, LINK, objects, {"@ASOUND": [asound], "@SOCKET": [libsocket], "@LIBS1": [libaoi, libmmedia],
+    order, parts = listed.place(b, link, objects, {"@ASOUND": [asound], "@SOCKET": [libsocket], "@LIBS1": [libaoi, libmmedia],
                                                    "@LIBS2": [libstdcxx, libm], "@LIBC": [libc]})
 
     program = b.link("io-media-nvidia.elf", *start, begin, order, end, crtn, needs=[*parts, asound, *libraries])
-    b.qnx_info(program, out, "--pack", "--usemsg", poke="leftovers.txt", usage_raw="io-media-nvidia.use",
-               NAME="io-media-nvidia", DATE="2009/03/04-16:49:05-EST", STATE="stable", HOST="ccbuild", USER="builder",
-               VERSION="12.7.14.2.K", TAGID="2039@214626", NMSDK="nMSDK 6.0097.0033 (R9.29c)")
+    date, tag = STAMP.get(b.fw, ("2009/03/04-16:49:05-EST", "2039@214626"))
+    b.qnx_info(program, out, "--pack", "--usemsg", poke="hnav-cn/" * (b.fw == "hnav-cn") + "leftovers.txt",
+               usage_raw="io-media-nvidia.use", NAME="io-media-nvidia", DATE=date, STATE="stable", HOST="ccbuild", USER="builder",
+               VERSION="12.7.14.2.K", TAGID=tag, NMSDK="nMSDK 6.0097.0033 (R9.29c)")

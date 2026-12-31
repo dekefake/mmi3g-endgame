@@ -1,0 +1,2 @@
+edit ATIPServices/init(SystemModelBank, HMIService)
+-        hmiService = hMIService;

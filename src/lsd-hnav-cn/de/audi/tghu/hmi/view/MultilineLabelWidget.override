@@ -1,0 +1,3 @@
+edit MultilineLabelWidget/disconnecting()
+-        this.freeTextElements();
++        this.destroyTextElements();

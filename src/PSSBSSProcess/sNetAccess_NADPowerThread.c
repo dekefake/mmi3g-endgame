@@ -259,7 +259,7 @@ static __inline__ int sNetAccess_writeCustomerID(struct NetAccess *const n)
     return err;
 }
 
-#ifdef HNAV_US
+#ifdef OLD_SERVICES
 #define NAD_REVISION_LEN 7
 #define NAD_RESPONSE_HWREVISION 3
 #define NAD_RESPONSE_CUSTOMERID 4
@@ -438,7 +438,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                                     }
                                 }
                                 break;
-#ifndef HNAV_US
+#ifndef OLD_SERVICES
                             case 3:
                                 if (n->swRevision != 0) {
                                     if (end > 51) {
@@ -662,7 +662,7 @@ static __inline__ int sNetAccess_RunIOPort(struct NetAccess *const n, struct Net
                 }
                 if (timeout <= 0) {
                 if (retries > 0) {
-#ifndef HNAV_US
+#ifndef OLD_SERVICES
                     if (resp->type == 3 && !done) {
                         resp++;
                         cmd++;

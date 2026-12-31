@@ -1,0 +1,30 @@
+edit SlideshowParser/parseElement(String[], TokenReaderIFC)
+-                String[] stringArray2;
+@@
+-                    stringArray2 = tokenReaderIFC.readTokens();
+-                    if (!(stringArray2.length <= 0)) {
++                    tokenReaderIFC.mark();
++                    String[] stringArray2 = tokenReaderIFC.readTokens();
++                    if (stringArray2.length > 0) {
+@@
+-                                throw new ParseException("SLIDESHOW: wrong number of arguments for LABEL");
++                                throw new ParseException("wrong number of arguments for LABEL");
+@@
+-                            continue;
+-                        }
+-                        tokenReaderIFC.setReReadLastLine();
++                        } else {
++                            tokenReaderIFC.reset();
+@@
+             }
++            }
+             catch (IOException iOException) {
+@@
+-                throw new ParseException("SLIDESHOW: Could not read the next TokenLine!");
++                throw new ParseException("Could not read the next TokenLine!");
+@@
+-                throw new ParseException("SLIDESHOW: invalid number of parameters");
++                throw new ParseException("required SlideShow elements missing");
+@@
+-            throw new ParseException("Wrong parser used: SlideshowParser!");
++            throw new ParseException("Wrong parser used: SlideShowParser!");

@@ -1,0 +1,8 @@
+edit TableRowWidget/render(Graphics, Graphics2D, Composite)
+-        int n;
+@@
+-        for (n = 0; n < columns.length; n++) {
++            for (int n = 0; n < columns.length; n++) {
+@@
+-            n = this.rendererConfig.getCOLOR_LIGHT_GREEN();
++            int n = this.rendererConfig.getCOLOR_LIGHT_GREEN();

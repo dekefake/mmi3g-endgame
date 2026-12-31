@@ -1,0 +1,7 @@
+edit CombiDataList/CombiDataList(DataContent)
+-        super.modelBank.combiDataDynamicList.setMaxColumns(7);
++        super.modelBank.combiDataDynamicList.setMaxColumns(8);
+replace CombiDataList/createRow(int, int, long, int, String, String, String) =2e65817e
++    protected DataListRow createRow(int n, int n2, long n3, int n4, String s, String s2, String string3) throws DataListRow.InvalidDataException {
++        return new CombiDataListRow(n, n2, n3, n4, s, s2, this.content.isBrowsingSubfolder());
++    }

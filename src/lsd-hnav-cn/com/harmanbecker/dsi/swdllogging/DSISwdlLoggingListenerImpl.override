@@ -1,0 +1,209 @@
+replace DSISwdlLoggingListenerImpl/getHistory(DSIStream) =85d7bec9
++    public void getHistory(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling getHistory(...)");
++        }
++        final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final int elementInt2 = dsiStream.getElementInt();
++        final int[] array2 = new int[elementInt2];
++        if (null != array2) {
++            for (int j = 0; j < elementInt2; ++j) {
++                array2[j] = dsiStream.getElementInt();
++            }
++        }
++        DSISwdlLoggingListener dsiSwdlLoggingListener;
++        for (int k = 0; k < super.listeners.size(); ++k) {
++            try {
++                dsiSwdlLoggingListener = (DSISwdlLoggingListener)super.listeners.get(k);
++                if (null != dsiSwdlLoggingListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiSwdlLoggingListener.getHistory(array, array2);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'getHistory' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'getHistory' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'getHistory' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of getHistory!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(k);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSISwdlLoggingListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }
+replace DSISwdlLoggingListenerImpl/getGeneralInformation(DSIStream) =cd68c834
++    public void getGeneralInformation(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling getGeneralInformation(...)");
++        }
++        final boolean elementBoolean = dsiStream.getElementBoolean();
++        final String elementString = dsiStream.getElementString();
++        final String elementString2 = dsiStream.getElementString();
++        final boolean elementBoolean2 = dsiStream.getElementBoolean();
++        final String elementString3 = dsiStream.getElementString();
++        final int elementInt = dsiStream.getElementInt();
++        final int elementInt2 = dsiStream.getElementInt();
++        final int[] array = new int[elementInt2];
++        if (null != array) {
++            for (int i = 0; i < elementInt2; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final boolean elementBoolean3 = dsiStream.getElementBoolean();
++        final int elementInt3 = dsiStream.getElementInt();
++        final int elementInt4 = dsiStream.getElementInt();
++        final int[] array2 = new int[elementInt4];
++        if (null != array2) {
++            for (int j = 0; j < elementInt4; ++j) {
++                array2[j] = dsiStream.getElementInt();
++            }
++        }
++        DSISwdlLoggingListener dsiSwdlLoggingListener;
++        for (int k = 0; k < super.listeners.size(); ++k) {
++            try {
++                dsiSwdlLoggingListener = (DSISwdlLoggingListener)super.listeners.get(k);
++                if (null != dsiSwdlLoggingListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiSwdlLoggingListener.getGeneralInformation(elementBoolean, elementString, elementString2, elementBoolean2, elementString3, elementInt, array, elementBoolean3, elementInt3, array2);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'getGeneralInformation' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'getGeneralInformation' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'getGeneralInformation' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of getGeneralInformation!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(k);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSISwdlLoggingListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }
+replace DSISwdlLoggingListenerImpl/getUnusualEvents(DSIStream) =ddeb748d
++    public void getUnusualEvents(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling getUnusualEvents(...)");
++        }
++        final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int elementInt2 = dsiStream.getElementInt();
++        final String[] array2 = new String[elementInt2];
++        if (null != array2) {
++            for (int j = 0; j < elementInt2; ++j) {
++                array2[j] = dsiStream.getElementString();
++            }
++        }
++        DSISwdlLoggingListener dsiSwdlLoggingListener;
++        for (int k = 0; k < super.listeners.size(); ++k) {
++            try {
++                dsiSwdlLoggingListener = (DSISwdlLoggingListener)super.listeners.get(k);
++                if (null != dsiSwdlLoggingListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiSwdlLoggingListener.getUnusualEvents(array, array2);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'getUnusualEvents' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'getUnusualEvents' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'getUnusualEvents' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of getUnusualEvents!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(k);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSISwdlLoggingListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }

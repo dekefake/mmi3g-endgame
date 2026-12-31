@@ -11,6 +11,7 @@ INO_PROCESSED_ELF = 0x80000000
 INO_RUNONCE_ELF = 0x40000000
 INO_BOOTSTRAP_EXE = 0x20000000
 STARTUP_HDR_SIZE = 0x100
+SCRIPT_FLAGS_EXTSCHED = 0x01
 SCRIPT_FLAGS_SESSION = 0x02
 SCRIPT_FLAGS_SCHED_SET = 0x04
 SCRIPT_FLAGS_CPU_SET = 0x08
@@ -52,6 +53,7 @@ def quote(s):
 
 def script_text(s):
     lines = []
+    partitions = {0: "System"}
     pos = 0
     while pos < len(s):
         size = s[pos] | s[pos + 1] << 8
@@ -72,10 +74,13 @@ def script_text(s):
                 attrs.append(f"cpu={cpu}")
             if flags & SCRIPT_FLAGS_SCHED_SET:
                 attrs.append(f"pri={pri}" + {0: "", 1: "f", 2: "r", 3: "o"}[policy])
+            if flags & SCRIPT_FLAGS_EXTSCHED:
+                attrs.append(f"sched_aps={partitions[e0]}")
+                e0 = 0
             if argv0 != os.path.basename(path):
                 attrs.append(f"argv0={argv0}")
-            if flags & ~(SCRIPT_FLAGS_SESSION | SCRIPT_FLAGS_KDEBUG | SCRIPT_FLAGS_CPU_SET | SCRIPT_FLAGS_SCHED_SET |
-                         SCRIPT_FLAGS_BACKGROUND) or e0 or e1:
+            if flags & ~(SCRIPT_FLAGS_EXTSCHED | SCRIPT_FLAGS_SESSION | SCRIPT_FLAGS_KDEBUG | SCRIPT_FLAGS_CPU_SET |
+                         SCRIPT_FLAGS_SCHED_SET | SCRIPT_FLAGS_BACKGROUND) or e0 or e1:
                 sys.exit(f"script: unsupported command flags {flags:#x}")
             words = [quote(x) for x in env + [path] + args]
             if flags & SCRIPT_FLAGS_BACKGROUND:
@@ -93,6 +98,12 @@ def script_text(s):
         elif kind == 4:
             src = cstr(b, 4)
             lines.append(f"procmgr_symlink {quote(src)} {quote(cstr(b, 4 + len(src) + 1))}")
+        elif kind == 5:
+            parent, budget, critical, partition = struct.unpack_from("<BBHB", b, 4)
+            if parent:
+                sys.exit(f"script: unsupported parent partition {parent}")
+            partitions[partition] = cstr(b, 9)
+            lines.append(f"sched_aps {quote(partitions[partition])} {budget} {critical}")
         else:
             sys.exit(f"script: unsupported command type {kind}")
         pos += size

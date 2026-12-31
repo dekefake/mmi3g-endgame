@@ -1,4 +1,5 @@
 /* asmtree-syms: _ZN15CHBTraceArgListD1Ev=0x0804b204 _ZdlPv=0x08054dcc _ZN11CHBTraceArgC1EP15CHBTraceCommandPKci=0x08052520 _ZN15CHBTraceCommandC1EPFivEPKcS3_=0x08052e24 _ZN15CHBTraceCommandD1Ev=0x08052f4c _ZN15CHBTraceArgListC1Ev=0x08052f0c _ZN23CHBTraceCommandRegistryC1Ev=0x08052bdc _Znwj=0x080550a0 _ZN15CHBTraceMessageC1Eiij=0x08050d38 _ZN15CHBTraceMessageD1Ev=0x08050d1c */
+#include "hbListLine.h"
 #include "CHBString.h"
 #include "CHBTraceStream.h"
 
@@ -179,7 +180,7 @@ void CHBTraceCommand::addResult(CHBTraceArg *arg)
 
 const CHBTraceArg *&CHBTraceArgList::operator[](int index)
 {
-    if (hbListCheckIndex(this, index, 851))
+    if (hbListCheckIndex(this, index, HBLIST_LINE(851, 829)))
         return m_data[index];
     return m_default;
 }

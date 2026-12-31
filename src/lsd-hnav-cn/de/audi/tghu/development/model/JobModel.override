@@ -1,0 +1,44 @@
+add after import de.audi.tghu.development.jobs.JobListener
++import de.audi.tghu.development.model.RunnerModel;
++import de.audi.tghu.development.model.ScreenElementModel;
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+edit JobModel/JobModel()
+-        this.jobList = new Hashtable(20);
+edit JobModel/performAction()
+-        this.jobList.clear();
+@@
+             keys = jobRunner.getJobDefinitions().keys();
++            this.jobList = new Hashtable(20);
+@@
+-            RunnerModel[] array;
+-            if (this.jobList.size() > 0) {
+-                array = (RunnerModel[])(Object)this.jobList.values().toArray(new RunnerModel[this.jobList.size()]);
++            final RunnerModel[] array = (RunnerModel[])this.jobList.values().toArray(new RunnerModel[this.jobList.size()]);
+@@
+-                catch (final Exception ex) {
++            catch (final DSINonFatalException ex) {
+@@
+-            }
+-            else {
+-                ScreenRenderer.getInstance().createErrorScreen("No jobs found!", null);
++            catch (final DSIFatalException ex2) {
++                ex2.printStackTrace();
+replace JobModel/getRunnerByJobName(JobEvent) =00727486
++    private RunnerModel getRunnerByJobName(final JobEvent jobEvent) {
++        String jobName = jobEvent.getJob().getJobName();
++        RunnerModel runnerModel = (RunnerModel)this.jobList.get(jobName);
++        return runnerModel;
++    }
+replace JobModel/jobFinished(JobEvent) =bb868865
++    public void jobFinished(final JobEvent jobEvent) {
++        if (jobEvent.getException() == null) {
++            this.getRunnerByJobName(jobEvent).setStatus("done");
++        } else {
++            this.getRunnerByJobName(jobEvent).setStatus("failed");
++        }
++    }
+replace JobModel/jobStarted(JobEvent) =88901da4
++    public void jobStarted(final JobEvent jobEvent) {
++        this.getRunnerByJobName(jobEvent).setStatus("running");
++    }

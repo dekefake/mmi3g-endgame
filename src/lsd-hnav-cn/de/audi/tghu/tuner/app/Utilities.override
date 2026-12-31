@@ -1,0 +1,19 @@
+drop Utilities/getNewBitMask(String, int) =6d6831de
+add after Utilities/isJapan
++    private static final boolean isChina;
+add after Utilities/isEU
++    private static final boolean isKorea;
+add after Utilities/isJapan()
++    public static boolean isChina() {
++        return isChina;
++    }
+add after Utilities/isBasicCD()
++    public static boolean isKorea() {
++        return isKorea;
++    }
+edit Utilities/static {}
+         isJapan = SysConst.getSysConst((int)29) == 3;
++        isChina = SysConst.getSysConst(29) == 2;
+@@
+         isEU = SysConst.getSysConst((int)29) == 0;
++        isKorea = SysConst.getSysConst(29) == 4;

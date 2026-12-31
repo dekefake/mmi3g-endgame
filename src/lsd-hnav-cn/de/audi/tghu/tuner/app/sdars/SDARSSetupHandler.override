@@ -1,0 +1,46 @@
+edit SDARSSetupHandler/disableCatFilter()
+-        AbstractTuner.getStorage().storeSDARSSetup(this.setupArray);
++        AbstractTuner.storage.storeSDARSSetup(this.setupArray);
+edit SDARSSetupHandler/enableCatFilter()
+-        AbstractTuner.getStorage().storeSDARSSetup(this.setupArray);
++        AbstractTuner.storage.storeSDARSSetup(this.setupArray);
+replace SDARSSetupHandler/disableStationInfoTooltip() =b0f2330d
++    public boolean disableStationInfoTooltip() {
++        AbstractTuner.modelPool.tunSetupSDARMainStationInfoChoice.setValue(1);
++        AbstractTuner.modelPool.sdarsStationTooltip.setStatus(0);
++        AbstractTuner.modelPool.memoryList.removeHint(4);
++        AbstractTuner.modelPool.sdarsStationList.removeHint(4);
++        this.setupArray[0] = 1;
++        AbstractTuner.storage.storeSDARSSetup(this.setupArray);
++        return true;
++    }
+replace SDARSSetupHandler/enableStationInfoToolTip() =df811380
++    public boolean enableStationInfoToolTip() {
++        AbstractTuner.modelPool.tunSetupSDARMainStationInfoChoice.setValue(0);
++        AbstractTuner.modelPool.sdarsStationTooltip.setStatus(1);
++        this.setupArray[0] = 0;
++        AbstractTuner.storage.storeSDARSSetup(this.setupArray);
++        return false;
++    }
+edit SDARSSetupHandler/setSortAlgo(int)
+-        AbstractTuner.getStorage().storeSDARSSetup(this.setupArray);
++        AbstractTuner.storage.storeSDARSSetup(this.setupArray);
+edit SDARSSetupHandler/setCatFilterIds(int[])
+-        AbstractTuner.getStorage().storeSDARSSetup(this.setupArray);
++        AbstractTuner.storage.storeSDARSSetup(this.setupArray);
+edit SDARSSetupHandler/setSetupArray(int[])
+                 ((ListListener)SDARSTuner.getInstance().getGUIHandler()).itemSelected(10139, 0, 0);
+-                AbstractTuner.getModelPool().categoryOverviewVisibleChoice.setValue(1);
++                AbstractTuner.modelPool.categoryOverviewVisibleChoice.setValue(1);
+@@
+                 ((ListListener)SDARSTuner.getInstance().getGUIHandler()).itemSelected(10140, 0, 0);
+-                AbstractTuner.getModelPool().categoryOverviewVisibleChoice.setValue(1);
++                AbstractTuner.modelPool.categoryOverviewVisibleChoice.setValue(1);
+@@
+                 ((ListListener)SDARSTuner.getInstance().getGUIHandler()).itemSelected(10141, 0, 0);
+-                AbstractTuner.getModelPool().categoryOverviewVisibleChoice.setValue(0);
++                AbstractTuner.modelPool.categoryOverviewVisibleChoice.setValue(0);
+@@
+                 ((ListListener)SDARSTuner.getInstance().getGUIHandler()).itemSelected(10142, 0, 0);
+-                AbstractTuner.getModelPool().categoryOverviewVisibleChoice.setValue(0);
++                AbstractTuner.modelPool.categoryOverviewVisibleChoice.setValue(0);

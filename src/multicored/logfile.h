@@ -34,6 +34,10 @@ typedef struct logfile {
     int stamp_no;
     unsigned int stamp_time;
     unsigned int flags;
+#ifdef OLD_MULTICORED
+    int f20;
+    int f24;
+#endif
     log_block_t *block;
 } logfile_t;
 

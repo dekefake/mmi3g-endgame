@@ -1,0 +1,14 @@
+drop AppSystemTextConstants/TEXT_CONSTANT_MEDIA_GENRE_FOLDER_UNKNOWN =b3c4f3c1
+add after AppSystemTextConstants/TEXT_CONSTANT_MEDIA_DVDV
++    public static final int TEXT_CONSTANT_MEDIA_FOLDER_COMBI = 7017;
+add after AppSystemTextConstants/TEXT_CONSTANT_MEDIA_TITLE
++    public static final int TEXT_CONSTANT_MEDIA_TITLE_COMBI = 7027;
++    public static final int TEXT_CONSTANT_MEDIA_TV_STATION_COMBI = 7028;
+replace AppSystemTextConstants/TEXT_CONSTANT_MEDIA_USB =867f99db
++    public static final int TEXT_CONSTANT_MEDIA_USB = 7029;
+replace AppSystemTextConstants/TEXT_CONSTANT_MEDIA_VIDEO_FOLDER =cbc02518
++    public static final int TEXT_CONSTANT_MEDIA_VIDEO_FOLDER = 7030;
+replace AppSystemTextConstants/TEXT_CONSTANT_MEDIA_VIDEOCD =10fbfa19
++    public static final int TEXT_CONSTANT_MEDIA_VIDEOCD = 7031;
+replace AppSystemTextConstants/TEXT_CONSTANT_MEDIA_VOICEMEMOS_FOLDER =f8a8ec4d
++    public static final int TEXT_CONSTANT_MEDIA_VOICEMEMOS_FOLDER = 7032;

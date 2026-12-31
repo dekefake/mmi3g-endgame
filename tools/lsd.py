@@ -48,6 +48,8 @@ SUN_JDK_1_5_0 = os.environ.get("SUN_JDK_1_5_0", "")
 JAVAC = ["java", "-cp", os.path.join(SUN_JDK_1_4_2, "lib/tools.jar"), "com.sun.tools.javac.Main", "-nowarn", "-g", "-source", "1.2", "-target", "1.1", "-encoding", "UTF-8", "-Xmaxerrs", "100000", "-sourcepath", os.path.join(OUT, "nosrc")]
 TARGETS = {"de/audi/tghu/sim/tcpkeypanel/util/AbstractDSIServiceHelper.java": "1.2", "com/harmanbecker/dsi/base/DSILog.java": "1.4", "de/audi/tghu/fwhmi/IRootWindowImplWin.java": "1.2"}
 JAVAC_1_5 = ("de/audi/tghu/navi/app/map/CtxCrosshairMap.java", "de/audi/tghu/navi/app/map/CtxScrollOnRoute.java")
+if FW == "hnav-cn":
+    JAVAC_1_5 += ("de/audi/tghu/tools/profiling/TraceClientLogSink.java", "com/harmanbecker/dsi/base/DSIStream.java")
 UNWRITTEN_ABSTRACT = {
     "de/audi/atip/hmi/model/AbstractModel": {b"getModelType", b"isEmpty"},
     "de/audi/tghu/hmi/view/AbstractSpellerCharacterSet2": {b"getLength", b"isPositionEnabled"},
@@ -68,7 +70,7 @@ def rel(path):
 
 
 def harman(f):
-    return os.path.exists(os.path.join(HARMAN, f))
+    return os.path.exists(os.path.join(HARMAN, f)) or f.startswith(("com/harmanbecker/", "org/dsi/")) and os.path.exists(os.path.join(OWN, f))
 
 
 def expand():
@@ -105,7 +107,7 @@ def javac_late(files, cp, out):
     for `n += 256`, the exit goto kept after a synchronized block, a second checkcast for `(T)(e)`. A later target:
     1.4 stores the outer instance before the superclass constructor runs, 1.2 and later name a method by the
     receiver's type; the image keeps no class file version, so only those show."""
-    late = [f for f in files if (harman(f) or f in JAVAC_1_5) and f not in TARGETS]
+    late = [f for f in files if (harman(f) and FW != "hnav-cn" or f in JAVAC_1_5) and f not in TARGETS]
     if late:
         javac = [a if a != JAVAC[2] else os.path.join(SUN_JDK_1_5_0, "lib/tools.jar") for a in JAVAC]
         run(javac + ["-bootclasspath", CLASSLIB + ":" + jdk_rt(), "-classpath", cp + ":" + out, "-d", out] + [src(f) for f in late])

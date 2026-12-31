@@ -1,0 +1,34 @@
+drop AbstractListHandler/getIndexByStationHD(ListModelApp, int, Station, int) =e2bc9d75
+edit AbstractListHandler/getIndexByIntValue(int, int, int)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getIndexByLongValue(int, int, long)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getIndexByStringValue(int, int, String)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getIntValueByIndex(int, int, int)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getLongValueByIndex(int, int, int)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getStringValueByIndex(int, int, int)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/setIntValueByIndex(int, int, int, int)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getRowIndexByIntValue(int, int, int, int)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/getRowIndexByStringValue(int, int, int, String)
+-        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.getModelPool().getModel(n));
++        ListModelApp listModelApp = (ListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
+edit AbstractListHandler/compareStation(Station, Station)
+-        if (station == null || station2 == null) {
+-            return false;
+-        }
+-        if (station.rds && station2.rds && !Utilities.isNAR()) {
++        if (station.rds && station2.rds) {

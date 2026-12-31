@@ -1,0 +1,15 @@
+drop CallListEntry/getDateStamp() =fe681794
+drop CallListEntry/getTimeStamp() =193c5497
+add after CallListEntry/getNumberType()
++    public String getDateStamp() {
++        if (this.dateMetric == null) {
++            return "";
++        }
++        return this.dateMetric.format();
++    }
++    public String getTimeStamp() {
++        if (this.timeMetric == null) {
++            return "";
++        }
++        return this.timeMetric.format();
++    }

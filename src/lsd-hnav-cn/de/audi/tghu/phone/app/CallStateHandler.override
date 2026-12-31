@@ -1,0 +1,113 @@
+drop CallStateHandler/updateCallState(CallInformation[], int) =52f3ad34
+replace CallStateHandler/setCallModels(CallInformation[], int) =e5f070cf
++    void setCallModels(CallInformation[] callInformationArray, int n) {
++        ModelAccess.initDurationModels();
++        CallInformation[] objectArray = this.filterCalls(callInformationArray, n);
++        this.phone.log(10000000, 196859, (Object)GCFList.arrayToString(objectArray, true));
++        int n2 = objectArray.length;
++        for (int i = 0; i < n2; ++i) {
++            this.setCallModel(((CallInformation)objectArray[i]).getTelCallID(), ((CallInformation)objectArray[i]).getTelCallState(), ((CallInformation)objectArray[i]).getTelCallType(), ((CallInformation)objectArray[i]).getTelMpty(), ((CallInformation)objectArray[i]).getTelRemName(), ((CallInformation)objectArray[i]).getTelRemNumber());
++        }
++    }
+edit CallStateHandler/setCallModel(int, int, int, int, String, String)
+-            ModelAccess.setActiveNumberModel((String)string2);
++            this.app.log(10000000, "setCallModel: SOS call found => NOP!");
++            return;
+@@
+-        String string3 = this.hmi.getText((int)37024);
+-        boolean bl = CallStateHandler.removeReplacingLabels();
+-        this.phone.log((int)10000000, (int)196861, (Object)(bl ? "Replace active and enhanced call state info NOT supported," : "NOT"));
+-        String string4 = bl ? "" : string;
+-        String string5 = bl ? "" : string2;
++        String string4 = ADBPhoneUtils.getDisplayName(string, string2);
++        String string5 = PhoneUtils.getDisplayNumber(string4, string2);
++        String string6 = PhoneUtils.getCombiNumberAsia(string2);
++        boolean bl = PhoneUtils.isAsiaVariant();
++        String string7 = bl ? string6 : string4;
++        boolean bl2 = CallStateHandler.removeReplacingLabels();
++        this.phone.log(10000000, 196861, (Object)(bl2 ? "Replace active and enhanced call state info NOT supported," : "NOT"));
++        String string8 = bl2 ? "" : string4;
++        String string3 = bl2 ? "" : string5;
++        String string10 = bl ? (bl2 ? "" : string6) : string8;
++        String string11 = this.hmi.getText(37028);
++        boolean bl3 = n4 == 1;
+@@
+-                ModelAccess.setTelIsActiveConferenceModel((int)(n4 == 1 ? 1 : 0));
+-                ModelAccess.setActiveNameModel((String)(n4 == 1 ? string3 : string4));
+-                ModelAccess.setActiveNumberModel((String)(n4 == 1 ? "" : string5));
++                ModelAccess.setTelIsActiveConferenceModel(bl3 ? 1 : 0);
++                ModelAccess.setActiveNameModel(bl3 ? string11 : string8);
++                ModelAccess.setActiveNumberModel(bl3 ? "" : string3);
++                ModelAccess.setActiveNameModelCombi(bl3 ? string11 : string10);
+@@
+-                ModelAccess.setDialingNameModel((String)string);
+-                ModelAccess.setDialingNumberModel((String)string2);
++                ModelAccess.setDialingNameModel(string4);
++                ModelAccess.setDialingNumberModel(string5);
++                ModelAccess.setDialingNameModelCombi(string7);
+@@
+-                ModelAccess.setTelIsActiveConferenceModel((int)(n4 == 1 ? 1 : 0));
+-                ModelAccess.setDisconnectingNameModel((String)(n4 == 1 ? string3 : string4));
+-                ModelAccess.setDisconnectingNumberModel((String)(n4 == 1 ? "" : string5));
++                ModelAccess.setTelIsActiveConferenceModel(bl3 ? 1 : 0);
++                ModelAccess.setDisconnectingNameModel(bl3 ? string11 : string8);
++                ModelAccess.setDisconnectingNumberModel(bl3 ? "" : string3);
++                ModelAccess.setDisconnectingNameModelCombi(bl3 ? string11 : string10);
+@@
+-                ModelAccess.setOnHoldNameModel((String)(n4 == 1 ? string3 : string));
+-                ModelAccess.setOnHoldNumberModel((String)(n4 == 1 ? "" : string2));
++                ModelAccess.setOnHoldNameModel(bl3 ? string11 : string4);
++                ModelAccess.setOnHoldNumberModel(bl3 ? "" : string5);
++                ModelAccess.setOnHoldNameModelCombi(bl3 ? string11 : string7);
+@@
+-                ModelAccess.setIncomingNameModel((String)string);
+-                ModelAccess.setIncomingNumberModel((String)string2);
++                ModelAccess.setIncomingNameModel(string4);
++                ModelAccess.setIncomingNumberModel(string5);
++                ModelAccess.setIncomingNameModelCombi(string7);
+add after CallStateHandler/removeReplacingLabels()
++    void updateCallState(CallInformation[] callInformationArray) {
++        this.calls = callInformationArray;
++        this.cancelAutoAnswerTimer();
++        boolean bl = this.handleCallStateList(callInformationArray);
++        this.phone.log(10000000, 196868);
++        TelephoneListener telephoneListener = TelephoneListener.getInstance();
++        AudioHandler.getInstance().updateAudioScenario(telephoneListener.getTelMode(), telephoneListener.getHandsFreeMode(), telephoneListener.getFeatureHandler().supportsInbandRinging(), ModelAccess.getModels().muteMicrophoneChoice.getValue(), this.getPseudoMPCallState(), 1);
++        this.handleCallStateModels(bl);
++    }
++    private synchronized boolean handleCallStateList(CallInformation[] callInformationArray) {
++        boolean bl = false;
++        this.initCallStateFlags();
++        if (callInformationArray == null || callInformationArray.length == 0) {
++            this.phone.log(10000000, "handleCallStateList: Empty list, callState is IDLE!");
++        } else {
++            int n = callInformationArray.length;
++            block5: for (int i = 0; i < n; ++i) {
++                CallInformation callInformation = callInformationArray[i];
++                int n2 = callInformation.getTelCallType();
++                switch (n2) {
++                    case 3: {
++                        this.phone.log(10000000, "handleCallStateList: SOS call with ID %1 found!", (long)callInformation.getTelCallID());
++                        bl = true;
++                    }
++                    case 0: {
++                        this.updateCallStateFlags(callInformation);
++                        continue block5;
++                    }
++                    case 1:
++                    case 2: {
++                        this.phone.log(10000000, "handleCallStateList: Handling call type %1!", (long)n2);
++                        this.handleDataCall(callInformation);
++                        continue block5;
++                    }
++                    default: {
++                        this.phone.log(10000, "handleCallStateList: Unknown call type %1!", (long)n2);
++                    }
++                }
++            }
++        }
++        return bl;
++    }
+edit CallStateHandler/getMPCallState()
+-    int getMPCallState() {
++    synchronized int getMPCallState() {

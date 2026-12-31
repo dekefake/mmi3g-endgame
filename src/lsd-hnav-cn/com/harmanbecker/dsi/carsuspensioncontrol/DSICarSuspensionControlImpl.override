@@ -1,0 +1,27 @@
+drop DSICarSuspensionControlImpl/setCharismaAmbienceLight(int) =1ef0b020
+drop DSICarSuspensionControlImpl/setCharismaActiveSeat(int) =919bddb5
+drop DSICarSuspensionControlImpl/setCharismaSteeringLight(int) =8d7e5513
+drop DSICarSuspensionControlImpl/setCharismaSound(int) =1aba3d26
+drop DSICarSuspensionControlImpl/setCharismaBeltPretensioner(int) =65f6f79e
+drop DSICarSuspensionControlImpl/setCharismaACC(int) =29a1f0be
+edit DSICarSuspensionControlImpl/setCharismaActiveProfile(int)
+-        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1010, n2);
++        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1004, n2);
+edit DSICarSuspensionControlImpl/setAirSuspensionProfile(int)
+-        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1011, n2);
++        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1005, n2);
+edit DSICarSuspensionControlImpl/setAirsuspensionCarJackMode(boolean)
+-        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1012, n);
++        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1006, n);
+edit DSICarSuspensionControlImpl/setAirsuspensionTrailerMode(boolean)
+-        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1013, n);
++        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1007, n);
+edit DSICarSuspensionControlImpl/setAirsuspensionLoadingMode(boolean)
+-        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1014, n);
++        dSIStream.init((short)33, this.getInstanceNumber(), (short)3, (short)1008, n);
+edit DSICarSuspensionControlImpl/getServiceAdapterVersion()
+-        return "2.0G1.138.3";
++        return "1.0G1.137.11";
+edit DSICarSuspensionControlImpl/getAllAttributes()
+-            short[] sArray = new short[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21};
++            short[] sArray = new short[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};

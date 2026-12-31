@@ -1,0 +1,2 @@
+edit SDCardSource/SDCardDSIListener/updateMediaList(MediaInfo[], int)
+-            ((SDCardSource)SDCardSource.this).mediaPlayer.sourceCtrl.enableSchleuterSlideshow(!SDCardSource.this.isEmpty());

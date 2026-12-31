@@ -1,0 +1,252 @@
+replace DSIPersistenceListenerImpl/readBuffer(DSIStream) =7c8591ba
++    public void readBuffer(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling readBuffer(...)");
++        }
++        final int elementInt = dsiStream.getElementInt();
++        final long elementLong = dsiStream.getElementLong();
++        final int elementInt2 = dsiStream.getElementInt();
++        final byte[] array = new byte[elementInt2];
++        if (null != array) {
++            for (int i = 0; i < elementInt2; ++i) {
++                array[i] = dsiStream.getElementByte();
++            }
++        }
++        final int elementInt3 = dsiStream.getElementInt();
++        DSIPersistenceListener dsiPersistenceListener;
++        for (int j = 0; j < super.listeners.size(); ++j) {
++            try {
++                dsiPersistenceListener = (DSIPersistenceListener)super.listeners.get(j);
++                if (null != dsiPersistenceListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiPersistenceListener.readBuffer(elementInt, elementLong, array, elementInt3);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'readBuffer' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'readBuffer' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'readBuffer' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of readBuffer!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSIPersistenceListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }
+replace DSIPersistenceListenerImpl/readArray(DSIStream) =b1751cdb
++    public void readArray(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling readArray(...)");
++        }
++        final int elementInt = dsiStream.getElementInt();
++        final long elementLong = dsiStream.getElementLong();
++        final int elementInt2 = dsiStream.getElementInt();
++        final int[] array = new int[elementInt2];
++        if (null != array) {
++            for (int i = 0; i < elementInt2; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int elementInt3 = dsiStream.getElementInt();
++        DSIPersistenceListener dsiPersistenceListener;
++        for (int j = 0; j < super.listeners.size(); ++j) {
++            try {
++                dsiPersistenceListener = (DSIPersistenceListener)super.listeners.get(j);
++                if (null != dsiPersistenceListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiPersistenceListener.readArray(elementInt, elementLong, array, elementInt3);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'readArray' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'readArray' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'readArray' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of readArray!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSIPersistenceListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }
+replace DSIPersistenceListenerImpl/readIntSet(DSIStream) =99a9d6f5
++    public void readIntSet(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling readIntSet(...)");
++        }
++        final int elementInt = dsiStream.getElementInt();
++        final long elementLong = dsiStream.getElementLong();
++        final int elementInt2 = dsiStream.getElementInt();
++        final int[] array = new int[elementInt2];
++        if (null != array) {
++            for (int i = 0; i < elementInt2; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int elementInt3 = dsiStream.getElementInt();
++        DSIPersistenceListener dsiPersistenceListener;
++        for (int j = 0; j < super.listeners.size(); ++j) {
++            try {
++                dsiPersistenceListener = (DSIPersistenceListener)super.listeners.get(j);
++                if (null != dsiPersistenceListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiPersistenceListener.readIntSet(elementInt, elementLong, array, elementInt3);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'readIntSet' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'readIntSet' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'readIntSet' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of readIntSet!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSIPersistenceListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }
+replace DSIPersistenceListenerImpl/readStringSet(DSIStream) =89fd3af0
++    public void readStringSet(final DSIStream dsiStream) throws IOException, DSINonFatalException, DSIFatalException {
++        if (this.isDebugLevel()) {
++            this.DBG("calling readStringSet(...)");
++        }
++        final int elementInt = dsiStream.getElementInt();
++        final long elementLong = dsiStream.getElementLong();
++        final int elementInt2 = dsiStream.getElementInt();
++        final String[] array = new String[elementInt2];
++        if (null != array) {
++            for (int i = 0; i < elementInt2; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final int elementInt3 = dsiStream.getElementInt();
++        DSIPersistenceListener dsiPersistenceListener;
++        for (int j = 0; j < super.listeners.size(); ++j) {
++            try {
++                dsiPersistenceListener = (DSIPersistenceListener)super.listeners.get(j);
++                if (null != dsiPersistenceListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiPersistenceListener.readStringSet(elementInt, elementLong, array, elementInt3);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'readStringSet' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'readStringSet' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'readStringSet' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t) {
++                        this.ERR("error in HMI listener implementation of readStringSet!", t);
++                    }
++                }
++            }
++            catch (final ClassCastException ex) {
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);
++                if (null != dsiListener) {
++                    try {
++                        super.t1 = this.getTimeMSec();
++                        dsiListener.asyncException(8101, "class cast exception in installed listeners of DSIPersistenceListener!", 0);
++                        super.dt = this.getDelayMSec(super.t1);
++                        this.DBG("process duration of callback method 'asyncException' : " + String.valueOf(super.dt) + " msec");
++                        if (500L < super.dt) {
++                            if (1000L < super.dt) {
++                                this.ERR("error : callback method 'asyncException(...)' needs more than 1 second!");
++                            }
++                            else {
++                                this.WARNING("warning : callback method 'asyncException(...)' needs more than 500 msec!");
++                            }
++                        }
++                    }
++                    catch (final Throwable t2) {
++                        this.ERR("error in HMI listener implementation of asyncException!", t2);
++                    }
++                }
++            }
++        }
++    }

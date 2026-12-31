@@ -1,0 +1,30 @@
+add after import de.audi.atip.sysapp.SpeedThresholdListener
++import de.audi.tghu.media.app.tvbroadcast.asia.TVAsia;
+edit MediaPlayer/MediaPlayer(DSIServiceManager)
+-        this.sourceCtrl.init();
+edit MediaPlayer/MediaPlayer(DSIServiceManager, SourceController)
+-        this.sourceCtrl.init();
+edit MediaPlayer/functionWheelActivated(int)
+     public void functionWheelActivated(int n) {
++        this.logger.sm.log(1000000, "MediaPlayer.functionWheelActivated(%1)", (long)n);
+edit MediaPlayer/tvTeletextEntered()
+-        tVContent.resetDisplaySettings();
++        tVContent.resetDisplaySettings((byte)5);
+edit MediaPlayer/tvDatabroadcastEntered()
+         TVContent tVContent = (TVContent)this.contentMgr.getContent(5);
++        tVContent.resetDisplaySettings((byte)6);
+replace MediaPlayer/tvUpdateLeft() =06172c00
++    public void tvUpdateLeft() {
++        this.logger.sm.log(1000000, "MediaActionProxy.tvUpdateLeft()");
++        if (TVAsia.REGION_ASIA) {
++            TVContent tVContent = (TVContent)this.contentMgr.getContent(5);
++            tVContent.getTVAsia().autostore.abortAutostore();
++        }
++    }
+edit MediaPlayer/setupEntered(int)
+     public void setupEntered(int n) {
++        this.logger.sm.log(1000000, "MediaPlayer.setupEntered(%1)", (long)n);
+edit MediaPlayer/fullInit()
+-        this.sourceCtrl.fullStartupDSI();
+-        this.sourceCtrl.initSchleuterSlideshow();
++        this.sourceCtrl.initSources();

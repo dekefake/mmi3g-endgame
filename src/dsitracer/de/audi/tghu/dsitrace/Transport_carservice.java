@@ -60,13 +60,13 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.carservice.SClampSignal.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClampSignal.clamp_S));
+        buffer.append(encodeBoolean(sClampSignal.clamp_S));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClampSignal.clamp_15));
+        buffer.append(encodeBoolean(sClampSignal.clamp_15));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClampSignal.clamp_x));
+        buffer.append(encodeBoolean(sClampSignal.clamp_x));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sClampSignal.clamp_50));
+        buffer.append(encodeBoolean(sClampSignal.clamp_50));
         buffer.append("}");
     }
 
@@ -97,7 +97,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(sMotorData.motorRevolution));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sMotorData.stopFlag));
+        buffer.append(encodeBoolean(sMotorData.stopFlag));
         buffer.append("}");
     }
 
@@ -128,31 +128,31 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(sOilLevelData.oilLevel));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.oilSystemActive));
+        buffer.append(encodeBoolean(sOilLevelData.oilSystemActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.notUnderHotRunningConditions));
+        buffer.append(encodeBoolean(sOilLevelData.notUnderHotRunningConditions));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.congestionWarningActive));
+        buffer.append(encodeBoolean(sOilLevelData.congestionWarningActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.indicationActive));
+        buffer.append(encodeBoolean(sOilLevelData.indicationActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.minWarnActive));
+        buffer.append(encodeBoolean(sOilLevelData.minWarnActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.sensorErrorActive));
+        buffer.append(encodeBoolean(sOilLevelData.sensorErrorActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.tiltActive));
+        buffer.append(encodeBoolean(sOilLevelData.tiltActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.underFillWarninActive));
+        buffer.append(encodeBoolean(sOilLevelData.underFillWarninActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.oilLevelNotAvailable));
+        buffer.append(encodeBoolean(sOilLevelData.oilLevelNotAvailable));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.oilOk));
+        buffer.append(encodeBoolean(sOilLevelData.oilOk));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.runningMotorActive));
+        buffer.append(encodeBoolean(sOilLevelData.runningMotorActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.motorAltActive));
+        buffer.append(encodeBoolean(sOilLevelData.motorAltActive));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sOilLevelData.checkOilActive));
+        buffer.append(encodeBoolean(sOilLevelData.checkOilActive));
         buffer.append("}");
     }
 
@@ -216,7 +216,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(sServiceInformation.statusServiceDistance));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(sServiceInformation.distanceUnit));
+        buffer.append(encodeBoolean(sServiceInformation.distanceUnit));
         buffer.append(":");
         buffer.append(Integer.toString(sServiceInformation.serviceDistance));
         buffer.append(":");

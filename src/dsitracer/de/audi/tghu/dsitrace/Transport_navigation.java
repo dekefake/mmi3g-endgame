@@ -75,7 +75,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.navigation.CPNavVersionInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(cPNavVersionInfo.navVersion));
+        buffer.append(encodeBase64(cPNavVersionInfo.navVersion));
         buffer.append("}");
     }
 
@@ -110,17 +110,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(calculatedRouteListElement.tollLength));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(calculatedRouteListElement.hasTunnel));
+        buffer.append(encodeBoolean(calculatedRouteListElement.hasTunnel));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(calculatedRouteListElement.hasFerry));
+        buffer.append(encodeBoolean(calculatedRouteListElement.hasFerry));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(calculatedRouteListElement.isTimeRestricted));
+        buffer.append(encodeBoolean(calculatedRouteListElement.isTimeRestricted));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(calculatedRouteListElement.hasCarTrain));
+        buffer.append(encodeBoolean(calculatedRouteListElement.hasCarTrain));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(calculatedRouteListElement.isSeasonalRestricted));
+        buffer.append(encodeBoolean(calculatedRouteListElement.isSeasonalRestricted));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(calculatedRouteListElement.needsVignette));
+        buffer.append(encodeBoolean(calculatedRouteListElement.needsVignette));
         buffer.append(":");
         Transport_navigation.packSegmentIDArray(buffer, calculatedRouteListElement.segmentIDList);
         buffer.append(":");
@@ -151,11 +151,11 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.navigation.DistanceToNextManeuver.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(distanceToNextManeuver.showDistance));
+        buffer.append(encodeBoolean(distanceToNextManeuver.showDistance));
         buffer.append(":");
         buffer.append(Integer.toString(distanceToNextManeuver.distance));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(distanceToNextManeuver.showBargraph));
+        buffer.append(encodeBoolean(distanceToNextManeuver.showBargraph));
         buffer.append(":");
         buffer.append(Integer.toString(distanceToNextManeuver.bargraph));
         buffer.append("}");
@@ -188,7 +188,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(lDListElement.flag));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(lDListElement.title));
+        buffer.append(encodeBase64(lDListElement.title));
         buffer.append("}");
     }
 
@@ -215,7 +215,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.navigation.LISpellerData.class.getName());
         buffer.append(":");
-        TransportUtils.packShortArray(buffer, lISpellerData.spellerStateData);
+        packShortArray(buffer, lISpellerData.spellerStateData);
         buffer.append("}");
     }
 
@@ -244,9 +244,9 @@ extends TransportUtils {
         buffer.append(":");
         Transport_navigation.packLIValuelistelementArray(buffer, lIValuelist.list);
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(lIValuelist.hasNextPage));
+        buffer.append(encodeBoolean(lIValuelist.hasNextPage));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(lIValuelist.hasPrevPage));
+        buffer.append(encodeBoolean(lIValuelist.hasPrevPage));
         buffer.append("}");
     }
 
@@ -273,11 +273,11 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.navigation.LIValuelistelement.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(lIValuelistelement.data));
+        buffer.append(encodeBase64(lIValuelistelement.data));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(lIValuelistelement.validDestination));
+        buffer.append(encodeBoolean(lIValuelistelement.validDestination));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(lIValuelistelement.toRefine));
+        buffer.append(encodeBoolean(lIValuelistelement.toRefine));
         buffer.append(":");
         buffer.append(Integer.toString(lIValuelistelement.realDistance));
         buffer.append(":");
@@ -291,17 +291,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(lIValuelistelement.latitude));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(lIValuelistelement.countryAbbreviation));
+        buffer.append(encodeBase64(lIValuelistelement.countryAbbreviation));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(lIValuelistelement.hasGeoIndex));
+        buffer.append(encodeBoolean(lIValuelistelement.hasGeoIndex));
         buffer.append(":");
         buffer.append(Integer.toString(lIValuelistelement.geoIndex));
         buffer.append(":");
         buffer.append(Integer.toString(lIValuelistelement.additionalFlags));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(lIValuelistelement.town));
+        buffer.append(encodeBase64(lIValuelistelement.town));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(lIValuelistelement.street));
+        buffer.append(encodeBase64(lIValuelistelement.street));
         buffer.append("}");
     }
 
@@ -330,7 +330,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(location.versionOfLocationStructure));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(location.versionOfLocationStructureValid));
+        buffer.append(encodeBoolean(location.versionOfLocationStructureValid));
         buffer.append(":");
         Transport_navigation.packLocationDescriptorArray(buffer, location.location);
         buffer.append(":");
@@ -367,7 +367,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(locationDescriptor.dataType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(locationDescriptor.data));
+        buffer.append(encodeBase64(locationDescriptor.data));
         buffer.append(":");
         buffer.append(Integer.toString(locationDescriptor.longitude));
         buffer.append(":");
@@ -433,27 +433,27 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Byte.toString(navLaneData.direction1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navLaneData.multiDirection1));
+        buffer.append(encodeBoolean(navLaneData.multiDirection1));
         buffer.append(":");
         buffer.append(Byte.toString(navLaneData.direction2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navLaneData.multiDirection2));
+        buffer.append(encodeBoolean(navLaneData.multiDirection2));
         buffer.append(":");
         buffer.append(Byte.toString(navLaneData.direction3));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navLaneData.multiDirection3));
+        buffer.append(encodeBoolean(navLaneData.multiDirection3));
         buffer.append(":");
         buffer.append(Byte.toString(navLaneData.direction4));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navLaneData.multiDirection4));
+        buffer.append(encodeBoolean(navLaneData.multiDirection4));
         buffer.append(":");
         buffer.append(Byte.toString(navLaneData.direction5));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navLaneData.multiDirection5));
+        buffer.append(encodeBoolean(navLaneData.multiDirection5));
         buffer.append(":");
         buffer.append(Byte.toString(navLaneData.direction6));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navLaneData.multiDirection6));
+        buffer.append(encodeBoolean(navLaneData.multiDirection6));
         buffer.append(":");
         buffer.append(Short.toString(navLaneData.recommendation));
         buffer.append(":");
@@ -579,7 +579,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(navRmRouteListData.routeId));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(navRmRouteListData.name));
+        buffer.append(encodeBase64(navRmRouteListData.name));
         buffer.append("}");
     }
 
@@ -612,9 +612,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(navRouteListData.remainingTravelTime));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(navRouteListData.streetname));
+        buffer.append(encodeBase64(navRouteListData.streetname));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(navRouteListData.isIpd));
+        buffer.append(encodeBoolean(navRouteListData.isIpd));
         buffer.append("}");
     }
 
@@ -643,7 +643,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(navTraceListData.traceID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(navTraceListData.name));
+        buffer.append(encodeBase64(navTraceListData.name));
         buffer.append("}");
     }
 
@@ -746,7 +746,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(rRListElement.flag));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(rRListElement.title));
+        buffer.append(encodeBase64(rRListElement.title));
         buffer.append("}");
     }
 
@@ -808,7 +808,7 @@ extends TransportUtils {
         buffer.append(":");
         Transport_navigation.packRouteDestinationArray(buffer, route.routelist);
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(route.routename));
+        buffer.append(encodeBase64(route.routename));
         buffer.append(":");
         buffer.append(Long.toString(route.routeID));
         buffer.append(":");
@@ -934,7 +934,7 @@ extends TransportUtils {
         buffer.append(":");
         Transport_navigation.packLocation(buffer, tryBestMatchResultData.location);
         buffer.append(":");
-        TransportUtils.packShortArray(buffer, tryBestMatchResultData.locationDescriptorStates);
+        packShortArray(buffer, tryBestMatchResultData.locationDescriptorStates);
         buffer.append("}");
     }
 
@@ -967,9 +967,9 @@ extends TransportUtils {
         buffer.append(":");
         Transport_navigation.packManeuverElementArray(buffer, turnListElement.maneuver);
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(turnListElement.turnToStreet));
+        buffer.append(encodeBase64(turnListElement.turnToStreet));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(turnListElement.streetIconText));
+        buffer.append(encodeBase64(turnListElement.streetIconText));
         buffer.append(":");
         buffer.append(Integer.toString(turnListElement.streetIconId));
         buffer.append(":");
@@ -1000,7 +1000,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.navigation.VicinityDescription.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(vicinityDescription.dummy));
+        buffer.append(encodeBase64(vicinityDescription.dummy));
         buffer.append("}");
     }
 

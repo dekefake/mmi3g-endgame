@@ -1,0 +1,326 @@
+drop CarScreenFactory/evaluateCarSystemActiveLaneassistMainScreenSteeringAutoCorrectDisabledCondition() =f20cf438
+drop CarScreenFactory/evaluateCarSystemActiveLaneassistMainScreenSteeringAutoCorrectInvisibleCondition() =2e9c67d0
+drop CarScreenFactory/evaluateCarSystemActiveLaneassistMainScreenVibrationSettingsHCDisabledCondition() =4bc5bd1f
+drop CarScreenFactory/evaluateCarSystemActiveLaneassistMainScreenVibrationSettingsHCInvisibleCondition() =932d4f77
+drop CarScreenFactory/evaluateCarSystemCharismaScreenAccAccEnableCondition() =9d118732
+drop CarScreenFactory/evaluateCarSystemCharismaScreenAccAccVisibleCondition() =aa1898f5
+drop CarScreenFactory/evaluateCarSystemCharismaScreenSoundSoundEnableCondition() =89f249c9
+drop CarScreenFactory/evaluateCarSystemCharismaScreenSoundSoundVisibleCondition() =4fe521c8
+drop CarScreenFactory/evaluateCarSystemCharismaScreenActiveSeatActiveSeatEnableCondition() =5cd993a9
+drop CarScreenFactory/evaluateCarSystemCharismaScreenActiveSeatActiveSeatVisibleCondition() =f3fac326
+drop CarScreenFactory/evaluateCarSystemCharismaScreenSteeringLightSteeringLightEnableCondition() =566cf5ff
+drop CarScreenFactory/evaluateCarSystemCharismaScreenSteeringLightSteeringLightVisibleCondition() =741a7311
+drop CarScreenFactory/evaluateCarSystemCharismaScreenAmbientLightAmbientLightEnableCondition() =81f3aa99
+drop CarScreenFactory/evaluateCarSystemCharismaScreenAmbientLightAmbientLightVisibleCondition() =846439b0
+drop CarScreenFactory/evaluateCarSystemCharismaScreenBeltPretensionerBeltPretensionerEnableCondition() =dbe92537
+drop CarScreenFactory/evaluateCarSystemCharismaScreenBeltPretensionerBeltPrestensionerVisibleCondition() =aa735d82
+drop CarScreenFactory/evaluateCarSystemMainScreenPauseHideCondition() =4d4ff5a5
+drop CarScreenFactory/evaluateCarSystemMainScreenPauseGreyoutCondition() =902ac12b
+drop CarScreenFactory/evaluateCarSystemMainScreenActiveLaneAssistActiveLaneAssistEnabledCondition() =e0477e5b
+drop CarScreenFactory/evaluateCarSystemMainScreenActiveLaneAssistActiveLaneAssistVisibleCondition() =1be627e0
+drop CarScreenFactory/evaluatePopinSeatventilationBFSScreenSeatVentilationQ7VisibleInQ7Condition() =2089b7da
+drop CarScreenFactory/evaluatePopinSeatventilationBFSScreenSeatVentilationInvisibleInQ7Condition() =c7c935f3
+drop CarScreenFactory/evaluatePopinSeatventilationBFSFondScreenSeatVentilationQ7VisibleInQ7Condition() =a5fe55bb
+drop CarScreenFactory/evaluatePopinSeatventilationBFSFondScreenSeatVentilationInvisibleInQ7Condition() =3d3dfa68
+drop CarScreenFactory/evaluatePopinSeatventilationFSScreenSeatVentilationQ7VisibleInQ7Condition() =cb067fb5
+drop CarScreenFactory/evaluatePopinSeatventilationFSScreenSeatVentilationInvisibleInQ7Condition() =9dc5218e
+drop CarScreenFactory/evaluatePopinSeatventilationFSFondScreenSeatVentilationQ7VisibleInQ7Condition() =82ded330
+drop CarScreenFactory/evaluatePopinSeatventilationFSFondScreenSeatVentilationInvisibleInQ7Condition() =77062f23
+drop CarScreenFactory/executeConditioncarSystemActiveLaneassistMainScreen(int, HMIView[]) =9f577430
+drop CarScreenFactory/executeConditionpopinSeatventilationBFSScreen(int, HMIView[]) =9a6847f9
+drop CarScreenFactory/executeConditionpopinSeatventilationBFSFondScreen(int, HMIView[]) =0108d926
+drop CarScreenFactory/executeConditionpopinSeatventilationFSScreen(int, HMIView[]) =d3facd49
+drop CarScreenFactory/executeConditionpopinSeatventilationFSFondScreen(int, HMIView[]) =9a4dfc98
+replace CarScreenFactory/paints =6026da47
++    static SolidPaint[] paints = new SolidPaint[8];
+replace CarScreenFactory/paintArrays =56bc797c
++    static SolidPaint[][] paintArrays = new SolidPaint[8][];
+replace CarScreenFactory/SIZE =20e161e5
++    private static final int SIZE = 138;
+edit CarScreenFactory/getPaint(int)
+-                CarScreenFactory.paints[7] = new SolidPaint(-13726493);
+-                break;
+-            }
+-            case 8: {
+-                CarScreenFactory.paints[8] = new SolidPaint(-13789697);
++                CarScreenFactory.paints[7] = new SolidPaint(-13789697);
+edit CarScreenFactory/getPaintArray(int)
+-            case 8: {
+-                CarScreenFactory.paintArrays[8] = new SolidPaint[]{CarScreenFactory.getPaint(0), CarScreenFactory.getPaint(8), CarScreenFactory.getPaint(2), CarScreenFactory.getPaint(3)};
+-                break;
+-            }
+edit CarScreenFactory/CarScreenFactory()
+-        super(6, 140);
++        super(6, 138);
+edit CarScreenFactory/createScreen(int)
+-            case 60138: {
+-                return CarScreenBag6.carSystemActiveLaneassistMain(this);
+-            }
+edit CarScreenFactory/getRefWidget(int)
+                 softKeyWidgetClimate.setListenEvent(10);
+-                softKeyWidgetClimate.setEvent(1068);
++                softKeyWidgetClimate.setEvent(133);
+                 softKeyWidgetClimate.add(labelWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(12);
+-                softKeyWidgetClimate.setEvent(1067);
++                softKeyWidgetClimate.setEvent(134);
+                 softKeyWidgetClimate.add(decoratorWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(11);
+-                softKeyWidgetClimate.setEvent(1065);
++                softKeyWidgetClimate.setEvent(132);
+                 softKeyWidgetClimate.add(decoratorWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(10);
+-                softKeyWidgetClimate.setEvent(1068);
++                softKeyWidgetClimate.setEvent(133);
+                 softKeyWidgetClimate.add(decoratorWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(9);
+-                softKeyWidgetClimate.setEvent(1066);
++                softKeyWidgetClimate.setEvent(131);
+                 softKeyWidgetClimate.add(decoratorWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(12);
+-                softKeyWidgetClimate.setEvent(1067);
++                softKeyWidgetClimate.setEvent(134);
+                 softKeyWidgetClimate.add(labelWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(9);
+-                softKeyWidgetClimate.setEvent(1066);
++                softKeyWidgetClimate.setEvent(131);
+                 softKeyWidgetClimate.add(labelWidget);
+@@
+                 softKeyWidgetClimate.setListenEvent(11);
+-                softKeyWidgetClimate.setEvent(1065);
++                softKeyWidgetClimate.setEvent(132);
+                 softKeyWidgetClimate.add(labelWidget);
+edit CarScreenFactory/executeCondition(int, int, HMIView[])
+-                break;
+-            }
+-            case 60138: {
+-                this.executeConditioncarSystemActiveLaneassistMainScreen(n, hMIViewArray);
+@@
+-            case 60100: {
+-                this.executeConditionpopinSeatventilationBFSScreen(n, hMIViewArray);
+-                break;
+-            }
+-            case 60110: {
+-                this.executeConditionpopinSeatventilationBFSFondScreen(n, hMIViewArray);
+-                break;
+-            }
+-            case 60097: {
+-                this.executeConditionpopinSeatventilationFSScreen(n, hMIViewArray);
+-                break;
+-            }
+-            case 60111: {
+-                this.executeConditionpopinSeatventilationFSFondScreen(n, hMIViewArray);
+-                break;
+-            }
+replace CarScreenFactory/executeConditioncarSystemCharismaScreen(int, HMIView[]) =c087c730
++    public void executeConditioncarSystemCharismaScreen(final int n, final HMIView[] array) {
++        switch (n) {
++            case -1: {
++                ((LabelWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSkNELabelHidesklabelifbasicOrDisabledCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateCarSystemMainScreenSkNEDisableskifbasicCondition());
++                break;
++            }
++            case 65: {
++                ((TemperatureCellWidget)array[0]).setVisible(evaluateCarNAScreenTemperatureCellTemperatureVisibleCondition());
++                break;
++            }
++            case 86: {
++                if (evaluateCarNAScreenTemperatureCellTemperatureShowHighCondition()) {
++                    ((TemperatureCellWidget)array[0]).setFormat(2);
++                }
++                if (evaluateCarNAScreenTemperatureCellTemperatureShowLowCondition()) {
++                    ((TemperatureCellWidget)array[1]).setFormat(1);
++                }
++                if (evaluateCarNAScreenTemperatureCellTemperatureShowValueCondition()) {
++                    ((TemperatureCellWidget)array[2]).setFormat(0);
++                    break;
++                }
++                break;
++            }
++            case 60074: {
++                ((LabelWidget)array[0]).setVisible(evaluateCarSystemMainScreenSkSWLabelCarLuftfederverbautCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateCarSystemMainScreenSkSWCarLuftfederverbautCondition());
++                break;
++            }
++            case 60187: {
++                ((ComboBoxWidget)array[0]).setVisible(!evaluateCarSystemCharismaScreenAdSteeringAdStEVisibleCondition());
++                ((ComboBoxWidget)array[1]).setEnabled(!evaluateCarSystemCharismaScreenAdSteeringAdStEnableCondition());
++                break;
++            }
++            case 60190: {
++                ((ComboBoxWidget)array[0]).setVisible(!evaluateCarSystemCharismaScreenDampingDampVisibleCondition());
++                ((ComboBoxWidget)array[1]).setEnabled(!evaluateCarSystemCharismaScreenDampingDampEnabledCondition());
++                break;
++            }
++            case 60192: {
++                ((ComboBoxWidget)array[0]).setVisible(!evaluateCarSystemCharismaScreenDriveDriveVisibleCondition());
++                ((ComboBoxWidget)array[1]).setEnabled(!evaluateCarSystemCharismaScreenDriveDriveEnableCondition());
++                break;
++            }
++            case 60194: {
++                ((ComboBoxWidget)array[0]).setVisible(!evaluateCarSystemCharismaScreenEngineAndDriveEngineVisibleCondition());
++                ((ComboBoxWidget)array[1]).setEnabled(!evaluateCarSystemCharismaScreenEngineAndDriveEngineEnabledCondition());
++                break;
++            }
++            case 60197: {
++                ((ComboBoxWidget)array[0]).setVisible(!evaluateCarSystemCharismaScreenSportDiffSportDiffVisibleCondition());
++                ((ComboBoxWidget)array[1]).setEnabled(!evaluateCarSystemCharismaScreenSportDiffSportDiffEnableCondition());
++                break;
++            }
++            case 60199: {
++                ((ComboBoxWidget)array[0]).setVisible(!evaluateCarSystemCharismaScreenSteeringSteeringVisibleCondition());
++                ((ComboBoxWidget)array[1]).setEnabled(!evaluateCarSystemCharismaScreenSteeringSteeringEnabledCondition());
++                break;
++            }
++            case 60345: {
++                ((LabelWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSkSELabelInvisibleSKKlimaCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateCarSystemMainScreenSkSEDisableClimaSKCondition());
++                break;
++            }
++            case 60351: {
++                ((LabelWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSkNELabelHidesklabelifbasicOrDisabledCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateCarSystemMainScreenSkNEDisableskifbasicCondition());
++                break;
++            }
++            default:
++        }
++    }
+replace CarScreenFactory/executeConditioncarSystemMainScreen(int, HMIView[]) =83d687e1
++    public void executeConditioncarSystemMainScreen(final int n, final HMIView[] array) {
++        switch (n) {
++            case -1: {
++                ((LabelWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSkNELabelHidesklabelifbasicOrDisabledCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateCarSystemMainScreenSkNEDisableskifbasicCondition());
++                break;
++            }
++            case 65: {
++                ((TemperatureCellWidget)array[0]).setVisible(evaluateCarNAScreenTemperatureCellTemperatureVisibleCondition());
++                break;
++            }
++            case 86: {
++                if (evaluateCarNAScreenTemperatureCellTemperatureShowHighCondition()) {
++                    ((TemperatureCellWidget)array[0]).setFormat(2);
++                }
++                if (evaluateCarNAScreenTemperatureCellTemperatureShowLowCondition()) {
++                    ((TemperatureCellWidget)array[1]).setFormat(1);
++                }
++                if (evaluateCarNAScreenTemperatureCellTemperatureShowValueCondition()) {
++                    ((TemperatureCellWidget)array[2]).setFormat(0);
++                    break;
++                }
++                break;
++            }
++            case 60074: {
++                ((LabelWidget)array[0]).setVisible(evaluateCarSystemMainScreenSkSWLabelCarLuftfederverbautCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(evaluateCarSystemMainScreenSkSWCarLuftfederverbautCondition());
++                break;
++            }
++            case 60259: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenAccAccVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenAccAccEnabledCondition());
++                break;
++            }
++            case 60260: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenAmbLightsAmbLightsVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenAmbLightsAmbLightsEnabledCondition());
++                break;
++            }
++            case 60261: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenApsApsVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenApsApsEnabledCondition());
++                break;
++            }
++            case 60262: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenAudiDriveSelectAudiDriveSelectVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenAudiDriveSelectAudiDriveSelectEnabledCondition());
++                break;
++            }
++            case 60263: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenAudiLaneAssistAudiLaneAssistVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenAudiLaneAssistAudiLaneAssistEnabledCondition());
++                break;
++            }
++            case 60264: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenAudiPreviewAudiPreviewVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenAudiPreviewAudiPreviewEnabledCondition());
++                break;
++            }
++            case 60265: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenAudiSideAssistAudiSideAssistVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenAudiSideAssistAudiSideAssistEnabledCondition());
++                break;
++            }
++            case 60266: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenBatterieBatterieVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenBatterieBatterieEnabledCondition());
++                break;
++            }
++            case 60267: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenCombiCombiVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenCombiCombiEnabledCondition());
++                break;
++            }
++            case 60268: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenExtLightExtLightVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenExtLightExtLightEnabledCondition());
++                break;
++            }
++            case 60269: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenLockLockVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenLockLockEnabledCondition());
++                break;
++            }
++            case 60270: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenOilOilVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenOilOilEnabledCondition());
++                break;
++            }
++            case 60271: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenProtectProctectVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenProtectProtectEnabledCondition());
++                break;
++            }
++            case 60272: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenRdkRdkVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenRdkRdkEnabledCondition());
++                break;
++            }
++            case 60273: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSeatSeatVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenSeatSeatEnabledCondition());
++                break;
++            }
++            case 60274: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSiaSiaVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenSiaSiaEnabledCondition());
++                break;
++            }
++            case 60275: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenWindowWindowVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenWindowWindowEnabledCondition());
++                break;
++            }
++            case 60276: {
++                ((SubmenuWidget)array[0]).setVisible(!evaluateCarSystemMainScreenWiperWiperVisibleCondition());
++                ((SubmenuWidget)array[1]).setEnabled(!evaluateCarSystemMainScreenWiperWiperEnabledCondition());
++                break;
++            }
++            case 60345: {
++                ((LabelWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSkSELabelInvisibleSKKlimaCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateCarSystemMainScreenSkSEDisableClimaSKCondition());
++                break;
++            }
++            case 60351: {
++                ((LabelWidget)array[0]).setVisible(!evaluateCarSystemMainScreenSkNELabelHidesklabelifbasicOrDisabledCondition());
++                ((SoftKeyWidgetEvolution)array[1]).setEnabled(!evaluateCarSystemMainScreenSkNEDisableskifbasicCondition());
++                break;
++            }
++            default:
++        }
++    }

@@ -48,7 +48,11 @@ sigset_t g_wait_sigset;
 int mc_caught_signal;
 struct winsize tty_winsize;
 int net_nmasks;
+#ifdef OLD_MULTICORED
+int mc_sent_times[5];
+#else
 int mc_sent_times[6];
+#endif
 extern unsigned int slog_scope;
 extern struct _ttyinfo tty_info;
 
@@ -202,6 +206,11 @@ unsigned int verbose_parse(unsigned int *flags, const char *options, int single)
         case 'B':
             *flags |= 0x1000;
             break;
+#ifdef OLD_MULTICORED
+        case 'I':
+            *flags |= 0x8000;
+            break;
+#endif
         case 'L':
             *flags |= 0x20000;
             break;

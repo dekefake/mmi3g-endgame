@@ -111,7 +111,9 @@ typedef struct hddmgr_cfg {
     int defErrSuspended;
     int checkPriority;
     int eepromFfAsZero;
+#ifndef OLD_HDDMGR
     int partitionsTimeout;
+#endif
 } hddmgr_cfg_t;
 
 typedef struct hddmgr_persistency {

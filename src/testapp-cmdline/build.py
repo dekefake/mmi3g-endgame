@@ -1,6 +1,6 @@
 out = "testapp-cmdline"
 orig = "efs-system_41/usr/sbin/testapp-cmdline"
-fw = "hnav hnav-us"
+fw = "hnav hnav-us hnav-cn"
 
 UNITS = "cmds.c", "lineio.c", "main.c", "variables.c", "src/iomedia-client/core.c", "src/iomedia-client/events.c"
 

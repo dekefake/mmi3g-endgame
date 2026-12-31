@@ -1,0 +1,49 @@
+replace ExportParser/parseElement(String[], TokenReaderIFC) =e2387d13
++    public ScreenElementModel parseElement(String[] stringArray, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        ExportModel exportModel = null;
++        if (stringArray[0].equalsIgnoreCase("export")) {
++            exportModel = new ExportModel();
++            String string = null;
++            String string2 = null;
++            String string3 = null;
++            try {
++                while (tokenReaderIFC.ready()) {
++                    tokenReaderIFC.mark();
++                    String[] stringArray2 = tokenReaderIFC.readTokens();
++                    if (stringArray2.length > 0) {
++                        if (stringArray2[0].equalsIgnoreCase("label")) {
++                            if (stringArray2.length != 2) {
++                                throw new ParseException("wrong number of arguments for VALUE");
++                            }
++                            string = stringArray2[1];
++                        } else if (stringArray2[0].equals("screen")) {
++                            if (stringArray2.length != 2) {
++                                throw new ParseException("wrong number of arguments for SCREEN");
++                            }
++                            string3 = stringArray2[1];
++                        } else if (stringArray2[0].equals("scope")) {
++                            if (stringArray2.length != 2) {
++                                throw new ParseException("wrong number of arguments for SCOPE");
++                            }
++                            string2 = stringArray2[1];
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
++                        }
++                    }
++                }
++                exportModel.setLabel(string);
++                exportModel.setScreen(string3);
++                exportModel.setScope(string2);
++            }
++            catch (IOException iOException) {
++                throw new ParseException("Could not read the next TokenLine!");
++            }
++            if (!exportModel.areRequiredFieldsSet()) {
++                throw new ParseException("required EXPORT element missing");
++            }
++        } else {
++            throw new ParseException("Wrong parser used: SliderParser!");
++        }
++        return exportModel;
++    }

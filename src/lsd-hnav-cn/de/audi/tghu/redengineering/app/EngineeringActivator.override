@@ -1,0 +1,36 @@
+add after package de.audi.tghu.redengineering.app
++import de.audi.atip.diag.sw.SwDiagnosisGateway;
++import de.audi.atip.power.PowerEventListener;
++import de.audi.atip.msg.MessageListener;
++import org.dsi.ifc.mostinfo.DSIMOSTInfoListener;
++import org.dsi.ifc.base.DSIListener;
++import org.dsi.ifc.infotainmentrecorder.DSIInfotainmentRecorderListener;
++import de.audi.atip.statemachine.ActionProxy;
+replace EngineeringActivator/start(BundleContext) =8181a4c1
++    public void start(final BundleContext context) throws Exception {
++        super.start(context);
++        this.logTimestamp("Before Activator.");
++        EngineeringActivator.context = context;
++        EngineeringActivator.engApp = new EngineeringApp(context);
++        Hashtable hashtable = new Hashtable();
++        hashtable.put("ApplicationName", EngineeringApp.class.getName());
++        hashtable.put("moduleID", new Integer(13));
++        this.sRegHMIApplication = super.bundleContext.registerService(new String[] { MessageListener.class.getName(), ActionProxy.class.getName(), PowerEventListener.class.getName() }, EngineeringActivator.engApp, hashtable);
++        hashtable = new Hashtable();
++        hashtable.put("DEVICE_NAME", DSIMOSTInfoListener.class.getName());
++        hashtable.put("DEVICE_INSTANCE", new Integer(0));
++        this.sRegDSIAudioMgmt = super.bundleContext.registerService(DSIListener.class.getName(), EngineeringActivator.engApp.mostHandler.getDsiHandler(), hashtable);
++        hashtable = new Hashtable();
++        hashtable.put("DEVICE_NAME", DSIInfotainmentRecorderListener.class.getName());
++        hashtable.put("DEVICE_INSTANCE", new Integer(0));
++        this.sRegIRC = super.bundleContext.registerService(DSIListener.class.getName(), EngineeringActivator.engApp.irc.getDsiHandler(), hashtable);
++        this.initTracker();
++        Framework.getJDSIAdmin().startDSIService(DSIMOSTInfo.class.getName(), 0);
++        Framework.getJDSIAdmin().startDSIService(DSIInfotainmentRecorder.class.getName(), 0);
++        if (this.ieActivator == null) {
++            this.ieActivator = new IEActivator(super.bundleContext, SwdlApp.modelPool);
++        }
++        this.ieActivator.start();
++        this.sRegSwDiagProxy = super.bundleContext.registerService(SwDiagnosisGateway.class.getName(), new EngineeringDiagnosisGateway(EngineeringActivator.engApp), null);
++        this.logTimestamp("After Activator.");
++    }

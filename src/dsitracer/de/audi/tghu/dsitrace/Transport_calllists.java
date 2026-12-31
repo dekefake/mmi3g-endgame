@@ -23,9 +23,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(listEntry.clEntryID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(listEntry.clNumber));
+        buffer.append(encodeBase64(listEntry.clNumber));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(listEntry.clName));
+        buffer.append(encodeBase64(listEntry.clName));
         buffer.append(":");
         buffer.append(Long.toString(listEntry.clEntryType));
         buffer.append(":");

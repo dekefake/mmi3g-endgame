@@ -80,13 +80,13 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(ePGFullProgramInfo.payTVMode));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ePGFullProgramInfo.epgPage1));
+        buffer.append(encodeBase64(ePGFullProgramInfo.epgPage1));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ePGFullProgramInfo.epgPage2));
+        buffer.append(encodeBase64(ePGFullProgramInfo.epgPage2));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ePGFullProgramInfo.epgPage3));
+        buffer.append(encodeBase64(ePGFullProgramInfo.epgPage3));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ePGFullProgramInfo.epgPage4));
+        buffer.append(encodeBase64(ePGFullProgramInfo.epgPage4));
         buffer.append("}");
     }
 
@@ -117,7 +117,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(ePGShortInfo.tvtype));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ePGShortInfo.stationName));
+        buffer.append(encodeBase64(ePGShortInfo.stationName));
         buffer.append(":");
         Transport_tvtuner.packEPGShortProgramInfo(buffer, ePGShortInfo.NowProgramInfo);
         buffer.append(":");
@@ -148,7 +148,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.tvtuner.EPGShortProgramInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ePGShortProgramInfo.programInfo));
+        buffer.append(encodeBase64(ePGShortProgramInfo.programInfo));
         buffer.append(":");
         Transport_tvtuner.packTime(buffer, ePGShortProgramInfo.startTime);
         buffer.append(":");
@@ -187,7 +187,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(eWSInfo.affectedArea));
         buffer.append(":");
-        TransportUtils.packShortArray(buffer, eWSInfo.areaCodeList);
+        packShortArray(buffer, eWSInfo.areaCodeList);
         buffer.append("}");
     }
 
@@ -247,7 +247,7 @@ extends TransportUtils {
         buffer.append(":");
         Transport_tvtuner.packServiceInfo(buffer, programInfo.serviceInfo);
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(programInfo.channelName));
+        buffer.append(encodeBase64(programInfo.channelName));
         buffer.append(":");
         buffer.append(Integer.toString(programInfo.videoFormat));
         buffer.append(":");
@@ -281,7 +281,7 @@ extends TransportUtils {
         buffer.append(":");
         Transport_tvtuner.packTime(buffer, programInfo.nowEndTime);
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(programInfo.epgQuickInfo));
+        buffer.append(encodeBase64(programInfo.epgQuickInfo));
         buffer.append("}");
     }
 
@@ -308,7 +308,7 @@ extends TransportUtils {
         buffer.append("{");
         buffer.append(org.dsi.ifc.tvtuner.ServiceInfo.class.getName());
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(serviceInfo.name));
+        buffer.append(encodeBase64(serviceInfo.name));
         buffer.append(":");
         buffer.append(Long.toString(serviceInfo.id));
         buffer.append(":");

@@ -1,0 +1,3 @@
+edit SDSEvent/toString()
+-        return "de.audi.atip.hmi.event.SDSEvent: [" + this.getPosted() + "] CommandId = " + this.getCommandId() + " SDSCommand = " + this.getSDSCommand();
++        return "SDSEvent: CommandId = " + this.getCommandId() + " SDSCommand = " + this.getSDSCommand();

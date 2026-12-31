@@ -35,6 +35,9 @@ class CHBString {
 public:
     CHBString() : m_p(hbEmptyString) {}
     CHBString(const char *s);
+#ifdef OLD_IRC
+    CHBString(const char *s, int n);
+#endif
     CHBString(const CHBString &s);
 #ifdef CHBSTRING_IMPL
     int vformat(char *buf, int size, const char *fmt, __builtin_va_list ap) __asm__("FUN_080681ac");

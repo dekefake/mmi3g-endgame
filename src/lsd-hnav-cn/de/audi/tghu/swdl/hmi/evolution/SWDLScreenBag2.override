@@ -1,0 +1,14 @@
+edit SWDLScreenBag2/swdlIpEdit(SWDLScreenFactory)
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(177276, SWDLScreenFactory.getPaintArray(1));
+-        labelWidget3.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget3);
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(177277, SWDLScreenFactory.getPaintArray(1));
++        softKeyWidgetEvolution2.setEnabled(false);
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(177275, SWDLScreenFactory.getPaintArray(1));
+@@
+-        softKeyWidgetEvolution3.add(labelWidget4);
++        softKeyWidgetEvolution3.add(labelWidget3);
+edit SWDLScreenBag2/swdlLogDownloads(SWDLScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(177313);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(177274);

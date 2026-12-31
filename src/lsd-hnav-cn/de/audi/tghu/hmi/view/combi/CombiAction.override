@@ -1,0 +1,3 @@
+edit CombiAction/addDirtyCombiElements(CombiElementBank, boolean)
+-            combiTextElement.setText(this.text);
++            combiTextElement.setText(this.text == null ? "" : this.text);

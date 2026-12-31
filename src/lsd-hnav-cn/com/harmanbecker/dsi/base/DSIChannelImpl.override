@@ -1,0 +1,9 @@
+edit DSIChannelImpl/run()
+                     dSIStream.readMessage(dataInputStream);
++                    if (DSILog.checkLogLevelDebug(this.getLogLevel())) {
++                        if (258 == dSIStream.getVersion()) {
++                            DSILog.getInstance().DEBUG("receiving stream [ ct: " + dSIStream.getComponentType() + " inst: " + dSIStream.getInstanceNumber() + " pt: " + dSIStream.getProcessType() + " st: " + dSIStream.getSubType() + " pi: " + dSIStream.getPacketIndex() + " ps: " + dSIStream.getPacketSum() + " time: " + dSIStream.getTimeStamp() + " nbr: " + dSIStream.getNumberOfElements() + " ] ...");
++                        } else {
++                            DSILog.getInstance().DEBUG("receiving stream [ ct: " + dSIStream.getComponentType() + " inst: " + dSIStream.getInstanceNumber() + " pt: " + dSIStream.getProcessType() + " st: " + dSIStream.getSubType() + " nbr: " + dSIStream.getNumberOfElements() + " ] ...");
++                        }
++                    }

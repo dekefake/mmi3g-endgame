@@ -1,0 +1,75 @@
+replace SliderParser/parseElement(String[], TokenReaderIFC) =59dea54b
++    public ScreenElementModel parseElement(String[] array, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        SliderModel sliderModel = null;
++        if (array[0].toLowerCase().equals("slider")) {
++            sliderModel = new SliderModel();
++            long longValue = 0L;
++            int n = 0;
++            long longValue2 = 0L;
++            long longValue3 = 0L;
++            int intValue = 0;
++            int dataSource = -1;
++            try {
++                while (tokenReaderIFC.ready()) {
++                    tokenReaderIFC.mark();
++                    String[] tokens = tokenReaderIFC.readTokens();
++                    if (tokens.length > 0) {
++                        if (tokens[0].toLowerCase().equals("value")) {
++                            if (tokens.length != 6) {
++                                throw new ParseException("wrong number of arguments for value");
++                            }
++                            try {
++                                dataSource = this.getDataSource(tokens[1]);
++                                intValue = Integer.decode(tokens[2]).intValue();
++                                longValue = Long.decode(tokens[3]).longValue();
++                                longValue3 = Long.decode(tokens[4]).longValue();
++                                longValue2 = Long.decode(tokens[5]).longValue();
++                            }
++                            catch (final NumberFormatException ex) {
++                                throw new ParseException("VALUE params not a number");
++                            }
++                        } else if (tokens[0].equals("label")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for LABEL");
++                            }
++                            sliderModel.setLabel(tokens[1]);
++                        } else if (tokens[0].equals("poll")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for POLL");
++                            }
++                            try {
++                                sliderModel.setRefreshInterval(Integer.decode(tokens[1]).intValue());
++                            }
++                            catch (final NumberFormatException ex2) {
++                                throw new ParseException("POLL not a number");
++                            }
++                        } else if (!(!tokens[0].toLowerCase().equals("limits"))) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for LIMITS");
++                            }
++                            if (tokens[1].toLowerCase().equals("keys")) {
++                                n = 1;
++                            } else if (!(!tokens[1].equals("absolute"))) {
++                                n = 0;
++                            } else {
++                                throw new ParseException("wrong parameter for LIMITS: " + tokens[1] + " expected: keys/absolute");
++                            }
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
++                        }
++                    }
++                }
++            }
++            catch (final IOException ex3) {
++                throw new ParseException("Could not read the next TokenLine!");
++            }
++            sliderModel.setValueInt(dataSource, intValue, longValue, longValue3, longValue2, n);
++            if (!sliderModel.areRequiredFieldsSet()) {
++                throw new ParseException("required SLIDER elements missing");
++            }
++        } else {
++            throw new ParseException("Wrong parser used: SliderParser!");
++        }
++        return sliderModel;
++    }

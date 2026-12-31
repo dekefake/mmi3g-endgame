@@ -1,0 +1,11 @@
+edit ToneDiag/processUpdateVolume(Object)
+     private int processUpdateVolume(Object object) {
++        int n;
+@@
+-            s = Short.parseShort((String)((String)object).trim());
++            String string = ((String)object).trim();
++            StringTokenizer stringTokenizer = new StringTokenizer(string, " ,;");
++            n = Integer.parseInt(stringTokenizer.nextToken());
++            s = Short.parseShort(stringTokenizer.nextToken());
+@@
+-        int n = this.tone.connStore.getActiveEntertainmentConnection();

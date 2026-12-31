@@ -37,6 +37,14 @@ CHBString::CHBString(const char *s) : m_p(hbEmptyString)
         assign(s, strlen(s));
 }
 
+#ifdef OLD_IRC
+CHBString::CHBString(const char *s, int n) : m_p(hbEmptyString)
+{
+    if (s)
+        assign(s, n);
+}
+#endif
+
 int CHBString::format(const char *fmt, ...)
 {
     va_list ap;

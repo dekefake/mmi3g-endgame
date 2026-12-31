@@ -1,0 +1,34 @@
+drop CarScreenBag6/carSystemActiveLaneassistMain(CarScreenFactory) =a5208e6b
+edit CarScreenBag6/carTmpApsVolF(CarScreenFactory)
+-        labelWidget3.setTextId(67198);
++        labelWidget3.setTextId(67198);
+@@
+-        labelWidget4.setTextId(67199);
++        labelWidget4.setTextId(67199);
+edit CarScreenBag6/carTmpApsVolR(CarScreenFactory)
+-        labelWidget3.setTextId(67198);
++        labelWidget3.setTextId(67198);
+@@
+-        labelWidget4.setTextId(67199);
++        labelWidget4.setTextId(67199);
+edit CarScreenBag6/carMainAirSuspensionSUV(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67211);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67215);
+edit CarScreenBag6/popinSHLFS(CarScreenFactory)
+-        labelWidget2.setPaints(CarScreenFactory.getPaintArray(8));
++        labelWidget2.setPaints(CarScreenFactory.getPaintArray(7));
+edit CarScreenBag6/popinSHLFSFond(CarScreenFactory)
+-        labelWidget2.setPaints(CarScreenFactory.getPaintArray(8));
++        labelWidget2.setPaints(CarScreenFactory.getPaintArray(7));
+edit CarScreenBag6/popinSHLBFS(CarScreenFactory)
+-        labelWidget2.setPaints(CarScreenFactory.getPaintArray(8));
++        labelWidget2.setPaints(CarScreenFactory.getPaintArray(7));
+edit CarScreenBag6/popinSHLBFSFond(CarScreenFactory)
+-        labelWidget2.setPaints(CarScreenFactory.getPaintArray(8));
++        labelWidget2.setPaints(CarScreenFactory.getPaintArray(7));
+edit CarScreenBag6/carSystemRdkRka(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67026);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67025);
+edit CarScreenBag6/carSystemRdkRkaConfirm(CarScreenFactory)
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67026);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(67025);

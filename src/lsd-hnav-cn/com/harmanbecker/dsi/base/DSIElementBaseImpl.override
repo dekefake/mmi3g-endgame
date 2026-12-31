@@ -1,0 +1,123 @@
+drop DSIElementBaseImpl/encodePayload(DataOutputStream) =660b018c
+replace DSIElementBaseImpl/decodePayload(DataInputStream) =1a0c4b10
++    public boolean decodePayload(DataInputStream dataInputStream) {
++        try {
++            if (-1 == this.getComponentType()) {
++                switch (this.getElementType()) {
++                    case 9: {
++                        this.setSimpleElement(new Boolean(dataInputStream.readBoolean()));
++                        break;
++                    }
++                    case 2: {
++                        this.setSimpleElement(new Byte(dataInputStream.readByte()));
++                        break;
++                    }
++                    case 11: {
++                        this.setSimpleElement(new Byte(dataInputStream.readByte()));
++                        break;
++                    }
++                    case 13: {
++                        this.setSimpleElement(new Double(dataInputStream.readDouble()));
++                        break;
++                    }
++                    case 12: {
++                        this.setSimpleElement(new Float(dataInputStream.readFloat()));
++                        break;
++                    }
++                    case 6: {
++                        this.setSimpleElement(new Integer(dataInputStream.readInt()));
++                        break;
++                    }
++                    case 8: {
++                        this.setSimpleElement(new Long(dataInputStream.readLong()));
++                        break;
++                    }
++                    case 4: {
++                        this.setSimpleElement(new Short(dataInputStream.readShort()));
++                        break;
++                    }
++                    case 10: {
++                        this.setSimpleElement(new String(dataInputStream.readUTF()));
++                        break;
++                    }
++                    default: {
++                        Helpers.DBG_MSG("failed decoding element payload - unknown element type " + String.valueOf(this.getElementType()));
++                        return false;
++                    }
++                }
++            }
++        }
++        catch (IOException iOException) {
++            Helpers.DBG_MSG("IOException : decoding element payload failed - " + iOException.getMessage());
++            return false;
++        }
++        return true;
++    }
+add after DSIElementBaseImpl/decodePayload(DataInputStream)
++    public boolean encodePayload(DataOutputStream dataOutputStream) {
++        try {
++            if (null == this.getSimpleElement()) {
++                Helpers.DBG_MSG((String)"failed encoding element payload - simple element not set!");
++                return false;
++            }
++            if (-1 == this.getComponentType()) {
++                switch (this.getElementType()) {
++                    case 9: {
++                        dataOutputStream.writeBoolean((boolean)((Boolean)this.getSimpleElement()).booleanValue());
++                        break;
++                    }
++                    case 2: {
++                        dataOutputStream.writeByte((int)((Byte)this.getSimpleElement()).byteValue());
++                        break;
++                    }
++                    case 11: {
++                        dataOutputStream.writeChar((int)((Byte)this.getSimpleElement()).byteValue());
++                        break;
++                    }
++                    case 13: {
++                        dataOutputStream.writeDouble((double)((Double)this.getSimpleElement()).doubleValue());
++                        break;
++                    }
++                    case 12: {
++                        dataOutputStream.writeFloat((float)((Float)this.getSimpleElement()).floatValue());
++                        break;
++                    }
++                    case 6: {
++                        dataOutputStream.writeInt((int)((Integer)this.getSimpleElement()).intValue());
++                        break;
++                    }
++                    case 8: {
++                        dataOutputStream.writeLong((long)((Long)this.getSimpleElement()).longValue());
++                        break;
++                    }
++                    case 4: {
++                        dataOutputStream.writeShort((int)((Short)this.getSimpleElement()).shortValue());
++                        break;
++                    }
++                    case 10: {
++                        if (this.getSimpleElement() instanceof String) {
++                            String string = (String)this.getSimpleElement();
++                            dataOutputStream.writeUTF((String)(null != string ? string : ""));
++                            break;
++                        }
++                        Helpers.DBG_MSG((String)("failed encoding string element payload - simple element is not class 'java.lang.String' but of class '" + this.getSimpleElement().getClass().getName() + "'"));
++                        return false;
++                    }
++                    default: {
++                        Helpers.DBG_MSG((String)("failed encoding element payload - unknown element type " + String.valueOf((int)this.getElementType())));
++                        return false;
++                    }
++                }
++            }
++            ArrayList arrayList;
++        }
++        catch (IOException iOException) {
++            Helpers.DBG_MSG((String)("IOException : encoding element payload failed - " + iOException.getMessage()));
++            return false;
++        }
++        return true;
++    }
+replace DSIElementBaseImpl/decodePayload(DSIStream) =155e67d4
++    public boolean decodePayload(DSIStream dSIStream) throws IOException {
++        return this.decodePayload(dSIStream.getPayloadDataInputStream());
++    }

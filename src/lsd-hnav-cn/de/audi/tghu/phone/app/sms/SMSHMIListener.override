@@ -1,0 +1,78 @@
+edit SMSHMIListener/keyTyped(int)
+-            case 30250: {
++            case 30250:
+@@
+-            }
+-            case 30260: {
++            case 30260:
+@@
+-            }
+-            case 30243: {
++            case 30243:
+@@
+-            }
+-            case 30247: {
+-                this.sms.log(10000000, 198256, (Object)ModelAccess.getModels().selectedNumberLabel.getText());
+-                ModelAccess.setNumberOrDTMFSpeller(ModelAccess.getModels().selectedNumberLabel.getText());
+-                PhoneUtils.sendDTMFIfActiveCall(ModelAccess.getModels().selectedNumberLabel.getText());
++            case 30247:
++                String string = SMSUtils.getNumber(this.smsListModel, this.indexOfSelectedSMS);
++                this.sms.log(10000000, 198256, (Object)string);
++                ModelAccess.setNumberOrDTMFSpeller(string);
++                PhoneUtils.sendDTMFIfActiveCall(string);
+@@
+-            }
+-            case 30281: {
++            case 30281:
+@@
+-            }
+-            case 30255: {
++            case 30255:
+@@
+-            }
+-            case 30240: {
++            case 30240:
+@@
+-            }
+-            case 30241: {
++            case 30241:
+@@
+-            }
+-            case 30242: {
++            case 30242:
+@@
+-            }
+-            case 30256: {
++            case 30256:
+@@
+-            }
+-            case 30257: {
++            case 30257:
+@@
+-            }
+-            case 30360: {
++            case 30360:
+@@
+-            }
+-            case 30266: {
+-                String string = ModelAccess.getModels().smsServiceCenterTextfield.getText1();
+-                ModelAccess.setSMSServiceCenterSpellerModel(string);
++            case 30266:
++                String string_1 = ModelAccess.getModels().smsServiceCenterTextfield.getText1();
++                ModelAccess.setSMSServiceCenterSpellerModel(string_1);
+@@
+-            }
+-            case 30280: {
++            case 30280:
+@@
+-            }
+-            case 30267: {
++            case 30267:
+@@
+-            }
+-            default: {
++            default:
+@@
+             }
+         }
+-    }

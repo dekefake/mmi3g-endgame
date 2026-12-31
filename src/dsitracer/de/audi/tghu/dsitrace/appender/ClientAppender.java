@@ -73,7 +73,7 @@ public class ClientAppender extends AppenderSkeleton
                         this.nodes.remove(o);
                         this.connections.remove(o.socket);
                         if (this.nodes.isEmpty()) {
-                            AppenderSkeleton.log("ClientAppender remote entity disconnected.");
+                            log("ClientAppender remote entity disconnected.");
                             this.buffer.append(traceEvent, '\n');
                         }
                     }
@@ -86,10 +86,10 @@ public class ClientAppender extends AppenderSkeleton
         final long size = toSize(properties.getProperty("fixBufferSize"), 0L, 1024000L);
         final long size2 = toSize(properties.getProperty("rollingBufferSize"), 32768L, 2048000L);
         this.buffer = new RollingStringBuffer((int)size, (int)size2);
-        this.setImmediateFlush(AppenderSkeleton.toBoolean(properties.getProperty("immediateFlush"), true));
-        this.port = AppenderSkeleton.toInt(properties.getProperty("port"), 1800);
+        this.setImmediateFlush(toBoolean(properties.getProperty("immediateFlush"), true));
+        this.port = toInt(properties.getProperty("port"), 1800);
         this.setLibFile(properties.getProperty("lib"));
-        this.dumpTraceRegistry = AppenderSkeleton.toBoolean(properties.getProperty("dumpTraceRegistry"), false);
+        this.dumpTraceRegistry = toBoolean(properties.getProperty("dumpTraceRegistry"), false);
         if (this.libFile != null) {
             final File file = new File(this.libFile);
             if (file.exists()) {
@@ -102,14 +102,14 @@ public class ClientAppender extends AppenderSkeleton
                     this.hup.start();
                 }
             } else {
-                AppenderSkeleton.logWarning("Invalid lib option for appender [" + super.name + "].");
+                logWarning("Invalid lib option for appender [" + this.name + "].");
                 final String string = "File can not be found: " + this.libFile;
-                AppenderSkeleton.logWarning(string);
+                logWarning(string);
                 throw new IllegalArgumentException(string);
             }
         } else {
-            final String string2 = "Lib option not set for appender [" + super.name + "].";
-            AppenderSkeleton.logWarning(string2);
+            final String string2 = "Lib option not set for appender [" + this.name + "].";
+            logWarning(string2);
             throw new IllegalArgumentException(string2);
         }
     }
@@ -139,15 +139,15 @@ public class ClientAppender extends AppenderSkeleton
                 return Math.min(a, b);
             }
             catch (final NumberFormatException ex) {
-                AppenderSkeleton.logWarning("[" + s + "] is not in proper int form.");
-                AppenderSkeleton.logWarning("[" + str + "] not in expected format.", ex);
+                logWarning("[" + s + "] is not in proper int form.");
+                logWarning("[" + str + "] not in expected format.", ex);
             }
         }
         return n;
     }
     
     public void close() {
-        super.closed = true;
+        this.closed = true;
         if (this.hup != null) {
             this.hup.interrupt();
             this.hup.shutdown();
@@ -324,7 +324,7 @@ public class ClientAppender extends AppenderSkeleton
                     while (true) {
                         final Socket accept = this.serverSocket.accept();
                         if (ClientAppender.this.connections.size() < ClientAppender.this.MAX_CONNECTIONS) {
-                            AppenderSkeleton.log("Connected to client at " + accept.getInetAddress());
+                            log("Connected to client at " + accept.getInetAddress());
                             ClientAppender.this.connections.addElement(accept);
                             final Thread thread = new Thread(new SocketNode(accept, this.er));
                             thread.setName("DSITracer-ClientAppender-Connection-" + ClientAppender.this.connections.size());
@@ -339,17 +339,17 @@ public class ClientAppender extends AppenderSkeleton
                     }
                 }
                 catch (final BindException ex) {
-                    AppenderSkeleton.logError("ClientAppender activation failure.", ex);
+                    logError("ClientAppender activation failure.", ex);
                     this.done = true;
                 }
                 catch (final SocketException ex2) {
-                    AppenderSkeleton.log("Caught java.net.SocketException closing conneciton.");
+                    log("Caught java.net.SocketException closing conneciton.");
                     if (!this.done) {
                         this.shutdown();
                     }
                 }
                 catch (final Exception ex3) {
-                    AppenderSkeleton.logError("Encountered error while in SocketHandler loop.", ex3);
+                    logError("Encountered error while in SocketHandler loop.", ex3);
                     this.shutdown();
                 }
             }
@@ -390,7 +390,7 @@ public class ClientAppender extends AppenderSkeleton
             }
             catch (final Exception ex) {
                 ClientAppender.this.connections.remove(socket);
-                AppenderSkeleton.logError("Socket failure on creating SocketNode.", ex);
+                logError("Socket failure on creating SocketNode.", ex);
             }
         }
         
@@ -407,16 +407,16 @@ public class ClientAppender extends AppenderSkeleton
                 }
             }
             catch (final EOFException ex) {
-                AppenderSkeleton.log("Caught java.io.EOFException closing conneciton.");
+                log("Caught java.io.EOFException closing conneciton.");
             }
             catch (final SocketException ex2) {
-                AppenderSkeleton.log("Caught java.net.SocketException closing conneciton.");
+                log("Caught java.net.SocketException closing conneciton.");
             }
             catch (final IOException ex3) {
-                AppenderSkeleton.log("Caught java.io.IOException closing conneciton.", ex3);
+                log("Caught java.io.IOException closing conneciton.", ex3);
             }
             catch (final Exception ex4) {
-                AppenderSkeleton.logError("Unexpected exception. Closing conneciton.", ex4);
+                logError("Unexpected exception. Closing conneciton.", ex4);
             }
             ClientAppender.this.connections.remove(this.socket);
             ClientAppender.this.nodes.remove(this);
@@ -424,7 +424,7 @@ public class ClientAppender extends AppenderSkeleton
                 this.bos.close();
             }
             catch (final Exception ex5) {
-                AppenderSkeleton.log("Could not close connection.", ex5);
+                log("Could not close connection.", ex5);
             }
         }
         
@@ -455,7 +455,7 @@ public class ClientAppender extends AppenderSkeleton
                     if (ex instanceof IOException) {
                         throw (IOException)ex;
                     }
-                    AppenderSkeleton.logWarning("Error occured while dumping trace registry.", ex);
+                    logWarning("Error occured while dumping trace registry.", ex);
                 }
             }
         }
@@ -478,7 +478,7 @@ public class ClientAppender extends AppenderSkeleton
             this.watch = true;
             this.watchdog.start();
             try {
-                AppenderSkeleton.log("ClientAppender configure remote entity.");
+                log("ClientAppender configure remote entity.");
                 final Properties properties = new Properties();
                 String utf = this.node.dis.readUTF();
                 try {
@@ -494,7 +494,7 @@ public class ClientAppender extends AppenderSkeleton
                 }
                 catch (final Exception ex) {
                     ClientAppender.this.connections.remove(this.node.socket);
-                    AppenderSkeleton.logWarning("Abort ClientAppender. Unexpected versionInfo from remote entity.");
+                    logWarning("Abort ClientAppender. Unexpected versionInfo from remote entity.");
                     return false;
                 }
                 if (ClientAppender.this.wrongClientVersion(properties)) {
@@ -502,7 +502,7 @@ public class ClientAppender extends AppenderSkeleton
                         ClientAppender.sendACK(this.node.bos);
                     }
                     else {
-                        AppenderSkeleton.logWarning("Abort ClientAppender. Wrong version of remote entity.");
+                        logWarning("Abort ClientAppender. Wrong version of remote entity.");
                         final Buffer buffer = new Buffer(2048);
                         buffer.append("Wrong client version - please update your DSITracer.");
                         buffer.append('\n');
@@ -518,7 +518,7 @@ public class ClientAppender extends AppenderSkeleton
                     final File file = new File(ClientAppender.this.libFile);
                     final long length = file.length();
                     final FileInputStream fileInputStream = new FileInputStream(file);
-                    AppenderSkeleton.log("ClientAppender transfer lib size=" + length);
+                    log("ClientAppender transfer lib size=" + length);
                     ClientAppender.sendDataHeader(this.node.bos, length);
                     ClientAppender.transferBytes(fileInputStream, length, this.node.bos, true);
                     this.node.bos.flush();
@@ -538,14 +538,14 @@ public class ClientAppender extends AppenderSkeleton
                     return true;
                 }
                 ClientAppender.this.connections.remove(this.node.socket);
-                AppenderSkeleton.logWarning("Abort ClientAppender. Unexpected return code " + utf + " from remote entity.");
+                logWarning("Abort ClientAppender. Unexpected return code " + utf + " from remote entity.");
                 return false;
             }
             catch (final Exception ex2) {
                 ClientAppender.this.connections.remove(this.node.socket);
                 ClientAppender.this.nodes.remove(this.node);
                 if (this.watch) {
-                    AppenderSkeleton.logError("Encountered error while configure client.", ex2);
+                    logError("Encountered error while configure client.", ex2);
                 }
                 return false;
             }
@@ -558,7 +558,7 @@ public class ClientAppender extends AppenderSkeleton
         public void timeoutOccured(final Watchdog watchdog) {
             try {
                 if (this.watch) {
-                    AppenderSkeleton.logWarning("Abort ClientAppender. Can not configure client.");
+                    logWarning("Abort ClientAppender. Can not configure client.");
                     this.node.socket.close();
                 }
             }

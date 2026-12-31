@@ -1,0 +1,3 @@
+edit SwdlApp/customerUpdateDone()
+-        Framework.getCustomerUpdateManager().downloadCompleted();
++        Framework.getCustomerUpdateManager().downloadCompleted(0);

@@ -1,0 +1,116 @@
+edit SDSHandler/SDSHandler()
+-        this.commands = new int[]{SDSCallContainer.TUNER_FREQUENCYSET.id, SDSCallContainer.TUNER_STATIONLISTRESCAN.id, SDSCallContainer.TUNER_STATIONSEARCHNEXT.id, SDSCallContainer.TUNER_STATIONSEARCHPREVIOUS.id, SDSCallContainer.TUNER_STATIONSET.id, SDSCallContainer.TUNER_STATIONSTORE.id, SDSCallContainer.TUNER_CATEGORYSEARCHNEXT.id, SDSCallContainer.TUNER_CATEGORYSEARCHPREVIOUS.id, SDSCallContainer.TUNER_CATEGORYSET.id, SDSCallContainer.TUNER_TRAFFICPROGRAMSET.id, SDSCallContainer.TUNER_VECREATE.id, SDSCallContainer.TUNER_WAVEBANDSET.id, SDSCallContainer.SYSTEM_TEFILERELEASE.id, SDSCallContainer.SYSTEM_TEFILEREQUEST.id, SDSCallContainer.SYSTEM_TEXTHIGHLIGHT.id, SDSCallContainer.SYSTEM_VEDATAGET.id, SDSCallContainer.SYSTEM_VEDELETE.id, SDSCallContainer.SYSTEM_VELISTGET.id, SDSCallContainer.SYSTEM_VIDEOSET.id};
++        this.commands = new int[]{SDSCallContainer.ASIA_TUNER_TIACTIVATE.id, SDSCallContainer.TUNER_FREQUENCYSET.id, SDSCallContainer.TUNER_STATIONLISTRESCAN.id, SDSCallContainer.TUNER_STATIONSEARCHNEXT.id, SDSCallContainer.TUNER_STATIONSEARCHPREVIOUS.id, SDSCallContainer.TUNER_STATIONSET.id, SDSCallContainer.TUNER_STATIONSTORE.id, SDSCallContainer.TUNER_CATEGORYSEARCHNEXT.id, SDSCallContainer.TUNER_CATEGORYSEARCHPREVIOUS.id, SDSCallContainer.TUNER_CATEGORYSET.id, SDSCallContainer.TUNER_TRAFFICPROGRAMSET.id, SDSCallContainer.TUNER_VECREATE.id, SDSCallContainer.TUNER_WAVEBANDSET.id, SDSCallContainer.SYSTEM_TEFILERELEASE.id, SDSCallContainer.SYSTEM_TEFILEREQUEST.id, SDSCallContainer.SYSTEM_TEXTHIGHLIGHT.id, SDSCallContainer.SYSTEM_VEDATAGET.id, SDSCallContainer.SYSTEM_VEDELETE.id, SDSCallContainer.SYSTEM_VELISTGET.id, SDSCallContainer.SYSTEM_VIDEOSET.id};
+edit SDSHandler/processCommand(int, String, String)
+-        if (n == SDSCallContainer.TUNER_FREQUENCYSET.id) {
++        if (n == SDSCallContainer.ASIA_TUNER_TIACTIVATE.id) {
++            AbstractTuner.logTunerSDS.log(100000, 66002);
++            this.sds.sendResult(SDSCallContainer.ASIA_TUNER_TIACTIVATE.id, string, GCFContainer.SDS_ERROR.id);
++        } else if (n == SDSCallContainer.TUNER_FREQUENCYSET.id) {
+edit SDSHandler/sessionEnded()
+-            AbstractTuner.getMemoryState().deleteStationAtIndex(AbstractTuner.getModelPool().memoryList.getSelected());
++            AbstractTuner.memoryState.deleteStationAtIndex(AbstractTuner.modelPool.memoryList.getSelected());
+@@
+-        ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).unblockList(true);
++        ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).unblockList(true);
+edit SDSHandler/pttTyped()
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).blockList();
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).blockList();
+edit SDSHandler/processFrequencySet(String, String)
+-        if (AbstractTuner.getBandState().getActiveTuner() != 5) {
++        if (AbstractTuner.bandState.getActiveTuner() != 5) {
+@@
+-            TunerProxyManager.getInstance().getAmFmTuner().tuneStation(GCFContainer.TUNER_FREQUENCY.getInteger(string2), 0, 1);
++            TunerProxyManager.getInstance().getAmFmTuner().tuneStation(GCFContainer.TUNER_FREQUENCY.getInteger(string2), 0);
+edit SDSHandler/processRescan(String)
+-        if (AMFMTuner.getActiveStation().waveband != 1) {
++        if (AMFMTuner.activeStation.waveband != 1) {
+edit SDSHandler/processStationStore(String)
+         int n = -1;
+-        switch (AbstractTuner.getBandState().getActiveTuner()) {
++        switch (AbstractTuner.bandState.getActiveTuner()) {
+@@
+-                n = AbstractTuner.getMemoryState().getIndexByLongValue(10064, 2, DABTuner.getActiveService().SID);
++                n = AbstractTuner.memoryState.getIndexByLongValue(10064, 2, DABTuner.activeService.SID);
+@@
+-                n = AbstractTuner.getMemoryState().getIndexByIntValue(10064, 4, SDARSTuner.activeStation.SID);
++                n = AbstractTuner.memoryState.getIndexByIntValue(10064, 4, SDARSTuner.activeStation.SID);
+@@
+-                n = AbstractTuner.getMemoryState().getIndexByStation(AbstractTuner.getModelPool().memoryList, 0, AMFMTuner.getActiveStation());
++                n = AbstractTuner.memoryState.getIndexByStation(AbstractTuner.modelPool.memoryList, 0, AMFMTuner.activeStation);
+@@
+-            int n2 = AbstractTuner.getMemoryState().getNextEmptyIndex();
++            int n2 = AbstractTuner.memoryState.getNextEmptyIndex();
+@@
+             }
+-            switch (AbstractTuner.getBandState().getActiveTuner()) {
++            switch (AbstractTuner.bandState.getActiveTuner()) {
+@@
+-                    this.storedStation = new TunerObjectContainer(0, DABTuner.getActiveService(), 0, 0);
+-                    AbstractTuner.getMemoryState().storeStationAtIndex(n2, this.storedStation, -1);
++                    this.storedStation = new TunerObjectContainer(0, DABTuner.activeService, 0, 0);
++                    AbstractTuner.memoryState.storeStationAtIndex(n2, this.storedStation, -1);
+@@
+                     this.storedStation = new TunerObjectContainer(5, SDARSTuner.activeStation, 0, 0);
+-                    AbstractTuner.getMemoryState().storeStationAtIndex(n2, this.storedStation, -1);
++                    AbstractTuner.memoryState.storeStationAtIndex(n2, this.storedStation, -1);
+@@
+-                    this.storedStation = new TunerObjectContainer(3, AMFMTuner.getActiveStation(), 0, 0);
+-                    AbstractTuner.getMemoryState().storeStationAtIndex(n2, this.storedStation, -1);
++                    this.storedStation = new TunerObjectContainer(3, AMFMTuner.activeStation, 0, 0);
++                    AbstractTuner.memoryState.storeStationAtIndex(n2, this.storedStation, -1);
+@@
+-            int n3 = AbstractTuner.getMemoryState().getIntValueByIndex(10064, 3, n);
++            int n3 = AbstractTuner.memoryState.getIntValueByIndex(10064, 3, n);
+@@
+-        AbstractTuner.getModelPool().memoryList.fireEvent(0);
++        AbstractTuner.modelPool.memoryList.fireEvent(0);
+edit SDSHandler/processVECreate(String, String)
+-        AbstractTuner.getMemoryState().setIntValueByIndex(10064, 3, AbstractTuner.getModelPool().memoryList.getSelected(), n);
++        AbstractTuner.memoryState.setIntValueByIndex(10064, 3, AbstractTuner.modelPool.memoryList.getSelected(), n);
+@@
+-        AbstractTuner.getStorage().storeList(10064);
++        AbstractTuner.storage.storeList(10064);
+edit SDSHandler/processVEDelete(String, String)
+-            AbstractTuner.getMemoryState().deleteAllVE();
++            AbstractTuner.memoryState.deleteAllVE();
+@@
+-            int n3 = AbstractTuner.getMemoryState().getIndexByIntValue(10064, 3, n2);
++            int n3 = AbstractTuner.memoryState.getIndexByIntValue(10064, 3, n2);
+@@
+-                AbstractTuner.getMemoryState().setIntValueByIndex(10064, 3, n3, -1);
++                AbstractTuner.memoryState.setIntValueByIndex(10064, 3, n3, -1);
+replace SDSHandler/processVEListGet(String) =868ae638
++    private void processVEListGet(final String s) {
++        AbstractTuner.logTunerSDS.log(10000000, 66021);
++        final ArrayList list = new ArrayList();
++        if (TunerStatus.memoryListInitialized) {
++            IntegerListCell integerListCell;
++            for (int i = 0; i < 50; ++i) {
++                integerListCell = (IntegerListCell)AbstractTuner.modelPool.memoryList.getCell(i, 3);
++                if (integerListCell.getValue() > -1) {
++                    list.add(new Integer(integerListCell.getValue()));
++                }
++            }
++            list.trimToSize();
++            final StringBuffer arrayListToGCFListStr = GCFList.arrayListToGCFListStr(list);
++            AbstractTuner.logTunerSDS.log(10000000, 66022, arrayListToGCFListStr);
++            this.sdsVEListGetResult(GCFContainer.SYSTEM_RESULT_OK, s, arrayListToGCFListStr);
++        }
++        else {
++            AbstractTuner.logTunerSDS.log(10000, 66023);
++            this.sdsVEListGetResult(GCFContainer.SYSTEM_RESULT_ERROR, s, GCFList.arrayListToGCFListStr(list));
++        }
++    }
+edit SDSHandler/processWavebandSet(String, String)
+-            if (AbstractTuner.getModelPool().dabAvailableChoice.getValue() == 1) {
++            if (AbstractTuner.modelPool.dabAvailableChoice.getValue() == 1) {
+@@
+-            if (Utilities.getSysApp().getModelBank().sdarsAvailableChoice.getValue() == 1) {
++            if (AbstractTuner.modelPool.sdarsAvailableChoice.getValue() == 1) {
+edit SDSHandler/requestTEFile(String)
+-            ((GUIHandlerAMFM)AMFMTuner.getInstance().getGUIHandler()).unblockList(true);
++            ((GUIHandlerAMFM)AbstractTuner.amFmTuner.getGUIHandler()).unblockList(true);
+edit SDSHandler/isSDSSessionActive()
+-            return TunerAudioMgmt.getInstance().isSDSActive();
++            return AbstractTuner.audio.isSDSActive();

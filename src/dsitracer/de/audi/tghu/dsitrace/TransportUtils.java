@@ -22,7 +22,7 @@ public class TransportUtils {
     static final String STRING_ENCODING = "UTF-8";
 
     public static void packInt(Buffer buffer, int n) {
-        buffer.append(Integer.TYPE.getName());
+        buffer.append(int.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(Integer.toString(n));
     }
@@ -32,7 +32,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Integer.TYPE.getName());
+        buffer.append(int.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < nArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);
@@ -42,7 +42,7 @@ public class TransportUtils {
     }
 
     public static void packLong(Buffer buffer, long l) {
-        buffer.append(Long.TYPE.getName());
+        buffer.append(long.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(Long.toString(l));
     }
@@ -52,7 +52,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Long.TYPE.getName());
+        buffer.append(long.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < lArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);
@@ -70,7 +70,7 @@ public class TransportUtils {
     }
 
     public static void packDouble(Buffer buffer, double d) {
-        buffer.append(Double.TYPE.getName());
+        buffer.append(double.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(TransportUtils.encodeDouble(d));
     }
@@ -80,7 +80,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Double.TYPE.getName());
+        buffer.append(double.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < dArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);
@@ -90,7 +90,7 @@ public class TransportUtils {
     }
 
     public static void packFloat(Buffer buffer, float f) {
-        buffer.append(Float.TYPE.getName());
+        buffer.append(float.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(TransportUtils.encodeFloat(f));
     }
@@ -100,7 +100,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Float.TYPE.getName());
+        buffer.append(float.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < fArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);
@@ -110,7 +110,7 @@ public class TransportUtils {
     }
 
     public static void packByte(Buffer buffer, byte by) {
-        buffer.append(Byte.TYPE.getName());
+        buffer.append(byte.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(Integer.toString(by));
     }
@@ -120,7 +120,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Byte.TYPE.getName());
+        buffer.append(byte.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < byArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);
@@ -130,7 +130,7 @@ public class TransportUtils {
     }
 
     public static void packBoolean(Buffer buffer, boolean bl) {
-        buffer.append(Boolean.TYPE.getName());
+        buffer.append(boolean.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(TransportUtils.encodeBoolean(bl));
     }
@@ -140,7 +140,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Boolean.TYPE.getName());
+        buffer.append(boolean.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < blArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);
@@ -204,7 +204,7 @@ public class TransportUtils {
     }
 
     public static void packShort(Buffer buffer, short s) {
-        buffer.append(Short.TYPE.getName());
+        buffer.append(short.class.getName());
         buffer.append(PARAM_SEPARATOR);
         buffer.append(Short.toString(s));
     }
@@ -214,7 +214,7 @@ public class TransportUtils {
             buffer.append(NULL_MARKER);
         }
         buffer.append(BLOCK_START);
-        buffer.append(Short.TYPE.getName());
+        buffer.append(short.class.getName());
         buffer.append(ARRAY_MARKER);
         for (int i = 0; i < sArray.length; ++i) {
             buffer.append(PARAM_SEPARATOR);

@@ -1,0 +1,3 @@
+edit DialingHandler/checkForSuppService(String)
+-        return string != null && (string.startsWith("*") || string.startsWith("#")) && string.endsWith("");
++        return string != null && (string.startsWith("*") || string.startsWith("#"));

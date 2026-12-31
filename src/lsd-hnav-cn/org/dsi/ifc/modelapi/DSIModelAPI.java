@@ -1,0 +1,76 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package org.dsi.ifc.modelapi;
+import org.dsi.ifc.base.DSIFatalException;
+import org.dsi.ifc.base.DSINonFatalException;
+import org.dsi.ifc.global.DSIGlobal;
+public interface DSIModelAPI
+extends DSIGlobal {
+    public static final int VERSION_MAJOR = 9;
+    public static final int VERSION_MINOR = 0;
+    public static final int VERSION_BUILD = 0;
+    public static final int GENERATOR_MAJOR = 1;
+    public static final int GENERATOR_MINOR = 137;
+    public static final int GENERATOR_PATCH = 11;
+    public static final int STATE_HMI_STATE_NAV_ENTER = 0;
+    public static final int STATE_HMI_STATE_NAV_EXIT = 1;
+    public static final int STATE_HMI_STATE_HK_RETURN = 2;
+    public static final int STATE_HMI_STATE_HK_SETUP = 3;
+    public static final int STATE_HMI_STATE_INFO_ENTER = 4;
+    public static final int STATE_HMI_STATE_INFO_EXIT = 5;
+    public static final int STATE_HMI_STATE_ANNOUNCEMENT_ENTER = 6;
+    public static final int STATE_HMI_STATE_ANNOUNCEMENT_EXIT = 7;
+    public static final int CONTEXTID_HMI_CONTEXT_NAVI = 0;
+    public static final int CONTEXTID_HMI_CONTEXT_INFO = 1;
+    public static final short RT_POPUPREMOVED = 1000;
+    public static final short RT_HMISTATE = 1001;
+    public static final short RT_KEYTYPED = 1002;
+    public static final short RT_INCREMENT = 1003;
+    public static final short RT_DECREMENT = 1004;
+    public static final short RT_TEXTCHANGED = 1005;
+    public static final short RT_ITEMSELECTED = 1006;
+    public static final short RT_ITEMFOCUSED = 1007;
+    public static final short RT_FILLLISTBUFFERATSTART = 1008;
+    public static final short RT_FILLLISTBUFFERATEND = 1009;
+    public static final short RT_TEXTCHANGEDFREETEXTSPELLER = 1010;
+    public static final short RT_SCREENHIDDEN = 1011;
+    public static final short RT_SCREENVISIBLE = 1012;
+    public static final short RP_SHOWSCREEN = 2000;
+    public static final short RP_SHOWINFOSCREEN = 2001;
+    public static final short RP_SHOWPOPUP = 2002;
+    public static final short RP_REMOVEPOPUP = 2003;
+    public static final short RP_SETVISIBLE = 2004;
+    public static final short RP_SETLABEL = 2005;
+    public static final short RP_SETMODELENABLED = 2006;
+    public static final short RP_SETCHOICEVALUE = 2007;
+    public static final short RP_SETTEXTFIELD = 2008;
+    public static final short RP_SETRANGELIMITS = 2009;
+    public static final short RP_SETRANGEVALUE = 2010;
+    public static final short RP_SETTEXT = 2011;
+    public static final short RP_SETMATCHSPELLERDATA = 2012;
+    public static final short RP_SETMATCHCOUNT = 2013;
+    public static final short RP_SETMETRICSINVALID = 2014;
+    public static final short RP_SETMETRICSVALUE = 2015;
+    public static final short RP_SETLISTDATA = 2016;
+    public static final short RP_SETSELECTED = 2017;
+    public static final short RP_SETSLIDINGLISTDATA = 2018;
+    public static final short RP_FILLLISTBUFFERATSTART = 2019;
+    public static final short RP_FILLLISTBUFFERATEND = 2020;
+    public static final short RP_SETRGIDATA = 2021;
+    public static final short RP_UPDATESLIDINGLISTROW = 2022;
+    public static final short RP_SWITCHCONTEXT = 2023;
+    public void popupRemoved(int var1) throws DSINonFatalException, DSIFatalException;
+    public void hmiState(int var1) throws DSINonFatalException, DSIFatalException;
+    public void keyTyped(int var1) throws DSINonFatalException, DSIFatalException;
+    public void increment(int var1, int var2) throws DSINonFatalException, DSIFatalException;
+    public void decrement(int var1, int var2) throws DSINonFatalException, DSIFatalException;
+    public void textChanged(int var1, String var2, String var3) throws DSINonFatalException, DSIFatalException;
+    public void itemSelected(int var1, long var2) throws DSINonFatalException, DSIFatalException;
+    public void itemFocused(int var1, long var2) throws DSINonFatalException, DSIFatalException;
+    public void fillListBufferAtStart(int var1, long var2, int var4) throws DSINonFatalException, DSIFatalException;
+    public void fillListBufferAtEnd(int var1, long var2, int var4) throws DSINonFatalException, DSIFatalException;
+    public void textChangedFreeTextSpeller(int var1, String var2, String var3, String var4, String var5) throws DSINonFatalException, DSIFatalException;
+    public void screenHidden(int var1) throws DSINonFatalException, DSIFatalException;
+    public void screenVisible(int var1) throws DSINonFatalException, DSIFatalException;
+}

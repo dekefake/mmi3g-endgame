@@ -1,0 +1,40 @@
+edit CDDAContent/initModels()
+         this.modelBank.trackNameLabel.setText("");
++        this.modelBank.combiTrackNameLabel.setText("");
+edit CDDAContent/resetData()
+         this.modelBank.trackNameLabel.setText("---");
++        this.modelBank.combiTrackNameLabel.setText("---");
+edit CDDAContent/languageChanged(int, String)
+             this.modelBank.trackNameLabel.setText(this.getTrackName(this.currentTrackNo));
++            this.modelBank.combiTrackNameLabel.setText(this.getCombiTrackName(this.currentTrackNo));
+add after CDDAContent/getTrackName(int)
++    private String getCombiTrackName(int n) {
++        if (this.mediaPlayer.getConfiguration().isAsianVariant()) {
++            StringBuffer stringBuffer = new StringBuffer();
++            return stringBuffer.append(ATIPServices.getHMIService().getText(7027)).append(" ").append(n + 1).toString();
++        }
++        return this.getTrackName(n);
++    }
+drop CDDAContent/SourceListener/updateListSize(long, int, int) =b18311df
+drop CDDAContent/SourceListener/updatePlayPosition(long, int, int, int) =f4ff2070
+replace CDDAContent/SourceListener/updateListSize(long, int) =b402f2df
++        public void updateListSize(long l, int n) {
++            CDDAContent.this.trackListSize = l & 0xFFFFFFFL;
++            CDDAContent.this.logger.dsi.log(10000000, 131564, (Object)CDDAContent.this.CONTENT_NAME, CDDAContent.this.trackListSize);
++            if (CDDAContent.this.trackListSize > 0L) {
++                if (!CDDAContent.this.controlsEnabled) {
++                    CDDAContent.this.enableControls();
++                }
++            } else {
++                CDDAContent.this.disableControls();
++            }
++            if (CDDAContent.this.currentTrackID != 0L) {
++                this.updateList(CDDAContent.this.trackListSize);
++            }
++        }
+edit CDDAContent/SourceListener/responseList(ListEntry[], int)
+                         ((CDDAContent)CDDAContent.this).modelBank.trackNameLabel.setText(CDDAContent.this.getTrackName(CDDAContent.this.currentTrackNo));
++                        ((CDDAContent)CDDAContent.this).modelBank.combiTrackNameLabel.setText(CDDAContent.this.getCombiTrackName(CDDAContent.this.currentTrackNo));
+edit CDDAContent/SourceListener/updatePlayPosition(long, int, int)
+                 ((CDDAContent)CDDAContent.this).modelBank.trackNameLabel.setText(CDDAContent.this.getTrackName(CDDAContent.this.currentTrackNo));
++                ((CDDAContent)CDDAContent.this).modelBank.combiTrackNameLabel.setText(CDDAContent.this.getCombiTrackName(CDDAContent.this.currentTrackNo));

@@ -13,11 +13,14 @@ import zipfile
 import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import java_override
 import lsd
 
 ROOT = lsd.ROOT
 SRC = os.path.join(ROOT, "src/dsitracer")
 STUBS = os.path.join(ROOT, "src/dsitracer-stubs")
+OWN = SRC + "-" + lsd.FW
+OWN_STUBS = STUBS + "-" + lsd.FW
 PATCHES = os.path.join(ROOT, "patches/dsitracer")
 UPSTREAM_ROOTS = {"ant": os.environ.get("ANT_1_6_5_SRC", ""), "codec": os.environ.get("COMMONS_CODEC_1_3_SRC", "")}
 UPSTREAM = {
@@ -36,11 +39,43 @@ UPSTREAM = {
 OUT = os.path.join(ROOT, "out/dsitracer" if lsd.FW == "hnav" else "out/dsitracer-" + lsd.FW)
 ORIG = os.path.join(ROOT, "firmware/%sefs-system_41/lsd/DSITracer.jar" % lsd.TREE)
 JAR = os.path.join(OUT, "DSITracer.jar")
-BUILT = (2009, 11, 3, 8, 51, 20)
-MANIFEST_TIME = (2009, 11, 3, 8, 51, 32)
-META_INF_TIME = (2009, 11, 3, 8, 51, 34)
 JAVAC = ["java", "-cp", os.path.join(lsd.SUN_JDK_1_5_0, "lib/tools.jar"), "com.sun.tools.javac.Main",
          "-nowarn", "-g:none", "-source", "1.2", "-target", "1.1", "-encoding", "UTF-8"]
+JDT = ["java", "-cp", os.environ.get("JDT_3_1_0", ""), "org.eclipse.jdt.internal.compiler.batch.Main",
+       "-nowarn", "-g:none", "-source", "1.3", "-target", "1.2", "-encoding", "UTF-8"]
+
+
+def walk(top):
+    return sorted(os.path.relpath(os.path.join(d, f), top) for d, _, fs in os.walk(top) for f in fs)
+
+
+def own(name):
+    path = os.path.join(OWN, name)
+    return path if os.path.exists(path) else os.path.join(SRC, name)
+
+
+def expand():
+    """The shared classes with this firmware's .override files applied, without the ones it lacks (dropped.txt)."""
+    if not os.path.isdir(OWN):
+        return SRC
+    top = os.path.join(OUT, "expanded")
+    shutil.rmtree(top, ignore_errors=True)
+    files = {f: os.path.join(SRC, f) for f in walk(SRC) if f.endswith(".java")}
+    for f in open(os.path.join(OWN, "dropped.txt")).read().split():
+        del files[f]
+    files.update((f, os.path.join(OWN, f)) for f in walk(OWN) if f.endswith(".java"))
+    for f, path in files.items():
+        with open(path, encoding="utf-8") as s:
+            text = s.read()
+        override = os.path.join(OWN, f[:-5] + ".override")
+        if os.path.exists(override):
+            with open(override, encoding="utf-8") as o:
+                text = java_override.apply(text, o.read(), [], os.path.relpath(override, ROOT))
+        path = os.path.join(top, f)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as o:
+            o.write(text)
+    return top
 
 
 def build(args):
@@ -59,11 +94,12 @@ def build(args):
     shutil.rmtree(stubs, ignore_errors=True)
     os.makedirs(stubs)
     bootcp = (args.lsd or lsd.ORIG) + ":" + lsd.jdk_rt()
-    for srcs, path, dst, cp in (([STUBS], [STUBS, lsd.SRC, lsd.HARMAN], stubs, bootcp),
-                                ([SRC, upstream], [SRC, upstream], classes, stubs + ":" + bootcp)):
+    src = expand()
+    for srcs, path, dst, cp in (([STUBS, OWN_STUBS], [STUBS, OWN_STUBS, lsd.SRC, lsd.HARMAN], stubs, bootcp),
+                                ([src, upstream], [src, upstream], classes, stubs + ":" + bootcp)):
         sources = sorted(os.path.join(d, f) for src in srcs for d, _, fs in os.walk(src) for f in fs if f.endswith(".java"))
-        p = subprocess.run(JAVAC + ["-bootclasspath", cp, "-sourcepath", ":".join(path), "-d", dst] + sources,
-                           capture_output=True, text=True)
+        command = JDT if lsd.FW == "hnav-cn" and dst == classes else JAVAC + ["-sourcepath", ":".join(path)]
+        p = subprocess.run(command + ["-bootclasspath", cp, "-d", dst] + sources, capture_output=True, text=True)
         if p.returncode:
             out = p.stdout + p.stderr
             for src in srcs:
@@ -81,21 +117,18 @@ def dos_time(t):
 
 def jar(args):
     classes = os.path.join(OUT, "classes")
-    files = {}
-    for root in (classes, SRC):
-        for d, _, fs in os.walk(root):
-            for f in fs:
-                rel = os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/")
-                if root == SRC and (f.endswith(".java") or rel.startswith("META-INF/") or rel == "build.py"):
-                    continue
-                files[rel] = os.path.join(d, f)
+    files = {f: os.path.join(classes, f) for f in walk(classes)}
+    files.update((f, own(f)) for f in walk(SRC) if f.endswith(".properties"))
     dirs = sorted({"/".join(n.split("/")[:i]) + "/" for n in files for i in range(1, n.count("/") + 1)})
-    entries = [("META-INF/", None, META_INF_TIME, b"\xfe\xca\x00\x00"),
-               ("META-INF/MANIFEST.MF", os.path.join(SRC, "META-INF/MANIFEST.MF"), MANIFEST_TIME, b"")]
-    entries += [(d, None, BUILT, b"") for d in dirs]
-    entries += [(n, files[n], BUILT, b"") for n in sorted(files)]
+    entries = [("META-INF/", None, b"\xfe\xca\x00\x00"), ("META-INF/MANIFEST.MF", own("META-INF/MANIFEST.MF"), b"")]
+    entries += [(d, None, b"") for d in dirs] + [(n, files[n], b"") for n in sorted(files)]
+    times = {}
+    for l in open(own("times.txt")):
+        day, clock, name = l.split()
+        times[name] = tuple(int(n) for n in re.split("[-:]", day + ":" + clock))
     out, central = bytearray(), bytearray()
-    for name, path, t, extra in entries:
+    for name, path, extra in entries:
+        t = times.get(name) or t
         data = open(path, "rb").read() if path else b""
         method = 8 if path else 0
         if path:

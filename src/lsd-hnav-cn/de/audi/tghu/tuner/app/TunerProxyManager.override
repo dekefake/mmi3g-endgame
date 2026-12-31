@@ -1,0 +1,21 @@
+add after TunerProxyManager/instance
++    private IAMFMTuner amfmTuner;
+replace TunerProxyManager/getAmFmTuner() =acca7362
++    public IAMFMTuner getAmFmTuner() {
++        if (this.amfmTuner == null) {
++            this.amfmTuner = AMFMTuner.getInstance();
++        }
++        return this.amfmTuner;
++    }
+drop TunerProxyManager/DummyDABTuner/setActiveTunerObject(TunerObjectContainer, boolean) =f5d5a4ae
+drop TunerProxyManager/DummyDABTuner/unblockList(boolean) =74f18e5d
+drop TunerProxyManager/DummyDABTuner/selectServiceAndHighlight(int, TunerObjectContainer) =1ee89d70
+add after TunerProxyManager/DummyDABTuner/getDabListHandler()
++        public void setActiveTunerObject(TunerObjectContainer tunerObjectContainer) {
++        }
+add after TunerProxyManager/DummyDABTuner/isListBlocked()
++        public void unblockList() {
++        }
+add after TunerProxyManager/DummyDABTuner/selectEnsemble(int, int, int)
++        public void selectServiceAndHighlight(int n, long l, int n2, short s, int n3) {
++        }

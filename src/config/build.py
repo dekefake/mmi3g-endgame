@@ -2,7 +2,7 @@ import os
 
 out = "lsd.sh"
 outs = "PSSBSSProcess.sh mme_data.sql pss.cfg ifs-root-version.txt efs-system-version.txt MainUnit-version.txt"
-fw = "hnav hnav-us"
+fw = "hnav hnav-us hnav-cn"
 files = {
     "ifs:mnt/ifs-root/usr/bin/PSSBSSProcess.sh": "PSSBSSProcess.sh",
     "efs:lsd/lsd.sh": "lsd.sh",

@@ -145,7 +145,7 @@ public class TraceAppenderLogService implements LogService
         }
         
         public String[] getPropertyKeys() {
-            return (String[])((Hashtable)this.serviceProps).keySet().toArray(new String[0]);
+            return (String[])this.serviceProps.keySet().toArray(new String[0]);
         }
         
         public Bundle getBundle() {

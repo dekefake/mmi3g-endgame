@@ -1,0 +1,5 @@
+edit EngineeringProgressManager/swdlProgressEntered()
+                     Utilities.sleep(5000L);
+-                    EngineeringProgressManager.this.getProgressDSIHandler().indicatePopUp(4, "AMP_ASK/App(5)", (byte)5, 0, 0, "");
++                            EngineeringProgressManager.this.getProgressDSIHandler().indicatePopUp(2, "/xxx/yyy/zzz", (byte)5, 5, 99, "");
+                     Utilities.sleep(5000L);

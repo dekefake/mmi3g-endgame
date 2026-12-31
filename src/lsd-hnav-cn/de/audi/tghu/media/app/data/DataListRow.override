@@ -1,0 +1,8 @@
+add after DataListRow/getFileName()
++    public String getDSFileName() {
++        return this.getFileName();
++    }
+add after DataListRow/getTitle()
++    public String getDSTitle() {
++        return this.getTitle();
++    }

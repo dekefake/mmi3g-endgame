@@ -1,0 +1,8 @@
+drop SwdlSelectionDSIHandler/updateUnitType(int, int) =6ffd49b5
+edit SwdlSelectionDSIHandler/releaseFocus()
+-                if (this.getPendingReleaseIndex() >= 0) {
+-                    this.abortSetRelease();
+-                }
+-                if (this.getPendingMedium() != 0) {
+-                    this.abortSetMedium();
+-                }

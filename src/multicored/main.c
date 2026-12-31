@@ -14,6 +14,9 @@
 #include "mc_log.h"
 #include "starter.h"
 
+#ifdef OLD_MULTICORED
+const char _QNX_info[256] = "";
+#else
 const char _QNX_info[256] =
     "NAME=multicored\0"
     "DESCRIPTION=Multicore daemon\0"
@@ -24,6 +27,15 @@ const char _QNX_info[256] =
     "GCC_VERSION=3.4.4\0"
     "QNX_VERSION=630\0"
     "QNX_LABEL=RL_qnx_os_630SP2_PSP10_08064A";
+#endif
+
+#ifdef OLD_MULTICORED
+const char *mc_config_file;
+int conn_set_handler(conn_t *conn, int channel, int (*handler)(int channel, const char *data, int size));
+#define STARTUP_FILE mc_config_file
+#else
+#define STARTUP_FILE "/etc/dnid.rc"
+#endif
 
 typedef struct sloop {
     int f0[82];
@@ -87,7 +99,11 @@ int main(int argc, char **argv)
     sources_init(3);
     options(argc, argv);
     console_init();
+#ifdef OLD_MULTICORED
+    conn_set_handler(mc_state.conns[0], 'I', console_input);
+#else
     mc_state.conns[0]->multicons->channels['I'].handler = console_input;
+#endif
     mc_use_stderr = 1;
     starter_ctl_init(&mc_starter_state);
     file_watch_init();
@@ -130,7 +146,7 @@ int main(int argc, char **argv)
         mc_print(0, "can't start SysinfoThread, %s\n", strerror(ret));
         return -1;
     }
-    if (console_run_file("/etc/dnid.rc") < 0) {
+    if (console_run_file(STARTUP_FILE) < 0) {
         g_feature_flags ^= 4;
         MC_DEBUG(1, 0x10000, "no startup file, starting minimal services\n");
     } else {

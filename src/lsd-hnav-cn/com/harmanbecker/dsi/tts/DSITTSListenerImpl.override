@@ -1,0 +1,70 @@
+edit DSITTSListenerImpl/updateAvailableLanguages(DSIStream)
+-    public void updateAvailableLanguages(DSIStream dSIStream) throws IOException {
+-        String[] stringArray;
++    public void updateAvailableLanguages(final DSIStream dsiStream) throws IOException {
+@@
+-        String[] stringArray2 = stringArray = dSIStream.getElementStringArray();
+-        int n = dSIStream.getElementInt();
+-        DSITTSListener dSITTSListener = null;
++        final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
++        DSITTSListener dsittsListener;
+@@
+-            dSITTSListener = (DSITTSListener)iterator.next();
++            dsittsListener = (DSITTSListener)iterator.next();
+@@
+-                if (!(null == dSITTSListener || !this.isSetNotification(dSITTSListener, dSIStream.getSubType()))) {
++                if (!(null == dsittsListener || !this.isSetNotification(dsittsListener, dsiStream.getSubType()))) {
+@@
+-                        dSITTSListener.updateAvailableLanguages(stringArray2, n);
++                        dsittsListener.updateAvailableLanguages(array2, elementInt2);
+@@
+-                DSITTSListener dSITTSListener2 = dSITTSListener;
+-                if (null != dSITTSListener2) {
++                DSITTSListener dsittsListener2 = dsittsListener;
++                if (null != dsittsListener2) {
+@@
+-                        dSITTSListener2.asyncException(8101, "class cast exception in installed listeners of DSITTSListener!", 0);
++                        dsittsListener2.asyncException(8101, "class cast exception in installed listeners of DSITTSListener!", 0);
+edit DSITTSListenerImpl/updateVoiceList(DSIStream)
+-    public void updateVoiceList(DSIStream dSIStream) throws IOException {
+-        String[] stringArray;
++    public void updateVoiceList(final DSIStream dsiStream) throws IOException {
+@@
+-        String[] stringArray2 = stringArray = dSIStream.getElementStringArray();
+-        int n = dSIStream.getElementInt();
+-        DSITTSListener dSITTSListener = null;
++        final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
++        DSITTSListener dsittsListener;
+@@
+-            dSITTSListener = (DSITTSListener)iterator.next();
++            dsittsListener = (DSITTSListener)iterator.next();
+@@
+-                if (!(null == dSITTSListener || !this.isSetNotification(dSITTSListener, dSIStream.getSubType()))) {
++                if (!(null == dsittsListener || !this.isSetNotification(dsittsListener, dsiStream.getSubType()))) {
+@@
+-                        dSITTSListener.updateVoiceList(stringArray2, n);
++                        dsittsListener.updateVoiceList(array2, elementInt2);
+@@
+-                DSITTSListener dSITTSListener2 = dSITTSListener;
+-                if (null != dSITTSListener2) {
++                DSITTSListener dsittsListener2 = dsittsListener;
++                if (null != dsittsListener2) {
+@@
+-                        dSITTSListener2.asyncException(8101, "class cast exception in installed listeners of DSITTSListener!", 0);
++                        dsittsListener2.asyncException(8101, "class cast exception in installed listeners of DSITTSListener!", 0);

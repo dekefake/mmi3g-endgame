@@ -1,0 +1,4 @@
+add after ISpellerControllerJapan/MAP_CODE_SPELLER
++    public static final int IMPORT_SPELLER = 9;
+add after ISpellerControllerJapan/isKanjiConversionActive()
++    public void previewListChanged();

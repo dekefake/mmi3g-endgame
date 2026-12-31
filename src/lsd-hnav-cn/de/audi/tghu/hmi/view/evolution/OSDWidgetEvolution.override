@@ -1,0 +1,68 @@
+add after OSDWidgetEvolution/RIGHT_BORDER_DISTANCE
++    private static final int CONTENT_GROUP_DISTANCE = 20;
+edit OSDWidgetEvolution/renderContentDigital(RedrawContext)
+         this.renderChannelName(redrawContext);
++        this.renderContentGroup(redrawContext);
+@@
+-        this.renderContentGroup(redrawContext);
+edit OSDWidgetEvolution/renderPlayTime(RedrawContext)
+             this.timeTextElement = this.terminal.getHWGManager().getTextElement(redrawContext.getFont(1), this.playTime, -16777216);
++        } else {
++            this.timeTextElement.setString(this.playTime);
+edit OSDWidgetEvolution/renderChannelName(RedrawContext)
+             this.channelNameTextElement = this.terminal.getHWGManager().getTextElement(redrawContext.getFont(0), this.channelName, -1);
++        } else {
++            this.channelNameTextElement.setString(this.channelName);
+edit OSDWidgetEvolution/renderProgramName(RedrawContext)
+             this.programNameTextElement = this.terminal.getHWGManager().getTextElement(redrawContext.getFont(0), this.programName, -1);
++        } else {
++            this.programNameTextElement.setString(this.programName);
+@@
+-        this.abbreviateText(this.programName, this.programNameTextElement, this.width - 11 - 10);
++        int n = this.contentGroupTextElement == null ? 0 : this.contentGroupTextElement.getWidth() + 20;
++        this.abbreviateText(this.programName, this.programNameTextElement, this.width - 11 - 10 - n);
+edit OSDWidgetEvolution/updateValues()
+         }
++        if (this.listCells.length > 0) {
+         this.setVisible(((IntegerListCell)this.listCells[0]).getValue() == 1);
++        }
+@@
+         if (this.isVisible()) {
++            if (this.listCells.length > 1) {
+@@
+             }
++            }
++            if (this.listCells.length > 2) {
+             this.channelName = ((TextListCell)this.listCells[2]).getText();
+@@
+-            if (this.channelNameTextElement != null) {
+-                this.channelNameTextElement.setString(this.channelName);
+@@
+             }
++            if (this.listCells.length > 3) {
+             this.programName = ((TextListCell)this.listCells[3]).getText();
+@@
+-            if (this.programNameTextElement != null) {
+-                this.programNameTextElement.setString(this.programName);
+@@
+             }
++            if (this.listCells.length > 4) {
+             this.playTime = ((TextListCell)this.listCells[4]).getText();
+@@
+-            if (this.timeTextElement != null) {
+-                this.timeTextElement.setString(this.playTime);
+edit OSDWidgetEvolution/updateValue(int)
+-                if (this.channelNameTextElement != null) {
+-                    this.channelNameTextElement.setString(this.channelName);
+-                    break;
+-                }
+@@
+-                if (this.programNameTextElement != null) {
+-                    this.programNameTextElement.setString(this.programName);
+-                    break;
+-                }
+@@
+-                if (this.timeTextElement != null) {
+-                    this.timeTextElement.setString(this.playTime);
+-                    break;
+-                }

@@ -107,6 +107,9 @@ int resmgr_run(void)
     }
     ctp = dispatch_context_alloc(dpp);
     mc_state.f0[0] = (int)dpp;
+#ifdef OLD_MULTICORED
+    mc_state.f0[1] = (int)&rattr;
+#endif
     while (!g_terminating) {
         new = dispatch_block(ctp);
         if (new == NULL) {

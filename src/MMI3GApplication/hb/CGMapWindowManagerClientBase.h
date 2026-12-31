@@ -42,6 +42,10 @@ public:
     virtual int vf14() __asm__("FUN_080d16f8");
     virtual int vf15() __asm__("FUN_080d170c");
     virtual int vf16() __asm__("FUN_080d1720");
+#ifdef OLD_HMI
+    virtual int vf17();
+    virtual int vf18();
+#endif
     virtual void notify1() __asm__("FUN_080d1740");
     virtual void notify2() __asm__("FUN_080d175c");
 

@@ -1,0 +1,3 @@
+release=HNav_CN_K0377
+ifs-root=5313298
+efs-system=5313298

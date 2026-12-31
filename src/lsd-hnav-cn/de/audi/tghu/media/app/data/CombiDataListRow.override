@@ -1,0 +1,173 @@
+add after import de.audi.tghu.media.app.data.DataListRow
++import de.audi.atip.hmi.combi.CombiUtils;
++import de.audi.atip.hmi.model.TextListCell;
++import de.audi.tghu.media.app.ATIPServices;
++import de.audi.tghu.media.app.data.DataContent;
+drop CombiDataListRow/CombiDataListRow(int, int, long, int, String, String) =d79ea736
+drop CombiDataListRow/initData(int, int, int, long, int, String, String, int) =a2087c24
+replace CombiDataListRow/COLUMNS =8a6d4aa8
++    public static final int COLUMNS = 8;
+add after CombiDataListRow/COL_SUBMENU_SYMBOL
++    private static final int COL_ENTRY_INDEX = 7;
+add after CombiDataListRow/dummyRow
++    private String dsFilename;
++    private String dsTitle;
+add after CombiDataListRow/CombiDataListRow()
++    public CombiDataListRow(int n, int n2, long l, int n3, String string, String string2, boolean bl) throws DataListRow.InvalidDataException {
++        int n4;
++        int n5 = 31;
++        switch (n2) {
++            case 0: {
++                n4 = 1;
++                if (string == null || string.length() == 0) {
++                    string = null;
++                }
++                n5 = 33;
++                break;
++            }
++            case 19: {
++                n4 = 1;
++                if (string == null || string.length() == 0) {
++                    string = null;
++                }
++                n5 = 35;
++                break;
++            }
++            case 1:
++            case 4:
++            case 7:
++            case 8:
++            case 11:
++            case 17:
++            case 18: {
++                n4 = 1;
++                if (string == null || string.length() == 0) {
++                    string = null;
++                }
++                n5 = 32;
++                break;
++            }
++            case 2:
++            case 3:
++            case 5:
++            case 6:
++            case 9:
++            case 10:
++            case 12:
++            case 13: {
++                n4 = 1;
++                if (string == null || string.length() == 0) {
++                    string = null;
++                }
++                n5 = 31;
++                break;
++            }
++            case 20: {
++                n4 = 1;
++                if (string == null || string.length() == 0) {
++                    string = null;
++                }
++                n5 = 37;
++                break;
++            }
++            case 21: {
++                n4 = 2;
++                if (string == null || string.length() == 0) {
++                    string = "unknown Folder";
++                }
++                n5 = 34;
++                break;
++            }
++            case 22: {
++                n4 = 2;
++                if (string == null || string.length() == 0) {
++                    string = "unknown Folder";
++                }
++                n5 = 31;
++                break;
++            }
++            case 14: {
++                if (string == null || string.length() == 0) {
++                    n4 = 1;
++                    string = null;
++                } else {
++                    n4 = 2;
++                }
++                n5 = 32;
++                break;
++            }
++            case 16: {
++                if (string == null || string.length() == 0) {
++                    n4 = 1;
++                    string = null;
++                } else {
++                    n4 = 2;
++                }
++                n5 = 31;
++                break;
++            }
++            case 15: {
++                if (string == null || string.length() == 0) {
++                    n4 = 1;
++                    string = null;
++                } else {
++                    n4 = 2;
++                }
++                n5 = 31;
++                break;
++            }
++            case 23:
++            case 24:
++            case 25:
++            case 26: {
++                n4 = DataListRow.displayMode == 1 ? 4 : 3;
++                if (!(string != null && string.length() != 0)) {
++                    string = "unknown Title";
++                    break;
++                }
++                break;
++            }
++            default: {
++                throw new DataListRow.InvalidDataException("unknown entry type " + n2);
++            }
++        }
++        if (string2 == null || string2.length() == 0) {
++            string2 = string;
++        }
++        this.initData(n, n4, n2, l, n3, string, string2, n5, bl);
++    }
++    protected void initData(int n, int n2, int n3, long l, int n4, String string, String string2, int n5, boolean bl) {
++        this.dsFilename = string;
++        this.dsTitle = string2;
++        if (!CombiUtils.isDisplayable(string)) {
++            string = CombiDataListRow.getAsiaText(n3, n, bl);
++        }
++        if (!CombiUtils.isDisplayable(string2)) {
++            string2 = CombiDataListRow.getAsiaText(n3, n, bl);
++        }
++        ListCell[] listCellArray = new ListCell[8];
++        this.initGenericData(listCellArray, n, n2, n3, l, n4, string, string2);
++        listCellArray[5] = new IntegerListCell(n5);
++        listCellArray[6] = new IntegerListCell(17);
++        listCellArray[7] = new TextListCell(String.valueOf(n + (bl ? 0 : 1)) + ":");
++        this.setCells(listCellArray);
++    }
++    public String getDSFileName() {
++        return this.dsFilename;
++    }
++    public String getDSTitle() {
++        return this.dsTitle;
++    }
++    public static String getAsiaText(int n, int n2, boolean bl) {
++        int n3 = n2 + (bl ? 0 : 1);
++        if (DataContent.isFile(n)) {
++            return ATIPServices.getHMIService().getText(7027);
++        }
++        return ATIPServices.getHMIService().getText(7017) + " " + n3;
++    }
+replace CombiDataListRow/static {} =fac9d009
++    static {
++        goUpRow.initData(0, 0, 22, 0L, 0, "go up", "go up", 36, false);
++        dummyRow = new CombiDataListRow();
++        dummyRow.initData(0, 4, 23, 0L, 4, "???", "???", 31, false);
++    }

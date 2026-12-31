@@ -1,0 +1,3 @@
+edit PhoneSDSHandlerImpl/sdsNumberDialResult(GCFConst, boolean)
+-    private void sdsNumberDialResult(GCFConst gCFConst, boolean bl) {
++    void sdsNumberDialResult(GCFConst gCFConst, boolean bl) {

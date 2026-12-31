@@ -14,7 +14,7 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
     unsigned int len;
     int c;
 
-#ifdef HNAV_US
+#ifdef OLD_DATA_ACCESS
     if (src == 0 || dst == 0)
 #else
     if (src == 0 || dst == 0 || max == 0)
@@ -26,7 +26,7 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
             c = s[i];
             if (c == '+' && seen == 0) {
                 seen = 1;
-#ifdef HNAV_US
+#ifdef OLD_DATA_ACCESS
                 if (j < max) {
                     d[j] = '+';
                     j++;
@@ -52,7 +52,7 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
                 break;
             else if ((unsigned char)(c - '0') <= 9 || c == '*' || c == '#') {
                 seen = 1;
-#ifdef HNAV_US
+#ifdef OLD_DATA_ACCESS
                 if (j < max) {
                     d[j] = s[i];
                     j++;
@@ -68,7 +68,7 @@ int ObjectAccessCore_OICmplx_NormalizeNumber(const char *src, char *dst, unsigne
 #endif
             }
         }
-#ifdef HNAV_US
+#ifdef OLD_DATA_ACCESS
         if (j < max)
             d[j] = 0;
         else

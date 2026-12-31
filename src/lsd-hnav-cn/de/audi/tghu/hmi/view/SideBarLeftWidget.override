@@ -1,0 +1,18 @@
+add after SideBarLeftWidget/colors
++    private int[] colorsBorder = null;
+edit SideBarLeftWidget/render(RedrawContext)
+             composite.addDrawable(bitmap2, 10);
++            Bitmap bitmap3 = this.getBitmap(3);
++            bitmap3.setModulateColor(this.getCurrentBorderColor());
++            ((Composite)composite).addDrawable(bitmap3, 9);
+add after SideBarLeftWidget/setColors(int[])
++    public void setColorsBorder(int[] nArray) {
++        this.colorsBorder = nArray;
++    }
+add after SideBarLeftWidget/getCurrentColor()
++    private int getCurrentBorderColor() {
++        if (this.colorsBorder != null && 0 <= this.value && this.value < this.colorsBorder.length) {
++            return this.colorsBorder[this.value];
++        }
++        return -13657089;
++    }

@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: _ZN7CPlayerC1Ei=0x08053798 _Znwj=0x08045c60 _ZdlPv=0x08045420 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -23,7 +25,11 @@ struct CPlayer {
 struct nv_list {
     int count;
     int serial;
+#ifdef OLD_NVAUDIO
+    char pad[16 - 8];
+#else
     char pad[20 - 8];
+#endif
     char mutex[8];
 };
 
@@ -120,7 +126,7 @@ struct nv_track *nvaudio_create(struct nv_list *list, void *owner, void *x)
             free(t);
             return 0;
         }
-        nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, 1659);
+        nv_lock(nvidia_mutex, msg_nvidia_mutex, src_file, LINE(1659));
         nv_unlock(nvidia_mutex, msg_nvidia_mutex);
         t->owner = owner;
         t->list = list;
@@ -141,7 +147,7 @@ struct nv_track *nvaudio_create(struct nv_list *list, void *owner, void *x)
                         if (!pthread_cond_init(t->bt_cond, 0)) {
                             if (!pthread_cond_init(t->cond52, 0)) {
                                 if (nv_io_register(t->io, 1) != -1) {
-                                    nv_lock(list->mutex, nvaudio_create_list_mutex, src_file, 1680);
+                                    nv_lock(list->mutex, nvaudio_create_list_mutex, src_file, LINE(1680));
                                     t->id = ++list->count;
                                     list->serial++;
                                     nv_unlock(list->mutex, nvaudio_create_list_mutex);

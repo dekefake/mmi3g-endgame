@@ -1,0 +1,20 @@
+edit StorageAccess/initCacheSIM()
+-        SysApp.getInstance();
+-        long l = SysApp.getCurrentTime();
++        long l = SysApp.getInstance().getCurrentTime();
+edit StorageAccess/setTimeStamp(String)
+-        SysApp.getInstance();
+-        long l = SysApp.getCurrentTime();
++        long l = SysApp.getInstance().getCurrentTime();
+edit StorageAccess/setMailboxNumber(String, String)
+-        SysApp.getInstance();
+-        long l = SysApp.getCurrentTime();
++        long l = SysApp.getInstance().getCurrentTime();
+edit StorageAccess/setAutoPIN(String, String)
+-        SysApp.getInstance();
+-        long l = SysApp.getCurrentTime();
++        long l = SysApp.getInstance().getCurrentTime();
+edit StorageAccess/setAutoPINFlag(String, int)
+-        SysApp.getInstance();
+-        long l = SysApp.getCurrentTime();
++        long l = SysApp.getInstance().getCurrentTime();

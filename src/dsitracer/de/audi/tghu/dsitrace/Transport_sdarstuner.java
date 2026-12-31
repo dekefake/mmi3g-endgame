@@ -35,9 +35,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(categoryInfo.CategoryNumber));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(categoryInfo.ShortLabel));
+        buffer.append(encodeBase64(categoryInfo.ShortLabel));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(categoryInfo.FullLabel));
+        buffer.append(encodeBase64(categoryInfo.FullLabel));
         buffer.append("}");
     }
 
@@ -66,19 +66,19 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(radioText.StationNumber));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.ShortArtistName));
+        buffer.append(encodeBase64(radioText.ShortArtistName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.LongArtistName));
+        buffer.append(encodeBase64(radioText.LongArtistName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.ArtistID));
+        buffer.append(encodeBase64(radioText.ArtistID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.ShortProgramTitle));
+        buffer.append(encodeBase64(radioText.ShortProgramTitle));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.LongProgramTitle));
+        buffer.append(encodeBase64(radioText.LongProgramTitle));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.ProgramID));
+        buffer.append(encodeBase64(radioText.ProgramID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.Composer));
+        buffer.append(encodeBase64(radioText.Composer));
         buffer.append("}");
     }
 
@@ -255,9 +255,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Short.toString(stationInfo.SID));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(stationInfo.ShortLabel));
+        buffer.append(encodeBase64(stationInfo.ShortLabel));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(stationInfo.FullLabel));
+        buffer.append(encodeBase64(stationInfo.FullLabel));
         buffer.append(":");
         buffer.append(Integer.toString(stationInfo.Subsription));
         buffer.append(":");

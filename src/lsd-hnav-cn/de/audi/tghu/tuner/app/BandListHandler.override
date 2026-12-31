@@ -1,0 +1,314 @@
+replace BandListHandler/BandListHandler() =d1f5bdaf
++    public BandListHandler() {
++        AbstractTuner.modelPool.bandSelectList.setMaxColumns(2);
++        AbstractTuner.modelPool.bandSelectList.setMaxRows(7);
++    }
+replace BandListHandler/setAvailableWaveBands(WavebandInfo[]) =be848e41
++    public void setAvailableWaveBands(final WavebandInfo[] wavebandInfos) {
++        AbstractTuner.logTunerMain.log(10000000, 65537);
++        this.wavebandInfos = wavebandInfos;
++        this.removeFromBandList(2);
++        this.removeFromBandList(3);
++        for (int i = 0; i < wavebandInfos.length; ++i) {
++            switch (wavebandInfos[i].waveband) {
++                case 1: {
++                    if (AMFMTuner.activeStationFM.frequency < wavebandInfos[i].lowerLimit) {
++                        AMFMTuner.activeStationFM.frequency = wavebandInfos[i].lowerLimit;
++                        break;
++                    }
++                    if (AMFMTuner.activeStationFM.frequency > wavebandInfos[i].upperLimit) {
++                        AMFMTuner.activeStationFM.frequency = wavebandInfos[i].lowerLimit;
++                        break;
++                    }
++                    break;
++                }
++                case 3: {
++                    if (wavebandInfos[i].lowerLimit != 0L && wavebandInfos[i].upperLimit != 0L) {
++                        AbstractTuner.bandState.addToBandList(2);
++                    }
++                    if (AMFMTuner.activeStationMW.frequency < wavebandInfos[i].lowerLimit) {
++                        AMFMTuner.activeStationMW.frequency = wavebandInfos[i].lowerLimit;
++                        break;
++                    }
++                    if (AMFMTuner.activeStationMW.frequency > wavebandInfos[i].upperLimit) {
++                        AMFMTuner.activeStationMW.frequency = wavebandInfos[i].lowerLimit;
++                        break;
++                    }
++                    break;
++                }
++                case 4: {
++                    if (wavebandInfos[i].lowerLimit != 0L && wavebandInfos[i].upperLimit != 0L) {
++                        AbstractTuner.bandState.addToBandList(3);
++                    }
++                    if (AMFMTuner.activeStationLW.frequency < wavebandInfos[i].lowerLimit) {
++                        AMFMTuner.activeStationLW.frequency = wavebandInfos[i].lowerLimit;
++                        break;
++                    }
++                    if (AMFMTuner.activeStationLW.frequency > wavebandInfos[i].upperLimit) {
++                        AMFMTuner.activeStationLW.frequency = wavebandInfos[i].lowerLimit;
++                        break;
++                    }
++                    break;
++                }
++                default:
++            }
++        }
++        switch (AMFMTuner.activeStation.waveband) {
++            case 3: {
++                if (AMFMTuner.activeStation.frequency < AMFMTuner.activeStationMW.frequency) {
++                    AMFMTuner.activeStation.frequency = AMFMTuner.activeStationMW.frequency;
++                    break;
++                }
++                if (AMFMTuner.activeStation.frequency > AMFMTuner.activeStationMW.frequency) {
++                    AMFMTuner.activeStation.frequency = AMFMTuner.activeStationMW.frequency;
++                    break;
++                }
++                break;
++            }
++            case 4: {
++                if (AMFMTuner.activeStation.frequency < AMFMTuner.activeStationLW.frequency) {
++                    AMFMTuner.activeStation.frequency = AMFMTuner.activeStationLW.frequency;
++                    break;
++                }
++                if (AMFMTuner.activeStation.frequency > AMFMTuner.activeStationLW.frequency) {
++                    AMFMTuner.activeStation.frequency = AMFMTuner.activeStationLW.frequency;
++                    break;
++                }
++                break;
++            }
++            case 1: {
++                if (AMFMTuner.activeStation.frequency < AMFMTuner.activeStationFM.frequency) {
++                    AMFMTuner.activeStation.frequency = AMFMTuner.activeStationFM.frequency;
++                    break;
++                }
++                if (AMFMTuner.activeStation.frequency > AMFMTuner.activeStationFM.frequency) {
++                    AMFMTuner.activeStation.frequency = AMFMTuner.activeStationFM.frequency;
++                    break;
++                }
++                break;
++            }
++            default:
++        }
++    }
+edit BandListHandler/getComponentByFrequency(int)
+                 case 1: {
+-                    if (n >= this.wavebandInfos[i].lowerLimit && n <= this.wavebandInfos[i].upperLimit) {
++                    if (n > this.wavebandInfos[i].lowerLimit && n < this.wavebandInfos[i].upperLimit) {
+@@
+                 case 3: {
+-                    if (n >= this.wavebandInfos[i].lowerLimit && n <= this.wavebandInfos[i].upperLimit) {
++                    if (n > this.wavebandInfos[i].lowerLimit && n < this.wavebandInfos[i].upperLimit) {
+@@
+                 case 4: {
+-                    if (n >= this.wavebandInfos[i].lowerLimit && n <= this.wavebandInfos[i].upperLimit) {
++                    if (n > this.wavebandInfos[i].lowerLimit && n < this.wavebandInfos[i].upperLimit) {
+@@
+-        if (n > 60000) {
+-            return 1;
+-        }
+edit BandListHandler/switchBand(int, boolean, boolean, boolean)
+-        int n2 = AbstractTuner.getModelPool().bandChoice.getValue();
+-        IAMFMTuner iAMFMTuner;
+-        IDABTuner iDABTuner;
+-        ISDARSTuner iSDARSTuner;
++        int n2 = AbstractTuner.modelPool.bandChoice.getValue();
+@@
+-        AbstractTuner.getModelPool().tunAutostoreActiveChoice.setValue(0);
+-        iAMFMTuner = TunerProxyManager.getInstance().getAmFmTuner();
+-        iDABTuner = TunerProxyManager.getInstance().getDABTuner();
+-        iSDARSTuner = TunerProxyManager.getInstance().getSDARSTuner();
++        AbstractTuner.modelPool.tunAutostoreActiveChoice.setValue(0);
++        IAMFMTuner iAMFMTuner = TunerProxyManager.getInstance().getAmFmTuner();
++        IDABTuner iDABTuner = TunerProxyManager.getInstance().getDABTuner();
++        ISDARSTuner iSDARSTuner = TunerProxyManager.getInstance().getSDARSTuner();
+@@
+-        AppTuner.getInstance().stopActiveActions();
++        AbstractTuner.appTuner.stopActiveActions();
+@@
+-            AbstractTuner.getModelPool().storeCompleteChoice.setStatus(1);
+-            AbstractTuner.getModelPool().storeAbortButton.fireEvent(0);
+-            AbstractTuner.getModelPool().storeAbortButton.fireEvent(1);
++            AbstractTuner.modelPool.storeCompleteChoice.setStatus(1);
++            AbstractTuner.modelPool.storeAbortButton.fireEvent(0);
++            AbstractTuner.modelPool.storeAbortButton.fireEvent(1);
+@@
+-            AbstractTuner.getMemoryState().cancelTuneBlock();
++            AbstractTuner.memoryState.cancelTuneBlock();
+@@
+-        if (TunerStatus.bandChangeTriggeredByCombi) {
+-            AbstractTuner.logTunerHMI.log(1000000, "switchBand, bandChangeTriggeredByCombi-> setting combiStationListCursorChoice ");
+-            AbstractTuner.getModelPool().combiStationListCursorChoice.setValue(1);
+-            AbstractTuner.getModelPool().combiStationListCursorChoice.setStatus(3);
+-        }
+@@
+-                    AbstractTuner.getModelPool().combiStationNameLabel.setText("");
+-                    AbstractTuner.getModelPool().bandChoice.setValue(5);
++                    AbstractTuner.modelPool.combiStationNameLabel.setText("");
++                    AbstractTuner.modelPool.bandChoice.setValue(5);
+@@
+-                    AbstractTuner.getModelPool().combiBandChoice.setValue(5 + TunerConfiguration.combiBandChoiceOffset);
++                    AbstractTuner.modelPool.combiBandChoice.setValue(5 + TunerConfiguration.combiBandChoiceOffset);
+@@
+                         TunerStatus.activeScreen = 10024;
+                     }
+-                    AbstractTuner.getStorage().storeLastMode(n);
++                    AbstractTuner.storage.storeLastMode(n);
+                     break;
+@@
+-                    AbstractTuner.getModelPool().combiStationNameLabel.setText("");
+-                    AbstractTuner.getModelPool().bandChoice.setValue(7);
++                    AbstractTuner.modelPool.combiStationNameLabel.setText("");
++                    AbstractTuner.modelPool.bandChoice.setValue(7);
+@@
+-                    AbstractTuner.getModelPool().combiBandChoice.setValue(7 + TunerConfiguration.combiBandChoiceOffset);
++                    AbstractTuner.modelPool.combiBandChoice.setValue(7 + TunerConfiguration.combiBandChoiceOffset);
+@@
+                         TunerStatus.activeScreen = 10081;
+                     }
+-                    AbstractTuner.getStorage().storeLastMode(n);
++                    AbstractTuner.storage.storeLastMode(n);
+                     break;
+@@
+-                    AbstractTuner.getModelPool().bandChoice.setValue(1);
++                    AbstractTuner.modelPool.bandChoice.setValue(1);
+@@
+-                    AbstractTuner.getModelPool().combiBandChoice.setValue(1 + TunerConfiguration.combiBandChoiceOffset);
+-                    AbstractTuner.getModelPool().moveCursorReplacementChoice.setValue(1);
++                    AbstractTuner.modelPool.combiBandChoice.setValue(1 + TunerConfiguration.combiBandChoiceOffset);
++                    AbstractTuner.modelPool.moveCursorReplacementChoice.setValue(1);
+@@
+-                    AMFMTuner.setRequestedHDChannel(AMFMTuner.getHDStatusHandlerFM().getAddStInfo().programPlaying);
+@@
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(Utilities.kHzToMHz(AMFMTuner.getActiveStationFM().frequency));
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(Utilities.kHzToMHz(AMFMTuner.activeStationFM.frequency));
++                    } else if (Utilities.isChina() || Utilities.isJapan()) {
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(Utilities.kHzToMHz(AMFMTuner.activeStationFM.frequency) + " MHz");
+@@
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(AMFMTuner.getActiveStationFM().name);
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(AMFMTuner.activeStationFM.name);
+@@
+                         TunerStatus.activeScreen = 10152;
+                     }
+-                    AbstractTuner.getStorage().storeLastMode(n);
++                    AbstractTuner.storage.storeLastMode(n);
+                     break;
+@@
+-                    AbstractTuner.getModelPool().bandChoice.setValue(2);
++                    AbstractTuner.modelPool.bandChoice.setValue(2);
+@@
+-                    AbstractTuner.getModelPool().combiBandChoice.setValue(2 + TunerConfiguration.combiBandChoiceOffset);
+-                    AbstractTuner.getModelPool().moveCursorReplacementChoice.setValue(2);
++                    AbstractTuner.modelPool.combiBandChoice.setValue(2 + TunerConfiguration.combiBandChoiceOffset);
++                    AbstractTuner.modelPool.moveCursorReplacementChoice.setValue(2);
+@@
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(Long.toString(AMFMTuner.getActiveStationMW().frequency));
+-                    } else if (AMFMTuner.getActiveStationMW().name == null) {
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(AMFMTuner.getActiveStationMW().frequency + " kHz");
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(Long.toString(AMFMTuner.activeStationMW.frequency));
++                    } else if (AMFMTuner.activeStationMW.name == null) {
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(AMFMTuner.activeStationMW.frequency + " kHz");
+@@
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(AMFMTuner.getActiveStationMW().name);
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(AMFMTuner.activeStationMW.name);
+@@
+                     if (!mwAutostoreDone && TunerStatus.activeScreen != 10064) {
+-                        AbstractTuner.getModelPool().tunAutostoreActiveChoice.setValue(1);
+-                        AbstractTuner.getModelPool().bandChoice.fireEvent(0);
++                        AbstractTuner.modelPool.tunAutostoreActiveChoice.setValue(1);
++                        AbstractTuner.modelPool.bandChoice.fireEvent(0);
+@@
+                         TunerStatus.activeScreen = 10066;
+                     }
+-                    AbstractTuner.getStorage().storeLastMode(n);
++                    AbstractTuner.storage.storeLastMode(n);
+                     break;
+@@
+-                    AbstractTuner.getModelPool().bandChoice.setValue(3);
++                    AbstractTuner.modelPool.bandChoice.setValue(3);
+@@
+-                    AbstractTuner.getModelPool().combiBandChoice.setValue(3 + TunerConfiguration.combiBandChoiceOffset);
+-                    AbstractTuner.getModelPool().moveCursorReplacementChoice.setValue(3);
++                    AbstractTuner.modelPool.combiBandChoice.setValue(3 + TunerConfiguration.combiBandChoiceOffset);
++                    AbstractTuner.modelPool.moveCursorReplacementChoice.setValue(3);
+@@
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(Long.toString(AMFMTuner.getActiveStationLW().frequency));
+-                    } else if (AMFMTuner.getActiveStationLW().name == null) {
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(AMFMTuner.getActiveStationLW().frequency + " kHz");
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(Long.toString(AMFMTuner.activeStationLW.frequency));
++                    } else if (AMFMTuner.activeStationLW.name == null) {
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(AMFMTuner.activeStationLW.frequency + " kHz");
+@@
+-                        AbstractTuner.getModelPool().combiStationNameLabel.setText(AMFMTuner.getActiveStationLW().name);
++                        AbstractTuner.modelPool.combiStationNameLabel.setText(AMFMTuner.activeStationLW.name);
+@@
+                     if (!lwAutostoreDone && TunerStatus.activeScreen != 10064) {
+-                        AbstractTuner.getModelPool().tunAutostoreActiveChoice.setValue(1);
+-                        AbstractTuner.getModelPool().bandChoice.fireEvent(0);
++                        AbstractTuner.modelPool.tunAutostoreActiveChoice.setValue(1);
++                        AbstractTuner.modelPool.bandChoice.fireEvent(0);
+@@
+                         TunerStatus.activeScreen = 10063;
+                     }
+-                    AbstractTuner.getStorage().storeLastMode(n);
++                    AbstractTuner.storage.storeLastMode(n);
+                     break;
+@@
+-        } else {
+-            TunerAudioMgmt.getInstance().demute();
+@@
+-            AbstractTuner.getModelPool().combiBandList.fireEvent(1);
++            AbstractTuner.modelPool.combiBandList.fireEvent(1);
+@@
+         }
+-        AbstractTuner.getModelPool().bandChoice.fireEvent(0);
++        AbstractTuner.modelPool.bandChoice.fireEvent(0);
+edit BandListHandler/getActiveTuner()
+-        return AbstractTuner.getModelPool().bandChoice.getValue();
++        return AbstractTuner.modelPool.bandChoice.getValue();
+edit BandListHandler/addToBandList(int)
+-                AbstractTuner.getModelPool().combiBandList.insertRow(0, new ListCell[]{new IntegerListCell(5)});
++                AbstractTuner.modelPool.combiBandList.insertRow(0, new ListCell[] { new IntegerListCell(5) });
+@@
+-                AbstractTuner.getModelPool().combiBandList.addRow(new ListCell[]{new IntegerListCell(7)});
++                AbstractTuner.modelPool.combiBandList.addRow(new ListCell[] { new IntegerListCell(7) });
+@@
+-                    AbstractTuner.getModelPool().combiBandList.addRow(new ListCell[]{new IntegerListCell(3)});
++                    AbstractTuner.modelPool.combiBandList.addRow(new ListCell[] { new IntegerListCell(3) });
+@@
+-                AbstractTuner.getModelPool().lwAvailableChoice.setValue(1);
++                AbstractTuner.modelPool.lwAvailableChoice.setValue(1);
+@@
+-                    for (int i = 0; i < AbstractTuner.getModelPool().combiBandList.getLength(); ++i) {
+-                        if (((IntegerListCell)AbstractTuner.getModelPool().combiBandList.getCell(i, 0)).getValue() == 7) {
++                    for (int i = 0; i < AbstractTuner.modelPool.combiBandList.getLength(); ++i) {
++                        if (((IntegerListCell)AbstractTuner.modelPool.combiBandList.getCell(i, 0)).getValue() == 7) {
+@@
+-                        AbstractTuner.getModelPool().combiBandList.insertRow(n2, new ListCell[]{new IntegerListCell(2)});
+-                    } else {
+-                        AbstractTuner.getModelPool().combiBandList.addRow(new ListCell[]{new IntegerListCell(2)});
++                        AbstractTuner.modelPool.combiBandList.insertRow(n2, new ListCell[] { new IntegerListCell(2) });
+@@
+                     }
+-                } else {
+-                    AbstractTuner.getModelPool().combiBandList.addRow(new ListCell[]{new IntegerListCell(2)});
++                    else {
++                        AbstractTuner.modelPool.combiBandList.addRow(new ListCell[] { new IntegerListCell(2) });
+@@
+-                AbstractTuner.getModelPool().mwAvailableChoice.setValue(1);
++                }
++                else {
++                    AbstractTuner.modelPool.combiBandList.addRow(new ListCell[] { new IntegerListCell(2) });
++                }
++                AbstractTuner.modelPool.mwAvailableChoice.setValue(1);
+@@
+-                AbstractTuner.getModelPool().combiBandList.addRow(new ListCell[]{new IntegerListCell(1)});
++                AbstractTuner.modelPool.combiBandList.addRow(new ListCell[] { new IntegerListCell(1) });
+edit BandListHandler/removeFromBandList(int)
+-        final ListModelApp combiBandList = AbstractTuner.getModelPool().combiBandList;
++        final ListModelApp combiBandList = AbstractTuner.modelPool.combiBandList;
+@@
+-            AbstractTuner.getModelPool().lwAvailableChoice.setValue(0);
++            AbstractTuner.modelPool.lwAvailableChoice.setValue(0);
+@@
+-            AbstractTuner.getModelPool().mwAvailableChoice.setValue(0);
++            AbstractTuner.modelPool.mwAvailableChoice.setValue(0);

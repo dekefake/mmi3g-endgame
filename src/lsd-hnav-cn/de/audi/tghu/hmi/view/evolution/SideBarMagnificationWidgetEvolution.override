@@ -1,0 +1,33 @@
+edit SideBarMagnificationWidgetEvolution/initializePaths()
+         if (distanceLinePath == null) {
++            if (this.eventBehaviour == 1) {
++                distanceLinePath = new Path(6, 12);
++                distanceLinePath.appendLine(29.4f, 9.5f, 29.4f, 0.5f);
++                distanceLinePath.appendLine(30.0f, 3.2f, 71.0f, 3.2f);
++                distanceLinePath.appendLine(71.6f, 9.5f, 71.6f, 0.5f);
++            } else {
+@@
+         }
+     }
++    }
+replace SideBarMagnificationWidgetEvolution/setEnabled(boolean) =b3008331
++    public void setEnabled(boolean bl) {
++        if (this.isEnabled() != bl) {
++            this.setCompositeDirty(0);
++            super.setEnabled(bl);
++        }
++    }
+replace SideBarMagnificationWidgetEvolution/setActive(boolean) =1977aa26
++    public void setActive(boolean bl) {
++        super.setActive(bl);
++        if (this.children != null) {
++            int n = this.children.size();
++            for (int i = 0; i < n; ++i) {
++                ((AbstractWidget)this.children.get(i)).setEnabled(this.isEnabled() ? bl : false);
++            }
++        }
++        this.setCompositeDirty(0);
++    }
+add after SideBarMagnificationWidgetEvolution/isSelected()
++    public void setSelected(boolean bl) {
++    }

@@ -1,0 +1,2 @@
+drop DSIProperties/PROPERTY_MEMMODE =88be7f97
+drop DSIProperties/getPropertyMemMode() =974cf36b

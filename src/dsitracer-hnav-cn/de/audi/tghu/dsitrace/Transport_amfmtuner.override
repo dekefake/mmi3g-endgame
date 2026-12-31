@@ -1,0 +1,9 @@
+drop import org.dsi.ifc.amfmtuner.AdditionalStationInfo =052e2f08
+drop import org.dsi.ifc.amfmtuner.HDPSDInfo =5496150b
+drop Transport_amfmtuner/packAdditionalStationInfo(Buffer, AdditionalStationInfo) =3ca065a1
+drop Transport_amfmtuner/packAdditionalStationInfoArray(Buffer, AdditionalStationInfo[]) =18ec5e61
+drop Transport_amfmtuner/packHDPSDInfo(Buffer, HDPSDInfo) =eecd81e8
+drop Transport_amfmtuner/packHDPSDInfoArray(Buffer, HDPSDInfo[]) =08c1646d
+edit Transport_amfmtuner/packStation(Buffer, Station)
+-        buffer.append(":");
+-        buffer.append(encodeBoolean(station.hd));

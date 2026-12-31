@@ -1,0 +1,7 @@
+edit ToolTipWidget/wrapLine(int, int)
+-                    String[] stringArray = stringUtility.wrapText(string, this.getFont(0), this.width - abstractCellWidget.getX() - this.distanceToBorderH, this.widthForContent);
++                    int n5 = this.width - abstractCellWidget.getX() - this.distanceToBorderH;
++                    if (n5 < 0) {
++                        n5 = 0;
++                    }
++                    String[] stringArray = stringUtility.wrapText(string, this.getFont(0), n5, this.widthForContent);

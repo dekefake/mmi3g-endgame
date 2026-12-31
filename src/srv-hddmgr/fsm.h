@@ -39,6 +39,16 @@ enum {
 #define EVENT_RECOVERED 0x10
 #define EVENT_REINIT 0x20
 
+#ifdef OLD_HDDMGR
+#define FSM_REINIT(fsm) ((fsm)->reinit)
+#define FSM_RECOVERED(fsm)                                                                                            \
+    (((fsm)->events & EVENT_ATTACHED) &&                                                                              \
+     ((fsm)->conditions & (COND_TEMP_POLLED | COND_HEIGHT_LOADED)) == (fsm)->recovery)
+#else
+#define FSM_REINIT(fsm) ((fsm)->events & EVENT_REINIT)
+#define FSM_RECOVERED(fsm) ((fsm)->events & EVENT_RECOVERED)
+#endif
+
 #define COND_TEMP_MASK 7
 #define COND_HEIGHT_MASK 0x38
 #define COND_TEMP_GRADIENT 0x40
@@ -189,7 +199,14 @@ int helperGetDiskChecksState(hddmgr_ctl_t *ctl);
 unsigned helperGetArg(hddmgr_ctl_t *ctl);
 
 int fsmAttachDelay(fsm_t *fsm, unsigned timer);
+#ifdef OLD_HDDMGR
+unsigned fsmAttachedEvent(fsm_t *fsm);
+unsigned fsmIdleEvent(fsm_t *fsm);
+unsigned fsmDetachedEvent(fsm_t *fsm);
+unsigned fsmMalfunctionEvent(fsm_t *fsm);
+#else
 unsigned fsmEvaluate(fsm_t *fsm);
+#endif
 int fsmDefault(fsm_t *fsm);
 int fsmStateInit(fsm_t *fsm);
 int fsmStateGoAttached(fsm_t *fsm);

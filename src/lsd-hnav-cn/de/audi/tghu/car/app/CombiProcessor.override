@@ -1,0 +1,19 @@
+edit CombiProcessor/CombiProcessor(CarMenus)
+-        if ((carMenus.carViewOptionInstrCluster & 1) == 0) {
+-            this.lastSBCCapabilities.bCMenue1 = 0;
+-            this.lastSBCCapabilities.bCMenue2 = 0;
+-            this.lastSBCCapabilities.speedWarning = 0;
+-            this.lastSBCCapabilities.shiftUpIndication = 0;
+@@
+         }
+-    }
+edit CombiProcessor/decrement(int, int)
+-                            this.carMenus.modelBank.carSystemINstrVLevelShowMetricsChoice.setValue((int)1);
+-                            this.carMenus.modelBank.carSystemInstrVLevelRange.setValue((int)n3);
+-                            this.carMenus.modelBank.carSystemInstrVLevelCurrentValueLabel.setText((String)Integer.toString((int)n3));
++                            this.updateBCWarningVelocity(new SBCWarningSpeed(true, this.currentSpeedUnit == 2 ? 1 : 0, (short)n3), 1);
+edit CombiProcessor/increment(int, int)
+-                        this.carMenus.modelBank.carSystemINstrVLevelShowMetricsChoice.setValue((int)1);
+-                        this.carMenus.modelBank.carSystemInstrVLevelRange.setValue((int)n3);
+-                        this.carMenus.modelBank.carSystemInstrVLevelCurrentValueLabel.setText((String)Integer.toString((int)n3));
++                        this.updateBCWarningVelocity(new SBCWarningSpeed(true, this.currentSpeedUnit == 2 ? 1 : 0, (short)n3), 1);

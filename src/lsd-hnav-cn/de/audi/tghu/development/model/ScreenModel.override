@@ -1,0 +1,10 @@
+add after import java.util.ArrayList
++import de.audi.tghu.development.EngineeringException;
++import org.dsi.ifc.base.DSIFatalException;
++import org.dsi.ifc.base.DSINonFatalException;
+edit ScreenModel/enter()
+-    public void enter() throws Exception {
++    public void enter() throws EngineeringException, DSINonFatalException, DSIFatalException {
+edit ScreenModel/leave()
+-    public void leave() throws Exception {
++    public void leave() throws DSINonFatalException, DSIFatalException {

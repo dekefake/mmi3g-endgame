@@ -1,0 +1,34 @@
+drop import de.audi.tghu.log.NullLogServImpl =d89b20e2
+drop LogServImpl/log(LogEntry) =bebe62a4
+replace LogServImpl/instance =f8266811
++    private static LogServImpl instance;
+replace LogServImpl/getInstance() =92844c01
++    public static final synchronized LogServImpl getInstance() {
++        if (LogServImpl.instance == null) {
++            LogServImpl.instance = new LogServImpl();
++        }
++        return LogServImpl.instance;
++    }
+add after LogServImpl/deleteChannel(String)
++    public void log(LogEntryImpl logEntryImpl) {
++        String channelName = logEntryImpl.getChannelName();
++        if (channelName != null) {
++            LogSink logSink;
++            for (int size = this.allLogSinks.size(), i = 0; i < size; ++i) {
++                try {
++                    logSink = (LogSink)this.allLogSinks.get(i);
++                    if (logEntryImpl.getLevel() <= logSink.getLogThreshold(channelName)) {
++                        logSink.writeLog(logEntryImpl);
++                    }
++                }
++                catch (final IndexOutOfBoundsException ex) {
++                    logSink = null;
++                }
++            }
++        }
++        logEntryImpl.closeEntry();
++    }
+replace LogServImpl/deinit() =910f12fb
++    protected synchronized void deinit() {
++        instance = null;
++    }

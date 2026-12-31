@@ -1,0 +1,56 @@
+replace class FwHMI =3d0195dd
++public class FwHMI
++extends AbstractFrameworkActivator
++implements HMIService,
++I18NTarget,
++HMIServiceSM,
++HMIServicePopin,
++PwrMgrHMIService {
+edit FwHMI/showPopup(int)
+     public void showPopup(final int n) {
++        logHMIServiceHMI.log(10000000, "HMIService.showPopup(id == %1) (OLD CALL !) called", (long)n);
+add after FwHMI/showPopup(int, int)
++    public void showPopupNoWait(int n) {
++        logHMIServiceHMI.log(10000000, "HMIService.showPopupNoWait(id == %1) (OLD CALL !) called", (long)n);
++        this.showPopupNoWait(n, 0);
++    }
++    public void showPopupNoWait(int n, int n2) {
++        logHMIServiceHMI.log(10000000, "HMIServiceImpl.showPopupNoWait(id == %1) called; moduleId == %2", (long)n, (long)(n / 10000));
++        if (this.ignorePopups[n2]) {
++            logHMIServiceHMI.log(10000000, "HMIServiceImpl.showPopupNoWait(id = %1): popup ignored", (long)n);
++            return;
++        }
++        if (EventQueue.isDispatchThread()) {
++            this.showPopupImpl(n, n2);
++        } else {
++            try {
++                EventQueue.invokeLater(new PopupRunnable(1, this, 0, n2, n));
++            }
++            catch (Exception exception) {
++                logHMIServiceHMI.log(10000000, "HMIServiceImpl.showPopupNoWait(): Exception = %1", (Throwable)exception);
++            }
++        }
++        logHMIServiceHMI.log(10000000, "HMIServiceImpl.showPopupNoWait(id = %1), finished", (long)n);
++    }
+edit FwHMI/removePopup(int, int)
+-        FwHMI.logHMIServiceHMI.log(10000000, 2032207, n);
++        logHMIServiceHMI.log(10000000, "HMIServiceImpl.removePopup(id = %1), finished", (long)n);
+add after FwHMI/removePopup(int, int)
++    public void removePopupNoWait(int n) {
++        logHMIServiceHMI.log(10000000, "HMIService.removePopupNoWait(id == %1) (OLD CALL !) called", (long)n);
++        this.removePopupNoWait(n, 0);
++    }
++    public void removePopupNoWait(int n, int n2) {
++        logHMIServiceHMI.log(10000000, "HMIService.removePopupNoWait(id == %1) called; moduleId == %2", (long)n, (long)(n / 10000));
++        if (EventQueue.isDispatchThread()) {
++            this.removePopupImpl(n, n2);
++        } else {
++            try {
++                EventQueue.invokeLater(new PopupRunnable(2, this, 0, n2, n));
++            }
++            catch (Exception exception) {
++                logHMIServiceHMI.log(10000000, "HMIServiceImpl.removePopupNoWait(): Exception = %1", (Throwable)exception);
++            }
++        }
++        logHMIServiceHMI.log(10000000, "HMIServiceImpl.removePopupNoWait(id = %1), finished", (long)n);
++    }

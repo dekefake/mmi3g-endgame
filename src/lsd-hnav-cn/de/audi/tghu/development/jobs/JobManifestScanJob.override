@@ -1,0 +1,20 @@
+edit JobManifestScanJob/parseManifest(String, File)
+                     jobRunner.addJobDefinition((String)string3, (Class)clazz);
+-                    continue;
++                } else {
++                    this.log((String)("Job definition skipped: " + string3 + " (" + jobDefinition.getClassName() + ") - failure during processing"), (int)3);
+@@
+-                this.log((String)("Job definition skipped: " + string3 + " (" + jobDefinition.getClassName() + ") - failure during processing"), (int)3);
+-                continue;
+-            }
++            } else {
+@@
+             jobRunner.setUserProperty((String)string3, (String)string4);
+         }
+     }
++    }
+edit JobManifestScanJob/handleLoggerOptions(String)
+-            JobListener jobListener;
+@@
+-                jobListener = (JobListener)iterator.next();
++                final JobListener jobListener = (JobListener)iterator.next();

@@ -1,0 +1,70 @@
+add after import de.audi.tghu.hmi.view.SideBarChoiceWidget
++import de.audi.atip.hmi.modelaccess.HMIModelGUI;
++import de.audi.atip.hmi.modelaccess.RangeModelGUI;
+add after SideBarChoiceWidgetAsia/selected
++    private HMIModelGUI secondaryModel = null;
++    private int secondaryModelID = 0;
+edit SideBarChoiceWidgetAsia/keyTurned(WheelButtonEvent)
+             wheelButtonEvent.consume();
++            if (this.secondaryModel != null && 5 == this.secondaryModel.getModelType()) {
++                RangeModelGUI rangeModelGUI = (RangeModelGUI)this.secondaryModel;
++                int n = rangeModelGUI.getMinimum();
++                int n2 = rangeModelGUI.getMaximum();
++                int n3 = rangeModelGUI.getStep();
++                int n4 = rangeModelGUI.getValue();
++                int n5 = wheelButtonEvent.getDirection();
++                int n6 = wheelButtonEvent.getClickCount();
++                n6 *= n3;
++                if (n5 == 0) {
++                    if (n4 + n6 > n2) {
++                        n6 = n2 - n4;
++                    }
++                    if (n6 > 0 && this.secondaryModel != null) {
++                        ((RangeModelGUI)this.secondaryModel).increment(n6);
++                    }
++                } else if (n5 == 1) {
++                    if (n4 - n6 < n) {
++                        n6 = n4 - n;
++                    }
++                    if (n6 > 0 && this.secondaryModel != null) {
++                        ((RangeModelGUI)this.secondaryModel).decrement(n6);
+@@
+         }
+     }
++            }
++        }
++    }
+edit SideBarChoiceWidgetAsia/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
+         }
++        if (this.secondaryModelID > 0) {
++            if (AbstractWidget.hmiService != null) {
++                this.secondaryModel = AbstractWidget.hmiService.getModel(this.secondaryModelID);
++                if (this.secondaryModel == null || 5 != this.secondaryModel.getModelType()) {
++                    AbstractWidget.logChannel.log(10000, "SideBarChoiceWidgetAsia#connected secondary model is null or has wrong model type - only RangeModel ist supported. secondaryModel is %1", (Object)this.secondaryModel);
+     }
++            } else {
++                AbstractWidget.logChannel.log(10000, "SideBarChoiceWidgetAsia#connected hmiService is null");
++            }
++        }
++    }
+add after SideBarChoiceWidgetAsia/connected(HMITerminalImpl, AbstractScreenFactory, boolean)
++    public void disconnecting() {
++        super.disconnecting();
++        this.selected = false;
++    }
+add after SideBarChoiceWidgetAsia/isSelected()
++    public void setSelected(boolean bl) {
++        this.selected = bl;
++    }
++    public void setSecondaryModelID(int n) {
++        this.secondaryModelID = n;
++    }
++    public void setEnabled(boolean bl) {
++        if (this.selected & !bl) {
++            this.selected = false;
++            if (this.parent != null && this.parent.isInstance(4096)) {
++                ((ISideBarMenuManager)((Object)this.parent)).selectionChanged(this);
++            }
++        }
++        super.setEnabled(bl);
++    }

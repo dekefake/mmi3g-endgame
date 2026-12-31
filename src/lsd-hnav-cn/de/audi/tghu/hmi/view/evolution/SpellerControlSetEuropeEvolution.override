@@ -1,0 +1,11 @@
+edit SpellerControlSetEuropeEvolution/renderLetterSwitch(RedrawContext, int)
+             }
+-            if ((this.characterSet & 3) != 0) {
++            if ((this.characterSet & 7) != 0) {
+@@
+             int n4 = 0;
+-            if ((this.characterSet & 3) != 0) {
++            if ((this.characterSet & 7) != 0) {
+edit SpellerControlSetEuropeEvolution/getControlSetLabelsAsia()
+-            controlSetLabelsAsia = new String[]{" ", "0-9", "A-Z"};
++            controlSetLabelsAsia = new String[]{"\u00e2", "0-9", "A-Z"};

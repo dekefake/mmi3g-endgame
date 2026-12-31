@@ -1,0 +1,90 @@
+add after import org.dsi.ifc.tvtuner.ServiceInfo
++import de.audi.atip.hmi.model.ModelGroup;
+drop DynamicList/COL_SERVICE_NAME_TEXT =83a7139e
+drop DynamicList/COLS =6f756dbb
+add after DynamicList/CELL_ADDED_BY_TUNER
++    protected static final ListCell CELL_LLD_NO_ICONS = new IntegerListCell(0);
++    protected static final ListCell CELL_LLD_ICONS = new IntegerListCell(1);
++    protected static final int COL_SERVICE_NAME = 0;
+add after DynamicList/COL_TYPE_HMI_INT
++    protected static final int COL_LLD = 2;
++    protected static final int COL_ERROR_ICONS = 3;
++    protected static final int COL_SERVICE_NAME_COMBI = 4;
+replace DynamicList/COL_SERVICE_OBJECT =026a9560
++    protected static final int COL_SERVICE_OBJECT = 5;
+replace DynamicList/COL_SERVICE_ADDED_BY =c681d394
++    protected static final int COL_SERVICE_ADDED_BY = 6;
+add after DynamicList/COL_SERVICE_ADDED_BY
++    protected static final int COL_COUNT = 7;
++    private final ModelGroup listBuffer = new ModelGroup();
+edit DynamicList/DynamicList(TVContent)
+-        this.list.setMaxColumns(4);
++        this.list.setMaxColumns(7);
+@@
+         this.list.setListListener(this);
++        this.listBuffer.add(this.list);
+edit DynamicList/getServiceObjectColumn()
+-        return 2;
++        return 5;
+replace DynamicList/fill(ServiceInfo[]) =23204f7e
++    void fill(ServiceInfo[] serviceInfoArray) {
++        this.fillWorker(serviceInfoArray);
++        this.flushModelGroup("DynamicList.fill()");
++    }
+add after DynamicList/fill(ServiceInfo[])
++    protected void fillWorker(ServiceInfo[] serviceInfoArray) {
++        this.tv.logger.main.log(10000000, 132140, (long)serviceInfoArray.length);
++        this.list.clear();
++        this.list.setMaxRows(serviceInfoArray.length + 1);
++        for (int i = 0; i < serviceInfoArray.length; ++i) {
++            this.list.addRow(this.buildRow(serviceInfoArray[i], i + 1, CELL_ADDED_BY_TUNER));
++        }
++        ServiceInfo serviceInfo = this.tv.storage.getTunedService();
++        if (serviceInfo != null) {
++            this.updateSelectedService(serviceInfo);
++        }
++    }
+replace DynamicList/updateSelectedService(ProgramInfo) =09e7a153
++    protected boolean updateSelectedService(ProgramInfo programInfo) {
++        boolean bl = this.updateSelectedService(programInfo.serviceInfo);
++        this.flushModelGroup("DynamicList.updateSelectedService()");
++        return bl;
++    }
+replace DynamicList/updateSelectedService(ServiceInfo) =596fa2b5
++    protected boolean updateSelectedService(ServiceInfo serviceInfo) {
++        boolean bl = false;
++        int n = this.getIndex(serviceInfo);
++        int n2 = this.list.getLength();
++        this.tv.logger.main.log(10000000, 132142, (Object)serviceInfo, (long)n);
++        if (n2 > 0 && n != 0 && CELL_ADDED_BY_HMI.equals(this.list.getCell(0, 6))) {
++            this.tv.logger.main.log(10000000, 132143, (Object)this.getService(0));
++            this.list.removeRow(0);
++            bl = true;
++        }
++        if (n == -1) {
++            this.tv.logger.main.log(10000000, 132144);
++            this.list.insertRow(0, this.buildRow(serviceInfo, 1, CELL_ADDED_BY_HMI));
++            bl = true;
++        }
++        int n3 = this.getIndex(serviceInfo);
++        this.list.setSelected(n3);
++        return bl;
++    }
+add after DynamicList/updateSelectedService(ServiceInfo)
++    protected void flushModelGroup(String string) {
++        this.tv.logger.main.log(10000000, "%1 --> flush model group", (Object)string);
++        this.listBuffer.flush();
++    }
+replace DynamicList/buildRow(ServiceInfo, int, ListCell) =399c773c
++    private ListCell[] buildRow(ServiceInfo serviceInfo, int n, ListCell listCell) {
++        int n2 = TVUtil.convertToHMIType(serviceInfo.getTvtype());
++        ListCell[] listCellArray = new ListCell[7];
++        listCellArray[0] = new TextListCell(serviceInfo.name);
++        listCellArray[4] = listCellArray[0];
++        listCellArray[1] = new IntegerListCell(n2);
++        listCellArray[3] = listCellArray[1];
++        listCellArray[2] = CELL_LLD_NO_ICONS;
++        listCellArray[5] = new ObjectListCell(serviceInfo);
++        listCellArray[6] = listCell;
++        return listCellArray;
++    }

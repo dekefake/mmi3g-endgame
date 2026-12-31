@@ -1,0 +1,19 @@
+edit FileUtils/resolveFile(File, String)
+         StringTokenizer stringTokenizer = new StringTokenizer(string, File.separator);
++        while (stringTokenizer.hasMoreTokens()) {
+@@
+-        while (stringTokenizer.hasMoreTokens()) {
+edit FileUtils/normalize(String)
+-        }
+-        else {
+-            if (s.length() == 1) {
++        } else if (s.length() == 1) {
+@@
+-        }
+-        final Stack stack = new Stack();
++        Stack stack = new Stack();
+@@
+         {
++            while (stringTokenizer.hasMoreTokens()) {
+@@
+-            while (stringTokenizer.hasMoreTokens()) {

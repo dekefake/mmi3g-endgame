@@ -1,0 +1,46 @@
+drop TemicSDSAdapter/sysModels =e1c312d4
+edit TemicSDSAdapter/registerListeners()
+-        TemicSDSAdapter.sysModels.sdsPttSpeechCdReadyButton.setButtonListener((ButtonListener)this);
+-        TemicSDSAdapter.sysModels.sdsPttUpdateButton.setButtonListener((ButtonListener)this);
+edit TemicSDSAdapter/abortSession(boolean)
+-        ChoiceModelApp choiceModelApp = TemicSDSAdapter.sysModels.sdsStatusChoice;
++        ChoiceModelApp choiceModelApp = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit TemicSDSAdapter/updateGcfState(int, int)
+-                final ChoiceModelApp sdsStatusChoice = TemicSDSAdapter.sysModels.sdsStatusChoice;
++                ChoiceModelApp sdsStatusChoice = SysApp.getInstance().getModelBank().sdsStatusChoice;
+edit TemicSDSAdapter/keyTyped(int)
+-        super.lc.log(10000000, 1310996, n);
+-        final AppSDSManager instance = AppSDSManager.getInstance();
++        this.lc.log(10000000, 0x140114, (long)n);
+@@
+-            case 319: {
+-                super.lc.log(10000000, "TemicSDSAdapter#keyTyped: PTTSpeechCDReadyButton typed!");
+-                LanguageProcessor.startLangChangeFromPopup();
+-                TemicSDSAdapter.sysModels.settingsLangInfoDirectJumpChoice.setValue(1);
+-                instance.removeCurrentPopup();
+-                TemicSDSAdapter.sysModels.sdsPttSpeechCdReadyButton.fireEvent(0);
+-                break;
+-            }
+-            case 320: {
+-                super.lc.log(10000000, "TemicSDSAdapter#keyTyped: PTTUpdateButton typed!");
+-                LanguageProcessor.startLangChangeFromPopup();
+-                TemicSDSAdapter.sysModels.settingsLangInfoDirectJumpChoice.setValue(1);
+-                instance.removeCurrentPopup();
+-                TemicSDSAdapter.sysModels.sdsPttUpdateButton.fireEvent(0);
+-                break;
+-            }
+edit TemicSDSAdapter/processMessage(int)
+-            case 34: {
+-                super.lc.log(10000000, "processMessage: Units changed, sending SDS event!");
+-                this.sendGCFEvent(GCFContainer.SETTINGS_CHANGE);
+-                break;
+-            }
+edit TemicSDSAdapter/processPowerEvent(int)
+-                super.lc.log(10000000, "processPowerEvent: Standby reached, aborting SDS session!");
+-                this.abortSDSSession();
+-                break;
+-            }
+-            case 4: {
+-                super.lc.log(10000000, "processPowerEvent: Standby/shutdown reached, sending shutdown event and aborting SDS session!");
+-                this.sendGCFEvent(GCFContainer.DIALOG_SHUTDOWN);
++                this.lc.log(10000000, 1311018);

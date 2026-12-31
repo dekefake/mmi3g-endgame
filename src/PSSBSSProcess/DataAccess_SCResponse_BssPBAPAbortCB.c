@@ -40,7 +40,7 @@ void DataAccess_SCResponse_BssPBAPAbortCB(void *arg, int status)
             have = 1;
         }
         if (status == 1) {
-#ifdef HNAV_US
+#ifdef OLD_DATA_ACCESS
             if (ctx->m->pbap != 0)
                 ctx->m->pbap->busy = 0;
 #else

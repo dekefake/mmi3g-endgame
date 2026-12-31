@@ -1,0 +1,23 @@
+edit DisplayManager/switchContext(int, int)
+-                        if (bufferedContext == 11) {
+-                            try {
+-                                this.log.log(10000000, "DisplayManager#switchContext waiting 100 ms before switching to context HMI/RVC");
+-                                this.wait(100L);
+-                            }
+-                            catch (final InterruptedException ex) {
+-                                this.log.log(10000, "DisplayManager#switchContext exception ocurred while delaying switch to context HMI/RVC");
+-                                ex.printStackTrace();
+-                            }
+-                        }
+@@
+-                        catch (final InterruptedException ex2) {
++                        catch (final InterruptedException ex) {
+@@
+-                            ex2.printStackTrace();
++                            ex.printStackTrace();
+edit DisplayManager/setOpacity(int, int, int)
+             this.log.log(10000000, 2032478, (long)n, (long)n3);
++            if (this.dsiDisplayManagement != null && this.initialized) {
+@@
+             this.dsiDisplayManagement.setOpacity(n, n2, n3);
++            }

@@ -57,12 +57,12 @@ def final(lists, dropped):
             o = json.loads(line)
             {"single": single, "split": split, "weak": weak}[o["kind"]].append(o)
     last = {o["name"]: o for o in split}
-    split = [last[o["name"]] for o in split]
+    split = [last[name] for name in dict.fromkeys(o["name"] for o in split)]
     for o in weak:
         if o["name"] not in last:
             last[o["name"]] = o
             split.append(o)
-    return single, [o for o in split if o["address"] not in dropped]
+    return single, [o for o in split if o["address"] not in dropped and not o["address"].startswith("f")]
 
 
 def real_objects(a):

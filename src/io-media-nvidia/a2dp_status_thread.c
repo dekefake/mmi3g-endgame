@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -119,13 +121,13 @@ void *a2dp_status_thread(void *arg)
                 if (c->state == 1 && c->run.next && wms_bt_rate(c->run.next, 0) > 0) {
                     free(c->run.a);
                     c->run.a = strdup(c->run.next);
-                    mutex_lock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex, src_file, 551);
+                    mutex_lock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex, src_file, LINE(551));
                     nv_track_open(c, 0);
                     mutex_unlock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex);
                 }
             } else if (state == 4) {
                 TRACE(6, fmt_trace, a2dp_status_thread_mmstatus_playing);
-                mutex_lock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex, src_file, 558);
+                mutex_lock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex, src_file, LINE(558));
                 nv_track_open(c, 0);
                 mutex_unlock_dbg(c->stop_mutex, a2dp_status_thread_gr_stop_mutex);
             }
@@ -138,7 +140,7 @@ void *a2dp_status_thread(void *arg)
         ns = ts.tv_nsec + 500000000;
         ts.tv_nsec = ns % 1000000000;
         ts.tv_sec += ns / 1000000000;
-        mutex_lock_dbg(c->bt_mutex, a2dp_status_thread_gr_bt_mutex, src_file, 571);
+        mutex_lock_dbg(c->bt_mutex, a2dp_status_thread_gr_bt_mutex, src_file, LINE(571));
         pthread_cond_timedwait(c->cond, c->bt_mutex, &ts);
         mutex_unlock_dbg(c->bt_mutex, a2dp_status_thread_gr_bt_mutex);
     }

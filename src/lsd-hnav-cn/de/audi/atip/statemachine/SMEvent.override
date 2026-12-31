@@ -1,0 +1,25 @@
+drop SMEvent/ADR_EDIT_NAV_CREATE_SUB_LEAVE =aef9b2d3
+drop SMEvent/CAR_DRIVE_SELECT_TOGGLE_PRESSED =405c47b1
+drop SMEvent/CAR_SYSTEM_MAIN_ACTIVELANEASSIST =ad5cb897
+drop SMEvent/MEDIA_SOURCES_MAIN_SLIDESHOW =902df919
+drop SMEvent/MEDIA_SLIDESHOW_OPTIONS_START =2addb5f0
+drop SMEvent/TONE_VOL_CALL_TELEPHONE =aea0eb2f
+drop SMEvent/PTT_MAIN_LEAVE =5e0c98ba
+add after SMEvent/ADR_EDIT_FORM_EDIT_PHONETIC
++    public static final int ADR_SETUP_PROFILE_MAIN_DELETEALLOPP = 70163;
++    public static final int ADR_SETUP_DELETE_OPP_1_DELETEYES = 70164;
++    public static final int ADR_SETUP_DELETE_OPP_1_DELETENO = 70165;
++    public static final int ADR_SETUP_DELETE_OPP_1_DELETEYES_SYNC = 70166;
++    public static final int ADR_SETUP_DELETE_OPP_2_TIMER = 70167;
+add after SMEvent/JP_INT_ENTER
++    public static final int JP_INT_POPUP_ENTER = 90004;
+add after SMEvent/MEDIA_MV_CHILDLOCK_ERROR_CANCEL
++    public static final int KOMBI_MEDIA_TV_UPDATED = 20152;
++    public static final int MEDIA_TV_FUNC_D_ACTIVE_LEAVE = 20153;
+replace SMEvent/MEDIA_SETUP_DELETE_WAIT_SYNC =eb1a0298
++    public static final int MEDIA_SETUP_DELETE_WAIT_SYNC = 20154;
+replace SMEvent/MEDIA_MV_DELETE_SELCT_PASS_RUNNING =88bd2928
++    public static final int MEDIA_MV_DELETE_SELCT_PASS_RUNNING = 20155;
+add after SMEvent/TUN_SDARS_MSG_BANDCHANGED
++    public static final int TUN_MEM_CONFIRM_ENTER = 10095;
++    public static final int KOMBI_TI_STATUS_CHANGED = 10096;

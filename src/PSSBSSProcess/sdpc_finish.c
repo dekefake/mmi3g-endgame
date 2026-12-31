@@ -11,7 +11,7 @@ void sdpc_finish(struct bt_sdpSrv *s, unsigned char type)
     bt_glob.sdpEv.type = type;
     bt_glob.sdpEv.req = s->cur;
     s->cur = 0;
-#ifndef HNAV_US
+#ifndef OLD_SERVICES
     if (bt_glob.sdpEv.req != 0 && bt_glob.sdpEv.req->cb != 0)
 #endif
         bt_glob.sdpEv.req->cb(&bt_glob.sdpEv);

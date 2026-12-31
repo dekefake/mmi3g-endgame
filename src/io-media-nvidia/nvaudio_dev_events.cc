@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -127,7 +129,7 @@ void nv_dev_event(struct nv_dev *d, int code, const char *fmt, ...) __asm__("FUN
 
 void nv_dev_on_ptm(struct nv_dev *d, long long pts)
 {
-    if (nv_lock_ptm(d->t->ptm_mutex, msg_ptm_mutex, src_file, 1304) == 0) {
+    if (nv_lock_ptm(d->t->ptm_mutex, msg_ptm_mutex, src_file, LINE(1304)) == 0) {
         if ((d->t->a.flags & 0x60) == 0)
             nvaudio_on_ptm(d->t, pts);
         nv_unlock(d->t->ptm_mutex, msg_ptm_mutex);
@@ -139,7 +141,7 @@ void nv_dev_on_track_ptm(struct nv_dev *d, unsigned idx, long long pts)
     unsigned v;
 
     TRACE(5, "%.8s  (( %d )) CDDA OnPtm track %d, expected track %d\n", idx, d->t->a.index);
-    if (nv_lock_ptm(d->t->ptm_mutex, msg_ptm_mutex, src_file, 1314) == 0) {
+    if (nv_lock_ptm(d->t->ptm_mutex, msg_ptm_mutex, src_file, LINE(1314)) == 0) {
         if ((d->t->a.flags & 0x40000) == 0) {
             if ((d->t->a.flags & 16) == 0) {
                 TRACE(6, "%.8s  (( %d )) CDDA OnPtm Setting <<<PTM_SEEN>>> and setting phantom track to %u\n", idx);
@@ -149,7 +151,7 @@ void nv_dev_on_track_ptm(struct nv_dev *d, unsigned idx, long long pts)
                 if (d->t->b.flags & 0x20000) {
                     d->t->b.flags &= ~0x20000;
                     TRACE(0, fmt_s, "GAPLESS!!!  SENDING EV_TRACK!");
-                    nv_lock(d->t->mutex, msg_track_mutex, src_file, 1324);
+                    nv_lock(d->t->mutex, msg_track_mutex, src_file, LINE(1324));
                     TRACE(0, "%.8s  (( %d )) prev track == %lld, new track == %lld (in EV_TRACK)\n", d->t->pos.start, d->t->io.ptm);
                     d->t->pos.start = d->t->io.ptm;
                     nv_emit(d->t->owner, 3, &d->t->pos.start, 8);
@@ -179,7 +181,7 @@ void nv_dev_on_track_ptm(struct nv_dev *d, unsigned idx, long long pts)
 void nv_dev_on_end(struct nv_dev *d)
 {
     TRACE0(0, "%.8s  (( %d )) OnDemuxEnd         OnDemuxEnd            OnDemuxEnd               OnDemuxEnd\n");
-    nv_lock(d->t->mutex, msg_track_mutex, src_file, 1390);
+    nv_lock(d->t->mutex, msg_track_mutex, src_file, LINE(1390));
     if ((d->t->b.flags & 8) == 0 && (d->t->a.flags & 2) == 0 && d->t->src->state != 2) {
         TRACE(0, "%.8s  (( %d )) OnDemuxEnd  --> INPUT_EOF emitted for track id %lld:  EOF              EOF            EOF             EOF           EOF\n", d->t->pos.start);
         d->t->a.flags |= 2;
@@ -195,7 +197,7 @@ void nv_dev_on_eos(struct nv_dev *d)
     TRACE(0, fmt_s, "</OnFileEnd>");
     if ((d->t->a.flags & 0x62) == 0) {
         TRACE(0, "%.8s  (( %d )) OnFileEnd --> iom_event(gr->graph_attrs, IOM_EV_INPUT_EOF,... for track id %lld EOF             EOF              EOF            EOF\n", d->t->pos.start);
-        nv_lock(d->t->mutex, msg_track_mutex, src_file, 1406);
+        nv_lock(d->t->mutex, msg_track_mutex, src_file, LINE(1406));
         nv_emit(d->t->owner, 1, &d->t->pos.start, 8);
         nv_unlock(d->t->mutex, msg_track_mutex);
     }
@@ -206,7 +208,7 @@ void nv_dev_stop(struct nv_dev *d)
     TRACE(0, fmt_s, "Audio playback end (OnEnd)");
     if ((d->t->a.flags & 0x60) == 0 && d->t->count > 1) {
         TRACE(0, fmt_s, "pre lock of gr_mutex");
-        nv_lock(d->t->file_mutex, msg_file_mutex, src_file, 1417);
+        nv_lock(d->t->file_mutex, msg_file_mutex, src_file, LINE(1417));
         if ((d->t->a.flags & 0x2000) == 0 && (d->t->state & 2) == 0) {
             if ((d->t->a.flags & 0x200) == 0 && d->t->a.next_path == 0)
                 d->t->a.flags |= 0x8000;

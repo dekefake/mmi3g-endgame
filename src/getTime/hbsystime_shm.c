@@ -65,7 +65,9 @@ time_t hb_time(time_t *tloc)
 
     errno = 0;
     ret = isShmInitialized();
+#ifndef HMI
     printf("Error: %d\n", ret);
+#endif
     if (ret == 0 && m_pSystemOffsets != NULL)
         offset = m_pSystemOffsets->tOffset;
     else

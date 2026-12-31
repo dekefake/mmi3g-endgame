@@ -267,6 +267,10 @@ public:
     virtual void v7();
     virtual void v8();
     virtual void v9();
+#ifdef OLD_HMI
+    virtual void v10();
+    virtual void v11();
+#endif
 
 private:
     int m_4[3];

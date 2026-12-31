@@ -28,7 +28,7 @@ public class GNLogAppender extends AppenderSkeleton
             if (method != null) {
                 final Object invoke = method.invoke(null, new Object[] { "3Soft" });
                 if (invoke != null) {
-                    method = forName.getMethod("trace", new Class[] { Integer.TYPE, String.class, String.class });
+                    method = forName.getMethod("trace", new Class[] { int.class, String.class, String.class });
                     if (method != null) {
                         this.traceMethod = method;
                         this.logger = invoke;

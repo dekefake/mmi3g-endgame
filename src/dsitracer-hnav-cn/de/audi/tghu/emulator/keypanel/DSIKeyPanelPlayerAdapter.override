@@ -1,0 +1,19 @@
+drop import de.audi.tghu.dsitrace.NullDSIKeyPanelAdapter =a112c9e2
+edit class DSIKeyPanelPlayerAdapter
+-extends NullDSIKeyPanelAdapter
+add after DSIKeyPanelPlayerAdapter/setIllumination(int, int, boolean)
++    public void setIlluminationExtended(int n, int n2, int n3) throws DSINonFatalException, DSIFatalException {
++    }
++    public void setTMDisplayState(boolean bl) throws DSINonFatalException, DSIFatalException {
++    }
+add after DSIKeyPanelPlayerAdapter/invokeSendMethod(String, Object[])
++    public void setRecognizerLanguage(int n, String string) throws DSINonFatalException, DSIFatalException {
++    }
++    public void setRecognizerMode(int n, int n2) throws DSINonFatalException, DSIFatalException {
++    }
++    public void setGenericSetting(int n, int n2, int n3) throws DSINonFatalException, DSIFatalException {
++    }
++    public void resetDevice(int n) throws DSINonFatalException, DSIFatalException {
++    }
++    public void setPowerMode(int n, int n2) throws DSINonFatalException, DSIFatalException {
++    }

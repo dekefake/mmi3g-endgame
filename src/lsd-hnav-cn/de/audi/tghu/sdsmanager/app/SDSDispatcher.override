@@ -1,0 +1,24 @@
+edit SDSDispatcher/getTargetApplication(int, String, int)
+         }
++        if (n == SDSCallContainer.SYSTEM_STATESET.id) {
++            return this.getTargetStateSet(string);
++        }
+         if (n == SDSCallContainer.SYSTEM_TEXTHIGHLIGHT.id) {
+edit SDSDispatcher/getTargetTEFile(String)
+             n2 = 1;
++        } else if (n == GCFContainer.TE_CATEGORY_MEMORYPOINT.id || n == GCFContainer.TE_CATEGORY_TOP_POI.id) {
++            this.lc.log(10000000, "getTargetTEFile: Returning navi application!");
++            n2 = this.getNavModuleID();
+         } else {
+add after SDSDispatcher/getTargetVideoSet(String)
++    private SDSApplication getTargetStateSet(String string) {
++        int n = 14;
++        GCFConst gCFConst = GCFContainer.SYSTEM_STATE.getValue(string);
++        if (gCFConst.id == GCFContainer.SYSTEM_STATE_CURSOR_MOVING.id && AppSDSManager.isAsiaVariant()) {
++            this.lc.log(10000000, "getTargetStateSet: Asia variant found and cursor moving, returning navi application!");
++            n = 8;
++        } else {
++            this.lc.log(10000000, "getTargetStateSet: No Asia variant found or cursor not moving, returning default application!");
++        }
++        return (SDSApplication)this.idMap.get(new Integer(n));
++    }

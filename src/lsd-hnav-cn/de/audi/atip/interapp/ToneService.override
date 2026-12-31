@@ -1,0 +1,6 @@
+drop ToneService/VOLUME_MENU_PHONE_CALL =63551db4
+add after ToneService/ROTARY_ASIA_NAV_ATTENUATION
++    public static final int NAV_VOLUME_MENU_ENTERED = 0;
++    public static final int NAV_VOLUME_MENU_LEFT = 1;
+add after ToneService/setRangeValue(int, int)
++    public void navigationVolumeMenu(int var1);

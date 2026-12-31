@@ -1,0 +1,11 @@
+edit ExportCallbackHandler/saveExport(String)
+-            Object value;
+@@
+-                value = listEntry.getValue();
++                Object value = listEntry.getValue();
+edit ExportCallbackHandler/toBeExported(ExportKey)
+-                final Iterator iterator = this.exportKeys.iterator();
++                Iterator iterator = this.exportKeys.iterator();
++                while (iterator.hasNext()) {
+@@
+-                while (iterator.hasNext()) {

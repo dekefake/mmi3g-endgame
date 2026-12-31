@@ -1,0 +1,17 @@
+add after AddressBookModelBank/ADR_DETAIL_MAIN_ENTRY_IS_LOCAL_CHOICE
++    public static final int ADR_DETAIL_MAIN_ENTRY_IS_O_P_P_CHOICE = 70213;
+add after AddressBookModelBank/ADR_SETUP_DELETE_ALL_MAIN_PROFILES_LIST
++    public static final int ADR_SETUP_DELETE_O_P_P1_DELETE_YES_BUTTON = 70212;
+add after AddressBookModelBank/adrDetailMainEntryIsLocalChoice
++    public ChoiceModelApp adrDetailMainEntryIsOPPChoice = new ChoiceModel(70213);
+add after AddressBookModelBank/adrSetupDeleteAllMainProfilesList
++    public ButtonModelApp adrSetupDeleteOPP1DeleteYesButton = new ButtonModel(70212, 70164);
+edit AddressBookModelBank/AddressBookModelBank()
+-        super(7, 212, 200);
++        super(7, 214, 202);
+@@
+         this.models[30] = (HMIModel)((Object)this.adrDetailMainEntryIsLocalChoice);
++        this.models[213] = (HMIModel)((Object)this.adrDetailMainEntryIsOPPChoice);
+@@
+         this.models[158] = (HMIModel)((Object)this.adrSetupDeleteAllMainProfilesList);
++        this.models[212] = (HMIModel)((Object)this.adrSetupDeleteOPP1DeleteYesButton);

@@ -343,6 +343,19 @@ void sloop_dump_set(char c, fd_set *set)
     MC_DEBUG(2, 4, "%c:%s flags 0x%08x\n", c, text, event_flags);
 }
 
+#ifdef OLD_MULTICORED
+void sloop_reset(sloop_t *loop, const char *message, unsigned int ms)
+{
+    mc_print(0, message);
+    pthread_mutex_lock(&mc_state.mutex);
+    sloop_cleanup(loop);
+    loop->flags = 0x40;
+    addr_trace_clear();
+    pthread_mutex_unlock(&mc_state.mutex);
+    delay(ms);
+}
+#endif
+
 void *sloop_run(void *arg)
 {
     sloop_t *loop = arg;
@@ -456,6 +469,9 @@ void *sloop_run(void *arg)
         } else {
             MC_DEBUG(2, 4, "sloop: %d, last signal %d, %s\n", n, mc_caught_signal, strerror(errno));
             if (n < 0 && errno == EBADF) {
+#ifdef OLD_MULTICORED
+                sloop_reset(loop, "INVALID descriptor in set, closing all sockets\n", 100);
+#else
                 mc_print(0, "INVALID descriptor in set, closing all sockets\n");
                 pthread_mutex_lock(&mc_state.mutex);
                 sloop_cleanup(loop);
@@ -463,6 +479,7 @@ void *sloop_run(void *arg)
                 addr_trace_clear();
                 pthread_mutex_unlock(&mc_state.mutex);
                 delay(100);
+#endif
                 continue;
             }
             for (i = 0; i < loop->max; i++) {

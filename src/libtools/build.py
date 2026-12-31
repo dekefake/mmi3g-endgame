@@ -20,6 +20,6 @@ def build(b):
     fetched = dict(zip(zlib, b.fetch(ZLIB_FOLDER, [name + ".c" for name in zlib], *ZLIB)))
 
     own = b.SPEECH_FLAGS + " -fdata-sections -Isrc/libtools"
-    units = [b.cc(sources[name], own, "sh4", edit=LOCAL) if name in sources else
-             b.cc(fetched[name], ZLIB_FLAGS, "sh4", edit=LOCAL) for name in names]
+    units = [b.cc(sources[name], own, b.speech_isa("sh4"), edit=LOCAL) if name in sources else
+             b.cc(fetched[name], ZLIB_FLAGS, b.speech_isa("sh4"), edit=LOCAL) for name in names]
     b.speech_library(units, "libpal_core.so", "libm.so.2", "libasound.so.2", exports=b.source("libtools.map"))

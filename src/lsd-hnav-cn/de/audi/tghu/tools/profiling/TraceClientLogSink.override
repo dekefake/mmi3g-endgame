@@ -1,0 +1,55 @@
+add first TraceClientLogSink
++    private static final int MAX_MSG_LENGTH = 128;
+add after TraceClientLogSink/scopeNames
++    private long msgCounter = 0L;
++    private long msgLineCounter = 0L;
++    private long msgTraceTime = 0L;
+add after TraceClientLogSink/scopeConfigChanged(String, int)
++    private void traceChunk(int n, String string, String string2) {
++        ++this.msgLineCounter;
++        this.tracer.trace(n, string, string2);
++    }
++    private void traceLine(int n, String string, String string2) {
++        int n2 = string2.length();
++        if (n2 < 128) {
++            this.traceChunk(n, string, string2);
++        } else {
++            int n3 = 0;
++            for (; n2 - n3 > 128; n3 += 128) {
++                this.traceChunk(n, string, string2.substring(n3, n3 + 128));
++            }
++            this.traceChunk(n, string, string2.substring(n3));
++        }
++    }
+edit TraceClientLogSink/writeLog(LogEntry)
+         }
++        long l = System.currentTimeMillis();
+         try {
+@@
+-            this.tracer.trace((int)n2, (String)string, (String)logEntry.getMsg());
++            ++this.msgCounter;
++            String string2 = logEntry.getMsg();
++            int n3 = 0;
++            int n4 = string2.indexOf(10);
++            if (n4 >= 0) {
++                while (n4 >= 0) {
++                    this.traceLine(n2, string, string2.substring(n3, n4));
++                    n3 = n4 + 1;
++                    if (string2.length() > n3) {
++                        n4 = string2.indexOf(10, n3);
++                        continue;
++                    }
++                    n4 = -1;
++                }
++                if (string2.length() > n3) {
++                    this.traceLine(n2, string, string2.substring(n3));
++                }
++            } else {
++                this.traceLine(n2, string, string2);
++            }
+@@
+         }
++        finally {
++            this.msgTraceTime += System.currentTimeMillis() - l;
+     }
++    }

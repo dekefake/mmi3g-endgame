@@ -13,12 +13,16 @@ def build(b):
     libsocket, libecpp, libc = b.stubs("libsocket.so.2", "libecpp-ne.so.4", "libc.so.2", sizes="sdk2.sizes")
 
     names, order, dynamic = b.source("objects.txt"), b.source("function_order.txt"), b.source("dynamic_names.txt")
+    if b.fw == "hnav-cn":
+        order = b.run("function_order.txt", "cat $in > $out", order, b.source("hnav-cn/function_order.txt"))
+        dynamic = b.run("dynamic_names.txt", "sed -E '/^(select|unlink)$$/d; /^strncpy$$/{h;d}; /^atomic_add_value$$/G' $in > $out", dynamic)
     units, asms = [], []
     for source, in b.words(names):
         path = b.source(source)
         unit = b.stem(source, "").rpartition("/")[2]
         asm = b.compile(path, "cs/%s.s" % unit, FLAGS, gcc="sjlj", includes="-Isrc/ircCtrl ",
-                        extra="-DHB_SOURCE_FILE='\"%s.cpp\"'" % unit)
+                        extra="-DHB_SOURCE_FILE='\"%s.cpp\"'%s" % (
+                            unit, " -DOLD_IRC -DOLD_LIST" if b.fw == "hnav-cn" else ""))
         units.append(unit)
         asms.append(b.changed("ordered/%s.s" % unit, "cp $in $out && $python tools/funcorder.py %s %s.cpp $out" % (
             order, unit), asm, needs=[order]))

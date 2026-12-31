@@ -1,0 +1,13 @@
+edit LanguageManager/initAvailableLanguages(String)
+                 this.logLangManager.log(10000, 2032613);
+                 this.availableLanguages = new String[0];
++                Framework.getErrorManager().handleError(null, "LanguageManager.initAvailableLanguages() failed due to invalid data! ( available language list is empty )", 0, 3, 0);
+             }
+@@
+             this.logLangManager.log(10000, 2032614, ex);
+             this.availableLanguages = new String[0];
++            Framework.getErrorManager().handleError(ex, "LanguageManager.initAvailableLanguages() failed with exception!", 0, 3, 0);
+         }
+edit LanguageManager/waitForAvailableLanguages()
+                 this.logLangManager.log(10000, "LanguageManager: no initial language list available!");
++                Framework.getErrorManager().handleError(null, "LanguageManager: no initial language list available! ( waiting for initial language list timed out. )", 0, 3, 0);

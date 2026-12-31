@@ -1,0 +1,27 @@
+edit DSIAddressbookImpl/deleteVoiceTags(long[])
+-        dSIStream.addElement(lArray);
++        dSIStream.addElement(lArray.length);
++        for (int i = 0; i < lArray.length; ++i) {
++            dSIStream.addElement(lArray[i]);
++        }
+edit DSIAddressbookImpl/getEntriesOfList(long[])
+-        dSIStream.addElement(lArray);
++        dSIStream.addElement(lArray.length);
++        for (int i = 0; i < lArray.length; ++i) {
++            dSIStream.addElement(lArray[i]);
++        }
+edit DSIAddressbookImpl/resolvePhoneNumbers(String[])
+-        dSIStream.addElement(stringArray);
++        dSIStream.addElement(stringArray.length);
++        for (int i = 0; i < stringArray.length; ++i) {
++            dSIStream.addElement(stringArray[i]);
++        }
+edit DSIAddressbookImpl/getEntireEntriesOfList(long[])
+-        dSIStream.addElement(lArray);
++        dSIStream.addElement(lArray.length);
++        for (int i = 0; i < lArray.length; ++i) {
++            dSIStream.addElement(lArray[i]);
++        }
+edit DSIAddressbookImpl/getServiceAdapterVersion()
+-        return "10.0G1.138.3";
++        return "10.0G1.137.11";

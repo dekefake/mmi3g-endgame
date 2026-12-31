@@ -1,0 +1,3 @@
+edit DSICarClimateImpl/getServiceAdapterVersion()
+-        return "4.0G1.138.3";
++        return "4.0G1.137.11";

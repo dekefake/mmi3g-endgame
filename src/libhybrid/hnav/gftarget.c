@@ -46,14 +46,18 @@ static int hgfTargetSelect(HGFDisplay *d, HGFTarget *t, int id, unsigned sid)
     return 0;
 }
 
-int hgfTargetBind(HGFDisplay *d, HGFTarget *t)
+int hgfTargetBind(HGFDisplay *d, HGFTarget *t OUT_OF_MEMORY_PARAM)
 {
     unsigned info[3];
     int r;
 
     r = hgfSurfaceInfo(t->src, info);
-    if (r != 0)
+    if (r != 0) {
+#ifdef REPORT_OUT_OF_MEMORY
+        *outOfMemory = r;
+#endif
         return r;
+    }
     r = hgfTargetSelect(d, t, info[2], info[0]);
     if (r != 0)
         return r;

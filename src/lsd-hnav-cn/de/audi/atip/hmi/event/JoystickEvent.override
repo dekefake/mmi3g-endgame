@@ -1,0 +1,3 @@
+edit JoystickEvent/toString()
+-        return "de.audi.atip.hmi.event.JoystickEvent: keyCode = " + this.keycode2Text() + " (" + this.getKeyCode() + "), direction = " + this.direction2Text() + " (" + this.direction + ")";
++        return "JoystickEvent: keyCode = " + this.keycode2Text() + " (" + this.getKeyCode() + "), direction = " + this.direction2Text() + " (" + this.direction + ")";

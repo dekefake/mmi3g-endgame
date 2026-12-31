@@ -1,0 +1,3 @@
+edit RadioTextImpl/getElementType()
+-        return 6;
++        return 5;

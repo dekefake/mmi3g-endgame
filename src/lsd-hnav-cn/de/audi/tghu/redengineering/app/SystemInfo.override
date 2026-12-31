@@ -1,0 +1,4 @@
+edit SystemInfo/SystemInfo()
+-        }
+-        if (this.getProductionModeFlag()) {
++        } else if (this.getProductionModeFlag()) {

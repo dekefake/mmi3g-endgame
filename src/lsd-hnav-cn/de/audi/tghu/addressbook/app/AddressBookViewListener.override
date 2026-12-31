@@ -1,0 +1,10 @@
+edit AddressBookViewListener/AddressBookViewListener(LogChannel)
+-        if (SysConst.getSysConst(28) == 1) {
++        if (SysConst.getSysConst(56) == 1) {
+edit AddressBookViewListener/keyTyped(int)
+             case 70183: {
++                if (this.modelBank.adrSpellerPreviewList.getLength() == 0) {
++                    this.log.log(10000000, "AddressBookViewListener#keyTyped(): speller preview list is empty, leaving speller");
++                    this.appAdr.getModel(n).fireEvent(0);
++                    break;
++                }

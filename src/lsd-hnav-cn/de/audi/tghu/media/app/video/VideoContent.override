@@ -1,0 +1,18 @@
+drop VideoContent/VideoDSIListener/updatePlayPosition(long, int, int, int) =ab9234df
+drop VideoContent/VideoDSIListener/updateListSize(long, int, int) =4da323a4
+replace VideoContent/VideoDSIListener/updateListSize(long, int) =2998143b
++        public void updateListSize(long l, int n) {
++            if (((VideoContent)VideoContent.this).modelBank.sop2featuresChoice.getValue() == 0) {
++                VideoContent.this.logger.dsi.log(10000000, 132285, (Object)VideoContent.CONTENT_LABEL, l);
++                return;
++            }
++            if (this.isNotValid(n, "updateListSize")) {
++                return;
++            }
++            VideoContent.this.logger.dsi.log(10000000, 132286, (Object)VideoContent.CONTENT_LABEL, l);
++            if (l < 0L) {
++                VideoContent.this.logger.dsi.log(10000, 132287, (Object)VideoContent.CONTENT_LABEL, l);
++                return;
++            }
++            VideoContent.this.dsi.requestList(l);
++        }

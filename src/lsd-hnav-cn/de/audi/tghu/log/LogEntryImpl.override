@@ -1,0 +1,80 @@
+edit LogEntryImpl/init(String, int, int, String, Object, Object, Object, Object, long, long, long, int, Throwable, ByteArrayOutputStream)
+-    public LogEntryImpl init(final String logChannelName, final int logLevel, final int templatetId, final String template, final Object obj1, final Object obj2, final Object obj3, final Object obj4, final long long1, final long long2, final long long3, final int flags, final Throwable exception, final ByteArrayOutputStream outputStream) {
+-        this.timeStamp = SysApp.getCurrentTime();
++    public LogEntryImpl init(String logChannelName, int logLevel, int templatetId, String template, Object obj1, Object obj2, Object obj3, Object obj4, long long1, long long2, long long3, int flags, Throwable exception, ByteArrayOutputStream outputStream) {
++        this.timeStamp = System.currentTimeMillis();
+add after LogEntryImpl/appendList(PrintStream, List)
++    private void appendObjArg(PrintStream printStream, Object object) {
++        if (object != null) {
++            if (object.getClass() == IntArrayClass) {
++                this.appendIntArray(printStream, (int[])object);
++            } else if (object.getClass() == ByteArrayClass) {
++                this.appendByteArray(printStream, (byte[])object);
++            } else if (object.getClass() == StringArrayClass) {
++                this.appendStringArray(printStream, (String[])object);
++            } else if (object.getClass() == LongArrayClass) {
++                this.appendLongArray(printStream, (long[])object);
++            } else if (object.getClass() == ShortArrayClass) {
++                this.appendShortArray(printStream, (short[])object);
++            } else if (object instanceof List) {
++                this.appendList(printStream, (List)object);
++            } else {
++                printStream.print(object);
++            }
++        } else {
++            printStream.print(object);
++        }
++    }
+edit LogEntryImpl/appendArg(PrintStream, int)
+-                if (object != null) {
+-                    if (object.getClass() == IntArrayClass) {
+-                        this.appendIntArray(printStream, (int[])(Object)object);
+-                        break;
+-                    }
+-                    if (object.getClass() == ByteArrayClass) {
+-                        this.appendByteArray(printStream, (byte[])(Object)object);
+-                        break;
+-                    }
+-                    if (object.getClass() == StringArrayClass) {
+-                        this.appendStringArray(printStream, (String[])(Object)object);
+-                        break;
+-                    }
+-                    if (object.getClass() == LongArrayClass) {
+-                        this.appendLongArray(printStream, (long[])(Object)object);
+-                        break;
+-                    }
+-                    if (object.getClass() == ShortArrayClass) {
+-                        this.appendShortArray(printStream, (short[])(Object)object);
+-                        break;
+-                    }
+-                    if (object instanceof List) {
+-                        this.appendList(printStream, (List)object);
+-                        break;
+-                    }
+-                    printStream.print(object);
+-                    break;
+-                }
+-                printStream.print(object);
++                this.appendObjArg(printStream, object);
+add after LogEntryImpl/setTimeStamp(long)
++    private String arg2obj(Object object) {
++        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
++        PrintStream printStream = new PrintStream(byteArrayOutputStream);
++        this.appendObjArg(printStream, object);
++        printStream.flush();
++        return byteArrayOutputStream.toString();
++    }
++    public void freezeArgs() {
++        if (this.obj1 != null && !(this.obj1 instanceof String)) {
++            this.obj1 = this.arg2obj(this.obj1);
++        }
++        if (this.obj2 != null && !(this.obj2 instanceof String)) {
++            this.obj2 = this.arg2obj(this.obj2);
++        }
++        if (this.obj3 != null && !(this.obj3 instanceof String)) {
++            this.obj3 = this.arg2obj(this.obj3);
++        }
++        if (this.obj4 != null && !(this.obj4 instanceof String)) {
++            this.obj4 = this.arg2obj(this.obj4);
++        }
++    }

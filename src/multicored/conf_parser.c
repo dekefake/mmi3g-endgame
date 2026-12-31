@@ -249,6 +249,34 @@ int conf_begin(conf_parser_t *p, char c)
     return 0;
 }
 
+#ifdef OLD_MULTICORED
+conf_parser_t *conf_parser_create(conf_parser_t *p)
+{
+    int reuse = 1;
+
+    if (p == NULL) {
+        reuse = 0;
+        p = malloc(sizeof(*p));
+        if (p == NULL)
+            return NULL;
+    }
+    p->eol = 0;
+    p->f2a8 = 0;
+    if (!reuse) {
+        p->begin = conf_begin;
+        p->entry = conf_entry;
+        p->name = conf_name;
+        p->value = conf_value;
+        p->comment = conf_comment;
+        p->state = conf_begin;
+        p->first = NULL;
+    } else {
+        p->state = p->begin;
+        p->first = NULL;
+    }
+    return p;
+}
+#else
 conf_parser_t *conf_parser_create(void)
 {
     conf_parser_t *p;
@@ -267,6 +295,7 @@ conf_parser_t *conf_parser_create(void)
     p->first = NULL;
     return p;
 }
+#endif
 
 void conf_parser_commit(conf_parser_t *p)
 {
@@ -274,9 +303,18 @@ void conf_parser_commit(conf_parser_t *p)
 
     if (mc_starter_state.first == NULL) {
         mc_starter_state.first = p->current;
+#ifdef OLD_MULTICORED
+    } else {
+        for (e = mc_starter_state.first; e->next != NULL; e = e->next)
+            ;
+        e->next = p->current;
+    }
+    conf_parser_create(p);
+#else
         return;
     }
     for (e = mc_starter_state.first; e->next != NULL; e = e->next)
         ;
     e->next = p->current;
+#endif
 }

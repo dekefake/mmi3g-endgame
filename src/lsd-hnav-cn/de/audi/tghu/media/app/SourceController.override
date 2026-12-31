@@ -1,0 +1,140 @@
+drop SourceController/isStartupDSIMediaTriggered =3576e4e1
+drop SourceController/isStartupDSITVTriggered =eeccf5e7
+drop SourceController/init() =c645f55b
+drop SourceController/getLastModeSource() =f51c7939
+drop SourceController/startMediaDSI() =814cfd22
+drop SourceController/startTVTunerDSI() =7cb9deef
+drop SourceController/fullStartupDSI() =2d112fe2
+drop SourceController/initSchleuterSlideshow() =f6159296
+drop SourceController/enableSchleuterSlideshow(boolean) =6b438533
+edit SourceController/SourceController()
+-        this.isStartupDSIMediaTriggered = false;
+-        this.isStartupDSITVTriggered = false;
+edit SourceController/SourceController(MediaPlayer)
+-        this.isStartupDSIMediaTriggered = false;
+-        this.isStartupDSITVTriggered = false;
+@@
+         this.logger = mediaPlayer.logger;
++        final int n = mediaPlayer.config.isSourceInstalled(2) ? 2 : 0;
++        int loadSetting = this.mediaPlayer.storage.loadSetting(0, n);
++        final String property = System.getProperty("media.lastmode", "variable");
++        if (property.equalsIgnoreCase("fixed")) {
++            if (SysConst.getSysConst(28) == 1) {
++                loadSetting = 6;
++            }
++            else {
++                loadSetting = n;
++            }
++        }
++        else if (property.equalsIgnoreCase("TV")) {
++            loadSetting = 7;
++        }
++        else if (property.equalsIgnoreCase("HDD")) {
++            loadSetting = 6;
++        }
++        else if (property.equalsIgnoreCase("SD")) {
++            loadSetting = 5;
++        }
++        else if (property.equalsIgnoreCase("DVD")) {
++            loadSetting = 2;
++        }
++        else if (property.equalsIgnoreCase("CDC")) {
++            loadSetting = 1;
++        }
++        else if (property.equalsIgnoreCase("AUX")) {
++            loadSetting = 9;
++        }
++        else if (property.equalsIgnoreCase("USB")) {
++            loadSetting = 10;
++        }
++        else if (property.equalsIgnoreCase("AV")) {
++            loadSetting = 8;
++        }
++        this.initModels(loadSetting);
+@@
+         this.mediaCtrl = new MediaController(mediaPlayer, this);
++        this.loadSource(loadSetting);
++        this.activeSource = loadSetting;
+edit SourceController/initModels(int)
+-        this.mediaPlayer.modelBank.schleuterSourceList.setMaxColumns(1);
+-        this.mediaPlayer.modelBank.schleuterSourceList.setMaxRows(1);
+-        this.mediaPlayer.modelBank.schleuterSourceList.setListListener(this.modelListener);
+-        this.mediaPlayer.modelBank.schleuterDisplayModeChoice.setValue(1);
+-        this.mediaPlayer.modelBank.schleuterDisplayModeChoice.setChoiceListener(this.modelListener);
+edit SourceController/updateActiveSourceInfo()
+-                final String mediaTypeName = MediaSlot.getMediaTypeName(11);
+-                this.mediaPlayer.modelBank.discNameLabel.setText(mediaTypeName);
+-                this.mediaPlayer.modelBank.mediaNameLabel.setText(mediaTypeName);
++                String string = MediaSlot.getMediaTypeName(11);
++                this.mediaPlayer.modelBank.discNameLabel.setText(string);
++                this.mediaPlayer.modelBank.mediaNameLabel.setText(string);
++                this.mediaPlayer.modelBank.combiMediaNameLabel.setText(string);
+edit SourceController/loadSource(int)
+         MediaSource mediaSource = null;
++        String string = null;
++        int n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(discPlayerSource);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(discPlayerSource2);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(discPlayerSource3);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(discPlayerSource4);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(sdCardSource);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(externalSource);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.sourceList[n] = newHDDSource;
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.sourceList[n] = newTVTunerSource;
++                    string = (org.dsi.ifc.tvtuner.DSITVTuner.class).getName();
++                    n2 = 0;
+@@
+                     this.sourceList[n] = newAVSource;
++                    string = (org.dsi.ifc.tvtuner.DSITVTuner.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(externalSource2);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+                     this.mediaCtrl.addChanger(externalSource3);
++                    string = (org.dsi.ifc.media.DSIMedia.class).getName();
++                    n2 = 0;
+@@
+         }
++        if (string != null) {
+         mediaSource.initDSIListeners(this.mediaPlayer.serviceMgr);
++            ATIPServices.getJDSIAdmin().startDSIService(string, n2);
+     }
++    }
+edit SourceController/ModelListener/itemSelected(int, int, int)
+-                case 20371: {
+-                    if (SourceController.this.mediaPlayer.modelBank.schleuterSourceList.getLength() != 0) {
+-                        final IntegerListCell integerListCell = (IntegerListCell)SourceController.this.mediaPlayer.modelBank.schleuterSourceList.getCell(0, 0);
+-                        if (integerListCell != null && integerListCell.getValue() == 1) {
+-                            SourceController.this.mediaPlayer.modelBank.schleuterSourceList.fireEvent(0);
+-                        }
+-                    }
+-                    break;
+-                }
+-                case 20372: {
+-                    SourceController.this.mediaPlayer.modelBank.schleuterDisplayModeChoice.setValue(value);
+-                    break;
+-                }

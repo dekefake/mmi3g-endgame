@@ -37,7 +37,6 @@ import org.dsi.ifc.carclimate.DSICarClimateListener;
 import org.dsi.ifc.carclimate.SEATCapabilities;
 import de.audi.atip.metrics.Metrics;
 import de.audi.atip.hmi.model.ButtonListener;
-import de.audi.tghu.navi.app.command.HandleClockAdjustedCommand;
 
 public class ClimateProcessor
 implements ChoiceListener,

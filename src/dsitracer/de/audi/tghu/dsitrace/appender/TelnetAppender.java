@@ -21,7 +21,7 @@ extends AppenderSkeleton {
 
     public void activateOptions(Properties properties) {
         try {
-            this.port = AppenderSkeleton.toInt(properties.getProperty("port"), 1798);
+            this.port = toInt(properties.getProperty("port"), 1798);
             this.sh = new SocketHandler(this.port);
             this.sh.start();
         }
@@ -113,7 +113,7 @@ extends AppenderSkeleton {
                     }
                     else {
                         try {
-                            Thread.sleep(5000L);
+                            sleep(5000L);
                         }
                         catch (Exception exception2) {}
                     }

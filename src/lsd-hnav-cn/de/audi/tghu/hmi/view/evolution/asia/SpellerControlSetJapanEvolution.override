@@ -1,0 +1,73 @@
+add after import fi.hybrid.hwg.Drawable
++import de.audi.atip.i18n.I18NTarget;
++import de.audi.atip.i18n.Language;
+drop SpellerControlSetJapanEvolution/loadControlSetLabels(int) =a77b005b
+add after SpellerControlSetJapanEvolution/CONTROL_LABEL_ROMANJI
++    private static int currentLanguageIndex = -1;
++    private static String[] currentLanguageLabels = null;
++    private static String[] controlSetLabelsJapanese = null;
++    private static String[] controlSetLabelsEnglishJapanese = null;
++    private boolean controlLabelsDirty = true;
+edit SpellerControlSetJapanEvolution/setCharSet(int)
+         }
++        if (this.controlLabelsDirty) {
++            this.refreshControlButtons();
+     }
++    }
+add after SpellerControlSetJapanEvolution/setCharSet(int)
++    public void setLanguage(int n) {
++        super.setLanguage(n);
++        this.controlLabelsDirty = true;
++    }
++    public void setCountry(String string) {
++        super.setCountry(string);
++        this.controlLabelsDirty = true;
++    }
++    private void refreshControlButtons() {
++        if (0 <= this.language && this.language < I18NTarget.LANGUAGES.length) {
++            if (this.controlSetLabels[this.language] == null) {
++                this.controlSetLabels[this.language] = this.loadControlSetLabels(this.language);
++            }
++            this.currentControlSetLabels = this.controlSetLabels[this.language];
++        } else {
++            ISpellerController.spellerLogCh.log(10000, "SpellerControlSetChinaEvolution#setCharSet cannot determine characterSet for language with index: %1 - taking default language", (long)this.language);
++        }
++        this.controlLabelsDirty = false;
++    }
+add after SpellerControlSetJapanEvolution/getControlType(int)
++    protected String[] loadControlSetLabels(final int currentLanguageIndex) {
++        String[] array = null;
++        if (0 <= currentLanguageIndex && currentLanguageIndex < I18NTarget.LANGUAGES.length) {
++            if (SpellerControlSetJapanEvolution.currentLanguageIndex != currentLanguageIndex) {
++                final Language language = I18NTarget.LANGUAGES[currentLanguageIndex];
++                if (language != null) {
++                    String code;
++                    if ((code = language.getCode()).indexOf("en") != -1) {
++                        SpellerControlSetJapanEvolution.currentLanguageLabels = getControlSetLabelsEnglishJapanese();
++                    }
++                    else {
++                        SpellerControlSetJapanEvolution.currentLanguageLabels = getControlSetLabelsJapanese();
++                    }
++                    SpellerControlSetJapanEvolution.currentLanguageIndex = currentLanguageIndex;
++                }
++            }
++            array = SpellerControlSetJapanEvolution.currentLanguageLabels;
++        }
++        else {
++            ISpellerController.spellerLogCh.log(10000, "SpellerControlSetChinaEvolution#loadControlSetLabels language index: %1 out of range: %2", currentLanguageIndex, I18NTarget.LANGUAGES.length);
++            array = getControlSetLabelsJapanese();
++        }
++        return array;
++    }
++    private static String[] getControlSetLabelsEnglishJapanese() {
++        if (controlSetLabelsEnglishJapanese == null) {
++            controlSetLabelsEnglishJapanese = new String[]{"\ue040", "0-9", "A-Z", "\u304b\u306a", "\u30ab\u30ca", "\ue041"};
++        }
++        return controlSetLabelsEnglishJapanese;
++    }
++    private static String[] getControlSetLabelsJapanese() {
++        if (controlSetLabelsJapanese == null) {
++            controlSetLabelsJapanese = new String[]{"\ue040", "0-9", "A-Z", "\u304b\u306a", "\u30ab\u30ca", "\ue041"};
++        }
++        return controlSetLabelsJapanese;
++    }

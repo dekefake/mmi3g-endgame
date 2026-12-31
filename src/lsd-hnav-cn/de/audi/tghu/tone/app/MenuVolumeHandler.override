@@ -1,0 +1,139 @@
+drop MenuVolumeHandler/LC_PHONE_CALL =20d8cbe6
+drop MenuVolumeHandler/phoneCallVolumeActive =13b9e3eb
+drop MenuVolumeHandler/naviVolumeActive =4107e590
+drop MenuVolumeHandler/startNavi() =ab91a8b2
+drop MenuVolumeHandler/stopNavi() =b8c0e165
+drop MenuVolumeHandler/phoneCallVolumeScreen(byte) =658ee793
+drop MenuVolumeHandler/startPhoneCall() =aa3082d9
+drop MenuVolumeHandler/stopPhoneCall() =ed28dcd4
+add after MenuVolumeHandler/taVolumeActive
++    private int usedNaviConnection = 83;
+edit MenuVolumeHandler/MenuVolumeHandler(ToneAppFull)
+-        this.tone.modelBank.volumeTelCallRange.setRangeListener(this);
+add after MenuVolumeHandler/MenuVolumeHandler(ToneAppFull)
++    void startConnection(int n) {
++        switch (n) {
++            case 4:
++            case 97:
++            case 98:
++            case 99:
++            case 100:
++            case 101:
++            case 102:
++            case 103:
++            case 104:
++            case 105:
++            case 106:
++            case 107:
++            case 110:
++            case 111:
++            case 112:
++            case 113: {
++                this.tone.logger.app.log(10000000, "MenuVolumeHandler.startConnection( %1 ) --> phone, APS or SDS connection started", (long)n);
++                this.naviAnnouncementVolumeScreen((byte)1);
++                break;
++            }
++            case 116:
++            case 117: {
++                this.tone.logger.app.log(10000000, "MenuVolumeHandler.startConnection( %1 ) --> navi connection started", (long)n);
++                this.usedNaviConnection = n;
++                break;
++            }
++            default:
++        }
++    }
++    void stopConnection(final int n) {
++        switch (n) {
++            case 116:
++            case 117: {
++                this.usedNaviConnection = 83;
++                this.tone.logger.app.log(10000000, "MenuVolumeHandler.stopConnection( %1 ): navi connection stopped, activeVolumeMenu:%2", n, this.activeVolumeMenu);
++                if (this.activeVolumeMenu == 3) {
++                    this.tone.dsi.requestConnection(83);
++                    break;
++                }
++                break;
++            }
++            default:
++        }
++    }
+edit MenuVolumeHandler/setMenuVolumeLimits(int, int, int)
+-            case 90: {
+-                rangeModelApp = this.tone.modelBank.volumeTelCallRange;
+-                break;
+-            }
+edit MenuVolumeHandler/requestLimits()
+-            this.tone.dsi.getMenuVolumeRange(90);
+edit MenuVolumeHandler/updateVolumeModels(int, int)
+             case 87: 
++            case 97:
+@@
+-            case 103: {
+-                ToneTools.updateModel(this.tone.modelBank.volumeTelRange, n2);
+-                break;
+-            }
+-            case 90: 
+-            case 97: 
+@@
+             case 102: 
++            case 103:
+@@
+-                ToneTools.updateModel(this.tone.modelBank.volumeTelCallRange, n2);
++                ToneTools.updateModel(this.tone.modelBank.volumeTelRange, n2);
+edit MenuVolumeHandler/naviAnnouncementVolumeScreen(byte)
+         if (by == 0) {
++            this.tone.logger.hmi.log(10000000, "MenuVolumeHandler.naviAnnouncementVolumeScreen( ENTER )");
+@@
+-            this.startNavi();
++            this.tone.dsi.requestConnection(83);
++            this.limitVolumeToHmiLimits(83, this.tone.modelBank.volumeNavRange);
++            this.tone.toneServices.navigationVolumeMenu(0);
+@@
+-        if (by == 1) {
+-            this.stopNavi();
++        if (by == 1 && this.activeVolumeMenu == 3) {
++            this.tone.logger.hmi.log(10000000, "MenuVolumeHandler.naviAnnouncementVolumeScreen( LEAVE )");
++            this.tone.toneServices.navigationVolumeMenu(1);
++            this.tone.dsi.releaseConnection(83);
++            this.tone.dsi.releaseConnection(116);
++            this.tone.dsi.releaseConnection(117);
+edit MenuVolumeHandler/reactivateVolumeMenu()
+-                this.startNavi();
++                this.tone.logger.app.log(10000000, "MenuVolumeHandler.reactivateVolumeMenu(): Navi --> nothing to do");
+@@
+-                break;
+-            }
+-            case 5: {
+-                this.startPhoneCall();
+edit MenuVolumeHandler/deactivateVolumeMenu()
+-                this.stopNavi();
++                this.tone.logger.app.log(10000000, "MenuVolumeHandler.deactivateVolumeMenu(): Navi --> nothing to do");
+@@
+-                break;
+-            }
+-            case 5: {
+-                this.stopPhoneCall();
+edit MenuVolumeHandler/change(int, int)
+-                short s2 = this.tone.soundControl.calculateNewValue(this.tone.modelBank.volumeNavRange, n2, "Navi Volume");
+-                this.tone.dsi.setVolume(83, s2);
++                short s_1 = this.tone.soundControl.calculateNewValue(this.tone.modelBank.volumeNavRange, n2, "Navi Volume");
++                this.tone.dsi.setVolume(this.getActiveNaviConnection(), s_1);
+@@
+-            case 100029:
+-                short s6 = this.tone.soundControl.calculateNewValue(this.tone.modelBank.volumeTelCallRange, n2, "Phonecall Volume");
+-                this.tone.dsi.setVolume(90, s6);
+-                break;
+-            default: {
++            default:
+@@
+             }
+         }
+-    }
+edit MenuVolumeHandler/processOnOffChange(int)
+-        } else if (this.activeVolumeMenu == 5 && this.tone.volSliderController.isPhoneCallEnabled()) {
+-            this.tone.logger.app.log(10000000, "MenuVolumeHandler.processOnOffChange(): Phone call volume menu --> mapping OnOff to DDS");
+-            this.change(100029, n);
+add after MenuVolumeHandler/changeAudibleVolume(int)
++    private int getActiveNaviConnection() {
++        return this.usedNaviConnection;
++    }

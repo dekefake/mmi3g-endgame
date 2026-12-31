@@ -1,0 +1,15 @@
+add first OSD
++    private static final int FULLSCREEN_TV = 0;
++    private static final int FULLSCREEN_RADIO = 1;
+edit OSD/getDesign(ProgramInfo)
+             case 12: {
++                this.tv.modelBank.tvPlayChoice.setValue(0);
+@@
+             case 13: {
++                this.tv.modelBank.tvPlayChoice.setValue(1);
+@@
+             default: {
++                this.tv.modelBank.tvPlayChoice.setValue(0);
+edit OSD/getAsiaAudioChannel(ProgramInfo)
+-        if (!TVAsia.REGION_ASIA) {
++        if (!TVAsia.REGION_JAPAN) {

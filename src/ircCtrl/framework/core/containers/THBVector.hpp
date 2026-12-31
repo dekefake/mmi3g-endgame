@@ -4,6 +4,12 @@
 #include "framework/core/base/HBCopy.hpp"
 #include "framework/core/containers/private/CHBVectorBase.hpp"
 
+#ifdef OLD_LIST
+#define THBVECTOR_LINE(eu, cn) cn
+#else
+#define THBVECTOR_LINE(eu, cn) eu
+#endif
+
 template <class T>
 class THBVector : private CHBVectorBase
 {
@@ -173,14 +179,18 @@ inline void THBVector<T>::insert(int position, T const& element)
 template <class T>
 void THBVector<T>::insert(int position, int number, T const* pElements)
 {
-#line 716
+#line THBVECTOR_LINE(716, 699)
     if (checkInsert(position, pElements, __LINE__))
     {
         int newSize = getSize() + number;
+#ifndef OLD_LIST
         T* pOldContent = 0;
+#endif
         if (getCapacity() < newSize)
         {
+#ifndef OLD_LIST
             pOldContent = mpContent;
+#endif
             int newCapacity = calcNewCapacity(newSize);
             T* pNewContent = new T[newCapacity];
             if (getSize() > 0)
@@ -188,6 +198,9 @@ void THBVector<T>::insert(int position, int number, T const* pElements)
                 HB::copy(pNewContent, mpContent, position);
                 HB::copy(pNewContent + position + number, mpContent + position, getSize() - position);
             }
+#ifdef OLD_LIST
+            delete[] mpContent;
+#endif
             mpContent = pNewContent;
             setCapacity(newCapacity);
         }
@@ -200,7 +213,9 @@ void THBVector<T>::insert(int position, int number, T const* pElements)
         }
         HB::copy(&mpContent[position], pElements, number);
         setSize(newSize);
+#ifndef OLD_LIST
         delete[] pOldContent;
+#endif
     }
 }
 
@@ -213,7 +228,7 @@ inline void THBVector<T>::erase(int position)
 template <class T>
 void THBVector<T>::erase(int first, int last)
 {
-#line 779
+#line THBVECTOR_LINE(779, 757)
     if (checkErase(first, last, __LINE__))
     {
         for (int source = last + 1, dest = first; source < getSize(); ++source, ++dest)
@@ -243,7 +258,7 @@ inline void THBVector<T>::clear()
 template <class T>
 void THBVector<T>::resize(int newSize, T const& element)
 {
-#line 816
+#line THBVECTOR_LINE(816, 794)
     if (checkResize(newSize, __LINE__))
     {
         if (getSize() < newSize)
@@ -265,7 +280,7 @@ void THBVector<T>::resize(int newSize, T const& element)
 template <class T>
 T& THBVector<T>::get(int position)
 {
-#line 851
+#line THBVECTOR_LINE(851, 829)
     if (checkGet(position, __LINE__))
     {
         return mpContent[position];
@@ -276,7 +291,7 @@ T& THBVector<T>::get(int position)
 template <class T>
 T const& THBVector<T>::get(int position) const
 {
-#line 872
+#line THBVECTOR_LINE(872, 850)
     if (checkGet(position, __LINE__))
     {
         return mpContent[position];

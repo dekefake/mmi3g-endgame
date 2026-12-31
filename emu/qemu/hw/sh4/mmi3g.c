@@ -55,8 +55,8 @@ typedef struct {
     BlockBackend *flash;
 } MMI3GBoot;
 
-static uint32_t prepare_ifs(uint8_t *img, gsize len, uint32_t *paddr_out,
-                            uint32_t *stored_out)
+static uint32_t prepare_ifs(uint8_t *img, gsize len, uint32_t in_flash,
+                            uint32_t *paddr_out, uint32_t *stored_out)
 {
     uint32_t paddr, entry, startup_size, stored;
 
@@ -65,6 +65,13 @@ static uint32_t prepare_ifs(uint8_t *img, gsize len, uint32_t *paddr_out,
 
     startup_size = ldl_le_p(img + 0x20);
     stored = QEMU_ALIGN_DOWN(LOW_BASE + LOW_SIZE - len, MiB);
+    if (ldl_le_p(img + 0x18) + ldl_le_p(img + 0x1c) + MiB > stored) {
+        if (!in_flash) {
+            error_report("mmi3g: the IFS is too large to boot with -kernel");
+            exit(1);
+        }
+        stored = in_flash;
+    }
     stl_le_p(img + 0x28, stored + startup_size);
 
     stw_le_p(img + 0x40, STARTUP_INFO_MEM);
@@ -101,7 +108,7 @@ static uint32_t load_ifs(const char *file)
         error_report("mmi3g: '%s' is not an IFS image", file);
         exit(1);
     }
-    entry = prepare_ifs(img, len, &paddr, &stored);
+    entry = prepare_ifs(img, len, 0, &paddr, &stored);
     rom_add_blob_fixed("ifs", img, len, paddr);
     rom_add_blob_fixed("ifs-stored", img, len, stored);
     return entry;
@@ -137,22 +144,25 @@ static void mmi3g_reset(void *opaque)
     cpu_reset(CPU(b->cpu));
     if (b->flash) {
         g_autofree uint8_t *img = NULL;
-        uint32_t paddr, stored;
+        uint32_t paddr, stored, off = b->ifs_root;
         gsize len;
 
-        img = flash_ifs(b->flash, b->ifs_root, &len);
+        img = flash_ifs(b->flash, off, &len);
         if (!img) {
-            img = flash_ifs(b->flash, FLASH_IFS_EMG, &len);
+            off = FLASH_IFS_EMG;
+            img = flash_ifs(b->flash, off, &len);
         }
         if (!img) {
             error_report("mmi3g: no bootable IFS in flash");
             exit(1);
         }
-        b->entry = prepare_ifs(img, len, &paddr, &stored);
+        b->entry = prepare_ifs(img, len, off, &paddr, &stored);
         address_space_write(&address_space_memory, paddr,
                             MEMTXATTRS_UNSPECIFIED, img, len);
-        address_space_write(&address_space_memory, stored,
-                            MEMTXATTRS_UNSPECIFIED, img, len);
+        if (stored != off) {
+            address_space_write(&address_space_memory, stored,
+                                MEMTXATTRS_UNSPECIFIED, img, len);
+        }
     }
     b->cpu->env.pc = b->entry;
 }

@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: fprintf=0x0804557c _Stderr=0x08380678 __gxx_personality_sj0=0x08045c24 _Unwind_SjLj_Register=0x08295200 _Unwind_SjLj_Resume=0x082958a0 _Unwind_SjLj_Unregister=0x082952a0 */
+#include "nvaudio_line.h"
+
 __asm__(".set _ZN8nv_propsC1Ev, FUN_0804fb50\n.set _ZN8nv_propsD1Ev, FUN_0804fae8");
 
 struct dbg {
@@ -16,7 +18,7 @@ struct dbg {
     else \
         DBG->verbose = DBG->verbose
 
-#define NV_ASSERT(c, s, l) if (c) {} else (void)(fprintf(_Stderr, "%s:%d: NV_ASSERT failed: %s\n", src_file, l, s) && --*(volatile int *)0)
+#define NV_ASSERT(c, s, l) if (c) {} else (void)(fprintf(_Stderr, "%s:%d: NV_ASSERT failed: %s\n", src_file, LINE(l), s) && --*(volatile int *)0)
 
 struct nv_props {
     int x0;

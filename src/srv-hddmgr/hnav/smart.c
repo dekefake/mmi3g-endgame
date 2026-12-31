@@ -131,6 +131,10 @@ int smartReadInfo(eide_t *eide, smart_info_t *info)
         if (!smartReadAttr(0xc2, buf, SMART_ATTRIBUTE, NULL, smartData, sizeof(smartData))) {
             missing++;
         } else {
+#ifdef OLD_HDDMGR
+            cur.temp = buf[4] * 10;
+            cur.maxTemp = buf[9] * 10;
+#else
             cur.temp = buf[4];
             if (cur.temp & 0x80)
                 cur.temp |= 0xffffff00;
@@ -139,11 +143,16 @@ int smartReadInfo(eide_t *eide, smart_info_t *info)
             if (cur.maxTemp & 0x80)
                 cur.maxTemp |= 0xffffff00;
             cur.maxTemp *= 10;
+#endif
         }
     } else {
         if (!smartReadAttr(0xc2, buf, SMART_RAW_BYTES, NULL, smartData, sizeof(smartData))) {
             missing++;
         } else {
+#ifdef OLD_HDDMGR
+            cur.temp = ((buf[5] << 8) + buf[4]) * 10;
+            cur.maxTemp = ((buf[3] << 8) + buf[2]) * 10;
+#else
             cur.temp = buf[5] << 8 | buf[4];
             if (cur.temp & 0x8000)
                 cur.temp |= 0xffff0000;
@@ -152,6 +161,7 @@ int smartReadInfo(eide_t *eide, smart_info_t *info)
             if (cur.maxTemp & 0x8000)
                 cur.maxTemp |= 0xffff0000;
             cur.maxTemp *= 10;
+#endif
         }
     }
     if (cur.loadedHours != -1 && cur.powerOnHours != -1) {

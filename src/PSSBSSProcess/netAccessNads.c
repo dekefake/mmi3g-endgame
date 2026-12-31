@@ -17,7 +17,7 @@ struct NetAccessNad {
 
 struct NetAccessCmd netAccess_ac75Cmds[] = {
     { 100, "AT\r", "OK", 1, 1 },
-#ifdef HNAV_US
+#ifdef OLD_SERVICES
     { 100, "AT+GMR\r", "REVISION", 0, 2 },
     { 100, "ATI255\r", "EC ", 0, 3 },
     { 100, "AT^SCFG=\"Misc/CId\"\r", "^SCFG: \"Misc/CId\",\"", 0, 4 },

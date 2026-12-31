@@ -1,0 +1,23 @@
+drop VolumeAccessController/PHONE_ACCESS =2af523a2
+drop VolumeAccessController/isPhoneCallEnabled() =64ed62f3
+add after VolumeAccessController/SDS_ACCESS
++    private static final int RT_ACCESS = 4;
+edit VolumeAccessController/updateAccess(int, int)
+-            case 113: 
++            case 113: {
++                this.updateBlockEntryConnections(n, n2);
++                bl = this.updateTrackedConnections(n, n2);
++                n3 = 31;
++                break;
++            }
+@@
+             case 117: {
+                 bl = this.updateTrackedConnections(n, n2);
+-                n3 = 31;
++                n3 = 23;
+                 break;
+@@
+-                this.volumeModelGroup.add(this.tone.modelBank.volumeTelCallRange);
+-                this.updateSliderAccess(this.tone.modelBank.volumeTelCallRange, this.rtBlockCount, n2);
+@@
+-        this.volumeModelGroup.remove(this.tone.modelBank.volumeTelCallRange);

@@ -1,0 +1,57 @@
+drop DSIHandler/hddScanPassAllCompleted =ad87f4b4
+drop DSIHandler/setHDD(long, long, boolean) =5fd43c90
+drop DSIHandler/isHDDScanPassAllCompleted() =392c6a2c
+add after DSIHandler/unregisterDSI(DSIMediaRecorder)
++    public void setHDD(long l, long l2) {
++        if (l != this.targetDeviceID || l2 != this.targetMediaID) {
++            try {
++                this.transCtrl.logger.dsi.log(10000000, 131946, l, l2);
++                this.dsi.setTargetMedia(l, l2);
++                this.targetDeviceID = l;
++                this.targetMediaID = l2;
++            }
++            catch (DSINonFatalException dSINonFatalException) {
++                this.transCtrl.logger.dsi.log(10000, 131947, (Throwable)dSINonFatalException);
++            }
++            catch (DSIFatalException dSIFatalException) {
++                this.transCtrl.logger.dsi.log(10000, 131948, (Throwable)dSIFatalException);
++            }
++        }
++    }
+drop DSIHandler/MediaRecorderDSIListener/updateListSize(long, int, int) =8dc3513e
+drop DSIHandler/MediaRecorderDSIListener/updateImportSummary(long, long, long, long, int) =6031448b
+replace DSIHandler/MediaRecorderDSIListener/updateListSize(long, int) =6950f626
++        public void updateListSize(long l, int n) {
++            long l2 = l & 0xFFFFFFFL;
++            ((DSIHandler)DSIHandler.this).transCtrl.logger.dsi.log(10000000, 131999, l2);
++            if (DSIHandler.this.isUpdateValid(8, n)) {
++                DSIHandler.this.listEntryIDAnchorsSupported = (l & 0x20000000L) == 0L;
++                if (DSIHandler.this.mediaChanging) {
++                    ((DSIHandler)DSIHandler.this).transCtrl.logger.dsi.log(10000000, 131996, l2);
++                } else if (DSIHandler.this.folderChanging) {
++                    ((DSIHandler)DSIHandler.this).transCtrl.logger.dsi.log(10000000, 131997, l2);
++                } else if (DSIHandler.this.transCtrl.isTransferRunning()) {
++                    ((DSIHandler)DSIHandler.this).transCtrl.logger.dsi.log(10000000, 131998, l2);
++                    ((DSIHandler)DSIHandler.this).transCtrl.transList.setListLength(l2);
++                } else {
++                    ((DSIHandler)DSIHandler.this).transCtrl.transList.setListLength(l2);
++                    if (!((DSIHandler)DSIHandler.this).transCtrl.srcList.isActiveSrcScanCompleted() || DSIHandler.this.transCtrl.getTransferMode() == 2 && !((DSIHandler)DSIHandler.this).transCtrl.srcList.isActiveSrcScanAllCompleted()) {
++                        return;
++                    }
++                    if (l2 > 0L) {
++                        if (l2 > 100L) {
++                            if (((DSIHandler)DSIHandler.this).transCtrl.transList.getPreviousSubfolderID() != 0L) {
++                                DSIHandler.this.requestTransferList(((DSIHandler)DSIHandler.this).transCtrl.transList.getPreviousSubfolderID(), ((DSIHandler)DSIHandler.this).transCtrl.transList.getPreviousSubfolderType(), 0, 50L);
++                            } else {
++                                DSIHandler.this.requestTransferList(0L, -1, 0, 50L);
++                            }
++                        } else {
++                            DSIHandler.this.requestTransferList(0L, -1, 0, l2);
++                        }
++                    } else {
++                        ((DSIHandler)DSIHandler.this).transCtrl.transList.clear();
++                        DSIHandler.this.folderChanged = false;
++                    }
++                }
++            }
++        }

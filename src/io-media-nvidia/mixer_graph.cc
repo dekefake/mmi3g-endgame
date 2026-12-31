@@ -73,8 +73,13 @@ extern char nvidia_mutex[] __asm__("nvidia_mutex");
 
 extern const char msg_init_in[] = "mixer_init: IN";
 extern const char msg_built[] = "\n\nio-media-nvidia built: %s %s  against %s\n\n";
+#ifdef OLD_NVAUDIO
+extern const char build_date[] = "Jan 12 2009";
+extern const char build_time[] = "11:05:21";
+#else
 extern const char build_date[] = "Mar  4 2009";
 extern const char build_time[] = "16:48:41";
+#endif
 extern const char build_tree[] = "Official Tree";
 extern const char msg_verbose[] = "nv_global.verbose = %d\n\n";
 extern const char msg_routes_init[] = "routes_init";

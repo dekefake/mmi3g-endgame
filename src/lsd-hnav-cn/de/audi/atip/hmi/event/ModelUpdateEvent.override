@@ -1,0 +1,3 @@
+edit ModelUpdateEvent/toString()
+-        return "de.audi.atip.hmi.event.ModelUpdateEvent: [" + this.getPosted() + "] modelId = " + this.getModelId() + " modelType = " + this.modelType2Text() + " (" + this.getModelType() + ") updateType = " + this.updateType2Text() + " (" + this.getUpdateType() + ")";
++        return "ModelUpdateEvent: modelId = " + this.getModelId() + " modelType = " + this.modelType2Text() + " (" + this.getModelType() + ") updateType = " + this.updateType2Text() + " (" + this.getUpdateType() + ")";

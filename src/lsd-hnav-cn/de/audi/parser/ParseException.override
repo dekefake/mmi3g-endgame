@@ -1,0 +1,16 @@
+drop ParseException/serialVersionUID =f5681209
+drop ParseException/tokenIndex =e4e484e5
+drop ParseException/ParseException(String, int) =f3e0fe2b
+drop ParseException/getTokenIndex() =f66305b7
+add first ParseException
++    private int line = -1;
++    private String file;
++    public ParseException(String string, String string2, int n) {
++        this(string);
++        this.line = n;
++    }
+edit ParseException/getMessage()
+         String string = super.getMessage();
++        if (this.line != -1) {
++            string = string + "(" + this.file + " in line: " + this.line + ")";
++        }

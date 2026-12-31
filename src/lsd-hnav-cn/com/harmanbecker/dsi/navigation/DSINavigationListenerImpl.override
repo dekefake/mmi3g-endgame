@@ -1,0 +1,156 @@
+edit DSINavigationListenerImpl/updateRrdCalculationInfo(DSIStream)
+-        int[] elementIntArray_;
+-        int[] elementIntArray = elementIntArray_ = dsiStream.getElementIntArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
++        final int[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiNavigationListener.updateRrdCalculationInfo(elementIntArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateRrdCalculationInfo' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiNavigationListener.updateRrdCalculationInfo(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateRrdCalculationInfo' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSINavigationListenerImpl/updateRgiString(DSIStream)
+-        short[] elementShortArray_;
+-        short[] elementShortArray = elementShortArray_ = dsiStream.getElementShortArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final short[] array = new short[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementShort();
++            }
++        }
++        final short[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiNavigationListener.updateRgiString(elementShortArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateRgiString' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiNavigationListener.updateRgiString(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateRgiString' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSINavigationListenerImpl/updateNavMedia(DSIStream)
+-        String[] elementStringArray_;
+-        String[] elementStringArray = elementStringArray_ = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiNavigationListener.updateNavMedia(elementStringArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateNavMedia' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiNavigationListener.updateNavMedia(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateNavMedia' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSINavigationListenerImpl/updateAvailableLanguages(DSIStream)
+-        String[] elementStringArray_;
+-        String[] elementStringArray = elementStringArray_ = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final String[] array2 = array;
++        final int elementInt2 = dsiStream.getElementInt();
+@@
+-                        super.t1 = this.getTimeMSec();
+-                        dsiNavigationListener.updateAvailableLanguages(elementStringArray, elementInt);
+-                        super.dt = this.getDelayMSec(super.t1);
+-                        this.DBG("process duration of callback method 'updateAvailableLanguages' : " + String.valueOf(super.dt) + " msec");
+-                        if (500L < super.dt) {
+-                            if (1000L < super.dt) {
++                        this.t1 = this.getTimeMSec();
++                        dsiNavigationListener.updateAvailableLanguages(array2, elementInt2);
++                        this.dt = this.getDelayMSec(this.t1);
++                        this.DBG("process duration of callback method 'updateAvailableLanguages' : " + String.valueOf(this.dt) + " msec");
++                        if (!(500L >= this.dt)) {
++                            if (1000L < this.dt) {
+edit DSINavigationListenerImpl/liCurrentState(DSIStream)
+-        final int[] elementIntArray = dsiStream.getElementIntArray();
++        final int elementInt = dsiStream.getElementInt();
++        final int[] array = new int[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementInt();
++            }
++        }
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int j = 0; j < super.listeners.size(); ++j) {
+@@
+-                dsiNavigationListener = (DSINavigationListener)super.listeners.get(i);
++                dsiNavigationListener = (DSINavigationListener)super.listeners.get(j);
+@@
+-                        dsiNavigationListener.liCurrentState(elementBoolean, locationImpl, elementBoolean2, elementBoolean3, elementBoolean4, elementIntArray, elementLong);
++                        dsiNavigationListener.liCurrentState(elementBoolean, locationImpl, elementBoolean2, elementBoolean3, elementBoolean4, array, elementLong);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(j);
+edit DSINavigationListenerImpl/sdsFileInfoResult(DSIStream)
+-        final String[] elementStringArray = dsiStream.getElementStringArray();
+-        final String[] elementStringArray2 = dsiStream.getElementStringArray();
+@@
+         final int elementInt = dsiStream.getElementInt();
++        final String[] array = new String[elementInt];
++        if (null != array) {
++            for (int i = 0; i < elementInt; ++i) {
++                array[i] = dsiStream.getElementString();
++            }
++        }
++        final int elementInt2 = dsiStream.getElementInt();
++        final String[] array2 = new String[elementInt2];
++        if (null != array2) {
++            for (int j = 0; j < elementInt2; ++j) {
++                array2[j] = dsiStream.getElementString();
++            }
++        }
++        final int elementInt3 = dsiStream.getElementInt();
+@@
+-        for (int i = 0; i < super.listeners.size(); ++i) {
++        for (int k = 0; k < super.listeners.size(); ++k) {
+@@
+-                dsiNavigationListener = (DSINavigationListener)super.listeners.get(i);
++                dsiNavigationListener = (DSINavigationListener)super.listeners.get(k);
+@@
+-                        dsiNavigationListener.sdsFileInfoResult(elementStringArray, elementStringArray2, elementInt);
++                        dsiNavigationListener.sdsFileInfoResult(array, array2, elementInt3);
+@@
+-                final DSIListener dsiListener = (DSIListener)super.listeners.get(i);
++                final DSIListener dsiListener = (DSIListener)super.listeners.get(k);

@@ -1,0 +1,4 @@
+replace StorageNaviKeys/DEFAULT_POI_CATEGORIES =2c00264e
++    public static final int[] DEFAULT_POI_CATEGORIES = null;
+replace StorageNaviKeys/DEFAULT_POI_CATEGORY_VISIBLE =0b0d0929
++    public static final int[] DEFAULT_POI_CATEGORY_VISIBLE = null;

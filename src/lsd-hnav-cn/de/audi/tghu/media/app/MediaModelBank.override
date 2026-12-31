@@ -1,0 +1,67 @@
+drop MediaModelBank/SCHLEUTER_DISPLAY_MODE_CHOICE =cec41cd9
+drop MediaModelBank/SCHLEUTER_SOURCE_LIST =217e8bd8
+drop MediaModelBank/schleuterDisplayModeChoice =8b828e07
+drop MediaModelBank/schleuterSourceList =f9f55b15
+add after MediaModelBank/CDDA_TEXT_CHOICE
++    public static final int COMBI_ACTIVE_MEDIA_LABEL = 20374;
+add after MediaModelBank/COMBI_DATA_FAST_SCROLLING_TRIGGER_BUTTON
++    public static final int COMBI_DATA_FILENAME_LABEL = 20375;
+add after MediaModelBank/COMBI_MEDIA_LIST_AUTOEXIT_BUTTON
++    public static final int COMBI_MEDIA_NAME_LABEL = 20376;
++    public static final int COMBI_T_V_ACTIVE_STATION_LABEL = 20373;
++    public static final int COMBI_TRACK_NAME_LABEL = 20372;
+replace MediaModelBank/DELETE_SCAN_PASS_ALL_COMPLETE_CHOICE =7a44b061
++    public static final int DELETE_SCAN_PASS_ALL_COMPLETE_CHOICE = 20378;
+add after MediaModelBank/TV_ACTIVE_STATION_LABEL
++    public static final int TV_ACTIVE_STATION_COMBI_LABEL = 20370;
+add after MediaModelBank/TV_CURRENT_STATION_SAVE_INDEX_LABEL
++    public static final int TV_DATA_BROADCAST_ACTIVE_CHOICE = 20377;
+add after MediaModelBank/TV_EPG_DETAILS_BUTTON
++    public static final int TV_EPG_DETAILS_SHORT_INFO_LABEL = 20371;
+add after MediaModelBank/cddaTextChoice
++    public LabelModelApp combiActiveMediaLabel = new LabelModel(20374);
+add after MediaModelBank/combiDataFastScrollingTriggerButton
++    public LabelModelApp combiDataFilenameLabel = new LabelModel(20375);
+add after MediaModelBank/combiMediaListAutoexitButton
++    public LabelModelApp combiMediaNameLabel = new LabelModel(20376);
++    public LabelModelApp combiTVActiveStationLabel = new LabelModel(20373);
++    public LabelModelApp combiTrackNameLabel = new LabelModel(20372);
+replace MediaModelBank/deleteScanPassAllCompleteChoice =6b40ded3
++    public ChoiceModelApp deleteScanPassAllCompleteChoice = new ChoiceModel(20378);
+add after MediaModelBank/tvActiveStationLabel
++    public LabelModelApp tvActiveStationCombiLabel = new LabelModel(20370);
+add after MediaModelBank/tvCurrentStationSaveIndexLabel
++    public ChoiceModelApp tvDataBroadcastActiveChoice = new ChoiceModel(20377);
+replace MediaModelBank/tvDatabroadcastRange =bf7ce409
++    public RangeModelApp tvDatabroadcastRange = new RangeModel(20355, 20153);
+add after MediaModelBank/tvEpgDetailsButton
++    public LabelModelApp tvEpgDetailsShortInfoLabel = new LabelModel(20371);
+edit MediaModelBank/MediaModelBank()
+-        super(2, 373, 318);
++        super(2, 379, 324);
+@@
+         this.models[25] = (HMIModel)((Object)this.cddaTextChoice);
++        this.models[374] = (HMIModel)((Object)this.combiActiveMediaLabel);
+@@
+         this.models[334] = (HMIModel)((Object)this.combiDataFastScrollingTriggerButton);
++        this.models[375] = (HMIModel)((Object)this.combiDataFilenameLabel);
+@@
+         this.models[248] = (HMIModel)((Object)this.combiMediaListAutoexitButton);
++        this.models[376] = (HMIModel)((Object)this.combiMediaNameLabel);
++        this.models[373] = (HMIModel)((Object)this.combiTVActiveStationLabel);
++        this.models[372] = (HMIModel)((Object)this.combiTrackNameLabel);
+@@
+-        this.models[370] = (HMIModel)((Object)this.deleteScanPassAllCompleteChoice);
++        this.models[378] = (HMIModel)((Object)this.deleteScanPassAllCompleteChoice);
+@@
+-        this.models[372] = (HMIModel)((Object)this.schleuterDisplayModeChoice);
+-        this.models[371] = (HMIModel)((Object)this.schleuterSourceList);
+@@
+         this.models[184] = (HMIModel)((Object)this.tvActiveStationLabel);
++        this.models[370] = (HMIModel)((Object)this.tvActiveStationCombiLabel);
+@@
+         this.models[293] = (HMIModel)((Object)this.tvCurrentStationSaveIndexLabel);
++        this.models[377] = (HMIModel)((Object)this.tvDataBroadcastActiveChoice);
+@@
+         this.models[253] = (HMIModel)((Object)this.tvEpgDetailsButton);
++        this.models[371] = (HMIModel)((Object)this.tvEpgDetailsShortInfoLabel);

@@ -1,0 +1,3 @@
+edit AbstractMediaSource/isReadyForAudio()
+-        return this.isLoaded() && this.error == 0;
++        return this.isLoaded();

@@ -1,0 +1,103 @@
+drop import de.audi.tghu.dsitrace.appender.DefaultAppenderDelegate =a234f26a
+drop import de.audi.tghu.dsitrace.appender.AsyncAppenderDelegate =54b871ad
+drop TraceActivator/m_AppenderDelegate =17000708
+drop TraceActivator/stats =a2043f9f
+drop TraceActivator/proxyServiceRegistrationMapLock =afcdfbae
+drop TraceActivator/proxyServiceRegistrationMap =cc6d979a
+drop TraceActivator/getTraceStats() =afcccac2
+drop TraceActivator/createDelegate(ITraceAppender[], TraceStats) =b1a3b069
+drop TraceActivator/setExtensionPointRegistryOnAppenders(IExtensionPointRegistry) =833f3a61
+drop TraceActivator/createInternalEvent(String) =b0b9db5a
+edit TraceActivator/TraceActivator()
+-        this.stats = null;
+-        this.proxyServiceRegistrationMapLock = new Object();
+-        this.proxyServiceRegistrationMap = new HashtableOfInt();
+edit TraceActivator/start(BundleContext)
+-        long currentTimeMillis = -1L;
+-        if (TraceServerLog.VERBOSE) {
+-            currentTimeMillis = System.currentTimeMillis();
+-            TraceServerLog.verbose("STARTING bundle " + context.getBundle().getLocation());
+-        }
+@@
+-        this.m_AppenderDelegate = null;
+@@
+-        if (TraceConfigurator.DEACTIVATED) {
+-            if (TraceServerLog.VERBOSE) {
+-                final long n = System.currentTimeMillis() - currentTimeMillis;
+-                TraceServerLog.verbose("Trace deactivated!\nBundleActivator duration: " + n + " ms");
+-            }
+-            return;
+-        }
+@@
+-            if (this.m_Config.getBooleanOption("option.TraceStats")) {
+-                this.stats = new TraceStats();
+-            }
+-            this.m_AppenderDelegate = this.createDelegate(this.m_Appenders, this.stats);
+@@
+-        this.setExtensionPointRegistryOnAppenders(this);
+@@
+-        if (TraceServerLog.VERBOSE) {
+-            final long n2 = System.currentTimeMillis() - currentTimeMillis;
+-            TraceServerLog.verbose("DSITracer (BundleActivator) started in " + n2 + " ms.");
+         }
+-    }
+edit TraceActivator/printSysProperties(PrintWriter)
+-    void printSysProperties(final PrintWriter printWriter) {
++    private void printSysProperties(final PrintWriter printWriter) {
+replace TraceActivator/unregisterTraceService(BundleContext, ServiceReference) =3a412d82
++    protected void unregisterTraceService(final BundleContext bundleContext, final ServiceReference obj) {
++    }
+edit TraceActivator/registerTraceService(BundleContext, ServiceReference, Object)
+-                final ServiceRegistration registerService = bundleContext.registerService(str, traceProxy, (Dictionary)hashtable);
+-                try {
+-                    final String s3 = (String)obj.getProperty("trace.proxyId");
+-                    final int int1 = Integer.parseInt(s3);
+-                    if (int1 > 0) {
+-                        synchronized (this.proxyServiceRegistrationMapLock) {
+-                            this.proxyServiceRegistrationMap.put(int1, registerService);
+-                        }
+-                    }
+-                }
+-                catch (final Throwable t) {
+-                    this.logError("cannot store ServiceRegistration map of TraceProxy " + str, null);
+-                }
++                bundleContext.registerService(str, traceProxy, (Dictionary)hashtable);
+replace TraceActivator/callAppenders(ITraceEvent) =e306ddde
++    public void callAppenders(final ITraceEvent traceEvent) {
++        if (this.m_Appenders != null) {
++            final int length = this.m_Appenders.length;
++            ITraceAppender traceAppender;
++            for (int i = 0; i < length; ++i) {
++                traceAppender = this.m_Appenders[i];
++                traceAppender.doAppend(traceEvent);
++            }
++        }
++    }
+replace TraceActivator/removeAllAppenders() =fce52339
++    public void removeAllAppenders() {
++        if (this.m_Appenders != null) {
++            final int length = this.m_Appenders.length;
++            for (int i = 0; i < length; ++i) {
++                try {
++                    this.m_Appenders[i].close();
++                }
++                catch (final Throwable t) {
++                    this.logError("Closing appender " + this.m_Appenders[i].getName() + " failed", t);
++                }
++            }
++            this.m_Appenders = null;
++        }
++    }
+edit TraceActivator/printConfiguration(PrintWriter)
+-        if (this.stats != null) {
+-            printWriter.println("collecting trace statistics");
+-        }
+replace TraceActivator/class IDGenerator =337e3b15
++    private static final class IDGenerator
++    {
+edit TraceActivator/IDGenerator/IDGenerator()
+-            this.nId = 0;
++            this.nId = -1;
+replace TraceActivator/class InternalTraceEvent =ef8cdd5f
++    private static class InternalTraceEvent implements ITraceEvent
++    {

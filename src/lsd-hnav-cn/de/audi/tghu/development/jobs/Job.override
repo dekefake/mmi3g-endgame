@@ -1,0 +1,5 @@
+edit Job/perform()
+-        Throwable throwable;
+@@
+-            throwable = null;
++            Throwable throwable = null;

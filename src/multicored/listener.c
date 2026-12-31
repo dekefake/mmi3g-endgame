@@ -191,3 +191,29 @@ conn_socket_t *listener_create(int port, int (*accepted)(mc_config_t *, conn_soc
     sock->activate = listener_activate;
     return sock;
 }
+
+#ifdef OLD_MULTICORED
+int module_get_symbol(int id, void *value)
+{
+    int ret = -1;
+
+    if (value != NULL) {
+        switch (id) {
+        case 0:
+            ret = 4;
+            MC_DEBUG(0, 0x100000, "get_sym id %d, p == 0x%08x, r == %d\n", id, mc_state.f0[0], ret);
+            memcpy(value, &mc_state.f0[0], 4);
+            break;
+        case 1:
+            ret = 4;
+            MC_DEBUG(0, 0x100000, "get_sym id %d, p == 0x%08x, r == %d\n", id, mc_state.f0[1], ret);
+            memcpy(value, &mc_state.f0[1], 4);
+            break;
+        default:
+            MC_DEBUG(0, 0x100000, "unknown id %d\n", id);
+            break;
+        }
+    }
+    return ret;
+}
+#endif

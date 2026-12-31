@@ -1,0 +1,24 @@
+drop AbstractMultiMediaSource/MultiMediaDSIListener/updateListSize(long, int, int) =e14e4c73
+drop AbstractMultiMediaSource/MultiMediaDSIListener/updatePlayPosition(long, int, int, int) =f4ff2070
+replace AbstractMultiMediaSource/MultiMediaDSIListener/updateListSize(long, int) =6950f626
++        public void updateListSize(long l, int n) {
++            if (AbstractMultiMediaSource.this.isDSIUpdateRelevant("track list size update", false, 21, n)) {
++                if (AbstractMultiMediaSource.this.isEmpty()) {
++                    ((AbstractMultiMediaSource)AbstractMultiMediaSource.this).logger.dsi.log(10000000, 131875, (Object)AbstractMultiMediaSource.this.srcName);
++                } else {
++                    AbstractMultiMediaSource.this.trackListLength = l & 0xFFFFFFFL;
++                    if (AbstractMultiMediaSource.this.srcListener != null) {
++                        AbstractMultiMediaSource.this.srcListener.updateListSize(l, n);
++                    }
++                }
++            }
++        }
+drop AbstractMultiMediaSource/DSIEventDispatcher/updateListSize(long, int, int) =73d9ff4b
+drop AbstractMultiMediaSource/DSIEventDispatcher/updatePlayPosition(long, int, int, int) =f4ff2070
+replace AbstractMultiMediaSource/DSIEventDispatcher/updateListSize(long, int) =6950f626
++        public void updateListSize(long l, int n) {
++            AbstractMultiMediaSource abstractMultiMediaSource;
++            if (!this.isBlockedByReset() && this.activeMMSource > -1 && (abstractMultiMediaSource = multiMediaSource[this.activeMMSource]) != null) {
++                abstractMultiMediaSource.srcDSIListener.updateListSize(l, n);
++            }
++        }

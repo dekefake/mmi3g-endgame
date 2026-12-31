@@ -1,0 +1,8 @@
+replace AbstractModel/changeState =c1e6c728
++    private int changeState;
+replace AbstractModel/getChangeState() =a4e63f87
++    public int getChangeState() {
++        synchronized (this.mutex) {
++            return this.changeState;
++        }
++    }

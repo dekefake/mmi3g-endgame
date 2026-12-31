@@ -23,7 +23,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(displayContext.id));
         buffer.append(":");
-        TransportUtils.packIntArray(buffer, displayContext.displayableList);
+        packIntArray(buffer, displayContext.displayableList);
         buffer.append("}");
     }
 

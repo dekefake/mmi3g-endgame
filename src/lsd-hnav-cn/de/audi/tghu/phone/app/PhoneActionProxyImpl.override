@@ -1,0 +1,19 @@
+edit PhoneActionProxyImpl/phoneToneSetupEntered()
+-        RingtoneHandler.getInstance().setRingtoneSelectMenuActive(true);
+edit PhoneActionProxyImpl/cancelRingingTone()
+-        RingtoneHandler.getInstance().setRingtoneSelectMenuActive(false);
+edit PhoneActionProxyImpl/enterTelApp()
+-        TelephoneListener telephoneListener = TelephoneListener.getInstance();
+-        CallStateHandler callStateHandler = telephoneListener.getCSHandler();
++        CallStateHandler callStateHandler = TelephoneListener.getInstance().getCSHandler();
+@@
+-        if (telephoneListener.isSwitchingPower()) {
+-            this.proxy.log(10000000, "enterTelApp: Phone is switching power, will NOT leave phone context after call activity!");
+-            callStateHandler.setLeavePhone(false);
+-        } else if (!phoneApplication.isAccepting()) {
+-            this.proxy.log(10000000, 197447);
++        if (!phoneApplication.isAccepting()) {
++            this.proxy.log(100000, 197447);
+@@
+-            this.proxy.log(10000000, 197448);
++            this.proxy.log(100000, 197448);

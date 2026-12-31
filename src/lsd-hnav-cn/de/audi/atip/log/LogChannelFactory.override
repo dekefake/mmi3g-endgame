@@ -1,0 +1,4 @@
+drop LogChannelFactory/log(LogEntry) =410ec2c3
+drop LogChannelFactory/deinit() =0c2cdeb5
+drop LogChannelFactory/addLogSink(LogSink) =436fcdaf
+drop LogChannelFactory/removeLogSink(LogSink) =c3a7c923

@@ -1,0 +1,677 @@
+drop import org.dsi.ifc.amfmtuner.AdditionalStationInfo =052e2f08
+drop import de.audi.tghu.tuner.app.amfm.HDStatusHandler =9fb059be
+add after import de.audi.tghu.tuner.app.amfm.GUIHandlerAMFM
++import de.audi.atip.interapp.AMFMStationInfo;
+drop StationListHandler/INDEX_PRESET_POS =838f3c04
+drop StationListHandler/INDEX_REGION_MARKER =360bac87
+drop StationListHandler/INDEX_TP =33a5c4c5
+drop StationListHandler/INDEX_HD_CHANNEL =2a36dba8
+drop StationListHandler/INDEX_HD_EXTENSION =9cf2eadd
+drop StationListHandler/INDEX_HD_COMBI_STATUS_ICON =2cdc73cc
+drop StationListHandler/INDEX_HD_COMBI_TAB =19c89ca4
+drop StationListHandler/INDEX_PRESET_POS_AM =9dd1a827
+drop StationListHandler/INDEX_HD_CHANNEL_AM =d931971c
+drop StationListHandler/INDEX_NAME_HD_AM =cc450385
+drop StationListHandler/INDEX_HD_COMBI_STATUS_ICON_AM =94770f25
+drop StationListHandler/INDEX_HD_COMBI_TAB_AM =db628a85
+drop StationListHandler/recordSetCellHD =e2cdfb3e
+drop StationListHandler/recordSetCellHDSub =976a5c68
+drop StationListHandler/recordSetCellHDMute =6f58c1cc
+drop StationListHandler/recordSetCellHDAM =77f1253d
+drop StationListHandler/hdExtensionAM =c1474575
+drop StationListHandler/combiHDSymbol =77e04536
+drop StationListHandler/combiHDMute =367c650c
+drop StationListHandler/combiHDTab =9fa883ae
+drop StationListHandler/switchHDMode(boolean) =f49eb44f
+drop StationListHandler/setHDStationInfo(Station, AdditionalStationInfo, boolean) =17cd11fc
+drop StationListHandler/getRSforHD(AdditionalStationInfo, int) =d449b4b0
+drop StationListHandler/removeHDSubchannels() =9cef258d
+drop StationListHandler/unblockList(boolean) =cfe1d275
+drop StationListHandler/isStationAsHdInList(int, long) =8cbd009e
+replace StationListHandler/NUMBER_OF_COLLS_FM =855872d1
++    public static final int NUMBER_OF_COLLS_FM = 13;
+replace StationListHandler/NUMBER_OF_COLLS_AM =1d4a6b3f
++    public static final int NUMBER_OF_COLLS_AM = 6;
+add after StationListHandler/currentRowId
++    private SimpleIntObjectMap frequencyNameMapping;
++    private Station[] actualFMStationlist;
++    private Station[] actualMWStationlist;
+edit StationListHandler/StationListHandler(GUIHandlerAMFM)
+         this.currentRowId = 20;
++        this.frequencyNameMapping = new SimpleIntObjectMap();
++        this.actualFMStationlist = null;
++        this.actualMWStationlist = null;
+@@
+-        this.fmContentModel = new BufferedFolderListContentModel(AbstractTuner.getModelPool().fmStationBufferedFolderList.getID());
++        this.fmContentModel = new BufferedFolderListContentModel(AbstractTuner.modelPool.fmStationBufferedFolderList.getID());
+@@
+             }
++            case 3: {
++                StationListHandler.recordSetCellFM = new IntegerListCell(4);
++                StationListHandler.recordSetCellAM = new IntegerListCell(2);
++                break;
++            }
++            case 2: {
++                StationListHandler.recordSetCellFM = new IntegerListCell(5);
++                StationListHandler.recordSetCellAM = new IntegerListCell(0);
++                break;
++            }
+             default: {
+@@
+-        AbstractTuner.getModelPool().fmStationBufferedFolderList.setRecordSetColumn(7);
+-        AbstractTuner.getModelPool().fmStationBufferedFolderList.setContentModel(this.fmContentModel);
+-        AbstractTuner.getModelPool().tunSetupFMFilterDeactivateChoice.setValue(1);
+-        AbstractTuner.getTunerSetup().setStationListSortModeFromPersistence(AbstractTuner.getStorage().loadStationSortMode(), this);
++        AbstractTuner.modelPool.fmStationBufferedFolderList.setRecordSetColumn(7);
++        AbstractTuner.modelPool.fmStationBufferedFolderList.setContentModel(this.fmContentModel);
++        AbstractTuner.modelPool.tunSetupFMFilterDeactivateChoice.setValue(1);
++        AbstractTuner.tunerSetup.setStationListSortModeFromPersistence(AbstractTuner.storage.loadStationSortMode(), this);
+edit StationListHandler/sortStationList(ListModelApp, boolean)
+-        try {
+-            if (listModelApp.isTransactionRunning()) {
+-                listModelApp.abortTransaction();
+-            }
+@@
+-            final ListCell[] array = new ListCell[20];
++        ListCell[] array = new ListCell[13];
+@@
+-        }
+-        catch (final Exception ex) {
+-            AbstractTuner.logTunerAmFmList.log(10000, ex);
+-        }
+-        finally {
+@@
+             listModelApp.endTransaction();
+-        }
+@@
+-            listModelApp.addHint(4);
+replace StationListHandler/setAMListContent(Station[], ListModelApp) =e777b484
++    private synchronized void setAMListContent(final Station[] array, final ListModelApp listModelApp) {
++        final ListCell[] array2 = new ListCell[6];
++        listModelApp.beginTransaction();
++        listModelApp.clear();
++        listModelApp.setSelected(-1);
++        for (int i = 0; i < array.length; ++i) {
++            if (Utilities.isNAR()) {
++                array[i].name = String.valueOf(array[i].frequency);
++            }
++            else {
++                String string = array[i].frequency + " kHz";
++                if (Utilities.isJapan()) {
++                    final String stationName = this.getStationName(array[i].frequency);
++                    if (!stationName.equals("")) {
++                        string = stationName;
++                    }
++                }
++                array[i].name = string;
++            }
++            final String string2 = Long.toString(array[i].frequency) + " kHz";
++            if (Utilities.isJapan()) {
++                if (!array[i].name.equals(string2)) {
++                    array2[0] = new TextListCell(array[i].name);
++                }
++                else {
++                    array2[0] = new TextListCell("");
++                }
++            }
++            else {
++                array2[0] = new TextListCell(array[i].name);
++            }
++            array2[1] = new IntegerListCell((int)array[i].frequency, 900000000);
++            if (array[i].frequency == this.guiHandler.tmpFrequency) {
++                array2[2] = new IntegerListCell(1);
++            }
++            else {
++                array2[2] = new IntegerListCell(0);
++            }
++            array2[3] = new ObjectListCell(array[i]);
++            if (Utilities.isJapan()) {
++                array2[4] = new TextListCell(string2);
++            }
++            else {
++                array2[4] = new TextListCell(Long.toString(array[i].frequency));
++            }
++            array2[5] = StationListHandler.recordSetCellAM;
++            listModelApp.addRow(array2);
++        }
++        listModelApp.endTransaction();
++    }
+edit StationListHandler/syncStationName(Station)
+-        if ((!station.rds || station.getName().trim().equals("")) && !Utilities.isNAR()) {
++        if (!(station.rds && !station.getName().trim().equals("") || Utilities.isNAR() || Utilities.isChina())) {
+@@
+-            final BufferedFolderListModelApp fmStationBufferedFolderList = AbstractTuner.getModelPool().fmStationBufferedFolderList;
++            BufferedFolderListModelApp fmStationBufferedFolderList = AbstractTuner.modelPool.fmStationBufferedFolderList;
+replace StationListHandler/setContentInnerFMList(Station[]) =d6fc39c3
++    private synchronized void setContentInnerFMList(final Station[] array) {
++        ListCell[] array2 = new ListCell[13];
++        int n = -1;
++        nameFreqMap.clear();
++        this.fmContentModel.beginTransaction();
++        this.fmContentModel.clear();
++        this.fmContentModel.setSelected(-1);
++        for (int i = 0; i < array.length; ++i) {
++            if (array[i] == null) continue;
++            if (AbstractListHandler.compareStation(array[i], AMFMTuner.activeStationFM) && n == -1) {
++                n = i;
++                array[i].name = AMFMTuner.activeStationFM.name;
++                if (Utilities.isChina() || Utilities.isJapan()) {
++                    String string3 = Utilities.kHzToMHz(array[i].frequency) + " MHz";
++                    if (array[i].name.equals(string3)) {
++                        array[i].name = "";
++                    }
++                }
++            }
++            array2[11] = new IntegerListCell(0);
++            array2[9] = new IntegerListCell((int)array[i].getFrequency());
++            array[i] = this.syncStationName(array[i]);
++            if (Utilities.isJapan()) {
++                Object object = this.frequencyNameMapping.get((int)array[i].frequency);
++                String name = "";
++                if (object != null) {
++                    name = (String)object;
++                    array[i].name = name;
++                }
++                array2[5] = new TextListCell(name);
++            } else {
++                array2[5] = new TextListCell(array[i].name);
++            }
++            String string = Utilities.kHzToMHz(array[i].frequency) + " MHz";
++            if (Utilities.isChina() || Utilities.isJapan()) {
++                array2[6] = new TextListCell(string);
++            } else {
++                array2[6] = new TextListCell(Utilities.kHzToMHz(array[i].frequency));
++            }
++            array2[3] = recordSetCellFM;
++            array2[4] = recordSetCellFM;
++            array2[2] = new IntegerListCell(0);
++            array2[1] = new IntegerListCell(0);
++            array2[0] = new IntegerListCell(this.getRowIdByStation(new TunerObjectContainer(3, array[i], 0, 0)));
++            nameFreqMap.put(string, array[i].getName());
++            array2[10] = new IntegerListCell(array[i].getPtyCode());
++            array2[8] = new IntegerListCell(array[i].getPi());
++            array2[7] = recordSetCellFM;
++            array2[12] = new ObjectListCell(array[i]);
++            this.fmContentModel.addRow(array2);
++        }
++        if (n == -1 && AMFMTuner.activeStationFM != null) {
++            array2[11] = new IntegerListCell(1);
++            array2[9] = new IntegerListCell((int)AMFMTuner.activeStationFM.getFrequency());
++            String string2 = Utilities.kHzToMHz(AMFMTuner.activeStationFM.frequency) + " MHz";
++            if (AMFMTuner.activeStationFM.name != null) {
++                String object = AMFMTuner.activeStationFM.getName();
++                if (Utilities.isNAR() && (object).equals(Utilities.kHzToMHz(AMFMTuner.activeStationFM.frequency))) {
++                    object = "";
++                }
++                String name = Utilities.kHzToMHz(AMFMTuner.activeStationFM.frequency) + " MHz";
++                if ((Utilities.isChina() || Utilities.isJapan()) && (object).equals(name)) {
++                    object = "";
++                }
++                array2[5] = new TextListCell(object);
++                if (Utilities.isChina() || Utilities.isJapan()) {
++                    array2[6] = new TextListCell(name);
++                } else {
++                    array2[6] = new TextListCell(Utilities.kHzToMHz(AMFMTuner.activeStationFM.frequency));
++                }
++                nameFreqMap.put(string2, AMFMTuner.activeStationFM.getName());
++                array2[10] = new IntegerListCell(AMFMTuner.activeStationFM.getPtyCode());
++                array2[8] = new IntegerListCell(AMFMTuner.activeStationFM.getPi());
++                array2[7] = recordSetCellFM;
++                array2[12] = new ObjectListCell(AMFMTuner.activeStationFM);
++                array2[3] = recordSetCellFM;
++                array2[4] = recordSetCellFM;
++                array2[2] = new IntegerListCell(0);
++                array2[1] = new IntegerListCell(0);
++                array2[0] = new IntegerListCell(this.getRowIdByStation(new TunerObjectContainer(3, AMFMTuner.activeStationFM, 0, 0)));
++                this.fmContentModel.addRow(array2);
++            }
++        }
++        this.fmContentModel.endTransaction();
++        this.sortStationList(this.fmContentModel, true);
++    }
+replace StationListHandler/handleHkNextPrev(boolean, boolean) =b27d09b5
++    public void handleHkNextPrev(boolean bl, boolean bl2) {
++        int n = 12;
++        ListModelApp listModelApp;
++        AbstractTuner.logTunerMain.log(1000000, 65767);
++        if (AbstractTuner.audio.activeEntCon != 13 && AbstractTuner.audio.activeEntCon != 14 && AbstractTuner.audio.activeEntCon != 12) {
++            AbstractTuner.logTunerMain.log(1000000, 65768);
++            return;
++        }
++        switch (AbstractTuner.bandState.getActiveTuner()) {
++            case 2: {
++                this.guiHandler.blockList();
++                listModelApp = AbstractTuner.modelPool.mwStationList;
++                n = 3;
++                break;
++            }
++            case 3: {
++                this.guiHandler.blockList();
++                listModelApp = AbstractTuner.modelPool.lwStationList;
++                n = 3;
++                break;
++            }
++            default: {
++                n = 12;
++                this.guiHandler.blockList();
++                listModelApp = this.fmContentModel;
++            }
++        }
++        int n2 = listModelApp.getSelected();
++        if (bl) {
++            if (n2 == 0) {
++                n2 = listModelApp.getLength() - 1;
++            } else if (n2 == -1) {
++                n2 = 0;
++            } else {
++                --n2;
++            }
++        } else if (n2 == listModelApp.getLength() - 1) {
++            n2 = 0;
++        } else if (n2 == -1) {
++            n2 = 0;
++        } else {
++            ++n2;
++        }
++        Station station = (Station)((ObjectListCell)listModelApp.getCell((int)n2, (int)n)).value;
++        AbstractTuner.storage.storeLastStation(station);
++        switch (station.waveband) {
++            case 1: {
++                AMFMTuner.activeStationFM = station;
++                break;
++            }
++            case 3: {
++                AMFMTuner.activeStationMW = station;
++                break;
++            }
++            case 4: {
++                AMFMTuner.activeStationLW = station;
++                break;
++            }
++            default:
++        }
++        if (bl2) {
++            listModelApp.resetHints();
++            listModelApp.addHint(1);
++        } else {
++            listModelApp.resetHints();
++            listModelApp.removeHint(1);
++        }
++        listModelApp.setSelected(n2);
++        this.guiHandler.setActiveStationValues(station, n2);
++        AMFMTuner.activeStation = station;
++        AbstractTuner.memoryState.highlightInMemoryList(station, true);
++        this.guiHandler.resetRadioText();
++        this.guiHandler.flushModelGroup();
++        listModelApp.resetHints();
++        AbstractTuner.amFmTuner.tuneStation(station.frequency, station.pi);
++    }
+edit StationListHandler/setStationList(int, Station[])
+-                final int selectStatus = TunerProxyManager.getInstance().getAmFmTuner().getSelectStatus();
+-                if (!this.fmStationListInitialized || this.stationListBlocked || selectStatus == 1) {
++                if (!this.fmStationListInitialized || this.stationListBlocked) {
+@@
+-                    if (selectStatus == 1) {
+-                        this.blockList();
+-                    }
+@@
+-                this.highlightStation(AMFMTuner.getActiveStationFM(), this.fmContentModel, false);
++                this.actualFMStationlist = array;
++                this.highlightStation(AMFMTuner.activeStationFM, this.fmContentModel, false);
+@@
+-                this.setAMListContent(array, AbstractTuner.getModelPool().mwStationList);
+-                if (!TunerStatus.scanModeIsActive) {
+-                    this.highlightStation(AMFMTuner.getActiveStationMW(), AbstractTuner.getModelPool().mwStationList, true);
++                this.setAMListContent(array, AbstractTuner.modelPool.mwStationList);
++                this.actualMWStationlist = array;
++                if (!TunerStatus.scanModeActive) {
++                    this.highlightStation(AMFMTuner.activeStationMW, AbstractTuner.modelPool.mwStationList, true);
+@@
+-                this.setAMListContent(array, AbstractTuner.getModelPool().lwStationList);
+-                if (!TunerStatus.scanModeIsActive) {
+-                    this.highlightStation(AMFMTuner.getActiveStationLW(), AbstractTuner.getModelPool().lwStationList, true);
++                this.setAMListContent(array, AbstractTuner.modelPool.lwStationList);
++                if (!TunerStatus.scanModeActive) {
++                    this.highlightStation(AMFMTuner.activeStationLW, AbstractTuner.modelPool.lwStationList, true);
+replace StationListHandler/removeTmpAddedStation(ListModelApp, int) =534c3b67
++    public synchronized int removeTmpAddedStation(ListModelApp listModelApp, int n) {
++        int n2;
++        switch (listModelApp.getID()) {
++            case 10152: {
++                n2 = 11;
++                break;
++            }
++            default: {
++                n2 = 2;
++            }
++        }
++        int n3 = listModelApp.getLength();
++        for (int i = 0; i < n3; ++i) {
++            if (i == n) continue;
++            try {
++                IntegerListCell integerListCell = (IntegerListCell)listModelApp.getCell(i, n2);
++                if (1 == integerListCell.getValue()) {
++                    if (listModelApp.getSelected() == i) {
++                        listModelApp.setSelected(-1);
++                    }
++                    listModelApp.removeRow(i);
++                    return i;
++                }
++            }
++            catch (ClassCastException classCastException) {
++                return -1;
++            }
++        }
++        return -1;
++    }
+edit StationListHandler/addToStationList(Station, ListModelApp, boolean)
+     public synchronized void addToStationList(final Station station, ListModelApp fmContentModel, final boolean b) {
++        AbstractTuner.logTunerMain.log(10000, "addToStationList Station %1", station);
+@@
+                 station.name = String.valueOf(station.frequency);
+             }
++            else if (Utilities.isJapan()) {
++                station.name = String.valueOf(station.frequency) + " kHz";
++                final String stationName = this.getStationName(station.frequency);
++                if (!stationName.equals("")) {
++                    station.name = stationName;
++                }
++            }
+             else {
+@@
+-        ListCell[] array;
+@@
+             fmContentModel = this.fmContentModel;
+-            try {
+@@
+-                fmContentModel.resetHints();
+-                fmContentModel.addHint(4);
+-                array = new ListCell[20];
++            final ListCell[] array = new ListCell[13];
+@@
+                 }
++            if (Utilities.isChina() || Utilities.isJapan()) {
++                array[6] = new TextListCell(Utilities.kHzToMHz(station.frequency) + " MHz");
++            }
++            else {
+                 array[6] = new TextListCell(Utilities.kHzToMHz(station.frequency));
++            }
+@@
+                 }
++            if (Utilities.isJapan()) {
++                final Object value = this.frequencyNameMapping.get((int)station.frequency);
++                if (value != null) {
++                    station.name = (String)value;
++                    array[5] = new TextListCell((String)value);
++                }
++                else {
++                    array[5] = new TextListCell(this.getStationName(station.frequency));
++                }
++            }
++            else {
+                 array[5] = new TextListCell(s);
+@@
+-                array[17] = ISimpleTuner.emptyTextListCell;
++            }
+@@
+-                array[16] = new IntegerListCell(1);
+@@
+-            }
+-            catch (final Exception ex) {
+-                AbstractTuner.logTunerAmFmList.log(10000, ex);
+-            }
+-            finally {
++            int selected = -1;
+@@
+-            }
+-            int selected = -1;
+@@
+                 final int length = fmContentModel.getLength();
+-                try {
+@@
+-                    AbstractTuner.logTunerAmFmList.log(10000000, "addToStationList highlight: %1", selected);
+@@
+-                }
+-                catch (final Exception ex3) {
+-                    AbstractTuner.logTunerAmFmList.log(10000, ex3);
+-                }
+-                finally {
+@@
+                 }
+             }
+-        }
+         else {
++            ListCell[] array2;
+             int removeTmpAddedStation = -1;
+-            try {
+@@
+-                array = new ListCell[11];
++            array2 = new ListCell[6];
++            final String string = Long.toString(station.frequency) + " kHz";
+@@
+-                    array[0] = new TextListCell(String.valueOf(station.frequency));
++                array2[0] = new TextListCell(String.valueOf(station.frequency));
++            }
++            else if (Utilities.isJapan()) {
++                if (station.name != null && !station.name.equals(string)) {
++                    array2[0] = new TextListCell(station.name);
++                }
+@@
+-                    array[0] = new TextListCell(station.frequency + " kHz");
++                array2[0] = new TextListCell(station.frequency + " kHz");
+@@
+-                array[1] = new IntegerListCell((int)station.frequency);
+-                array[2] = new IntegerListCell(1);
+-                array[3] = new ObjectListCell(station);
+-                array[4] = new TextListCell(Long.toString(station.frequency));
+-                array[5] = StationListHandler.recordSetCellAM;
+-                array[7] = new IntegerListCell(1);
+-                array[9] = ISimpleTuner.emptyTextListCell;
+-                array[10] = StationListHandler.combiHDTab;
++            array2[1] = new IntegerListCell((int)station.frequency);
++            array2[2] = new IntegerListCell(1);
++            array2[3] = new ObjectListCell(station);
++            if (Utilities.isJapan()) {
++                array2[4] = new TextListCell(string);
++            }
++            else {
++                array2[4] = new TextListCell(Long.toString(station.frequency));
++            }
++            array2[5] = StationListHandler.recordSetCellAM;
+@@
+-                    fmContentModel.addRow(array);
++                fmContentModel.addRow(array2);
+@@
+-                    fmContentModel.insertRow(length2, array);
++                fmContentModel.insertRow(length2, array2);
+@@
+-                    fmContentModel.addHint(4);
+-                    AbstractTuner.logTunerAmFmList.log(10000000, "StListHandl#addToStationList: insertAt+highlight %1", length2);
+@@
+-            }
+-            catch (final Exception ex4) {
+-                AbstractTuner.logTunerAmFmList.log(10000, ex4);
+-            }
+-            finally {
+@@
+                 fmContentModel.endTransaction();
+-            }
+             fmContentModel.resetHints();
+-            fmContentModel.addHint(4);
+         }
+@@
+-        if (!AbstractTuner.getModelPool().funcAMManRange.getPressed() && !AbstractTuner.getModelPool().funcFMManRange.getPressed()) {
++        if (!AbstractTuner.modelPool.funcAMManRange.getPressed() && !AbstractTuner.modelPool.funcFMManRange.getPressed()) {
+replace StationListHandler/highlightStation(Station, ListModelApp, boolean) =c6a80f16
++    public int highlightStation(Station station, ListModelApp listModelApp, boolean bl) {
++        int n2 = this.getIndexByStation(listModelApp, 0, station);
++        int n;
++        if (n2 == -1) {
++            n = AbstractTuner.bandState.getActiveTuner();
++            if (station.waveband == AbstractTuner.getWavebandByComponentId(n)) {
++                this.addToStationList(station, listModelApp, true);
++                this.guiHandler.flushModelGroup();
++                return -1;
++            }
++            AbstractTuner.logTunerMain.log(10000, "station is from band %1, but active is: %2", (long)station.waveband, (long)AbstractTuner.getWavebandByComponentId(n));
++            AbstractTuner.bandState.switchBand(n, false, false, false);
++        }
++        if (this.stationListBlocked && !bl) {
++            return -1;
++        }
++        n = -1;
++        int n3 = -1;
++        if (!listModelApp.isTransactionRunning()) {
++            listModelApp.resetHints();
++            listModelApp.beginTransaction();
++            n = this.removeTmpAddedStation(listModelApp, n2);
++            n3 = this.getIndexByStation(listModelApp, 0, station);
++            if (n != -1 && n <= n3) {
++                --n3;
++            }
++            listModelApp.setSelected(n3);
++            listModelApp.endTransaction();
++            AbstractTuner.logTunerHMI.log(10000000, 65771, (long)n2, (long)listModelApp.getID());
++            if (n != -1) {
++                TunerProxyManager.getInstance().getSDSHandler().updateTEFContent();
++            }
++        }
++        return n3;
++    }
+edit StationListHandler/init()
+-        switch (AbstractTuner.getBandState().getActiveTuner()) {
++        switch (AbstractTuner.bandState.getActiveTuner()) {
+@@
+-                this.initStationList(AbstractTuner.getBandState().getActiveTuner());
++                this.initStationList(AbstractTuner.bandState.getActiveTuner());
+edit StationListHandler/initStationList(int)
+-                if (this.fmContentModel.getMaxColumns() == 20) {
++                if (this.fmContentModel.getMaxColumns() == 13) {
+@@
+-                this.fmContentModel.setMaxColumns(20);
++                this.fmContentModel.setMaxColumns(13);
+@@
+-                if (AbstractTuner.getModelPool().mwStationList.getMaxColumns() == 11) {
++                if (AbstractTuner.modelPool.mwStationList.getMaxColumns() == 6) {
+@@
+-                AbstractTuner.getModelPool().mwStationList.setMaxRows(64);
+-                AbstractTuner.getModelPool().mwStationList.setMaxColumns(11);
++                AbstractTuner.modelPool.mwStationList.setMaxRows(64);
++                AbstractTuner.modelPool.mwStationList.setMaxColumns(6);
+@@
+-                if (AbstractTuner.getModelPool().lwStationList.getMaxColumns() == 11) {
++                if (AbstractTuner.modelPool.lwStationList.getMaxColumns() == 6) {
+@@
+-                AbstractTuner.getModelPool().lwStationList.setMaxRows(64);
+-                AbstractTuner.getModelPool().lwStationList.setMaxColumns(11);
++                AbstractTuner.modelPool.lwStationList.setMaxRows(64);
++                AbstractTuner.modelPool.lwStationList.setMaxColumns(6);
+@@
+-                if (AbstractTuner.getModelPool().swStationList.getMaxColumns() == 11) {
++                if (AbstractTuner.modelPool.swStationList.getMaxColumns() == 6) {
+@@
+-                AbstractTuner.getModelPool().swStationList.setMaxRows(64);
+-                AbstractTuner.getModelPool().swStationList.setMaxColumns(11);
++                AbstractTuner.modelPool.swStationList.setMaxRows(64);
++                AbstractTuner.modelPool.swStationList.setMaxColumns(6);
+add after StationListHandler/blockList()
++    public synchronized void unblockList() {
++        if (this.stationListBlocked) {
++            AbstractTuner.logTunerMain.log(1000000, 65773);
++            this.stationListBlocked = false;
++            this.guiHandler.cancelFMListBlockTimer();
++            this.guiHandler.blockUpdates = false;
++            if (this.blockedList != null) {
++                this.setStationList(this.blockedId, this.blockedList);
++                this.blockedId = 0;
++                this.blockedList = null;
++            }
++            if (this.blockedStation != null && AbstractTuner.bandState.getActiveTuner() == 1) {
++                this.guiHandler.setSelectedStation(this.blockedStation);
++                this.guiHandler.flushModelGroup();
++                this.blockedStation = null;
++            }
++        }
++    }
+edit StationListHandler/setSelectedInContentModel(int)
+-        AbstractTuner.logTunerAmFmList.log(10000000, "StListHandl#setSelectedInContentModel: index %1 ", selected);
+add after StationListHandler/setBlockedStation(Station)
++    public void setAMFMStationInfo(final AMFMStationInfo[] array) {
++        this.frequencyNameMapping = new SimpleIntObjectMap();
++        for (int i = 0; i < array.length; ++i) {
++            if (array[i].StationName != null && !array[i].StationName.equals("")) {
++                AbstractTuner.logTunerDd.log(100000000, "AMFMStationInfo: %1 - %2", array[i].StationName, array[i].Frequency);
++                this.frequencyNameMapping.add((int)array[i].Frequency, array[i].StationName);
++            }
++        }
++        if (this.actualFMStationlist != null) {
++            this.setStationList(10152, this.actualFMStationlist);
++        }
++        if (this.actualMWStationlist != null) {
++            this.setStationList(10066, this.actualMWStationlist);
++        }
++    }
++    public String getStationName(long l) {
++        Object object = this.frequencyNameMapping.get((int)l);
++        if (object != null) {
++            return (String)object;
++        }
++        return "";
++    }
+replace StationListHandler/static {} =73fca7b2
++    static {
++        StationListHandler.nameFreqMap = new HashMap();
++        StationListHandler.activeAlgo = 0;
++    }
+edit StationListHandler/SortAlgo1/compare(Object, Object)
+-        public int compare(final Object o, final Object o2) {
+-            final ListCell[] array = (ListCell[])(Object)o;
+-            final ListCell[] array2 = (ListCell[])(Object)o2;
+-            final ObjectListCell objectListCell = (ObjectListCell)array[12];
+-            final ObjectListCell objectListCell2 = (ObjectListCell)array2[12];
+-            this.station1 = (Station)objectListCell.value;
+-            this.station2 = (Station)objectListCell2.value;
++        public int compare(Object object, Object object2) {
++            this.station1 = (Station)object;
++            this.station2 = (Station)object2;
+@@
+-                        if (this.station2.name.trim().length() == 0) {
++                        if (this.station2.name.trim().equals("")) {
+@@
+-                if (this.station1.name.length() == 0 || this.station1.name.indexOf("MHz") != -1) {
++                if (this.station1.name.equals("") || this.station1.name.indexOf("MHz") != -1) {
+edit StationListHandler/SortAlgo2/compare(Object, Object)
+-            final ListCell[] array = (ListCell[])(Object)o;
+-            final ListCell[] array2 = (ListCell[])(Object)o2;
+-            final ObjectListCell objectListCell = (ObjectListCell)array[12];
+-            final ObjectListCell objectListCell2 = (ObjectListCell)array2[12];
+-            final Station station = (Station)objectListCell.value;
+-            final Station station2 = (Station)objectListCell2.value;
++            final Station station = (Station)o;
++            final Station station2 = (Station)o2;
+@@
+                 if (station2.pi == 0) {
+-                    return -1;
++                    return 1;
+replace StationListHandler/SortAlgo3/compare(Object, Object) =24f19bea
++        public int compare(Object object, Object object2) {
++            ListCell[] listCellArray = (ListCell[])object;
++            ListCell[] listCellArray2 = (ListCell[])object2;
++            ObjectListCell objectListCell = (ObjectListCell)listCellArray[12];
++            ObjectListCell objectListCell2 = (ObjectListCell)listCellArray2[12];
++            Station station = (Station)objectListCell.value;
++            Station station2 = (Station)objectListCell2.value;
++            return StationListHandler.getActiveSortAlgo().compare(station, station2);
++        }
+replace StationListHandler/SortAlgo4/compare(Object, Object) =4d341d5d
++        public int compare(Object object, Object object2) {
++            Station station = (Station)object;
++            Station station2 = (Station)object2;
++            if (station.frequency < station2.frequency) {
++                return -1;
++            }
++            if (station.frequency > station2.frequency) {
++                return 1;
++            }
++            return 0;
++        }

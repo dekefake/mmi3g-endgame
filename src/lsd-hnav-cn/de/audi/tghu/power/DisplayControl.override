@@ -1,0 +1,12 @@
+add after import org.dsi.ifc.displaymanagement.DSIDisplayManagementListener
++import de.audi.tghu.fwhmi.PwrMgrHMIService;
+edit DisplayControl/CarServiceNativeConnection/updateSwitchOffState(int, int)
+-                    case 2:
+@@
+-                            Framework.getHMIService().removePopup(9);
++                            ((PwrMgrHMIService)Framework.getHMIService()).removePopupNoWait(9);
+@@
+                         if (this.q4Active) {
++                            this.q4Active = false;
+                             PowerManagerImpl.getInstance().setExtendedPowerState(111);
+-                            this.q4Active = false;

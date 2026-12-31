@@ -1,0 +1,57 @@
+drop TunerSetupHandler/HD_MODE_INDEX =75490ba9
+drop TunerSetupHandler/HD_INFO_MODE_INDEX =3d1c05e9
+add after TunerSetupHandler/RECP_PREF_MODE_INDEX
++    static final byte UNUSED_AMFM_II_INDEX = 4;
++    static final byte UNUSED_AMFM_III_INDEX = 6;
+edit TunerSetupHandler/TunerSetupHandler()
+-        AbstractTuner.getModelPool().tunSetupAnnFilterList.setMaxRows(4);
+-        AbstractTuner.getModelPool().tunSetupAnnFilterList.setMaxColumns(2);
++        AbstractTuner.modelPool.tunSetupAnnFilterList.setMaxRows(4);
++        AbstractTuner.modelPool.tunSetupAnnFilterList.setMaxColumns(2);
+@@
+-            AbstractTuner.getModelPool().tunSetupAnnFilterList.addRow(listCellArray);
++            AbstractTuner.modelPool.tunSetupAnnFilterList.addRow(listCellArray);
+edit TunerSetupHandler/isLastStationModeOn()
+-        return AbstractTuner.getModelPool().showLastStationsChoice.getValue() == 1 ? false : true;
++        return AbstractTuner.modelPool.showLastStationsChoice.getValue() == 1 ? false : true;
+replace TunerSetupHandler/setRecepPrefModeLocal(boolean) =c9713b1c
++    public void setRecepPrefModeLocal(boolean bl) {
++        AbstractTuner.modelPool.receptionPreferenceChoice.setValue(bl ? 0 : 1);
++        AbstractTuner.storage.storeAMFMSetup();
++    }
+edit TunerSetupHandler/isRecepPrefModeLocal()
+-        return AbstractTuner.getModelPool().receptionPreferenceChoice.getValue() == 1 ? false : true;
++        return AbstractTuner.modelPool.receptionPreferenceChoice.getValue() == 1 ? false : true;
+edit TunerSetupHandler/setStationSortChoice()
+-        AbstractTuner.getStorage().storeStationSortMode(AbstractTuner.getModelPool().tunSetupFMStationSortChoice.getValue());
++        AbstractTuner.storage.storeStationSortMode(AbstractTuner.modelPool.tunSetupFMStationSortChoice.getValue());
+edit TunerSetupHandler/setRegMode(int)
+-        AbstractTuner.getModelPool().tunSetupFMLocalStationsChoice.setValue(n2);
+-        AbstractTuner.getModelPool().regionalChoice.setValue(n2);
+-        AbstractTuner.getStorage().storeAMFMSetup();
++        AbstractTuner.modelPool.tunSetupFMLocalStationsChoice.setValue(n2);
++        AbstractTuner.modelPool.regionalChoice.setValue(n2);
++        AbstractTuner.storage.storeAMFMSetup();
+edit TunerSetupHandler/getRegMode()
+-        return AbstractTuner.getModelPool().regionalChoice.getValue();
++        return AbstractTuner.modelPool.regionalChoice.getValue();
+edit TunerSetupHandler/setSetup(int[])
+-        AbstractTuner.getModelPool().receptionPreferenceChoice.setValue(nArray[3]);
+-        AnnouncementHandler.getInstance().setActiveFilter(AbstractTuner.getStorage().loadTASetup());
+-        ((ListListener)TunerProxyManager.getInstance().getAmFmTuner().getGUIHandler()).itemSelected(10167, nArray[4], 0);
+-        ((ListListener)TunerProxyManager.getInstance().getAmFmTuner().getGUIHandler()).itemSelected(10168, nArray[5], 0);
+-        AbstractTuner.getStorage().amFmSetupProcessed = true;
++        AbstractTuner.modelPool.receptionPreferenceChoice.setValue(nArray[3]);
++        AnnouncementHandler.getInstance().setActiveFilter(AbstractTuner.storage.loadTASetup());
++        AbstractTuner.storage.amFmSetupProcessed = true;
+edit TunerSetupHandler/setStationListSortModeFromPersistence(int, StationListHandler)
+-        if (Utilities.isEU()) {
+-            AbstractTuner.getModelPool().tunSetupFMStationSortChoice.setValue(n);
++        if (Utilities.isEU() || Utilities.isKorea()) {
++            AbstractTuner.modelPool.tunSetupFMStationSortChoice.setValue(n);
+@@
+-            AbstractTuner.getModelPool().tunSetupFMStationSortChoice.setValue(1);
++            AbstractTuner.modelPool.tunSetupFMStationSortChoice.setValue(1);
+edit TunerSetupHandler/switchStationDisplayMode(int)
+-        AbstractTuner.getStorage().storeStationDisplayMode(n);
++        AbstractTuner.storage.storeStationDisplayMode(n);

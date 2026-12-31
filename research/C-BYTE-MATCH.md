@@ -17050,3 +17050,12 @@ Most pins and empty asm left at the end sat in functions written against a made-
 - **A return value set to -1 in a delay slot, with a jump that skips an empty return**: `int result = f(); if (result >= 0) { ...; result = -1; if (complete) goto next; } return result;` (`buildNavDbFileName`).
 - **Big-endian bytes read backwards**: two `unsigned short` halves joined with `+`, `low = (*p << 8) + low;`, then `low | high << 16` (`swdl/loadMemoryRanges.cc`).
 - **`__stackavail` in a bison parser**: QNX's `alloca` macro, `((size + 3 & ~3) < __stackavail()) ? __builtin_alloca(size) : 0`; the rest is bison's skeleton unchanged (`swdl/iniParser.cc`).
+
+## An older version of a matched function (GCC 3.4 `-Os`, `-fno-crossjumping`)
+
+- **Repeated return blocks**: `-fno-crossjumping` keeps each `return` apart, so the source decides: one exit after `if`/`else`, `goto` to a shared exit and `return` in place all give other code.
+- **An address that is recomputed after an early return**: the early `return` block keeps strength reduction from moving the address; with `if (ok) { ... }` it moves.
+- **`negc` or `movt` for a pair of conditions**: nested `if`s give branches, `&&` in a value gives the flag form.
+- **Loads in another order in the first block**: they follow the order of the declarations with initialisers.
+- **`arr[i]` or `*(arr + i)`**: the first adds the index to the base, the second the base to the index. For an array in a struct the index is scaled first.
+- **One assignment after a `switch`** instead of one per case leaves a value in the register that the cases share.

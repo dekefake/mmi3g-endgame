@@ -1,0 +1,11 @@
+edit DefaultLogger/jobFinished(JobEvent)
+             stringBuffer.append(this.getOutputLineSep());
++            if (3 <= this.msgOutputLevel || !(throwable instanceof JobConfigurationException)) {
+             BufferedReader bufferedReader;
+@@
+-            if (3 <= this.msgOutputLevel || !(throwable instanceof JobConfigurationException)) {
+edit DefaultLogger/messageLogged(JobEvent)
+                 int n2;
++                if (jobEvent.getJob() != null && !this.emacsMode) {
+@@
+-                if (jobEvent.getJob() != null && !this.emacsMode) {

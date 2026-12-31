@@ -1,0 +1,66 @@
+replace TemperatureCellWidget/DEG_CELIUS =4b9dd5a6
++    private static final String DEG_CELIUS = "\u00b0C";
+replace TemperatureCellWidget/DEG_FAHRENHEIT =404a1409
++    private static final String DEG_FAHRENHEIT = "\u00b0F";
+add after TemperatureCellWidget/DEG_FAHRENHEIT
++    private static final String DEG_CELIUS_CONDENSED = "\ue03b";
++    private static final String DEG_FAHRENHEIT_CONDENSED = "\ue03c";
+add after TemperatureCellWidget/fontSizeFahrenheit
++    private static boolean SYSTEM_ASIA;
+edit TemperatureCellWidget/getContentWidth()
+-                    int n2 = SysConst.getSysConst(52);
+-                    if (n2 != 8 && n2 != 7 && n2 != 9) {
++                    if (SYSTEM_ASIA) {
++                        this.initializeTextElement(font, REFERENCE_STRING_CELSIUS_NOT_CONDENSED);
++                    } else {
+@@
+-                    } else {
+-                        this.initializeTextElement(font, REFERENCE_STRING_CELSIUS_NOT_CONDENSED);
+@@
+-                    int n3 = SysConst.getSysConst(52);
+-                    if (n3 != 8 && n3 != 7 && n3 != 9) {
++                    if (SYSTEM_ASIA) {
++                        this.initializeTextElement(font, REFERENCE_STRING_FAHRENHEIT_NOT_CONDENSED);
++                    } else {
+@@
+-                    } else {
+-                        this.initializeTextElement(font, REFERENCE_STRING_FAHRENHEIT_NOT_CONDENSED);
+edit TemperatureCellWidget/formatTemperature(Temperature)
+-        int n2 = SysConst.getSysConst(52);
+-        if (n2 != 8 && n2 != 7 && n2 != 9) {
++        if (SYSTEM_ASIA) {
+@@
+             if (this.formatMode == 1) {
++                stringBuffer.append("LO");
++            } else if (this.formatMode == 2) {
++                stringBuffer.append("HI");
++            } else {
++                stringBuffer.append(temperature.format(n, 3));
++            }
++        } else if (this.formatMode == 1) {
+@@
+-        } else if (this.formatMode == 1) {
+-            stringBuffer.append("LO");
+-        } else if (this.formatMode == 2) {
+-            stringBuffer.append("HI");
+-        } else {
+-            stringBuffer.append(temperature.format(n, 3));
+-        }
+edit TemperatureCellWidget/getUnitString(int)
+             case 1: {
++                if (SYSTEM_ASIA) {
+@@
+             }
++                return DEG_CELIUS_CONDENSED;
++            }
+             case 2: {
++                if (SYSTEM_ASIA) {
+@@
+                 return DEG_FAHRENHEIT;
++                }
++                return DEG_FAHRENHEIT_CONDENSED;
+add after TemperatureCellWidget/setFormat(int)
++    static {
++        int n = SysConst.getSysConst(52);
++        SYSTEM_ASIA = n == 8 || n == 9;
++    }

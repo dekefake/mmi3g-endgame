@@ -88,11 +88,11 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(componentInfo.AbbreviationMatrix));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(componentInfo.ShortName));
+        buffer.append(encodeBase64(componentInfo.ShortName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(componentInfo.FullName));
+        buffer.append(encodeBase64(componentInfo.FullName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(componentInfo.IsPrimaryService));
+        buffer.append(encodeBoolean(componentInfo.IsPrimaryService));
         buffer.append("}");
     }
 
@@ -131,17 +131,17 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(dataServiceInfo.ServiceAbbreviationMatrix));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(dataServiceInfo.ServiceShortName));
+        buffer.append(encodeBase64(dataServiceInfo.ServiceShortName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(dataServiceInfo.ServiceFullName));
+        buffer.append(encodeBase64(dataServiceInfo.ServiceFullName));
         buffer.append(":");
         buffer.append(Integer.toString(dataServiceInfo.ComponentAbbreviationMatrix));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(dataServiceInfo.ComponentShortName));
+        buffer.append(encodeBase64(dataServiceInfo.ComponentShortName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(dataServiceInfo.ComponentFullName));
+        buffer.append(encodeBase64(dataServiceInfo.ComponentFullName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(dataServiceInfo.URL));
+        buffer.append(encodeBase64(dataServiceInfo.URL));
         buffer.append("}");
     }
 
@@ -174,9 +174,9 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(ensembleInfo.AbbreviationMatrix));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ensembleInfo.ShortName));
+        buffer.append(encodeBase64(ensembleInfo.ShortName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(ensembleInfo.FullName));
+        buffer.append(encodeBase64(ensembleInfo.FullName));
         buffer.append("}");
     }
 
@@ -205,7 +205,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(frequencyInfo.Frequency));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(frequencyInfo.Label));
+        buffer.append(encodeBase64(frequencyInfo.Label));
         buffer.append("}");
     }
 
@@ -240,7 +240,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(radioText.SCIDI));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(radioText.Text));
+        buffer.append(encodeBase64(radioText.Text));
         buffer.append("}");
     }
 
@@ -275,11 +275,11 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Integer.toString(serviceInfo.AbbreviationMatrix));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(serviceInfo.ShortName));
+        buffer.append(encodeBase64(serviceInfo.ShortName));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(serviceInfo.FullName));
+        buffer.append(encodeBase64(serviceInfo.FullName));
         buffer.append(":");
-        TransportUtils.packByteArray(buffer, serviceInfo.PTYCodes);
+        packByteArray(buffer, serviceInfo.PTYCodes);
         buffer.append("}");
     }
 

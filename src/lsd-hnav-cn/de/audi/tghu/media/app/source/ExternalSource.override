@@ -1,0 +1,5 @@
+edit ExternalSource/ExtDSIListener/updateMediaList(MediaInfo[], int)
+                     ExternalSource.this.setError(null);
+-                    if (ExternalSource.this.isActive()) {
+-                        ExternalSource.this.contentMgr.setMixState(false);
+-                    }

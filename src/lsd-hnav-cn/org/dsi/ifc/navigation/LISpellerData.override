@@ -1,0 +1,3 @@
+replace class LISpellerData =918cefde
++public class LISpellerData {
+drop LISpellerData/serialVersionUID =c81e8a37

@@ -1,0 +1,9 @@
+edit EventQueue/dumpQueuedEvents(PrintStream)
+         for (int i = 0; i < this.queue.size(); ++i) {
++            printStream.print("posted: ");
++            printStream.print(((ATIPEvent)this.queue.get(i)).getPosted());
++            printStream.print(" event: ");
+add after EventQueue/RunnableEvent/RunnableEvent(Runnable, Object)
++        public String toString() {
++            return "RunnableEvent: Runnable: " + this.doRun;
++        }

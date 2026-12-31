@@ -1,0 +1,101 @@
+# parts of multicored taken from the firmware file by tools/stockasm.py
+symbol __sdivsi3_i4 8069200
+
+object send_loop
+section rodata 806a1cc 806a314
+function send_loop 80448a0 8045020
+
+object conf_parser
+section rodata 806a33c 806a49c
+function conf_parser_create 8046040 80460e0
+
+object multicons
+section rodata 806aa54 806ac4c
+function multifile_receive 8048a80 8048d40
+
+object logfile
+section rodata 806ac4c 806b258
+function log_write_block 804a6c0 804aa60
+function log_write 804aa60 804ad60
+function log_check_wrap 804b140 804b300
+
+object log_open
+section rodata 806b258 806b500
+function log_open 804b300 804b900
+
+object options
+section rodata 806b9f4 806bc90
+function options 804d6a0 804e580
+
+object process_loop
+section rodata 806bc90 806bedc
+function process_loop 804ec20 804f840
+
+object starter
+section rodata 806bedc 806c0dc
+function starter_start_pending 8050ce0 8050fe0
+
+object isodd_open
+section rodata 806c1b4 806c350
+function isodd_open 8051320 8051f20
+
+object out_buffer
+section rodata 806c400 806c49c
+function get_next_outbuff 8052180 8052400
+
+object io_write
+section rodata 806c49c 806c5e0
+function io_write 8052400 8052fc0
+
+object io_devctl
+section rodata 806c5e0 806ca60
+function io_devctl 8053020 8054340
+
+object io_read
+section rodata 806cc30 806cd74
+function io_read 8054ba0 8055360
+
+object notify
+section rodata 806ce48 806cf28
+function io_close_ocb 8055b40 8055ca0
+
+object file_attr
+section rodata 806cff8 806d2a4
+function attr_list_read 8056940 8056c20
+
+object sbuff
+section rodata 806d2a4 806d4d4
+function rdbufflist_push 80573e0 80574a0
+
+object addr_trace
+section rodata 806d560 806d5c4
+function addr_trace_add 80578a0 8057c20
+
+object sloop
+section rodata 806d740 806d994
+function sloop_check 80586e0 8058c20
+function sloop_run 8058fc0 8059820
+
+object listener
+section rodata 806d994 806dbb8
+function listener_activate 8059d00 805a080
+
+object udp
+section rodata 806df78 806e2b4
+function udp_receive 805bc60 805c260
+
+object socket
+section text 805c964 80691a0
+section rodata 806e2b4 807059c
+section data 80717b4 8071ab0
+section bss 8071efc 8073d48
+section common 80746f8 8074a00
+symbol accept 805c9c0
+symbol bind 805cb60
+symbol getifaddrs 805cbc0
+symbol freeifaddrs 805d160
+symbol getprotobyname 805d180
+symbol sendto 805d3e0
+symbol setsockopt 805d500
+symbol shutdown 805d620
+symbol socket 805d680

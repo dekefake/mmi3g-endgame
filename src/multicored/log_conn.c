@@ -88,6 +88,20 @@ buffer_t *log_next_buffer(conn_t *conn, int id)
         }
         buffers->sock->used = 0;
     }
+#ifdef OLD_MULTICORED
+    if (buffers->file == buffers->out->first)
+        buffers->sync = 1;
+    else {
+        while (buffers->file->used == 0) {
+            buffers->file = buffers->file->next;
+            steps++;
+            if (buffers->file == buffers->out->first) {
+                buffers->sync = 1;
+                break;
+            }
+        }
+    }
+#else
     while (1) {
         if (buffers->file != buffers->out->first) {
             if (buffers->file->used == 0) {
@@ -100,6 +114,7 @@ buffer_t *log_next_buffer(conn_t *conn, int id)
         buffers->sync = 1;
         break;
     }
+#endif
 done:
     if (!(conn->flags & 8) && buffers->sock == buffers->out->first->next)
         buffers->sock = buffers->sock->next;
@@ -191,12 +206,25 @@ int log_check_open(logfile_t *log)
         int n;
     } active = { 0 };
 
+#ifdef OLD_MULTICORED
+    for (i = 0; i < mc_state.nconns; i++) {
+        if ((*(mc_state.conns + i))->file_state & 2) {
+            if ((log->flags & 0x1000000) && ((*(mc_state.conns + i))->state & 2))
+                log_conn_end(log, i, "unrecoverable error");
+            else
+                active.n++;
+        }
+    }
+    if (log->flags & 0x1000000)
+        return -1;
+#else
     if (log->flags & 0x1000000)
         return -1;
     for (i = 0; i < mc_state.nconns; i++) {
         if (mc_state.conns[i]->file_state & 2)
             active.n++;
     }
+#endif
     if (log->fd < 0) {
         if (active.n != 0) {
             if ((mc_state.flags & 0x4000) && ((log->flags >> 25) & 1) == 0)
@@ -219,13 +247,25 @@ int log_check_open(logfile_t *log)
         }
         if (log->flags & 0x4000000) {
             log_move_old(log);
+#ifdef OLD_MULTICORED
+            goto out;
+        }
+        goto wait;
+#else
             return log->fd;
         }
+#endif
     }
+#ifdef OLD_MULTICORED
+wait:
+#endif
     if (mc_state.flags & 0x4000) {
         MC_DEBUG(2, 0x20000, "log is open, but waiting, flags %04x ...\n", mc_state.flags);
         return -1;
     }
+#ifdef OLD_MULTICORED
+out:
+#endif
     return log->fd;
 }
 
@@ -244,6 +284,9 @@ void *log_loop(void *arg)
     mc_time_ms();
     log_init(&log, 4);
     mc_state.flags |= 2;
+#ifdef OLD_MULTICORED
+    mc_state.logs = &log;
+#endif
     mc_log_enabled = 0;
     while (!g_terminating) {
         if (log_check_open(&log) < 0) {
@@ -317,6 +360,9 @@ next:
     log_close(&log);
     if (mc_state.flags & 2)
         mc_state.flags ^= 2;
+#ifdef OLD_MULTICORED
+    mc_state.logs = NULL;
+#endif
     return NULL;
 }
 

@@ -1,0 +1,45 @@
+edit ToneScreenBag1/tonePremiumDSP(ToneScreenFactory)
+-        comboBoxWidget3.setLabelId(107051);
+-        comboBoxWidget3.setContent(new int[]{107057, 107058, 107059});
++        comboBoxWidget3.setLabelId(107057);
++        comboBoxWidget3.setContent(new int[]{107058, 107053, 107059});
+@@
+-        comboBoxWidget4.setLabelId(107051);
+-        comboBoxWidget4.setContent(new int[]{107057, 107058, 107060, 107061});
++        comboBoxWidget4.setLabelId(107057);
++        comboBoxWidget4.setContent(new int[]{107058, 107053, 107059, 107060});
+@@
+-        comboBoxWidget6.setContent(new int[]{107005, 107006});
++        comboBoxWidget6.setContent(new int[]{107066, 107006});
+edit ToneScreenBag1/toneSuperDSP(ToneScreenFactory)
+-        comboBoxWidget.setContent(new int[]{107049, 107050});
++        comboBoxWidget.setContent(new int[]{107067, 107050});
+@@
+-        comboBoxWidget2.setLabelId(107051);
+-        comboBoxWidget2.setContent(new int[]{107057, 107058, 107060, 107061});
++        comboBoxWidget2.setLabelId(107057);
++        comboBoxWidget2.setContent(new int[]{107058, 107053, 107059, 107060});
+@@
+-        rotaryActionWidget2.setLabelId(107067);
++        rotaryActionWidget2.setLabelId(107068);
+edit ToneScreenBag1/toneHarmanDSP(ToneScreenFactory)
+-        comboBoxWidget.setLabelId(107051);
++        comboBoxWidget.setLabelId(107069);
+@@
+-        comboBoxWidget2.setContent(new int[]{107005, 107006});
++        comboBoxWidget2.setContent(new int[]{107066, 107006});
+edit ToneScreenBag1/toneVolDec(ToneScreenFactory)
+-        labelWidget3.setTextId(107082);
++        labelWidget3.setTextId(107081);
+edit ToneScreenBag1/toneVolSDS(ToneScreenFactory)
+-        labelWidget3.setTextId(107080);
++        labelWidget3.setTextId(107083);
+edit ToneScreenBag1/toneVolTel(ToneScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(107083);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(107077);
+@@
+-        labelWidget2.setTextId(107080);
++        labelWidget2.setTextId(107083);
+edit ToneScreenBag1/toneVolNav(ToneScreenFactory)
+-        labelWidget3.setTextId(107080);
++        labelWidget3.setTextId(107083);

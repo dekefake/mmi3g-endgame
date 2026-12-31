@@ -1,0 +1,16 @@
+edit ConfigInfoImpl/decodePayload(DataInputStream)
+             for (int i = 0; i < int1; ++i) {
+-                try {
+@@
+-                }
+-                catch (final Exception ex2) {
+-                    super.packets[i] = "Invalid String";
+-                }
+@@
+             for (int j = 0; j < int2; ++j) {
+-                try {
+@@
+-                }
+-                catch (final Exception ex3) {
+-                    super.configs[j] = "Invalid String";
+-                }

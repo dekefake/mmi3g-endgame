@@ -1,0 +1,57 @@
+drop ClientAppender/dumpTraceRegistry =090c0ab3
+drop ClientAppender/createServerSocket(int) =af0b35d7
+replace ClientAppender/CHUNK =e5bdfeb9
++    static final int CHUNK = 10240;
+edit ClientAppender/ClientAppender()
+-        this.dumpTraceRegistry = false;
+edit ClientAppender/append(ITraceEvent)
+-                        sendEvent(o.bos, traceEvent, this.immediateFlush);
++                        traceEvent.writeBytesTo(o.bos);
++                        o.bos.write(10);
++                        if (this.immediateFlush) {
++                            o.bos.flush();
++                        }
+edit ClientAppender/activateOptions(Properties)
+-        final long size = toSize(properties.getProperty("fixBufferSize"), 0L, 1024000L);
+-        final long size2 = toSize(properties.getProperty("rollingBufferSize"), 32768L, 2048000L);
++        final long size = toSize(properties.getProperty("fixBufferSize"), 0L, 102400L);
++        final long size2 = toSize(properties.getProperty("rollingBufferSize"), 32768L, 204800L);
+@@
+-        this.dumpTraceRegistry = toBoolean(properties.getProperty("dumpTraceRegistry"), false);
+edit ClientAppender/sendMessage(OutputStream, String, boolean)
+-        synchronized (outputStream) {
+@@
+             }
+         }
+-    }
+edit ClientAppender/sendDataHeader(OutputStream, long)
+-        synchronized (outputStream) {
+@@
+         }
+-    }
+edit ClientAppender/sendACK(OutputStream)
+-        synchronized (outputStream) {
+@@
+         }
+-    }
+edit ClientAppender/sendEvent(OutputStream, ITraceEvent, boolean)
+-        synchronized (outputStream) {
+@@
+             }
+         }
+-    }
+edit ClientAppender/wrongClientVersion(Properties)
+-            return clientVersion != version;
++            return clientVersion == version ? false : true;
+edit ClientAppender/transferBytes(InputStream, long, OutputStream, boolean)
+-        final byte[] array = new byte[4096];
++        final byte[] array = new byte[10240];
+@@
+-            final int len = (int)Math.min(4096L, n - n2);
++            final int len = (int)Math.min(10240L, n - n2);
+edit ClientAppender/SocketHandler/run()
+-                    this.serverSocket = ClientAppender.this.createServerSocket(this.port);
++                    this.serverSocket = new ServerSocket(this.port);
+drop ClientAppender/SocketNode/afterSuccessfulConfiguration() =734c3c12
+edit ClientAppender/SocketNode/run()
+-                    this.afterSuccessfulConfiguration();

@@ -76,7 +76,7 @@ public class BufferedSDCardAppender extends AppenderSkeleton
         }
         
         protected void doOnInsert() {
-            String string = super.path + "/dsitrace.raw";
+            String string = this.path + "/dsitrace.raw";
             BufferedSDCardAppender.this.dumpToFile(string);
         }
         

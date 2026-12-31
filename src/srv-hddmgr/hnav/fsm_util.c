@@ -485,7 +485,11 @@ unsigned fsmGetHeight(fsm_t *fsm, int *height, int *loaded)
         if (height != NULL) {
             isLoaded = 1;
             if (fsm->loadedHeight < -1000 || fsm->loadedHeight > 6000)
+#ifdef OLD_HDDMGR
+                hddMgrLogWarning(0, "getHeight : ignored invalid height of %dm", fsm->loadedHeight);
+#else
                 hddMgrLogWarning(0, "getHeight : ignored invalid height of %d m", fsm->loadedHeight);
+#endif
             else
                 *height = fsm->loadedHeight;
             fsm->heightValid = 0;
@@ -576,11 +580,14 @@ int fsmCheckLimits(fsm_t *fsm, unsigned flags)
         }
     }
     cond = fsm->tempCond & COND_TEMP_MASK;
+#ifndef OLD_HDDMGR
     if (flags & 8) {
         fsm->tempFiltered = (fsm->tempFiltered & ~COND_TEMP_MASK) | cond;
         fsm->tempTime = getTimestamp();
         fsm->tempPending = cond;
-    } else if (cond != (fsm->tempFiltered & COND_TEMP_MASK)) {
+    } else
+#endif
+    if (cond != (fsm->tempFiltered & COND_TEMP_MASK)) {
         if (cond != fsm->tempPending) {
             fsm->tempTime = getTimestamp();
             fsm->tempPending = cond;
@@ -617,7 +624,11 @@ unsigned fsmPollConditions(unsigned flags, fsm_t *fsm)
         }
     }
     if (fsmTimerExpired(fsm, TIMER_TEMPERATURE) || (flags & 2)) {
+#ifdef OLD_HDDMGR
+        ret |= 1;
+#else
         ret |= 1 | (flags & 8);
+#endif
         cond = fsmGetTemperature(fsm, &fsm->temp);
         fsm->tempCond &= ~COND_TEMP_UNAVAILABLE;
         fsm->tempCond |= cond;
@@ -669,9 +680,11 @@ int fsmStorePersistency(fsm_t *fsm, hddmgr_persistency_t *data)
     if (fsm->debugMode == 0)
         data->debugMode = 0;
     ret = persistencyStore(hddMgrCfg.persistencyPath, data);
+#ifndef OLD_HDDMGR
     hddMgrLogInfo(0, "Persistency is stored [ h: %d, t: %d, boot: %s, debug: %s ] with: <%s> ", data->height,
                   data->temperature, data->request == 1 ? "w/o HDD" : "Normal", hddMgrFsmStateName(data->debugMode),
                   strerror(ret));
+#endif
     data->dirty &= ~1;
     return ret;
 }
@@ -680,7 +693,9 @@ int fsmUpdateConditions(unsigned flags, fsm_t *fsm, hddmgr_persistency_t *data)
 {
     int ret;
     unsigned detach;
+#ifndef OLD_HDDMGR
     unsigned cond;
+#endif
 
     if (fsm == NULL || data == NULL)
         return EINVAL;
@@ -696,14 +711,25 @@ int fsmUpdateConditions(unsigned flags, fsm_t *fsm, hddmgr_persistency_t *data)
         fsmGradientReported = 0;
     }
     detach = fsm->conditions & COND_DETACH;
+#ifdef OLD_HDDMGR
+    if (detach)
+        fsm->conditions |= COND_DETACH_ACTIVE;
+    else
+        fsm->conditions &= ~COND_DETACH_ACTIVE;
+#else
     fsm->conditions &= ~COND_DETACH_ACTIVE;
     cond = fsm->conditions;
     if (detach)
         cond |= COND_DETACH_ACTIVE;
     fsm->conditions = cond;
+#endif
     ret = EOK;
     if (detach != fsm->detachCond && detach != 0)
+#ifdef OLD_HDDMGR
+        fsmReportDetach(fsm->conditions, fsm->temp, fsm->height);
+#else
         fsmReportDetach(cond, fsm->temp, fsm->height);
+#endif
     if (detach != fsm->detachCond || (flags & 4) || (data->dirty & 1)) {
         fsm->detachCond = detach;
         ret = fsmStorePersistency(fsm, data);

@@ -69,9 +69,7 @@ int log_index_open(logfile_t *log)
         mc_print(0, "Logfile index created\n");
         log->last_offset = 0;
         log->last_block = 0;
-        return 0;
-    }
-    if (errno == EEXIST) {
+    } else if (errno == EEXIST) {
         log->index_fd = open(path, O_RDWR | 0x20, 0644);
         if (log->index_fd < 0) {
             mc_print(0, "Can't open existing logfile index: %s\n", strerror(errno));
@@ -89,12 +87,13 @@ int log_index_open(logfile_t *log)
         MC_DEBUG(0, 0x20000,
                  "got from index file :%02x %02x %02x %02x-%02x %02x %02x %02x (off==%08x,block=0x%08x)\n",
                  ((unsigned char *)index)[0], ((unsigned char *)index)[1], ((unsigned char *)index)[2], ((unsigned char *)index)[3], ((unsigned char *)index)[4], ((unsigned char *)index)[5], ((unsigned char *)index)[6], ((unsigned char *)index)[7], log->last_offset, log->last_block);
-        return 0;
+    } else {
+        MC_DEBUG(0, 0x20000, "Can't open logfile index:%s\n", strerror(errno));
+        if (log->flags & 0x2000000)
+            log->flags ^= 0x2000000;
+        return -1;
     }
-    MC_DEBUG(0, 0x20000, "Can't open logfile index:%s\n", strerror(errno));
-    if (log->flags & 0x2000000)
-        log->flags ^= 0x2000000;
-    return -1;
+    return 0;
 }
 
 int log_index_write(logfile_t *log)
@@ -201,6 +200,10 @@ logfile_t *log_init(logfile_t *log, int conns)
     log->f21e = '1';
     log->block_size = 0x200;
     log->block = log_block_create(log->block_size);
+#ifdef OLD_MULTICORED
+    log->f20 = 0;
+    log->f24 = 0;
+#endif
     return log;
 }
 
@@ -239,6 +242,9 @@ void log_start(logfile_t *log)
     log_block_reset(log->block);
     memcpy(log->block->data + log->block->used, "\xe6" "1switch on\n" "IDX0000\n", 20);
     log->block->used += 20;
+#ifdef OLD_MULTICORED
+    log->f21e = '1';
+#endif
     if (g_feature_flags & 0x80) {
         log->stamp_no = 0;
         log_put_timestamp(log);

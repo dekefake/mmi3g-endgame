@@ -1,0 +1,13 @@
+add after SDSManagerActionProxy/SYSTEM_VIDEO_MEDIA_LIST
++    public static final int SYSTEM_VIDEO_NAVI_LIST = 64;
+add after SDSManagerActionProxy/SYSTEM_VIDEO_NAVI_VICS_TRAFFIC_JAM
++    public static final int SYSTEM_VIDEO_NAVI_DEST_FORM_ADDRESS = 62;
++    public static final int SYSTEM_VIDEO_NAVI_DEST_POI_MODE_LIST = 63;
++    public static final int SYSTEM_VIDEO_NAVI_MAP_MENU = 64;
++    public static final int SYSTEM_VIDEO_NAVI_MEMORY_POINT_DETAIL = 65;
++    public static final int SYSTEM_VIDEO_NAVI_MEMORY_POINT_LIST = 66;
++    public static final int SYSTEM_VIDEO_NAVI_POI_INPUT_ADDRESS = 67;
++    public static final int SYSTEM_VIDEO_NAVI_ROUTE_PROFILE = 68;
++    public static final int SYSTEM_VIDEO_NAVI_TEL_NUMBER_SPELLER = 69;
++    public static final int SYSTEM_VIDEO_NAVI_VICS_SETUP_MAIN_2 = 70;
++    public static final int SYSTEM_VIDEO_NAVI_VICS_SHORTCUT = 71;

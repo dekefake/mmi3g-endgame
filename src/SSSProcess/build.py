@@ -2,7 +2,7 @@ out = "SSSProcess"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/SSSProcess"
 
 
-DSR = {"hnav-us": ("Jan 11 2010", "16:48:37")}
+DSR = {"hnav-us": ("Jan 11 2010", "16:48:37"), "hnav-cn": ("Jun 10 2011", "15:06:08")}
 
 
 def build(b):
@@ -24,4 +24,4 @@ def build(b):
 
     program = b.link("SSSProcess.elf", *start, first, *sss, *rest, *system, fpscr, libc, *end,
                      options="-z now --gc-sections")
-    b.qnx_info(program, "SSSProcess", "--fill-bss", "--load-paddr", usage_raw="hnav-us/SSSProcess.use" if b.fw == "hnav-us" else "SSSProcess.use")
+    b.qnx_info(program, "SSSProcess", "--fill-bss", "--load-paddr", usage_raw={"hnav-us": "hnav-us/SSSProcess.use", "hnav-cn": "hnav-cn/SSSProcess.use"}.get(b.fw, "SSSProcess.use"))

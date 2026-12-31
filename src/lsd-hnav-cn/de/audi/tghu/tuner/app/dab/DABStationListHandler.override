@@ -1,0 +1,831 @@
+drop DABStationListHandler/orgComponents =e92e9fab
+drop DABStationListHandler/orgEnsembles =39e9e539
+drop DABStationListHandler/orgServices =ae33c99b
+drop DABStationListHandler/buildFullList(boolean) =cf05cac3
+drop DABStationListHandler/unblockList(boolean) =5ae139af
+drop DABStationListHandler/getService(long, int, long) =f98770bc
+drop DABStationListHandler/getDummyEnsemble() =70a1fc51
+drop DABStationListHandler/getDummyService(long, long) =20bf857c
+replace DABStationListHandler/DABStationListHandler(DABTuner, GUIHandlerDAB) =88dae56c
++    public DABStationListHandler(DABTuner dABTuner, GUIHandlerDAB gUIHandlerDAB) {
++        this.dabTuner = dABTuner;
++        this.guiHandler = gUIHandlerDAB;
++        if (TunerConfiguration.isDABDoubleTuner()) {
++            AbstractTuner.modelPool.dabDoubleTunerChoice.setValue(TunerConfiguration.isDABDoubleTuner() ? 1 : 0);
++        }
++        AbstractTuner.modelPool.dabStationBufferedFolderList.setContentModel(this.fullDABList);
++        AbstractTuner.modelPool.combiDABStationBufferedFolderList.setContentModel(this.fullDABList);
++        this.fullDABList.setMaxColumns(13);
++        this.fullDABList.setMaxRows(250);
++        AbstractTuner.modelPool.combiDABStationBufferedFolderList.setMaxColumns(13);
++        AbstractTuner.modelPool.combiDABStationBufferedFolderList.setMaxRows(250);
++        AbstractTuner.modelPool.dabStationBufferedFolderList.setFolderStates(AbstractTuner.storage.loadDABLM());
++    }
+add after DABStationListHandler/sortComponents(ComponentInfo[])
++    public synchronized void buildFullList() {
++        this.logDABList.log(1000000, 65820);
++        if (this.stationListBlocked) {
++            this.logDABList.log(1000000, 65821);
++            return;
++        }
++        ListCell[] array;
++        int n = 0;
++        if (this.ensembles == null || this.services == null) {
++            this.logDABList.log(1000000, 65822, this.ensembles, this.services);
++            return;
++        }
++        synchronized (this.fullDABList) {
++            final SimpleIntObjectMap idMapping = new SimpleIntObjectMap();
++            try {
++                this.removeTmpItemsFromArrays();
++                if (!this.containsListActiveEnsemble()) {
++                    this.addActiveEnsembleToList();
++                }
++                if (!this.containsListActiveService()) {
++                    this.addActiveServiceToList();
++                }
++                if (!this.containsListActiveComponent()) {
++                    this.addActiveComponentToList();
++                }
++                this.sortEnsembles(this.ensembles);
++                if (this.fullDABList.isTransactionRunning()) {
++                    this.fullDABList.abortTransaction();
++                }
++                int selected = -1;
++                this.fullDABList.beginTransaction();
++                this.fullDABList.clear();
++                for (int i = 0; i < this.ensembles.length; ++i) {
++                    if (this.ensembles[i] == null) continue;
++                    TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(2, this.ensembles[i], n, 0);
++                    final int rsForItem = this.getRsForItem(tunerObjectContainer, true);
++                    final int rsForItem2 = this.getRsForItem(tunerObjectContainer, false);
++                    final int ensID = this.ensembles[i].EnsID;
++                    final ServiceInfo[] servicesByEnsemble = this.getServicesByEnsemble(this.ensembles[i].EnsID, this.ensembles[i].EnsECC);
++                    if (servicesByEnsemble.length == 0) {
++                        this.logDABList.log(10000000, 65823, this.ensembles[i].EnsID);
++                        for (int j = 0; j < this.services.length; ++j) {
++                            this.logDABList.log(10000000, 65764, this.services[j]);
++                        }
++                    }
++                    else {
++                        ComponentInfo[] componentsByService;
++                        this.sortServices(servicesByEnsemble);
++                        array = new ListCell[13];
++                        this.checkEnsembleNameConsistency(this.ensembles[i]);
++                        int rowIdByObjectContainer = this.getRowIdByObjectContainer(tunerObjectContainer);
++                        idMapping.add(rowIdByObjectContainer, tunerObjectContainer);
++                        array[6] = new TextListCell(this.ensembles[i].getFullName().trim());
++                        array[12] = new TextListCell(this.ensembles[i].getShortName().trim());
++                        array[7] = new IntegerListCell(-1, 10000000);
++                        array[10] = new IntegerListCell(29);
++                        array[11] = new IntegerListCell(30);
++                        if (this.ensembles[i].EnsID == DABTuner.activeService.EnsID) {
++                            array[8] = new IntegerListCell((this.dabTuner.getCurLinkState() == 2) ? 1 : 0, 2);
++                        }
++                        else {
++                            array[8] = new IntegerListCell(0);
++                        }
++                        array[5] = new IntegerListCell(2);
++                        array[2] = new IntegerListCell(1);
++                        array[9] = new ObjectListCell(tunerObjectContainer);
++                        array[0] = new IntegerListCell(rowIdByObjectContainer);
++                        array[1] = new IntegerListCell(ensID);
++                        array[3] = new IntegerListCell(rsForItem);
++                        array[4] = new IntegerListCell(rsForItem2);
++                        this.fullDABList.addRow(array);
++                        ++n;
++                        for (int k = 0; k < servicesByEnsemble.length; ++k) {
++                            if (servicesByEnsemble[k] == null) continue;
++                            tunerObjectContainer = new TunerObjectContainer(0, servicesByEnsemble[k], n, 0);
++                            int rsForItem3 = this.getRsForItem(tunerObjectContainer, false);
++                            array = new ListCell[13];
++                            this.checkServiceNameConsistency(servicesByEnsemble[k]);
++                            array[6] = new TextListCell(servicesByEnsemble[k].getFullName().trim());
++                            array[12] = new TextListCell(servicesByEnsemble[k].getShortName().trim());
++                            if (servicesByEnsemble[k].EnsID == DABTuner.activeService.EnsID && servicesByEnsemble[k].SID == DABTuner.activeService.SID) {
++                                selected = n;
++                            }
++                            rowIdByObjectContainer = this.getRowIdByObjectContainer(tunerObjectContainer);
++                            idMapping.add(rowIdByObjectContainer, tunerObjectContainer);
++                            array[9] = new ObjectListCell(tunerObjectContainer);
++                            componentsByService = this.getComponentsByService(this.ensembles[i].EnsID, this.ensembles[i].EnsECC, servicesByEnsemble[k].getSID());
++                            this.sortComponents(componentsByService);
++                            if (servicesByEnsemble[k].PTYCodes == null) {
++                                servicesByEnsemble[k].PTYCodes = new byte[0];
++                            }
++                            if (servicesByEnsemble[k].PTYCodes.length == 0) {
++                                array[7] = new IntegerListCell(0);
++                            }
++                            else {
++                                try {
++                                    array[7] = new IntegerListCell(servicesByEnsemble[k].PTYCodes[0]);
++                                }
++                                catch (final Exception ex) {
++                                    ex.printStackTrace();
++                                }
++                            }
++                            array[0] = new IntegerListCell(rowIdByObjectContainer);
++                            array[1] = new IntegerListCell(ensID);
++                            array[2] = new IntegerListCell(0);
++                            array[3] = new IntegerListCell(rsForItem3);
++                            array[4] = new IntegerListCell(rsForItem3);
++                            array[10] = new IntegerListCell(-1);
++                            array[11] = new IntegerListCell(-1);
++                            array[8] = new IntegerListCell((this.dabTuner.getCurLinkState() == 2) ? 1 : 0);
++                            array[5] = new IntegerListCell(rsForItem3);
++                            ++n;
++                            this.fullDABList.addRow(array);
++                            for (int l = 0; l < componentsByService.length; ++l) {
++                                if (componentsByService[l] == null) continue;
++                                if (componentsByService[l].EnsID == DABTuner.activeComponent.EnsID && componentsByService[l].SID == DABTuner.activeComponent.SID && componentsByService[l].SCIDI == DABTuner.activeComponent.SCIDI) {
++                                    selected = n;
++                                }
++                                tunerObjectContainer = new TunerObjectContainer(1, componentsByService[l], n, -1);
++                                rsForItem3 = this.getRsForItem(tunerObjectContainer, false);
++                                rowIdByObjectContainer = this.getRowIdByObjectContainer(tunerObjectContainer);
++                                idMapping.add(rowIdByObjectContainer, tunerObjectContainer);
++                                ListCell[] array2 = new ListCell[13];
++                                array2[6] = new TextListCell(componentsByService[l].getFullName());
++                                array2[12] = new TextListCell(componentsByService[l].getShortName());
++                                array2[8] = new IntegerListCell(0);
++                                array2[0] = new IntegerListCell(rowIdByObjectContainer);
++                                array2[1] = new IntegerListCell(ensID);
++                                array2[2] = new IntegerListCell(0);
++                                array2[3] = new IntegerListCell(2);
++                                array2[4] = new IntegerListCell(0);
++                                array2[9] = new ObjectListCell(tunerObjectContainer);
++                                array2[5] = new IntegerListCell(rsForItem3);
++                                array2[10] = new IntegerListCell(-1);
++                                array2[11] = new IntegerListCell(-1);
++                                array2[7] = new IntegerListCell(0);
++                                this.fullDABList.addRow(array2);
++                                ++n;
++                            }
++                        }
++                    }
++                }
++                this.idMapping = idMapping;
++                this.fullDABList.setSelected(selected);
++                this.fullDABList.endTransaction();
++            }
++            catch (final Exception ex2) {
++                this.fullDABList.abortTransaction();
++                ex2.printStackTrace();
++            }
++        }
++        TunerProxyManager.getInstance().getSDSHandler().updateTEFContent();
++        this.logDABList.log(1000000, 65824);
++    }
+replace DABStationListHandler/getEnsembleById(int, int) =41de49fa
++    public EnsembleInfo getEnsembleById(int n, int n2) {
++        if (this.ensembles == null) {
++            return null;
++        }
++        for (int i = 0; i < this.ensembles.length; ++i) {
++            if (this.ensembles[i] == null) continue;
++            if (n == this.ensembles[i].EnsID && n2 == this.ensembles[i].EnsECC) {
++                return this.ensembles[i];
++            }
++        }
++        return null;
++    }
+edit DABStationListHandler/highlightItem(TunerObjectContainer, boolean)
+-        this.logDABList.log(1000000, "highlightItemEntered");
+@@
+                 this.addItemToList(tunerObjectContainer);
+-                this.guiHandler.flushModelGroup();
+@@
+-            this.unblockList(true);
+-            this.buildFullList(bl);
++            if (this.isContainedInDummyList(tunerObjectContainer)) {
++                this.dummyObjects.remove(tunerObjectContainer);
++            }
++            this.removeTmpItemsFromList(n, bl);
+@@
+-        this.logDABList.log(1000000, "highlightItemLeft");
+replace DABStationListHandler/itemSelected(int, int, int) =f0a5b894
++    public void itemSelected(int n, int n2, int n3) {
++        FolderListModelApp folderListModelApp = (FolderListModelApp)((Object)AbstractTuner.modelPool.getModel(n));
++        ObjectListCell objectListCell = (ObjectListCell)folderListModelApp.getCell(n2, 9);
++        if (n3 != 1) {
++            AppTuner.getInstance().startListLongPessTimer(n, n2);
++        }
++        TunerObjectContainer tunerObjectContainer = (TunerObjectContainer)objectListCell.value;
++        int n4 = DABTuner.activeService.EnsID;
++        short s = DABTuner.activeService.EnsECC;
++        long l = DABTuner.activeService.SID;
++        boolean bl = true;
++        TunerObjectContainer tunerObjectContainer2 = (TunerObjectContainer)objectListCell.value;
++        switch (tunerObjectContainer2.type) {
++            case 0: {
++                ServiceInfo object = (ServiceInfo)tunerObjectContainer2.object;
++                if (DABTuner.activeComponent.EnsID > 0 && object.SID == l && object.EnsID == n4 && object.EnsECC == s) {
++                    bl = false;
++                }
++                break;
++            }
++            case 1: {
++                bl = true;
++                break;
++            }
++            default:
++        }
++        switch (tunerObjectContainer.type) {
++            case 0: {
++                GUIHandlerDAB object = (GUIHandlerDAB)this.dabTuner.getGUIHandler();
++                object.setActiveTunerObject(tunerObjectContainer);
++                break;
++            }
++            case 1: {
++                this.setComponentValues((ComponentInfo)tunerObjectContainer.object);
++                break;
++            }
++            default:
++        }
++        this.highlightItem(tunerObjectContainer, n3 == 0);
++        this.blockList();
++        if (bl) {
++            this.dabTuner.tune(objectListCell.value);
++        }
++    }
+replace DABStationListHandler/setComponentValues(ComponentInfo) =b980dbbb
++    public void setComponentValues(ComponentInfo componentInfo) {
++        if (componentInfo.getFullName() == null) {
++            componentInfo.FullName = componentInfo.ShortName;
++        }
++        AbstractTuner.modelPool.dabStationNameLabel.setText(componentInfo.getFullName());
++        if (AbstractTuner.modelPool.bandChoice.getValue() == 5 && !componentInfo.IsPrimaryService) {
++            if (componentInfo.getShortName() != null) {
++                AbstractTuner.modelPool.combiStationNameLabel.setText(componentInfo.getShortName());
++            } else if (componentInfo.getFullName() != null) {
++                AbstractTuner.modelPool.combiStationNameLabel.setText(componentInfo.getFullName());
++            } else {
++                AbstractTuner.modelPool.combiStationNameLabel.setText("Component");
++            }
++        }
++        if (componentInfo.SCIDI != DABTuner.activeComponent.SCIDI) {
++            this.dabTuner.restartRadioTextTimer();
++            AbstractTuner.modelPool.funcDABTextChoice.setStatus(-2);
++            AbstractTuner.modelPool.funcDABTextChoice.setStatus(0);
++            AbstractTuner.modelPool.funcDABTextLabel.setText("");
++        }
++        DABTuner.activeComponent = componentInfo;
++        TunerObjectContainer tunerObjectContainer = new TunerObjectContainer();
++        tunerObjectContainer.object = componentInfo;
++        tunerObjectContainer.type = 1;
++        this.highlightItem(tunerObjectContainer, false);
++    }
+edit DABStationListHandler/setComponents(ComponentInfo[])
+-        this.orgComponents = componentInfoArray;
+@@
+-        this.buildFullList(false);
++        this.buildFullList();
+edit DABStationListHandler/setEnsembles(EnsembleInfo[])
+-        this.orgEnsembles = ensembleInfoArray;
+edit DABStationListHandler/setLinkingState(int)
+-        AbstractTuner.logTunerHMI.log(10000000, " Set linking state: %1 ", (long)n);
+@@
+                 case 1: {
+-                    n2 = this.getIndexByService(0, DABTuner.getActiveService(), this.fullDABList);
+-                    if (!(n2 == -1)) {
++                    n2 = this.getIndexByService(0, DABTuner.activeService, this.fullDABList);
++                    if (n2 != -1) {
+@@
+-                        if (this.dabTuner.getCurSyncState() == 4 || this.dabTuner.getIgnoreSyncState()) {
++                        if (this.dabTuner.getCurSyncState() == 4) {
+@@
+-                        AbstractTuner.logTunerHMI.log(10000000, " Set linking state: record set line %1: %2 ", (long)n2, (long)n4);
+-                        int n5 = this.fullDABList.getFolderIndex(DABTuner.getActiveService().EnsID);
++                        int n5 = this.fullDABList.getFolderIndex(DABTuner.activeService.EnsID);
+@@
+                 case 2: {
+-                    n2 = this.getIndexByService(0, DABTuner.getActiveService(), this.fullDABList);
+-                    if (!(n2 == -1)) {
++                    n2 = this.getIndexByService(0, DABTuner.activeService, this.fullDABList);
++                    if (n2 != -1) {
+@@
+-                        int n7 = this.fullDABList.getFolderIndex(DABTuner.getActiveService().EnsID);
++                        int n7 = this.fullDABList.getFolderIndex(DABTuner.activeService.EnsID);
+edit DABStationListHandler/setServices(ServiceInfo[])
+-        this.orgServices = serviceInfoArray;
+edit DABStationListHandler/getRSForEnsembleBySyncState(EnsembleInfo, int, int)
+-        if (n2 != 2 && ensembleInfo.EnsID == DABTuner.getActiveService().EnsID && ensembleInfo.EnsECC == DABTuner.getActiveService().EnsECC) {
++        if (n2 != 2 && ensembleInfo.EnsID == DABTuner.activeService.EnsID && ensembleInfo.EnsECC == DABTuner.activeService.EnsECC) {
+@@
+-        this.logDABList.log(10000000, "getRSForEnsembleBySyncState %1: %2", (Object)ensembleInfo, (long)n3);
+edit DABStationListHandler/getRSForServiceBySyncState(ServiceInfo, int, int)
+-        if (serviceInfo.EnsID == DABTuner.getActiveService().EnsID && serviceInfo.EnsECC == DABTuner.getActiveService().EnsECC) {
++        if (serviceInfo.EnsID == DABTuner.activeService.EnsID && serviceInfo.EnsECC == DABTuner.activeService.EnsECC) {
+@@
+-                    if (serviceInfo.SID == DABTuner.getActiveService().SID) {
++                    if (serviceInfo.SID == DABTuner.activeService.SID) {
+@@
+-                    if (serviceInfo.SID == DABTuner.getActiveService().SID && DABTuner.getActiveComponent().SCIDI == 0) {
++                    if (serviceInfo.SID == DABTuner.activeService.SID) {
+@@
+-        this.logDABList.log(10000000, "getRSForServiceBySyncState %1: %2", (Object)serviceInfo, (long)n3);
+edit DABStationListHandler/getRSForComponentBySyncState(ComponentInfo, int)
+-        if (componentInfo.EnsID == DABTuner.getActiveService().EnsID && componentInfo.EnsECC == DABTuner.getActiveService().EnsECC) {
++        if (componentInfo.EnsID == DABTuner.activeService.EnsID && componentInfo.EnsECC == DABTuner.activeService.EnsECC) {
+@@
+-                    if (componentInfo.SID == DABTuner.getActiveComponent().SID) {
++                    if (componentInfo.SID == DABTuner.activeComponent.SID) {
+@@
+-        this.logDABList.log(10000000, "getRSForComponentBySyncState %1: %2", (Object)componentInfo, (long)n2);
+edit DABStationListHandler/setSyncState(int)
+-                        AbstractTuner.logTunerHMI.log(10000000, "Service: Set record set line %1: %2 ", (long)i, (long)n4);
+@@
+-                        AbstractTuner.logTunerHMI.log(10000000, "Component: Set record set line %1: %2 ", (long)i, (long)n4);
+add after DABStationListHandler/setSyncState(int)
++    public void unblockList() {
++        this.logDABList.log(10000000, 65828);
++        this.stationListBlocked = false;
++        ((GUIHandlerDAB)this.dabTuner.getGUIHandler()).cancelDABListBlockTimer();
++        if (this.updateDuringBlock) {
++            if (!TunerStatus.scanModeActive && !this.dabTuner.selectOrSeekRunning) {
++                DABTuner.activeComponent = DABTuner.bufferedComponent;
++                DABTuner.activeService = DABTuner.bufferedService;
++                this.buildFullList();
++                this.guiHandler.flushModelGroup();
++            }
++            this.updateDuringBlock = false;
++        }
++    }
+replace DABStationListHandler/getNameForService(ServiceInfo) =b224c36c
++    /*
++     * WARNING - Removed try catching itself - possible behaviour change.
++     */
++    public String getNameForService(ServiceInfo serviceInfo) {
++        String string;
++        int n = this.getIndexByService(0, serviceInfo, this.fullDABList);
++        if (n != -1) {
++            synchronized (this.fullDABList) {
++                string = ((TextListCell)this.fullDABList.getCell(n, 6)).getText();
++            }
++        } else {
++            string = this.getDummyServiceName((int)serviceInfo.SID)[0];
++        }
++        if (string == null) {
++            string = "";
++        }
++        return string;
++    }
+replace DABStationListHandler/getNameForEnsemble(EnsembleInfo) =ed923c0e
++    public String[] getNameForEnsemble(final EnsembleInfo ensembleInfo) {
++        String[] dummyEnsembleName = new String[2];
++        TunerObjectContainer tunerObjectContainer;
++        final int indexByEnsemble = this.getIndexByEnsemble(0, ensembleInfo, this.fullDABList);
++        if (indexByEnsemble != -1) {
++            synchronized (this.fullDABList) {
++                tunerObjectContainer = (TunerObjectContainer)((ObjectListCell)this.fullDABList.getCell(indexByEnsemble, 9)).value;
++            }
++            dummyEnsembleName[0] = tunerObjectContainer.getEnsemble().FullName;
++            dummyEnsembleName[1] = tunerObjectContainer.getEnsemble().ShortName;
++        }
++        else {
++            dummyEnsembleName = this.getDummyEnsembleName(ensembleInfo.EnsID);
++        }
++        return dummyEnsembleName;
++    }
+edit DABStationListHandler/getDummyEnsembleName(int)
+-            n2 = AbstractTuner.getMemoryState().getIndexByIntValue(10064, 4, n);
++            n2 = AbstractTuner.memoryState.getIndexByIntValue(10064, 4, n);
+@@
+-            stringArray[0] = ((TextListCell)AbstractTuner.getModelPool().memoryList.getCell(n2, 9)).getText();
+-            stringArray[1] = Utilities.getShortName(stringArray[0], ((IntegerListCell)AbstractTuner.getModelPool().memoryList.getCell(n2, 6)).getValue());
++            stringArray[0] = ((TextListCell)AbstractTuner.modelPool.memoryList.getCell(n2, 9)).getText();
++            stringArray[1] = Utilities.getShortName(stringArray[0], ((IntegerListCell)AbstractTuner.modelPool.memoryList.getCell(n2, 6)).getValue());
+edit DABStationListHandler/getDummyServiceName(int)
+-            n2 = AbstractTuner.getMemoryState().getIndexByLongValue(10064, 2, n);
++            n2 = AbstractTuner.memoryState.getIndexByLongValue(10064, 2, n);
+@@
+-            stringArray[0] = ((TextListCell)AbstractTuner.getModelPool().memoryList.getCell(n2, 0)).getText();
+-            int n3 = ((IntegerListCell)AbstractTuner.getModelPool().memoryList.getCell(n2, 5)).getValue();
++            stringArray[0] = ((TextListCell)AbstractTuner.modelPool.memoryList.getCell(n2, 0)).getText();
++            int n3 = ((IntegerListCell)AbstractTuner.modelPool.memoryList.getCell(n2, 5)).getValue();
+edit DABStationListHandler/getEnsemble(int)
+             case 1: {
+-                if (DABTuner.getActiveService() == null) {
++                if (DABTuner.activeService == null) {
+@@
+                 for (int i = 0; i < this.ensembles.length; ++i) {
+-                    if (!(DABTuner.getActiveService().EnsID != this.ensembles[i].EnsID || DABTuner.getActiveService().EnsECC != this.ensembles[i].EnsECC)) {
++                    if (DABTuner.activeService.EnsID == this.ensembles[i].EnsID && DABTuner.activeService.EnsECC == this.ensembles[i].EnsECC) {
+                         if (i == this.ensembles.length - 1) {
+@@
+             case 2: {
+-                if (DABTuner.getActiveService() == null) {
++                if (DABTuner.activeService == null) {
+@@
+                 for (int i = 0; i < this.ensembles.length; ++i) {
+-                    if (!(DABTuner.getActiveService().EnsID != this.ensembles[i].EnsID || DABTuner.getActiveService().EnsECC != this.ensembles[i].EnsECC)) {
++                    if (DABTuner.activeService.EnsID == this.ensembles[i].EnsID && DABTuner.activeService.EnsECC == this.ensembles[i].EnsECC) {
+                         if (i == 0) {
+replace DABStationListHandler/tuneNextObjectFromList(int, boolean, boolean) =44582103
++    protected synchronized void tuneNextObjectFromList(final int n, final boolean b, final boolean b2) {
++        final int length = this.fullDABList.getLength();
++        if (length == 0 || length == 1) {
++            return;
++        }
++        int selected = this.fullDABList.getSelected();
++        AbstractTuner.logTunerHMI.log(100000000, 65829, selected);
++        if (selected == -1) {
++            selected = 0;
++        }
++        TunerObjectContainer tunerObjectContainer = null;
++        int n2 = 0;
++        switch (n) {
++            case 1: {
++                for (int n3 = 0; n3 < length; ++n3) {
++                    if (n2 != 0) break;
++                    if (selected >= length - 1) {
++                        selected = 0;
++                    }
++                    ++selected;
++                    AbstractTuner.logTunerHMI.log(100000000, 65830, selected);
++                    tunerObjectContainer = (TunerObjectContainer)((ObjectListCell)this.fullDABList.getCell(selected, 9)).value;
++                    if (tunerObjectContainer == null) continue;
++                    switch (tunerObjectContainer.type) {
++                        case 2: {
++                            AbstractTuner.logTunerHMI.log(100000000, 65831);
++                            break;
++                        }
++                        case 0: {
++                            if (b) {
++                                int n5 = this.getIndexByService(0, tunerObjectContainer.getDABService(), AbstractTuner.modelPool.dabStationBufferedFolderList);
++                                if (n5 == -1) break;
++                            }
++                            n2 = 1;
++                            break;
++                        }
++                        default: {
++                            if (b) {
++                                int n5 = this.getIndexByComponent(0, tunerObjectContainer.getComponent(), AbstractTuner.modelPool.dabStationBufferedFolderList);
++                                if (n5 == -1) break;
++                            }
++                            n2 = 1;
++                            break;
++                        }
++                    }
++                }
++                break;
++            }
++            case 2: {
++                for (int n4 = 0; n4 < length; ++n4) {
++                    if (n2 != 0) break;
++                    if (selected == 0) {
++                        selected = length;
++                    }
++                    --selected;
++                    AbstractTuner.logTunerHMI.log(100000000, 65830, selected);
++                    tunerObjectContainer = (TunerObjectContainer)((ObjectListCell)this.fullDABList.getCell(selected, 9)).value;
++                    if (tunerObjectContainer == null) {
++                        return;
++                    }
++                    switch (tunerObjectContainer.type) {
++                        case 2: {
++                            AbstractTuner.logTunerHMI.log(100000000, 65831);
++                            break;
++                        }
++                        case 0: {
++                            if (b) {
++                                int n5 = this.getIndexByService(0, tunerObjectContainer.getDABService(), AbstractTuner.modelPool.dabStationBufferedFolderList);
++                                if (n5 == -1) break;
++                            }
++                            n2 = 1;
++                            break;
++                        }
++                        default: {
++                            if (b) {
++                                int n5 = this.getIndexByComponent(0, tunerObjectContainer.getComponent(), AbstractTuner.modelPool.dabStationBufferedFolderList);
++                                if (n5 == -1) break;
++                            }
++                            n2 = 1;
++                            break;
++                        }
++                    }
++                }
++                break;
++            }
++            default:
++        }
++        if (n2 != 0) {
++            this.highlightItem(tunerObjectContainer, b2);
++            switch (tunerObjectContainer.type) {
++                case 1:
++                    final ComponentInfo component = tunerObjectContainer.getComponent();
++                    if (component == null) {
++                        return;
++                    }
++                    this.dabTuner.selectService(3, component.SID, component.EnsID, component.EnsECC, component.SCIDI);
++                    this.setComponentValues(component);
++                    break;
++                default:
++                    final ServiceInfo dabService = tunerObjectContainer.getDABService();
++                    if (dabService == null) {
++                        return;
++                    }
++                    this.dabTuner.selectService(2, dabService.SID, dabService.EnsID, dabService.EnsECC, 0);
++                    this.guiHandler.setActiveTunerObject(new TunerObjectContainer(0, dabService, 0, 0));
++                    break;
++            }
++        }
++    }
+edit DABStationListHandler/addActiveComponentToList()
+-        if (DABTuner.getActiveComponent() != null && this.components != null) {
++        if (DABTuner.activeComponent != null && this.components != null) {
+@@
+-            componentInfoArray[this.components.length] = DABTuner.getActiveComponent();
++            componentInfoArray[this.components.length] = DABTuner.activeComponent;
+@@
+-            TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(1, DABTuner.getActiveComponent(), 0, 0);
++            TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(1, DABTuner.activeComponent, 0, 0);
+edit DABStationListHandler/addActiveEnsembleToList()
+-        if (DABTuner.getActiveEnsemble() != null) {
++        if (DABTuner.activeEnsemble != null) {
+@@
+-            ensembleInfoArray[this.ensembles.length] = DABTuner.getActiveEnsemble();
++            ensembleInfoArray[this.ensembles.length] = DABTuner.activeEnsemble;
+@@
+-            TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(2, DABTuner.getActiveEnsemble(), 0, 0);
++            TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(2, DABTuner.activeEnsemble, 0, 0);
+edit DABStationListHandler/addActiveServiceToList()
+-        if (DABTuner.getActiveService() != null && this.services != null) {
++        if (DABTuner.activeService != null && this.services != null) {
+@@
+-            serviceInfoArray[this.services.length] = DABTuner.getActiveService();
++            serviceInfoArray[this.services.length] = DABTuner.activeService;
+@@
+-            TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(0, DABTuner.getActiveService(), 0, 0);
++            TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(0, DABTuner.activeService, 0, 0);
+replace DABStationListHandler/addServiceToList(ServiceInfo) =32f58ae2
++    private void addServiceToList(ServiceInfo serviceInfo) {
++        boolean bl = false;
++        if (this.services != null) {
++            for (int i = 0; i < this.services.length; ++i) {
++                if (this.services[i] == null) continue;
++                if (serviceInfo.EnsECC == this.services[i].EnsECC && serviceInfo.EnsID == this.services[i].EnsID && serviceInfo.SID == this.services[i].SID) {
++                    bl = true;
++                    break;
++                }
++            }
++            if (!bl) {
++                ServiceInfo[] serviceInfoArray = new ServiceInfo[this.services.length + 1];
++                System.arraycopy((Object)this.services, 0, (Object)serviceInfoArray, 0, this.services.length);
++                serviceInfoArray[this.services.length] = serviceInfo;
++                this.services = serviceInfoArray;
++                TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(0, serviceInfo, 0, 0);
++                if (!this.isContainedInDummyList(tunerObjectContainer)) {
++                    this.dummyObjects.add(tunerObjectContainer);
++                }
++                EnsembleInfo ensembleInfo;
++                if (this.ensembles != null && (ensembleInfo = this.getEnsembleById(serviceInfo.EnsID, serviceInfo.EnsECC)) == null) {
++                    ListModelApp listModelApp = AbstractTuner.modelPool.memoryList;
++                    ListCell[] listCellArray = new ListCell[12];
++                    for (int i = 0; i < listModelApp.getLength(); ++i) {
++                        int n;
++                        listModelApp.getRow(i, listCellArray);
++                        if (listCellArray[4] != null && (n = ((IntegerListCell)listCellArray[4]).getValue()) == serviceInfo.EnsID && ((IntegerListCell)listCellArray[1]).getValue() == 5) {
++                            ensembleInfo = new EnsembleInfo();
++                            ensembleInfo.EnsECC = serviceInfo.EnsECC;
++                            ensembleInfo.EnsID = serviceInfo.EnsID;
++                            ensembleInfo.FullName = ((TextListCell)listCellArray[9]).getText();
++                            ensembleInfo.AbbreviationMatrix = ((IntegerListCell)listCellArray[6]).getValue();
++                            ensembleInfo.ShortName = Utilities.getShortName(ensembleInfo.FullName, ensembleInfo.AbbreviationMatrix);
++                            TunerObjectContainer tunerObjectContainer2 = new TunerObjectContainer();
++                            tunerObjectContainer2.object = ensembleInfo;
++                            tunerObjectContainer2.type = 2;
++                            if (!this.isContainedInDummyList(tunerObjectContainer2)) {
++                                this.dummyObjects.add(tunerObjectContainer2);
++                            }
++                        }
++                    }
++                }
++            }
++        } else {
++            this.services = new ServiceInfo[]{serviceInfo};
++        }
++        this.buildFullList();
++    }
+edit DABStationListHandler/addComponentToList(ComponentInfo)
+-        this.buildFullList(false);
++        this.buildFullList();
+replace DABStationListHandler/addDummyEnsembleToList() =71637c86
++    private void addDummyEnsembleToList() {
++        this.ensembles = new EnsembleInfo[1];
++        String[] stringArray = this.getDummyEnsembleName(0);
++        this.ensembles[0] = new EnsembleInfo();
++        this.ensembles[0].EnsID = 0;
++        this.ensembles[0].FullName = stringArray[0];
++        this.ensembles[0].ShortName = stringArray[1];
++        DABTuner.activeEnsemble = this.ensembles[0];
++        this.dummyObjects.add(new TunerObjectContainer(2, DABTuner.activeEnsemble, 0, 0));
++    }
+edit DABStationListHandler/addDummyServiceToList()
+-        DABTuner.setActiveService(this.services[0]);
+-        this.dummyObjects.add(new TunerObjectContainer(0, DABTuner.getActiveService(), 0, 0));
++        DABTuner.activeService = this.services[0];
++        this.dummyObjects.add(new TunerObjectContainer(0, DABTuner.activeService, 0, 0));
+edit DABStationListHandler/containsListActiveComponent()
+-        if (DABTuner.getActiveComponent() != null && this.components != null) {
+-            if (DABTuner.getActiveComponent().EnsID == 0 && DABTuner.getActiveComponent().SID == 0L && DABTuner.getActiveComponent().SCIDI == 0) {
++        if (DABTuner.activeComponent != null && this.components != null) {
++            if (DABTuner.activeComponent.EnsID == 0 && DABTuner.activeComponent.SID == 0L && DABTuner.activeComponent.SCIDI == 0) {
+@@
+-                if (this.components[i].EnsID == DABTuner.getActiveComponent().EnsID && this.components[i].SID == DABTuner.getActiveComponent().SID && this.components[i].EnsECC == DABTuner.getActiveComponent().EnsECC && this.components[i].SCIDI == DABTuner.getActiveComponent().SCIDI) {
++                if (this.components[i].EnsID == DABTuner.activeComponent.EnsID && this.components[i].SID == DABTuner.activeComponent.SID && this.components[i].EnsECC == DABTuner.activeComponent.EnsECC && this.components[i].SCIDI == DABTuner.activeComponent.SCIDI) {
+edit DABStationListHandler/containsListActiveEnsemble()
+-        if (DABTuner.getActiveEnsemble() != null) {
++        if (DABTuner.activeEnsemble != null) {
+@@
+-                if (this.ensembles[i].EnsID == DABTuner.getActiveEnsemble().EnsID && this.ensembles[i].EnsECC == DABTuner.getActiveEnsemble().EnsECC) {
++                if (this.ensembles[i].EnsID == DABTuner.activeEnsemble.EnsID && this.ensembles[i].EnsECC == DABTuner.activeEnsemble.EnsECC) {
+edit DABStationListHandler/containsListActiveService()
+-        if (DABTuner.getActiveService() != null) {
++        if (DABTuner.activeService != null) {
+@@
+-                if (this.services[i].EnsID == DABTuner.getActiveService().EnsID && this.services[i].EnsECC == DABTuner.getActiveService().EnsECC && this.services[i].SID == DABTuner.getActiveService().SID) {
++                if (this.services[i].EnsID == DABTuner.activeService.EnsID && this.services[i].EnsECC == DABTuner.activeService.EnsECC && this.services[i].SID == DABTuner.activeService.SID) {
+replace DABStationListHandler/getRsForItem(TunerObjectContainer, boolean) =8e6f4c19
++    private int getRsForItem(TunerObjectContainer tunerObjectContainer, boolean bl) {
++        int n = 0;
++        switch (tunerObjectContainer.type) {
++            case 0: {
++                ServiceInfo serviceInfo = (ServiceInfo)tunerObjectContainer.object;
++                int n2 = this.dabTuner.getCurLinkState();
++                int n3 = this.dabTuner.getCurSyncState();
++                if (serviceInfo.EnsID == DABTuner.activeService.EnsID && serviceInfo.EnsECC == DABTuner.activeService.EnsECC) {
++                    if (serviceInfo.SID == DABTuner.activeService.SID) {
++                        if (n3 == 4) {
++                            if (n2 != 1) {
++                                n = 3;
++                            } else {
++                                n = 5;
++                            }
++                        } else if (n2 != 1) {
++                            n = 3;
++                        } else {
++                            n = 4;
++                        }
++                    } else if (n3 == 3 || n3 == 4) {
++                        n = 5;
++                    } else {
++                        n = 4;
++                    }
++                } else {
++                    n = 5;
++                }
++            }
++                break;
++            case 2: {
++                EnsembleInfo ensembleInfo = (EnsembleInfo)tunerObjectContainer.object;
++                if (bl) {
++                    n = 2;
++                } else if (DABTuner.activeService == null) {
++                    n = 0;
++                } else if (ensembleInfo.EnsID == DABTuner.activeService.EnsID && ensembleInfo.EnsECC == DABTuner.activeService.EnsECC) {
++                    int n4 = this.dabTuner.getCurLinkState();
++                    if (n4 != 1) {
++                        n = 0;
++                    } else {
++                        int n5 = this.dabTuner.getCurSyncState();
++                        if (n5 != 4) {
++                            n = 1;
++                        } else {
++                            n = 0;
++                        }
++                    }
++                } else {
++                    n = 0;
++                }
++            }
++                break;
++            case 1: {
++                ComponentInfo componentInfo = (ComponentInfo)tunerObjectContainer.object;
++                if (componentInfo.EnsID != DABTuner.activeService.EnsID) {
++                    n = 7;
++                } else {
++                    int n6 = this.dabTuner.getCurSyncState();
++                    if (n6 == 3) {
++                        if (componentInfo.EnsECC == DABTuner.activeService.EnsECC && componentInfo.SID == DABTuner.activeService.SID) {
++                            n = 6;
++                        } else {
++                            n = 7;
++                        }
++                    } else if (n6 != 4) {
++                        n = 6;
++                    } else {
++                        n = 7;
++                    }
++                }
++            }
++                break;
++            default:
++        }
++        this.logDABList.log(1000000, 65834, (Object)tunerObjectContainer, (long)n);
++        return n;
++    }
+replace DABStationListHandler/removeTmpItemsFromArrays() =ad738191
++    private void removeTmpItemsFromArrays() {
++        TunerObjectContainer[] tunerObjectContainerArray = (TunerObjectContainer[])this.dummyObjects.toArray(new TunerObjectContainer[0]);
++        if (tunerObjectContainerArray.length == 0) {
++            return;
++        }
++        if (this.ensembles != null) {
++            for (int n2 = 0; n2 < this.ensembles.length; ++n2) {
++                if (this.ensembles[n2] == null) continue;
++                TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(2, this.ensembles[n2], 0, 0);
++                for (int n = 0; n < tunerObjectContainerArray.length; ++n) {
++                    if (AbstractListHandler.compareTunerObjects(tunerObjectContainerArray[n], tunerObjectContainer)) {
++                        this.logDABList.log(10000000, 65835, (Object)this.ensembles[n2]);
++                        this.dummyFullEnsNames.remove(this.ensembles[n2].EnsID);
++                        this.dummyObjects.remove(tunerObjectContainerArray[n]);
++                        break;
++                    }
++                }
++            }
++        }
++        if (this.services != null) {
++            for (int n2 = 0; n2 < this.services.length; ++n2) {
++                if (this.services[n2] == null) continue;
++                TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(0, this.services[n2], 0, 0);
++                for (int n = 0; n < tunerObjectContainerArray.length; ++n) {
++                    if (AbstractListHandler.compareTunerObjects(tunerObjectContainerArray[n], tunerObjectContainer)) {
++                        this.logDABList.log(10000000, 65836, (Object)this.services[n2]);
++                        this.dummyFullServNames.remove((int)this.services[n2].SID);
++                        this.services[n2] = null;
++                        this.dummyObjects.remove(tunerObjectContainerArray[n]);
++                        break;
++                    }
++                }
++            }
++        }
++        if (this.components != null) {
++            for (int n2 = 0; n2 < this.components.length; ++n2) {
++                if (this.components[n2] == null) continue;
++                TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(1, this.components[n2], 0, 0);
++                for (int n = 0; n < tunerObjectContainerArray.length; ++n) {
++                    if (AbstractListHandler.compareTunerObjects(tunerObjectContainerArray[n], tunerObjectContainer)) {
++                        this.logDABList.log(10000000, 65837, (Object)this.components[n2]);
++                        this.components[n2] = null;
++                        this.dummyObjects.remove(tunerObjectContainerArray[n]);
++                        break;
++                    }
++                }
++            }
++        }
++    }
+replace DABStationListHandler/removeTmpItemsFromList(int, boolean) =d121256c
++    private synchronized void removeTmpItemsFromList(int n, final boolean b) {
++        this.fullDABList.beginTransaction();
++        try {
++            final int length = this.fullDABList.getLength();
++            final TunerObjectContainer[] array = (TunerObjectContainer[])this.dummyObjects.toArray(new TunerObjectContainer[0]);
++            final TunerObjectContainer tunerObjectContainer = new TunerObjectContainer(2, DABTuner.activeEnsemble, 0, 0);
++            final TunerObjectContainer tunerObjectContainer2 = new TunerObjectContainer(0, DABTuner.activeService, 0, 0);
++            final TunerObjectContainer tunerObjectContainer3 = new TunerObjectContainer(1, DABTuner.activeComponent, 0, 0);
++            for (int i = length - 1; i >= 0; --i) {
++                final ObjectListCell objectListCell = (ObjectListCell)this.fullDABList.getCell(i, 9);
++                if (objectListCell == null) {
++                    n = 0;
++                    break;
++                }
++                if (objectListCell.value == null) {
++                    n = 0;
++                    break;
++                }
++                final TunerObjectContainer tunerObjectContainer4 = (TunerObjectContainer)objectListCell.value;
++                if (AbstractListHandler.compareTunerObjects(tunerObjectContainer, tunerObjectContainer4)) continue;
++                if (AbstractListHandler.compareTunerObjects(tunerObjectContainer2, tunerObjectContainer4)) continue;
++                if (AbstractListHandler.compareTunerObjects(tunerObjectContainer3, tunerObjectContainer4)) continue;
++                for (int j = 0; j < array.length; ++j) {
++                    if (AbstractListHandler.compareTunerObjects(array[j], tunerObjectContainer4)) {
++                        if (i < n) {
++                            n = n--;
++                        }
++                        else if (i == n) {
++                            n = -1;
++                        }
++                        this.logDABList.log(10000000, 65838, i);
++                        this.fullDABList.removeRow(i);
++                        this.dummyObjects.remove(array[j]);
++                    }
++                }
++            }
++            this.logDABList.log(10000000, 65839, n);
++            if (b) {
++                this.fullDABList.addHint(1);
++                this.fullDABList.setSelected(n);
++            }
++            else {
++                this.fullDABList.setSelected(n);
++            }
++        }
++        catch (final Exception ex) {
++            this.fullDABList.abortTransaction();
++            this.logDABList.log(100000, 65840);
++            ex.printStackTrace();
++        }
++        this.fullDABList.endTransaction();
++        this.fullDABList.resetHints();
++    }

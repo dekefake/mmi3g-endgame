@@ -1,0 +1,15 @@
+edit DSIVCardExchangeImpl/importVCard(int, int, long[])
+-        dSIStream.addElement(lArray);
++        dSIStream.addElement(lArray.length);
++        for (int i = 0; i < lArray.length; ++i) {
++            dSIStream.addElement(lArray[i]);
++        }
+edit DSIVCardExchangeImpl/exportVCard(int, String, int, int, long[])
+-        dSIStream.addElement(lArray);
++        dSIStream.addElement(lArray.length);
++        for (int i = 0; i < lArray.length; ++i) {
++            dSIStream.addElement(lArray[i]);
++        }
+edit DSIVCardExchangeImpl/getServiceAdapterVersion()
+-        return "5.0G1.138.3";
++        return "5.0G1.137.11";

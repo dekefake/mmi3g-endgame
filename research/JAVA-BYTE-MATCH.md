@@ -146,6 +146,13 @@ takes a few seconds to compile and the grades show the fit.
 | `access$NN02` where the image has `access$NN03` (a protected field of a superclass in another package, assigned from a nested class) | `Outer.super.f = v` | the access code |
 | `static /* synthetic */ T access$102(Outer o, T v)` written out and called | the assignment `Outer.this.f = v` in the nested class | the method lacks `ACC_SYNTHETIC` |
 | `boolean a; boolean b = a = true;` | `boolean a = true; boolean b = true;` | `iconst_1; dup; istore` instead of two `iconst_1; istore` |
+| `if (a \|\| b) s;` where the image jumps to a `goto` right before the next statement, with nothing else jumping there | a local declared in the block before it: `{ T v = null; try { ... } ... }`, or the case's braces closed before its `break` | a `goto` no path needs: the end of a local's scope fixed the pending jumps there |
+| `do { ... } while (a && b);` where the image ends the loop with a `goto` to the next instruction | `while (true) { ...; if (!a \|\| !b) break; }` | the last test jumps back to the head and a `goto` to the exit follows it |
+| `case 1: case 2: default:` all at the switch end, image has one `goto` more and `case 1` alone points to it | `case 1: break; case 2: default:` | two targets for the empty cases |
+| anonymous-class field initializers that run after fields declared behind them | the assignments at the start of the constructor | field order against `<init>` order |
+| `int a; int b; b = a = -1;` where the image loads the constant for each | `int a = -1; int b = -1;` | no `dup` |
+| `if ((x = e) == null)` where the image stores and reloads | `x = e; if (x == null)` | `dup` before the store |
+| inverted conditions and long jumps in the whole class | one method over 32 KB (`getModel` with 993 cases): javac 1.4.2 then writes every jump of the class the long way. Same source, nothing to change | `if!X` over a `goto` for each condition |
 
 The generated DSI listener classes (`com/harmanbecker/dsi/*/DSI*ListenerImpl`) all follow one template: the listener
 variable is declared before the dispatch loop (`T l = null;`), the loop body is `l = (T)...; try { if (null != l && ...)
@@ -161,6 +168,19 @@ variable declared before the `try` or the loop instead of inside it moves every 
 A branch inside a `try` that jumps straight to the loop head, splitting the exception range in two, comes from a
 `continue` in the source; the original's chain (`goto` to the try's exit `goto`) comes from `if`/`else`. It looks like a
 compiler difference but is not: the `if`/`else` rewrite fixed about 300 such methods with javac 8.
+
+## Another version of a class that is already matched
+
+- Merge three ways: decompile both firmwares' classes with the same tool and apply that difference to the matched source. The
+  decompiler's own habits cancel out, and most methods match at once.
+- Text and model ids move in whole blocks per package: find the shifts first (`ids.txt`), or they hide the real changes.
+- Take the constructor, the field initializers and `static {}` over together: they depend on each other's order.
+- Member order counts in the image. Order the members by script from `out/lsd/orig.jar`, and add an empty `default:` per switch by
+  script, keeping each only when `tools/lsd_vcheck.py -m` gives a lower score.
+- An empty diff can be a compile error. Check the exit code too.
+- Store the result as an override and drop every step whose removal gives the same class file.
+- Which compiler: a constant pool that has each `Utf8` ahead of its `Class`, `class$0` fields and `Class.forName` inline with
+  `dup_x1; swap` is Eclipse's. Harman's classes of the CN build have no exit `goto` after `synchronized`, so they are javac 1.4.2.
 
 ## Exits after a catch-all handler
 
@@ -289,6 +309,8 @@ What the vendor romize does, in pipeline order:
   `jsr` classes, and repeats pieces of an outer range that held the subroutine (same handler, nested in the first):
   `jsr_copies` in `tools/lsd.py` romizes the `jsr` classes on their own and takes each expanded method's exception
   table from that image.
+- Long jumps: a `goto_w` whose target a `goto` reaches is written as `goto`; those the `jsr` expansion adds stay long.
+  `short_jumps` in `tools/jxe_peephole.py`.
 - `x & 0`: the romizer wrote `iconst_0; iand` as `pop; iconst_0` (same size); `zero_ands` in `tools/jxe_peephole.py`.
 - `-verify`: the verifier `j9bcv23` is linked into `j9vmall23.dll`; `tools/jar2jxe.py` loads that for it.
 - `tools/jxe_kindorder.py`: the kind-run stream (header word 19) lists the scalar and member slots; the old build wrote

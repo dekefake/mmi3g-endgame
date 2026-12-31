@@ -154,7 +154,7 @@ def size(o, a, pos):
     return 1 + len(a)
 
 
-def encode(ins):
+def encode(ins, code=True):
     pos = {}
     while True:
         p = 0; new = {}
@@ -166,6 +166,8 @@ def encode(ins):
         pos = new
     offs = sorted(k for k in pos if k != "end")
     at = lambda old: pos[old] if old in pos else pos[next((k for k in offs if k > old), "end")]
+    if not code:
+        return None, at
     out = bytearray()
     for x in ins:
         o, a = x[1], x[2]; here = len(out)
@@ -184,6 +186,19 @@ def encode(ins):
     return bytes(out), at
 
 
+
+
+def short_jumps(ins):
+    """goto_w within reach of a goto -> goto"""
+    out = [[x[0], 0xa7, x[2]] if x[1] == 0xc8 else x for x in ins]
+    while True:
+        _, at = encode(out, False)
+        far = [n for n, x in enumerate(out) if ins[n][1] == 0xc8 and x[1] == 0xa7
+               and not -0x8000 <= at(x[2][1]) - at(x[0]) <= 0x7fff]
+        if not far:
+            return out
+        for n in far:
+            out[n] = ins[n]
 
 
 def jsr_copies(ins, exc, cl):
@@ -300,7 +315,7 @@ def jsr_class(d, tables=None, found=None):
                     ne = struct.unpack_from(">H", body, q)[0]; q += 2
                     exc = [struct.unpack_from(">HHHH", body, q + 8 * k) for k in range(ne)]; q += 8 * ne
                     ins = decode(body[8:8 + cl])
-                    zeroed = zero_ands(ins)
+                    zeroed = zero_ands(short_jumps(ins))
                     ins, new_exc = jsr_copies(zeroed, exc, cl)
                     if new_exc is not exc or zeroed != [list(x) for x in decode(body[8:8 + cl])]:
                         nc, at = encode(ins)

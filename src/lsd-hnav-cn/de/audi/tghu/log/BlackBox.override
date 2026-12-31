@@ -1,0 +1,3 @@
+edit BlackBox/writeLog(LogEntry)
+             logEntry.occupyEntry();
++            logEntry.freezeArgs();

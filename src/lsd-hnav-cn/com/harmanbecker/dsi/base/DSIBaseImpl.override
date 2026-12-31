@@ -1,0 +1,3 @@
+edit DSIBaseImpl/DSIBaseImpl(short, int, int, DSIManager)
+-            this.streamFactory = new DSIStreamFactory();
++            this.streamFactory = new DSIStreamFactory(null);

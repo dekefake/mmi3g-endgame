@@ -7,6 +7,12 @@
 #include "conn.h"
 #include "mc_log.h"
 
+#ifdef OLD_MULTICORED
+#define SOURCE_STATS "\t%d\t% 8d bytes\n"
+#else
+#define SOURCE_STATS "\t%d\t% 8dbytes\n"
+#endif
+
 typedef struct source {
     unsigned int last;
     int f4;
@@ -178,18 +184,29 @@ int fill_outbuff(conn_t *conn, const char *data, int size, int channel, int wait
 
 int sources_stats(void)
 {
+#ifdef OLD_MULTICORED
+    char buf[0x100];
+#else
     char buf[0x80];
+#endif
     int len = 0;
     int i = 0;
 
     if (g_debug_level > 0) {
         mc_timestamp(buf, &len);
-        len += snprintf(buf + len, sizeof(buf) - len, "source stats\n");
+#ifdef OLD_MULTICORED
+        for (; i < mc_state.nconns; i++) {
+            len += snprintf(buf + len, 0x80 - len, "conn %d, send % 5d bytes\n", i, mc_state.conns[i]->sent);
+            mc_state.conns[i]->sent = 0;
+        }
+#endif
+        len += snprintf(buf + len, 0x80 - len, "source stats\n");
     }
+    i = 0;
     if (g_feature_flags & 0x40) {
         for (; i < sources->count; i++) {
             if (g_debug_level > 0)
-                len += snprintf(buf + len, sizeof(buf) - len, "\t%d\t% 8dbytes\n", i, sources->list[i]->bytes);
+                len += snprintf(buf + len, 0x80 - len, SOURCE_STATS, i, sources->list[i]->bytes);
             sources->list[i]->bytes = 0;
             sources->list[i]->sent = 0;
         }

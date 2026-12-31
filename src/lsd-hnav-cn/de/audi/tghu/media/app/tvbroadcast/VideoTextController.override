@@ -1,0 +1,5 @@
+add after import de.audi.tghu.media.app.tvbroadcast.TVContent
++import de.audi.tghu.media.app.tvbroadcast.asia.TVAsia;
+edit VideoTextController/isVideotextActive()
+-        if (this.terminalMode == 2) {
++        if (this.terminalMode == 2 || TVAsia.REGION_ASIA) {

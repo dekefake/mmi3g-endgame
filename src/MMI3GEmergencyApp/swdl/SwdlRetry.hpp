@@ -14,7 +14,11 @@ Int32 retryTell(Int32 handle);
 Int32 retryReadAll(Int32 handle, void* pBuffer, UInt32 size);
 Int32 retryWriteAll(Int32 handle, void const* pBuffer, UInt32 size);
 Int32 retryAccess(char const* pPath, Int32 mode, Int32 retry);
+#ifdef OLD_HMI
+#define retryStat stat
+#else
 Int32 retryStat(char const* pPath, struct stat* pStatus);
+#endif
 Int32 retryChmod(char const* pPath, mode_t mode);
 Int32 retryMakeDirectory(char const* pPath, mode_t mode);
 FILE* retryOpenFile(char const* pPath, char const* pMode);

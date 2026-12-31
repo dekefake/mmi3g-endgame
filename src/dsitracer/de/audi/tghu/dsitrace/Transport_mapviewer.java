@@ -44,7 +44,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(cPAvailableRoute.changeIndicator));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(cPAvailableRoute.isComplete));
+        buffer.append(encodeBoolean(cPAvailableRoute.isComplete));
         buffer.append("}");
     }
 
@@ -203,7 +203,7 @@ extends TransportUtils {
         buffer.append(":");
         Transport_mapviewer.packCPRect(buffer, cPPosInfo.displayPosition);
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(cPPosInfo.infoTxt));
+        buffer.append(encodeBase64(cPPosInfo.infoTxt));
         buffer.append("}");
     }
 
@@ -265,7 +265,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(poiTypeVisibility.poiType));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBoolean(poiTypeVisibility.visible));
+        buffer.append(encodeBoolean(poiTypeVisibility.visible));
         buffer.append("}");
     }
 
@@ -294,7 +294,7 @@ extends TransportUtils {
         buffer.append(":");
         buffer.append(Long.toString(routeBrowserInfo.lengthOfSelectedSegments));
         buffer.append(":");
-        buffer.append(TransportUtils.encodeBase64(routeBrowserInfo.name));
+        buffer.append(encodeBase64(routeBrowserInfo.name));
         buffer.append("}");
     }
 

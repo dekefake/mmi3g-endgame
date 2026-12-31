@@ -1,4 +1,5 @@
 out = "proc_tracker"
+fw = "hnav hnav-us bnav"
 orig = "ifs-root_41/mnt/ifs-root/usr/bin/proc_tracker"
 
 

@@ -204,7 +204,7 @@ public class KeyPanelTelnetService implements PlayerRunnable
                     }
                     else {
                         try {
-                            Thread.sleep(5000L);
+                            sleep(5000L);
                         }
                         catch (final Exception ex2) {}
                     }

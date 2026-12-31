@@ -1,0 +1,271 @@
+drop SystemScreenBag1/noAdrBundleAvailable(SystemScreenFactory) =1ed9a968
+drop SystemScreenBag1/noNaviBundleAvailable(SystemScreenFactory) =4f4a42de
+edit SystemScreenBag1/noTelBundle(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7031);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7033);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7033);
++        multilineLabelWidget.setTextId(7035);
+edit SystemScreenBag1/engineeringWaitScreen(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7042);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7044);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7043);
++        multilineLabelWidget.setTextId(7045);
+edit SystemScreenBag1/sdsHelpPopup(SystemScreenFactory)
+-        choiceLabelWidget.setContent(new int[]{7044, 7045, 7046, 7047, 7048, 7049});
++        choiceLabelWidget.setContent(new int[]{7046, 7047, 7048, 7049, 7050, 7051});
+edit SystemScreenBag1/sdsPostTrainingPopup(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7051);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7053);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7052);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7054);
+edit SystemScreenBag1/sdsPostTrainingSuccessPopup(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7051);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7053);
+@@
+-        multilineLabelWidget.setTextId(7053);
++        multilineLabelWidget.setTextId(7055);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7052);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7054);
+edit SystemScreenBag1/sdsPostTrainingFailedPopup(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7051);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7053);
+@@
+-        multilineLabelWidget.setTextId(7054);
++        multilineLabelWidget.setTextId(7056);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7052);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7054);
+edit SystemScreenBag1/tempCarBatWarning(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7055);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7057);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7056);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7058);
+@@
+-        multilineLabelWidget.setTextId(7057);
++        multilineLabelWidget.setTextId(7059);
+edit SystemScreenBag1/sdsHelpGenericPopu2(SystemScreenFactory)
+-        choiceLabelWidget.setContent(new int[]{7044, 7045, 7058, 7047, 7059, 7060});
++        choiceLabelWidget.setContent(new int[]{7046, 7047, 7060, 7049, 7061, 7062});
+edit SystemScreenBag1/navInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7061);
++        multilineLabelWidget.setTextId(7063);
+@@
+         multilineLabelWidget.setFixedNumberOfRows(2);
++        MultilineLabelWidget multilineLabelWidget2 = new MultilineLabelWidget();
++        multilineLabelWidget2.setTextId(7063);
++        multilineLabelWidget2.setFixedNumberOfRows(5);
++        multilineLabelWidget2.setVisible(false);
+@@
+         menuWidget.add(multilineLabelWidget);
++        menuWidget.add(multilineLabelWidget2);
+@@
+-        labelWidget2.setTextId(7062);
++        labelWidget2.setTextId(7064);
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7063, SystemScreenFactory.getPaintArray(7));
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7065, SystemScreenFactory.getPaintArray(7));
+@@
+         labelWidget3.setEnabled(false);
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7066, SystemScreenFactory.getPaintArray(7));
++        labelWidget4.setEnabled(false);
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7064, SystemScreenFactory.getPaintArray(7));
+-        labelWidget4.setEnabled(false);
++        softKeyWidgetEvolution.add(labelWidget4);
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7067, SystemScreenFactory.getPaintArray(7));
++        labelWidget5.setEnabled(false);
+@@
+-        softKeyWidgetEvolution2.add(labelWidget4);
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7065, SystemScreenFactory.getPaintArray(7));
+-        labelWidget5.setEnabled(false);
+-        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7066, SystemScreenFactory.getPaintArray(7));
++        softKeyWidgetEvolution2.add(labelWidget5);
++        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7068, SystemScreenFactory.getPaintArray(7));
+@@
+         labelWidget6.setEnabled(false);
++        LabelWidget labelWidget7 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7069, SystemScreenFactory.getPaintArray(7));
++        labelWidget7.setEnabled(false);
+@@
+-        softKeyWidgetEvolution3.add(labelWidget5);
+@@
+-        LabelWidget labelWidget7 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7067, SystemScreenFactory.getPaintArray(7));
+-        labelWidget7.setEnabled(false);
++        softKeyWidgetEvolution3.add(labelWidget7);
++        LabelWidget labelWidget8 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7070, SystemScreenFactory.getPaintArray(7));
++        labelWidget8.setEnabled(false);
+@@
+-        softKeyWidgetEvolution4.add(labelWidget7);
++        softKeyWidgetEvolution4.add(labelWidget8);
+@@
+-        labelCellWidget.setTextId(7068);
++        labelCellWidget.setTextId(7071);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 71, 86, 313}, new AbstractWidget[][]{{labelWidget6, labelWidget5}, {SystemScreenFactory.refWidgets[47]}, {choiceImageCellWidget}, {SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47]}, {labelWidget2}});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 71, 86, 313}, new AbstractWidget[][]{{labelWidget7, labelWidget6, labelWidget4, labelWidget3, labelWidget2, progressWidgetEvolution, multilineLabelWidget2, multilineLabelWidget}, {SystemScreenFactory.refWidgets[47]}, {choiceImageCellWidget}, {SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47]}, {labelWidget2}});
+edit SystemScreenBag1/telInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7031);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7033);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7069);
++        multilineLabelWidget.setTextId(7072);
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7063, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7065, SystemScreenFactory.getPaintArray(10));
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7070, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7073, SystemScreenFactory.getPaintArray(10));
+@@
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7071, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7074, SystemScreenFactory.getPaintArray(10));
+@@
+-        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7072, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7075, SystemScreenFactory.getPaintArray(10));
+edit SystemScreenBag1/adrInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7073);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7076);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7069);
++        multilineLabelWidget.setTextId(7072);
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7063, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7065, SystemScreenFactory.getPaintArray(10));
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7074, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7077, SystemScreenFactory.getPaintArray(10));
+@@
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7075, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7078, SystemScreenFactory.getPaintArray(10));
+@@
+-        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7076, SystemScreenFactory.getPaintArray(10));
++        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7079, SystemScreenFactory.getPaintArray(10));
+edit SystemScreenBag1/carInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7055);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7057);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7069);
++        multilineLabelWidget.setTextId(7072);
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7077, SystemScreenFactory.getPaintArray(13));
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7080, SystemScreenFactory.getPaintArray(13));
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7078, SystemScreenFactory.getPaintArray(13));
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7081, SystemScreenFactory.getPaintArray(13));
+@@
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7079, SystemScreenFactory.getPaintArray(13));
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7082, SystemScreenFactory.getPaintArray(13));
+@@
+-        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7080, SystemScreenFactory.getPaintArray(13));
++        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7083, SystemScreenFactory.getPaintArray(13));
+edit SystemScreenBag1/tunInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7069);
++        multilineLabelWidget.setTextId(7072);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7081, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7084, SystemScreenFactory.getPaintArray(15));
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7082, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7085, SystemScreenFactory.getPaintArray(15));
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7083, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7086, SystemScreenFactory.getPaintArray(15));
+@@
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7084, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7087, SystemScreenFactory.getPaintArray(15));
+@@
+-        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7085);
++        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7088);
+edit SystemScreenBag1/mediaInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7069);
++        multilineLabelWidget.setTextId(7072);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7086, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7089, SystemScreenFactory.getPaintArray(15));
+@@
+-        labelWidget3.setTextId(7087);
++        labelWidget3.setTextId(7090);
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7083, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7086, SystemScreenFactory.getPaintArray(15));
+@@
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7088, SystemScreenFactory.getPaintArray(15));
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.createEvolutionSKNELabel(7091, SystemScreenFactory.getPaintArray(15));
+@@
+-        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7089);
++        LabelWidget labelWidget6 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7092);
+edit SystemScreenBag1/infoInitSysWait(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7090);
++        multilineLabelWidget.setTextId(7093);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7091, SystemScreenFactory.getPaintArray(17));
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.createEvolutionSKNWLabel(7094, SystemScreenFactory.getPaintArray(17));
+@@
+-        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7092, SystemScreenFactory.getPaintArray(17));
++        LabelWidget labelWidget3 = CommonWidgetTemplatesEvolution.createEvolutionSKSWLabel(7095, SystemScreenFactory.getPaintArray(17));
+@@
+-        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7093, SystemScreenFactory.getPaintArray(17));
++        LabelWidget labelWidget4 = CommonWidgetTemplatesEvolution.createEvolutionSKSELabel(7096, SystemScreenFactory.getPaintArray(17));
+@@
+-        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7094);
++        LabelWidget labelWidget5 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7097);
+@@
+-        screenWidget.setConditionWidgets(new int[]{-1, 65, 86}, new AbstractWidget[][]{{labelWidget4, labelWidget2}, {SystemScreenFactory.refWidgets[47]}, {SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47]}});
++        screenWidget.setConditionWidgets(new int[]{-1, 65, 86}, new AbstractWidget[][]{{labelWidget4, labelWidget3, labelWidget2}, {SystemScreenFactory.refWidgets[47]}, {SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47], SystemScreenFactory.refWidgets[47]}});
+edit SystemScreenBag1/noTunerBundleAvailable(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7095);
++        multilineLabelWidget.setTextId(7098);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7096);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7099);
+edit SystemScreenBag1/noMediaBundleAvailable(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7097);
++        multilineLabelWidget.setTextId(7100);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7089);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7092);
+edit SystemScreenBag1/noTelBundleAvailable(SystemScreenFactory)
+-        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7031);
++        LabelWidget labelWidget = CommonWidgetTemplatesEvolution.getEvolutionTitleLabel(7033);
+@@
+-        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7032);
++        LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(7034);
+@@
+-        multilineLabelWidget.setTextId(7033);
++        multilineLabelWidget.setTextId(7035);

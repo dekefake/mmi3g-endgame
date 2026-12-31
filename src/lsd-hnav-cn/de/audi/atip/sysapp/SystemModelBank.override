@@ -1,0 +1,32 @@
+drop SystemModelBank/NAVI_MAP_LAYOUT_LIST =db1018ad
+drop SystemModelBank/ROAMING_CHOICE =3c341c62
+drop SystemModelBank/SDARS_AVAILABLE_CHOICE =995ee5c8
+drop SystemModelBank/SDS_PTT_CURRENT_LANGUAGE_LABEL =c291f0e5
+drop SystemModelBank/SDS_PTT_SPEECH_CD_READY_BUTTON =37d38937
+drop SystemModelBank/SDS_PTT_UPDATE_BUTTON =ba55d757
+drop SystemModelBank/naviMapLayoutList =ecd6edf2
+drop SystemModelBank/roamingChoice =05293331
+drop SystemModelBank/sdarsAvailableChoice =d65960a0
+drop SystemModelBank/sdsPttCurrentLanguageLabel =66669ddc
+drop SystemModelBank/sdsPttSpeechCdReadyButton =edc02f97
+drop SystemModelBank/sdsPttUpdateButton =7d2bd299
+add after SystemModelBank/COMBI_T_A_P_T_Y_STATUS_CHOICE
++    public static final int COMBI_T_I_ACTIVE_CHOICE = 318;
+add after SystemModelBank/combiTAPTYStatusChoice
++    public ChoiceModelApp combiTIActiveChoice = new ChoiceModel(318);
+edit SystemModelBank/SystemModelBank()
+-        super(0, 323, 128);
++        super(0, 319, 123);
+@@
+         this.models[22] = (HMIModel)((Object)this.combiTAPTYStatusChoice);
++        this.models[318] = (HMIModel)((Object)this.combiTIActiveChoice);
+@@
+-        this.models[321] = (HMIModel)((Object)this.naviMapLayoutList);
+@@
+-        this.models[40] = (HMIModel)((Object)this.roamingChoice);
+@@
+-        this.models[322] = (HMIModel)((Object)this.sdarsAvailableChoice);
+@@
+-        this.models[318] = (HMIModel)((Object)this.sdsPttCurrentLanguageLabel);
+-        this.models[319] = (HMIModel)((Object)this.sdsPttSpeechCdReadyButton);
+-        this.models[320] = (HMIModel)((Object)this.sdsPttUpdateButton);

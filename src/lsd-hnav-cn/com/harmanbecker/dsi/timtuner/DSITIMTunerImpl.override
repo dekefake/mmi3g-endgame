@@ -1,0 +1,7 @@
+drop DSITIMTunerImpl/ET_TIMRECORDINGSETTINGS =3287ccfd
+edit DSITIMTunerImpl/getServiceAdapterVersion()
+-        return "2.3G1.138.3";
++        return "2.2G1.137.11";
+edit DSITIMTunerImpl/getAllAttributes()
+-            short[] sArray = new short[]{1, 2, 3, 4, 5, 6};
++            short[] sArray = new short[]{1, 2, 3, 4, 5};

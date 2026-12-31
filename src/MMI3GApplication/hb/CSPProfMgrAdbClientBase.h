@@ -52,7 +52,7 @@ public:
     virtual int vf15() __asm__("FUN_091cec84");
     virtual int vf16() __asm__("FUN_091cec98");
     virtual int vf17() __asm__("FUN_091cecac");
-#ifndef HNAV_US
+#ifndef OLD_ADDRESSBOOK_API
     virtual int vf18() __asm__("FUN_091cecc0");
     virtual int vf19() __asm__("FUN_091cecd4");
 #endif

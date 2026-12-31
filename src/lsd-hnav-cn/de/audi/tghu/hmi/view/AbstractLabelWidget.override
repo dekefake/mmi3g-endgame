@@ -1,0 +1,16 @@
+drop AbstractLabelWidget/freeTextElements() =eb2f1681
+edit AbstractLabelWidget/freeNativeResources()
+-        this.freeTextElements();
++        this.destroyTextElements();
+add after AbstractLabelWidget/freeNativeResources()
++    protected void destroyTextElements() {
++        final HWGManager hwgManager = super.terminal.getHWGManager();
++        if (this.textElements != null) {
++            for (int i = 0; i < this.textElements.length; ++i) {
++                if (this.textElements[i] != null) {
++                    hwgManager.destroyDrawable(this.textElements[i]);
++                }
++            }
++            this.textElements = null;
++        }
++    }

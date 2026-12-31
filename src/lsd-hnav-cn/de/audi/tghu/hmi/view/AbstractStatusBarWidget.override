@@ -1,0 +1,6 @@
+add after AbstractStatusBarWidget/sdsHelpTextIDs
++    protected boolean cursorBarAnimated = true;
+add after AbstractStatusBarWidget/setSDSHelpTextIDs(int[])
++    public void setAnimated(boolean bl) {
++        this.cursorBarAnimated = bl;
++    }

@@ -1,0 +1,14 @@
+edit DirectoryScanner/checkIncludePatterns()
+-            String currentelement;
+-            String originalpattern;
+-            File myfile;
+@@
+-                currentelement = (String)enum2.nextElement();
+-                originalpattern = (String)newroots.get(currentelement);
+-                myfile = new File(this.basedir, currentelement);
++                String currentelement = (String)enum2.nextElement();
++                String originalpattern = (String)newroots.get(currentelement);
++                File myfile = new File(this.basedir, currentelement);
+@@
+                         }
+-                        continue;

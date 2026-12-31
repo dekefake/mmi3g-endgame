@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -151,7 +153,7 @@ int nvAudio_stop(struct nv_track *gr, int api)
     int tid;
 
     TRACE(0, fmt_s, "nvAudio_stop... pre");
-    nv_lock(gr->gr_mutex, msg_gr_mutex, src_file, 2242);
+    nv_lock(gr->gr_mutex, msg_gr_mutex, src_file, LINE(2242));
     gr->a.flags |= 0x40000;
     if (!api && !(gr->a.flags & 0x2000) && !(gr->state & 2) && gr->pos.valid) {
         if (gr->pos.speed < 0) {
@@ -222,7 +224,7 @@ int nvAudio_stop(struct nv_track *gr, int api)
         if (api) {
             if (!(gr->a.flags & 0x800)) {
                 TRACE(0, fmt_s, "API: Stop issued");
-                nv_lock(gr->event_mutex, msg_event_mutex, src_file, 2333);
+                nv_lock(gr->event_mutex, msg_event_mutex, src_file, LINE(2333));
                 gr->a.flags |= 0x800;
                 while (!(gr->a.flags & 0x400))
                     nv_wait(gr->cond, "&gr->cond", gr->event_mutex, msg_event_mutex);
@@ -240,7 +242,7 @@ int nvAudio_stop(struct nv_track *gr, int api)
         stopped = 1;
     }
     TRACE(0, fmt_s, "audio closed ok.");
-    nv_lock(gr->gr_mutex, msg_gr_mutex, src_file, 2352);
+    nv_lock(gr->gr_mutex, msg_gr_mutex, src_file, LINE(2352));
     if (stopped && !(gr->b.flags & 0x200) && !api && gr->a.next_path) {
         gr->pos.speed = gr->pos.next_speed;
         gr->b.flags |= 8;

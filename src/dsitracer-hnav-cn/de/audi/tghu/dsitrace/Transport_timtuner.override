@@ -1,0 +1,3 @@
+drop import org.dsi.ifc.timtuner.TIMRecordingSettings =a509d323
+drop Transport_timtuner/packTIMRecordingSettings(Buffer, TIMRecordingSettings) =b95d3411
+drop Transport_timtuner/packTIMRecordingSettingsArray(Buffer, TIMRecordingSettings[]) =14b2d7e3

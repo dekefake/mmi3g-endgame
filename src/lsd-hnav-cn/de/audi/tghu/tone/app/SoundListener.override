@@ -1,0 +1,2 @@
+drop SoundListener/updateCurrentMicGainLevel(short, int) =cf487db8
+drop SoundListener/updateMicGainRange(RangeInfo, int) =22876b89

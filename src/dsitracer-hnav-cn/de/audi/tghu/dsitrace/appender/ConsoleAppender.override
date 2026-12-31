@@ -1,0 +1,3 @@
+drop ConsoleAppender/PREFIX =8663cccb
+edit ConsoleAppender/subAppend(ITraceEvent)
+-            this.qw.write(PREFIX);

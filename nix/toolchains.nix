@@ -142,6 +142,11 @@ rec {
     sha256 = "b8b6363121a99aaf0309d0a6f63a18c203ddbb34f53683c9a56d568be2b6a549";
     products = [ "all-ld" ];
   };
+  binutils-2_18 = binutils {
+    ver = "2.18";
+    sha256 = "4515254f55ec3d8c4d91e7633f3850ff28f60652b2d90dc88eef47c74c194bc9";
+    products = [ "MAKEINFO=true" "all-ld" ];
+  };
 
   gcc-2_95_3 = (gcc {
     ver = "2.95.3";
@@ -306,6 +311,10 @@ rec {
     packs = [ "lib/tools" "jre/lib/rt" ];
     unpack = "${pkgs.pkgsi686Linux.glibc}/lib/ld-linux.so.2 --library-path ${pkgs.pkgsi686Linux.glibc}/lib j2sdk1.4.2_19/lib/unpack";
   };
+  jdt-3_1_0 = pkgs.fetchurl {
+    url = "https://repo1.maven.org/maven2/eclipse/jdtcore/3.1.0/jdtcore-3.1.0.jar";
+    sha256 = "b163be93b2131f97dd23ee03c935b34f48c17e74d8f60b644747528ea024e88e";
+  };
   ant-1_6_5-src = pkgs.runCommand "apache-ant-1.6.5-src" {
     src = pkgs.fetchurl {
       url = "https://archive.apache.org/dist/ant/source/apache-ant-1.6.5-src.tar.gz";
@@ -399,5 +408,25 @@ rec {
     python3 -I ${../tools/fw_metainfo.py} $out/metainfo2.txt MU9308 only=MU9307,MU9308
     bsdtar -xf $src -C $out/sss/general --strip-components 4 sss/general/0/default
     (cd $out && sha256sum -c --quiet ${../layout/hnav-us.fw.sha256})
+  '';
+  fw-k0377 = pkgs.runCommand "k0377-update" {
+    src = (pkgs.requireFile {
+      name = "hnav-cn-k0377.rar";
+      sha256 = "b905c54fa1b74375a969fe090e3e93872ec7927e4b79753315b540ac700faae6";
+      message = ''
+        The stock HNav_CN_K0377 update (AUDI K0377固件，4S.rar) is not in the store. Add it:
+          nix store add --mode flat --name hnav-cn-k0377.rar "AUDI K0377固件，4S.rar"
+      '';
+    }).overrideAttrs (o: { meta = removeAttrs o.meta [ "license" ]; });
+    nativeBuildInputs = [ pkgs.libarchive pkgs.python3 ];
+    preferLocalBuild = true;
+    LC_ALL = "C.UTF-8";
+  } ''
+    mkdir -p $out/sss/general
+    bsdtar -xf $src -C $out --strip-components 1 "*/metainfo2.txt" "*/MU9307/*" "*/MU9308/*"
+    chmod u+w $out/metainfo2.txt
+    python3 -I ${../tools/fw_metainfo.py} $out/metainfo2.txt MU9308 only=MU9307,MU9308
+    bsdtar -xf $src -C $out/sss/general --strip-components 5 "*/sss/general/0/default/*"
+    (cd $out && sha256sum -c --quiet ${../layout/hnav-cn.fw.sha256})
   '';
 }

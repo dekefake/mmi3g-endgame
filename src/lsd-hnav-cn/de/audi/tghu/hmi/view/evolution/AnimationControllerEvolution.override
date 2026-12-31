@@ -1,0 +1,28 @@
+edit AnimationControllerEvolution/isAnimatedMapMapChange()
+-        return this.isMapScreen(this.currentScreenType) && this.isMapScreen(this.targetScreenType) && this.modelledScreenLeaveBifield == 4 && this.modelledScreenEnterBifield == 4;
++        return false;
+add after AnimationControllerEvolution/isAnimatedMapMapChange()
++    private boolean isApplicationChange() {
++        int n2 = this.currentScreen.getID() / 10000;
++        int n = this.targetScreen.getID() / 10000;
++        boolean bl = n2 != n;
++        return false;
++    }
+edit AnimationControllerEvolution/checkBackgroundFadeInTargetScreen()
+             if (this.targetContextID != 0) {
++                if (this.isMapScreen(this.currentScreenType) && this.isMapScreen(this.targetScreenType) && !this.isAnimatedMapMapChange()) {
++                    return;
++                }
+edit AnimationControllerEvolution/checkBackgroundFadeOutCurrentScreen()
+         if (this.currentContextID != this.targetContextID && this.currentContextID != 0) {
++            if (this.isMapScreen(this.currentScreenType) && this.isMapScreen(this.targetScreenType) && !this.isAnimatedMapMapChange()) {
++                return;
++            }
+edit AnimationControllerEvolution/checkForFishcanMove()
+         if (this.currentContextID != this.targetContextID || this.modelledScreenLeaveBifield == 4 || this.modelledScreenEnterBifield == 4) {
++            if (this.currentScreenType == 1 && this.targetScreenType == 1 && !this.isAnimatedMapMapChange()) {
++                return;
++            }
+edit AnimationControllerEvolution/changeMapMap()
+-        if (this.modelledScreenLeaveBifield == 4 && this.modelledScreenEnterBifield == 4) {
++        if (this.modelledScreenLeaveBifield == 4 && this.modelledScreenEnterBifield == 4 && this.isAnimatedMapMapChange()) {

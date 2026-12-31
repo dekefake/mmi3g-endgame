@@ -1,6 +1,8 @@
 #ifndef CHBLIST_H
 #define CHBLIST_H
 
+#include "hbListLine.h"
+
 int hbListCheckIndex(const void *list, int index, int line) __asm__("FUN_0805b008");
 int hbListCheckInsert(const void *list, int index, const void *values, int line) __asm__("FUN_0805aee4");
 int hbListGrow(const void *list, int count) __asm__("FUN_0805b068");
@@ -61,14 +63,14 @@ template <class T> CHBList<T>::CHBList(int capacity)
 
 template <class T> T &CHBList<T>::operator[](int i)
 {
-    if (hbListCheckIndex(this, i, 851))
+    if (hbListCheckIndex(this, i, HBLIST_LINE(851, 829)))
         return m_data[i];
     return m_default;
 }
 
 template <class T> const T &CHBList<T>::operator[](int i) const
 {
-    if (hbListCheckIndex(this, i, 872))
+    if (hbListCheckIndex(this, i, HBLIST_LINE(872, 850)))
         return m_data[i];
     return m_default;
 }
@@ -123,7 +125,7 @@ template <class T> void CHBList<T>::squeeze()
 
 template <class T> void CHBList<T>::resize(int n, const T &fill)
 {
-    if (!hbListCheckResize(this, n, 816))
+    if (!hbListCheckResize(this, n, HBLIST_LINE(816, 794)))
         return;
     if (m_count < n) {
         if (m_capacity < n)
@@ -142,18 +144,26 @@ template <class T> void CHBList<T>::clear()
 
 template <class T> void CHBList<T>::insert(int index, int n, const T *values)
 {
-    if (!hbListCheckInsert(this, index, values, 716))
+    if (!hbListCheckInsert(this, index, values, HBLIST_LINE(716, 699)))
         return;
     int total = m_count + n;
+#ifndef OLD_LIST
     T *old = 0;
+#endif
     if (m_capacity < total) {
+#ifndef OLD_LIST
         old = m_data;
+#endif
         int capacity = hbListGrow(this, total);
         T *data = new T[capacity];
         if (m_count > 0) {
             hbListCopy(data, m_data, index);
             hbListCopy(data + index + n, m_data + index, count() - index);
         }
+#ifdef OLD_LIST
+        if (m_data)
+            delete[] m_data;
+#endif
         m_data = data;
         m_capacity = capacity;
     } else {
@@ -163,13 +173,15 @@ template <class T> void CHBList<T>::insert(int index, int n, const T *values)
     }
     hbListCopy(m_data + index, values, n);
     m_count = total;
+#ifndef OLD_LIST
     if (old)
         delete[] old;
+#endif
 }
 
 template <class T> void CHBList<T>::remove(int first, int last)
 {
-    if (!hbListCheckRemove(this, first, last, 779))
+    if (!hbListCheckRemove(this, first, last, HBLIST_LINE(779, 757)))
         return;
     for (int i = last + 1, j = first; i < m_count; j++, i++)
         m_data[j] = m_data[i];

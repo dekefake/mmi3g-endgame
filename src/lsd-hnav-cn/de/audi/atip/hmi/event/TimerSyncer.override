@@ -1,0 +1,4 @@
+add after TimerSyncer/cancelTimer(Timer)
++    public String toString() {
++        return "TimerSyncer timer: " + this.timer;
++    }

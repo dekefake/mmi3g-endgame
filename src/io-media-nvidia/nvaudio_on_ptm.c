@@ -1,4 +1,6 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -100,7 +102,7 @@ void nvaudio_on_ptm(struct graph *g, long long ptm)
             iom_emit_event(g->owner, 1, &g->pos, 8);
         }
         if (remain <= 249 && (g->speed < 0 || !g->run.a || !(g->flags128 & 0x20000)) &&
-            mutex_lock_dbg(g->gr_mutex, nvaudio_on_ptm_gr_gr_mutex, src_file, 1260) == 0) {
+            mutex_lock_dbg(g->gr_mutex, nvaudio_on_ptm_gr_gr_mutex, src_file, LINE(1260)) == 0) {
             if (!(g->run.flags & 0x60) && g->state > 1) {
                 if (!(g->run.flags & 0x2000) && !(g->flags64 & 2) && !(g->run.flags & 0x200) && !g->run.a) {
                     g->run.flags |= 0x8000;
@@ -117,7 +119,7 @@ void nvaudio_on_ptm(struct graph *g, long long ptm)
         g->pos.ptm = ms;
         if (g->interval && ms - g->run.last >= g->interval) {
             TRACE(4, "%.8s  (( %d )) nVTrack: mme_track_id == %lld    OnPtm value == %lld / %lld\n", g->pos.track, ms, g->pos.duration);
-            mutex_lock_dbg(g->event_mutex, msg_gr_event_mutex, src_file, 1281);
+            mutex_lock_dbg(g->event_mutex, msg_gr_event_mutex, src_file, LINE(1281));
             iom_emit_event(g->owner, 2, &g->pos, 32);
             g->run.last = ms;
             mutex_unlock_dbg(g->event_mutex, msg_gr_event_mutex);

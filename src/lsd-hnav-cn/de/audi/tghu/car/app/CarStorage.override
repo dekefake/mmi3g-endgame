@@ -1,0 +1,4 @@
+drop CarStorage/HCA_AVAILABILITY_LASTMODE =7e7fdd45
+drop CarStorage/HCA_AVAILABILITY_LASTMODE_ADDRESS =9e25bd14
+drop CarStorage/storeLastHCAAvailability(int) =d7171aaf
+drop CarStorage/loadLastHCAAvailability() =2022d5a4

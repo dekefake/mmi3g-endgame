@@ -1,5 +1,7 @@
 /* asmtree-cflags: -O0 -fomit-frame-pointer */
 /* asmtree-syms: _ZdlPv=0x08045420 */
+#include "nvaudio_line.h"
+
 struct dbg {
     char pad[0x38];
     int verbose;
@@ -35,7 +37,11 @@ struct nv_io {
 struct nv_drv {
     char pad[4];
     void *busy;
+#ifdef OLD_NVAUDIO
+    char pad1[16 - 8];
+#else
     char pad1[20 - 8];
+#endif
     char mutex[8];
     struct nv_buf *buf;
 };
@@ -162,7 +168,7 @@ struct nv_node *nv_node_new2(void *x)
 void nv_drv_free(struct nv_drv *d)
 {
     TRACE(0, fmt_s, "nVAudio_cleanup");
-    nv_lock(d->mutex, msg_drv_mutex, src_file, 1812);
+    nv_lock(d->mutex, msg_drv_mutex, src_file, LINE(1812));
     if (d->busy) {
         TRACE(0, fmt_s, "nVAudio graph's cleanup() was called before all the graphs have been destroyed!");
     }
@@ -178,10 +184,10 @@ void nv_track_free(struct nv_track *t)
     struct nv_drv *d = t->drv;
 
     TRACE(0, "%.8s  (( %d )) Destroying nVAudio graph #%u\n", t->id);
-    nv_lock(d->mutex, msg_drv_mutex, src_file, 1828);
+    nv_lock(d->mutex, msg_drv_mutex, src_file, LINE(1828));
     t->b.flags |= 0x200;
     t->a.flags |= 0x200;
-    nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, 1831);
+    nv_lock(t->ptm_mutex, msg_ptm_mutex, src_file, LINE(1831));
     nv_track_flush(t, 1);
     nv_io_release(&t->io);
     nv_unlock(t->ptm_mutex, msg_ptm_mutex);
@@ -236,7 +242,7 @@ void nv_track_next(struct nv_track *t)
     t->pos.start = t->io.ptm;
     if (t->b.flags & 8) {
         TRACE(0, "%.8s  (( %d )) SENDING EV_TRACK (%lld)!\n", t->pos.start);
-        nv_lock(t->mutex, msg_track_mutex, src_file, 1883);
+        nv_lock(t->mutex, msg_track_mutex, src_file, LINE(1883));
         nv_emit(t->owner, 3, &t->pos.start, 8);
         nv_unlock(t->mutex, msg_track_mutex);
         t->b.flags &= ~8;

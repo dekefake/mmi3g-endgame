@@ -1,0 +1,36 @@
+edit SourceList/setActiveSource(long, long)
+-                this.activeSrcScanAllCompleted = ((IntegerListCell)listCellArray[12]).getValue() == 1;
+edit SourceList/updateMedias(MediaInfo[])
+-                    } else if (string2 == null || string2.length() == 0) {
++                    } else {
++                        if (string2 == null || string2.length() == 0) {
+@@
+                         n8 = 2;
++                        }
+@@
+-                        this.transCtrl.dsiHandler.setHDD(l2, l3, bl10);
++                        this.transCtrl.dsiHandler.setHDD(l2, l3);
+@@
+-        if ((this.activeSrcScanCompleted && this.transCtrl.getTransferMode() == 1 && this.transCtrl.dsiHandler.isHDDScanPassAllCompleted() && !this.transCtrl.transList.isListRequested() || this.activeSrcScanAllCompleted && this.transCtrl.getTransferMode() == 2 && !this.transCtrl.transList.isListRequested()) && (l = this.transCtrl.transList.getListLength()) > 0L) {
++        if ((this.activeSrcScanCompleted && this.transCtrl.getTransferMode() == 1 && !this.transCtrl.transList.isListRequested() || this.activeSrcScanAllCompleted && this.transCtrl.getTransferMode() == 2 && !this.transCtrl.transList.isListRequested()) && (l = this.transCtrl.transList.getListLength()) > 0L) {
+edit SourceList/ModelListener/itemSelected(int, int, int)
+-                        if (bl && ((SourceList)SourceList.this).transCtrl.dsiHandler.isHDDScanPassAllCompleted()) {
++                        if (bl) {
+@@
+-                    if (SourceList.isEnabled((ListModelApp)((Object)((SourceList)SourceList.this).transCtrl.modelBank.getModel(20048)), n2)) {
++                    if (SourceList.isEnabled(((SourceList)SourceList.this).transCtrl.modelBank.deleteSourceList, n2)) {
+@@
+-                            ATIPServices.getHMIService().fireSMEvent(0, 20153);
+-                            break;
+-                        }
++                            ATIPServices.getHMIService().fireSMEvent(0, 20155);
++                        } else {
+@@
+                             ((SourceList)SourceList.this).transCtrl.logger.sm.log(1000000, "[TransCtrl] trigger scanning-wait-screen event");
+-                            ATIPServices.getHMIService().fireSMEvent(0, 20153);
++                                ATIPServices.getHMIService().fireSMEvent(0, 20155);
+@@
+                         SourceList.this.transCtrl.deleteSelectionStarted();
+                     }
++                    }
+                     break;

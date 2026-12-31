@@ -1,4 +1,5 @@
 /* asmtree-syms: _ZN9M0806e79cC1EPcii=0x0806eab8 */
+#include "hb/hbListLine.h"
 
 int h08044640(char *) __asm__("FUN_08044108");
 void g08044640(char *, int, int) __asm__("FUN_080445c8");
@@ -65,7 +66,7 @@ struct CList8644 {
     void removeRange(int first, int last) __asm__("FUN_080724dc");
 };
 void CList8644::removeRange(int first, int last) {
-    if (check(first, last, 779)) {
+    if (check(first, last, HBLIST_LINE(779, 757))) {
         int i = last + 1;
         int j = first;
         while (i < m_count)

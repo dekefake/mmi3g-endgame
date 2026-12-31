@@ -66,6 +66,10 @@ int addr_trace_add(struct ifaddrs *ifa, unsigned int flags)
         __asm__ ("" : "+r" (_q));
         addr = ((const un32_t *)_q)->v;
     }
+#ifdef OLD_MULTICORED
+    MC_DEBUG(1, 0x80000, "sloop_add_nif: '%s', addr 0x%08x, flags 0x%08x, fam 0x%08x\n", ifa->ifa_name, ntohl(addr),
+             ifa->ifa_flags, ifa->ifa_addr->sa_family);
+#endif
     if (ifa->ifa_flags & 8)
         bits |= 4;
     if (ifa->ifa_flags & 1)
@@ -97,6 +101,10 @@ int addr_trace_add(struct ifaddrs *ifa, unsigned int flags)
                 break;
             case AF_INET:
                 bits |= 0x20;
+#ifdef OLD_MULTICORED
+                if (p->addr != 0)
+                    goto create;
+#endif
                 if (__builtin_expect(addr != 0, 1))
                     p->addr = addr;
                 else
@@ -118,6 +126,9 @@ int addr_trace_add(struct ifaddrs *ifa, unsigned int flags)
             break;
         p = p->next;
     }
+#ifdef OLD_MULTICORED
+create:
+#endif
     bits = 0;
     new = malloc(sizeof(*new));
     memset(new, 0, sizeof(*new));

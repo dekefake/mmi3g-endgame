@@ -1,0 +1,123 @@
+drop import de.audi.tghu.development.jobs.SignatureBlockProcessor =d2a99ee3
+drop import de.audi.tghu.development.jobs.SignedContent =b1fc8424
+drop JobClassLoader/ENABLE_SECURE_CLASSLOADER =3af5c546
+drop JobClassLoader/getZipFileCache(File) =607f3652
+edit JobClassLoader/JobClassLoader()
+-        this.ENABLE_SECURE_CLASSLOADER = true;
+edit JobClassLoader/JobClassLoader(JobRunner, String)
+-        this.ENABLE_SECURE_CLASSLOADER = true;
+replace JobClassLoader/cleanup() =3672fb25
++    public synchronized void cleanup() {
++        Enumeration enumeration = this.zipFiles.elements();
++        while (enumeration.hasMoreElements()) {
++            ZipFile zipFile = (ZipFile)enumeration.nextElement();
++            try {
++                zipFile.close();
++            }
++            catch (IOException iOException) {}
++        }
++        this.zipFiles = new Hashtable();
++        if (this.runner != null) {
++            this.runner.removeJobListener(this);
++        }
++        this.runner = null;
++    }
+replace JobClassLoader/getResourceStream(File, String) =b2026890
++    private InputStream getResourceStream(final File file, final String s) {
++        try {
++            if (!file.exists()) {
++                return null;
++            }
++            if (file.isDirectory()) {
++                final File file2 = new File(file, s);
++                if (file2.exists()) {
++                    return new FileInputStream(file2);
++                }
++            }
++            else {
++                ZipFile zipFile = (ZipFile)this.zipFiles.get(file);
++                if (zipFile == null) {
++                    zipFile = new ZipFile(file);
++                    this.zipFiles.put(file, zipFile);
++                }
++                final ZipEntry entry = zipFile.getEntry(s);
++                if (entry != null) {
++                    return zipFile.getInputStream(entry);
++                }
++            }
++        }
++        catch (final Exception ex) {
++            this.log("Ignoring Exception " + ex.getClass().getName() + ": " + ex.getMessage() + " reading resource " + s + " from " + file, 3);
++        }
++        return null;
++    }
+edit JobClassLoader/isParentFirst(String)
+             Enumeration enumeration = this.systemPackages.elements();
+-            String string2;
+             while (enumeration.hasMoreElements()) {
+-                string2 = (String)enumeration.nextElement();
++                String string2 = (String)enumeration.nextElement();
+                 if (string.startsWith(string2)) {
+                     bl = true;
+@@
+             Enumeration enumeration = this.loaderPackages.elements();
+-            String string2;
+             while (enumeration.hasMoreElements()) {
+-                string2 = (String)enumeration.nextElement();
++                String string2 = (String)enumeration.nextElement();
+                 if (string.startsWith(string2)) {
+                     bl = false;
+edit JobClassLoader/getResource(String)
+-            File file;
+@@
+-                file = (File)elements.nextElement();
++                File file = (File)elements.nextElement();
+replace JobClassLoader/getResourceURL(File, String) =b362bd49
++    protected URL getResourceURL(final File file, final String s) {
++        try {
++            if (!file.exists()) {
++                return null;
++            }
++            if (file.isDirectory()) {
++                final File file2 = new File(file, s);
++                if (file2.exists()) {
++                    try {
++                        return JobClassLoader.FILE_UTILS.getFileURL(file2);
++                    }
++                    catch (final MalformedURLException ex) {
++                        return null;
++                    }
++                }
++            }
++            else {
++                ZipFile zipFile = (ZipFile)this.zipFiles.get(file);
++                if (zipFile == null) {
++                    zipFile = new ZipFile(file);
++                    this.zipFiles.put(file, zipFile);
++                }
++                final ZipEntry entry = zipFile.getEntry(s);
++                if (entry != null) {
++                    try {
++                        return new URL("jar:" + JobClassLoader.FILE_UTILS.getFileURL(file) + "!/" + entry);
++                    }
++                    catch (final MalformedURLException ex2) {
++                        return null;
++                    }
++                }
++            }
++        }
++        catch (final Exception ex3) {
++            ex3.printStackTrace();
++        }
++        return null;
++    }
+edit JobClassLoader/isInPath(File)
+-        File file2;
+@@
+-            file2 = (File)enumeration.nextElement();
++            File file2 = (File)enumeration.nextElement();
+edit JobClassLoader/findClassInComponents(String)
+-            File file;
+@@
+-                file = (File)elements.nextElement();
++                File file = (File)elements.nextElement();

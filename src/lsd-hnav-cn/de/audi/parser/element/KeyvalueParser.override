@@ -1,0 +1,71 @@
+replace KeyvalueParser/parseElement(String[], TokenReaderIFC) =0e948c2f
++    public ScreenElementModel parseElement(String[] array, TokenReaderIFC tokenReaderIFC) throws ParseException {
++        KeyValueModel keyValueModel = null;
++        if (array[0].toLowerCase().equals("keyvalue")) {
++            keyValueModel = new KeyValueModel();
++            try {
++                while (tokenReaderIFC.ready()) {
++                    tokenReaderIFC.mark();
++                    String[] tokens = tokenReaderIFC.readTokens();
++                    if (tokens.length > 0) {
++                        if (tokens[0].toLowerCase().equals("value")) {
++                            if (tokens.length != 5) {
++                                throw new ParseException("wrong number of arguments for value");
++                            }
++                            try {
++                                if (tokens[1].equals("int")) {
++                                    keyValueModel.setValueInt(this.getDataSource(tokens[2]), Integer.decode(tokens[3]).intValue(), Long.decode(tokens[4]).longValue());
++                                }
++                                if (tokens[1].equals("String")) {
++                                    keyValueModel.setValueString(this.getDataSource(tokens[2]), Integer.decode(tokens[3]).intValue(), Long.decode(tokens[4]).longValue());
++                                }
++                            }
++                            catch (final NumberFormatException ex) {
++                                throw new ParseException("VALUE params not a number");
++                            }
++                        } else if (!(!tokens[0].equals("label"))) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for LABEL");
++                            }
++                            keyValueModel.setLabel(tokens[1]);
++                        } else if (tokens[0].equals("poll")) {
++                            if (tokens.length != 2) {
++                                throw new ParseException("wrong number of arguments for POLL: " + tokens.length);
++                            }
++                            try {
++                                keyValueModel.setRefreshInterval(Integer.decode(tokens[1]).intValue());
++                            }
++                            catch (final NumberFormatException ex2) {
++                                throw new ParseException("POLL not a number");
++                            }
++                        } else if (tokens[0].equals("format")) {
++                            if (tokens.length != 3) {
++                                throw new ParseException("wrong number of arguments for FORMAT: " + tokens.length);
++                            }
++                            try {
++                                keyValueModel.setFormat(Double.parseDouble(tokens[1]), tokens[2]);
++                            }
++                            catch (final NumberFormatException ex3) {
++                                throw new ParseException("FORMAT not a number");
++                            }
++                        } else {
++                            tokenReaderIFC.reset();
++                            break;
++                        }
++                    }
++                }
++            }
++            catch (final IOException ex4) {
++                throw new ParseException("Could not read the next TokenLine!");
++            }
++            catch (final ArrayIndexOutOfBoundsException ex5) {
++                throw new ParseException("Missing Parameters");
++            }
++            if (!keyValueModel.areRequiredFieldsSet()) {
++                throw new ParseException("Required KEYVALUE elements missing");
++            }
++        } else {
++            throw new ParseException("Wrong parser used: KeyvalueParser!");
++        }
++        return keyValueModel;
++    }

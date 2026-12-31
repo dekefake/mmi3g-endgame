@@ -1,0 +1,46 @@
+edit MenuWidget/focusLine(int, boolean)
+             this.setCursorPosition(this.currPos, bl);
++            this.adjustMoveCursorPosition();
+edit MenuWidget/keyPressed(KeyEvent)
+-        AbstractWidget.logChannel.log(100000000, "MenuWidget#keyPressed on absolute line: %1 which is pageLine: %2", this.focusedDisplayLine, this.currPos);
++        menuLogCh.log(10000000, "MenuWidget#keyPressed on absolute line: %1 which is pageLine: %2", (long)this.focusedDisplayLine, (long)this.currPos);
+edit MenuWidget/keyReleased(KeyEvent)
+-        AbstractWidget.logChannel.log(100000000, "MenuWidget#keyReleased event at menu - menu passes event to focused menu item");
++        MenuWidget.menuLogCh.log(10000000, "MenuWidget#keyReleased event at menu - menu passes event to focused menu item");
+edit MenuWidget/animationStopped(int)
+                     this.handleCursorVisibility(true);
++                    if (this.cursorMode == 3) {
+@@
+                     this.adjustMoveCursorPosition();
+                     break;
++                    }
+                 }
+edit MenuWidget/setCursorPosition(int, boolean)
+         } else {
++            if (!bl) {
++                this.adjustMoveCursorPosition();
++            }
+add after MenuWidget/setCursorPosition(int, boolean)
++    public void resetFocusedLine() {
++        if (this.cursorBar == null) {
++            MenuWidget.menuLogCh.log(1000000, "MenuWidget#setFocusedLine cannot focus line cursorBar is: %1 ", this.cursorBar);
++            return;
++        }
++        if (!this.isScrollAnimationRunning() && !this.isCursorAnimationRunning()) {
++            if (this.initialPosition == -1) {
++                this.focusedDisplayLine = 0;
++            }
++            else {
++                this.focusedDisplayLine = this.initialPosition;
++            }
++            this.arrayStart = this.focusedDisplayLine / this.rowsPerPage * this.rowsPerPage;
++            this.currPos = this.focusedDisplayLine % this.rowsPerPage;
++            this.keepFocusedLineValid();
++            this.setCursorPosition(this.currPos, false);
++            this.handleCursorVisibility(false);
++            this.updateCursorBarArrows();
++        }
++        else {
++            MenuWidget.menuLogCh.log(1000000, "MenuWidget#setFocusedLine cursor animation or scroll animation is running, cursor is not repositioned");
++        }
++    }

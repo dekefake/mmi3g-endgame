@@ -1,5 +1,11 @@
 #include "qnx.h"
 
+#ifdef NO_ARGC
+#define ARGC
+#else
+#define ARGC , argc
+#endif
+
 struct config {
     char *path;
     char *device;
@@ -231,7 +237,7 @@ int main(int argc, char *argv[])
         }
     }
     if (n < 10) {
-        fprintf(stderr, "checkPersistence: not enough arguments provided\n", argc);
+        fprintf(stderr, "checkPersistence: not enough arguments provided\n" ARGC);
         exit(1);
     }
     timeout = cfg.timeout;
