@@ -1,0 +1,3 @@
+const int bfraction_short_den[7] = {
+    2, 3, 3, 4, 4, 5, 5,
+};

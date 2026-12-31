@@ -25,6 +25,8 @@
   patches = old.patches ++ [ ./qemu/mmi3g.patch ./qemu/fast.patch ];
   postPatch = old.postPatch + ''
     cp ${./qemu/hw/sh4}/*.[ch] hw/sh4/
+    mkdir hw/sh4/c64x
+    cp ${./qemu/hw/sh4}/c64x/*.[ch] hw/sh4/c64x/
     cp ${./qemu/include/hw/sh4}/*.h include/hw/sh4/
     cat >> hw/sh4/Kconfig <<EOF
 
@@ -43,7 +45,7 @@
         select BITBANG_I2C
         select SD
     EOF
-    files=$(cd ${./qemu/hw/sh4} && printf "'%s', " *.c)
+    files=$(cd ${./qemu/hw/sh4} && printf "'%s', " *.c c64x/*.c)
     sed -i "/^hw_arch/i sh4_ss.add(when: 'CONFIG_MMI3G', if_true: [files(''${files%, }), dependency('libavcodec'), dependency('libavutil')])" hw/sh4/meson.build
   '';
 })

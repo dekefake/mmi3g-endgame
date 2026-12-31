@@ -1,0 +1,3 @@
+const short ac3_fullband_channels[8] = {
+    2, 1, 2, 3, 3, 4, 4, 5,
+};

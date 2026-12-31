@@ -1,0 +1,1 @@
+const unsigned char divx_modb_vlc[4] = { 0x32, 0x12, 0x01, 0x01 };

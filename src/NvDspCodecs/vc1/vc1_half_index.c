@@ -1,0 +1,3 @@
+const unsigned char vc1_half_index[16] = {
+    0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7,
+};

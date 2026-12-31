@@ -1549,7 +1549,7 @@ aad: `-Y <ms>` (default 0, off; two car runs with 150 lost the phone's USB link 
 `-Q <ms>` (default 0, off) stops forwarding video for that long once, `-q` s (default 10) after the session starts, and on every
 `touch /fs/tmpfs/aa_pause`, then asks for an IDR and drops pictures until it arrives (a drain test for the DSP's
 queues), `-K <s>` restarts the graph once that many seconds after it first starts, and `touch /fs/tmpfs/aa_restart` does it
-any time; the DSP keeps whatever delay the pictures of a graph pick up (see "DSP latency" in `research/NvDspCodecs.md`), and a new reader that
+any time; the DSP keeps whatever delay the pictures of a graph pick up (see "DSP latency" in `research/NvDspCodecs-patches.md`), and a new reader that
 would start behind the live edge gets SPS/PPS only and waits for a fresh IDR (`-J`, focus cycle), so the first
 picture io-media sends is current. `-U` appends an access unit delimiter to every picture, so io-media's splitter closes the access unit at once
 instead of waiting for the next start code or the `-P` filler, `-V` logs every video message (`vau <size> B ts <phone ms> delay <ms over the session minimum>`; key and knob events
@@ -1637,7 +1637,7 @@ behind the clock, it is not a delay). aad asks for an IDR at most every `-I` ms
 ### DSP firmware
 
 The changes to `NvDspCodecs.elf`, with the reasons, the 800-wide picture and the DSP's part of the picture delay, are in
-`research/NvDspCodecs.md`.
+`research/NvDspCodecs-patches.md`.
 
 ### Display
 

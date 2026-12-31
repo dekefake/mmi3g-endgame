@@ -26,6 +26,7 @@
             BINUTILS_2_15 = tc.binutils-2_15;
             BINUTILS_2_16_1 = tc.binutils-2_16_1;
             BINUTILS_2_17 = tc.binutils-2_17;
+            BINUTILS_TIC6X = tc.binutils-tic6x;
             GCC_2_95_3 = tc.gcc-2_95_3;
             GCC_2_95_3_QNX_NTO = tc.gcc-2_95_3-qnx-nto;
             GCC_2_95_QNX_SRC = tc.gcc-2_95-qnx-src;
@@ -34,6 +35,9 @@
             GCC_3_4_4 = tc.gcc-3_4_4;
             GCC_3_4_4_SJLJ = tc.gcc-3_4_4-sjlj;
             GCC_3_4_4_SRC = tc.gcc-3_4_4-src;
+            GCC_TIC6X = tc.gcc-tic6x;
+            TI_CGT_C6000 = builtins.unsafeDiscardStringContext "${tc.ti-cgt-c6000.src} ${tc.ti-cgt-c6000}";
+            TI_CGT_C6000_4_32 = builtins.unsafeDiscardStringContext "${tc.ti-cgt-c6000-4-32.src} ${tc.ti-cgt-c6000-4-32}";
             QNX_INCLUDE = "${tc.qnx-target}/usr/include";
             QNX_SLOG = tc.qnx-slog;
             OPENQNX = openqnx;
@@ -70,7 +74,7 @@
               libarchive
               cdrkit
               git
-            ] ++ nixpkgs.lib.optional (tc != null) tc.mkxfs;
+            ] ++ nixpkgs.lib.optionals (tc != null) [ tc.mkxfs tc.binutils-tic6x tc.gcc-tic6x ];
           });
         });
     };
