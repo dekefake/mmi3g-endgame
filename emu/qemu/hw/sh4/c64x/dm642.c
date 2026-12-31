@@ -128,7 +128,7 @@ struct Dm642 {
     uint64_t cipr, cier, ccer, er, eer;
     uint32_t qdma[5];
     uint32_t pciis, pciien;
-    bool pinta;
+    bool pinta, pci_ok;
     uint32_t spcr, drr, dxr;
     bool dxr_full;
     uint64_t audio_frames, audio_origin;
@@ -552,26 +552,35 @@ static void pci_event(Dm642 *s, uint32_t bits)
     pci_update(s);
 }
 
-static void pci_transfer(Dm642 *s)
+static void pci_start(Dm642 *s, uint32_t control)
 {
-    uint32_t control = *reg(s, PCI_BASE + PCI_PCIMC), size = control >> 16;
+    uint32_t size = control >> 16;
     uint32_t dsp = *reg(s, PCI_BASE + PCI_DSPMA) & ~3u, pci = *reg(s, PCI_BASE + PCI_PCIMA) & ~3u;
     bool to_pci = (control & PCIMC_START) == PCIMC_WRITE;
     uint8_t *data = dm642_mem(s, dsp, size);
-    bool ok = data && s->board.pci_master && s->board.pci_master(s->board.opaque, pci, data, size, to_pci);
 
-    if (ok && !to_pci) {
+    s->pci_ok = data && s->board.pci_master && s->board.pci_master(s->board.opaque, pci, data, size, to_pci);
+    if (s->pci_ok && !to_pci) {
         c64x_invalidate(&s->cpu, dsp, size);
     }
-    if (!ok) {
+    if (!s->pci_ok) {
         note(s, "dm642: PCI master transfer of %u bytes between %08x and PCI %08x failed", size, dsp, pci);
     }
+    *reg(s, PCI_BASE + PCI_CCNT) = size;
+    s->at[EV_PCI] = s->cpu.cycle + PCI_SETUP_CYCLES + (uint64_t)(size / 4) * PCI_CYCLES_PER_WORD;
+    c64x_stop(&s->cpu);
+}
+
+static void pci_done(Dm642 *s)
+{
+    uint32_t control = *reg(s, PCI_BASE + PCI_PCIMC), size = control >> 16;
+
     *reg(s, PCI_BASE + PCI_PCIMC) = control & ~PCIMC_START;
-    *reg(s, PCI_BASE + PCI_CDSPA) = dsp + size;
-    *reg(s, PCI_BASE + PCI_CPCIA) = pci + size;
+    *reg(s, PCI_BASE + PCI_CDSPA) = (*reg(s, PCI_BASE + PCI_DSPMA) & ~3u) + size;
+    *reg(s, PCI_BASE + PCI_CPCIA) = (*reg(s, PCI_BASE + PCI_PCIMA) & ~3u) + size;
     *reg(s, PCI_BASE + PCI_CCNT) = 0;
     s->at[EV_PCI] = UINT64_MAX;
-    pci_event(s, ok ? PCIIS_MASTEROK : PCIIS_MASTERABORT);
+    pci_event(s, s->pci_ok ? PCIIS_MASTEROK : PCIIS_MASTERABORT);
 }
 
 static void set_pinta(Dm642 *s, bool level)
@@ -606,9 +615,7 @@ static void pci_write(Dm642 *s, uint32_t offset, uint32_t value)
     case PCI_PCIMC:
         *reg(s, PCI_BASE + offset) = value;
         if (value & PCIMC_START) {
-            *reg(s, PCI_BASE + PCI_CCNT) = value >> 16;
-            s->at[EV_PCI] = s->cpu.cycle + PCI_SETUP_CYCLES + (uint64_t)(value >> 18) * PCI_CYCLES_PER_WORD;
-            c64x_stop(&s->cpu);
+            pci_start(s, value);
         }
         return;
     }
@@ -874,7 +881,7 @@ static void events(Dm642 *s)
         }
     }
     if (s->at[EV_PCI] <= s->cpu.cycle) {
-        pci_transfer(s);
+        pci_done(s);
     }
     while (s->at[EV_AUDIO] <= s->cpu.cycle) {
         audio_frame(s);

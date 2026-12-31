@@ -35,6 +35,7 @@ typedef void (*DM642PcmSink)(void *opaque, const int16_t *frames,
                              unsigned count, unsigned rate);
 
 void mmi3g_dm642_set_pcm_sink(DM642PcmSink sink, void *opaque);
+void dm642_media_pcm(const int16_t *frames, unsigned count, unsigned rate);
 
 typedef void (*DM642RouteHook)(void *opaque, const uint32_t (*routes)[3],
                                unsigned n);
@@ -42,6 +43,9 @@ typedef void (*DM642RouteHook)(void *opaque, const uint32_t (*routes)[3],
 void mmi3g_dm642_set_route_hook(DM642RouteHook hook, void *opaque);
 #define DSP_IN_ENT3 2
 bool mmi3g_dm642_routed(unsigned input);
+/* With the real DSP and at its rate: the frames go to its input, true. */
+bool mmi3g_dm642_audio_in(unsigned input, const int16_t *frames,
+                          unsigned count, unsigned voices, unsigned rate);
 
 typedef struct MMI3GMp3 MMI3GMp3;
 

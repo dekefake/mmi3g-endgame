@@ -75,9 +75,17 @@ OBJECT_DECLARE_SIMPLE_TYPE(MMI3GDM642, MMI3G_DM642)
 
 #define REAL_NS_PER_CYCLE (NANOSECONDS_PER_SECOND / DM642_HZ)
 #define REAL_SLICE (DM642_HZ / 1000)
-#define REAL_MAX_LAG (DM642_HZ / 50)
+#define REAL_MAX_LAG (DM642_HZ / 4)
 #define REAL_POLL_US 200
 #define REAL_IDLE_MS 10
+
+#define AUDIO_RING 16384
+#define AUDIO_CHUNK 441
+#define AUDIO_PREFILL (2 * AUDIO_CHUNK)
+#define AUDIO_TAIL_CHUNKS 50
+#define AUDIO_OUTPUTS 3
+#define AUDIO_FIRST_INPUT 2
+#define AUDIO_INPUTS 2
 
 static uint32_t routes[MIXER_ROUTES][3];
 
@@ -85,6 +93,12 @@ typedef struct {
     uint8_t dir, prio;
     uint32_t msgs, wr, rd;
 } Queue;
+
+typedef struct {
+    int16_t frames[AUDIO_RING][2];
+    unsigned wr, rd;
+    bool flowing;
+} AudioIn;
 
 struct MMI3GDM642 {
     PCIDevice parent_obj;
@@ -107,8 +121,15 @@ struct MMI3GDM642 {
     bool pause, parked, failed;
     int soc_irq, kicked;
     int64_t origin_ns;
-    uint64_t origin_cycle, lagged;
+    uint64_t origin_cycle, lagged, lag_logged;
     uint32_t traced[NR_QUEUES];
+    uint32_t mixer_block;
+    AudioIn in[AUDIO_INPUTS];
+    int16_t (*out)[2 * AUDIO_OUTPUTS];
+    unsigned out_wr, out_rd;
+    QEMUBH *audio_bh;
+    unsigned tail;
+    int sounding;
 };
 
 static uint8_t *dsp_mem(MMI3GDM642 *s, uint32_t addr, unsigned size)
@@ -154,12 +175,15 @@ static void dm642_update_irq(MMI3GDM642 *s)
  * cannot keep up, the DSP's time falls behind instead of the guest waiting.
  */
 static void log_msg(const char *what, unsigned prio, const uint8_t *m);
+static void dm642_routes(MMI3GDM642 *s, uint32_t block);
 
-/* With -d unimp: the messages on the queues the image set up. */
-static void real_trace(MMI3GDM642 *s)
+/*
+ * The messages on the queues the image set up: logged with -d unimp, and
+ * the mixer's routes are passed on as the model passes them.
+ */
+static void real_scan(MMI3GDM642 *s)
 {
-    if (!qemu_loglevel_mask(LOG_UNIMP) ||
-        dsp_rd(s, BOOT_BLOCK + 4) >> 4 != BOOT_READY >> 4 ||
+    if (dsp_rd(s, BOOT_BLOCK + 4) >> 4 != BOOT_READY >> 4 ||
         dsp_rd(s, BOOT_BLOCK + BOOT_NQUEUES) != NR_QUEUES) {
         return;
     }
@@ -167,23 +191,137 @@ static void real_trace(MMI3GDM642 *s)
         uint32_t e = BOOT_BLOCK + BOOT_QUEUES + i * 16;
         uint32_t info = dsp_rd(s, e), len = info >> 16;
         uint32_t wr = dsp_rd(s, dsp_rd(s, e + 8));
+        bool to_host = info & 0xff;
 
         while (len && wr < len && s->traced[i] != wr) {
             uint8_t *m = dsp_mem(s, dsp_rd(s, e + 4) + s->traced[i] * MSG_SIZE,
                                  MSG_SIZE);
+            uint16_t id;
 
             if (!m) {
                 break;
             }
-            log_msg(info & 0xff ? "from dsp " : "to dsp ", info >> 8 & 0xff, m);
+            id = lduw_le_p(m) & MSG_ID;
+            log_msg(to_host ? "from dsp " : "to dsp ", info >> 8 & 0xff, m);
+            if (to_host && id == (CMD_MIXER_INFO | MSG_REPLY)) {
+                s->mixer_block = ldl_le_p(m + MSG_DATA);
+            } else if (!to_host && id == CMD_MIXER_ROUTE && s->mixer_block) {
+                dm642_routes(s, s->mixer_block);
+            }
             s->traced[i] = (s->traced[i] + 1) % len;
         }
     }
 }
 
+/*
+ * The audio link, on the DSP's thread: a frame is 16 shorts, output 1 with
+ * left and right in 0 and 3, outputs 2 and 3 in 10/11 and 14/15; inputs 2
+ * and 3 arrive as right, left in 8/9 and 10/11.
+ */
+static void real_audio_frame(void *opaque, const uint32_t *tx, uint32_t *rx)
+{
+    MMI3GDM642 *s = opaque;
+
+    for (unsigned i = 0; i < AUDIO_INPUTS; i++) {
+        AudioIn *r = &s->in[i];
+        unsigned have = qatomic_read(&r->wr) - r->rd;
+        int16_t *f = r->frames[r->rd % AUDIO_RING];
+
+        if (!have || (!r->flowing && have < AUDIO_PREFILL)) {
+            r->flowing = false;
+            continue;
+        }
+        r->flowing = true;
+        rx[4 + i] = (uint16_t)f[1] | (uint32_t)(uint16_t)f[0] << 16;
+        qatomic_set(&r->rd, r->rd + 1);
+    }
+    if (tx && s->out_wr - qatomic_read(&s->out_rd) < AUDIO_RING) {
+        int16_t *f = s->out[s->out_wr % AUDIO_RING];
+
+        f[0] = tx[0];
+        f[1] = tx[1] >> 16;
+        f[2] = tx[5];
+        f[3] = tx[5] >> 16;
+        f[4] = tx[7];
+        f[5] = tx[7] >> 16;
+        qatomic_set(&s->out_wr, s->out_wr + 1);
+        if (s->out_wr % AUDIO_CHUNK == 0) {
+            qemu_bh_schedule(s->audio_bh);
+        }
+    }
+}
+
+/* What the mixer sends goes where the model's decoders send their PCM. */
+static void real_audio_bh(void *opaque)
+{
+    MMI3GDM642 *s = opaque;
+
+    while (qatomic_read(&s->out_wr) - s->out_rd >= AUDIO_CHUNK) {
+        int16_t pcm[AUDIO_CHUNK][2];
+        int sounding = -1;
+
+        for (unsigned o = 0; o < AUDIO_OUTPUTS && sounding < 0; o++) {
+            for (unsigned i = 0; i < AUDIO_CHUNK; i++) {
+                int16_t *f = s->out[(s->out_rd + i) % AUDIO_RING] + 2 * o;
+
+                if (f[0] || f[1]) {
+                    sounding = o;
+                    break;
+                }
+            }
+        }
+        if (sounding != s->sounding && (sounding >= 0 || !s->tail)) {
+            qemu_log_mask(LOG_UNIMP, "dm642: %" PRId64 " mixer output %d\n",
+                          qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL), sounding + 1);
+            s->sounding = sounding;
+        }
+        if (sounding >= 0) {
+            s->tail = AUDIO_TAIL_CHUNKS;
+        } else if (s->tail) {
+            s->tail--;
+        }
+        for (unsigned i = 0; i < AUDIO_CHUNK; i++) {
+            int16_t *f = s->out[(s->out_rd + i) % AUDIO_RING];
+
+            pcm[i][0] = sounding < 0 ? 0 : f[2 * sounding];
+            pcm[i][1] = sounding < 0 ? 0 : f[2 * sounding + 1];
+        }
+        qatomic_set(&s->out_rd, s->out_rd + AUDIO_CHUNK);
+        if (sounding >= 0 || s->tail) {
+            dm642_media_pcm(pcm[0], AUDIO_CHUNK, DM642_AUDIO_HZ);
+        }
+    }
+}
+
+static MMI3GDM642 *real_dsp;
+
+bool mmi3g_dm642_audio_in(unsigned input, const int16_t *frames,
+                          unsigned count, unsigned voices, unsigned rate)
+{
+    MMI3GDM642 *s = real_dsp;
+    AudioIn *r;
+
+    if (!s || rate != DM642_AUDIO_HZ || input < AUDIO_FIRST_INPUT ||
+        input >= AUDIO_FIRST_INPUT + AUDIO_INPUTS) {
+        return false;
+    }
+    r = &s->in[input - AUDIO_FIRST_INPUT];
+    for (unsigned i = 0; i < count; i++) {
+        int16_t *f = r->frames[r->wr % AUDIO_RING];
+
+        if (r->wr - qatomic_read(&r->rd) >= AUDIO_RING) {
+            break;
+        }
+        f[0] = frames[i * voices];
+        f[1] = frames[i * voices + (voices > 1)];
+        qatomic_set(&r->wr, r->wr + 1);
+    }
+    return true;
+}
+
 static void real_irq_bh(void *opaque)
 {
-    real_trace(opaque);
+    real_scan(opaque);
     dm642_update_irq(opaque);
 }
 
@@ -267,6 +405,13 @@ static void *real_thread(void *opaque)
             s->lagged += target - cycle - REAL_MAX_LAG;
             s->origin_cycle -= target - cycle - REAL_MAX_LAG;
             target = cycle + REAL_MAX_LAG;
+            if (s->lagged - s->lag_logged >= DM642_HZ / 10) {
+                qemu_log_mask(LOG_UNIMP, "dm642: %" PRId64 " the DSP is %"
+                              PRIu64 " ms behind the guest\n",
+                              qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL),
+                              s->lagged / (DM642_HZ / 1000));
+                s->lag_logged = s->lagged;
+            }
         }
         stop = dm642_run(s->soc, MIN(target - cycle, REAL_SLICE));
         if (stop == C64X_STOP_ERROR) {
@@ -274,6 +419,8 @@ static void *real_thread(void *opaque)
                          dm642_error(s->soc));
             s->failed = true;
         } else if (stop == C64X_STOP_IDLE) {
+            s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+            s->origin_cycle = dm642_cycles(s->soc);
             qemu_mutex_lock(&s->lock);
             if (!s->kicked && !s->pause) {
                 qemu_cond_timedwait(&s->cond, &s->lock, REAL_IDLE_MS);
@@ -290,6 +437,9 @@ static void real_reset(MMI3GDM642 *s)
     real_pause(s, true);
     dm642_reset(s->soc);
     memset(s->traced, 0, sizeof(s->traced));
+    memset(s->in, 0, sizeof(s->in));
+    s->out_wr = s->out_rd = 0;
+    s->mixer_block = 0;
     qatomic_set(&s->soc_irq, 0);
     s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
     s->origin_cycle = dm642_cycles(s->soc);
@@ -300,11 +450,15 @@ static void real_init(MMI3GDM642 *s)
 {
     s->soc = dm642_new(&(Dm642Board) {
         .host_irq = real_host_irq, .pci_master = real_pci_master,
-        .log = real_log, .opaque = s,
+        .audio_frame = real_audio_frame, .log = real_log, .opaque = s,
     });
     s->l2 = dm642_mem(s->soc, 0, L2_SIZE);
     s->sdram = dm642_mem(s->soc, SDRAM_BASE, SDRAM_SIZE);
     s->irq_bh = qemu_bh_new(real_irq_bh, s);
+    s->audio_bh = qemu_bh_new(real_audio_bh, s);
+    s->out = g_malloc0(AUDIO_RING * sizeof(*s->out));
+    s->sounding = -1;
+    real_dsp = s;
     qemu_mutex_init(&s->lock);
     qemu_cond_init(&s->cond);
     s->origin_ns = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
@@ -441,13 +595,13 @@ void mmi3g_dm642_set_route_hook(DM642RouteHook hook, void *opaque)
     route_opaque = opaque;
 }
 
-static void dm642_routes(MMI3GDM642 *s)
+static void dm642_routes(MMI3GDM642 *s, uint32_t block)
 {
     uint32_t r[MIXER_ROUTES][3];
 
     for (unsigned i = 0; i < MIXER_ROUTES; i++) {
         for (unsigned k = 0; k < 3; k++) {
-            r[i][k] = dsp_rd(s, MIXER_BLOCK + (i * 3 + k) * 4);
+            r[i][k] = dsp_rd(s, block + (i * 3 + k) * 4);
         }
     }
     qemu_log_mask(LOG_UNIMP, "dm642: %" PRId64 " routes",
@@ -496,7 +650,7 @@ static bool dm642_command(MMI3GDM642 *s, unsigned prio, uint8_t *m)
         stw_le_p(m + MSG_DATA + 4, MIXER_SIZE);
         break;
     case CMD_MIXER_ROUTE:
-        dm642_routes(s);
+        dm642_routes(s, MIXER_BLOCK);
         break;
     }
     return dm642_reply(s, m);
@@ -566,7 +720,7 @@ static void host_reg_write(MMI3GDM642 *s, hwaddr reg, uint32_t val)
                 dm642_update_irq(s);
                 qemu_log_mask(LOG_UNIMP, "dm642: warm reset\n");
             } else if (val & HDCR_DSPINT) {
-                real_trace(s);
+                real_scan(s);
                 dm642_dspint(s->soc);
                 real_kick(s);
             }
