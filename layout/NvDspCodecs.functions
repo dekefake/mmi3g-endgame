@@ -1173,7 +1173,7 @@
 8099d300 444 src/NvDspCodecs/h264/i_slice_data.c .text=_h264bp_i_slice_data 4.32 -o2 -ml3 -mt -mi10
 8099d760 450 src/NvDspCodecs/h264/i_slice_mbs.c .gap=_h264bp_decode_i_mbs 4.32 -o2 -ml3 -mt -mi10
 8099dbc0 134 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_error 4.32 -o2 -ml3 -mt -mi10
-8099dcf4 d0c src/NvDspCodecs/h264/slice_header.c .gap=_h264bp_decode_slice 4.32 -o2 -ml3 -mt -mi10
+8099dcf4 cf4 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_decode_slice 4.32 -o2 -ml3 -mt -mi10
 8099ea00 740 src/NvDspCodecs/h264/start_of_picture.c .gap=_h264bp_start_of_picture 4.32 -o2 -ml3 -mt -mi10
 8099f140 f4 src/NvDspCodecs/h264/picture_end.c .text=_h264bp_release_current_buffer 4.32 -o2 -ml3 -mt -mi10
 8099f234 2f4 src/NvDspCodecs/h264/picture_end.c .gap=_h264bp_end_of_picture 4.32 -o2 -ml3 -mt -mi10
