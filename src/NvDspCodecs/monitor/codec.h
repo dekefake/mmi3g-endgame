@@ -238,6 +238,7 @@ extern void md5_final(Md5Context *md5, U8 *digest);
 extern void heartbeat_watch(U32 stream_id);
 extern void heartbeat_beat(U32 stream_id);
 extern void debug_status_update(DebugStatus *status);
+extern U32 video_low_water(Codec *codec);
 extern void debug_event_send(U32 event, U32 stream_id);
 
 extern int transfer_channel_write(TransferChannel *channel, const void *data, U32 size);
