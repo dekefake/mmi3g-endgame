@@ -96,8 +96,8 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         extended->status.buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256U;
         extended->status.buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
         if (extended->status.size == sizeof(AacExtendedStatus)) {
-            extended->unknown_184 = object->instance.config.unknown_40[4];
-            extended->unknown_180 = object->instance.config.unknown_40[3];
+            extended->unknown_184 = object->instance.config.unknown_56;
+            extended->unknown_180 = object->instance.config.unknown_52;
             extended->unknown_176 = object->instance.config.channel_mask;
         }
         break;
@@ -117,10 +117,10 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         object->instance.config.size = 7;
         object->instance.config.initialized = 0;
         object->instance.config.unknown_32 = object->saved_312;
-        object->instance.config.unknown_40[5] = 1;
+        object->instance.config.unknown_60 = 1;
         object->instance.config.unknown_28 = 2;
-        object->instance.config.unknown_40[3] = 3;
-        object->instance.config.unknown_40[4] = 2;
+        object->instance.config.unknown_52 = 3;
+        object->instance.config.unknown_56 = 2;
         object->instance.config.unknown_24 = object->saved_316;
         object->instance.config.program_present = 0;
         object->instance.state->config = &object->instance.config;
@@ -355,22 +355,22 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
         create = &var_8081c80c;
     }
     if (create->size == sizeof(AacParams)) {
-        config->unknown_32 = create->codec[3];
-        config->bits_per_sample = create->codec[0];
+        config->unknown_32 = create->unknown_32;
+        config->bits_per_sample = create->unknown_20;
         config->program_present = 0;
         config->initialized = 0;
-        config->unknown_8 = create->codec[4];
-        config->unknown_40[4] = 2;
+        config->unknown_8 = create->unknown_36;
+        config->unknown_56 = 2;
         config->unknown_28 = 2;
         config->size = 7;
-        config->unknown_40[5] = 1;
-        config->unknown_20 = create->codec[5];
+        config->unknown_60 = 1;
+        config->unknown_20 = create->unknown_40;
         config->channels = create->max_channels;
-        config->unknown_40[0] = create->codec[6];
-        config->unknown_40[3] = 3;
-        config->unknown_24 = create->codec[9];
-        config->unknown_40[1] = create->codec[7];
-        config->unknown_40[2] = create->codec[8];
+        config->unknown_40 = create->unknown_44;
+        config->unknown_52 = 3;
+        config->unknown_24 = create->unknown_56;
+        config->unknown_44 = create->unknown_48;
+        config->unknown_48 = create->unknown_52;
         if (config->unknown_16 != 0 && config->unknown_16 != 1) {
             config->unknown_16 = 0;
         }
@@ -383,8 +383,8 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
         if (config->bits_per_sample != 16) {
             config->bits_per_sample = 16;
         }
-        if (config->unknown_40[0] != 0 && config->unknown_40[0] != 1) {
-            config->unknown_40[0] = 0;
+        if (config->unknown_40 != 0 && config->unknown_40 != 1) {
+            config->unknown_40 = 0;
         }
         if (config->unknown_32 != 0 && config->unknown_32 != 1) {
             config->unknown_32 = 0;
@@ -407,14 +407,14 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
         config->unknown_20 = 1;
         config->unknown_32 = 0;
         config->initialized = 0;
-        config->unknown_40[5] = 1;
-        config->unknown_40[0] = 0;
-        config->unknown_40[1] = 0;
-        config->unknown_40[2] = 1;
+        config->unknown_60 = 1;
+        config->unknown_40 = 0;
+        config->unknown_44 = 0;
+        config->unknown_48 = 1;
         config->unknown_24 = 0;
         config->unknown_28 = 2;
-        config->unknown_40[3] = 3;
-        config->unknown_40[4] = 2;
+        config->unknown_52 = 3;
+        config->unknown_56 = 2;
         config->program_present = 0;
         config->channels = 2;
     } else {
