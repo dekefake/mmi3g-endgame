@@ -13,6 +13,8 @@ COMM = 0x80000000
 READY = 0xc0c0
 MAGIC = 0xbab
 MESSAGE = 48
+AUDIO_HZ = 44100
+AUDIO_FRAME = 32
 WANTS_REPLY = 0x4000
 REPLY = 0x80
 FAILED = 0x40
@@ -38,6 +40,9 @@ class Machine:
                                             ctypes.c_uint]
         lib.machine_io_read.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint]
         lib.machine_io_write.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint, ctypes.c_uint64]
+        lib.machine_audio_in.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t]
+        lib.machine_audio_out.restype = ctypes.c_size_t
+        lib.machine_audio_out.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t]
         self.m = lib.machine_new(elf.encode() if elf else None, HOST_BASE, HOST_SIZE, int(verbose))
         self.names = sorted((address, name) for name, address in symbols().items()) if elf else []
         self.queues = []
@@ -108,6 +113,16 @@ class Machine:
 
     def host_irqs(self):
         return self.lib.machine_host_irqs(self.m)
+
+    def audio_in(self, frames):
+        """Frames of 16 shorts (bytes) for the DSP's receiver, from the next frame time on."""
+        self.lib.machine_audio_in(self.m, bytes(frames), len(frames) // AUDIO_FRAME)
+
+    def audio_out(self, limit=1 << 18):
+        """The frames the DSP's transmitter has sent since the last call, 32 bytes each."""
+        room = ctypes.create_string_buffer(limit * AUDIO_FRAME)
+        count = self.lib.machine_audio_out(self.m, room, limit)
+        return ctypes.string_at(room, count * AUDIO_FRAME)
 
     def profile(self, cycles, top=30):
         pcs, counts = (ctypes.c_uint32 * top)(), (ctypes.c_uint64 * top)()

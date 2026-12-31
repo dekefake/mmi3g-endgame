@@ -2,6 +2,8 @@
 #ifndef C64X_MACHINE_H
 #define C64X_MACHINE_H
 
+#include <stddef.h>
+
 #include "dm642.h"
 
 /* The DM642 with the image loaded and a block of memory as its PCI host: what a test drives in place of the SH4. */
@@ -23,6 +25,9 @@ uint64_t machine_cycles(Machine *m);
 uint64_t machine_insns(Machine *m);
 uint32_t machine_pc(Machine *m);
 uint32_t machine_creg(Machine *m, unsigned reg);
+/* The audio link's frames of 8 words: those the DSP will receive from now on (silence after them), those it has sent. */
+void machine_audio_in(Machine *m, const uint32_t *frames, size_t count);
+size_t machine_audio_out(Machine *m, uint32_t *frames, size_t max);
 /* An access as the DSP's own code makes it: memory or a peripheral register. */
 uint64_t machine_io_read(Machine *m, uint32_t address, unsigned size);
 void machine_io_write(Machine *m, uint32_t address, unsigned size, uint64_t value);

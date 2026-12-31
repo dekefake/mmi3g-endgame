@@ -76,11 +76,24 @@
 #define PCI_CYCLES_PER_WORD 16
 #define PCI_SETUP_CYCLES 256
 
+#define MCBSP1 0x01900000u
+#define MCBSP1_DATA 0x34000000u
+#define MCBSP_DRR 0x00
+#define MCBSP_DXR 0x04
+#define MCBSP_SPCR 0x08
+#define SPCR_RRST (1u << 0)
+#define SPCR_RRDY (1u << 1)
+#define SPCR_XRST (1u << 16)
+#define SPCR_XRDY (1u << 17)
+#define SPCR_XEMPTY (1u << 18)
+
 enum {
     SRC_DSPINT = 0,
     SRC_TINT0 = 1,
     SRC_TINT1 = 2,
     SRC_EDMA = 8,
+    SRC_XINT1 = 14,
+    SRC_RINT1 = 15,
     SRC_TINT2 = 19,
 };
 
@@ -89,6 +102,7 @@ enum {
     EV_TIMER1,
     EV_TIMER2,
     EV_PCI,
+    EV_AUDIO,
     NR_EVENTS,
 };
 
@@ -115,6 +129,9 @@ struct Dm642 {
     uint32_t qdma[5];
     uint32_t pciis, pciien;
     bool pinta;
+    uint32_t spcr, drr, dxr;
+    bool dxr_full;
+    uint64_t audio_frames, audio_origin;
     uint32_t idle_word;
     char error[320];
 };
@@ -449,6 +466,77 @@ static void timer_write(Dm642 *s, unsigned n, uint32_t offset, uint32_t value)
     timer_plan(s, n);
 }
 
+/*
+ * McBSP 1, the audio link: frame sync and bit clock come from outside, one frame of DM642_AUDIO_SLOTS words
+ * of 32 bits at DM642_AUDIO_HZ. A frame's words pass at the frame's start; each one asks the EDMA for the next.
+ */
+static void audio_plan(Dm642 *s)
+{
+    s->at[EV_AUDIO] = s->audio_origin + (s->audio_frames + 1) * DM642_HZ / DM642_AUDIO_HZ;
+}
+
+static void audio_frame(Dm642 *s)
+{
+    uint32_t tx[DM642_AUDIO_SLOTS], rx[DM642_AUDIO_SLOTS] = { 0 };
+    bool sends = s->spcr & SPCR_XRST, receives = s->spcr & SPCR_RRST;
+
+    s->audio_frames++;
+    audio_plan(s);
+    for (unsigned i = 0; sends && i < DM642_AUDIO_SLOTS; i++) {
+        tx[i] = s->dxr;
+        s->dxr_full = false;
+        edma_latch(s, SRC_XINT1);
+    }
+    if (s->board.audio_frame) {
+        s->board.audio_frame(s->board.opaque, sends ? tx : NULL, rx);
+    }
+    for (unsigned i = 0; receives && i < DM642_AUDIO_SLOTS; i++) {
+        s->drr = rx[i];
+        edma_latch(s, SRC_RINT1);
+    }
+    /* The frame sync interrupts also come while the port is in reset: the image starts it from them. */
+    if ((s->spcr >> 20 & 3) == 2) {
+        raise_source(s, SRC_XINT1);
+    }
+    if ((s->spcr >> 4 & 3) == 2) {
+        raise_source(s, SRC_RINT1);
+    }
+}
+
+static uint32_t mcbsp_read(Dm642 *s, uint32_t offset)
+{
+    switch (offset) {
+    case MCBSP_DRR:
+        return s->drr;
+    case MCBSP_DXR:
+        return s->dxr;
+    case MCBSP_SPCR:
+        return s->spcr | (s->spcr & SPCR_XRST && !s->dxr_full ? SPCR_XRDY : 0) |
+               (s->spcr & SPCR_XRST && s->dxr_full ? SPCR_XEMPTY : 0);
+    }
+    return *reg(s, MCBSP1 + offset);
+}
+
+static void mcbsp_write(Dm642 *s, uint32_t offset, uint32_t value)
+{
+    switch (offset) {
+    case MCBSP_DXR:
+        s->dxr = value;
+        s->dxr_full = true;
+        return;
+    case MCBSP_SPCR:
+        value &= ~(SPCR_RRDY | SPCR_XRDY | SPCR_XEMPTY);
+        if ((value & ~s->spcr) & SPCR_XRST) {
+            s->dxr_full = false;
+            s->spcr = value;
+            edma_latch(s, SRC_XINT1);
+        }
+        s->spcr = value;
+        return;
+    }
+    *reg(s, MCBSP1 + offset) = value;
+}
+
 /* PCI */
 
 static void pci_update(Dm642 *s)
@@ -534,6 +622,12 @@ static uint32_t reg_read(Dm642 *s, uint32_t addr)
     if (addr - QDMA_BASE < 0x40) {
         return (addr & 0x1f) < sizeof(s->qdma) ? s->qdma[(addr & 0x1f) >> 2] : 0;
     }
+    if (addr - MCBSP1_DATA < 8) {
+        return s->drr;
+    }
+    if (addr - MCBSP1 < 0x40) {
+        return mcbsp_read(s, addr - MCBSP1);
+    }
     if (addr - REGS_BASE >= REGS_SIZE) {
         c64x_fail(&s->cpu, "read at %08x, which is neither memory nor a register (pc %08x)", addr, s->cpu.pc);
         return 0;
@@ -567,6 +661,14 @@ static void reg_write(Dm642 *s, uint32_t addr, uint32_t value)
 {
     if (addr - QDMA_BASE < 0x40) {
         qdma_write(s, addr - QDMA_BASE, value);
+        return;
+    }
+    if (addr - MCBSP1_DATA < 8) {
+        mcbsp_write(s, MCBSP_DXR, value);
+        return;
+    }
+    if (addr - MCBSP1 < 0x40) {
+        mcbsp_write(s, addr - MCBSP1, value);
         return;
     }
     if (addr - REGS_BASE >= REGS_SIZE) {
@@ -697,6 +799,11 @@ void dm642_reset(Dm642 *s)
     *reg(s, MUXL) = 0x250718a4;
     s->cipr = s->cier = s->ccer = s->er = s->eer = 0;
     s->pciis = s->pciien = 0;
+    s->spcr = s->drr = s->dxr = 0;
+    s->dxr_full = false;
+    s->audio_frames = 0;
+    s->audio_origin = cycle;
+    audio_plan(s);
     s->held = true;
     __atomic_store_n(&s->host_dspint, 0, __ATOMIC_RELAXED);
     set_pinta(s, false);
@@ -769,6 +876,9 @@ static void events(Dm642 *s)
     if (s->at[EV_PCI] <= s->cpu.cycle) {
         pci_transfer(s);
     }
+    while (s->at[EV_AUDIO] <= s->cpu.cycle) {
+        audio_frame(s);
+    }
 }
 
 C64xStop dm642_run(Dm642 *s, uint64_t cycles)
@@ -782,6 +892,9 @@ C64xStop dm642_run(Dm642 *s, uint64_t cycles)
         if (__atomic_exchange_n(&s->host_dspint, 0, __ATOMIC_RELAXED)) {
             if (s->held) {
                 s->held = false;
+                s->audio_frames = 0;
+                s->audio_origin = s->cpu.cycle;
+                audio_plan(s);
                 find_idle_loop(s);
             } else {
                 pci_event(s, PCIIS_HOSTSW);

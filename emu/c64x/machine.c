@@ -18,6 +18,8 @@ struct Machine {
         uint32_t pc;
         uint64_t count;
     } *profile;
+    uint32_t *tx, *rx;
+    size_t tx_frames, tx_room, rx_frames, rx_at;
     char error[320];
 };
 
@@ -42,6 +44,22 @@ static bool pci_master(void *opaque, uint32_t address, uint8_t *data, uint32_t s
         memcpy(data, host, size);
     }
     return true;
+}
+
+static void audio_frame(void *opaque, const uint32_t *tx, uint32_t *rx)
+{
+    Machine *m = opaque;
+
+    if (tx) {
+        if (m->tx_frames == m->tx_room) {
+            m->tx_room = m->tx_room ? 2 * m->tx_room : 4096;
+            m->tx = realloc(m->tx, m->tx_room * DM642_AUDIO_SLOTS * sizeof(*m->tx));
+        }
+        memcpy(m->tx + m->tx_frames++ * DM642_AUDIO_SLOTS, tx, DM642_AUDIO_SLOTS * sizeof(*tx));
+    }
+    if (m->rx_at < m->rx_frames) {
+        memcpy(rx, m->rx + m->rx_at++ * DM642_AUDIO_SLOTS, DM642_AUDIO_SLOTS * sizeof(*rx));
+    }
 }
 
 static void board_log(void *opaque, const char *text)
@@ -77,7 +95,9 @@ static void trace(void *opaque, C64xCpu *c, uint32_t pc)
 Machine *machine_new(const char *elf, uint32_t host_base, uint32_t host_size, int verbose)
 {
     Machine *m = calloc(1, sizeof(*m));
-    Dm642Board board = { .host_irq = host_irq, .pci_master = pci_master, .log = board_log, .opaque = m };
+    Dm642Board board = {
+        .host_irq = host_irq, .pci_master = pci_master, .audio_frame = audio_frame, .log = board_log, .opaque = m,
+    };
 
     m->verbose = verbose;
     m->host_base = host_base;
@@ -96,6 +116,8 @@ void machine_free(Machine *m)
     dm642_free(m->soc);
     free(m->profile);
     free(m->host);
+    free(m->tx);
+    free(m->rx);
     free(m);
 }
 
@@ -205,4 +227,23 @@ uint64_t machine_io_read(Machine *m, uint32_t address, unsigned size)
 void machine_io_write(Machine *m, uint32_t address, unsigned size, uint64_t value)
 {
     c64x_write(dm642_cpu(m->soc), address, size, value);
+}
+
+void machine_audio_in(Machine *m, const uint32_t *frames, size_t count)
+{
+    free(m->rx);
+    m->rx = malloc((count ? count : 1) * DM642_AUDIO_SLOTS * sizeof(*m->rx));
+    memcpy(m->rx, frames, count * DM642_AUDIO_SLOTS * sizeof(*m->rx));
+    m->rx_frames = count;
+    m->rx_at = 0;
+}
+
+size_t machine_audio_out(Machine *m, uint32_t *frames, size_t max)
+{
+    size_t count = m->tx_frames < max ? m->tx_frames : max;
+
+    memcpy(frames, m->tx, count * DM642_AUDIO_SLOTS * sizeof(*frames));
+    memmove(m->tx, m->tx + count * DM642_AUDIO_SLOTS, (m->tx_frames - count) * DM642_AUDIO_SLOTS * sizeof(*m->tx));
+    m->tx_frames -= count;
+    return count;
 }

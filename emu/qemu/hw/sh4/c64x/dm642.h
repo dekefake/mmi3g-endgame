@@ -12,6 +12,8 @@
 #define DM642_L2_SIZE 0x40000u
 #define DM642_SDRAM_BASE 0x80000000u
 #define DM642_SDRAM_SIZE 0x2000000u
+#define DM642_AUDIO_HZ 44100u
+#define DM642_AUDIO_SLOTS 8
 
 typedef struct Dm642 Dm642;
 
@@ -21,6 +23,11 @@ typedef struct Dm642Board {
     void (*host_irq)(void *opaque, bool level);
     /* A PCI master transfer between DSP memory and the host's memory. */
     bool (*pci_master)(void *opaque, uint32_t pci_addr, uint8_t *data, uint32_t size, bool to_pci);
+    /*
+     * Each frame time of the audio link on McBSP 1: the words the DSP sent (NULL while its transmitter is off)
+     * and room for the words it receives, zero where left alone.
+     */
+    void (*audio_frame)(void *opaque, const uint32_t *tx, uint32_t *rx);
     void (*log)(void *opaque, const char *text);
     void *opaque;
 } Dm642Board;
