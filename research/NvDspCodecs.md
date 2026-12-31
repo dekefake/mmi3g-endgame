@@ -229,6 +229,12 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - Three pointer fields and an array of three pointers give other base-pointer code: the array's address is kept in a saved
   register, single fields are addressed from the struct. It also changes the frame size (`h264mp_get_frame`).
 - `x = a >= 5; if (b) x = -1;` compiles without a branch, a nested `?:` with one.
+- A pointer declared in the block around a loop instead of inside it matched `h264mp_slice_p` and most of `h264mp_slice_b`.
+- With `-mt` a store through a cast into an `unknown` byte array stops loads from moving above it; a typed field does not. Type
+  the fields before judging the schedule.
+- Neighbouring array elements are stored in pairs (`stndw`) from a shared base, separate fields one by one. `arr[i][k]` gives
+  `*++p`, `p++` gives `*p++`.
+- A struct passed by value: old-style (K&R) definitions give the image's entry code in `prepare_output_mp.c`.
 - Reading `*p++` into a local `unsigned char` first avoids reloads in filter loops with several taps.
 
 ### Parked
@@ -305,9 +311,9 @@ Words that differ of the function's length, best draft:
 | 0x8091d040, 0x8091d1d8 | 77 of 97 with `unsigned char columns`; 303 of 311 words long the second |
 | `h264bp_conceal_frame`, 0x809227c0, 0x80922a20, 0x80922c88, 0x809232b8, 0x80923568 | drafts in `dsp-neon-layout-2`: 507 of 534, 123 of 140 and 132 of 144 (the image computes the chroma offset again for Cr, ours reuses it), 358 of 361, 57 of 135 (`dsp-neon-layout-3`), 4 of 180 (a load hoisted into the delay slot of the second `h264bp_copy_rows` call; `int r = source->chroma_rows` before that call fixed the rest) |
 | 0x808feacc, 0x808fe900, `h264mp_copy_rows_strides`, 0x808ff56c, 0x808fec90, 0x808ff820 (Main's concealment) | `.gap` functions in `conceal_frame_mp.c`: 3 of 113 (operand order of one multiply pair; `#line` 1-1000 tried), 24 of 115 (29 more forms), 17 of 63 (`a3`/`a7` swapped, 450 forms), 30 of 173 (`dsp-neon-layout-3`), 336 of 338 and 467 of 471 (structure not found; the image clamps without branches) |
-| `h264mp_decode_slice` | draft in `dsp-neon-main-2`, 167 of 1,029, right length: start and end match, the middle keeps `field_pic_flag` in `a12` where the image does not |
+| `h264mp_decode_slice` | draft in `dsp-neon-main-3`, 26 of 1,029: 21 words where the image has the `[!b0]` half of a conditional pair before the `[b0]` one (40 forms), 5 with `b6` and `b8` swapped in `first_mb != 0` (35 forms) |
 | `h264mp_end_of_picture` (0x808f12b0), 0x80906c68 (`set_bottom_part`) | drafts in `dsp-neon-main-2`: 14 of 238 (only `b10` and `b12` swapped), 4 of 74 (only `a18` and `a19` swapped, 100 forms) |
-| 0x808f8238, 0x808f8578, 0x808fa258 | drafts in `dsp-neon-main-2`: 178 of 208 (order of 50 stores), 53 of 150, 106 of 108 with the image's loop |
+| 0x808f8238, 0x808f8578, 0x808fa258 | `dsp-neon-main-3`: 208 of 209, but only shifted by one word (a load at the start), the last 80 words match; `dsp-neon-main-2`: 53 of 150, 106 of 108 with the image's loop |
 | 0x809227c0, 0x809232b8 | 136 of 152 words: the image multiplies `y * 16` and `y * 8` as 32-bit values and does not share the last chroma offset (16 forms); 134 of 135, it adds 2 to `width >> 4` a second time for the map multiply (40 forms) |
 | `h264bp_create_buffer_pool`, `h264bp_init_state`, `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts; 255 of 272 and 774 of 789 words long the last two |
 | `h264bp_init` (0x8091d980, 1,392 bytes) | right length, 60% aligned without registers: the image spills `records` at entry and reloads it at each use, `&decoder->chroma_stride` in `a14`; 60 declaration orders, 128 type and 64 structure toggles tried |
@@ -316,18 +322,20 @@ Words that differ of the function's length, best draft:
 | 0x80935820 (picture deblocking) | 736 of 995 words (image 994), 130 in a row match, stack right; compiled in one file with `output_rows.c`. Open: the `top_mb` and `left_mb` block, registers of `end_of_row`, `mb_info` and `batch_x`; 45 forms tried. The first words depend on 0x80928594 in `output_rows.c` (203 of 204): the image's keeps `b20` and `b21` and uses `a17` and `a18` |
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies |
 | 0x8092fac0 (storing macroblocks), `h264bp_deblock_edge_v`, `h264bp_deblock_mb`, `h264mp_deblock_fetch_row` | registers only; prologue and stack slots; prologue; `a14` and `a15` swapped |
-| `h264mp_slice_p` | right length: registers of two loops (at 0x244 and 0x3a4), and the image shares the zero stores of the deblocking branches, ours has them twice; 144 forms of the map loops, orders of those stores, libavc's block scopes tried |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count |
 | `h264mp_get_mb_info_cavlc_nonmbaff` | 82 of 114, right length, order of the last twenty stores open; adjacent swaps tried. 0x8099b368, its MBAFF form, waits on it |
 | 0x8095d760 (`ih264d_process_inter_mb`), 0x80905ed4 (Main's `edge_rows.c`), 0x809d2640, 0x808fffe0, 0x80902de8, 0x8097e640 (`get_mb_info_cabac_nonmbaff`) | drafts outside the tree (`dsp-neon-h264-main`): 42 of 113 words (`dsp-neon-layout-3`), 39 of 122 (as Baseline's 0x8092b040; a `.gap` function of `edge_rows_mp.c`), 112 of 134, 124 of 124, 205 of 206, 233 (the last 66 match, one word shifted) |
 | `h264mp_cabac_init_contexts` | 39 of 135 words at best, eleven places of the default contexts tried |
-| `h264mp_slice_b` | 684 words for 701: the image keeps the decoder in `a13` and the PPS in `a11` and loads both list sizes before each reordering branch; counter types, loop bounds and declaration orders tried |
-| `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | 98 and 29 of 146 words agree: zero and `state[3]` in `a5` and `a7`, load order of the direct block; the records on the A side in the image. 36 field orders and 250 declaration orders, 120 declaration orders tried. The image passes the copy struct by value, the callees read it through a pointer: an old-style definition or another prototype per file would explain it |
+| `h264mp_slice_b` | draft in `dsp-neon-main-3`, 83 of 703 at the right length, all in 0x98-0x230; `restrict` on the decoder and the picture pointer in the enclosing block matched the rest |
+| `h264mp_overlay_finish_slice`, `h264mp_overlay_start_slice` | drafts in `dsp-neon-main-3`: 13 of 146 (order of a `[!b0]`/`[b0]` pair), 117 of 144 (`a10`/`b10`). The copy struct is passed by value: K&R definitions give the image's entry code |
 | Main output window, 0x809062a0-0x80906d90 | top part 10 of 81 words (`margin_y` and `top` in `b8` and `b9` swapped; 840 forms, 68 `#line` values), draft outside the tree; the bottom part is 0x80906c68 (296 bytes, 59 of 75 aligned), so the gap at 0x809068e0 covers two functions; the middle part 25 of 89, registers of the B side only (32 store orders) |
 | 0x808ec9a0 (`section_swap_mp.c`) | 165 of 169 words, one too long: the image has `records` on the A side and `&slice->mbaff_frame_flag` on the B side, ours the reverse; 180 declaration orders, 5 forms of the copy tried |
 | `h264mp_parse_pps`, `h264mp_read_bits` | 5 of 278 (`a4` and `a5` in the second list's count, 320 forms), 4 of 66 (`a3` and `a5` swapped in the last expression, 100 forms); Baseline's `h264bp_read_bits` has the same four words, 90 more forms and 250 option sets tried |
 | `h264mp_parse_sps` | 231 of 630 (175 with `int i`, but the image has an `extu` on `i`); 101 declaration moves, 576 orders of the header stores tried |
-| `h264mp_control`, `h264mp_alg_control` | early drafts, not worked on |
+| `h264mp_control`, `h264mp_alg_control` | 18 of 133, only `b4` and `b5` swapped (`dsp-neon-main-2`; types, orders, `?:` and `#line` tried); early draft |
+| 0x808ebf00 (`ih264d_start_of_pic`) | draft in `dsp-neon-main-3`, 409 of 674 at the right length and frame: `a10` and `a11` swapped, then small schedule differences |
+| 0x809068e0 (DMA setup of the output window, 904 bytes), `h264mp_init_output_window` | drafts in `dsp-neon-main-3`: 19 of 226; 399 of 414 (image 426: six fields are loaded again after the two halvings) |
+| 0x808f6620, 0x808f87d0 | drafts in `dsp-neon-main-3`: 170 of 333, 247 of 324, both at the right length and frame |
 | `h264mp_get_frame` | drafts in `dsp-neon-layout-3`: 220 of 296, and one with the image's 40-byte frame. As in `h264bp_get_frame` the image reads `handle->decoder` twice and loads a value signed for the interleaved format |
 | `h264mp_inter_predict` | draft in `dsp-neon-layout-3`: 253 of 533 at the exact length and frame, all chroma words match; `dx` and `dst_stride` swap `b10`/`a15` (70 forms) |
 | 0x80960260 (`ih264d_process_intra_mb` with MBAFF), 0x809610a0 (macroblock loop), 0x80961540 (`ih264d_transfer_mb_group_data` with DMA) | compiled C, `4.32 -o2 -ml3 -mt`. Drafts in `dsp-neon-layout-3`: 868 of 895; 106 of 294, the loop and epilogue match; none yet |
