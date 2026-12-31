@@ -28,6 +28,9 @@ typedef struct Dm642Board {
      * and room for the words it receives, zero where left alone.
      */
     void (*audio_frame)(void *opaque, const uint32_t *tx, uint32_t *rx);
+    /* A field the video port has displayed: the bytes of its three FIFOs, lines of width and width / 2. */
+    void (*video_field)(void *opaque, unsigned field, unsigned width, const uint8_t *y, uint32_t y_size,
+                        const uint8_t *cb, const uint8_t *cr, uint32_t c_size);
     void (*log)(void *opaque, const char *text);
     void *opaque;
 } Dm642Board;

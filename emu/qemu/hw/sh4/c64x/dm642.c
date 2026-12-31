@@ -87,6 +87,36 @@
 #define SPCR_XRDY (1u << 17)
 #define SPCR_XEMPTY (1u << 18)
 
+#define VP2 0x01c48000u
+#define VP2_FIFO 0x7c000020u
+#define VP_VPCTL 0xc0
+#define VP_VDSTAT 0x200
+#define VP_VDCTL 0x204
+#define VP_VDFRMSZ 0x208
+#define VP_VDVBLKE1 0x214
+#define VP_VDVBLKE2 0x21c
+#define VP_VDIMGOFF1 0x220
+#define VP_VDIMGSZ1 0x224
+#define VP_VDIMGOFF2 0x228
+#define VP_VDIMGSZ2 0x22c
+#define VP_VDFLDT1 0x230
+#define VP_VDFLDT2 0x234
+#define VP_VDTHRLD 0x238
+#define VP_VDDISPEVT 0x254
+#define VP_SIZE 0x280
+#define VPCTL_VPRST (1u << 15)
+#define VPCTL_VPHLT (1u << 14)
+#define VDCTL_RSTCH (1u << 31)
+#define VDCTL_BLKDIS (1u << 30)
+#define VDCTL_VDEN (1u << 15)
+#define VDSTAT_FRMD (1u << 30)
+#define VDSTAT_F2D (1u << 29)
+#define VDSTAT_F1D (1u << 28)
+#define VDSTAT_FLAGS (VDSTAT_FRMD | VDSTAT_F2D | VDSTAT_F1D)
+#define VIDEO_PIXEL_HZ 13500000u
+#define VIDEO_EVENT 59
+#define VIDEO_PLANE (1024 * 320)
+
 enum {
     SRC_DSPINT = 0,
     SRC_TINT0 = 1,
@@ -103,6 +133,7 @@ enum {
     EV_TIMER2,
     EV_PCI,
     EV_AUDIO,
+    EV_VIDEO,
     NR_EVENTS,
 };
 
@@ -115,6 +146,14 @@ typedef struct {
 typedef struct {
     uint32_t opt, src, cnt, dst, idx, rld;
 } Param;
+
+typedef struct {
+    bool live, shown;
+    uint64_t origin, lines;
+    uint32_t line, field, flags;
+    uint32_t left[3], need[3], fill[3];
+    uint8_t *plane[3];
+} Video;
 
 struct Dm642 {
     C64xCpu cpu;
@@ -132,6 +171,7 @@ struct Dm642 {
     uint32_t spcr, drr, dxr;
     bool dxr_full;
     uint64_t audio_frames, audio_origin;
+    Video video;
     uint32_t idle_word;
     char error[320];
 };
@@ -186,9 +226,14 @@ static void edma_complete(Dm642 *s, unsigned code, unsigned depth)
     }
 }
 
+static bool video_fifo(Dm642 *s, uint32_t dst, const uint8_t *data, uint32_t size);
+
 static void copy_elements(Dm642 *s, uint32_t src, uint32_t dst, uint32_t count, unsigned size, int src_step,
                           int dst_step)
 {
+    if (src_step == (int)size && !dst_step && video_fifo(s, dst, dm642_mem(s, src, count * size), count * size)) {
+        return;
+    }
     if (src_step == (int)size && dst_step == (int)size) {
         uint8_t *from = dm642_mem(s, src, count * size), *to = dm642_mem(s, dst, count * size);
         if (from && to) {
@@ -209,7 +254,10 @@ static int element_step(unsigned mode, unsigned size, int index)
     return mode == UPDATE_INC ? (int)size : mode == UPDATE_DEC ? -(int)size : mode == UPDATE_INDEX ? index : 0;
 }
 
-/* One transfer request of a parameter set, with the updates of SPRU234 tables 1-6, 1-8 and 1-9. */
+/*
+ * One transfer request of a parameter set, with the updates of SPRU234 tables 1-6, 1-8 and 1-9. The array index
+ * of a 2D side counts from an array's start when arrays are requested one by one and from its end in a block.
+ */
 static bool edma_request(Dm642 *s, Param *p)
 {
     unsigned size = (p->opt >> 27 & 3) == 3 ? 4 : 4u >> (p->opt >> 27 & 3);
@@ -221,8 +269,14 @@ static bool edma_request(Dm642 *s, Param *p)
 
     if (twod_src || twod_dst) {
         uint32_t lines = fs ? frames + 1 : 1, src = p->src, dst = p->dst;
-        int src_line = !sum ? 0 : twod_src ? frame_index : (int)(elements * size) * (sum == UPDATE_DEC ? -1 : 1);
-        int dst_line = !dum ? 0 : twod_dst ? frame_index : (int)(elements * size) * (dum == UPDATE_DEC ? -1 : 1);
+        int src_line = !sum ? 0 : src_step * (int)elements, dst_line = !dum ? 0 : dst_step * (int)elements;
+
+        if (sum && twod_src) {
+            src_line = fs ? src_line + frame_index : frame_index;
+        }
+        if (dum && twod_dst) {
+            dst_line = fs ? dst_line + frame_index : frame_index;
+        }
 
         for (uint32_t i = 0; i < lines; i++) {
             copy_elements(s, src, dst, elements, size, src_step, dst_step);
@@ -376,9 +430,11 @@ static void qdma_write(Dm642 *s, uint32_t offset, uint32_t value)
     if (offset < QDMA_PSEUDO) {
         return;
     }
-    p = (Param){ s->qdma[0] & ~OPT_LINK, s->qdma[1], s->qdma[2], s->qdma[3], s->qdma[4], 0 };
+    p = (Param){ (s->qdma[0] & ~OPT_LINK) | OPT_FS, s->qdma[1], s->qdma[2], s->qdma[3], s->qdma[4], 0 };
+    if (!(p.opt & (OPT_2DS | OPT_2DD))) {
+        p.cnt &= 0xffff;
+    }
     edma_submit(s, &p, 0);
-    s->qdma[0] = p.opt;
     s->qdma[1] = p.src;
     s->qdma[2] = p.cnt;
     s->qdma[3] = p.dst;
@@ -501,6 +557,163 @@ static void audio_frame(Dm642 *s)
     if ((s->spcr >> 4 & 3) == 2) {
         raise_source(s, SRC_RINT1);
     }
+}
+
+/*
+ * Video port 2 as a BT.656 display (SPRU629): lines pass at the pixel rate, each line of a field's image asks
+ * the EDMA for its part of the three FIFOs until the field's event count is used up, and what arrives there
+ * is the field the board gets when the next one starts.
+ */
+static uint32_t vp(Dm642 *s, uint32_t offset)
+{
+    return *reg(s, VP2 + offset);
+}
+
+static void video_plan(Dm642 *s)
+{
+    Video *v = &s->video;
+    uint32_t width = vp(s, VP_VDFRMSZ) & 0xfff;
+
+    s->at[EV_VIDEO] = v->origin + (v->lines + 1) * DM642_HZ * (width ? width : 858) / VIDEO_PIXEL_HZ;
+}
+
+static void video_stop(Dm642 *s)
+{
+    s->at[EV_VIDEO] = UINT64_MAX;
+    s->video.live = s->video.shown = false;
+    s->video.line = s->video.flags = 0;
+}
+
+static bool video_fifo(Dm642 *s, uint32_t dst, const uint8_t *data, uint32_t size)
+{
+    Video *v = &s->video;
+    unsigned n = (dst - VP2_FIFO) >> 3;
+
+    if (dst - VP2_FIFO >= 0x18 || !data) {
+        return false;
+    }
+    if (size > VIDEO_PLANE - v->fill[n]) {
+        size = VIDEO_PLANE - v->fill[n];
+    }
+    memcpy(v->plane[n] + v->fill[n], data, size);
+    v->fill[n] += size;
+    return true;
+}
+
+static void video_field(Dm642 *s, unsigned field)
+{
+    Video *v = &s->video;
+    uint32_t control = vp(s, VP_VDCTL), mode = control >> 4 & 7;
+    uint32_t events = vp(s, VP_VDDISPEVT) >> (field ? 16 : 0) & 0xfff;
+    bool wanted = mode == 4 || mode == (field ? 2 : 1) || (mode == 5 && !field);
+
+    if (v->shown) {
+        v->flags |= v->field ? VDSTAT_F2D : VDSTAT_F1D;
+        if (v->field || mode == 5) {
+            v->flags |= VDSTAT_FRMD;
+        }
+        if (v->fill[0] && s->board.video_field) {
+            s->board.video_field(s->board.opaque, v->field, vp(s, v->field ? VP_VDIMGSZ2 : VP_VDIMGSZ1) & 0xfff,
+                                 v->plane[0], v->fill[0], v->plane[1], v->plane[2], v->fill[1]);
+        }
+    }
+    v->shown = true;
+    v->field = field;
+    if (!field) {
+        v->live = !(control & VDCTL_BLKDIS);
+    }
+    for (unsigned i = 0; i < 3; i++) {
+        v->left[i] = v->live && wanted ? events : 0;
+        v->need[i] = v->fill[i] = 0;
+    }
+}
+
+static void video_line(Dm642 *s)
+{
+    Video *v = &s->video;
+    uint32_t height = vp(s, VP_VDFRMSZ) >> 16 & 0xfff, width = vp(s, VP_VDFRMSZ) & 0xfff;
+    uint32_t size, first, threshold;
+
+    v->lines++;
+    if (v->line >= height) {
+        v->origin += v->lines * DM642_HZ * (width ? width : 858) / VIDEO_PIXEL_HZ;
+        v->lines = 0;
+        v->line = 0;
+    }
+    v->line++;
+    video_plan(s);
+    if (v->line == (vp(s, VP_VDFLDT1) >> 16 & 0xfff)) {
+        video_field(s, 0);
+    } else if (v->line == (vp(s, VP_VDFLDT2) >> 16 & 0xfff) && (vp(s, VP_VDCTL) >> 4 & 7) != 5) {
+        video_field(s, 1);
+    }
+    size = vp(s, v->field ? VP_VDIMGSZ2 : VP_VDIMGSZ1);
+    first = (vp(s, v->field ? VP_VDVBLKE2 : VP_VDVBLKE1) >> 16 & 0xfff) +
+            (vp(s, v->field ? VP_VDIMGOFF2 : VP_VDIMGOFF1) >> 16 & 0xfff);
+    threshold = vp(s, VP_VDTHRLD) >> (v->field ? 16 : 0) & 0x3ff;
+    if (!v->shown || !threshold || v->line + 1 < first || v->line + 1 >= first + (size >> 16 & 0xfff)) {
+        return;
+    }
+    for (unsigned i = 0; i < 3; i++) {
+        uint32_t bytes = (i ? (threshold + 1) / 2 : threshold) * 8;
+
+        v->need[i] += i ? (size & 0xfff) / 2 : size & 0xfff;
+        while (v->need[i] >= bytes && v->left[i]) {
+            v->need[i] -= bytes;
+            v->left[i]--;
+            edma_latch(s, VIDEO_EVENT + i);
+        }
+    }
+}
+
+static uint32_t video_read(Dm642 *s, uint32_t offset)
+{
+    Video *v = &s->video;
+
+    if (offset == VP_VDSTAT) {
+        return v->flags | v->line << 16 | v->field << 12;
+    }
+    return vp(s, offset);
+}
+
+static void video_write(Dm642 *s, uint32_t offset, uint32_t value)
+{
+    Video *v = &s->video;
+    uint32_t *r = reg(s, VP2 + offset);
+
+    switch (offset) {
+    case VP_VPCTL:
+        if (value & VPCTL_VPRST) {
+            memset(reg(s, VP2), 0, VP_SIZE);
+            *reg(s, VP2 + VP_VDCTL) = VDCTL_BLKDIS;
+            *r = VPCTL_VPHLT;
+            video_stop(s);
+        } else {
+            *r = (value & ~VPCTL_VPHLT) | (*r & ~value & VPCTL_VPHLT);
+        }
+        return;
+    case VP_VDSTAT:
+        v->flags &= ~(value & VDSTAT_FLAGS);
+        return;
+    case VP_VDCTL:
+        if (value & VDCTL_RSTCH) {
+            memset(reg(s, VP2 + VP_VDSTAT), 0, VP_SIZE - VP_VDSTAT);
+            *r = VDCTL_BLKDIS;
+            video_stop(s);
+            return;
+        }
+        if ((value & VDCTL_VDEN) && !(*r & VDCTL_VDEN)) {
+            v->origin = s->cpu.cycle;
+            v->lines = 0;
+            *r = value;
+            video_plan(s);
+            c64x_stop(&s->cpu);
+        } else if (!(value & VDCTL_VDEN)) {
+            video_stop(s);
+        }
+        break;
+    }
+    *r = value;
 }
 
 static uint32_t mcbsp_read(Dm642 *s, uint32_t offset)
@@ -647,6 +860,9 @@ static uint32_t reg_read(Dm642 *s, uint32_t addr)
     if (addr - CACHE_OPS < CACHE_OPS_SIZE) {
         return 0;
     }
+    if (addr - VP2 < VP_SIZE) {
+        return video_read(s, addr - VP2);
+    }
     if (addr - EDMA_HIGH < 0x24) {
         return edma_read(s, addr - EDMA_HIGH, 1);
     }
@@ -701,6 +917,9 @@ static void reg_write(Dm642 *s, uint32_t addr, uint32_t value)
     } else if (addr - PCI_BASE < 0x30) {
         pci_write(s, addr - PCI_BASE, value);
         return;
+    } else if (addr - VP2 < VP_SIZE) {
+        video_write(s, addr - VP2, value);
+        return;
     }
     *reg(s, addr) = value;
 }
@@ -744,6 +963,9 @@ Dm642 *dm642_new(const Dm642Board *board)
     s->l2 = calloc(1, DM642_L2_SIZE);
     s->sdram = calloc(1, DM642_SDRAM_SIZE);
     s->regs = calloc(REGS_SIZE / 4, sizeof(*s->regs));
+    for (unsigned i = 0; i < 3; i++) {
+        s->video.plane[i] = malloc(VIDEO_PLANE);
+    }
     c64x_init(&s->cpu, &bus);
     c64x_add_ram(&s->cpu, 0, DM642_L2_SIZE, s->l2);
     c64x_add_ram(&s->cpu, DM642_SDRAM_BASE, DM642_SDRAM_SIZE, s->sdram);
@@ -757,6 +979,9 @@ void dm642_free(Dm642 *s)
     free(s->l2);
     free(s->sdram);
     free(s->regs);
+    for (unsigned i = 0; i < 3; i++) {
+        free(s->video.plane[i]);
+    }
     free(s);
 }
 
@@ -811,6 +1036,7 @@ void dm642_reset(Dm642 *s)
     s->audio_frames = 0;
     s->audio_origin = cycle;
     audio_plan(s);
+    video_stop(s);
     s->held = true;
     __atomic_store_n(&s->host_dspint, 0, __ATOMIC_RELAXED);
     set_pinta(s, false);
@@ -885,6 +1111,9 @@ static void events(Dm642 *s)
     }
     while (s->at[EV_AUDIO] <= s->cpu.cycle) {
         audio_frame(s);
+    }
+    while (s->at[EV_VIDEO] <= s->cpu.cycle) {
+        video_line(s);
     }
 }
 
