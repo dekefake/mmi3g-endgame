@@ -87,6 +87,7 @@ struct C64xCpu {
     uint64_t insns;
 
     uint8_t wmask, bmask;
+    uint64_t irq_hold;
     C64xPending wq[8];
     uint32_t btarget[8];
 

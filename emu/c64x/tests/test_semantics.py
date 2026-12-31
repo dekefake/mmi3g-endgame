@@ -363,6 +363,18 @@ def interrupts(build):
     dsp.irq(4)
     dsp.step(1, 12)
     expect("load in flight at an interrupt", dsp, a6=0x4242)
+    # The delay slots of a branch that is not taken are not interrupted either.
+    dsp = system()
+    dsp.write(ORIGIN, assemble("\t[a0] b .S1 loop\n" + "\tadd .L1 1,a1,a1\n" * 5 + loop, ORIGIN))
+    dsp.step(ORIGIN, 1)
+    dsp.irq(4)
+    dsp.step(1, 5)
+    expect("interrupt waits for the slots of a branch not taken", dsp, a9=0, a1=5, IFR=0x10)
+    dsp.step(1, 3)
+    expect("interrupt behind the slots of a branch not taken", dsp, a9=0x55, IFR=0)
+    irp = dsp.creg(CREGS["IRP"])
+    if irp != ORIGIN + 24:
+        FAILURES.append("interrupt: IRP is %08x, expected %08x behind the slots of the branch not taken" % (irp, ORIGIN + 24))
 
 
 def faults(build):

@@ -52,7 +52,7 @@ typedef struct C64xPacket {
     uint32_t pc, next_pc;
     struct C64xPacket *link;
     uint32_t link_generation;
-    uint8_t nops, ncommit, extra, uncached;
+    uint8_t nops, ncommit, extra, uncached, branches;
     struct {
         uint8_t op, shadow, real;
     } commit[C64X_SHADOWS];
@@ -1256,6 +1256,9 @@ static void build(C64xCpu *c, C64xPacket *p, uint32_t pc)
         if ((s->fmt == F_BNOP || s->fmt == F_BNOPR || s->fmt == F_ADDKPC) && s->csta > p->extra) {
             p->extra = s->csta;
         }
+        if (s->x == X_B || s->x == X_BREG || s->x == X_BIRP || s->x == X_BNRP || s->x == X_BDEC || s->x == X_BPOS) {
+            p->branches = 1;
+        }
         o->fn = handlers[s->x];
         o->x = s->x;
         o->imm = s->x == X_INVALID ? (int32_t)s->word : s->imm;
@@ -1372,14 +1375,14 @@ static void interrupts(C64xCpu *c)
 
     c->cr[C64X_IFR] |= lines & 0xfff2;
     pending = pending_irqs(c);
-    if ((pending & 2) && !c->bmask) {
+    if ((pending & 2) && !c->bmask && c->cycle >= c->irq_hold) {
         n = 1;
         c64x_settle(c);
         c->cr[C64X_NRP] = c->pc;
         c->cr[C64X_IER] &= ~(uint32_t)C64X_IER_NMIE;
     } else if ((pending & 0xfff0) && (c->cr[C64X_CSR] & C64X_CSR_GIE) && (c->cr[C64X_IER] & C64X_IER_NMIE)) {
         uint32_t csr = c->cr[C64X_CSR];
-        if (c->bmask) {
+        if (c->bmask || c->cycle < c->irq_hold) {
             return;
         }
         n = (unsigned)__builtin_ctz(pending & 0xfff0);
@@ -1474,6 +1477,9 @@ C64xStop c64x_run(C64xCpu *c, uint64_t cycles)
                 c->r[p->commit[i].real] = c->r[p->commit[i].shadow];
             }
         }
+        if (unlikely(p->branches)) {
+            c->irq_hold = c->cycle + 6;
+        }
         c->packets++;
         c->insns += p->nops;
         c->pc = p->next_pc;
@@ -1523,6 +1529,7 @@ void c64x_reset(C64xCpu *c, uint32_t pc)
     c->cr[C64X_IER] = 1;
     c->cr[C64X_GFPGFR] = 0x0700001d;
     c->wmask = c->bmask = 0;
+    c->irq_hold = 0;
     c->pc = pc;
     c->idle = false;
     c->stop_hook = false;
