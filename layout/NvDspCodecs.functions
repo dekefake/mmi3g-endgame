@@ -638,7 +638,7 @@
 807d5a60 b0 src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_init 4.32 -o3 -ml3
 807d5d60 ac src/NvDspCodecs/mpeg2/mpeg2_idma2.c .text:_mpeg2_dma_change_channels 4.32 -o3 -ml3
 807d5fa0 a8 src/NvDspCodecs/drivers/mcbsp_md_init.c .text
-807d6120 c0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_free 4.32 -o2 -ml3 -mt -ms3 -mo
+807d6120 c0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_free 4.32 -o2 -ml3 -mt -ms3 -mo
 807d61e0 b0 src/NvDspCodecs/mpeg2/mpeg2_alg.c .text:_mpeg2_alg_free 4.32 -o3 -ml3
 807d6360 b8 src/NvDspCodecs/divx/divx_dma_channels.c .text:_divx_dma_change_channels 4.32 -o1 -ml3
 807d6960 bc src/NvDspCodecs/divx/divx_dma_channels.c .text:_divx_dma_init 4.32 -o1 -ml3
@@ -1140,7 +1140,7 @@
 80987c30 34 src/NvDspCodecs/aac/aac_interface.c .text:_aac_detach_tables 4.32 -o2 -ml3 -mt -ms3 -mo
 80987c64 d0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_copy_tables 4.32 -o2 -ml3 -mt -ms3 -mo
 80987d34 28 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_handle 4.32 -o2 -ml3 -mt -ms3 -mo
-80987d5c 314 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_control 4.32 -o2 -ml3 -mt -ms3 -mo
+80987d5c 314 src/NvDspCodecs/aac/aac_interface.c .text:_aac_control 4.32 -o2 -ml3 -mt -ms3 -mo
 80988070 164 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_buffers 4.32 -o2 -ml3 -mt -ms3 -mo
 809881d4 230 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
 80988404 ac src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_memory 4.32 -o2 -ml3 -mt -ms3 -mo

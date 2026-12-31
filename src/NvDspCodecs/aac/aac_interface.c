@@ -67,7 +67,8 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
 {
     AacObject *object = (AacObject *)handle;
     AacExtendedStatus *extended = (AacExtendedStatus *)status;
-    int *element;
+    AacState *state;
+    int i;
 
     if (aac_check_handle(handle)) {
         return -1;
@@ -81,10 +82,9 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         extended->status.bit_rate = object->instance.config.unknown_24;
         extended->status.sampling_rate = object->instance.config.unknown_28;
         extended->status.lfe_channels = 0;
-        element = object->instance.config.element_types;
-        while (*element == AAC_ELEMENT_SINGLE || *element == AAC_ELEMENT_PAIR || *element == AAC_ELEMENT_LFE || *element == AAC_ELEMENT_COUPLING) {
-            extended->status.lfe_channels += (unsigned)*element == AAC_ELEMENT_LFE;
-            element++;
+        for (i = 0; object->instance.config.element_types[i] == AAC_ELEMENT_SINGLE || object->instance.config.element_types[i] == AAC_ELEMENT_PAIR ||
+             object->instance.config.element_types[i] == AAC_ELEMENT_LFE || object->instance.config.element_types[i] == AAC_ELEMENT_COUPLING; i++) {
+            extended->status.lfe_channels += object->instance.config.element_types[i] == AAC_ELEMENT_LFE;
         }
         extended->status.output_format = 1;
         extended->status.auto_position = 0;
@@ -96,9 +96,9 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         extended->status.buffers.minInBufSize[0] = object->instance.config.channels * 512 + object->instance.config.channels * 256U;
         extended->status.buffers.minOutBufSize[0] = object->instance.config.channels * 4096U / 2;
         if (extended->status.size == sizeof(AacExtendedStatus)) {
-            extended->unknown_184 = object->instance.config.unknown_40[4];
-            extended->unknown_180 = object->instance.config.unknown_40[3];
             extended->unknown_176 = object->instance.config.channel_mask;
+            extended->unknown_180 = object->instance.config.unknown_52;
+            extended->unknown_184 = object->instance.config.unknown_56;
         }
         break;
     case XDM_SETPARAMS:
@@ -116,15 +116,16 @@ int aac_control(IALG_Handle handle, int command, AacDynamicParams *params, AacSt
         object->moved = 0;
         object->instance.config.size = 7;
         object->instance.config.initialized = 0;
-        object->instance.config.unknown_32 = object->saved_312;
-        object->instance.config.unknown_40[5] = 1;
+        object->instance.config.unknown_60 = 1;
         object->instance.config.unknown_28 = 2;
-        object->instance.config.unknown_40[3] = 3;
-        object->instance.config.unknown_40[4] = 2;
+        object->instance.config.unknown_52 = 3;
+        object->instance.config.unknown_32 = object->saved_312;
+        object->instance.config.unknown_56 = 2;
         object->instance.config.unknown_24 = object->saved_316;
         object->instance.config.program_present = 0;
         object->instance.state->config = &object->instance.config;
-        aac_state_open(object->instance.state, &object->instance.config, &object->tables, object->reserved_table, object->unknown_516);
+        state = ((volatile AacObject *)object)->instance.state;
+        aac_state_open(state, &object->instance.config, &object->tables, object->reserved_table, object->unknown_516);
         break;
     case XDM_SETDEFAULT:
         if (!params || params->size != sizeof(AacDynamicParams)) {
@@ -318,20 +319,24 @@ int aac_alg_alloc(const IALG_Params *params, const AacFunctions **parent, IALG_M
     return AAC_MEM_COUNT;
 }
 
-int aac_alg_free(IALG_Handle handle, IALG_MemRec * restrict records)
+int aac_alg_free(IALG_Handle handle, IALG_MemRec *records)
 {
     AacObject *object = (AacObject *)handle;
-    AacInstance *instance;
+    volatile AacInstance *instance;
     AacParams params;
+    AacState *state;
+    AacState *owner;
     int count = AAC_MEM_COUNT;
 
     if (object->instance.state) {
-        instance = (AacInstance *)((int)handle + 4);
+        instance = (volatile AacInstance *)((int)handle + 4);
         params.max_channels = instance->config.channels;
         count = aac_alg_alloc((const IALG_Params *)&params, 0, records);
-        records[AAC_MEM_STATE].base = instance->state;
+        state = instance->state;
+        owner = instance->state;
+        records[AAC_MEM_STATE].base = state;
         records[AAC_MEM_OBJECT].base = object;
-        records[AAC_MEM_SCRATCH].base = instance->state->scratch;
+        records[AAC_MEM_SCRATCH].base = owner->scratch;
         aac_detach_tables(object, records);
     }
     return count;
@@ -355,22 +360,22 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
         create = &var_8081c80c;
     }
     if (create->size == sizeof(AacParams)) {
-        config->unknown_32 = create->codec[3];
-        config->bits_per_sample = create->codec[0];
+        config->unknown_32 = create->unknown_32;
+        config->bits_per_sample = create->unknown_20;
         config->program_present = 0;
         config->initialized = 0;
-        config->unknown_8 = create->codec[4];
-        config->unknown_40[4] = 2;
+        config->unknown_8 = create->unknown_36;
+        config->unknown_56 = 2;
         config->unknown_28 = 2;
         config->size = 7;
-        config->unknown_40[5] = 1;
-        config->unknown_20 = create->codec[5];
+        config->unknown_60 = 1;
+        config->unknown_20 = create->unknown_40;
         config->channels = create->max_channels;
-        config->unknown_40[0] = create->codec[6];
-        config->unknown_40[3] = 3;
-        config->unknown_24 = create->codec[9];
-        config->unknown_40[1] = create->codec[7];
-        config->unknown_40[2] = create->codec[8];
+        config->unknown_40 = create->unknown_44;
+        config->unknown_52 = 3;
+        config->unknown_24 = create->unknown_56;
+        config->unknown_44 = create->unknown_48;
+        config->unknown_48 = create->unknown_52;
         if (config->unknown_16 != 0 && config->unknown_16 != 1) {
             config->unknown_16 = 0;
         }
@@ -383,8 +388,8 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
         if (config->bits_per_sample != 16) {
             config->bits_per_sample = 16;
         }
-        if (config->unknown_40[0] != 0 && config->unknown_40[0] != 1) {
-            config->unknown_40[0] = 0;
+        if (config->unknown_40 != 0 && config->unknown_40 != 1) {
+            config->unknown_40 = 0;
         }
         if (config->unknown_32 != 0 && config->unknown_32 != 1) {
             config->unknown_32 = 0;
@@ -407,14 +412,14 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
         config->unknown_20 = 1;
         config->unknown_32 = 0;
         config->initialized = 0;
-        config->unknown_40[5] = 1;
-        config->unknown_40[0] = 0;
-        config->unknown_40[1] = 0;
-        config->unknown_40[2] = 1;
+        config->unknown_60 = 1;
+        config->unknown_40 = 0;
+        config->unknown_44 = 0;
+        config->unknown_48 = 1;
         config->unknown_24 = 0;
         config->unknown_28 = 2;
-        config->unknown_40[3] = 3;
-        config->unknown_40[4] = 2;
+        config->unknown_52 = 3;
+        config->unknown_56 = 2;
         config->program_present = 0;
         config->channels = 2;
     } else {
