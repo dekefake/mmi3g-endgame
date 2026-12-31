@@ -777,7 +777,7 @@
 808f5c18 e8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_process 4.32 -o2 -ml3 -mt
 808f5d00 214 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_control 4.32 -o2 -ml3 -mt
 808f5f14 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_deactivate 4.32 -o2 -ml3 -mt
-808f5f18 324 src/NvDspCodecs/h264mp/alg_mp.c .gap=_h264mp_alg_control 4.32 -o2 -ml3 -mt
+808f5f18 324 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_alg_control 4.32 -o2 -ml3 -mt
 808f623c 94 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_alloc 4.32 -o2 -ml3 -mt
 808f62d0 4 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_activate 4.32 -o2 -ml3 -mt
 808f62e0 230 src/NvDspCodecs/h264mp/nal_units_mp.c .text 4.32 -o2 -ml3 -mt
@@ -1303,6 +1303,7 @@
 809d9240 130 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_unpack_mantissas 4.32 -o2 -ml3
 809d9370 134 src/NvDspCodecs/ac3/ac3_unpack_mantissas.c .text=_ac3_decode_channel 4.32 -o2 -ml3
 809d94a4 11c src/NvDspCodecs/ac3/ac3_delta_bit_alloc.c .gap=_ac3_delta_bit_alloc 4.32 -o2 -ml3
+809d963c 38 src/NvDspCodecs/h264mp/alg_mp.c .switch 4.32 -o2 -ml3 -mt
 809d9674 20 src/NvDspCodecs/h264mp/nal_mp.c .switch 4.32 -o2 -ml3 -mt
 809d9798 44 src/NvDspCodecs/dtcp/dtcp_task.c .switch
 809d97dc 40 src/NvDspCodecs/wrappers/ac3dec_wrapper.c .switch --symdebug:none -o2

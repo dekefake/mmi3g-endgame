@@ -182,42 +182,42 @@ void h264mp_deactivate(void)
 
 int h264mp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out)
 {
-    H264Decoder *decoder;
     ControlArgs **args = &handle->args;
+    H264Decoder *decoder;
     int result;
+    void *object;
 
-    if (NULL == handle || NULL == (decoder = handle->decoder))
+    if (NULL == handle || NULL == (object = decoder = handle->decoder))
         return STATUS_NO_DECODER;
     switch (command) {
     case 3:
         h264mp_reset_output(decoder);
         result = 0;
         break;
-    case 4:
-        *decoder->unknown_574 = 1;
-        *decoder->unknown_5ac = 1;
-        *decoder->unknown_5ec = 0;
+    case 13: {
+        int *target = (*args)->data;
+        int ready = h264mp_count_ready(decoder);
+
+        *target = ready;
         result = 0;
         break;
-    case 5:
-        decoder->setup->setup5 = *(Setup5 *)(*args)->data;
+    }
+    case 6: {
+        MainSetup *setup = decoder->setup;
+
+        setup->memory = *(MemoryParams *)(*args)->data;
+        decoder->start_dma = setup->memory.start_dma;
         result = 0;
         break;
-    case 6:
-        decoder->setup->memory = *(MemoryParams *)(*args)->data;
-        decoder->start_dma = decoder->setup->memory.start_dma;
+    }
+    case 9:
+        decoder->setup->nal_setup = *(NalSetup *)(*args)->data;
+    case 10:
+        decoder->setup->output = *(OutputPlanes *)(*args)->data;
         result = 0;
         break;
     case 7:
         decoder->setup->cache = *(MainCacheSetup *)(*args)->data;
-        result = 0;
-        break;
-    case 9:
-        decoder->setup->nal_setup = *(NalSetup *)(*args)->data;
-        result = 0;
-        break;
-    case 10:
-        decoder->setup->output = *(OutputPlanes *)(*args)->data;
         result = 0;
         break;
     case 11: {
@@ -226,36 +226,43 @@ int h264mp_alg_control(CodecHandle *handle, unsigned command, PictureStatus *out
         status->width = decoder->display_width;
         status->height = decoder->display_height;
         status->frame_rate = decoder->frame_rate;
-        status->unknown_10 = !decoder->active_sps->frame_mbs_only_flag;
+        status->unknown_c[1] = !decoder->active_sps->frame_mbs_only_flag;
         result = 0;
         break;
     }
-    case 13: {
-        int *target = (*args)->data;
-
-        *target = h264mp_count_ready(decoder);
+    case 0:
+        *out = *decoder->status;
         result = 0;
         break;
-    }
     default:
         result = STATUS_UNSUPPORTED;
         break;
-    case 12:
-        if ((*args)->value < 0 || (*args)->value >= 8)
-            return STATUS_NO_DECODER;
-        decoder->frame_type = h264mp_map_frame_type((*args)->value);
+    case 4:
+        *decoder->unknown_574 = 1;
+        *decoder->unknown_5ac = 1;
+        *decoder->unknown_5ec = 0;
         result = 0;
         break;
     case 2:
         decoder->display->display_from_pool = 0;
         result = 0;
-        if (NULL != decoder->buffers)
+        if (NULL != *(void **)&decoder->buffers)
             h264mp_flush_output(decoder);
         break;
-    case 0:
-        *out = *decoder->status;
+    case 5:
+        decoder->setup->setup5 = *(Setup5 *)(*args)->data;
         result = 0;
         break;
+    case 12: {
+        int frame_type;
+
+        if ((*args)->value < 0 || (*args)->value >= 8)
+            return STATUS_NO_DECODER;
+        frame_type = h264mp_map_frame_type((*args)->value);
+        decoder->frame_type = frame_type;
+        result = 0;
+        break;
+    }
     case 1:
         result = 0;
         break;

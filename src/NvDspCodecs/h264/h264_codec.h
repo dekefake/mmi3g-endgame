@@ -47,8 +47,7 @@ typedef struct {
     int height;
     int width;
     int frame_rate;
-    int unknown_c;
-    int unknown_10;
+    int unknown_c[2];
 } DecoderStatus;
 
 typedef struct {
