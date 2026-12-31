@@ -47,6 +47,23 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   (TI's list of all versions: https://software-dl.ti.com/codegen/non-esd/downloads/download_archive.htm). The stock image
   needs both; no version TI gives out without a login makes code for the C64x (8.x is for the C64x+ and later, ELF only).
 
+## Pictures without a time in the improved image
+
+A phone's pictures carry no time, and the improved image shows each at the next field 1 instead of holding it back
+(`av_video_get_action`). Measured on the emulator (`emu/c64x/tests/test_paced.py`, one access unit every 30th of a
+second):
+
+- The stream arrives on an 8 ms grid, so a picture is queued up to 8 ms later than the one before it. The port picks
+  the picture of a frame one frame ahead. When the queueing times lie around that moment, one picture misses it and is
+  shown twice, and at the next pick two pictures wait.
+- Dropping the older of two waiting pictures, as the first version did (and the word patches of `main`), then lost a
+  picture every time: 9 of 45 at Baseline 720x480, 3 to 7 of 60 at High 800x480, in a repeat and a jump each.
+- Now one waiting picture is kept. The older is dropped when two more wait behind it, or when two have waited at 30
+  picks in a row (`STEADY_PICTURES`). No picture is lost while the times lie around the pick; the price is one frame
+  (33 ms) more on the way for as long as they do. `video_display_waiting` counts the pictures in the port's queue.
+- From its send to the port: High 51 ms, or 85 ms with a picture waiting; Baseline 85 or 118 ms, because the
+  Baseline decoder gives a picture out when the next one's data arrives (`displayDelay` 1).
+
 ## Picture over PCI instead of the video port
 
 The host side is not on this branch: io-media's display of these pictures (`aa_pci.c`, switch `/fs/tmpfs/aa_vpci`) and the

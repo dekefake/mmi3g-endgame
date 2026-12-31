@@ -233,7 +233,18 @@ int video_display_flush(void)
     return 0;
 }
 
-#ifndef IMPROVED
+#ifdef IMPROVED
+unsigned video_display_waiting(void)
+{
+    QUE_Elem *queue = &state.channel->qIn;
+    QUE_Elem *elem;
+    unsigned count = 0;
+
+    for (elem = queue->next; elem != queue; elem = elem->next)
+        count += ((VideoFrame *)elem)->first_field;
+    return count;
+}
+#else
 #line 366
 void video_display_expand_pitch(VideoFrame *frame, unsigned short width, unsigned short height)
 {

@@ -8,6 +8,11 @@
 #define PTS_PER_SAMPLE (90000.0 / 44100.0)
 #define PTS_PER_MILLISECOND 90
 #define QUE_empty(queue) ((queue)->next == (queue))
+#ifdef IMPROVED
+#define STEADY_PICTURES 30
+
+extern unsigned video_display_waiting(void);
+#endif
 
 enum {
     AUDIO = 0,
@@ -519,8 +524,16 @@ int av_video_get_action(AvMixer *mixer, unsigned short valid, long long pts)
         return 0;
 #ifdef IMPROVED
     if (valid == 0) {
-        mixer->lateFrames++;
-        return 2;
+        unsigned waiting = video_display_waiting();
+
+        if (waiting < 2) {
+            mixer->framesToDrop = 0;
+        } else if (waiting > 2 || ++mixer->framesToDrop > STEADY_PICTURES) {
+            mixer->framesToDrop = 0;
+            mixer->lateFrames++;
+            return 2;
+        }
+        return 1;
     }
 #else
     if (valid == 0)
