@@ -358,9 +358,9 @@ Words that differ of the function's length, best draft:
 | `h264bp_decode_p_mbs` | draft in `dsp-opus-base-mb`: 100 of 449, `mb` and `index` swapped (`b11`, `b10`), order at the end; `next` must be `short` (a 79-word draft has it unsigned: wrong meaning); 25 callee types, 288 declaration places, 96 forms of `index` |
 | `h264bp_decode_i_mbs` | 24 of 276 words differ: `y` and the constant 135 swapped (`a8`, `a5`), the `or` chain at the loop end in `a4` for `a5`, place of the `mv[1]` store; 700 declaration and 700 statement orders, 299 `#line` values, 39 forms of the count copy tried; 23 with 1,300 more forms (`dsp-opus-stuck`) |
 | `h264bp_parse_slice_groups` | draft in `dsp-opus-base-mb`: 93 of 478 at the exact length, three register pairs swapped (`pps`/`total`, `decoder`/`start`, `top_left`/`data`), each right in some form, never together; two array addresses in case 2; 3,000 declaration places |
-| `h264bp_decode_slice` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried) |
-| `h264bp_start_of_picture` | draft in `dsp-opus-base-mb`: 461 words for 460; 40 callee types |
-| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | drafts in `dsp-opus-base-mb`: 509 words for 503 (the image spills the three parameters before `data`; 72 callee types), 358 at the exact length with other registers |
+| `h264bp_start_of_picture` | draft in `dsp-opus-base-mb`: 461 words for 460; 40 callee types. One in `dsp-neon-base-slice` (`sp_351.c`) also has 461 |
+| 0x8098f5c0 (`inter_mb.c`) | draft in `dsp-neon-base-slice`: 8 of 503 at the exact length, all at 0x568-0x590: the image loads `motion_out` before `block`, and offset 33 before 34 |
+| 0x8098ef40 (`inter_pred.c`) | draft in `dsp-opus-base-mb`: 358 at the exact length with other registers |
 | `h264bp_skip_mb` | draft in `dsp-opus-base-mb`: 55 of 113, register sides; the image keeps two zero registers and loads `chroma_counts[0]` early; 401 declaration places, 1,800 forms of the resets |
 | `h264bp_update_slice_group_map` | draft in `dsp-opus-base-mb`: 156 of 224 at the exact length, mostly other registers; an `if` chain is worse; 2,000 declaration orders and places, 110 types and forms |
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried; 1,300 more around case 4 |
