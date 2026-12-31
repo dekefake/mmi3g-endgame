@@ -28,7 +28,7 @@
 #include "../h264/h264_dpb.h"
 
 typedef struct {
-    unsigned short mv_indices[16];
+    short mv_indices[16];
     signed char submb_num[16];
     signed char partitionsize[16];
     signed char num_partitions;
@@ -171,7 +171,7 @@ void h264mp_one_to_one(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *dire
     }
 }
 
-#pragma CODE_SECTION(h264mp_mbaff_cross_pmbair, ".text:_h264mp_mbaff_cross_pmbair")
+#pragma CODE_SECTION(h264mp_mbaff_cross_pmbair, ".text_mbaff")
 void h264mp_mbaff_cross_pmbair(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
                                int sub_mb_ofst, MainMbInfo *cur_mb_info)
 {
@@ -184,8 +184,8 @@ void h264mp_mbaff_cross_pmbair(H264Decoder *decoder, MainPicBuf *col_pic, Direct
     unsigned char init_colzero_flag;
 
     is_cur_mb_fld = cur_mb_info->mb_field_decoding_flag;
-    direct->col_zeroflag_change = 0;
     sub_mb_num = decoder->sub_mb_num;
+    direct->col_zeroflag_change = 0;
 
     if (0 == is_cur_mb_fld) {
         direct->vert_mv_scale = 2;
@@ -303,7 +303,7 @@ void h264mp_mbaff_cross_pmbair(H264Decoder *decoder, MainPicBuf *col_pic, Direct
     }
 }
 
-#pragma CODE_SECTION(h264mp_fld_to_mbaff, ".text:_h264mp_fld_to_mbaff")
+#pragma CODE_SECTION(h264mp_fld_to_mbaff, ".text_mbaff")
 void h264mp_fld_to_mbaff(H264Decoder *decoder, MainPicBuf *col_pic, DirectMv *direct, unsigned char wd_x,
                          int sub_mb_ofst, MainMbInfo *cur_mb_info)
 {
