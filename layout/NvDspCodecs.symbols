@@ -2172,6 +2172,7 @@
 809998c0 fn_809998c0
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
+8099aacc fn_8099aacc
 8099ab40 h264mp_cavlc_residual_block
 8099b1a0 h264mp_get_mb_info_cavlc_nonmbaff
 8099b368 fn_8099b368
