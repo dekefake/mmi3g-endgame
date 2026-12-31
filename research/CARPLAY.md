@@ -27,6 +27,8 @@ tools/cp-host.sh
 
 ## Installing the identity
 
+The steps for a unit are in [`INSTALL.md`](../INSTALL.md#3-carplay-identity-optional). For a card from source:
+
 ```sh
 nix develop -c make hnav-eu showScreen
 nix develop -c tools/identity_card.sh <card directory>
@@ -120,5 +122,4 @@ Checked on 2026-12-31 in the emulator (HNav EU), with emulated devices:
 On the host: `tools/cp-host.sh`, `tools/aa-host.sh all test`, `tools/sm-host.sh`.
 
 Not checked: anything past the CarPlay mode request (pairing, iAP2, authentication, AirPlay, picture, sound, keys), a
-real iPhone, the car, keys on the error screen, and the CI job for the identity card. `USB-DEVICES-TEST.md` is the plan
-for real devices.
+real iPhone, the car, keys on the error screen, and the CI job for the identity card.
