@@ -1672,7 +1672,16 @@ binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUA
   compared with ffmpeg's decoding, and H.264 at 352x288 and 720x480 where every field leaving the port must hold
   the rows of ffmpeg's picture bit for bit.
 - Stock io-media opens no video graph for a file, so in the machine H.264 on the real DSP needs changed firmware
-  (the card's `iomplay` with `vcapctl`, or an Android Auto session).
+  (the card's `iomplay`, or an Android Auto session). With the card of `main` (`FW=<its out/build-hnav/fw/card>`)
+  `iomplay -o mixer:DSPOUT_PCI1_RIPPER file:/fs/cd0/small.mp4` plays a 352x288 clip to its end and the port sends
+  its pictures, 800 wide as that card's display driver sets the port up. Not seen on the guest's screen yet:
+  that needs the capture layer on VCAP input 1.
+- Too slow for video in real time: 720x480 at 30 pictures a second needs 140 million cycles a second and the
+  interpreter gives 65-105 million on a core of devbox, less beside the SH4's thread. The DSP then lags, its AV
+  mixer drops pictures to keep the stream's time, and the mixer's sound breaks up meanwhile. `-O3` changes
+  nothing, and the load is spread over the whole decoder (CAVLC 15 %, deblocking 17 %, the picture copies through
+  QDMA 11 %, MD5 5 %), so only a translator would close the gap. AAC has 20 times the speed it needs, the SBC
+  encoder 10 times, the SBC decoder 1.3-2 times.
 
 The interpreter:
 

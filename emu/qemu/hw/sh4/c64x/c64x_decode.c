@@ -465,7 +465,7 @@ static void memory(const C64xInsn *in, char *out)
 
 int c64x_format(const C64xInsn *in, char *out, size_t size)
 {
-    char unit[16] = "", cond[8] = "", ops[64] = "", a[16], b[16], c[16];
+    char unit[16] = "", cond[8] = "", ops[80] = "", a[32], b[16], c[16];
     static const char *const cregs[8] = { "", "b0", "b1", "b2", "a1", "a2", "a0", "" };
     const char *name = in->name;
 
