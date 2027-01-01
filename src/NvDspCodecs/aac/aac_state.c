@@ -99,7 +99,7 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
     saved = *buffer;
     ((AacFrameState *)state->channel_memory)[0].element = 0;
     ((AacFrameState *)state->channel_memory)[1].element = 0;
-    aac_byte_align(state->unknown_108, &state->decoders[0]->unknown_0[1]);
+    aac_byte_align(state->unknown_108, &state->decoders[0]->start);
     if (state->is_adts && !state->raw_data_blocks) {
         if (adts_find_syncword(&header, buffer)) {
             state->bytes_consumed = buffer->read_next - buffer->base;
@@ -122,7 +122,7 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
             return -28670;
         }
         aac_work_buffers(&buffers, state->scratch, output, 1, config->channels);
-        error = aac_decode_block(state->decoders[i], &unknown_84, &rate, &unknown_86, &channels, output, 1, &position, &buffers,
+        error = aac_decode_block(state->decoders[i], &unknown_84, &rate, &unknown_86, &channels, (short *)output, 1, &position, &buffers,
                                  state->decoding, config->element_types, &type, &i, state->unknown_108, 1, 2, config->element_tags, 1,
                                  0, config->channels, &config->program_present, &config->program);
         if ((unsigned)config->channels <= 2 && config->element_types[i] == AAC_ELEMENT_COUPLING) {

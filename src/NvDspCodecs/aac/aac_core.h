@@ -48,10 +48,11 @@ typedef struct {
 } AacFrameState;
 
 typedef struct {
-    int unknown_0[2];
+    int running;
+    int start;
     AacFrameState *frame;
     AacStreamInfo *stream;
-    int unknown_16[2];
+    struct AacChannel *channels[AAC_CHANNELS];
     AacChannelHistory *history[AAC_CHANNELS];
     int unknown_32;
     int *unknown_36;

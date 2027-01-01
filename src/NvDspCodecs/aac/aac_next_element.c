@@ -28,7 +28,7 @@ int aac_next_element(AacState *state, int index, int *element, int *channels, co
 {
     char *used = (char *)(int)flags;
     AacBitBuffer *buffer = state->unknown_108;
-    int *start = &state->decoders[index]->unknown_0[1];
+    int *start = &state->decoders[index]->start;
     int shift = 15 - buffer->read_position;
     const unsigned char *next = buffer->read_next;
     unsigned bits;

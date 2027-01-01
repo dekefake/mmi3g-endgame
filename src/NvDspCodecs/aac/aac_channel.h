@@ -52,11 +52,11 @@ enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 1
 
 typedef struct {
     short mask_present;
-    int used[49];
+    int used[64];
 } AacStereo;
 
-typedef struct {
-    int *coefficients;
+typedef struct AacChannel {
+    short *coefficients;
     short *scale_factors;
     char *codebooks;
     int *spectrum;
@@ -91,6 +91,7 @@ typedef struct {
 
 enum {
     AAC_ERROR_CODEBOOK = -26623,
+    AAC_ERROR_COUPLING = -26621,
     AAC_ERROR_GAIN_CONTROL = -26620,
     AAC_ERROR_OVERRUN = -26617,
     AAC_ERROR_ELEMENT = -26616,

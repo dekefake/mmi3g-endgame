@@ -1134,6 +1134,7 @@
 80986688 20 src/NvDspCodecs/aac/aac_state_size.c .text 4.32 -o2 -ml3 -mt -ms2
 809866c0 830 src/NvDspCodecs/aac/aac_overlap.c .text 4.32 -o2 -ml3 -mt -ms2
 80986ef0 29c src/NvDspCodecs/aac/aac_channel_stream.c .text 4.32 -o2 -ml3 -mt -ms2
+809871a0 9d0 src/NvDspCodecs/aac/aac_decode_block.c .text 4.32 -o2 -ml3 -mt -ms2
 80987b80 70 src/NvDspCodecs/aac/aac_interface.c .text:_aac_version 4.32 -o2 -ml3 -mt -ms3 -mo
 80987bf0 40 src/NvDspCodecs/aac/aac_interface.c .text:_aac_attach_tables 4.32 -o2 -ml3 -mt -ms3 -mo
 80987c30 34 src/NvDspCodecs/aac/aac_interface.c .text:_aac_detach_tables 4.32 -o2 -ml3 -mt -ms3 -mo
@@ -1305,6 +1306,7 @@
 809d9870 28 src/NvDspCodecs/monitor/test_decoder.c .switch
 809d9898 28 src/NvDspCodecs/monitor/test_encoder.c .switch
 809d9900 20 src/NvDspCodecs/mpeg2/mpeg2_decoder.c .switch 4.32 -o3 -ml3
+809d9920 20 src/NvDspCodecs/aac/aac_decode_block.c .switch 4.32 -o2 -ml3 -mt -ms2
 809d9940 340 src/NvDspCodecs/ac3/ac3_align_channels.c .gap=_ac3_align_channels 4.32 -o2 -ml3
 809d9f80 260 src/NvDspCodecs/ac3/ac3_check_crc.c .text 4.32 -o2 -ml3
 809da1e0 1e0 src/NvDspCodecs/ac3/ac3_dialnorm_gain.c .text 4.32 -o2 -ml3
