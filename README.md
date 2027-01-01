@@ -15,7 +15,7 @@ Android Auto, Bluetooth audio and more for the Audi MMI 3G.
 ```text
 ✅ tested
 ⏳ untested in this car
-⚠️ not tested on a real unit yet, only in the emulator
+⚠️ not tested on a real unit yet
 -  no such unit in that car
 ```
 
@@ -57,7 +57,7 @@ Not a conclusive list: not every report includes the head unit's part number, an
 ❌ not included
 ```
 
-The 3G Basic, US and Chinese 3G High builds have only run in the emulator.
+The 3G Basic, US and Chinese 3G High builds have not been tested on a real unit yet.
 
 If the phone shows no PIN confirmation when pairing it as a media player, pair it as a hands-free telephone first.
 Bluetooth audio then connects too, and the hands-free connection can be turned off again.
@@ -125,17 +125,17 @@ What the phone gets from the car:
 3G High only, wired, and unfinished. Needs [your own identity files](INSTALL.md#3-carplay-identity-optional). Like
 Android Auto it runs on the MMI's own hardware.
 
-| | | iPhone | Emulator |
-| --- | --- | :---: | :---: |
-| **Video** | 800x480 at 30 fps, full screen, H.264 High decoded on the MMI's DSP. | ✅ | ✅ |
-| **Music** | Uncompressed 48 kHz 16-bit stereo PCM over USB. A source of its own, with title, artist, album and progress. | ✅ | ✅ |
-| **Navigation prompts** | Through the MMI's dedicated navigation channel: music or radio keeps playing, just quieter. | ⏳ | ✅ |
-| **Siri and calls** | The car's microphone and speakers. | ⏳ | ✅ |
-| **Instrument cluster** | Turn arrow, distance to the turn, street name, distance to the destination and arrival time. | ⏳ | ✅ |
-| **Controls** | MMI knob, joystick and keys, and the steering wheel. | ✅ | ✅ |
-| **Car status** | GPS position, night mode with the headlights, and the driver's side. | ⏳ | ✅ |
-| **Autostart** | Starts when the iPhone is plugged in. | ✅ | ✅ |
-| **Wireless** | ❌ | | |
+| | | iPhone |
+| --- | --- | :---: |
+| **Video** | 800x480 at 30 fps, full screen, H.264 High decoded on the MMI's DSP. | ✅ |
+| **Music** | Uncompressed 48 kHz 16-bit stereo PCM over USB. A source of its own, with title, artist, album and progress. | ✅ |
+| **Navigation prompts** | Through the MMI's dedicated navigation channel: music or radio keeps playing, just quieter. | ⏳ |
+| **Siri and calls** | The car's microphone and speakers. | ⏳ |
+| **Instrument cluster** | Turn arrow, distance to the turn, street name, distance to the destination and arrival time. | ⏳ |
+| **Controls** | MMI knob, joystick and keys, and the steering wheel. | ✅ |
+| **Car status** | GPS position, night mode with the headlights, and the driver's side. | ⏳ |
+| **Autostart** | Starts when the iPhone is plugged in. | ✅ |
+| **Wireless** | Not included. | ❌ |
 
 ```text
 ✅ works
