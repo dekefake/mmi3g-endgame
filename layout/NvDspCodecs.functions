@@ -788,7 +788,7 @@
 808f6bf4 c src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_nal_stub 4.32 -o2 -ml3 -mt
 808f6c00 9e0 src/NvDspCodecs/h264mp/nal_mp.c .gap=_h264mp_parse_sps 4.32 -o2 -ml3 -mt
 808f75e0 8 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_parse_sps_extension 4.32 -o2 -ml3 -mt
-808f75e8 458 src/NvDspCodecs/h264mp/nal_mp.c .gap=_h264mp_parse_pps 4.32 -o2 -ml3 -mt
+808f75e8 458 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_parse_pps 4.32 -o2 -ml3 -mt
 808f7a40 14 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_finish_reference_marking 4.32 -o2 -ml3 -mt
 808f7a54 264 src/NvDspCodecs/h264mp/nal_mp.c .text=_h264mp_decode_nal 4.32 -o2 -ml3 -mt
 808f7cb8 8 src/NvDspCodecs/h264mp/nal_mp.c .text=_fn_808f7cb8 4.32 -o2 -ml3 -mt
