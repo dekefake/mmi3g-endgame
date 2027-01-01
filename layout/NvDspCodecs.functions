@@ -1176,9 +1176,7 @@
 8099dbc0 134 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_error 4.32 -o2 -ml3 -mt -mi10
 8099dcf4 cf4 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_decode_slice 4.32 -o2 -ml3 -mt -mi10
 8099ea00 740 src/NvDspCodecs/h264/start_of_picture.c .gap=_h264bp_start_of_picture 4.32 -o2 -ml3 -mt -mi10
-8099f140 f4 src/NvDspCodecs/h264/picture_end.c .text=_h264bp_release_current_buffer 4.32 -o2 -ml3 -mt -mi10
-8099f234 2f4 src/NvDspCodecs/h264/picture_end.c .gap=_h264bp_end_of_picture 4.32 -o2 -ml3 -mt -mi10
-8099f528 48 src/NvDspCodecs/h264/picture_end.c .text=_fn_8099f528 4.32 -o2 -ml3 -mt -mi10
+8099f140 430 src/NvDspCodecs/h264/picture_end.c .text 4.32 -o2 -ml3 -mt -mi10
 8099f580 214 src/NvDspCodecs/h264/finish_picture.c .text 4.32 -o2 -ml3 -mt -mi10
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh
