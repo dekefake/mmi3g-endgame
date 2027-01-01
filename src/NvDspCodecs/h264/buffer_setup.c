@@ -35,15 +35,9 @@ enum {
 };
 
 typedef struct {
-    BufferParams params;
-    BufferInput in;
-    BufferOutput out;
-    BufferSetup setup;
-    BufferPoolParams pool;
-} BufferPoolSetup;
-
-typedef struct {
-    unsigned char *planes[3];
+    unsigned char *luma;
+    unsigned char *cb;
+    unsigned char *cr;
     unsigned char unknown_c[8];
     unsigned short luma_stride;
     unsigned short chroma_stride;
@@ -182,57 +176,91 @@ int fn_809268c8(void)
 
 int h264bp_create_buffer_pool(int commands, int format, unsigned char count, BufferPool **pool, H264Decoder *decoder)
 {
-    BufferPoolSetup *setup = ((MemoryRecord *)decoder->memory_records)[RECORD_POOL_PARAMS].base;
-    BufferPoolParams *params = &setup->pool;
-    MemoryRecord *records = decoder->memory_records;
-    unsigned char frame_mbs_only = decoder->active_sps->frame_mbs_only_flag;
-    unsigned short luma_stride;
-    unsigned short luma_rows;
-    unsigned short chroma_stride;
-    unsigned short chroma_rows;
-    int luma_offset;
-    int chroma_offset;
-    PicturePlanes *picture;
-    int offset = 0;
+    int luma_field_rows;
     unsigned char *base;
+    int chroma_offset;
+    int luma_rows;
+    PicturePlanes *picture;
+    unsigned offset;
+    int result;
+    int chroma_size;
+    int luma_size;
     unsigned char i;
+    BufferInput *in;
+    int chroma_field_rows;
+    BufferPoolParams *params;
+    unsigned char frame_mbs_only;
+    int chroma_rows;
+    unsigned short luma_stride;
+    BufferSetup *setup;
+    unsigned char *cr;
+    BufferParams *buffers;
+    unsigned short chroma_stride;
+    unsigned char *luma;
+    BufferOutput *out;
+    MemoryRecord *records;
+    int luma_offset;
+    PoolInit init;
+    unsigned char *cb;
+    unsigned char *memory;
+    BufferPool *p;
 
+    memory = ((MemoryRecord *)decoder->memory_records)[RECORD_POOL_PARAMS].base;
+    records = decoder->memory_records;
+    frame_mbs_only = decoder->active_sps->frame_mbs_only_flag;
+    buffers = (BufferParams *)memory;
+    out = (BufferOutput *)(memory + 28);
+    params = (BufferPoolParams *)(memory + 184);
+    setup = (BufferSetup *)(memory + 44);
+    in = (BufferInput *)(memory + 12);
     params->size = sizeof(BufferPoolParams);
-    params->params = &setup->params;
-    setup->params.setup = &setup->setup;
-    setup->params.in = &setup->in;
-    setup->params.out = &setup->out;
-    setup->setup.count = count;
-    *pool = records[RECORD_POOL].base;
-    (*pool)->fxns = (void *)&h264bp_bufapi_fxns;
+    params->params = buffers;
+    buffers->setup = setup;
+    buffers->in = in;
+    buffers->out = out;
+    setup->count = count;
+    p = records[RECORD_POOL].base;
+    *pool = p;
+    p->fxns = (void *)&h264bp_bufapi_fxns;
     (*pool)->state = (BufferState *)params;
-    chroma_stride = decoder->chroma_stride;
     luma_stride = decoder->luma_stride;
+    chroma_stride = decoder->chroma_stride;
+    chroma_field_rows = 8 << (1 - frame_mbs_only);
     chroma_rows = decoder->chroma_rows;
+    chroma_size = chroma_stride * chroma_rows;
+    chroma_offset = chroma_stride * chroma_field_rows + 8;
     luma_rows = decoder->luma_rows;
-    luma_offset = luma_stride * (20 << (1 - frame_mbs_only)) + 24;
-    chroma_offset = chroma_stride * (8 << (1 - frame_mbs_only)) + 8;
+    luma_size = luma_stride * luma_rows;
+    luma_field_rows = 20 << (1 - frame_mbs_only);
+    luma_offset = luma_stride * luma_field_rows + 24;
     picture = records[RECORD_PICTURES].base;
+    offset = 0;
     for (i = 0; i < count; i++) {
         base = records[RECORD_PLANES].base;
-        picture->planes[0] = base + offset + luma_offset;
-        offset += luma_stride * luma_rows;
+        luma = base + offset;
+        offset += luma_size;
         offset += PADDING(offset, 4);
-        picture->planes[1] = base + offset + chroma_offset;
-        offset += chroma_stride * chroma_rows;
+        cb = offset + base;
+        offset += chroma_size;
         offset += PADDING(offset, 4);
-        picture->planes[2] = base + offset + chroma_offset;
-        offset += chroma_stride * chroma_rows;
+        cr = base + offset;
+        offset += chroma_size;
         offset += PADDING(offset, 4);
+        picture->luma = luma + luma_offset;
+        picture->cb = cb + chroma_offset;
+        picture->cr = cr + chroma_offset;
         picture->luma_rows = luma_rows;
         picture->chroma_rows = chroma_rows;
         picture->luma_stride = luma_stride;
         picture->chroma_stride = chroma_stride;
         picture->state = 255;
-        params->params->setup->buffers[i] = picture++;
+        params->params->setup->buffers[i] = picture;
+        picture++;
     }
+    init = (PoolInit)h264bp_bufapi_fxns.init;
     params->params->setup->copy_buffer = NULL;
-    return ((PoolInit)h264bp_bufapi_fxns.init)(*pool, &records[RECORD_POOL], NULL, params);
+    result = init(*pool, &records[RECORD_POOL], NULL, params);
+    return result;
 }
 
 int h264bp_attach_motion(int references, unsigned char count, unsigned short width, unsigned short height, BufferPool *pool, H264Decoder *decoder,

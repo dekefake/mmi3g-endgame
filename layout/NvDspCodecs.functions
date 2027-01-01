@@ -949,7 +949,7 @@
 80925644 644 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_alloc 4.32 -o2 -ml3 -mt -mi10
 80925ca0 c28 src/NvDspCodecs/h264/buffer_setup.c .gap=_h264bp_init_state 4.32 -o2 -ml3 -mt -mi10
 809268c8 8 src/NvDspCodecs/h264/buffer_setup.c .text=_fn_809268c8 4.32 -o2 -ml3 -mt -mi10
-809268d0 1e4 src/NvDspCodecs/h264/buffer_setup.c .gap=_h264bp_create_buffer_pool 4.32 -o2 -ml3 -mt -mi10
+809268d0 1e4 src/NvDspCodecs/h264/buffer_setup.c .text=_h264bp_create_buffer_pool 4.32 -o2 -ml3 -mt -mi10
 80926ab4 21c src/NvDspCodecs/h264/buffer_setup.c .text=_h264bp_attach_motion 4.32 -o2 -ml3 -mt -mi10
 80926ce0 1cc src/NvDspCodecs/h264/nal_units.c .text 4.32 -o2 -ml3 -mt -mi10
 80926ec0 c4 src/NvDspCodecs/h264/start_code.c .text=_h264bp_trim_trailing_zeros 4.32 -o2 -ml3 -mt -mi10
@@ -1156,7 +1156,7 @@
 8098f5c0 7e0 src/NvDspCodecs/h264/inter_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 80990000 150 src/NvDspCodecs/h264/next_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 80990160 94 src/NvDspCodecs/h264/deblock_params.c .text 4.32 -o2 -ml3 -mt -mi10
-80990200 1c4 src/NvDspCodecs/h264/skip_mb.c .gap=_h264bp_skip_mb 4.32 -o2 -ml3 -mt -mi10
+80990200 1c4 src/NvDspCodecs/h264/skip_mb.c .text=_h264bp_skip_mb 4.32 -o2 -ml3 -mt -mi10
 809905e0 1a0 src/NvDspCodecs/h264/qp.c .text 4.32 -o2 -ml3 -mt -mi10
 80990780 720 src/NvDspCodecs/h264/p_slice_mbs.c .text=_h264bp_decode_p_mbs 4.32 -o2 -ml3 -mt -mi10
 80990ea0 4dc src/NvDspCodecs/h264/intra_mb.c .gap=_h264bp_decode_intra_mb 4.32 -o2 -ml3 -mt -mi10
