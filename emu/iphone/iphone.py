@@ -30,12 +30,47 @@ def make_clips(folder):
             os.replace(path + ".new", path)
 
 
+def steps(text, phone, iap2, track, log):
+    for step in text.split():
+        name, *values = step.split(":")
+        log("step", step)
+        if name == "wait":
+            time.sleep(float(values[0]))
+        elif name == "turn":
+            kind, metres, road = int(values[0]), int(values[1]), values[2].replace("_", " ")
+            iap2.guide(1, kind, int(values[3]) if len(values) > 3 else 0, metres, road, 5400, 600)
+        elif name == "reroute":
+            iap2.guide(5)
+        elif name == "arrive":
+            iap2.guide(2)
+        elif name == "prompt":
+            phone.speak(101, float(values[0]))
+        elif name == "siri":
+            phone.speak(100, float(values[0]), "speechRecognition", listen=True)
+        elif name == "call":
+            phone.speak(100, float(values[0]), "telephony", listen=True)
+        else:
+            if name == "seek":
+                track.seek(float(values[0]))
+            elif name in ("next", "previous"):
+                track.skip(1 if name == "next" else -1)
+            elif name in ("play", "pause"):
+                track.play(name == "play")
+            else:
+                raise ValueError("no step is called %r" % name)
+            iap2.now_playing()
+    log("step", "done")
+
+
 def main():
     p = argparse.ArgumentParser(description="An iPhone for cpd in the emulator: wired CarPlay from the phone's side.")
     p.add_argument("socket", help="the QEMU usb-redir device's socket")
     p.add_argument("--state", default="out/emu-iphone", help="folder for the phone's keys, pairings and clips")
     p.add_argument("--scenes", default=SCENES, help="<clip>@<pictures a second>x<seconds>, in turn (default: %(default)s); "
                    "a clip is moving, still, large or the path of an H.264 file")
+    p.add_argument("--steps", default="", help="what the phone does once the session runs: wait:<s>, next, previous, play, "
+                   "pause, seek:<s>, turn:<type>:<metres>:<road>[:1 on the left], reroute, arrive, prompt:<s>, siri:<s>, call:<s>")
+    p.add_argument("--under-way", default="", metavar="STEPS", help="steps done before the session, such as a turn")
     p.add_argument("--trust", choices=("yes", "no"), default="yes", help="the answer to \"Trust This Computer?\"")
     p.add_argument("--trust-after", type=int, default=2, metavar="N", help="pair requests before the answer")
     p.add_argument("--ios", default="26.0")
@@ -66,6 +101,10 @@ def main():
         iap2 = Iap2(stream, track, log, lambda *a: threading.Thread(target=phone.run, args=a, daemon=True).start(),
                     not options.no_location)
         phone.changed = iap2.now_playing
+        iap2.guided = lambda: steps(options.under_way, phone, iap2, track, log)
+        if options.steps:
+            phone.running = lambda: threading.Thread(target=steps, args=(options.steps, phone, iap2, track, log),
+                                                     daemon=True).start()
         try:
             iap2.run()
         finally:

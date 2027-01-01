@@ -10,6 +10,7 @@ import struct
 import threading
 import time
 import uuid
+import wave
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ed25519, x25519
@@ -126,7 +127,7 @@ def ntp(seconds=None):
 class Phone:
     def __init__(self, identity, track, scenes, options, log):
         self.identity, self.track, self.scenes, self.options, self.log = identity, track, scenes, options, log
-        self.changed = lambda: None
+        self.changed = self.running = lambda: None
         self.stopping = threading.Event()
         self.jobs = queue.Queue()
         self.cseq = 0
@@ -206,6 +207,7 @@ class Phone:
         self.open_screen()
         self.open_music()
         threading.Thread(target=self.feedback, daemon=True).start()
+        self.running()
         while job := self.jobs.get():
             job()
 
@@ -384,6 +386,7 @@ class Phone:
         reply = self.setup({"streams": [{"type": kind, "streamConnectionID": ident, **values}]})["streams"]
         if not reply:
             raise ConnectionError("the car declined stream %d" % kind)
+        self.input_key = hkdf(self.shared, "DataStream-Salt%d" % ident, "DataStream-Input-Encryption-Key")
         return reply[0]["dataPort"], hkdf(self.shared, "DataStream-Salt%d" % ident, "DataStream-Output-Encryption-Key")
 
     def open_screen(self):
@@ -422,6 +425,48 @@ class Phone:
                 self.sent["largest picture"] = max(self.sent["largest picture"], len(data))
         except OSError as e:
             self.log("airplay", "screen stream: %s" % e, quiet=self.screen is not sock)
+
+    def speak(self, kind, seconds, name="default", bits=0x10, rate=16000, pitch=880, listen=False):
+        values = {"audioType": name, "audioFormat": bits, "audioLatencyMs": 0}
+        if listen:
+            ear = self.udp()
+            values.update(input=True, dataPort=ear.getsockname()[1])
+        port, key = self.stream(kind, **values)
+        self.log("airplay", "stream %d %s open" % (kind, name))
+        sock, box, target, size = self.udp(), ChaCha20Poly1305(key), self.to(port), rate // 50
+        if listen:
+            threading.Thread(target=self.hear, args=(ear, rate), daemon=True).start()
+        start = time.monotonic()
+        for count in range(int(seconds * 50)):
+            time.sleep(max(0, start + count / 50 - time.monotonic()))
+            tone = array.array("h", [int(8192 * math.sin(2 * math.pi * pitch * (count * size + i) / rate)) for i in range(size)])
+            tone.byteswap()
+            head = struct.pack(">BBHII", 0x80, 0x60, count & 0xFFFF, count * size, 1)
+            tail = struct.pack("<Q", count)
+            sock.sendto(head + box.encrypt(bytes(4) + tail, tone.tobytes(), head[4:]) + tail, target)
+        self.request("TEARDOWN", self.url, plistlib.dumps({"streams": [{"type": kind}]}, fmt=plistlib.FMT_BINARY))
+        self.log("airplay", "stream %d closed" % kind)
+        if listen:
+            time.sleep(0.5)
+            ear.close()
+
+    def hear(self, sock, rate):
+        box = ChaCha20Poly1305(self.input_key)
+        name = "%s/microphone.wav" % self.options.state
+        count, peak = 0, 0
+        with wave.open(name, "wb") as out:
+            out.setparams((1, 2, rate, 0, "NONE", ""))
+            sock.settimeout(1)
+            try:
+                while True:
+                    data = sock.recv(4096)
+                    sound = array.array("h", box.decrypt(bytes(4) + data[-8:], data[12:-8], data[4:12]))
+                    sound.byteswap()
+                    out.writeframes(sound.tobytes())
+                    count, peak = count + len(sound), max(peak, max(map(abs, sound)))
+            except OSError:
+                pass
+        self.log("airplay", "microphone: %.1f s, peak %d, in %s" % (count / rate, peak, name))
 
     def open_music(self):
         port, key = self.stream(MUSIC, audioType="default", audioFormat=0x8000, audioLatencyMs=0)

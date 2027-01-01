@@ -64,6 +64,7 @@ class Iap2:
         self.up = False
         self.control = None
         self.frames = b""
+        self.guided = lambda: None
         self.positions = 0
 
     def packet(self, control, session=0, payload=None):
@@ -146,6 +147,8 @@ class Iap2:
                 self.message(0x4300, param(0, [param(0, b"\1")]))
         elif ident == 0x5000:
             self.now_playing()
+        elif ident == 0x5200:
+            self.guided()
         elif ident == 0x4301:
             addresses = [text(v) for i, v in params(first[0]) if i == 0]
             port = int.from_bytes(first[2], "big")
@@ -158,6 +161,15 @@ class Iap2:
             self.log("iap2", "position: %s" % text(first[0]).strip(), quiet=self.positions > 2)
         else:
             self.log("iap2", "message %04x, %d bytes" % (ident, len(body)))
+
+    def guide(self, state, turn=None, side=0, metres=0, road="", left=0, seconds=0):
+        if turn is not None:
+            self.turn = getattr(self, "turn", -1) + 1
+            self.message(0x5202, param(0, b"\0\x2a"), param(1, struct.pack(">H", self.turn)), param(3, bytes([turn])),
+                         param(4, road), param(8, bytes([side])))
+        where = [param(3, "Test road"), param(6, struct.pack(">Q", seconds)), param(7, struct.pack(">I", left)),
+                 param(10, struct.pack(">I", metres)), param(13, struct.pack(">H", getattr(self, "turn", 0)))]
+        self.message(0x5201, param(0, b"\0\x2a"), param(1, bytes([state])), *(where if state else ()))
 
     def now_playing(self):
         t = self.track
@@ -183,6 +195,9 @@ class Track:
     def skip(self, by):
         self.number += by
         self.held, self.start = 0, time.monotonic()
+
+    def seek(self, to):
+        self.held, self.start = to, time.monotonic()
 
     def play(self, on):
         self.held, self.start, self.playing = self.position(), time.monotonic(), on
