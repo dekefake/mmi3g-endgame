@@ -42,7 +42,7 @@ Not a conclusive list: not every report includes the head unit's part number, an
 | **Bluetooth audio (A2DP)** | SBC | SBC, AAC | SBC, AAC | SBC, AAC | Music from the phone with track info, play/pause/next/previous, seeking from the Control menu, and volume synced both ways. |
 | **Android Auto** | ❌ | ✅ | ✅ | ✅ | Plug an Android phone into the AMI socket (with an [AMI to USB-A cable](docs/images/ami-usb-cable.jpg)) and it just starts. See [Android Auto](#android-auto). |
 | **CarPlay** | ❌ | 🚧 | 🚧 | 🚧 | Plug an iPhone into the same socket. Needs [your own identity files](INSTALL.md#3-carplay-identity-optional). See [CarPlay](#carplay). |
-| **Navigation maps off** | ❌ | ✅ | ✅ | ❌ | Keeps the stock navigation's map database from starting, for those who only navigate with Android Auto. The cluster arrows and the car GPS for the phone keep working. |
+| **Navigation maps off** | ❌ | ✅ | ✅ | ❌ | Keeps the stock navigation's map database from starting, for those who only navigate with Android Auto. Untick "Load stock navigation" in SETUP MMI and restart. The cluster arrows and the car GPS for the phone keep working. |
 | **adblink** | ❌ | ✅ | ✅ | ✅ | Shell and file transfer on the MMI through the phone on the USB, even while Android Auto runs on it. See [`DEBUGGING.md`](DEBUGGING.md). |
 | **Display off shortcut** | ✅ | ✅ | ✅ | ✅ | Hold the top-left soft key for 0.8 s on any screen; hold it again or press any application key to wake the display. Also a "Display off" entry in the radio's band list in the cluster. |
 | **GPS time** | ✅ | ✅ | ✅ | ✅ | A third time source in SETUP > Time: the clock follows the GPS receiver, with a time zone and automatic summer time, as on the 3G+. |

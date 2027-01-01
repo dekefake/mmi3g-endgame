@@ -21,7 +21,7 @@ public class SettingsScreenEndgame {
     public static Screen endgameMain(SettingsScreenFactory settingsScreenFactory) {
         TextCheckBoxWidget textCheckBoxWidget = new TextCheckBoxWidget(PhoneLink.NAME);
         textCheckBoxWidget.setModelID(110199);
-        TextCheckBoxWidget textCheckBoxWidget2 = new TextCheckBoxWidget("Navigation maps");
+        TextCheckBoxWidget textCheckBoxWidget2 = new TextCheckBoxWidget("Load stock navigation");
         textCheckBoxWidget2.setModelID(110200);
         TextCheckBoxWidget textCheckBoxWidget3 = new TextCheckBoxWidget("Bluetooth AAC audio");
         textCheckBoxWidget3.setModelID(110201);
