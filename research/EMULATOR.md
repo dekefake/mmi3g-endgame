@@ -1696,8 +1696,10 @@ binutils; gcc, gnumake and ffmpeg from nixpkgs; SPRU732J as text in `$C64X_MANUA
 - Stock io-media opens no video graph for a file, so in the machine H.264 on the real DSP needs changed firmware
   (the card's `iomplay`, or an Android Auto session). With the card of `main` (`FW=<its out/build-hnav/fw/card>`)
   `iomplay -o mixer:DSPOUT_PCI1_RIPPER file:/fs/cd0/small.mp4` plays a 352x288 clip to its end and the port sends
-  its pictures, 800 wide as that card's display driver sets the port up. Not seen on the guest's screen yet:
-  that needs the capture layer on VCAP input 1.
+  its pictures, 800 wide as that card's display driver sets the port up.
+- The port's fields drive the video capture on VCAP input 1: each field the DSP sends is captured once, 1:1 from the
+  top left, and the capture's own timer rests while the DSP sends pictures. The guest's screen then shows the crop,
+  field order and pace the image and io-media give.
 - Video runs in real time on an x86-64 host: 720x480 at 30 pictures a second needs 140 million cycles a second and
   translated code gives 450-640 million on a core of devbox beside other work (the interpreter 85-105). In the
   machine a 10 s 720x480 clip plays 9.5 s of its time in 9.7 s; with the interpreter alone it took 25 s, a fifth of

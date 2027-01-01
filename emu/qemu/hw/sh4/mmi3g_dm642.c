@@ -376,6 +376,7 @@ static void real_video_field(void *opaque, unsigned field, unsigned width,
     }
     if (buffer_is_zero(y, y_size)) {
         mmi3g_dm642_port_picture(NULL);
+        mmi3g_dm642_port_field(field & 1);
         return;
     }
     for (unsigned r = 0; r < rows; r++) {
@@ -390,9 +391,11 @@ static void real_video_field(void *opaque, unsigned field, unsigned width,
     s->picture = (MMI3GPicture) {
         .w = width, .h = 2 * rows, .stride = VIDEO_W, .cstride = VIDEO_W,
         .serial = s->picture.serial + 1, .stamped = true,
+        .port = true,
         .y = s->video[0], .cb = s->video[1], .cr = s->video[2],
     };
     mmi3g_dm642_port_picture(&s->picture);
+    mmi3g_dm642_port_field(field & 1);
 }
 
 static void real_log(void *opaque, const char *text)
