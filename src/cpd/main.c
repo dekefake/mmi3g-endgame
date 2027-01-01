@@ -1012,6 +1012,12 @@ static void announce(void)
 	pthread_mutex_lock(&g.phone_lock);
 	g.announced = 1;
 	player_session(1);
+	if (g.media_flow)
+		player_playing(1);
+	if (g.np.valid) {
+		track_say();
+		position_say();
+	}
 	focus_session(1);
 	avclock_active(1);
 	hmi_say("SESSION 1\n");
@@ -1047,6 +1053,10 @@ static void run(struct airplay_server *airplay)
 			announce();
 		screen_tick(&screen, airplay, now);
 		source_tick(now);
+		pthread_mutex_lock(&g.phone_lock);
+		if (g.np.valid)
+			position_say();
+		pthread_mutex_unlock(&g.phone_lock);
 	}
 }
 
