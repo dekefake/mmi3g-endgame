@@ -521,8 +521,9 @@ from the version file in the flashed image (`etc/version/*-version.txt`, which `
   blend colour) and the colour mask follow, into an R5G6B5/X8R8G8B8/A8R8G8B8 linear target. Depth, stencil,
   culling, logic op, lighting, fog and texgen are not modelled; the HMI's 2D screens and the video path use none
   of them except one culling enable. Video adds texture format 0x1a (720x240 4:2:2 rect, `Cb Y0 Cr Y1`, sampled
-  as RGB through BT.601 limited range), 0x1b (16-bit rect, green from the low byte, blue from the high one) and
-  render targets 0x9 (8-bit) and 0xa (16-bit, blue low, green high).
+  as RGB through BT.601 limited range), 0x1b (16-bit rect, green from the low byte, blue from the high one),
+  0x17 (the same with green high and blue low; the passes that lay a DVD's subpicture over its picture read the
+  green/blue plane with it) and render targets 0x9 (8-bit) and 0xa (16-bit, blue low, green high).
   PFIFO and PGRAPH run on a thread of their own, as the chip does beside the CPU (`mmi3g-nv18.async`; off with
   `-machine fast=off`): it takes the DMA_PUT writes of all channels in order, and the guest sees DMA_GET, REF, notifiers
   and the notify interrupt as the work gets done. An access to PFIFO, PGRAPH or PRAMIN waits for it to go idle.
