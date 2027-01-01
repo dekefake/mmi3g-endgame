@@ -91,7 +91,7 @@ With a phone connected and Android Auto on the screen:
 | --- | --- | --- |
 | **Knob** | Turn to scroll, press to select | |
 | **Joystick** | Up, down, left, right | |
-| **Bottom-left soft key** | Right, with "Panel without joystick" on | |
+| **Bottom-left soft key** | Right, with "Rotary-only mode" on | |
 | **BACK** | Back | |
 | **Top-left soft key** | Android Auto home | Display off |
 | **Top-right soft key** | Assistant | |
@@ -106,7 +106,7 @@ With a phone connected and Android Auto on the screen:
 On any other MMI screen NAV, MEDIA and push-to-talk work the same, and NAV and MEDIA bring Android Auto back to the
 front. The other keys are stock there. Without a phone every key is stock, except for the display off shortcut.
 
-For a control panel without a joystick, such as an MMI 2G one, tick "Panel without joystick" in SETUP MMI > MMI 3G
+For a control panel without a joystick, such as an MMI 2G one, tick "Rotary-only mode" in SETUP MMI > MMI 3G
 endgame and plug the phone in again: the knob then reaches Android Auto's bottom bar too.
 
 ### Car status
@@ -153,7 +153,7 @@ With an iPhone connected and CarPlay on the screen:
 | --- | --- |
 | **Knob** | Turn to scroll, press to select |
 | **Joystick** | Up, down, left, right |
-| **Bottom-left soft key** | Right, with "Panel without joystick" on |
+| **Bottom-left soft key** | Right, with "Rotary-only mode" on |
 | **BACK** | Back |
 | **Top-left soft key** | CarPlay home |
 | **NAV** | Apple Maps |

@@ -1929,7 +1929,7 @@ static void run_session(void)
 	if (g.crop_w && g.crop_w < cfg.touch_w)
 		cfg.margin_w = cfg.touch_w - g.crop_w;
 	logmsg("sensors 0x%x, car %s %s, driver on the %s%s", cfg.sensors, cfg.name, cfg.model,
-	       cfg.right_hand_drive ? "right" : "left", cfg.rotary_only ? ", panel without joystick" : "");
+	       cfg.right_hand_drive ? "right" : "left", cfg.rotary_only ? ", rotary-only mode" : "");
 	g.aa = aa_new(&cfg, &io, aa_hu_cert, aa_hu_key);
 	if (g.aa)
 		car_state(g.aa);

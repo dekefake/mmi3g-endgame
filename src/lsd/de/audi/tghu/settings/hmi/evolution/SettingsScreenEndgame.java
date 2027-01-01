@@ -29,7 +29,7 @@ public class SettingsScreenEndgame {
         textCheckBoxWidget4.setModelID(110206);
         TextCheckBoxWidget textCheckBoxWidget5 = new TextCheckBoxWidget("Latin letters in cluster");
         textCheckBoxWidget5.setModelID(110207);
-        TextCheckBoxWidget textCheckBoxWidget6 = new TextCheckBoxWidget("    Panel without joystick");
+        TextCheckBoxWidget textCheckBoxWidget6 = new TextCheckBoxWidget("    Rotary-only mode");
         textCheckBoxWidget6.setModelID(110208);
         TextSubmenuWidget textSubmenuWidget2 = new TextSubmenuWidget("Restart MMI to apply");
         textSubmenuWidget2.setVisible(false);
