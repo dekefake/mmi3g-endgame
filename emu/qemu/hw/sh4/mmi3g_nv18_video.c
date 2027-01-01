@@ -2,6 +2,7 @@
 
 #include "qemu/osdep.h"
 #include "qemu/log.h"
+#include "qemu/main-loop.h"
 #include "qemu/timer.h"
 #include "hw/sh4/mmi3g.h"
 #include "hw/sh4/mmi3g_nv18.h"
@@ -38,6 +39,8 @@ struct NV18Video {
     MMI3GNV18 *nv;
     DeviceState *decoder;
     QEMUTimer *timer;
+    QEMUBH *port_bh;
+    unsigned port_field;
     int64_t due;
     bool parked;
     uint32_t intr;
@@ -47,6 +50,8 @@ struct NV18Video {
     unsigned img_w, img_h;
     int logged;
 };
+
+static NV18Video *port_sink;
 
 static uint32_t reg(NV18Video *v, hwaddr a)
 {
@@ -115,6 +120,20 @@ static void dsp_line(const MMI3GPicture *pic, uint8_t *p, unsigned px,
     const uint8_t *lcb = pic->cb + py / 2 * pic->cstride;
     const uint8_t *lcr = pic->cr + py / 2 * pic->cstride;
 
+    if (pic->port) {
+        unsigned w = y < pic->h ? MIN(px, pic->w) & ~1u : 0;
+
+        ly = pic->y + y * pic->stride;
+        lcb = pic->cb + y * (pic->cstride / 2);
+        lcr = pic->cr + y * (pic->cstride / 2);
+        for (unsigned x = 0; x + 1 < px; x += 2) {
+            p[2 * x] = x < w ? lcb[x / 2] : 128;
+            p[2 * x + 1] = x < w ? ly[x] : 16;
+            p[2 * x + 2] = x < w ? lcr[x / 2] : 128;
+            p[2 * x + 3] = x < w ? ly[x + 1] : 16;
+        }
+        return;
+    }
     for (unsigned x = 0; x + 1 < px; x += 2) {
         unsigned sx = (uint64_t)x * pic->w / px;
         unsigned sx1 = (uint64_t)(x + 1) * pic->w / px;
@@ -225,11 +244,42 @@ static void video_catch_up(NV18Video *v)
     }
 }
 
+static void video_capture(NV18Video *v, unsigned i)
+{
+    uint32_t me = reg(v, PME_ME_STATE), su = reg(v, PME_SU_STATE);
+
+    if (!((me ^ su) & ME_OWNER(i))) {
+        return;
+    }
+    video_fill(v, i);
+    me = (me & ~(ME_OWNER(i) | ME_STATUS(i))) | (su & ME_OWNER(i));
+    me ^= ME_DONE(i);
+    nv18_set_reg(v->nv, PME_ME_STATE, me);
+    v->intr |= INTR_IMAGE;
+    nv18_irq_update(v->nv);
+}
+
+static void video_port_bh(void *opaque)
+{
+    NV18Video *v = opaque;
+
+    if ((reg(v, PME_CAPTURE) & CAPTURE_ENABLE) && dsp_input(v)) {
+        video_capture(v, qatomic_read(&v->port_field));
+    }
+}
+
+void mmi3g_dm642_port_field(unsigned field)
+{
+    if (port_sink) {
+        qatomic_set(&port_sink->port_field, field);
+        qemu_bh_schedule(port_sink->port_bh);
+    }
+}
+
 static void video_field(void *opaque)
 {
     NV18Video *v = opaque;
     unsigned i = v->field;
-    uint32_t me = reg(v, PME_ME_STATE), su = reg(v, PME_SU_STATE);
 
     v->due = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + field_ns(v);
     v->field ^= 1;
@@ -239,16 +289,9 @@ static void video_field(void *opaque)
         return;
     }
     timer_mod(v->timer, v->due);
-    if (!((me ^ su) & ME_OWNER(i)) ||
-        (dsp_input(v) && !mmi3g_dm642_video())) {
-        return;
+    if (!dsp_input(v) || mmi3g_dm642_video()) {
+        video_capture(v, i);
     }
-    video_fill(v, i);
-    me = (me & ~(ME_OWNER(i) | ME_STATUS(i))) | (su & ME_OWNER(i));
-    me ^= ME_DONE(i);
-    nv18_set_reg(v->nv, PME_ME_STATE, me);
-    v->intr |= INTR_IMAGE;
-    nv18_irq_update(v->nv);
 }
 
 bool nv18_video_read(NV18Video *v, hwaddr addr, uint32_t *val)
@@ -295,5 +338,7 @@ NV18Video *nv18_video_new(MMI3GNV18 *s, DeviceState *decoder)
     v->nv = s;
     v->decoder = decoder;
     v->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, video_field, v);
+    v->port_bh = qemu_bh_new(video_port_bh, v);
+    port_sink = v;
     return v;
 }

@@ -40,7 +40,18 @@ typedef struct {
     int max_bit_rate;
     int max_channels;
     int data_endianness;
-    int codec[12];
+    int unknown_20;
+    int unknown_24;
+    int unknown_28;
+    int unknown_32;
+    int unknown_36;
+    int unknown_40;
+    int unknown_44;
+    int unknown_48;
+    int unknown_52;
+    int unknown_56;
+    int unknown_60;
+    int unknown_64;
 } AacParams;
 
 typedef struct {
@@ -100,7 +111,12 @@ typedef struct {
     int unknown_28;
     int unknown_32;
     int initialized;
-    int unknown_40[6];
+    int unknown_40;
+    int unknown_44;
+    int unknown_48;
+    int unknown_52;
+    int unknown_56;
+    int unknown_60;
     int channels;
     int program_present;
     AacProgramConfig program;

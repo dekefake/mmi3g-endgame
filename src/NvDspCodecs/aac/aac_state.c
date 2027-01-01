@@ -49,8 +49,8 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
                 state->bytes_consumed = 0;
                 return 0;
             }
-            error = aac_find_header(state, input, state->input_bytes, config->unknown_40[0], &consumed,
-                                    aac_core_section_tables(state->core), config->unknown_40[1]);
+            error = aac_find_header(state, input, state->input_bytes, config->unknown_40, &consumed,
+                                    aac_core_section_tables(state->core), config->unknown_44);
             if (error > 0) {
                 state->bytes_consumed = 1;
                 return AAC_ERROR_ADTS_SYNC;
@@ -90,7 +90,7 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
     state->unknown_8 = 0;
     config->element_types[1] = -1;
     config->element_types[2] = -1;
-    config->unknown_40[4] = 0;
+    config->unknown_56 = 0;
     buffer->end = input + state->input_bytes - 1;
     buffer->base = input;
     buffer->read_next = input;
@@ -130,7 +130,7 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
             return -26621;
         }
         if (((AacFrameState *)state->channel_memory)[0].element) {
-            config->unknown_40[4] = 1;
+            config->unknown_56 = 1;
         }
         if (error) {
             if (!state->flushing) {
@@ -215,13 +215,13 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
         }
     }
     if (i == 1 && channels == 1) {
-        config->unknown_40[3] = 0;
+        config->unknown_52 = 0;
     }
     if (i == 1 && channels == 2) {
-        config->unknown_40[3] = 1;
+        config->unknown_52 = 1;
     }
     if (i == 2 && channels == 2) {
-        config->unknown_40[3] = 2;
+        config->unknown_52 = 2;
     }
     if (config->unknown_8 == 1) {
         channels = 1;

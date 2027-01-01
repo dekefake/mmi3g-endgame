@@ -1594,6 +1594,7 @@
 80904ce0 h264mp_init_default_list
 80905100 h264mp_fill_default_list
 809056c0 fn_809056c0
+80905ec8 fn_80905ec8
 80905ed4 fn_80905ed4
 809060bc fn_809060bc
 80907438 h264mp_copy_row_pairs
@@ -1815,6 +1816,8 @@
 80933d40 h264bp_deblock_chroma_v
 80934120 h264bp_deblock_luma_strong_v
 809343a0 h264bp_deblock_luma_v
+809348a0 h264bp_fill_bs_16x16
+80934b20 h264bp_fill_bs_non16x16
 80934e00 h264bp_deblock_edge_v
 809350a0 h264bp_deblock_edge_h
 80935380 h264bp_deblock_mb
@@ -2169,7 +2172,7 @@
 80998900 h264mp_cavlc_run h264mp_cavlc_load
 80998f20 h264mp_parse_bmb_non_direct_cavlc
 809995f0 h264mp_parse_bmb_cavlc
-809998c0 fn_809998c0
+809998c0 h264mp_parse_pmb_cavlc
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099aacc fn_8099aacc

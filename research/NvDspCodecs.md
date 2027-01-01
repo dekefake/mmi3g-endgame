@@ -484,6 +484,10 @@ the car will be slower. Not run on the car or in the emulator. The host side for
 - libavc's `i1_` fields are signed, its `const` declarations with initialisers belong at the head of the function: they place the spill slots.
 - The strongest search so far: a template written by hand with alternatives for each phrase, combined by crossover (`dsp-opus-aac-sbc`). It closed
   `sbcenc_matrix_8_subbands` after 6,700 forms without gain. Assign every local in it, or winners read uninitialised values.
+- A field the image loads twice with no store between is a `volatile` read: the state read through `(volatile AacObject *)object` into a local right before the call closed
+  `aac_control`, a `volatile` instance pointer `aac_alg_free`. A store placed before a load through another pointer means that pointer has no `restrict`.
+- Rank drafts by the instructions that differ without registers first; when few are left, permute the statement order. Retry ruled-out spellings when the base has improved:
+  in `sbcenc_pack_frame` a mask's operand order in one loop changes registers in another.
 - `if ((x = y) == 0) x = z` differs from two statements, and `return CONST` from a result variable. The order of field initialisation decides the store groups.
 - Search several structural choices together: 0x808fa258 went from 109 differing words to 0 that way, where single changes had failed.
   Continue from the best source, not from random ones, and score a long function one window at a time.
@@ -516,8 +520,8 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_pack_frame` | 104 of 848 (`dsp-opus-aac-sbc`): the first 691 words are the same, only the last loop differs. All its operations are right, but the image pulls the `else` that stores 0 into the delay slots of the branch. Alone the loop compiles that way, in the whole function in no form tried: two of the earlier `while (scalefactor[ch][sb] < sample)` loops are enough to prevent it. Three-argument `_extu` gives the image's mask and second byte |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 21 of 104 and 36 of 125 (`dsp-opus-aac-sbc`): the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse. Drafts outside the tree get to 21 and 55 words (PCM pointer set at its declaration); 1,944 more forms tried |
+| `sbcenc_pack_frame` | draft in `dsp-opus-aac-2`: 8 of 848, registers only, all in the last loop: `a4` and `a5` swapped for the two terms of the sample sum, `a7`, `a31` and `a6` in the first byte's mask; 2,500 forms. `unsigned n` pulls the `else` that stores 0 into the delay slots (casts on a signed one do not); the compare and the last shift count stay signed |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 21 of 104 and 36 of 125 (`dsp-opus-aac-sbc`): the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse. Drafts outside the tree get to 21 and 55 words (PCM pointer set at its declaration); 1,944 more forms tried. In `dsp-opus-aac-2` 18 and 36: the sample pointer sits two samples in; loops by 1, 2 and 4 and all read orders ruled out |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
@@ -548,9 +552,9 @@ Words that differ of the function's length, best draft:
 | `h264bp_decode_p_mbs` | draft in `dsp-opus-base-mb`: 100 of 449, `mb` and `index` swapped (`b11`, `b10`), order at the end; `next` must be `short` (a 79-word draft has it unsigned: wrong meaning); 25 callee types, 288 declaration places, 96 forms of `index` |
 | `h264bp_decode_i_mbs` | 24 of 276 words differ: `y` and the constant 135 swapped (`a8`, `a5`), the `or` chain at the loop end in `a4` for `a5`, place of the `mv[1]` store; 700 declaration and 700 statement orders, 299 `#line` values, 39 forms of the count copy tried; 23 with 1,300 more forms (`dsp-opus-stuck`) |
 | `h264bp_parse_slice_groups` | draft in `dsp-opus-base-mb`: 93 of 478 at the exact length, three register pairs swapped (`pps`/`total`, `decoder`/`start`, `top_left`/`data`), each right in some form, never together; two array addresses in case 2; 3,000 declaration places |
-| `h264bp_decode_slice` | 502 of 806 (the image spills `sps` to slot 76 and keeps `poc` in `a10`; 782 declaration orders, `sps` as array or struct tried) |
-| `h264bp_start_of_picture` | draft in `dsp-opus-base-mb`: 461 words for 460; 40 callee types |
-| 0x8098f5c0 (`inter_mb.c`), 0x8098ef40 (`inter_pred.c`) | drafts in `dsp-opus-base-mb`: 509 words for 503 (the image spills the three parameters before `data`; 72 callee types), 358 at the exact length with other registers |
+| `h264bp_start_of_picture` | draft in `dsp-opus-base-mb`: 461 words for 460; 40 callee types. One in `dsp-neon-base-slice` (`sp_351.c`) also has 461 |
+| 0x8098f5c0 (`inter_mb.c`) | draft in `dsp-neon-base-slice`: 8 of 503 at the exact length, all at 0x568-0x590: the image loads `motion_out` before `block`, and offset 33 before 34 |
+| 0x8098ef40 (`inter_pred.c`) | draft in `dsp-opus-base-mb`: 358 at the exact length with other registers |
 | `h264bp_skip_mb` | draft in `dsp-opus-base-mb`: 55 of 113, register sides; the image keeps two zero registers and loads `chroma_counts[0]` early; 401 declaration places, 1,800 forms of the resets |
 | `h264bp_update_slice_group_map` | draft in `dsp-opus-base-mb`: 156 of 224 at the exact length, mostly other registers; an `if` chain is worse; 2,000 declaration orders and places, 110 types and forms |
 | `h264mp_do_mmco_buffer` | 3 of 512 words: 34 and the loaded `lt_idx` in swapped registers (`b6`, `b7`) in the long-term loop; Baseline's copy matches with the same source; 25 forms tried; 1,300 more around case 4 |
@@ -566,12 +570,13 @@ Words that differ of the function's length, best draft:
 | `h264mp_end_of_picture` (0x808f12b0) | draft in `dsp-neon-main-2`: 14 of 238 (only `b10` and `b12` swapped); `restrict`, no `-mt` and 8,000 more forms tried |
 | 0x808f8238 | draft in `dsp-neon-main-3`: 208 of 209, but only shifted by one word (a load at the start), the last 80 words match (`restrict` on `slice` brings the order closer) |
 | 0x808f8578 | draft in `dsp-opus-setup`: 46 of 150, call targets of the third request, order of two loads, epilogue; 12,000 forms, 129 header combinations |
-| `h264bp_create_buffer_pool`, `h264bp_init_state` | drafts in `dsp-opus-buffers`, both at the exact length: 77 of 121 (`chroma_stride` on the other side, 27,000 forms), 523 of 778 (needs `row_deblock_infos[2]` in the header) |
-| `h264bp_alloc`, `h264mp_create_buffer_pool`, `h264mp_init_state` | early drafts in `dsp-opus-buffers`: 405 words for 401, 277 for 260, 797 for 775 |
-| `h264bp_init` (0x8091d980, 1,392 bytes) | right length, 60% aligned without registers: the image spills `records` at entry and reloads it at each use, `&decoder->chroma_stride` in `a14`; 60 declaration orders, 128 type and 64 structure toggles tried |
+| `h264bp_create_buffer_pool`, `h264bp_init_state` | drafts in `dsp-neon-setup`: 30 of 121, one word short (24 when aligned); 457 of 778 (needs `row_deblock_infos[2]` in the header) |
+| `h264mp_create_buffer_pool` | draft in `dsp-neon-setup`: 2 of 260 at the exact length |
+| `h264bp_alloc`, `h264mp_init_state` | early drafts in `dsp-opus-buffers`: 405 words for 401, 797 for 775; in `dsp-neon-setup` 401 and 777 |
+| `h264bp_init` (0x8091d980, 1,392 bytes) | draft in `dsp-neon-setup`: 38 of 348 at the exact length |
 | `h264bp_alg_control`, `h264bp_control` | drafts in `dsp-opus-buffers`: 14 of 173 (the zero of case 11, two constants of case 2; 40,000 forms), 30 of 112 (registers of `nal_unit_type` and the slice pointer swapped, 8,000 forms) |
-| `h264bp_get_frame` | 274 of 286, the image reads `handle->decoder` twice and keeps 0, 20, 51 and 284 in saved registers |
-| 0x809326c4 (`h264bp_deblock_fetch_reference`) | right length, 326 of 556 words, another draft matches the first 78 words: spill slots of `luma_step` and `chroma_width`, a load that is not hoisted over a store. Compiled in one file with `output_window.c` and `deblock_reference.c`: that took 49 words off; 180 forms tried. Main's twin is 0x808f4688-0x808f4f5f, one function: 502 of 564 with the same source |
+| `h264bp_get_frame` | draft in `dsp-neon-setup`: 78 of 286 at the exact length; the image has `pic_struct` in `a4` and the output pointer in `a10` |
+| 0x809326c4 (`h264bp_deblock_fetch_reference`) | right length, 326 of 556 words, another draft matches the first 78 words: spill slots of `luma_step` and `chroma_width`, a load that is not hoisted over a store. Compiled in one file with `output_window.c` and `deblock_reference.c`: that took 49 words off; 180 forms tried. Main's twin is 0x808f4688-0x808f4f5f, one function: 502 of 564 with the same source. Closer drafts in `dsp-neon-setup`: 187 words different, Main's 295 |
 | 0x80935820 (picture deblocking) | draft in `dsp-neon-deblock`: 711 of 994 at the exact length, call targets right; compiled in one file with `output_rows.c`. Open: `end_of_row` spilled, not in `a12`, and the loads of `slot`. The first words depend on 0x80928594 in `output_rows.c` (203 of 204): the image's keeps `b20` and `b21` and uses `a17` and `a18`; 1,000 forms |
 | 0x808f1a00 (Main's picture deblocking) | not drafted; its 32 call targets are listed in `dsp-neon-deblock` |
 | 0x809076c0 (Main's output window) | drafts in `dsp-neon-deblock`: 435 of 722 at the exact length, saved registers and spill slots right; `if (copy_chroma == 1)` takes `a3`, the image a preloaded `b6`; 6,000 forms |
@@ -579,13 +584,11 @@ Words that differ of the function's length, best draft:
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies; 1,800 more forms |
 | 0x8092fac0 (storing macroblocks), `h264bp_init_output_window` | drafts in `dsp-neon-main-rest`: 265 of 349 at the exact length (the byte index at the end is folded into the shift), 197 of 253, one word too long; block orders and conditional forms tried |
 | `h264mp_deblock_edge_h`, `h264bp_deblock_edge_h` | one source for both, in `dsp-neon-deblock`: 175 of 184 at the exact length, 117 at 183; `alpha_offset`/`alpha_table` in `a13`/`a14` and two pairs of spill slots swapped; 22,000 forms |
-| `h264mp_deblock_edge_v`, `h264bp_deblock_edge_v` | drafts in `dsp-neon-deblock`: 312 of 352 with nine parameters and the image's frame (2,900 forms), 85 of 168 (5,100 forms) |
-| `h264bp_deblock_mb` | draft in `dsp-neon-deblock`: 147 of 296, the second half matches; with `qp_clip` in a register from the start `tables` loses `b13`; 3,300 forms |
+| `h264mp_deblock_edge_v` | 23 of 352 words, all stack slots right (`dsp-opus-deblock`); Baseline's is matched (`deblock_edge_v.c`) |
 | `h264mp_deblock_fetch_row` | draft in `dsp-neon-deblock`: 69 of 179, `a14` and `a15` swapped; 2,700 forms |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count; 2,500 more forms |
 | 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`) | draft in `dsp-opus-stuck-2`: 4 of 199, the order of four `lddw` in the epilogue (8 with the right epilogue); 8,700 more forms of split declarations and restore orders |
 | 0x8097bee0 (`ih264d_parse_pmb_cabac`) | draft in `dsp-opus-main-mb`: 12 of 344, same instructions: the start wants `restrict` on `cur_mb_info`, the end the store order of a plain pointer; a `restrict` alias does nothing |
-| 0x809998c0 (`ih264d_parse_pmb_cavlc`) | draft in `dsp-opus-main-mb`: 459 words for 458, a reload of the inner counter and one `mvkh`; an older draft has the length only through a wrong type; store orders, `restrict` subsets, loop counters tried |
 | 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | draft in `dsp-opus-main-mb`: 32 of 418: the image computes `top_mb` with `and` and `sub`, ours with `mvk` and `andn`; 220 forms of that expression |
 | 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`) | draft in `dsp-opus-main-mb`: 244 of 550 at the exact length, nearly the same instructions, other registers; 15,000 forms |
 | 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | draft in `dsp-opus-main-mb`: exact length, 24 other instructions, the form of the reference pointers; 700 forms of them, 15,000 of the rest |
@@ -606,20 +609,17 @@ Words that differ of the function's length, best draft:
 | `h264mp_get_frame` | drafts in `dsp-neon-layout-3`: 220 of 296, and one with the image's 40-byte frame. As in `h264bp_get_frame` the image reads `handle->decoder` twice and loads a value signed for the interleaved format |
 | `h264mp_inter_predict` | draft in `dsp-opus-stuck-2`: 247 of 533 at the exact length: `dst_stride` gets `a15` before `dx`; `case` order, parameter types of the callees, 9,000 forms of the loop head |
 | `h264mp_store_mbs` (0x80961540, `ih264d_transfer_mb_group_data` with DMA) | draft in `dsp-opus-stuck-2`: 650 words for 645; the image reloads `mbaff` from the stack at each use, ours keeps it in `b11`; 1,700 forms of the shifts, DMA prototypes, return type |
-| 0x809056c0 (Main's `edge_rows_mp.c`) | `dsp-neon-layout-3`: 327 of 512; an empty function of 3 words follows it at 0x80905ec8 |
-| `h264bp_inter_predict` | early draft |
+| `h264bp_inter_predict` | draft in `dsp-neon-setup` with 198 words different |
 | 0x8098d8a0, 0x8098fda0 | drafts in `dsp-opus-base-mb`: 6 of 136 (stores of `position.y` and `position.x` and `a7`/`a8` swapped; 17,000 orders, places and types), 85 of 147 (copy of `mb_addr` in `a8`, order of the last stores; 34,000 forms) |
-| `aac_alg_free` | 6 of 48 words (a store and a load swapped; `#line` 1 to 2000, six store orders, pointer forms tried); the best other form has the image's schedule with object and instance in swapped registers; 2,100 more forms |
-| `aac_alg_moved` | 24 words: the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5`; 10,000 forms |
-| `aac_control` | draft in `dsp-opus-aac-sbc`: 15 of 197 at the exact length, all in `XDM_RESET` (320 and 516, 1 and 128 in swapped registers, order of the loads); 1,620 orders, nine struct layouts. Needs `AacConfig.unknown_40[6]` and `AacParams.codec[12]` as separate `int` fields |
-| `aac_process` | draft in `dsp-opus-aac-sbc`: 26 of 140, the image loads the state and computes the config address twice; `volatile`, ternary, `switch`, casts tried |
-| `aac_skip_bits` | draft in `dsp-opus-aac-sbc`: 21 of 39 at the exact length; 17,000 forms of the 16-bit helpers, 512 parameter and return types, 150 option sets |
+| `aac_alg_moved` | draft in `dsp-opus-aac-2`: 22 of 139; the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5`; 10,000 forms |
+| `aac_process` | 26 of 140; a 143-word draft in `dsp-opus-aac-2` has the right loads, registers and tails, only `&object->tables` is computed before the size compare, not after it; 4,000 forms |
+| `aac_skip_bits` | draft in `dsp-opus-aac-2`: 14 of 39, the image has a saturating shift; 37,000 forms, 16 flag sets |
 | `aac_next_element` (0x80988ca0) | 73 of 232 (`dsp-opus-aac-sbc`) differ (the image keeps `used` in its argument register and spills `element`, ours the reverse); a file of its own |
-| `aac_state_start`, `aac_alg_init`, `aac_state_open` | far off, 721 of 743 differ; right length, 85 of 233 (`dsp-opus-aac-sbc`, same fields as `aac_control`; `a13` and `a15` swapped) differ without a `config` local (draft outside the tree: order of the stores among the checks of the 68-byte form, zero register); 88 of 105 with `void *unknown_100[2]` set in a loop; before that 91 of 102 (three zero registers, stores 88, 100, 92, 104 like an unrolled loop; 60 statement orders tried) |
+| `aac_state_start`, `aac_alg_init`, `aac_state_open` | far off, 721 of 743 differ; right length, 85 of 233 (`dsp-opus-aac-sbc`, `a13` and `a15` swapped) differ without a `config` local (draft outside the tree: order of the stores among the checks of the 68-byte form, zero register); 88 of 105 with `void *unknown_100[2]` set in a loop; before that 91 of 102 (three zero registers, stores 88, 100, 92, 104 like an unrolled loop; 60 statement orders tried). `aac_state_open` is at 79 in `dsp-opus-aac-2`: prologue and zero registers left |
 | `aac_noise_read` | 4 of 66 words differ: `a3` and `a5` swapped for the constants 1012 and 90; 768 types and declaration orders, 3,024 forms of the field access, 204 `#line` values tried; 12,000 more forms |
 | `aac_read_short_spectrum` | 31 of 230 differ, only callee-saved registers; scopes, libxaac's index form, counter types, `#line` and 1,500 combinations of `void *` tried |
-| `aac_apply_intensity`, `aac_read_stereo_mask` | 50 of 118 differ, only callee-saved registers; 22 of 114 differ (`dsp-opus-aac-sbc`, 8,064 loop forms), before that 81 the same without registers (112 long; the image keeps `groups` on the A side and the inner trip counter on the B side, ours the reverse, and saves `b12` too; 3,840 forms, 90 option sets). In `aac_apply_intensity` the image loads `tables->decode` in the delay slots of the codebook test, ours after the `used[band]` load; 576 scopes and orders tried |
-| `aac_read_scale_factor` | draft outside the tree: right length, 62 of 78 (`dsp-opus-aac-sbc`) differ: the image loads `tables->section` late and computes the index again in the `else` |
+| `aac_apply_intensity`, `aac_read_stereo_mask` | drafts in `dsp-opus-aac-2`: 32 of 118, registers of the long-lived values, 8,000 forms; 15 of 114, and a 117-word one with 5 other instructions, 10,000 forms |
+| `aac_read_scale_factor` | draft in `dsp-opus-aac-2`: 51 of 78; the image computes `(prefix >> 4) & 127` and `20 - count` twice; 7,500 forms |
 | `aac_huffman_decode` | draft outside the tree (`dsp-neon-huffman`): right length, 607 of 956 differ, 818 the same without registers. Compile it at the end of `aac_window.c`: it starts at 8 mod 32. Left: `a4` and `a5` swapped in all four pair and quad branches (120 declaration orders tried), `first` and `second` of codebook 11 on the other registers, two words too many in the unsigned quads, the order of the last two stores in the unsigned pairs. `restrict`, a `switch`, `-o3`, `-op`, `-oi` and `-on` do not help. Ittiam's patent US 7,739,119 describes the lookup (leading ones by `_norm`, then the highest code per length), without source; 450 forms of the lookup, among them its 16-bit value copied to a 32-bit one, stay at 607 |
 | AAC 0x80945c80 | looks like a hand-written FFT |
 | WMV9 0x807133c0, 0x8070c5c8, 0x8070c644, 0x80735328 | the constants and the tail call of the missing compiler |
@@ -667,7 +667,10 @@ and PS tables is in the image, which has AAC-LC only.
 Nothing useful for open functions: Helix, FAAD2 2.0, PacketVideo, x264-dsp, JM 7.3 to 10.2 (but the slice group map's inverted type 5 direction is JM's bug up to 9.2),
 BlueZ's 2009 SBC filters. Google's libsbc is unrelated: circular buffers of 5 taps, 16-bit windows. Not compared: libhevc, TI's SPRA654 and SPRA884A.
 
-The 3G High firmware K0133 (US) and K0377 (China) has the same DSP image as K0257. The 3G+ one is another build (2,845,012 bytes).
+The 3G High firmware K0133 (US) and K0377 (China) has the same DSP image as K0257. The 3G+ one (K0942) is another build
+(2,845,012 bytes, 1 July 2013 against 9 December 2008, loader string 6.0182 against 6.0097.0033) without the H.264 Main decoder: no CABAC tables, none of Main's macroblock code,
+and its `io-media-nvidia` has no `H264MPDEC` either. Its Baseline decoder is revision 1.41.2.19 against 1.41.2.15: 116 of 134 functions in `h264/` are the same, among them
+most open ones, so it says nothing new about those. MPEG-4, AC-3, WMV9 and WMA Pro are the same; the mixer, the wrappers, SBC, DTS and the host interface are not.
 
 `src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
