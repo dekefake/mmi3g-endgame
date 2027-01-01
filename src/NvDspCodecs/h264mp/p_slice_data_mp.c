@@ -43,7 +43,7 @@ void h264mp_luma_run();
 int h264mp_cabac_run();
 void fn_8097bee0();
 int h264mp_cavlc_run();
-void fn_809998c0();
+void h264mp_parse_pmb_cavlc();
 void h264mp_get_mb_info_cavlc_nonmbaff();
 void fn_8099b368();
 void fn_8097e640();
@@ -197,7 +197,7 @@ int h264mp_slice_p(H264Decoder *decoder, int first_mb)
             decoder->get_mb_info = fn_8097e640;
     } else {
         decoder->parse_inter_slice = h264mp_cavlc_run;
-        decoder->parse_inter_mb = fn_809998c0;
+        decoder->parse_inter_mb = h264mp_parse_pmb_cavlc;
         if (decoder->slice->mbaff_frame_flag)
             decoder->get_mb_info = fn_8099b368;
         else

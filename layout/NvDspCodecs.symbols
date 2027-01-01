@@ -2172,7 +2172,7 @@
 80998900 h264mp_cavlc_run h264mp_cavlc_load
 80998f20 h264mp_parse_bmb_non_direct_cavlc
 809995f0 h264mp_parse_bmb_cavlc
-809998c0 fn_809998c0
+809998c0 h264mp_parse_pmb_cavlc
 8099a000 h264mp_cavlc_residual
 8099a9c0 h264mp_cavlc_coeff_token
 8099aacc fn_8099aacc
