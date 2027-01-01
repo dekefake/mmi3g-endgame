@@ -1,7 +1,7 @@
 # Video files
 
-Video files from SD card and USB on the 3G High, built the way the 3G+ (K0942) does it. Discs go through the same code but
-were not tried. The Basic has no DSP that decodes video.
+Video files from SD card and USB on the 3G High, built the way the 3G+ (K0942) does it. Discs with such files
+play the same way, tried in the emulator only. The Basic has no DSP that decodes video.
 
 ## Formats
 
@@ -96,6 +96,14 @@ tone: H.264 at 23.976, 29.97, 30 and 60 fps, PAL at 25 fps, MPEG-4, XviD, DivX, 
 - A rewind in the last 3 s of a file opens the file again first, because mme has prepared the next one: stock behaviour.
 
 - USB: the same files list, play and scan as from the SD card.
+- Disc with the files of the table (ISO 9660 with Joliet, in the drive at boot): the same result as from the SD card,
+  scanning and next included. A 640x480 DivX 3 clip has its picture up to 0.35 s behind the sound from either.
+- DVD-Video, PAL (stock `dvdnavigator`, our DSP image): disc menu, both titles, 4:3 and 16:9, chapters and scanning work,
+  picture within 0.05 s of the sound, and a change to a film on the SD card and back. The disc menu is red and without its button marker
+  in the emulator, with the stock firmware too.
+- Open: Android Auto that opens while a DVD-Video plays stops the DSP (`read at 820001a0`, pc 0x807d6c84); the DVD stays
+  frozen and silent after it. Only films give the video stream away, the DVD player does not.
+- A disc inserted in the running emulator is inserted again about every second; boot with it in the drive.
 - Above the speed limit (30 km/h tried) the picture gives way to the stock notice and the sound goes on; at 0 km/h it
   returns.
 - On another screen (navigation tried) the film plays on. Behind the media menus it shows dimmed: stock HMI, and the 3G+'s
@@ -112,4 +120,4 @@ Bench 3G High (mitchamador, PR #34, 2026-12-28):
 - Second build: picture and sound in step, MP4 sound plays, the same files play from USB. MPEG-4 still looked interlaced;
   its field order was changed after that and not retried there. A 3G+ grays out a 60 fps file in the list.
 
-This version was not tried on a unit or in a car, and discs not at all.
+This version was not tried on a unit or in a car.
