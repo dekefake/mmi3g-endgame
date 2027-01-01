@@ -67,6 +67,11 @@ Seeking and scanning go to keyframes, so keep `-g` near one second.
   - A file opened meanwhile starts with its sound and gets its picture the same way.
   - `aad` keeps its player open for the whole session. While its screen is hidden and a film is open
     (`/fs/tmpfs/film_video`) it stops the player, and starts it again when its screen comes back or the film closes.
+- `nv_dvd_video.cc`: the DVD player gives the video stream to Android Auto too. It closes every DVD decoder, drops what the
+  disc sends meanwhile, and opens the decoder again at the next sequence header. A still menu sends nothing more, so the
+  data since its last sequence header is kept and played again.
+- `dsp_ti_ring_write.cc`: a decoder that gives way stops waiting for room in the DSP's ring. A paused DVD never makes room,
+  and the wait held up Android Auto and the DVD for good.
 - `nv_file_av.cc` gives a picture at time 0 the time 1: the DSP reads 0 as no time. Every picture of an AVI's first second
   was untimed and the start rushed.
 - `nv_file_av.cc` reports the end once both decoders have drained, and with it that the reader is done. When the reader's
@@ -79,7 +84,8 @@ Seeking and scanning go to keyframes, so keep `-g` near one second.
 - `nv_dmx_src_set_speed.cc`: the AVI scan advances by the speed in 30ths of a second. The stock step is 30
   times that, so an AVI jumped 16 s a picture until its first sound packet.
 - `NvDspCodecs.elf`: picture times, 800-wide PAL, field order, a clean restart after a flush, DivX 3 from ffmpeg and two
-  crashes, "Films in the improved image" in `NvDspCodecs.md`.
+  crashes, "Films in the improved image" in `NvDspCodecs.md`. AC-3 and DTS keep their memory in SDRAM: in internal memory
+  they split the free block that H.264 needs, and Android Auto over a DVD with AC-3 sound stopped the DSP.
 
 Not taken over from the 3G+: the zoom modes, the queued next file, the MPEG-2 reconfigure on a speed change, the AVI
 branches of `CFileVideo`'s configure and the `format{}` section of `iom.cfg`.
@@ -97,12 +103,17 @@ tone: H.264 at 23.976, 29.97, 30 and 60 fps, PAL at 25 fps, MPEG-4, XviD, DivX, 
 
 - USB: the same files list, play and scan as from the SD card.
 - Disc with the files of the table (ISO 9660 with Joliet, in the drive at boot): the same result as from the SD card,
-  scanning and next included. A 640x480 DivX 3 clip has its picture up to 0.35 s behind the sound from either.
+  scanning and next included.
+- DivX 3 at 640x480 and 30 fps is in step at 600 kbit/s. At 2 Mbit/s its picture falls up to 0.35 s behind and catches up
+  again, several times in ten seconds: the stock decoder runs out of DSP time. MPEG-4 at 2.5 Mbit/s stays in step.
 - DVD-Video, PAL (stock `dvdnavigator`, our DSP image): disc menu, both titles, 4:3 and 16:9, chapters and scanning work,
-  picture within 0.05 s of the sound, and a change to a film on the SD card and back. The disc menu is red and without its button marker
-  in the emulator, with the stock firmware too.
-- Open: Android Auto that opens while a DVD-Video plays stops the DSP (`read at 820001a0`, pc 0x807d6c84); the DVD stays
-  frozen and silent after it. Only films give the video stream away, the DVD player does not.
+  picture within 0.05 s of the sound, and a change to a film on the SD card and back.
+- Android Auto over a DVD-Video, title with MP2 or AC-3 sound, menu and paused: its picture alone, the sound of the DVD
+  goes on, and the DVD is back 3-5 s after it closes, within 0.1 s of its sound. The menu's buttons work after it. Behind a
+  paused DVD the picture is black until it plays on.
+- Open: the button marker of the test disc's menu is not drawn, with the stock firmware too. The firmware decodes the
+  subpicture and uploads one overlay picture per menu; the overlay surface is empty after it.
+- Not tested: DTS. The unit's firmware, stock too, calls our DTS test discs unreadable.
 - A disc inserted in the running emulator is inserted again about every second; boot with it in the drive.
 - Above the speed limit (30 km/h tried) the picture gives way to the stock notice and the sound goes on; at 0 km/h it
   returns.

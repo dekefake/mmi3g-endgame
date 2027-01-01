@@ -59,6 +59,13 @@
 #: patch FUN_080d3ba0
 00000000 src/io-media-nvidia/nv_file_video.cc
 00000000 src/io-media-nvidia/nv_file_av.cc
+00000000 src/io-media-nvidia/nv_dvd_video.cc
+#: patch FUN_080dec20
+#: patch FUN_080dea00
+#: patch FUN_080de980
+#: patch FUN_080de940
+#: patch FUN_080de8c0
+#: patch FUN_080de880
 0809d4c0 src/io-media-nvidia/nv_frame_done.cc
 #: patch FUN_0809d4c0
 00000000 src/io-media-nvidia/aa_weave.c

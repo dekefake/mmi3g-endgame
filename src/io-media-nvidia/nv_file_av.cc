@@ -213,9 +213,33 @@ static void wait_lock(char *lock)
         delay(2);
 }
 
+void nv_decoder_lock(void)
+{
+    wait_lock(&film_lock);
+}
+
+int nv_decoder_trylock(void)
+{
+    return try_lock(&film_lock);
+}
+
+void nv_decoder_unlock(void)
+{
+    unlock(&film_lock);
+}
+
+void nv_film_mark(void)
+{
+    if (film || nv_dvd_open())
+        close(open(FILM_FILE, 0x301, 0666));
+    else
+        unlink(FILM_FILE);
+}
+
 void nv_film_give_way(void)
 {
     wait_lock(&film_lock);
+    nv_dvd_give_way();
     if (film && film->has_video && !film->yielded) {
         av_log("av video gives way to Android Auto\n");
         film->yielded = 1;
@@ -233,6 +257,7 @@ void nv_film_give_way(void)
 
 void nv_film_return(void)
 {
+    nv_dvd_return();
     wait_lock(&film_cmd);
     if (film)
         film->Rejoin();
@@ -299,7 +324,7 @@ int CFileAv::Close()
     wait_lock(&film_lock);
     if (film == this) {
         film = 0;
-        unlink(FILM_FILE);
+        nv_film_mark();
     }
     nv_holder_close(&video);
     unlock(&film_lock);
@@ -361,7 +386,7 @@ int CFileAv::ConfigureVideo()
     if (r >= 0) {
         has_video = 1;
         film = this;
-        close(open(FILM_FILE, 0x301, 0666));
+        nv_film_mark();
     }
     unlock(&film_lock);
     return r < 0 ? r : 0;

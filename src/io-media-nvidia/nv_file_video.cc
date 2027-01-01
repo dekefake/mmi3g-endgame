@@ -74,6 +74,31 @@ int VidBuf::Release()
     return n;
 }
 
+static VidBuf *new_buf(const unsigned char *data, unsigned n, unsigned size)
+{
+    VidBuf *b = (VidBuf *)malloc(sizeof(VidBuf) + size);
+    if (!b)
+        return 0;
+    memset(b, 0, sizeof(VidBuf));
+    new (b) VidBuf;
+    pthread_mutex_init(b->mutex, 0);
+    b->refs = 1;
+    b->data = (unsigned char *)(b + 1);
+    b->pos = b->data;
+    b->size = size;
+    b->len = size;
+    memcpy(b->data, data, n);
+    return b;
+}
+
+void *nv_untimed_buf(const unsigned char *data, unsigned n)
+{
+    VidBuf *b = new_buf(data, n, n);
+    if (b)
+        b->thi = (int)0x80000000;
+    return b;
+}
+
 struct CFileVideo;
 
 struct VidDemuxCb {
@@ -427,17 +452,8 @@ void CFileVideo::Emit(unsigned n)
     if (n == 0)
         return;
     unsigned tail_n = cfg_aud ? 5 : 0;
-    VidBuf *b = (VidBuf *)malloc(sizeof(VidBuf) + n + tail_n);
+    VidBuf *b = new_buf(au, n, n + tail_n);
     if (b) {
-        memset(b, 0, sizeof(VidBuf));
-        new (b) VidBuf;
-        pthread_mutex_init(b->mutex, 0);
-        b->refs = 1;
-        b->data = (unsigned char *)(b + 1);
-        b->pos = b->data;
-        b->size = n + tail_n;
-        b->len = n + tail_n;
-        memcpy(b->data, au, n);
         if (tail_n)
             memcpy(b->data + n, "\0\0\1\x09\xf0", 5);
         int drop = 0;
