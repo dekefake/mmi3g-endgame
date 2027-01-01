@@ -92,7 +92,16 @@ typedef struct {
 } AacProgramConfig;
 
 enum { XDM_SETDEFAULT = 4 };
-enum { AAC_ELEMENT_SINGLE, AAC_ELEMENT_PAIR, AAC_ELEMENT_COUPLING, AAC_ELEMENT_LFE };
+enum {
+    AAC_ELEMENT_SINGLE,
+    AAC_ELEMENT_PAIR,
+    AAC_ELEMENT_COUPLING,
+    AAC_ELEMENT_LFE,
+    AAC_ELEMENT_DATA,
+    AAC_ELEMENT_PROGRAM_CONFIG,
+    AAC_ELEMENT_FILL,
+    AAC_ELEMENT_END
+};
 
 typedef struct {
     const AacFunctions *functions;
@@ -256,13 +265,15 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
                     const AacReservedTable *option, int *unused);
 int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output);
 void aac_list_elements(AacState *state);
+int aac_next_element(AacState *state, int index, int *element, int *channels, const int *tags, int count, char *flags,
+                     int max_channels);
 int aac_find_header(AacState *state, unsigned char *input, int size, int unknown_40, int *consumed, const AacSectionTables *tables,
                     int unknown_44);
 void aac_work_buffers(AacWorkBuffers *buffers, void *base, void *output, int channels, int max_channels);
-int aac_decode_block(AacDecoder *decoder, short *unknown_84, int *sampling_rate, char *unknown_86, short *channels,
-                     unsigned char *output, int unknown_1, int *position, AacWorkBuffers *buffers, int decoding, int *element_types,
-                     int *type, int *element, AacBitBuffer *buffer, int unknown_20, int unknown_24, int *element_tags, int unknown_32,
-                     int unknown_36, int max_channels, int *program_present, AacProgramConfig *program);
+int aac_decode_block(AacDecoder *decoder, short *frame_length, int *sampling_rate, char *channel_mode, short *channels, short *output,
+                     int frame_status, int *position, AacWorkBuffers *buffers, int decoding, int *element_types, int *type,
+                     int *element, AacBitBuffer *buffer, int init, int channel_count, int *element_tags, int stride, int slot,
+                     int max_channels, int *program_present, AacProgramConfig *program);
 void aac_core_attach(AacState *state, int channels, int *offset, int *end, int unused, const AacTables *tables, int option, int unused2,
                      int clear);
 

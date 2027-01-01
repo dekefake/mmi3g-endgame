@@ -229,8 +229,8 @@ void aac_clear_side_info(AacChannel *channel)
     }
 }
 
-void aac_short_filterbank(AacChannelHistory *history, int *spectrum, void *unused, const AacIcsInfo *ics, short *out, short stride,
-                          int *work, const AacTables *tables)
+void aac_short_filterbank(AacChannelHistory *history, int *spectrum, short unused_shift, const AacIcsInfo *ics, short *out, short stride,
+                          int *work, const AacTables *tables, int unused_option)
 {
     short *overlap;
     short shifts[AAC_WINDOWS];

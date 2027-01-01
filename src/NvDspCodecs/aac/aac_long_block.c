@@ -171,8 +171,8 @@ void aac_window_flat(const int *in, short *out, int shift)
     }
 }
 
-void aac_long_filterbank(AacChannelHistory *history, int *spectrum, void *unused, const AacIcsInfo *ics, short *out, short stride,
-                         int *work, const AacTables *tables)
+void aac_long_filterbank(AacChannelHistory *history, int *spectrum, short unused_shift, const AacIcsInfo *ics, short *out, short stride,
+                         int *work, const AacTables *tables, int unused_option)
 {
     short shift;
     AacWindowState *last;
