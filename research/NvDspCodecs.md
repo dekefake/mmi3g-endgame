@@ -66,6 +66,25 @@ second):
 - From its send to the port: High 51 ms, or 85 ms with a picture waiting; Baseline 85 or 118 ms, because the
   Baseline decoder gives a picture out when the next one's data arrives (`displayDelay` 1).
 
+## Films in the improved image
+
+What `-DIMPROVED` changes for video files (`VIDEO-FILES.md`) beside the stock path:
+
+- Picture times: the stock H264BP wrapper reads a picture's time from `outputID`, which its decoder leaves 0, so a film ran
+  at the decoder's pace. The improved wrapper asks for the time record of the picture that starts 4 bytes on
+  (`NEXT_PICTURE`), because io-media writes the position after the access unit's last byte, and keeps the last time
+  found. io-media sends Android Auto's pictures with time 0, which the DSP treats as no time.
+- After a flush the first MPEG-4 picture and H264BP's kept time still belonged to the place before it, and the first
+  timed picture sets the clock. Both are cleared.
+- After a flush the stock MPEG-4 decoder skips the visual object headers (`00 00 01 b0`/`b5`) in front of the picture
+  without counting them as consumed. Every later picture was then handed over 11 bytes short with the files tried, and
+  its bottom rows kept old content. The stock image does the same. `visual_object_header` steps over them first.
+- 800 columns: the frame pool is shared, so the PAL port and the MPEG-2, MPEG-4, DivX 3 and WMV wrappers use the 800
+  pitch too. Six 800x576 buffers do not fit the video heap (0x4ffc00 bytes at 0x80a00000) and the DSP hung on 25 fps
+  files; PAL has five.
+- Field order: MPEG-4, DivX 3 and WMV pictures are queued top field first like H.264. MPEG-2 keeps the stream's order.
+- H264BP's memory fits 576 lines when the picture has more than 480.
+
 ## Picture over PCI instead of the video port
 
 The host side is not on this branch: io-media's display of these pictures (`aa_pci.c`, switch `/fs/tmpfs/aa_vpci`) and the

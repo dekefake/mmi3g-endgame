@@ -1,21 +1,27 @@
 # Video files
 
-MP4 videos from SD card on the 3G High, built the way the 3G+ (K0942) does it. USB works too; discs go through the same
-code but were not tried. The Basic has no DSP that decodes video.
+Video files from SD card and USB on the 3G High, built the way the 3G+ (K0942) does it. Discs go through the same code but
+were not tried. The Basic has no DSP that decodes video.
 
 ## Formats
 
-| | |
-|---|---|
-| File | `.mp4`, `.m4v` |
-| Picture | H.264 Baseline (profile 66, or `constraint_set0_flag`), 8-bit 4:2:0, up to 720x576 |
-| Frame rate | Up to 30 fps. The DSP shows 30 pictures a second (25 for PAL) and should drop the rest of a faster file |
-| Level | io-media refuses a level above 3.9. Level 3 is the safe choice: 720x480 at 30 fps, 720x576 at 25 fps |
-| Sound | AAC-LC, 44.1 or 48 kHz stereo tested. MP3, 48 kHz stereo tested |
+| Picture | Files tried | |
+|---|---|---|
+| H.264 Baseline (profile 66, or `constraint_set0_flag`), 8-bit 4:2:0 | `.mp4`, `.m4v`, `.mov` | plays |
+| MPEG-4 Simple Profile, XviD and DivX tags | `.avi`, `.mp4`, `.divx` | plays |
+| MPEG-2 | `.mpg` | plays |
+| DivX 3 (MP43) made by Microsoft's encoder | `.wmv`, `.avi` | plays |
+| WMV9 (WMV3) | `.wmv` | plays; an `.avi` without the codec header is sound only |
+| DivX 3 made by ffmpeg | `.avi` | the stock decoder loses its place in the stream and can hang the DSP |
+| WMV 7 and 8, H.264 Main, Extended and High | `.wmv`, `.mp4` | sound only |
 
-Main, Extended and High profile H.264 are refused by the decoder (`h264dec_configure.cc`, 0x80000018). A picture that is
-too large or refused falls back to the sound alone. `mme.conf` also lists avi, divx, wmv, asf, mpg and mov as the 3G+
-does; io-media has parsers and decoders for them. MPEG-4 in AVI and MP4 was tried on a bench unit (below).
+- Size: up to 720x576. Anything wider or higher plays as sound only.
+- Frame rate: the DSP shows 30 pictures a second, 25 for PAL. A 60 fps file keeps its pace and loses every second picture.
+- Level: io-media refuses H.264 above 3.9. Level 3 is the safe choice: 720x480 at 30 fps, 720x576 at 25 fps.
+- Sound: AAC-LC and MP3, 44.1 or 48 kHz stereo tested; WMA in `.wmv` and the MPEG sound of `.mpg` play too.
+
+`mme.conf` lists mp4, m4v, mpeg4, mpg, mpeg, avi, mov, wmv, asf, xvid and divx as the 3G+ does. The H.264 profile is refused
+in `h264dec_configure.cc` (0x80000018). To make a file that plays:
 
     ffmpeg -i IN -vf "scale=720:480:force_original_aspect_ratio=decrease:force_divisible_by=16" \
       -c:v libx264 -profile:v baseline -level 3 -pix_fmt yuv420p -r 30 -g 30 -maxrate 3M -bufsize 3M \
@@ -46,57 +52,52 @@ Seeking and scanning go to keyframes, so keep `-g` near one second.
   leaves both unset until the first "set video mode" command. For a file the HMI switches the capture to the DSP before
   that command: the worker drew nothing into its first three buffers, `libned` never flipped to them, and the worker
   waited for a buffer forever with the command still queued.
-- `nv_es_read_video.cc`: the MP4 demuxer repeats the SPS and PPS on every H.264 keyframe. Stock and the 3G+ send them
-  once per file and rely on the DSP decoder keeping them across a flush. The headers of MPEG-4 are sent once.
 - `nv_es_probe.cc`, `nv_es_src.cc`: MP3 sound in MP4 (object types 0x69 and 0x6b) goes to the MP3 decoder, as on the 3G+.
   Stock hands every `mp4a` track to the AAC decoder.
 - `nv_es_src_read.cc`: packets of a file with video carry their own time, as on the 3G+. Stock stamps every MP4 packet with
   the start position, 0, which the DSP reads as no time. Files without video keep the stock stamp.
 - `nv_file_av.cc` works out the aspect ratio from the picture size when the demuxer reports none (MP4). Without it the
   picture is stretched to the full screen. The pixel aspect ratio of the file is not read.
-- H.264 pictures are shown at their time, and PAL and the other DSP decoders got the 800-wide lines Android Auto uses:
-  "Picture times" and "800 columns" in `NvDspCodecs.md`.
 - A film gives way to Android Auto, which the 3G+ does not have: both would draw into the one video port. While the raw
   `.264` player is open, `CFileAv` flushes and drops its video and the sound goes on; a file without sound waits. The
   picture returns at the first keyframe after Android Auto closes, with the film's display mode set again. A file opened
   in the meantime plays as sound only to its end, as on the 3G+ when the video is in use.
+- `nv_file_av.cc` gives a picture at time 0 the time 1: the DSP reads 0 as no time. Every picture of an AVI's first second
+  was untimed and the start rushed.
+- `nv_file_av.cc` reports the end once both decoders have drained, and with it that the reader is done. When the reader's
+  notice went out first, mme prepared the next file seconds early and took a rewind there for a change of file. An end
+  answer that belongs to the playback before a flush is not counted.
+- `nv_file_av.cc`: back at normal speed the film goes on from the picture on screen. mme follows the speed change with a
+  seek to its last reported position, up to 7 s old; that one seek is skipped.
+- `mp4_reader.cc`: a stock reader that has reached the end of an MP4 with an edit list reports the end again after every
+  seek, because its index stays one past the last sample.
+- `nv_dmx_src_set_speed.cc`: the AVI scan advances by the speed in 30ths of a second. The stock step is 30
+  times that, so an AVI jumped 16 s a picture until its first sound packet.
+- `NvDspCodecs.elf`: picture times, 800-wide PAL, field order and a clean restart after a flush, "Films in the improved
+  image" in `NvDspCodecs.md`.
 
 Not taken over from the 3G+: the zoom modes, the queued next file, the MPEG-2 reconfigure on a speed change, the AVI
 branches of `CFileVideo`'s configure and the `format{}` section of `iom.cfg`.
 
 ## Tests
 
-Bench 3G High (mitchamador, PR #34, 2026-12-28), first build:
+Emulator with the real DSP image (`mmi3g-dm642.real=on`, 2027-01-01), hnav-eu, clips with a counter in the picture and a
+tone: H.264 at 23.976, 29.97, 30 and 60 fps, PAL at 25 fps, MPEG-4, XviD, DivX, MPEG-2 and the samples in the table.
 
-- H.264 720x304 at 30 fps with AAC: plays, picture ahead of the sound.
-- MPEG-4 Simple Profile 720x306 at 30 fps with MP3: striped picture. The MP4 had no sound, ran too fast and was
-  stretched; the AVI was letterboxed. A 3G+ plays both.
+- Pace: 98.9 to 100.5 % of normal on every clip with a picture, picture within 0.1 s of the sound.
+- Fast-forward and rewind run at about 16x, and normal speed goes on in step within 0.15 s. MPEG-2 shows a picture about
+  every 0.4 s while scanning. DivX 3 and WMV9 were only played.
+- Pause holds the picture and goes on in step. Next, previous and the end of a file start the next one in about 1.5 s.
+- A rewind in the last 3 s of a file opens the file again first, because mme has prepared the next one: stock behaviour.
 
-With MP3 in MP4, the aspect ratio, the 800-wide lines and the picture times added: picture and sound in step, MP4 sound
-plays, the same files play from USB. MPEG-4 still looked interlaced; its field order was changed after that ("Field
-order" in `NvDspCodecs.md`) and not retried. PAL, DVD and Android Auto were not reported on. A 3G+ does not play a 60 fps
-file and grays it out in the list; none was tried on a 3G High.
+Emulator with the DSP model (2026-12-28), not repeated on the real image: Android Auto starting over a film. Its picture
+alone, the film's sound goes on, the picture returns in step; the same over a file without sound and across a change of
+file.
 
-Emulator (2026-12-28), clips with a seconds counter and a tone per file:
+Bench 3G High (mitchamador, PR #34, 2026-12-28):
 
-- 720x480 at 30 fps and 720x576 at 25 fps with AAC: counter and tone in step to the end, next file starts.
-- 720x304 with MP3 sound: letterboxed, sound to the end. 720x576 is shown 5:4. The times sent to the DSP step by
-  3000 ticks a picture at 30 fps and 2160 an MP3 frame; Android Auto's pictures keep time 0.
-- 1280x720: sound only. Audio-only `.mp4`: plays as before. 640x360 without sound: plays.
-- Next and previous track, pause and resume.
-- Seek forward to 30 s and back to 5 s: picture and sound go on from there.
-- Android Auto starting over a film: its picture alone, the film's sound goes on, the picture returns in step. The same
-  over a file without sound and across a change of file. Android Auto with no film playing.
-- Fast-forward: keyframes only and no sound, but not the pace (below). Rewind and the return to normal speed: not
-  checked.
+- First build: H.264 ran ahead of its sound, MPEG-4 was striped, and its MP4 had no sound and was stretched.
+- Second build: picture and sound in step, MP4 sound plays, the same files play from USB. MPEG-4 still looked interlaced;
+  its field order was changed after that and not retried there. A 3G+ grays out a 60 fps file in the list.
 
-The emulator's DSP model differs from the unit in ways that matter here:
-
-- It counts every H.264 picture as one frame period instead of using its time, so a scan runs through the keyframes at
-  once and reaches the end of the file.
-- It stretches the picture to the whole field. The DSP writes it 1:1 to the top left (`NvDspCodecs.md`), which is what
-  io-media crops, so a clip smaller than 720x480 looks cut off in the emulator.
-- Its H.264 reset forgets the SPS and PPS. Whether the DSP does is not known.
-- It does not decode MPEG-4.
-
-Not tried on a car, nor were the speed limit that hides the picture, discs and wmv, asf, mpg and mov files.
+Not tried on a car, nor were discs and the speed limit that hides the picture.
