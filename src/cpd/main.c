@@ -1080,7 +1080,7 @@ static int session(struct cp_mfi *mfi)
 	ac.microphone = true;
 	ac.entertainment_sample_rate = MEDIA_RATE;
 	ac.mfi = mfi;
-	ac.oem_icon_label = "Audi MMI";
+	ac.oem_icon_label = "Audi";
 	memcpy(ac.oem_icons, icons, sizeof(icons));
 	ac.oem_icon_count = sizeof(icons) / sizeof(icons[0]);
 	airplay = airplay_start(&ac, &acb, NULL);

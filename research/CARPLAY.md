@@ -62,8 +62,8 @@ Without a usable identity `cpd` sends `FAULT <text>|<hint>` and the HMI shows it
 spinner, until the iPhone is unplugged. It is not a session: the MMI's keys keep their own functions, and Back or a push
 of the knob leaves the screen until the next plug-in.
 
-On the phone's home screen `cpd` has an icon that leads back to the MMI: `src/cpd/icon120.png` and `icon180.png`, a
-drawing of our own, named "Audi MMI". Opaque PNGs fill the tile; without any the phone shows a blank one.
+On the phone's home screen `cpd` has an icon that leads back to the MMI: the four rings, named "Audi" as Android
+Auto's tile is (`src/cpd/icon120.png`, `icon180.png`). Opaque PNGs fill the tile; without any the phone shows a blank one.
 
 A wireless Android Auto adapter that poses as 05ac:12a8 at first is taken for an iPhone until it changes its ID.
 
