@@ -84,6 +84,18 @@ What `-DIMPROVED` changes for video files (`VIDEO-FILES.md`) beside the stock pa
   files; PAL has five.
 - Field order: MPEG-4, DivX 3 and WMV pictures are queued top field first like H.264. MPEG-2 keeps the stream's order.
 - H264BP's memory fits 576 lines when the picture has more than 480.
+- DivX 3, second escape in intra luma blocks: the decoder adds the run limit plus 1, and the stock tables
+  (`divx3_rmax_intra_*`) allow for that in their first rows only. A coefficient then lands past the block's end, the
+  wrapper drops the whole buffer, and without start codes the decoder never finds its place again. ffmpeg's encoder uses
+  this escape; the Microsoft files tried play on both images. All rows are one less now. The 3G+ has the stock tables.
+- A flush calls the decoder with `in_args` unset, and `cal_process` reads through its `flags` pointer: a seek followed
+  whatever was on the stack. The emulator stopped there (pc 0x80938378) in two of two runs of scans in DivX 3; with a bad
+  address planted on the stack the stock image does the same in DivX 3, MPEG-4, MPEG-2 and H264BP. What the chip does on
+  such a read is not known. The four wrappers set `flags` first.
+- A damaged file can make a decoder report more bytes consumed than there were. `bytes_left` went below zero and the next
+  call cleared memory out of bounds. `video_decoder_task` limits it.
+- Not changed: from quantizer 25 up the DSP scales DivX 3's luma DC as MPEG-4 does (34 at 25), ffmpeg by an older table
+  (33), so such a file from ffmpeg may come out slightly off in brightness. Which one is right is open.
 
 ## Picture over PCI instead of the video port
 

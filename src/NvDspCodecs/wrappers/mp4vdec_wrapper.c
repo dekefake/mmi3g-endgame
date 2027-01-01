@@ -277,6 +277,10 @@ int mp4vdec_process(Codec *codec, unsigned *consumed)
         decoder->need_frame = 1;
     } else {
         handle->fxns->control(handle, XDM_FLUSH, 0, &status);
+#ifdef IMPROVED
+        flags = 32;
+        in_args.flags = &flags;
+#endif
         for (;;) {
             if (decoder->need_frame) {
                 video_display_get_frame(codec, &mp4vdec_frame);

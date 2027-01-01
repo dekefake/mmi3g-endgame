@@ -401,6 +401,10 @@ int mpeg2dec_process(Codec *codec, unsigned *consumed)
         decoder->frame_needed = 1;
     } else {
         handle->functions->control(handle, XDM_FLUSH, 0, &status);
+#ifdef IMPROVED
+        flags = 32;
+        in_args.flags = &flags;
+#endif
         while (1) {
             if (decoder->frame_needed) {
                 video_display_get_frame(codec, &mpeg2dec_frame);

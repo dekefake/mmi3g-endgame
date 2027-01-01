@@ -10,9 +10,8 @@ were not tried. The Basic has no DSP that decodes video.
 | H.264 Baseline (profile 66, or `constraint_set0_flag`), 8-bit 4:2:0 | `.mp4`, `.m4v`, `.mov` | plays |
 | MPEG-4 Simple Profile, XviD and DivX tags | `.avi`, `.mp4`, `.divx` | plays |
 | MPEG-2 | `.mpg` | plays |
-| DivX 3 (MP43) made by Microsoft's encoder | `.wmv`, `.avi` | plays |
+| DivX 3 (MP43) from Microsoft's encoder or ffmpeg | `.wmv`, `.avi` | plays |
 | WMV9 (WMV3) | `.wmv` | plays; an `.avi` without the codec header is sound only |
-| DivX 3 made by ffmpeg | `.avi` | the stock decoder loses its place in the stream and can hang the DSP |
 | WMV 7 and 8, H.264 Main, Extended and High | `.wmv`, `.mp4` | sound only |
 
 - Size: up to 720x576. Anything wider or higher plays as sound only.
@@ -73,8 +72,8 @@ Seeking and scanning go to keyframes, so keep `-g` near one second.
   seek, because its index stays one past the last sample.
 - `nv_dmx_src_set_speed.cc`: the AVI scan advances by the speed in 30ths of a second. The stock step is 30
   times that, so an AVI jumped 16 s a picture until its first sound packet.
-- `NvDspCodecs.elf`: picture times, 800-wide PAL, field order and a clean restart after a flush, "Films in the improved
-  image" in `NvDspCodecs.md`.
+- `NvDspCodecs.elf`: picture times, 800-wide PAL, field order, a clean restart after a flush, DivX 3 from ffmpeg and two
+  crashes, "Films in the improved image" in `NvDspCodecs.md`.
 
 Not taken over from the 3G+: the zoom modes, the queued next file, the MPEG-2 reconfigure on a speed change, the AVI
 branches of `CFileVideo`'s configure and the `format{}` section of `iom.cfg`.
@@ -86,7 +85,7 @@ tone: H.264 at 23.976, 29.97, 30 and 60 fps, PAL at 25 fps, MPEG-4, XviD, DivX, 
 
 - Pace: 98.9 to 100.5 % of normal on every clip with a picture, picture within 0.1 s of the sound.
 - Fast-forward and rewind run at about 16x, and normal speed goes on in step within 0.15 s. MPEG-2 shows a picture about
-  every 0.4 s while scanning. DivX 3 and WMV9 were only played.
+  every 0.4 s while scanning. DivX 3 was scanned with a clip from ffmpeg. WMV9 was only played.
 - Pause holds the picture and goes on in step. Next, previous and the end of a file start the next one in about 1.5 s.
 - A rewind in the last 3 s of a file opens the file again first, because mme has prepared the next one: stock behaviour.
 
