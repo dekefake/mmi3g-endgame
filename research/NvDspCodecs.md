@@ -480,7 +480,10 @@ and PS tables is in the image, which has AAC-LC only.
 Nothing useful for open functions: Helix, FAAD2 2.0, PacketVideo, x264-dsp, JM 7.3 to 10.2 (but the slice group map's inverted type 5 direction is JM's bug up to 9.2),
 BlueZ's 2009 SBC filters. Google's libsbc is unrelated: circular buffers of 5 taps, 16-bit windows. Not compared: libhevc, TI's SPRA654 and SPRA884A.
 
-The 3G High firmware K0133 (US) and K0377 (China) has the same DSP image as K0257. The 3G+ one is another build (2,845,012 bytes).
+The 3G High firmware K0133 (US) and K0377 (China) has the same DSP image as K0257. The 3G+ one (K0942) is another build
+(2,845,012 bytes, 1 July 2013 against 9 December 2008, loader string 6.0182 against 6.0097.0033) without the H.264 Main decoder: no CABAC tables, none of Main's macroblock code,
+and its `io-media-nvidia` has no `H264MPDEC` either. Its Baseline decoder is revision 1.41.2.19 against 1.41.2.15: 116 of 134 functions in `h264/` are the same, among them
+most open ones, so it says nothing new about those. MPEG-4, AC-3, WMV9 and WMA Pro are the same; the mixer, the wrappers, SBC, DTS and the host interface are not.
 
 `src/NvDspCodecs/h264/` and `h264mp/` files that follow Ittiam's libavc closely carry its Apache-2.0 notice, those in `aac/` that follow libxaac that one's: the AAC decoder has
 its square root (with the same constants), noise generator and division, so libxaac is the first place to look for an AAC function.
