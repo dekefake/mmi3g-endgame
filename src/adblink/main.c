@@ -19,6 +19,7 @@
 
 #include "adb.h"
 #include "aoa.h"
+#include "usb_owner.h"
 
 #define MAX_SVC 8
 #define MAX_FWD 4
@@ -41,6 +42,7 @@ struct forward {
 
 struct devslot {
 	int present;
+	int storage;
 	unsigned gen, failed_gen, fails;
 	usbd_device_instance_t inst;
 };
@@ -380,11 +382,14 @@ static void insertion(struct usbd_connection *c, usbd_device_instance_t *inst)
 	pthread_mutex_lock(&dev_lock);
 	if (!d->present) {
 		d->present = 1;
+		d->storage = 0;
 		d->gen++;
 		d->fails = 0;
 		d->inst = *inst;
 	} else if (is_adb(inst) && !is_adb(&d->inst))
 		d->inst = *inst;
+	if (inst->ident.dclass == 8)
+		d->storage = 1;
 	pthread_cond_signal(&dev_cond);
 	pthread_mutex_unlock(&dev_lock);
 }
@@ -445,6 +450,7 @@ static int pick(unsigned *gen, int usbfd)
 		pthread_cond_timedwait(&dev_cond, &dev_lock, &ts);
 	}
 	g.inst = devs[i].inst;
+	g.storage = devs[i].storage;
 	g.active_devno = g.inst.devno;
 	pthread_mutex_lock(&g.usb_lock);
 	g.gone = 0;
@@ -499,7 +505,6 @@ static int open_adb(void)
 	unsigned mps = 0, ifnum = 0;
 	int i, j, rc, pass, found;
 
-	g.storage = g.inst.ident.dclass == 8;
 	for (pass = 0;; pass++) {
 		rc = usbd_attach(g.conn, &g.inst, 0, &g.dev);
 		if (rc == EBUSY && !pass && AOA_IS_ACCESSORY(g.inst.ident.vendor, g.inst.ident.device) &&
@@ -533,8 +538,6 @@ static int open_adb(void)
 				logmsg("interface %u class %x/%x/%x", d->interface.bInterfaceNumber,
 				       d->interface.bInterfaceClass, d->interface.bInterfaceSubClass,
 				       d->interface.bInterfaceProtocol);
-			if (d->interface.bInterfaceClass == 8)
-				g.storage = 1;
 			if (d->interface.bInterfaceClass != 0xff || d->interface.bInterfaceSubClass != 0x42 ||
 			    d->interface.bInterfaceProtocol != 0x01)
 				continue;
@@ -1011,7 +1014,7 @@ int main(int argc, char **argv)
 	usbd_funcs_t funcs = { _USBDI_NFUNCS, insertion, removal, event };
 	usbd_connect_parm_t parm;
 	pthread_condattr_t attr;
-	const char *device = "/HBpersistence/adbkey";
+	const char *device = "/HBpersistence/adbkey", *why;
 	unsigned gen;
 	int i, rc, usbfd, gone;
 
@@ -1088,6 +1091,12 @@ int main(int argc, char **argv)
 		}
 		if (g.inst.ident.vendor == AOA_VENDOR && g.inst.ident.device == 0x2d00) {
 			logmsg("devno %u is an accessory without adb, left to aad", g.inst.devno);
+			attempt_failed(gen, 1);
+			continue;
+		}
+		why = is_adb(&g.inst) ? NULL : usb_not_ours(g.inst.ident.vendor, g.storage);
+		if (why) {
+			logmsg("devno %u is %s, left alone", g.inst.devno, why);
 			attempt_failed(gen, 1);
 			continue;
 		}
