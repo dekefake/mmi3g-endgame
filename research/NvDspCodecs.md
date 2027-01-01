@@ -290,7 +290,7 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   exit, `b14` used as a plain register, `mpy 0,r,r` for zero, no compiler stack frame.
 - With only register ties left, permute independent early statements and declarations together: that closed `h264mp_cabac_run` and `h264mp_luma_run`,
   where declaration orders alone had failed. While the length differs, count the instructions that differ without registers and order, not the positions.
-- Take `restrict` from the prototype a matched caller uses: on `dec` it took 0x809caf80 from 70 other instructions to 11. A local `restrict` copy of a plain parameter does nothing.
+- Take `restrict` from the prototype a matched caller uses: on `dec` it took 0x809caf80 from 70 other instructions to 11. A local `restrict` copy of a plain parameter did nothing there, but took `sbcenc_analyze_4_subbands` from 16 words to 9.
 - libavc's `i1_` fields are signed, its `const` declarations with initialisers belong at the head of the function: they place the spill slots.
 - The strongest search so far: a template written by hand with alternatives for each phrase, combined by crossover (`dsp-opus-aac-sbc`). It closed
   `sbcenc_matrix_8_subbands` after 6,700 forms without gain. Assign every local in it, or winners read uninitialised values.
@@ -364,6 +364,8 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
   function, so a store order in one branch changes registers in another. Reading through a local pointer with one spelling folds the offset into the base, mixed spellings keep the pointer.
 - A byte stored once and read back from the stack: store it through a `volatile` access and read it plainly. It brought 400 words of 0x80935820 into line.
 - Small levers: a `const` local pointer to a member, the place of an initialisation, `a - b - 1` against `a - (1 + b)`, parameter types of callees.
+- An unexpected base element (the samples addressed from element 2) can mean that a stepped index had a second use, such as a store that a later one makes dead. Look for that before trying read orders.
+- Indent drafts: `body()` in the search tools ends a function at the first `}` in column 0.
 
 ### Parked
 
@@ -389,8 +391,8 @@ Words that differ of the function's length, best draft:
 | `dts_read_header`, `dts_output` | 70 of 658 (`mpysu` where the image has `mpyu`; `_mpyu(x & 31, 32)` gives it but moves the constant), 107 of 535 (`out` moves from `b4` to `a9`) |
 | `dts_dequantize`, `dts_read_samples`, `dts_read_subframe` | 265 of 585, 142 of 352, 202 of 959: spills and registers. `-o3` scores the same |
 | `dts_synthesis`, `dts_synthesis_init` | structure close, channel bases and spills not |
-| `sbcenc_pack_frame` | draft in `dsp-opus-aac-2`: 8 of 848, registers only, all in the last loop: `a4` and `a5` swapped for the two terms of the sample sum, `a7`, `a31` and `a6` in the first byte's mask; 2,500 forms. `unsigned n` pulls the `else` that stores 0 into the delay slots (casts on a signed one do not); the compare and the last shift count stay signed; 4,000 forms more in `dsp-opus-aac-3`: reusing the sum's variables gives its registers and swaps `frame->subbands` and the mask |
-| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | 21 of 104 and 36 of 125 (`dsp-opus-aac-sbc`): the image addresses from PCM element 2 in both but loads in order. Forcing that base leaves 23 words (registers, three swaps in packets), so the base is not the only cause. 5.1.11, 5.3.0, 4.32 and other `-mh`, `-ms`, `-mi`, `-mu` fit worse. Drafts outside the tree get to 21 and 55 words (PCM pointer set at its declaration); 1,944 more forms tried. In `dsp-opus-aac-2` 18 and 36: the sample pointer sits two samples in; loops by 1, 2 and 4 and all read orders ruled out |
+| `sbcenc_pack_frame` | draft in `dsp-opus-aac-2`: 8 of 848, registers only, all in the last loop: `a4` and `a5` swapped for the two terms of the sample sum, `a7`, `a31` and `a6` in the first byte's mask; 2,500 forms. `unsigned n` pulls the `else` that stores 0 into the delay slots (casts on a signed one do not); the compare and the last shift count stay signed; 4,000 forms more in `dsp-opus-aac-3`: reusing the sum's variables gives its registers and swaps `frame->subbands` and the mask; `dsp-opus-sbc`: all 198 merges, 540 combined forms, every single pointer copy and `restrict`; 150 declaration orders give 83 codes. The draft in `dsp-opus-aac-2` is not indented and the tools cut it short, use the copy there |
+| `sbcenc_analyze_4_subbands`, `sbcenc_analyze_8_subbands` | `dsp-opus-sbc`: 9 of 104, three swaps of registers or slots; 21 of 125, the sample pointer in `b17` for `b8` and sample 4 loaded before 3 at 0x34-0xa0. Each sample is `state->position[ch] = --position; state->X[ch][position] = pcm[n];`, written out, with a last store of `position`; 9,000 forms of loops, temporaries, helpers, parameters |
 | M6 cipher (0x807c15c0, 0x807c1b4c) | about 98 instructions, mostly scheduling, with `-o1 --symdebug:none`, inlined helpers and ten written-out rounds. `-o2`, `-o3`, unroll pragmas and 35 option sets do not fit; decrypt barely tried |
 | `check_revocation_list`, `check_revoked_ids`, `check_revoked_ranges` | 79 of 97, 25 of 89, 16 of 145 the same. They share a byte reader: the image loads `*left` before it stores `*shift` and does not reload the shift. Inline helpers, `restrict` on each pointer, cached counters, signedness and update orders tried |
 | `m6_round`, `ecdsa_sign_with_nonce`, `ecdsa_sign_with_key` | 22 of 23 (operand order of one add), 130 of 134 and 162 of 166 the same (two registers swapped) |
