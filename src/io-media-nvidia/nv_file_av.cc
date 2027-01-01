@@ -27,6 +27,8 @@ inline void *operator new(unsigned, void *p) { return p; }
 #define NV_NO_TIME ((long long)0x8000000000000000ULL)
 #define NV_MAX_TIME 0x7fffffffffffffffLL
 #define NV_PREROLL 31500
+#define NV_VIDEO_ENDING 1
+#define NV_AUDIO_ENDING 2
 
 struct NvAudio {
     int x[10];
@@ -142,7 +144,8 @@ struct CFileAv {
     int ConfigureAudio();
     void Halt();
     int Resume(int preroll);
-    void Ended(int video);
+    void Ending();
+    void Ended(int stream);
     int Yield(AvBuf *buf);
 
     int refs;
@@ -169,7 +172,8 @@ struct CFileAv {
     int has_audio;
     int video_seen;
     int audio_seen;
-    int ended;
+    int ending;
+    int scanned;
     volatile int halting;
     int yielded;
     NedlMode mode;
@@ -361,6 +365,9 @@ void CFileAv::Halt()
     halting = 1;
     clock->Stop();
     nv_demux_stop(&demux);
+    pthread_mutex_lock(mutex);
+    ending = 0;
+    pthread_mutex_unlock(mutex);
     nv_audio_flush(&audio);
     nv_holder_flush(&video);
 }
@@ -370,7 +377,6 @@ int CFileAv::Resume(int preroll)
     halting = 0;
     video_seen = 0;
     audio_seen = 0;
-    ended = 0;
     last_pts = speed < 0.0f ? NV_NO_TIME : NV_MAX_TIME;
     clock->Start(start, preroll);
     return nv_demux_start(&demux);
@@ -439,6 +445,7 @@ int CFileAv::SetSpeed(float s)
         clock->SetRate(s);
         r = Resume(0);
     }
+    scanned = r >= 0 && s == 1.0f;
     if (r < 0) {
         av_log("av speed failed %x\n", r);
         PlayStop();
@@ -448,6 +455,10 @@ int CFileAv::SetSpeed(float s)
 
 int CFileAv::SetPosition(long long pos)
 {
+    if (scanned) {
+        scanned = 0;
+        return 0;
+    }
     NvInfo info;
     int r = nv_demux_info(&demux, &info);
     if (r < 0)
@@ -474,19 +485,25 @@ int CFileAv::SetPosition(long long pos)
     return 0;
 }
 
-void CFileAv::Ended(int is_video)
+void CFileAv::Ending()
 {
     pthread_mutex_lock(mutex);
-    if (is_video)
-        video_seen = 0;
-    else
-        audio_seen = 0;
-    int done = !video_seen && !audio_seen && !ended;
-    if (done)
-        ended = 1;
+    ending = (video_seen ? NV_VIDEO_ENDING : 0) | (audio_seen ? NV_AUDIO_ENDING : 0);
+    if (!ending)
+        ending = has_video ? NV_VIDEO_ENDING : NV_AUDIO_ENDING;
     pthread_mutex_unlock(mutex);
-    if (done && owner)
+}
+
+void CFileAv::Ended(int stream)
+{
+    pthread_mutex_lock(mutex);
+    int done = ending == stream;
+    ending &= ~stream;
+    pthread_mutex_unlock(mutex);
+    if (done && owner) {
+        owner->OnDemuxEnd();
         owner->OnEnd();
+    }
 }
 
 void AvDemuxCb::d1()
@@ -543,6 +560,8 @@ int AvDemuxCb::PutVideo(AvBuf *buf)
     }
     if (f->Yield(buf))
         return 0;
+    if (buf->pts == 0)
+        buf->pts = 1;
     int r = nv_holder_push(&f->video, buf);
     if (r < 0)
         return r;
@@ -574,8 +593,7 @@ int AvDemuxCb::Started()
 
 int AvDemuxCb::Closed()
 {
-    if (f->owner)
-        f->owner->OnDemuxEnd();
+    f->Ending();
     if (f->has_video)
         nv_holder_eos(&f->video);
     if (f->has_audio)
@@ -616,7 +634,7 @@ int AvVideoCb::Error(int err)
 
 int AvVideoCb::Eos()
 {
-    f->Ended(1);
+    f->Ended(NV_VIDEO_ENDING);
     return 0;
 }
 
@@ -648,7 +666,7 @@ int AvAudioCb::Error(int err)
 
 int AvAudioCb::Eos()
 {
-    f->Ended(0);
+    f->Ended(NV_AUDIO_ENDING);
     return 0;
 }
 

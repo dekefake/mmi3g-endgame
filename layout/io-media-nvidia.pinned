@@ -72,6 +72,10 @@
 081561a0 src/io-media-nvidia/nvma_vip_create.cc
 #: patch FUN_081561a0
 00000000 src/io-media-nvidia/aa_vip_width.c
+0812ec60 src/io-media-nvidia/mp4_reader.cc
+#: patch FUN_0812ee20
+080f8ba0 src/io-media-nvidia/nv_dmx_src_set_speed.cc
+#: patch FUN_080f8ba0
 081212c0 src/io-media-nvidia/nv_es_probe.cc
 #: patch FUN_081212c0
 #: sym __floatdisf 08295080
