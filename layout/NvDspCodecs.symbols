@@ -1513,6 +1513,7 @@
 808f7d28 h264mp_init_overlay_sections
 808f7ecc h264mp_init_tables
 808f821c fn_808f821c
+808f8238 h264mp_init_decoder
 808f87d0 fn_808f87d0
 808f8ce0 fn_808f8ce0
 808f8ce8 h264mp_reset_output
