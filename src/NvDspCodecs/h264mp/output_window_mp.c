@@ -4,32 +4,7 @@
 
 void *memcpy(void *dst, const void *src, unsigned n);
 
-typedef struct {
-    unsigned short rows;
-    unsigned short columns;
-    unsigned short first_batch;
-    unsigned short first_mb_y;
-    unsigned short last_mb_y;
-    unsigned char whole;
-    unsigned char scaled;
-    unsigned short last_batch;
-    unsigned char unknown_0e[38];
-    unsigned char chroma_pending;
-    unsigned char unknown_35[27];
-    unsigned short left;
-    unsigned short right;
-    unsigned short top;
-    unsigned short bottom;
-    unsigned short margin_y;
-    unsigned short margin_x;
-    unsigned short chroma_margin_x;
-    unsigned char unknown_5e[12];
-    unsigned short width_in_mbs;
-    unsigned char unknown_6c[56];
-    unsigned char mb_height;
-} MainOutputWindow;
-
-void h264mp_set_top_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y, int columns)
+void h264mp_set_top_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
 {
     part->y = window->top - mb_y * 16 + (mb_y != 0) * window->margin_y;
     if (window->right >= (batch + 1) * window->columns * 16) {
@@ -56,7 +31,7 @@ void h264mp_set_top_part(WindowPart *part, MainOutputWindow *window, unsigned sh
     }
 }
 
-void h264mp_set_middle_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y, int columns)
+void h264mp_set_middle_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
 {
     if (window->right >= (batch + 1) * window->columns * 16) {
         part->luma_width = columns * 16 + window->margin_x;
@@ -86,7 +61,7 @@ void h264mp_set_middle_part(WindowPart *part, MainOutputWindow *window, unsigned
     }
 }
 
-void h264mp_set_right_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y)
+void h264mp_set_right_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y)
 {
     if (window->first_mb_y == mb_y)
         part->y = window->top - mb_y * 16 + (mb_y != 0) * window->margin_y;
@@ -119,7 +94,7 @@ void h264mp_set_right_part(WindowPart *part, MainOutputWindow *window, unsigned 
     }
 }
 
-void h264mp_set_left_part(WindowPart *part, MainOutputWindow *window, unsigned short batch, int mb_y, int columns, unsigned short extra)
+void h264mp_set_left_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns, unsigned short extra)
 {
     if (mb_y == window->first_mb_y)
         part->y = window->top - mb_y * 16 + (mb_y != 0) * window->margin_y;
@@ -194,9 +169,9 @@ void h264mp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->output_width = decoder->display_width;
     window->max_width = decoder->display->output_frame.luma_stride;
     window->mode = batch->mode;
-    window->target[0] = window->planes[0];
-    window->target[1] = window->planes[1];
-    window->target[2] = window->planes[2];
+    window->target_y = window->planes[0];
+    window->target_cb = window->planes[1];
+    window->target_cr = window->planes[2];
     window->luma_stride = decoder->luma_stride;
     window->luma_rows = decoder->luma_rows;
     window->scaled = scaled;
@@ -210,7 +185,7 @@ void h264mp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->output_height = decoder->display_height;
 }
 
-void h264mp_copy_row_pairs(const unsigned char *source, unsigned char *target, int width, int height, int source_stride)
+void h264mp_copy_row_pairs(const unsigned char *source, unsigned char *target, unsigned short width, unsigned short height, unsigned short source_stride)
 {
     unsigned short row = 0;
     int i;

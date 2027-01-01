@@ -1,8 +1,5 @@
 #include "h264_deblock.h"
-
-void fn_807d9a00(void *channel, unsigned short lines);
-void fn_807d9a60(void *channel, short index);
-void decoder_dma_start(void *channel, void *from, void *to, unsigned count);
+#include "h264_dma.h"
 
 #ifdef H264_MAIN
 void H264(deblock_fetch_edge)(DeblockDma *dma, H264Decoder *decoder, signed char side, signed char mode, signed char field,
