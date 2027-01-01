@@ -84,7 +84,7 @@ int h264mp_picture_order_count(unsigned char idr, unsigned frame_num, PicOrder *
                                MainSliceHeader *slice, MainPictureParameterSet *pps, unsigned char nal_ref_idc, unsigned char bottom_field_flag, unsigned char field_pic_flag);
 int fn_808ebf00(H264Decoder *decoder, int poc, const PicOrder *order, unsigned short frame_num, MainPictureParameterSet *pps);
 void h264mp_conceal_picture(H264Decoder *decoder);
-void fn_808f12b0(H264Decoder *decoder);
+void h264mp_end_of_picture(H264Decoder *decoder);
 void fn_808f1a00(H264Decoder *decoder);
 void h264mp_finish_picture(H264Decoder *decoder, unsigned char idr, unsigned short frame_num);
 void fn_808f9e60(H264Decoder *decoder);
@@ -233,7 +233,7 @@ int h264mp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
         new_picture = fn_808fada8(frame_num, nal_ref_idc, &order, &decoder->order, slice, poc_type, nal_unit_type, idr_pic_id,
                                   field_pic_flag, bottom_field_flag);
         if (new_picture && decoder->dropped_b_count) {
-            fn_808f12b0(decoder);
+            h264mp_end_of_picture(decoder);
             decoder->display->display_from_pool = 0;
             h264mp_finish_picture(decoder, idr, frame_num);
             decoder_dma_wait(decoder->dma[2]);
@@ -242,7 +242,7 @@ int h264mp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
         if (new_picture && decoder->mb_count) {
             if (decoder->mb_count < sps->max_mb_addr + 1) {
                 h264mp_conceal_picture(decoder);
-                fn_808f12b0(decoder);
+                h264mp_end_of_picture(decoder);
                 fn_808f1a00(decoder);
             }
             h264mp_finish_picture(decoder, idr, frame_num);
@@ -362,7 +362,7 @@ int h264mp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
     decoder->slice_number++;
     decoder_dma_wait(decoder->dma[(unsigned char)(7 - decoder->batch_toggle)]);
     if (decoder->mb_count == sps->max_mb_addr + 1) {
-        fn_808f12b0(decoder);
+        h264mp_end_of_picture(decoder);
         fn_808f1a00(decoder);
         decoder->pic_struct = 255;
     }

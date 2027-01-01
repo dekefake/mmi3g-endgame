@@ -1463,7 +1463,7 @@
 808f05e0 h264mp_copy_rows
 808f06d0 fn_808f06d0
 808f1100 h264mp_release_current_buffer
-808f12b0 fn_808f12b0
+808f12b0 h264mp_end_of_picture
 808f1668 fn_808f1668
 808f16c0 h264mp_extend_lines
 808f1a00 fn_808f1a00
@@ -1532,6 +1532,7 @@
 808fa110 h264mp_init_mb_group
 808fa258 fn_808fa258
 808fa590 h264mp_wrap_frame_nums
+808fa7f4 h264mp_output_next
 808faac8 h264mp_flush_output
 808fada8 fn_808fada8
 808faf24 h264mp_start_picture
