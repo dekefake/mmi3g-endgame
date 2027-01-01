@@ -195,7 +195,8 @@ decoder for the DM642 with hand-written C64x kernels. It decodes CABAC streams w
   in all, shared with audio) and 6 MB from `heap_video`. When that fails, every `process` call fails.
 - A NAL is decoded when the next start code is in the buffer, or when the host packet is complete (`packet_left` 0): the
   host has to send an access unit as one packet, as Android Auto does. Otherwise the call consumes nothing and sets the
-  low-water mark to what is there, so the task waits for more data.
+  low-water mark to what is there, so the task waits for more data. A picture cut into several packets is decoded half
+  when the task's read ends at a cut, and the picture stays wrong until the next key frame.
 - The task drains the decoder whenever no data has come for 100 ms: it runs it with `flush` set. A CarPlay phone sends
   pictures only when its screen changes, so this happens in the middle of a stream. The glue keeps the reference
   pictures then; resetting c64avc there left the picture standing until the next key frame, which such a phone hardly
