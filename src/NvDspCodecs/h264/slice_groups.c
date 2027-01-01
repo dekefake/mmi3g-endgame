@@ -7,86 +7,95 @@ void *memset(void *target, int value, unsigned size);
 
 int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bitstream *bits)
 {
-    SequenceParameterSet *sps = pps->sps;
-    unsigned char *map = pps->slice_group_map;
     unsigned char type;
-    unsigned short total = sps->total_mbs;
+    int group;
+    unsigned char *base;
+    unsigned short start;
+    SequenceParameterSet *sps = pps->sps;
     unsigned *data = decoder->bits->data;
     unsigned position = decoder->bits->position;
-    unsigned char groups = pps->num_slice_groups;
-    unsigned short width = sps->width_in_mbs;
     unsigned short height = sps->height_in_mbs;
+    unsigned short width = sps->width_in_mbs;
+    unsigned char *map = pps->slice_group_map;
+    unsigned short total = sps->total_mbs;
+    unsigned char groups = pps->num_slice_groups;
 
     pps->slice_group_map_type = 255;
     if (groups >= 2) {
-        memset(pps->slice_group_map, 0, total);
+        memset(map, 0, total);
         type = NEXT_UE();
         pps->slice_group_map_type = type;
         switch (type) {
         case 0: {
-            unsigned short filled = 0, start = 0;
-            unsigned char group;
-            unsigned short run;
-            short left;
+            unsigned char id;
             unsigned char *target;
+            short left;
+            unsigned short run;
+            unsigned short filled;
 
-            for (group = 0; group <= groups - 1 && sps->total_mbs > start; group++) {
-                    run = NEXT_UE() + 1;
-                    if (run > height * width)
-                        H264(error)(ERROR_SLICE_GROUPS, decoder);
-                    memset(map + start, group, run);
-                    filled += run;
-                    start += run;
-                }
-            target = map + filled;
+            base = map;
+            start = 0;
+            filled = 0;
+            for (id = 0; id <= groups - 1 && sps->total_mbs > start; id++) {
+                run = NEXT_UE() + 1;
+                if (run > height * width)
+                    H264(error)(ERROR_SLICE_GROUPS, decoder);
+                memset(base + start, id, run);
+                filled += run;
+                start += run;
+            }
             left = sps->total_mbs - filled;
+            target = map + filled;
             while (left > 0) {
                 unsigned short count = filled < left ? filled : left;
                 unsigned char i;
 
                 for (i = 0; i < count; i++)
-                    target[i] = map[i];
+                    target[i] = base[i];
                 left -= count;
                 target += count;
             }
             break;
         }
         case 1: {
-            unsigned short row, column;
+            unsigned short column;
+            unsigned short row;
+            int num_groups = groups;
 
             for (row = 0; row < height; row++) {
-                unsigned char group = (row * groups >> 1) % groups;
+                unsigned char id = (row * num_groups >> 1) % num_groups;
 
                 for (column = 0; column < width; column++) {
-                    *map++ = group;
-                    group++;
-                    if (group == groups)
-                        group = 0;
+                    *map++ = id++;
+                    if (id == num_groups)
+                        id = 0;
                 }
             }
             break;
         }
         case 2: {
+            int last = groups - 2;
             unsigned short top_left[8], bottom_right[8];
-            int group;
 
-            memset(map, groups - 1, total);
+            memset(map, last + 1, total);
             for (group = 0; group < groups - 1; group++) {
                 top_left[group] = NEXT_UE();
                 bottom_right[group] = NEXT_UE();
             }
-            for (group = groups - 2; group >= 0; group--) {
-                unsigned short top = top_left[group] / width;
-                unsigned short bottom = bottom_right[group] / width;
-                unsigned short left = top_left[group] - top * width;
-                unsigned short right = bottom_right[group] - bottom * width;
-                unsigned char *target = map + top_left[group];
+            for (group = last; group >= 0; group--) {
+                unsigned short top, bottom, left, right;
                 unsigned row, column;
+                unsigned char *target;
 
+                bottom = bottom_right[group] / width;
+                top = top_left[group] / width;
+                left = top_left[group] - top * width;
+                target = map + top_left[group];
+                right = bottom_right[group] - bottom * width;
                 for (row = top; row <= bottom; row++) {
                     for (column = left; column <= right; column++)
                         *target++ = group;
-                    target += width + left - right - 1;
+                    target += left + width - right - 1;
                 }
             }
             break;
@@ -100,8 +109,9 @@ int H264(parse_slice_groups)(H264Decoder *decoder, PictureParameterSet *pps, Bit
             break;
         case 6: {
             unsigned short count;
-            unsigned char length = H264(ceil_log2)((unsigned short)(groups - 1));
+            unsigned char length;
 
+            length = H264(ceil_log2)((unsigned short)(groups - 1));
             for (count = NEXT_UE() + 1; count != 0; count--)
                 *map++ = H264(read_bits)(bits, length);
             break;
