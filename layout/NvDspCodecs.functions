@@ -975,7 +975,7 @@
 80929c40 420 src/NvDspCodecs/h264/default_list.c .text 4.32 -o2 -ml3 -mt -mi10
 8092a060 4b8 src/NvDspCodecs/h264/default_list_fill.c .text 4.32 -o2 -ml3 -mt -mi10
 8092a520 380 src/NvDspCodecs/h264/slice_group_map.c .gap=_h264bp_update_slice_group_map 4.32 -o2 -ml3 -mt -mi10
-8092a8a0 778 src/NvDspCodecs/h264/slice_groups.c .gap=_h264bp_parse_slice_groups 4.32 -o2 -ml3 -mt -mi10
+8092a8a0 778 src/NvDspCodecs/h264/slice_groups.c .text=_h264bp_parse_slice_groups 4.32 -o2 -ml3 -mt -mi10
 8092b018 18 src/NvDspCodecs/h264/slice_groups.c .text=_h264bp_bit_length 4.32 -o2 -ml3 -mt -mi10
 8092b040 1a0 src/NvDspCodecs/h264/edge_rows.c .text 4.32 -o2 -ml3 -mt -mi10
 8092b1e0 294 src/NvDspCodecs/h264/pcm_mb.c .gap=_h264bp_read_pcm_mb 4.32 -o2 -ml3 -mt -mi10
@@ -1155,7 +1155,7 @@
 80990160 94 src/NvDspCodecs/h264/deblock_params.c .text 4.32 -o2 -ml3 -mt -mi10
 80990200 1c4 src/NvDspCodecs/h264/skip_mb.c .gap=_h264bp_skip_mb 4.32 -o2 -ml3 -mt -mi10
 809905e0 1a0 src/NvDspCodecs/h264/qp.c .text 4.32 -o2 -ml3 -mt -mi10
-80990780 720 src/NvDspCodecs/h264/p_slice_mbs.c .gap=_h264bp_decode_p_mbs 4.32 -o2 -ml3 -mt -mi10
+80990780 720 src/NvDspCodecs/h264/p_slice_mbs.c .text=_h264bp_decode_p_mbs 4.32 -o2 -ml3 -mt -mi10
 80990ea0 4dc src/NvDspCodecs/h264/intra_mb.c .gap=_h264bp_decode_intra_mb 4.32 -o2 -ml3 -mt -mi10
 80991380 a0 src/NvDspCodecs/h264/intra_4x4_modes.c .text 4.32 -o2 -ml3 -mt -mi10
 80998900 620 src/NvDspCodecs/h264mp/p_slice_cavlc_mp.c .text 4.32 -o2 -ml3 -mt
