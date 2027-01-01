@@ -376,13 +376,13 @@ static void source_tick(uint64_t now)
 	int late;
 
 	pthread_mutex_lock(&g.src_lock);
-	late = g.src_ask_ms && now - g.src_ask_ms > (g.src_loading ? SRC_LOAD_MS : SRC_WAIT_MS);
+	late = g.src_ask_ms && (int64_t)(now - g.src_ask_ms) > (g.src_loading ? SRC_LOAD_MS : SRC_WAIT_MS);
 	pthread_mutex_unlock(&g.src_lock);
 	if (late) {
 		source_fail("the MMI did not start the player");
 		hmi_say("SRC 0\n");
 	}
-	if (g.media_flow && now - g.media_ms > SILENT_MS) {
+	if (g.media_flow && (int64_t)(now - g.media_ms) > SILENT_MS) {
 		g.media_flow = 0;
 		player_playing(0);
 		audio_end(AUDIO_MEDIA);

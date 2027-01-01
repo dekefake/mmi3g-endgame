@@ -133,12 +133,17 @@ With an iPhone 14, iOS 26.7.2, on 2027-01-01, by a user who had merged this into
 Playing appear, the MMI's controls work, and the next-track key changes the track. Two faults:
 
 - The picture froze after a while, with the session going on. The improved DSP image stopped decoding High after a pause
-  of over 100 ms or with pictures over 128 KB. Fixed; in the emulator a simulated iPhone shows the freeze without the
-  fix and not with it. The fix has not run with a real iPhone.
-- The sound stuttered. The cause is not known: `/tmp/cpd.log` has loss, jitter and CPU load every 5 s.
+  of over 100 ms or with pictures over 128 KB. Fixed, and confirmed with the same iPhone.
+- The sound clicked about once a second. `source_tick` compared a time taken before the newest sound packet's with it,
+  unsigned, so a packet in between looked like an endless silence: `cpd` ended the music, dropped what was buffered and
+  started again (`player: phone paused` and `phone plays` within a few ms in `/tmp/cpd.log`). Fixed: in the emulator a
+  1 kHz tone had 30 to 41 clicks in 26 to 48 s without the fix, and up to 4 short silences in 35 s with it, which
+  come with late packets from the simulated iPhone. The fix has not run with a real iPhone.
+
+The same user saw the MMI icon work and the layout follow the left- or right-hand drive setting.
 
 With a simulated iPhone in the emulator, on 2027-01-01: pairing and its refusal, both signatures (throwaway identity),
 picture on the DSP's own code, music, the icon's data, every mapped key, leaving to the radio and back, unplugging.
 
-Not checked: the icon on a phone, Siri, calls, the microphone, position, keys on the error screen, and the CI job for the
+Not checked: Siri, calls, the microphone, position, keys on the error screen, and the CI job for the
 identity card.
