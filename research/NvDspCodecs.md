@@ -394,13 +394,11 @@ Words that differ of the function's length, best draft:
 | `h264bp_extend_side` | 2 of 208 words, entry copies of the chroma loop swapped; 960 statement orders, 1,536 declaration orders, pragmas, indexed loops and other stride types tried, also eight more places of the output copies; 1,800 more forms |
 | 0x8092fac0 (storing macroblocks), `h264bp_init_output_window` | drafts in `dsp-neon-main-rest`: 265 of 349 at the exact length (the byte index at the end is folded into the shift), 197 of 253, one word too long; block orders and conditional forms tried |
 | `h264mp_deblock_edge_h`, `h264bp_deblock_edge_h` | one source for both, in `dsp-neon-deblock`: 175 of 184 at the exact length, 117 at 183; `alpha_offset`/`alpha_table` in `a13`/`a14` and two pairs of spill slots swapped; 22,000 forms |
-| `h264mp_deblock_edge_v`, `h264bp_deblock_edge_v` | drafts in `dsp-neon-deblock`: 312 of 352 with nine parameters and the image's frame (2,900 forms), 85 of 168 (5,100 forms) |
-| `h264bp_deblock_mb` | draft in `dsp-neon-deblock`: 147 of 296, the second half matches; with `qp_clip` in a register from the start `tables` loses `b13`; 3,300 forms |
+| `h264mp_deblock_edge_v` | 23 of 352 words, all stack slots right (`dsp-opus-deblock`); Baseline's is matched (`deblock_edge_v.c`) |
 | `h264mp_deblock_fetch_row` | draft in `dsp-neon-deblock`: 69 of 179, `a14` and `a15` swapped; 2,700 forms |
 | `h264mp_get_implicit_weights` | 2 of 266 words: the image loads `(0)` of `&top_field_order_cnt` before the loop and `(4)` at its end, ours post-increments; 60 forms tried, those without the increment hoist the bottom count; 2,500 more forms |
 | 0x8099b368 (`ih264d_get_mb_info_cavlc_mbaff`) | draft in `dsp-opus-stuck-2`: 4 of 199, the order of four `lddw` in the epilogue (8 with the right epilogue); 8,700 more forms of split declarations and restore orders |
 | 0x8097bee0 (`ih264d_parse_pmb_cabac`) | draft in `dsp-opus-main-mb`: 12 of 344, same instructions: the start wants `restrict` on `cur_mb_info`, the end the store order of a plain pointer; a `restrict` alias does nothing |
-| 0x809998c0 (`ih264d_parse_pmb_cavlc`) | draft in `dsp-opus-main-mb`: 459 words for 458, a reload of the inner counter and one `mvkh`; an older draft has the length only through a wrong type; store orders, `restrict` subsets, loop counters tried |
 | 0x8097f278 (`ih264d_get_mb_info_cabac_mbaff`) | draft in `dsp-opus-main-mb`: 32 of 418: the image computes `top_mb` with `and` and `sub`, ours with `mvk` and `andn`; 220 forms of that expression |
 | 0x8097e9e0 (`ih264d_get_cabac_context_mbaff`) | draft in `dsp-opus-main-mb`: 244 of 550 at the exact length, nearly the same instructions, other registers; 15,000 forms |
 | 0x809d59e0 (`ih264d_compute_bs_non_mbaff`) | draft in `dsp-opus-main-mb`: exact length, 24 other instructions, the form of the reference pointers; 700 forms of them, 15,000 of the rest |
@@ -421,7 +419,6 @@ Words that differ of the function's length, best draft:
 | `h264mp_get_frame` | drafts in `dsp-neon-layout-3`: 220 of 296, and one with the image's 40-byte frame. As in `h264bp_get_frame` the image reads `handle->decoder` twice and loads a value signed for the interleaved format |
 | `h264mp_inter_predict` | draft in `dsp-opus-stuck-2`: 247 of 533 at the exact length: `dst_stride` gets `a15` before `dx`; `case` order, parameter types of the callees, 9,000 forms of the loop head |
 | `h264mp_store_mbs` (0x80961540, `ih264d_transfer_mb_group_data` with DMA) | draft in `dsp-opus-stuck-2`: 650 words for 645; the image reloads `mbaff` from the stack at each use, ours keeps it in `b11`; 1,700 forms of the shifts, DMA prototypes, return type |
-| 0x809056c0 (Main's `edge_rows_mp.c`) | draft in `dsp-neon-setup`: 9 of 514 at the exact length; an empty function of 3 words follows it at 0x80905ec8 |
 | `h264bp_inter_predict` | draft in `dsp-neon-setup` with 198 words different |
 | 0x8098d8a0, 0x8098fda0 | drafts in `dsp-opus-base-mb`: 6 of 136 (stores of `position.y` and `position.x` and `a7`/`a8` swapped; 17,000 orders, places and types), 85 of 147 (copy of `mb_addr` in `a8`, order of the last stores; 34,000 forms) |
 | `aac_alg_moved` | draft in `dsp-opus-aac-2`: 22 of 139; the last call has to share `config` in `a12`, `tables` and `i` swapped, the zero for `used` in `b5`, not `a5`; 10,000 forms |
