@@ -133,9 +133,12 @@ With an iPhone 14, iOS 26.7.2, on 2027-01-01, by a user who had merged this into
 Playing appear, the MMI's controls work, and the next-track key changes the track. Two faults:
 
 - The picture froze after a while, with the session going on. The improved DSP image stopped decoding High after a pause
-  of over 100 ms or with pictures over 128 KB, both of which CarPlay's still screens have. Reproduced in the DSP
-  emulator; the fix has not run with an iPhone.
+  of over 100 ms or with pictures over 128 KB. Fixed; in the emulator a simulated iPhone shows the freeze without the
+  fix and not with it. The fix has not run with a real iPhone.
 - The sound stuttered. The cause is not known: `/tmp/cpd.log` has loss, jitter and CPU load every 5 s.
+
+With a simulated iPhone in the emulator, on 2027-01-01: pairing and its refusal, both signatures (throwaway identity),
+picture on the DSP's own code, music, the icon's data, every mapped key, leaving to the radio and back, unplugging.
 
 Not checked: the icon on a phone, Siri, calls, the microphone, position, keys on the error screen, and the CI job for the
 identity card.
