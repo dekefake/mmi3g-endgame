@@ -21,18 +21,19 @@ void h264bp_read_pcm_mb(H264Decoder *decoder, MacroblockInfo *mb, int index)
         bits->position = (bits->position + 8) & ~7;
     decoder->left_luma_counts = PCM_COUNTS;
     decoder->left_chroma_counts = PCM_COUNTS;
-    counts = (LumaCounts *)((int)decoder->luma_counts + mb_x * 16);
-    above = (int *)((int)decoder->above_luma_counts + mb_x * 4);
+    mb->coded_block_pattern = 255;
     saved = (int *)((int)decoder->saved_above_luma_counts + mb_x * 4);
+    above = (int *)((int)decoder->above_luma_counts + mb_x * 4);
+    counts = (LumaCounts *)((int)decoder->luma_counts + mb_x * 16);
     decoder->saved_left_luma_counts[0] = decoder->left_luma_counts;
     decoder->saved_left_chroma_counts[0] = decoder->left_chroma_counts;
-    mb->coded_block_pattern = 255;
     decoder->above_chroma_counts[mb->position.x] = decoder->chroma_counts[0];
-    luma = decoder->pcm_samples[decoder->pcm_index] = decoder->coefficient_bytes + decoder->coefficient_position;
-    decoder->pcm_index++;
-    decoder->coefficient_position += 384;
+    luma = &decoder->coefficient_bytes[decoder->coefficient_position];
+    decoder->pcm_samples[decoder->pcm_index] = luma;
+    decoder->pcm_index += 1;
     cb = luma + 256;
     cr = luma + 320;
+    decoder->coefficient_position += 384;
     for (i = 16; i; i--) {
         for (j = 0; j < 16; j++)
             luma[j] = h264bp_read_bits(bits, 8);

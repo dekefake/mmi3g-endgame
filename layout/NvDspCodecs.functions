@@ -979,8 +979,7 @@
 8092a8a0 778 src/NvDspCodecs/h264/slice_groups.c .text=_h264bp_parse_slice_groups 4.32 -o2 -ml3 -mt -mi10
 8092b018 18 src/NvDspCodecs/h264/slice_groups.c .text=_h264bp_bit_length 4.32 -o2 -ml3 -mt -mi10
 8092b040 1a0 src/NvDspCodecs/h264/edge_rows.c .text 4.32 -o2 -ml3 -mt -mi10
-8092b1e0 294 src/NvDspCodecs/h264/pcm_mb.c .gap=_h264bp_read_pcm_mb 4.32 -o2 -ml3 -mt -mi10
-8092b474 f0 src/NvDspCodecs/h264/pcm_mb.c .text=_h264bp_copy_pcm_mb 4.32 -o2 -ml3 -mt -mi10
+8092b1e0 384 src/NvDspCodecs/h264/pcm_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 8092b580 71c src/NvDspCodecs/h264/sei.c .text 4.32 -o2 -ml3 -mt -mi10
 8092bca0 7c src/NvDspCodecs/h264/ceil_log2.c .text 4.32 -o2 -ml3 -mt -mi10
 8092bd20 790 src/NvDspCodecs/h264/vui.c .text 4.32 -o2 -ml3 -mt -mi10
