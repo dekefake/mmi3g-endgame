@@ -97,7 +97,7 @@ int nv_es_read_video(NvEsDmx *d, NvEsPkt *p)
         p->pts = (long long)((double)dts / (double)d->scale[p->type] * 1000000.0);
         d->pos[p->type] = p->pts;
         if (p->type == 0) {
-            if (d->hdr && (p->seq == 0 || (d->type[0] == 2 && !(flags & 1)))) {
+            if (d->hdr) {
                 if (p->len + d->hdr_len > p->cap) {
                     p->data = (unsigned char *)nv_realloc(p->data, p->len + d->hdr_len);
                     if (!p->data)
@@ -107,6 +107,9 @@ int nv_es_read_video(NvEsDmx *d, NvEsPkt *p)
                 memmove(p->data + d->hdr_len, p->data, p->len);
                 memcpy(p->data, d->hdr, d->hdr_len);
                 p->len += d->hdr_len;
+                delete[] d->hdr;
+                d->hdr = 0;
+                d->hdr_len = 0;
             }
             if (d->type[0] == 2 && p->len > 4) {
                 unsigned char *q = p->data;

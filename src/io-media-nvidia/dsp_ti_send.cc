@@ -168,10 +168,7 @@ int dsp_send_data(DspWatch *w, DspCodec *c, const void *src, unsigned int len, b
         iom_dbg_line(line, sprintf(line, "t=%ld send type=%x len=%u valid=%d ts=%d sent=%u first=%d\n", time(0), c->type,
                                    len, valid, valid ? ts : 0, c->s.x94, c->s.x98));
     }
-    int at = c->s.x94;
     c->s.x94 += len;
-    if (c->type != 0x1000)
-        at = c->s.x94;
     if (c->s.x98) {
         c->s.x98 = 0;
         dsp_codec_cmd(w, c, 0, 11, 0, 0);
@@ -181,7 +178,7 @@ int dsp_send_data(DspWatch *w, DspCodec *c, const void *src, unsigned int len, b
         hdr[1] = 8;
         dsp_ring_write(w, c, &pos, (const char *)hdr, 8);
         dsp_ring_write(w, c, &pos, (const char *)&ts, 4);
-        dsp_ring_write(w, c, &pos, (const char *)&at, 4);
+        dsp_ring_write(w, c, &pos, (const char *)&c->s.x94, 4);
     }
     hdr[0] = 1;
     hdr[1] = len;
