@@ -1445,6 +1445,7 @@
 808c3390 dc_high_motion_chroma_vlc_stages
 808c3400 var_808c3400
 808c3500 var_808c3500
+808ebf00 fn_808ebf00
 808ec9a0 fn_808ec9a0
 808ecc40 h264mp_error
 808ecd48 h264mp_decode_slice
@@ -1462,7 +1463,7 @@
 808f05e0 h264mp_copy_rows
 808f06d0 fn_808f06d0
 808f1100 h264mp_release_current_buffer
-808f12b0 fn_808f12b0
+808f12b0 h264mp_end_of_picture
 808f1668 fn_808f1668
 808f16c0 h264mp_extend_lines
 808f1a00 fn_808f1a00
@@ -1525,12 +1526,15 @@
 808f9744 h264mp_fetch_ready_frame
 808f98b0 h264mp_get_implicit_weights
 808f9cd8 h264mp_form_pred_weight_matrix
+808f9e60 fn_808f9e60
 808f9ff0 h264mp_frames_for_level
 808fa068 h264mp_sps_changed
 808fa110 h264mp_init_mb_group
 808fa258 fn_808fa258
 808fa590 h264mp_wrap_frame_nums
+808fa7f4 h264mp_output_next
 808faac8 h264mp_flush_output
+808fada8 fn_808fada8
 808faf24 h264mp_start_picture
 808fb3a8 h264mp_mark_reference
 808fb5f8 h264mp_picture_order_count
@@ -1564,6 +1568,7 @@
 808ff56c fn_808ff56c
 808ff820 fn_808ff820
 808fff24 h264mp_copy_plane
+808fffe0 fn_808fffe0
 809001d0 h264mp_abort_decode
 80900200 h264mp_decode_gaps_in_frame_num
 80900560 h264mp_arena_alloc

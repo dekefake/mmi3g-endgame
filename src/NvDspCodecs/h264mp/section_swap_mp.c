@@ -40,7 +40,7 @@ void fn_808ec9a0(H264Decoder *decoder, int slice_type)
     unsigned char load_entropy;
     unsigned char load_direct;
 
-    state = (OverlayState *)(decoder->unknown_54c + 1);
+    state = (OverlayState *)(decoder->unknown_54d);
     slice = decoder->slice;
     load_mbaff = 0;
     entropy = decoder->pps->entropy_coding_mode_flag;
@@ -66,13 +66,13 @@ void fn_808ec9a0(H264Decoder *decoder, int slice_type)
         load_mbaff = 1;
         state->mbaff = slice->mbaff_frame_flag;
     }
-    if (slice_type == 1 && slice->unknown_2b[0] != state->direct) {
-        state->direct = slice->unknown_2b[0];
+    if (slice_type == 1 && slice->direct_spatial_mv_pred_flag != state->direct) {
+        state->direct = slice->direct_spatial_mv_pred_flag;
         load_direct = 1;
     }
     dma = decoder->dma[2];
     if (load_direct) {
-        if (slice->unknown_2b[0]) {
+        if (slice->direct_spatial_mv_pred_flag) {
             copy.source = records[OVERLAY_DIRECT_SPATIAL].source;
             copy.size = records[OVERLAY_DIRECT_SPATIAL].size;
             copy.target = records[OVERLAY_DIRECT_SPATIAL].target;

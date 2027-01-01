@@ -97,7 +97,7 @@ void h264mp_overlay_start_slice(H264Decoder *decoder, int slice_type, unsigned c
     int *reload = decoder->unknown_574;
     OverlayRecord *records = (OverlayRecord *)((MemoryRecord *)decoder->memory_records)[4].base + 1;
     unsigned char entropy = pps->entropy_coding_mode_flag;
-    unsigned char *state = decoder->unknown_54c + 1;
+    unsigned char *state = decoder->unknown_54d;
     MainSliceHeader *slice = decoder->slice;
     void *dma;
     unsigned char previous_type = state[0];
@@ -188,7 +188,7 @@ void h264mp_overlay_finish_slice(H264Decoder *decoder, int slice_type, unsigned 
 {
     OverlayCopy copy;
     unsigned char load_direct = 0;
-    unsigned char *state = decoder->unknown_54c + 1;
+    unsigned char *state = decoder->unknown_54d;
     MainSliceHeader *slice = decoder->slice;
     OverlayRecord *records = (OverlayRecord *)((MemoryRecord *)decoder->memory_records)[4].base + 1;
     void (*flush)(void *address, unsigned short size, int mode, int wait);
@@ -199,14 +199,14 @@ void h264mp_overlay_finish_slice(H264Decoder *decoder, int slice_type, unsigned 
         *decoder->unknown_574 = 0;
         load_direct = 1;
     }
-    if (slice_type == 1 && state[3] != slice->unknown_2b[0]) {
-        state[3] = slice->unknown_2b[0];
+    if (slice_type == 1 && state[3] != slice->direct_spatial_mv_pred_flag) {
+        state[3] = slice->direct_spatial_mv_pred_flag;
         load_direct = 1;
     }
     copy.count = 1;
     if (load_direct) {
         dma = decoder->dma[2];
-        if (slice->unknown_2b[0]) {
+        if (slice->direct_spatial_mv_pred_flag) {
             copy.source = records[OVERLAY_DIRECT_SPATIAL].source;
             copy.target = records[OVERLAY_DIRECT_SPATIAL].target;
             copy.size = records[OVERLAY_DIRECT_SPATIAL].size;

@@ -120,8 +120,8 @@ struct H264Decoder {
     unsigned char *batch_cb;
     unsigned char *batch_cr;
     unsigned char *unknown_f4;
-    unsigned char unknown_f8[4];
-    int unknown_fc;
+    const void *unknown_f8;
+    const void *unknown_fc;
     const void *cavlc_tables[6];
     const struct CodecTables *tables;
     int chroma_counts[2];
@@ -176,10 +176,12 @@ struct H264Decoder {
     unsigned char unknown_2e4[4];
     unsigned char *unknown_2e8;
     struct BufferPool *buffers;
-    FrameState *frame;
+    struct MainFrameState *frame;
     unsigned char current[44];
     void *current_motion;
-    unsigned char unknown_324[39];
+    unsigned char unknown_324[36];
+    unsigned short slice_number;
+    unsigned char unknown_34a;
     unsigned char buf_id;
     unsigned char num_buffers;
     unsigned char unknown_34d[3];
@@ -211,7 +213,9 @@ struct H264Decoder {
     unsigned char *unknown_3ac;
     unsigned char *unknown_3b0;
     unsigned char *unknown_3b4;
-    unsigned char unknown_3b8[26];
+    unsigned char batch_toggle;
+    unsigned char unknown_3b9;
+    unsigned char unknown_3ba[24];
     unsigned short batch_luma_width;
     unsigned short batch_chroma_width[2];
     MvPred *mv_cur;
@@ -273,7 +277,10 @@ struct H264Decoder {
     unsigned char cur_mb_fld_dec_flag;
     unsigned char unknown_545[3];
     unsigned char *unknown_548;
-    unsigned char unknown_54c[8];
+    unsigned char unknown_54c;
+    unsigned char unknown_54d[4];
+    unsigned char overlay_enabled;
+    unsigned char unknown_552[2];
     unsigned char *unknown_554;
     unsigned char *unknown_558;
     unsigned char unknown_55c[9];
@@ -306,6 +313,7 @@ struct H264Decoder {
     struct MainDisplayState *display;
     int frame_rate;
     unsigned char num_ref_idx_active;
-    unsigned char unknown_5e9[3];
+    unsigned char dropped_b_count;
+    unsigned char unknown_5ea[2];
     int *unknown_5ec;
 };

@@ -25,17 +25,14 @@ void h264bp_release_current_buffer(H264Decoder *decoder)
 void h264bp_end_of_picture(H264Decoder *decoder)
 {
     SliceHeader *slice = decoder->slice;
-    FrameState *frame;
     BufferPool *pool;
-    BufferStatus status;
-    const unsigned char *display_counts;
-    int displayed;
-    int keep;
-    unsigned char buf_id;
-    unsigned char references;
+    unsigned char references = 0;
     unsigned char displays;
-    int display_id;
-    int previous_id;
+    const unsigned char *display_counts;
+    FrameState *frame;
+    unsigned char buf_id;
+    unsigned display_id;
+    BufferStatus status;
 
     h264bp_release_gap_entries(decoder);
     pool = decoder->buffers;
@@ -43,16 +40,14 @@ void h264bp_end_of_picture(H264Decoder *decoder)
         decoder->frame->poc = 0;
         h264bp_flush_output(decoder);
     }
-    displayed = decoder->frame_type & decoder->frame->coding_types;
-    references = slice->nal_ref_idc != 0;
-    if (!displayed || slice->nal_unit_type == 5) {
-        buf_id = decoder->buf_id;
+    references += (slice->nal_ref_idc != 0);
+    if (!(decoder->frame->coding_types & decoder->frame_type) || slice->nal_unit_type == 5) {
         references++;
-        keep = 1;
+        display_id = decoder->buf_id;
     } else {
-        buf_id = decoder->buf_id;
-        keep = 0;
+        display_id = NO_BUFFER;
     }
+    buf_id = decoder->buf_id;
     pool->state->params->in->buf_id = buf_id;
     pool->state->params->in->references = references;
     display_counts = *decoder->display_counts;
@@ -62,24 +57,16 @@ void h264bp_end_of_picture(H264Decoder *decoder)
         displays = display_counts[decoder->sei->pic_struct * 3];
     pool->state->params->in->displays = displays;
     pool->fxns->control(pool, BUFFER_ACQUIRE, &status);
-    if (displayed) {
-        display_id = NO_BUFFER;
-        previous_id = NO_BUFFER;
-    }
-    if (keep) {
-        display_id = buf_id;
-        previous_id = NO_BUFFER;
-    }
-    if (display_id == previous_id)
+    if (display_id == NO_BUFFER)
         pool->fxns->control(pool, BUFFER_RELEASE_REF, &status);
-    h264bp_add_pending(decoder, display_id, decoder->frame->poc + decoder->poc_offset, decoder->frame->frame_num);
+    h264bp_add_pending(decoder, display_id, decoder->poc_offset + decoder->frame->poc, decoder->frame->frame_num);
     h264bp_output_next(decoder);
     frame = decoder->frame;
     frame->width = decoder->display_width;
     frame->height = decoder->display_height;
     frame->luma_offset = decoder->luma_crop_offset;
-    frame->marking = 0;
     frame->chroma_offset = decoder->chroma_crop_offset;
+    frame->marking = 0;
     decoder->status.picture_decoded = 1;
     if (slice->picture_released)
         h264bp_error(31, slice->decoder);

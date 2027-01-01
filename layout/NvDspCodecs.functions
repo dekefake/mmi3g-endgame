@@ -747,7 +747,7 @@
 80893040 40 src/NvDspCodecs/mixer/NvMixer_AudioUtils.c .cinit --symdebug:none -o3
 80893140 30 src/NvDspCodecs/drivers/mcasp_md.c .cinit --mem_model:code=far
 808ec9a0 2a0 src/NvDspCodecs/h264mp/section_swap_mp.c .text=_fn_808ec9a0 4.32 -o2 -ml3 -mt
-808ecc40 108 src/NvDspCodecs/h264mp/error_mp.c .text 4.32 -o2 -ml3 -mt
+808ecc40 111c src/NvDspCodecs/h264mp/slice_header_mp.c .text 4.32 -o2 -ml3 -mt
 808edd60 420 src/NvDspCodecs/h264mp/i_slice_data_mp.c .text 4.32 -o2 -ml3 -mt
 808ee180 a00 src/NvDspCodecs/h264mp/p_slice_data_mp.c .text 4.32 -o2 -ml3 -mt
 808eeb80 908 src/NvDspCodecs/h264mp/ref_pic_marking_mp.c .text 4.32 -o2 -ml3 -mt
@@ -759,8 +759,7 @@
 808f0518 60 src/NvDspCodecs/h264mp/bitstream_mp.c .text=_h264mp_skip_bits 4.32 -o2 -ml3 -mt
 808f0580 48 src/NvDspCodecs/h264mp/cabac_init_mp.c .text 4.32 -o2 -ml3 -mt
 808f05e0 3b8 src/NvDspCodecs/h264mp/copy_rows_mp.c .text 4.32 -o2 -ml3 -mt
-808f1100 1b0 src/NvDspCodecs/h264mp/release_buffer_mp.c .text 4.32 -o2 -ml3 -mt
-808f1668 48 src/NvDspCodecs/h264mp/picture_end_mp.c .text 4.32 -o2 -ml3 -mt
+808f1100 5b0 src/NvDspCodecs/h264mp/picture_end_mp.c .text 4.32 -o2 -ml3 -mt
 808f16c0 328 src/NvDspCodecs/h264mp/extend_border_mp.c .text 4.32 -o2 -ml3 -mt
 808f3620 4cc src/NvDspCodecs/h264mp/deblock_mb_mp.c .text 4.32 -o2 -ml3 -mt
 808f3b00 174 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_put_edge 4.32 -o2 -ml3 -mt
@@ -1178,9 +1177,7 @@
 8099dbc0 134 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_error 4.32 -o2 -ml3 -mt -mi10
 8099dcf4 cf4 src/NvDspCodecs/h264/slice_header.c .text=_h264bp_decode_slice 4.32 -o2 -ml3 -mt -mi10
 8099ea00 740 src/NvDspCodecs/h264/start_of_picture.c .gap=_h264bp_start_of_picture 4.32 -o2 -ml3 -mt -mi10
-8099f140 f4 src/NvDspCodecs/h264/picture_end.c .text=_h264bp_release_current_buffer 4.32 -o2 -ml3 -mt -mi10
-8099f234 2f4 src/NvDspCodecs/h264/picture_end.c .gap=_h264bp_end_of_picture 4.32 -o2 -ml3 -mt -mi10
-8099f528 48 src/NvDspCodecs/h264/picture_end.c .text=_fn_8099f528 4.32 -o2 -ml3 -mt -mi10
+8099f140 430 src/NvDspCodecs/h264/picture_end.c .text 4.32 -o2 -ml3 -mt -mi10
 8099f580 214 src/NvDspCodecs/h264/finish_picture.c .text 4.32 -o2 -ml3 -mt -mi10
 809a2c80 10 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_sub -o2 --symdebug:none -mt -mh
 809a2c90 150 src/NvDspCodecs/sbcenc/sbcenc.c .text=_sbcenc_crc8 -o2 --symdebug:none -mt -mh

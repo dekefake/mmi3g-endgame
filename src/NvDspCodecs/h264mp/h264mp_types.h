@@ -59,7 +59,8 @@ typedef struct MainSliceHeader {
     unsigned char num_ref_idx_active[2];
     unsigned char unknown_29;
     unsigned char num_ref_idx_override_flag;
-    unsigned char unknown_2b[5];
+    unsigned char direct_spatial_mv_pred_flag;
+    void (*parse_mvdirect)(void);
     unsigned char redundant_pic_cnt;
     unsigned char unknown_31;
     unsigned char nal_ref_idc;
@@ -101,7 +102,13 @@ typedef struct MainFrameState {
     unsigned short chroma_offset;
     unsigned char unknown_20;
     unsigned char marking;
-    unsigned char unknown_22[38];
+    unsigned char unknown_22[14];
+    int poc;
+    int pic_num;
+    int frame_num;
+    int top_field_order_cnt;
+    int bottom_field_order_cnt;
+    int pic_order_cnt;
     unsigned char unknown_48;
     unsigned char unknown_49;
     unsigned char unknown_4a[2];
