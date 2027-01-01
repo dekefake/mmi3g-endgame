@@ -949,7 +949,7 @@
 80925644 644 src/NvDspCodecs/h264/h264bp_interface.c .gap=_h264bp_alloc 4.32 -o2 -ml3 -mt -mi10
 80925ca0 c28 src/NvDspCodecs/h264/buffer_setup.c .gap=_h264bp_init_state 4.32 -o2 -ml3 -mt -mi10
 809268c8 8 src/NvDspCodecs/h264/buffer_setup.c .text=_fn_809268c8 4.32 -o2 -ml3 -mt -mi10
-809268d0 1e4 src/NvDspCodecs/h264/buffer_setup.c .gap=_h264bp_create_buffer_pool 4.32 -o2 -ml3 -mt -mi10
+809268d0 1e4 src/NvDspCodecs/h264/buffer_setup.c .text=_h264bp_create_buffer_pool 4.32 -o2 -ml3 -mt -mi10
 80926ab4 21c src/NvDspCodecs/h264/buffer_setup.c .text=_h264bp_attach_motion 4.32 -o2 -ml3 -mt -mi10
 80926ce0 1cc src/NvDspCodecs/h264/nal_units.c .text 4.32 -o2 -ml3 -mt -mi10
 80926ec0 c4 src/NvDspCodecs/h264/start_code.c .text=_h264bp_trim_trailing_zeros 4.32 -o2 -ml3 -mt -mi10
