@@ -4,7 +4,10 @@
 #include <string.h>
 
 #include "avcc.h"
+#include "iap2/iap2_wire.h"
+#include "nav.h"
 #include "nmea.h"
+#include "route.h"
 #include "voice.h"
 
 static int failed;
@@ -154,11 +157,93 @@ static void test_mix(void)
 	check(m.len == VOICE_MIX, "a full mixer drops the rest");
 }
 
+static struct route route;
+static char said[600];
+
+static void say(const char *line)
+{
+	strcat(said, line);
+}
+
+static int route_says(uint16_t id, struct iap2_buf *b, const char *want)
+{
+	struct aa_nav nav;
+
+	said[0] = 0;
+	if (route_message(&route, id, b->data, b->len, &nav))
+		nav_lines(&nav, say);
+	iap2_buf_free(b);
+	iap2_buf_init(b);
+	if (strcmp(said, want))
+		printf("     said '%s', want '%s'\n", said, want);
+	return !strcmp(said, want);
+}
+
+static void turn(struct iap2_buf *b, int index, int type, int side, const char *road)
+{
+	iap2_put_u16(b, 0, 42);
+	iap2_put_u16(b, 1, index);
+	iap2_put_u8(b, 3, type);
+	iap2_put_string(b, 4, road);
+	iap2_put_u8(b, 8, side);
+}
+
+static void test_route(void)
+{
+	static const uint8_t left[] = { 0, 0, 0, 0, 0, 0, 2, 88 };
+	static const uint16_t list[] = { 300, 301 }, last[] = { 301 };
+	struct iap2_buf b;
+	struct aa_nav nav;
+	char road[200];
+	size_t i, bad = 0;
+
+	iap2_buf_init(&b);
+	route_reset(&route);
+	turn(&b, 300, 2, 0, "Main street");
+	check(route_says(ROUTE_MANEUVER, &b, ""), "a turn without a route says nothing");
+	iap2_put_u8(&b, 1, 1);
+	iap2_put_string(&b, 3, "Side road");
+	iap2_put_bytes(&b, 6, left, sizeof(left));
+	iap2_put_u32(&b, 7, 5400);
+	iap2_put_u32(&b, 10, 250);
+	iap2_put_u16_list(&b, 13, list, 2);
+	for (i = 0; i < b.len; i++)
+		route_message(&route, ROUTE_UPDATE, b.data, i, &nav);
+	route.state = 0;
+	check(route_says(ROUTE_UPDATE, &b, "NAVSTATUS 1\nNAVTURN 13,192 Main street\nNAVDIST 250\nNAVDEST 5400 600\n"
+			 "NAVROAD Side road\n"), "a route with its turn, distances and roads");
+	iap2_put_u32(&b, 10, 120);
+	check(route_says(ROUTE_UPDATE, &b, "NAVDIST 120\n"), "only what changed is sent");
+	iap2_put_bytes(&b, 13, NULL, 0);
+	check(route_says(ROUTE_UPDATE, &b, ""), "an empty turn list keeps the turn");
+	iap2_put_u32(&b, 10, 900);
+	iap2_put_u16_list(&b, 13, last, 1);
+	check(route_says(ROUTE_UPDATE, &b, ""), "a turn whose details are not there yet");
+	turn(&b, 301, 29, 0, "");
+	check(route_says(ROUTE_MANEUVER, &b, "NAVTURN 21,0,128,192 Exit 2\nNAVDIST 900\n"), "the second roundabout exit");
+	turn(&b, 301, 29, 1, "");
+	check(route_says(ROUTE_MANEUVER, &b, "NAVTURN 22,0,128,64 Exit 2\n"), "and on the left");
+	iap2_put_u8(&b, 1, 5);
+	check(route_says(ROUTE_UPDATE, &b, "NAVSTATUS 3\nNAVTURN 10,0 \n"), "rerouting");
+	for (i = 0; i < sizeof(road) - 2; i += 2)
+		memcpy(road + i, "\xc3\xb5", 3);
+	turn(&b, 301, 1, 0, road);
+	route_message(&route, ROUTE_MANEUVER, b.data, b.len, &nav);
+	iap2_buf_free(&b);
+	iap2_buf_init(&b);
+	for (i = 0; i < ROUTE_TURNS; i++)
+		bad += route.turn[i].index == 301 && strlen(route.turn[i].road) != 94;
+	check(!bad, "a long road name ends at a whole letter");
+	iap2_put_u8(&b, 1, 0);
+	check(route_says(ROUTE_UPDATE, &b, "NAVSTATUS 2\n") && route.next < 0, "the end of the route");
+}
+
 int main(void)
 {
 	test_avcc();
 	test_nmea();
 	test_pcm();
 	test_mix();
+	test_route();
 	return failed;
 }

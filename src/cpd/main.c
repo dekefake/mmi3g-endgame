@@ -28,8 +28,10 @@
 #include "focus.h"
 #include "gps.h"
 #include "iom.h"
+#include "nav.h"
 #include "nmea.h"
 #include "player.h"
+#include "route.h"
 #include "starter.h"
 #include "voice.h"
 
@@ -147,7 +149,9 @@ static struct {
 	int media_conn;
 	int play_held;
 
+	pthread_mutex_t phone_lock;
 	struct cpl_now_playing np;
+	struct route route;
 } g = { PTHREAD_MUTEX_INITIALIZER };
 
 static uint64_t now_ms(void)
@@ -683,20 +687,33 @@ static void on_location_wanted(void *user, int wanted)
 	g.location = wanted;
 }
 
+static void track_say(void)
+{
+	player_meta(g.np.title, g.np.artist, g.np.album, g.np.duration_ms / 1000);
+}
+
+static void position_say(void)
+{
+	player_position(iap2_now_playing_position(&g.np, (uint32_t)now_ms()) / 1000);
+}
+
 static void on_message(void *user, enum iap2_link link, uint16_t id, const uint8_t *body, size_t len)
 {
 	struct iap2_meta_report report;
+	struct aa_nav nav;
 
 	(void)user;
 	(void)link;
-	if (id != 0x5001)
-		return;
 	memset(&report, 0, sizeof(report));
-	if (iap2_now_playing_merge(&g.np, body, len, (uint32_t)now_ms(), &report) != 1)
-		return;
-	if (report.changed)
-		player_meta(g.np.title, g.np.artist, g.np.album, g.np.duration_ms / 1000);
-	player_position(iap2_now_playing_position(&g.np, (uint32_t)now_ms()) / 1000);
+	pthread_mutex_lock(&g.phone_lock);
+	if (route_message(&g.route, id, body, len, &nav) && g.announced)
+		nav_lines(&nav, hmi_send);
+	if (id == 0x5001 && iap2_now_playing_merge(&g.np, body, len, (uint32_t)now_ms(), &report) == 1) {
+		if (report.changed)
+			track_say();
+		position_say();
+	}
+	pthread_mutex_unlock(&g.phone_lock);
 }
 
 static void hmi_key(char type, int code, int a, int b)
@@ -990,12 +1007,18 @@ static void screen_tick(struct screen *s, struct airplay_server *airplay, uint64
 
 static void announce(void)
 {
+	struct aa_nav nav;
+
+	pthread_mutex_lock(&g.phone_lock);
 	g.announced = 1;
 	player_session(1);
 	focus_session(1);
 	avclock_active(1);
 	hmi_say("SESSION 1\n");
 	hmi_say("SHOW\n");
+	if (route_guidance(&g.route, &nav))
+		nav_lines(&nav, hmi_send);
+	pthread_mutex_unlock(&g.phone_lock);
 }
 
 static void run(struct airplay_server *airplay)
@@ -1060,6 +1083,8 @@ static int session(struct cp_mfi *mfi)
 	g.state = AIRPLAY_STATE_LISTENING;
 	g.ts_first = 0;
 	memset(&g.np, 0, sizeof(g.np));
+	route_reset(&g.route);
+	nav_reset();
 	feedrm_reset();
 	unlink(IOM_WANT_IDR);
 	unlink(IOM_PICTURE);
@@ -1207,6 +1232,7 @@ int main(int argc, char **argv)
 	pthread_mutex_init(&g.graph_lock, NULL);
 	pthread_mutex_init(&g.mix_lock, NULL);
 	pthread_mutex_init(&g.src_lock, NULL);
+	pthread_mutex_init(&g.phone_lock, NULL);
 	pthread_cond_init(&g.graph_cond, NULL);
 	pthread_condattr_init(&ca);
 	pthread_condattr_setclock(&ca, CLOCK_MONOTONIC);
