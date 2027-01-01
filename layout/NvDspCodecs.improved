@@ -3,6 +3,8 @@
 80794b20 1520 src/NvDspCodecs/transfer/NvTransferScheduler.c .text 5.1.0 -o2 -mu
 8079e840 1aa0 src/NvDspCodecs/mixer/av_mixer.c .text 5.1.0 -o2 -mu
 807a0be0 1260 src/NvDspCodecs/wrappers/mpeg2dec.c .text 5.1.0 -o2 -mu
+807a6bbc 174 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_memtab_alloc
+807a6ee4 144 src/NvDspCodecs/monitor/NvModule_Monitor.c .text=_memtab_free
 807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
 807ad900 1060 src/NvDspCodecs/drivers/mcbsp_md.c .text 5.1.0 -o2 -mu
 807b0620 e80 src/NvDspCodecs/wrappers/h264bpdec.c .text 5.1.0 -o2 -mu
