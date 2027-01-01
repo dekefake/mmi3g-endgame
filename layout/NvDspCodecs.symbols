@@ -1594,6 +1594,7 @@
 80904ce0 h264mp_init_default_list
 80905100 h264mp_fill_default_list
 809056c0 fn_809056c0
+80905ec8 fn_80905ec8
 80905ed4 fn_80905ed4
 809060bc fn_809060bc
 80907438 h264mp_copy_row_pairs
