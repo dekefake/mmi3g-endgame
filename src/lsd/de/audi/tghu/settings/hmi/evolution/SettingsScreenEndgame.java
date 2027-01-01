@@ -29,6 +29,8 @@ public class SettingsScreenEndgame {
         textCheckBoxWidget4.setModelID(110206);
         TextCheckBoxWidget textCheckBoxWidget5 = new TextCheckBoxWidget("Latin letters in cluster");
         textCheckBoxWidget5.setModelID(110207);
+        TextCheckBoxWidget textCheckBoxWidget6 = new TextCheckBoxWidget("Panel without joystick");
+        textCheckBoxWidget6.setModelID(110208);
         TextSubmenuWidget textSubmenuWidget2 = new TextSubmenuWidget("Restart MMI to apply");
         textSubmenuWidget2.setVisible(false);
         TextSubmenuWidget textSubmenuWidget = new TextSubmenuWidget("Project page");
@@ -42,9 +44,10 @@ public class SettingsScreenEndgame {
         menuWidget.add(textCheckBoxWidget3);
         menuWidget.add(textCheckBoxWidget4);
         menuWidget.add(textCheckBoxWidget5);
+        menuWidget.add(textCheckBoxWidget6);
         menuWidget.add(textSubmenuWidget2);
         menuWidget.add(textSubmenuWidget);
-        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2, textCheckBoxWidget3, textCheckBoxWidget4, textCheckBoxWidget5}, textSubmenuWidget2);
+        return SettingsScreenEndgame.screen(settingsScreenFactory, 110107, SettingsScreenEndgame.subtitle(EndgameInfo.TITLE), new AbstractWidget[]{menuWidget}, new HMIView[]{textCheckBoxWidget, textCheckBoxWidget2, textCheckBoxWidget3, textCheckBoxWidget4, textCheckBoxWidget5, textCheckBoxWidget6}, textSubmenuWidget2);
     }
 
     public static void executeCondition(SettingsScreenFactory settingsScreenFactory, int n, HMIView[] hMIViewArray) {
