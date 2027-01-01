@@ -67,7 +67,7 @@ Keep the ignition on for the whole update, with a battery charger connected if y
 
 ## 3. CarPlay identity (optional)
 
-3G High only, and unfinished: in the first test with a real iPhone the sound stuttered.
+3G High only, and [unfinished](README.md#carplay).
 
 **Required:** your own `certificate.p7b` and `identity.pk8` files. They are not included.
 

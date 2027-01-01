@@ -8,7 +8,7 @@ Written on 2026-12-31, first run with a real iPhone on 2027-01-01. What was chec
 | `src/cpd` | `cpd`, the in-car daemon: the MMI's side (picture, sound, keys, source, position) around `cpl`'s protocol code |
 | `src/aad` | Shared with Android Auto: video feed, io-media control, player, audio, audio focus, GPS records |
 | `tools/cp_deps.sh` | Fetches pinned [bmw-cic-mmi](https://github.com/wdijahah/bmw-cic-mmi) (`cpl`), lwIP and Monocypher into `.cache/` |
-| `tools/cp-host.sh` | Host tests of `avcc.c`, `nmea.c` and `voice.c` |
+| `tools/cp-host.sh` | Host tests of `avcc.c`, `nmea.c`, `voice.c` and `route.c` |
 
 ```sh
 nix develop -c make hnav-eu cpd   # out/build-hnav-eu/cpd/cpd
@@ -86,9 +86,11 @@ A failed start is tried again after 30 s, after "Don't Trust" only when the phon
 | Stream 100 (other), 101 | 16 kHz mono into the speech output; a prompt during a call or Siri is mixed into it |
 | Microphone | The car's, resampled to the phone's rate, 20 ms packets (1416 bytes at most) |
 | Knob, push, joystick | Knob device: wheel, select, tilt |
-| BACK, top-left soft key, push-to-talk | Back, home, Siri |
+| BACK, top-left soft key, top-right soft key or push-to-talk | Back, home, Siri |
 | NAV, MEDIA | `requestUI` `maps:`, `nowplaying:` |
 | MME play, pause, next, previous | Media keys. Leaving the source pauses the phone |
+| iAP2 now playing (5001) | Title, artist, album and length of the source. The phone sends the position on a change, `cpd` counts on from there |
+| iAP2 route guidance (5201, 5202) | The cluster's turn arrow, distance, street, destination and arrival time, through `aad`'s `nav.c` |
 | `SHOWN 0` | After 1 s the unit takes the main screen, so the phone stops the picture; `SHOWN 1` gives it back |
 | `LIGHT`, `CAR` | Night mode, driver's side |
 | flexgps | GPGGA and GPRMC once a second while the phone asks; nothing until the receiver has the time |
@@ -102,7 +104,6 @@ call or Siri.
   `src/cpd/usb_recover.c` answers "not known" instead, so a hung link needs the phone replugged.
 - Its DSP, display and audio code, which are for the BMW's hardware.
 - CarPlay over Wi-Fi, screen mirroring's decoder, Opus and AAC: not offered to the phone.
-- Turn arrows in the cluster: iAP2 can send route guidance, `cpd` does not ask for it yet.
 
 ## Licences
 
@@ -145,6 +146,16 @@ The same user saw the MMI icon work and the layout follow the left- or right-han
 
 With a simulated iPhone in the emulator, on 2027-01-01: pairing and its refusal, both signatures (throwaway identity),
 picture on the DSP's own code, music, the icon's data, every mapped key, leaving to the radio and back, unplugging.
+Next, previous, pause and seeking, with the title and position on the MMI's media screen, also for music that played before
+the phone was plugged in. A spoken prompt, Siri and a call lower the music and give it back; the car's microphone
+reaches the phone in the last two. Turn arrows, a roundabout's exit, rerouting and arrival in the cluster.
 
-Not checked: Siri, calls, the microphone, position, keys on the error screen, and the CI job for the
-identity card.
+With an Android phone running OkCarLink, which poses as an iPhone, in the emulator on the same day: H.264 High, level 3.1,
+about 34 pictures a second, and 48 kHz stereo PCM as music (22 s without a break) and as a prompt. OkCarLink offers Opus
+only; it was changed to send PCM for this.
+
+Open: when the phone drops the USB link and stays plugged in, `cpd` cannot take the device again (`Resource busy`, then
+`another driver held the iPhone for 10 s`) until it is replugged. Seen when OkCarLink was restarted.
+
+Not checked with an iPhone: prompts, Siri, calls, the microphone, the car's position, turn arrows. Not checked at all: keys on
+the error screen, and the CI job for the identity card.

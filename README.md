@@ -41,7 +41,7 @@ Not a conclusive list: not every report includes the head unit's part number, an
 | --- | :---: | :---: | :---: | :---: | --- |
 | **Bluetooth audio (A2DP)** | SBC | SBC, AAC | SBC, AAC | SBC, AAC | Music from the phone with track info, play/pause/next/previous, seeking from the Control menu, and volume synced both ways. |
 | **Android Auto** | ❌ | ✅ | ✅ | ✅ | Plug an Android phone into the AMI socket (with an [AMI to USB-A cable](docs/images/ami-usb-cable.jpg)) and it just starts. See [Android Auto](#android-auto). |
-| **CarPlay** | ❌ | 🚧 | 🚧 | 🚧 | Plug an iPhone into the same socket. Needs [your own identity files](INSTALL.md#3-carplay-identity-optional). The sound still stutters. |
+| **CarPlay** | ❌ | 🚧 | 🚧 | 🚧 | Plug an iPhone into the same socket. Needs [your own identity files](INSTALL.md#3-carplay-identity-optional). See [CarPlay](#carplay). |
 | **Navigation maps off** | ❌ | ✅ | ✅ | ❌ | Keeps the stock navigation's map database from starting, for those who only navigate with Android Auto. The cluster arrows and the car GPS for the phone keep working. |
 | **adblink** | ❌ | ✅ | ✅ | ✅ | Shell and file transfer on the MMI through the phone on the USB, even while Android Auto runs on it. See [`DEBUGGING.md`](DEBUGGING.md). |
 | **Display off shortcut** | ✅ | ✅ | ✅ | ✅ | Hold the top-left soft key for 0.8 s on any screen; hold it again or press any application key to wake the display. Also a "Display off" entry in the radio's band list in the cluster. |
@@ -119,6 +119,45 @@ What the phone gets from the car:
 | **Gear** | Park or drive, judged from whether the wheels turn, and reverse. |
 | **Parking brake** | On when the wheels stand still. |
 | **Car model** | A4, A5 and Q5 with their S and RS versions, shown as the car's name on the phone. |
+
+## CarPlay
+
+3G High only, wired, and unfinished. Needs [your own identity files](INSTALL.md#3-carplay-identity-optional). Like
+Android Auto it runs on the MMI's own hardware.
+
+| | | iPhone | Emulator |
+| --- | --- | :---: | :---: |
+| **Video** | 800x480 at 30 fps, full screen, H.264 High decoded on the MMI's DSP. | ✅ | ✅ |
+| **Music** | Uncompressed 48 kHz 16-bit stereo PCM over USB. A source of its own, with title, artist, album and progress. | ⚠️ | ✅ |
+| **Navigation prompts** | Through the MMI's dedicated navigation channel: music or radio keeps playing, just quieter. | ⏳ | ✅ |
+| **Siri and calls** | The car's microphone and speakers. | ⏳ | ✅ |
+| **Instrument cluster** | Turn arrow, distance to the turn, street name, distance to the destination and arrival time. | ⏳ | ✅ |
+| **Controls** | MMI knob, joystick and keys, and the steering wheel. | ✅ | ✅ |
+| **Car status** | GPS position, night mode with the headlights, and the driver's side. | ⏳ | ✅ |
+| **Autostart** | Starts when the iPhone is plugged in. | ✅ | ✅ |
+| **Wireless** | ❌ | | |
+
+```text
+✅ works
+⚠️ clicked in the first test, fixed since but not tested again
+⏳ not tested with an iPhone yet
+❌ not included
+```
+
+With an iPhone connected and CarPlay on the screen:
+
+| Button | Press |
+| --- | --- |
+| **Knob** | Turn to scroll, press to select |
+| **Joystick** | Up, down, left, right |
+| **BACK** | Back |
+| **Top-left soft key** | CarPlay home |
+| **NAV** | Apple Maps |
+| **MEDIA** | Now Playing |
+| **Top-right soft key, push-to-talk (wheel)** | Siri |
+| **Previous / next** | Skips in the music that is playing |
+
+The stock functions on holding a key are the same as [with Android Auto](#buttons).
 
 ## Docs
 
