@@ -140,7 +140,8 @@ Playing appear, the MMI's controls work, and the next-track key changes the trac
   unsigned, so a packet in between looked like an endless silence: `cpd` ended the music, dropped what was buffered and
   started again (`player: phone paused` and `phone plays` within a few ms in `/tmp/cpd.log`). Fixed: in the emulator a
   1 kHz tone had 30 to 41 clicks in 26 to 48 s without the fix, and up to 4 short silences in 35 s with it, which
-  come with late packets from the simulated iPhone. The fix has not run with a real iPhone.
+  come with late packets from the simulated iPhone. With the fix the clicks are
+  gone on the same unit with the iPhone.
 
 The same user saw the MMI icon work and the layout follow the left- or right-hand drive setting.
 

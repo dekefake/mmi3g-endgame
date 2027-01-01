@@ -128,7 +128,7 @@ Android Auto it runs on the MMI's own hardware.
 | | | iPhone | Emulator |
 | --- | --- | :---: | :---: |
 | **Video** | 800x480 at 30 fps, full screen, H.264 High decoded on the MMI's DSP. | ✅ | ✅ |
-| **Music** | Uncompressed 48 kHz 16-bit stereo PCM over USB. A source of its own, with title, artist, album and progress. | ⚠️ | ✅ |
+| **Music** | Uncompressed 48 kHz 16-bit stereo PCM over USB. A source of its own, with title, artist, album and progress. | ✅ | ✅ |
 | **Navigation prompts** | Through the MMI's dedicated navigation channel: music or radio keeps playing, just quieter. | ⏳ | ✅ |
 | **Siri and calls** | The car's microphone and speakers. | ⏳ | ✅ |
 | **Instrument cluster** | Turn arrow, distance to the turn, street name, distance to the destination and arrival time. | ⏳ | ✅ |
@@ -139,7 +139,6 @@ Android Auto it runs on the MMI's own hardware.
 
 ```text
 ✅ works
-⚠️ clicked in the first test, fixed since but not tested again
 ⏳ not tested with an iPhone yet
 ❌ not included
 ```
