@@ -332,6 +332,9 @@ int h264bpdec_process(Codec *codec, unsigned *consumed)
             decoder->frame_needed = 1;
         }
         codec->flush = 0;
+#ifdef IMPROVED
+        decoder->pts = 0;
+#endif
         return 0;
     }
 }

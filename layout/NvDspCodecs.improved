@@ -5,12 +5,12 @@
 807a0be0 1c3c src/NvDspCodecs/wrappers/mpeg2dec.c .text
 807ac1e0 1704 src/NvDspCodecs/wrappers/NvWrapper_WMVVideoDecoder.c .text
 807ad900 1060 src/NvDspCodecs/drivers/mcbsp_md.c .text 5.1.0 -o2 -mu
-807b0620 e60 src/NvDspCodecs/wrappers/h264bpdec.c .text 5.1.0 -o2 -mu
+807b0620 e80 src/NvDspCodecs/wrappers/h264bpdec.c .text 5.1.0 -o2 -mu
 807b3200 e60 src/NvDspCodecs/mixer/NvMixer_Video.c .text 5.1.0 -o2 -mu
 807b4420 e0 src/NvDspCodecs/drivers/mcbsp_md_link.c .text 5.1.0 -o2 -mu
 807b4580 40 src/NvDspCodecs/monitor/video_low_water.c .text 5.1.0 -o2 -mu
 807b45e0 60 src/NvDspCodecs/pcipic/pcipic_hook.c .text 5.1.0 -o2 -mu
-807b4700 1450 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .text
+807b4700 ea0 src/NvDspCodecs/wrappers/mp4vdec_wrapper.c .text 5.1.0 -o2 -mu
 807b6ec0 12ec src/NvDspCodecs/wrappers/divxvdec_wrapper.c .text
 8085ca48 1c src/NvDspCodecs/mixer/NvMixer_Video.c .const
 8085e4d5 284 src/NvDspCodecs/transfer/NvTransferScheduler.c .const
