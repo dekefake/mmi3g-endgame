@@ -71,7 +71,7 @@ int h264mp_deblock_params(DeblockMb *deblock, const MainSliceHeader *slice, int 
 void h264mp_error(int code, H264Decoder *decoder);
 int h264mp_ipcm_mb(H264Decoder *decoder, MainMbInfo *cur_mb_info, unsigned char num_mbs);
 void h264mp_cavlc_intra_4x4_modes(H264Decoder *decoder, unsigned char *prev, unsigned char *rem);
-void fn_8099aacc(short *coefficients, int parameters, const unsigned char *scale, Bitstream *bits, int context, int *unknown);
+void fn_8099aacc(short *coefficients, int parameters, const unsigned char *scale, Bitstream *bits, int context, const void **unknown);
 void h264mp_luma_dc_dequant(short *coefficients, int scale);
 void h264mp_cavlc_residual(H264Decoder *decoder, MainMbInfo *cur_mb_info, unsigned char mb_num, unsigned char offset);
 void h264mp_fill_mv_pred(H264Decoder *decoder, MvPred *mv_pred, MvPred *dst, int a, unsigned char fld, int b, int c);

@@ -301,6 +301,9 @@ static bool tex_setup(NV18Gr *g, GrCtx *c, NV18Celsius *s, unsigned i,
     case 0x12:
         t->pf = PF_A8R8G8B8;
         break;
+    case 0x17:
+        t->pf = PF_G8B8;
+        break;
     case 0x1a:
         t->pf = PF_UYVY;
         break;

@@ -181,7 +181,7 @@ int h264mp_parse_pps(H264Decoder *decoder, Bitstream *bits)
     MainPictureParameterSet *pps;
     SequenceParameterSet *sps;
     unsigned char id;
-    unsigned char sps_id, idc;
+    unsigned char value;
     unsigned position = decoder->bits->position;
     unsigned *data = decoder->bits->data;
 
@@ -191,8 +191,8 @@ int h264mp_parse_pps(H264Decoder *decoder, Bitstream *bits)
     pps = &decoder->pps_table[id];
     pps->valid = 0;
     pps->pic_parameter_set_id = id;
-    sps_id = MP_UE();
-    sps = &decoder->sps[sps_id];
+    value = MP_UE();
+    sps = &decoder->sps[value];
     pps->sps = sps;
     pps->entropy_coding_mode_flag = h264mp_read_bit(bits);
     pps->pic_order_present_flag = h264mp_read_bit(bits);
@@ -209,9 +209,9 @@ int h264mp_parse_pps(H264Decoder *decoder, Bitstream *bits)
     if (pps->num_ref_idx_active[1] > 32)
         h264mp_error(MP_ERROR_REF_IDX_COUNT, decoder);
     pps->weighted_pred_flag = h264mp_read_bit(bits);
-    idc = h264mp_read_bits(bits, 2);
-    pps->weighted_bipred_idc = idc;
-    if (idc > 2)
+    value = h264mp_read_bits(bits, 2);
+    pps->weighted_bipred_idc = value;
+    if (value > 2)
         h264mp_error(MP_ERROR_INVALID_PARAMETER_SET, decoder);
 
     position = decoder->bits->position;

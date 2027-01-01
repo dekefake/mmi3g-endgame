@@ -47,11 +47,16 @@ typedef struct {
     unsigned short last_mb_y;
     unsigned short first_batch;
     unsigned short last_batch;
-    unsigned char *target[3];
+    unsigned char *target_y;
+    unsigned char *target_cb;
+    unsigned char *target_cr;
     unsigned char *planes[3];
     unsigned char *copy[3];
     unsigned char chroma_pending;
-    unsigned char unknown_35[15];
+    unsigned char unknown_35[3];
+    unsigned char *work_y;
+    unsigned char *work_cb;
+    unsigned char *work_cr;
     unsigned short output_width;
     unsigned short output_height;
     unsigned short max_width;
@@ -62,8 +67,13 @@ typedef struct {
     unsigned short right;
     unsigned short top;
     unsigned short bottom;
-    unsigned short unknown_58;
-    unsigned short unknown_5a;
+#ifdef H264_MAIN
+    unsigned short margin_y;
+    unsigned short margin_x;
+    unsigned short chroma_margin_x;
+#endif
+    unsigned short luma_position;
+    unsigned short chroma_position;
     unsigned short luma_stride;
     unsigned short luma_rows;
     unsigned short chroma_stride;
@@ -72,9 +82,16 @@ typedef struct {
     unsigned short height_in_mbs;
     unsigned char unknown_68;
     unsigned char scaled;
-    unsigned char unknown_6a;
+#ifdef H264_MAIN
+    unsigned char unknown_70;
+    unsigned char field_shift;
+#endif
+    unsigned char output_format;
     void *dma[3];
     unsigned char *lines[9];
+#ifdef H264_MAIN
+    unsigned char mb_height;
+#endif
 } OutputWindow;
 
 typedef struct {
@@ -91,6 +108,11 @@ typedef struct {
     unsigned short chroma_x;
     unsigned short luma_step;
     unsigned short chroma_step;
+    unsigned char top;
+    unsigned char bottom;
+    unsigned char first;
+    unsigned char last;
+    unsigned char middle;
 } WindowPart;
 
 #endif

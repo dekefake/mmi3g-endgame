@@ -27,7 +27,7 @@ void h264bp_set_top_part(WindowPart *part, OutputWindow *window, unsigned short 
     }
 }
 
-void h264bp_set_middle_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, int columns)
+void h264bp_set_middle_part(WindowPart *part, OutputWindow *window, unsigned short batch, int mb_y, unsigned char columns)
 {
     if (window->right >= (batch + 1) * window->columns * 16) {
         part->luma_width = columns * 16 + 4;
@@ -170,9 +170,9 @@ void h264bp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->output_width = decoder->display_width;
     window->max_width = decoder->display.output_frame.luma_stride;
     window->mode = batch->mode;
-    window->target[0] = window->planes[0];
-    window->target[1] = window->planes[1];
-    window->target[2] = window->planes[2];
+    window->target_y = window->planes[0];
+    window->target_cb = window->planes[1];
+    window->target_cr = window->planes[2];
     window->luma_stride = decoder->luma_stride;
     window->luma_rows = decoder->luma_rows;
     window->scaled = scaled;
@@ -184,7 +184,7 @@ void h264bp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->width_in_mbs = decoder->width_in_mbs;
     window->height_in_mbs = decoder->height_in_mbs;
     window->output_height = decoder->display_height;
-    window->unknown_6a = decoder->output_format;
+    window->output_format = decoder->output_format;
     if (copy) {
         const FrameState *frame = decoder->display.ready_frame;
 
@@ -200,8 +200,8 @@ void h264bp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->top = window->start_y;
     window->right = window->left + window->output_width;
     window->bottom = window->top + window->output_height;
-    window->unknown_58 = 0;
-    window->unknown_5a = 0;
+    window->luma_position = 0;
+    window->chroma_position = 0;
     if (window->rows * 16 + window->left + 4 < window->width_in_mbs * 16)
         window->first_batch = (window->left + 4) / (window->columns * 16);
     else
@@ -234,7 +234,7 @@ void h264bp_init_output_window(H264Decoder *decoder, const BatchWindow *batch, O
     window->lines[8] = decoder->output_lines[8];
 }
 
-void h264bp_copy_row_pairs(const unsigned char *source, unsigned char *target, unsigned columns, int rows, int source_stride)
+void h264bp_copy_row_pairs(const unsigned char *source, unsigned char *target, unsigned short columns, unsigned short rows, unsigned short source_stride)
 {
     int skip = source_stride - columns;
     unsigned short row = 0;

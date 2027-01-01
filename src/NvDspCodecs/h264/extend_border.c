@@ -13,7 +13,7 @@ void decoder_dma_start(void *channel, void *from, void *to, unsigned count);
 void H264(extend_lines)(H264Decoder *decoder)
 {
     LineBorder *border = &decoder->line_border;
-    FrameState *frame = decoder->frame;
+    FrameState *frame = (FrameState *)decoder->frame;
     unsigned char *src_cb;
     unsigned char *src_cr;
     unsigned char *y;
