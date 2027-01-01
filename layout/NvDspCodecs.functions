@@ -871,6 +871,7 @@
 80907438 f8 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_copy_row_pairs 4.32 -o2 -ml3 -mt
 80907530 a4 src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_copy_from_picture 4.32 -o2 -ml3 -mt
 809075d4 ec src/NvDspCodecs/h264mp/output_window_mp.c .text=_h264mp_copy_to_picture 4.32 -o2 -ml3 -mt
+809076c0 b60 src/NvDspCodecs/h264mp/output_batch_mp.c .text 4.32 -o2 -ml3 -mt
 80908220 1bc src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_fn_80908220 4.32 -o2 -ml3 -mt
 809083dc ec src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_fn_809083dc 4.32 -o2 -ml3 -mt
 809084c8 200 src/NvDspCodecs/h264mp/copy_block_rows_mp.c .text=_h264mp_average_chroma 4.32 -o2 -ml3 -mt
@@ -1259,6 +1260,7 @@
 809c7860 8 src/NvDspCodecs/divx3/divx3_memory_record_count.c .text:_divx3_memory_record_count 4.32 -o2 -ml3
 809c8960 24 src/NvDspCodecs/divx3/divx3_num_alloc.c .text:_divx3_alg_num_alloc 4.32 -o2 -ml3
 809cad00 26c src/NvDspCodecs/h264mp/bslice_direct_mp.c .text_one_to_one 4.32 -o2 -ml3 -mt
+809caf80 9c0 src/NvDspCodecs/h264mp/inter_part_info_mp.c .text 4.32 -o2 -ml3 -mt
 809cd400 470 src/NvDspCodecs/h264mp/extra_edge_strengths_mp.c .text 4.32 -o2 -ml3 -mt
 809cde60 4e8 src/NvDspCodecs/h264mp/bslice_direct_mp.c .text_mbaff 4.32 -o2 -ml3 -mt
 809d0560 83c src/NvDspCodecs/ac3/ac3_bsi.c .gap=_ac3_parse_bsi 4.32 -o2 -ml3

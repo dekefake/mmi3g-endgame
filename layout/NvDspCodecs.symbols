@@ -1604,6 +1604,7 @@
 80905ec8 fn_80905ec8
 80905ed4 fn_80905ed4
 809060bc fn_809060bc
+80906c68 h264mp_set_bottom_part
 80907438 h264mp_copy_row_pairs
 809083dc fn_809083dc
 809086e0 h264mp_ipcm_mb
