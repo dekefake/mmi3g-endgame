@@ -100,7 +100,7 @@ enum {
 void aac_tns_filter_order12(int *spectrum, int count, int step, const int *lpc, int *state, int shift);
 void aac_pulse_read(AacBitBuffer *buffer, AacPulse *pulse);
 int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tables);
-void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const AacCodebookInfo *codebook, int global_gain, int band,
+void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const void *codebook, int global_gain, int band,
                     int group, const AacTables *tables);
 int aac_read_scale_factor(AacBitBuffer *buffer, const AacCodebookInfo *codebook, const AacTables *tables);
 int aac_read_long_sections(AacBitBuffer *buffer, AacChannel *channel);

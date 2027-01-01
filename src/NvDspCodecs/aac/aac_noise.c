@@ -73,21 +73,22 @@ void aac_noise_set_correlated(AacChannel *channel, short group, short band)
     correlation->correlated[shr16(index, 3)] |= shl16(1, index & 7);
 }
 
-void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const AacCodebookInfo *codebook, int global_gain, int band,
+void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const void *codebook, int global_gain, int band,
                     int group, const AacTables *tables)
 {
-    short value;
     int delta;
+    const AacCodebookInfo *info = codebook;
     int index = band + group * 16;
     AacNoise *noise = &channel->noise;
 
     if (noise->active == 0) {
-        value = aac_get_bits(buffer, NOISE_FIRST_BITS) - NOISE_FIRST_OFFSET;
+        short value = aac_get_bits(buffer, NOISE_FIRST_BITS) - NOISE_FIRST_OFFSET;
+
         delta = value;
         noise->energy = global_gain - NOISE_OFFSET;
         noise->active = 1;
     } else {
-        delta = aac_read_scale_factor(buffer, codebook, tables);
+        delta = aac_read_scale_factor(buffer, info, tables);
     }
     noise->energy = add16(noise->energy, delta);
     channel->scale_factors[index] = noise->energy;
