@@ -67,8 +67,8 @@ Keep the ignition on for the whole update, with a battery charger connected if y
 
 ## 3. CarPlay identity (optional)
 
-3G High only, and unfinished: there is no picture yet. CarPlay and this card have only run in the emulator, never in a
-car or with a real iPhone.
+3G High only, and unfinished: in the first test with a real iPhone the picture froze after a while and the sound
+stuttered.
 
 **Required:** your own `certificate.p7b` and `identity.pk8` files. They are not included.
 

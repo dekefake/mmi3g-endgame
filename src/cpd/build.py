@@ -25,6 +25,8 @@ def build(b):
     b.ninja.build("cp_deps", fetched, implicit=["tools/cp_deps.sh"])
     tls = [MBEDTLS + "%s.c" % name for name, in b.words("src/aad/mbedtls.txt") if name not in ("net_sockets", "timing")]
     b.headers += [tls[0], fetched[0], b.write("dspcode.inc", "")]
+    for size in 120, 180:
+        b.header("icon%d.inc" % size, "od -An -v -tx1 $in | sed 's/ /,0x/g;s/^,//;s/$$/,/' > $out", "src/cpd/icon%d.png" % size)
 
     start, end = b.crt("crt1", "crti", "crtbegin", shared=False, abs=False, nonote=())
     libgcc = b.archive("libgcc.a", *[b.sdk(name, "--isa=sh4") for name in LIBGCC], b.libgcc2("lshrdi3", "sh4"))
@@ -36,7 +38,7 @@ def build(b):
                            folder + "/" + path.rsplit("/", 1)[1].removesuffix(".S") + ".o", "--isa=sh4")
                 for path in sources]
 
-    ours = units("main", ["src/cpd/%s.c" % name for name in CPD], " -Wall") + \
+    ours = units("main", ["src/cpd/%s.c" % name for name in CPD], " -Wall -I" + b.out) + \
         units("aad", ["src/aad/%s.c" % name for name in AAD], " -Wall -DATTACH_FLAGS=_RESMGR_FLAG_BEFORE") + \
         units("aad", ["src/dspwatch/tsapi.c"], " -w -I" + b.out)
     archives = [b.archive("lib%s.a" % folder, *units(folder, sources, " -w"))

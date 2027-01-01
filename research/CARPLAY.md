@@ -1,7 +1,7 @@
 # CarPlay
 
 Wired CarPlay on the MMI 3G High: the iPhone on the car's USB, its picture through the same video path as Android Auto.
-Written on 2026-12-31, never run with an iPhone or in a car. What was checked is under "State".
+Written on 2026-12-31, first run with a real iPhone on 2027-01-01. What was checked is under "State".
 
 | Path | Contents |
 |---|---|
@@ -56,11 +56,14 @@ before it `/tmp/cpd.last.log`.
 
 `cpd` sends `PHONE CarPlay` when it connects, and the source is called that until it leaves; without it
 the name is "Android Auto". With no phone the row in the source list is a grey "Android Auto / CarPlay". The checkbox of
-that name turns both off. The icon is Android Auto's, and the MME and io-media still say Android Auto.
+that name turns both off. The row's icon is Android Auto's, and the MME and io-media still say Android Auto.
 
 Without a usable identity `cpd` sends `FAULT <text>|<hint>` and the HMI shows it on the placeholder screen, without the
 spinner, until the iPhone is unplugged. It is not a session: the MMI's keys keep their own functions, and Back or a push
 of the knob leaves the screen until the next plug-in.
+
+On the phone's home screen `cpd` has an icon that leads back to the MMI: `src/cpd/icon120.png` and `icon180.png`, a
+drawing of our own, named "Audi MMI". Opaque PNGs fill the tile; without any the phone shows a blank one.
 
 A wireless Android Auto adapter that poses as 05ac:12a8 at first is taken for an iPhone until it changes its ID.
 
@@ -126,5 +129,13 @@ feed that `cpd` shares with `aad` and through io-media. The pictures at the DSP'
 
 On the host: `tools/cp-host.sh`, `tools/aa-host.sh all test`, `tools/sm-host.sh`.
 
-Not checked: anything past the CarPlay mode request (pairing, iAP2, authentication, AirPlay, picture, sound, keys), a
-real iPhone, the car, keys on the error screen, and the CI job for the identity card.
+With an iPhone 14, iOS 26.7.2, on 2027-01-01, by a user who had merged this into another branch: the home screen and Now
+Playing appear, the MMI's controls work, and the next-track key changes the track. Two faults:
+
+- The picture froze after a while, with the session going on. The improved DSP image stopped decoding High after a pause
+  of over 100 ms or with pictures over 128 KB, both of which CarPlay's still screens have. Reproduced in the DSP
+  emulator; the fix has not run with an iPhone.
+- The sound stuttered. The cause is not known: `/tmp/cpd.log` has loss, jitter and CPU load every 5 s.
+
+Not checked: the icon on a phone, Siri, calls, the microphone, position, keys on the error screen, and the CI job for the
+identity card.

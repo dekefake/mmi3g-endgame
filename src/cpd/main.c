@@ -38,6 +38,7 @@
 #define IOM_WANT_IDR "/fs/tmpfs/aa_want_idr"
 #define IOM_PICTURE "/fs/tmpfs/aa_picture"
 #define GPS_DEV "/dev/flexgps"
+#define ICON(size) { size, size, true, icon##size, sizeof(icon##size) }
 #define GRAPH_TYPE "trackplayer"
 #define GRAPH_OUTPUT "mixer:DSPOUT_PCI1_RIPPER"
 #define WIDTH 800
@@ -83,6 +84,14 @@ struct slot {
 	size_t cap;
 	uint64_t loud_ms;
 };
+
+static const uint8_t icon120[] = {
+#include "icon120.inc"
+};
+static const uint8_t icon180[] = {
+#include "icon180.inc"
+};
+static const struct airplay_oem_icon icons[] = { ICON(120), ICON(180) };
 
 static struct {
 	pthread_mutex_t lock;
@@ -1071,6 +1080,9 @@ static int session(struct cp_mfi *mfi)
 	ac.microphone = true;
 	ac.entertainment_sample_rate = MEDIA_RATE;
 	ac.mfi = mfi;
+	ac.oem_icon_label = "Audi MMI";
+	memcpy(ac.oem_icons, icons, sizeof(icons));
+	ac.oem_icon_count = sizeof(icons) / sizeof(icons[0]);
 	airplay = airplay_start(&ac, &acb, NULL);
 	if (!airplay)
 		return -1;
