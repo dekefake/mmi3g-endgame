@@ -14,7 +14,7 @@ enum {
 typedef struct MainPictureParameterSet {
     SequenceParameterSet *sps;
     unsigned char unknown_4[8];
-    unsigned char pic_parameter_set_id;
+    signed char pic_parameter_set_id;
     unsigned char entropy_coding_mode_flag;
     unsigned char num_slice_groups;
     unsigned char pic_init_qp;

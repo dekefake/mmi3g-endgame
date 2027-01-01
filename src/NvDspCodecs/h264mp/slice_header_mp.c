@@ -311,7 +311,7 @@ int h264mp_decode_slice(unsigned char idr, unsigned char nal_ref_idc, H264Decode
         picture->errors |= 1;
         return 0;
     }
-    if ((decoder->frame_type >> 2) & (nal_ref_idc == 0) & (slice_type == SLICE_B)) {
+    if (((int)decoder->frame_type >> 2) & (nal_ref_idc == 0) & (slice_type == SLICE_B)) {
         decoder->frame->coding_types |= CODING_TYPE_B;
         decoder->dropped_b_count++;
         decoder_dma_wait(decoder->dma[2]);

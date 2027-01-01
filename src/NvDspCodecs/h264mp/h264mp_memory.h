@@ -33,11 +33,13 @@ typedef struct {
 } PictureRequest;
 
 typedef struct {
+    void *target;
+    int size;
+} RequestedBuffer;
+
+typedef struct {
     unsigned count;
-    struct {
-        void *target;
-        int size;
-    } buffers[MAX_REQUESTED_BUFFERS];
+    RequestedBuffer buffers[MAX_REQUESTED_BUFFERS];
 } BufferRequest;
 
 void *h264mp_arena_alloc(MemoryArena *arena, int size);
