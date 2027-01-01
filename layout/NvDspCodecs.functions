@@ -762,6 +762,8 @@
 808f1100 1b0 src/NvDspCodecs/h264mp/release_buffer_mp.c .text 4.32 -o2 -ml3 -mt
 808f1668 48 src/NvDspCodecs/h264mp/picture_end_mp.c .text 4.32 -o2 -ml3 -mt
 808f16c0 328 src/NvDspCodecs/h264mp/extend_border_mp.c .text 4.32 -o2 -ml3 -mt
+808f2dc0 580 src/NvDspCodecs/h264mp/deblock_edges_mp.c .text=_h264mp_deblock_edge_v 4.32 -o2 -ml3 -mt
+808f3340 2e0 src/NvDspCodecs/h264mp/deblock_edges_mp.c .gap=_h264mp_deblock_edge_h 4.32 -o2 -ml3 -mt
 808f3620 4cc src/NvDspCodecs/h264mp/deblock_mb_mp.c .text 4.32 -o2 -ml3 -mt
 808f3b00 174 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_put_edge 4.32 -o2 -ml3 -mt
 808f3f40 258 src/NvDspCodecs/h264mp/deblock_dma_mp.c .text=_h264mp_deblock_copy_edge 4.32 -o2 -ml3 -mt
