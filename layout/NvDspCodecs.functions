@@ -619,7 +619,7 @@
 807c5e20 578 src/NvDspCodecs/drivers/pci_transfer.c .text
 807c63a0 54c src/NvDspCodecs/drivers/mcasp_codec_md.c .text --mem_model:code=far
 807c8700 49c src/NvDspCodecs/main/host_queue.c .text
-807ca3a0 3c0 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_alg_init 4.32 -o2 -ml3 -mt -ms3 -mo
+807ca3a0 3c0 src/NvDspCodecs/aac/aac_interface.c .text:_aac_alg_init 4.32 -o2 -ml3 -mt -ms3 -mo
 807cab00 360 src/NvDspCodecs/drivers/mcbsp_codec_md.c .text
 807cc700 2cc src/NvDspCodecs/sbc/sbc_codec.c .text
 807ccca0 2c0 src/NvDspCodecs/wma/wma.c .gap=_wma_alg_init 4.32 -o2 -ml3 -mt
@@ -1142,7 +1142,7 @@
 80987d34 28 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_handle 4.32 -o2 -ml3 -mt -ms3 -mo
 80987d5c 314 src/NvDspCodecs/aac/aac_interface.c .text:_aac_control 4.32 -o2 -ml3 -mt -ms3 -mo
 80988070 164 src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_buffers 4.32 -o2 -ml3 -mt -ms3 -mo
-809881d4 230 src/NvDspCodecs/aac/aac_interface.c .gap=_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
+809881d4 230 src/NvDspCodecs/aac/aac_interface.c .text:_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
 80988404 ac src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_memory 4.32 -o2 -ml3 -mt -ms3 -mo
 809884c0 7c4 src/NvDspCodecs/aac/aac_element.c .text 4.32 -o2 -ml3 -mt -ms2
 80989040 1e8 src/NvDspCodecs/aac/aac_channel_mask.c .text 4.32 -o2 -ml3 -mt -ms2

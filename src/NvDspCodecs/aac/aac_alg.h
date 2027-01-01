@@ -254,7 +254,7 @@ int aac_state_open(AacState *state, AacConfig *config, const AacTables *tables, 
 int aac_state_move(AacState *state, AacConfig *config, const AacTables *tables, const AacReservedTable *option, int *unused);
 int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables,
                     const AacReservedTable *option, int *unused);
-int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output, const AacTables *tables);
+int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output);
 void aac_list_elements(AacState *state);
 int aac_find_header(AacState *state, unsigned char *input, int size, int unknown_40, int *consumed, const AacSectionTables *tables,
                     int unknown_44);

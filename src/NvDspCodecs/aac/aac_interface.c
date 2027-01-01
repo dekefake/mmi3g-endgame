@@ -182,7 +182,8 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
     AacExtendedOutArgs *extended = (AacExtendedOutArgs *)out_args;
     AacObject *object = (AacObject *)handle;
     int error;
-    const AacTables *tables;
+    int bytes;
+    AacState *state;
 
     if (extended && extended->base.size > (int)sizeof extended->base.size) {
         memset(&extended->base.extended_error, 0, extended->base.size - sizeof extended->base.size);
@@ -199,13 +200,14 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
     if (in_args->size != sizeof(AacInArgs)) {
         return -1;
     }
-    object->instance.state->input_bytes = in_args->bytes;
-    tables = &object->tables;
+    bytes = ((volatile AacInArgs *)in_args)->bytes;
+    ((volatile AacState *)((volatile AacObject *)object)->instance.state)->input_bytes = bytes;
+    state = ((volatile AacObject *)object)->instance.state;
     if (object->instance.state->decoding) {
-        error = aac_state_decode(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], tables);
+        error = aac_state_decode(state, &object->instance.config, input->bufs[0], output->bufs[0]);
     } else {
-        error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], tables,
-                                object->reserved_table, object->unknown_516);
+        error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0],
+                                &object->tables, object->reserved_table, object->unknown_516);
     }
     if (extended->base.size != sizeof(AacExtendedOutArgs)) {
         if (extended->base.size != sizeof(AacOutArgs)) {
@@ -346,10 +348,10 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
 {
     AacObject *object = (AacObject *)handle;
     const AacParams *create = (const AacParams *)params;
-    AacConfig *config = &object->instance.config;
 
     object->moved = 0;
     object->instance.state = 0;
+
     if (aac_check_handle(handle)) {
         return -1;
     }
@@ -359,88 +361,85 @@ int aac_alg_init(IALG_Handle handle, const IALG_MemRec *records, const AacFuncti
     if (!params) {
         create = &var_8081c80c;
     }
-    if (create->size == sizeof(AacParams)) {
-        config->unknown_32 = create->unknown_32;
-        config->bits_per_sample = create->unknown_20;
-        config->program_present = 0;
-        config->initialized = 0;
-        config->unknown_8 = create->unknown_36;
-        config->unknown_56 = 2;
-        config->unknown_28 = 2;
-        config->size = 7;
-        config->unknown_60 = 1;
-        config->unknown_20 = create->unknown_40;
-        config->channels = create->max_channels;
-        config->unknown_40 = create->unknown_44;
-        config->unknown_52 = 3;
-        config->unknown_24 = create->unknown_56;
-        config->unknown_44 = create->unknown_48;
-        config->unknown_48 = create->unknown_52;
-        if (config->unknown_16 != 0 && config->unknown_16 != 1) {
-            config->unknown_16 = 0;
+    if (create->size != sizeof(AacParams)) {
+        if (create->size != 20) {
+            return -1;
         }
-        if (config->channels != 2) {
-            config->channels = 2;
-        }
-        if (config->unknown_12 != 0 && config->unknown_12 != 1) {
-            config->unknown_12 = 0;
-        }
-        if (config->bits_per_sample != 16) {
-            config->bits_per_sample = 16;
-        }
-        if (config->unknown_40 != 0 && config->unknown_40 != 1) {
-            config->unknown_40 = 0;
-        }
-        if (config->unknown_32 != 0 && config->unknown_32 != 1) {
-            config->unknown_32 = 0;
-        }
-        if (config->unknown_20 != 0 && config->unknown_20 != 1) {
-            config->unknown_20 = 0;
-        }
-        if (config->unknown_8 != 0 && config->unknown_8 != 1) {
-            config->unknown_8 = 0;
-        }
-        if ((unsigned)config->unknown_24 > 96000 || (unsigned)config->unknown_24 < 8000) {
-            config->unknown_24 = 0;
-        }
-    } else if (create->size == 20) {
-        config->size = 7;
-        config->bits_per_sample = 16;
-        config->unknown_8 = 0;
-        config->unknown_12 = 0;
-        config->unknown_16 = 0;
-        config->unknown_20 = 1;
-        config->unknown_32 = 0;
-        config->initialized = 0;
-        config->unknown_60 = 1;
-        config->unknown_40 = 0;
-        config->unknown_44 = 0;
-        config->unknown_48 = 1;
-        config->unknown_24 = 0;
-        config->unknown_28 = 2;
-        config->unknown_52 = 3;
-        config->unknown_56 = 2;
-        config->program_present = 0;
-        config->channels = 2;
+        object->instance.config.size = 7;
+        object->instance.config.bits_per_sample = 16;
+        object->instance.config.unknown_8 = 0;
+        object->instance.config.unknown_12 = 0;
+        object->instance.config.unknown_16 = 0;
+        object->instance.config.unknown_20 = 1;
+        object->instance.config.unknown_32 = 0;
+        object->instance.config.initialized = 0;
+        object->instance.config.unknown_60 = 1;
+        object->instance.config.unknown_40 = 0;
+        object->instance.config.unknown_44 = 0;
+        object->instance.config.unknown_48 = 1;
+        object->instance.config.unknown_24 = 0;
+        object->instance.config.unknown_28 = 2;
+        object->instance.config.unknown_52 = 3;
+        object->instance.config.unknown_56 = 2;
+        object->instance.config.program_present = 0;
+        object->instance.config.channels = 2;
     } else {
+        object->instance.config.size = 7;
+        object->instance.config.bits_per_sample = create->unknown_20;
+        object->instance.config.unknown_8 = create->unknown_36;
+        object->instance.config.unknown_20 = create->unknown_40;
+        object->instance.config.unknown_32 = create->unknown_32;
+        object->instance.config.initialized = 0;
+        object->instance.config.unknown_60 = 1;
+        object->instance.config.unknown_40 = create->unknown_44;
+        object->instance.config.unknown_44 = create->unknown_48;
+        object->instance.config.unknown_48 = create->unknown_52;
+        object->instance.config.unknown_24 = create->unknown_56;
+        object->instance.config.unknown_28 = 2;
+        object->instance.config.unknown_52 = 3;
+        object->instance.config.unknown_56 = 2;
+        object->instance.config.program_present = 0;
+        object->instance.config.channels = create->max_channels;
+        if (object->instance.config.bits_per_sample != 16) {
+            object->instance.config.bits_per_sample = 16;
+        }
+        if (object->instance.config.unknown_8 != 1 && object->instance.config.unknown_8 != 0) {
+            object->instance.config.unknown_8 = 0;
+        }
+        if (object->instance.config.unknown_12 != 1 && object->instance.config.unknown_12 != 0) {
+            object->instance.config.unknown_12 = 0;
+        }
+        if (object->instance.config.unknown_16 != 1 && object->instance.config.unknown_16 != 0) {
+            object->instance.config.unknown_16 = 0;
+        }
+        if (object->instance.config.unknown_20 != 1 && object->instance.config.unknown_20 != 0) {
+            object->instance.config.unknown_20 = 1;
+        }
+        if (object->instance.config.unknown_32 != 1 && object->instance.config.unknown_32 != 0) {
+            object->instance.config.unknown_32 = 0;
+        }
+        if (object->instance.config.unknown_40 != 1 && object->instance.config.unknown_40 != 0) {
+            object->instance.config.unknown_40 = 0;
+        }
+        if ((unsigned)object->instance.config.unknown_24 < 8000 || (unsigned)object->instance.config.unknown_24 > 96000) {
+            object->instance.config.unknown_24 = 0;
+        }
+        if (object->instance.config.channels != 2) {
+            object->instance.config.channels = 2;
+        }
+    }
+    if (create->max_sample_rate > 96000 || create->max_bit_rate > 1152000 || create->data_endianness != 2) {
         return -1;
     }
-    if (create->max_sample_rate > 96000) {
-        return -1;
-    }
-    if (create->max_bit_rate > 1152000) {
-        return -1;
-    }
-    if (create->data_endianness != 2) {
-        return -1;
-    }
-    object->saved_316 = config->unknown_24;
-    object->saved_312 = config->unknown_32;
+    object->saved_312 = object->instance.config.unknown_32;
+    object->saved_316 = object->instance.config.unknown_24;
+
     aac_tables_init(&object->tables);
     object->instance.state = records[AAC_MEM_STATE].base;
     object->reserved_table = &var_8098d798;
     object->instance.state->config = &object->instance.config;
     object->instance.state->scratch = records[AAC_MEM_SCRATCH].base;
+
     aac_copy_tables((IALG_MemRec *)records);
     aac_attach_tables(object, records);
     aac_state_open(object->instance.state, &object->instance.config, &object->tables, object->reserved_table, object->unknown_516);
