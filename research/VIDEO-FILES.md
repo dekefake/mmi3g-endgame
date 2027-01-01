@@ -57,10 +57,16 @@ Seeking and scanning go to keyframes, so keep `-g` near one second.
   the start position, 0, which the DSP reads as no time. Files without video keep the stock stamp.
 - `nv_file_av.cc` works out the aspect ratio from the picture size when the demuxer reports none (MP4). Without it the
   picture is stretched to the full screen. The pixel aspect ratio of the file is not read.
-- A film gives way to Android Auto, which the 3G+ does not have: both would draw into the one video port. While the raw
-  `.264` player is open, `CFileAv` flushes and drops its video and the sound goes on; a file without sound waits. The
-  picture returns at the first keyframe after Android Auto closes, with the film's display mode set again. A file opened
-  in the meantime plays as sound only to its end, as on the 3G+ when the video is in use.
+- Android Auto, which the 3G+ does not have, and a film share the one video stream that fits the DSP: each takes 1 MB of
+  a 2 MB heap, and a second one stops the DSP with a failed assertion. Whichever is on the screen has it.
+  - While the raw `.264` player is open, `CFileAv` closes its video decoder and the sound goes on; a file without sound
+    waits. The pictures queued on the host are dropped (`nv_film_leaving`), or the close would play them first.
+  - When the raw player closes, the film seeks to its own position, because the reader is up to 8 s ahead of the
+    sound, and opens the decoder at the first keyframe. The new decoder gets the headers of the file's first packet
+    again (`head`): the MP4 reader sends them once.
+  - A file opened meanwhile starts with its sound and gets its picture the same way.
+  - `aad` keeps its player open for the whole session. While its screen is hidden and a film is open
+    (`/fs/tmpfs/film_video`) it stops the player, and starts it again when its screen comes back or the film closes.
 - `nv_file_av.cc` gives a picture at time 0 the time 1: the DSP reads 0 as no time. Every picture of an AVI's first second
   was untimed and the start rushed.
 - `nv_file_av.cc` reports the end once both decoders have drained, and with it that the reader is done. When the reader's
@@ -85,13 +91,20 @@ tone: H.264 at 23.976, 29.97, 30 and 60 fps, PAL at 25 fps, MPEG-4, XviD, DivX, 
 
 - Pace: 98.9 to 100.5 % of normal on every clip with a picture, picture within 0.1 s of the sound.
 - Fast-forward and rewind run at about 16x, and normal speed goes on in step within 0.15 s. MPEG-2 shows a picture about
-  every 0.4 s while scanning. DivX 3 was scanned with a clip from ffmpeg. WMV9 was only played.
+  every 0.4 s while scanning. WMV9 scans and goes on at normal pace; its step with the sound was not measured.
 - Pause holds the picture and goes on in step. Next, previous and the end of a file start the next one in about 1.5 s.
 - A rewind in the last 3 s of a file opens the file again first, because mme has prepared the next one: stock behaviour.
 
-Emulator with the DSP model (2026-12-28), not repeated on the real image: Android Auto starting over a film. Its picture
-alone, the film's sound goes on, the picture returns in step; the same over a file without sound and across a change of
-file.
+- USB: the same files list, play and scan as from the SD card.
+- Above the speed limit (30 km/h tried) the picture gives way to the stock notice and the sound goes on; at 0 km/h it
+  returns.
+- On another screen (navigation tried) the film plays on. Behind the media menus it shows dimmed: stock HMI, and the 3G+'s
+  HMI has the same two display contexts for file video, with and without the menu over it.
+- Android Auto over a film, H.264, MPEG-4 and one without sound: its picture alone, and the film is back in step within about a second. With
+  a phone connected and Android Auto hidden, a film opened from the list plays with its picture, and each change
+  between the two screens hands the decoder over. A film that ends meanwhile
+  is followed by the next one, whose picture comes when Android Auto closes.
+- When the phone plays music, the Android Auto source takes the sound and the film stops, as with any change of source.
 
 Bench 3G High (mitchamador, PR #34, 2026-12-28):
 
@@ -99,4 +112,4 @@ Bench 3G High (mitchamador, PR #34, 2026-12-28):
 - Second build: picture and sound in step, MP4 sound plays, the same files play from USB. MPEG-4 still looked interlaced;
   its field order was changed after that and not retried there. A 3G+ grays out a 60 fps file in the list.
 
-Not tried on a car, nor were discs and the speed limit that hides the picture.
+This version was not tried on a unit or in a car, and discs not at all.

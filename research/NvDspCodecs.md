@@ -94,6 +94,10 @@ What `-DIMPROVED` changes for video files (`VIDEO-FILES.md`) beside the stock pa
   such a read is not known. The four wrappers set `flags` first.
 - A damaged file can make a decoder report more bytes consumed than there were. `bytes_left` went below zero and the next
   call cleared memory out of bounds. `video_decoder_task` limits it.
+- Detaching the video from a mixer stopped its clock and set its rate to 0, so the sound of a film stopped with it. With a
+  sound stream attached both are kept: a film hands its video stream to Android Auto and plays on.
+- A mixer with no stream attached never answered a flush, and io-media waited for good: a film without sound whose
+  video is with Android Auto. It answers at once now.
 - Not changed: from quantizer 25 up the DSP scales DivX 3's luma DC as MPEG-4 does (34 at 25), ffmpeg by an older table
   (33), so such a file from ffmpeg may come out slightly off in brightness. Which one is right is open.
 

@@ -56,7 +56,8 @@ pending reads get EOF before the graph is stopped, and the video graph's stop fi
 the file the graph has open and answers later reads on them with EOF, so `iom_stop` never waits on a read that only
 new phone data would answer. Reads past 2^31 are served (aad keeps its own 64-bit position
 instead of `iofunc_read_verify`'s 32-bit check); if io-media's reader still closes mid-session (after 64 reads, while
-the session runs), aad restarts the graph, at most every 10 s.
+the session runs), aad restarts the graph, at most every 10 s. While the HMI shows another screen and a film is open, aad stops
+the graph: the DSP decodes one video ("What this repo changes" in `VIDEO-FILES.md`).
 
 Timestamps: every phone video message that holds a picture goes into the feed behind a 32-byte user-data SEI
 (payload type 5, UUID `AADtsMMI3Gh264!!`, then the phone's microsecond timestamp as eight 7-bit groups with the top bit

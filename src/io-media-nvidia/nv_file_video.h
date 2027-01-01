@@ -98,6 +98,6 @@ int nv_holder_close(NvHolder *h) __asm__("FUN_080de880");
 int nv_holder_eos(NvHolder *h) __asm__("FUN_080de940");
 int nv_holder_push(NvHolder *h, void *buf) __asm__("FUN_080de980");
 int nv_holder_configure(NvHolder *h, NvVReq *r) __asm__("FUN_080dea00");
-int nv_video_lock(void);
-void nv_video_unlock(void);
+void nv_film_give_way(void);
+void nv_film_return(void);
 extern volatile int nv_raw_video_open;

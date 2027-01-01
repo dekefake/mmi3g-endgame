@@ -223,7 +223,6 @@ struct CFileVideo {
     long long skip_ms;
     long long t0_ms;
     int stopping;
-    int locked;
     unsigned lat_k;
     unsigned put_ms;
     unsigned stat_full;
@@ -679,8 +678,8 @@ int CFileVideo::Open(NvOwner *o)
     nv_holder_set(&holder, &mcb, clock);
     owner = o;
     opened = 1;
-    locked = nv_video_lock();
     nv_raw_video_open++;
+    nv_film_give_way();
     running = 0;
     return 0;
 }
@@ -693,10 +692,8 @@ int CFileVideo::Close()
     nv_demux_detach(&demux);
     nv_holder_close(&holder);
     clock->Detach(&ccb);
-    if (locked)
-        nv_video_unlock();
-    locked = 0;
     nv_raw_video_open--;
+    nv_film_return();
     opened = 0;
     owner = 0;
     Drop();

@@ -3,6 +3,8 @@ extern "C" {
 void *malloc(unsigned n);
 void free(void *p);
 void *memset(void *d, int c, unsigned n);
+void *memcpy(void *d, const void *s, unsigned n);
+void *memmove(void *d, const void *s, unsigned n);
 int memcmp(const void *a, const void *b, unsigned n);
 int pthread_mutex_init(void *m, const void *attr);
 int pthread_mutex_destroy(void *m);
@@ -10,6 +12,9 @@ int pthread_mutex_lock(void *m);
 int pthread_mutex_unlock(void *m);
 int sprintf(char *s, const char *fmt, ...);
 unsigned delay(unsigned ms);
+int open(const char *path, int flags, ...);
+int close(int fd);
+int unlink(const char *path);
 void iom_dbg_line(const char *line, int len);
 int nv_video_prepare(void *graph, const char *url, int fmt, void *conf, unsigned long long *dur);
 }
@@ -28,6 +33,7 @@ inline void *operator new(unsigned, void *p) { return p; }
 #define NV_MAX_TIME 0x7fffffffffffffffLL
 #define NV_PREROLL 31500
 #define NV_VIDEO_ENDING 1
+#define FILM_FILE "/fs/tmpfs/film_video"
 #define NV_AUDIO_ENDING 2
 
 struct NvAudio {
@@ -53,24 +59,11 @@ int nv_audio_push(NvAudio *a, void *buf) __asm__("FUN_080e05a0");
 int nv_audio_set_conf(NvAudio *a, void *conf) __asm__("FUN_080e05e0");
 int nv_audio_configure(NvAudio *a, NvAReq *r) __asm__("FUN_080e0620");
 void nv_areq_init(NvAReq *r) __asm__("FUN_080e0280");
+void *nv_realloc(void *p, unsigned n) __asm__("FUN_0816ff00");
 int nv_demux_need_video(NvDemux *d) __asm__("FUN_08105ae0");
 int nv_demux_seek(NvDemux *d, long long t, long long *start, long long stop) __asm__("FUN_08105b60");
 int nv_demux_speed(NvDemux *d, long long start, float speed) __asm__("FUN_08105ba0");
 int nv_holder_flush(NvHolder *h) __asm__("FUN_080de8c0");
-
-struct NedlMode {
-    int w;
-    int h;
-    int x[7];
-};
-
-struct Nedl {
-    char pad[0x498];
-    NedlMode mode;
-};
-
-Nedl *nedl_get(void) __asm__("FUN_080967a0");
-int nedl_set_video_mode(Nedl *n, int a, const NedlMode *m) __asm__("FUN_08099f40");
 
 struct AvBuf {
     void *vt;
@@ -142,6 +135,10 @@ struct CFileAv {
     int Configure(const char *url, int fmt);
     int ConfigureVideo();
     int ConfigureAudio();
+    int Stop();
+    int Speed(float s);
+    int Seek(long long pos);
+    void Rejoin();
     void Halt();
     int Resume(int preroll);
     void Ending();
@@ -176,7 +173,11 @@ struct CFileAv {
     int scanned;
     volatile int halting;
     int yielded;
-    NedlMode mode;
+    unsigned char head[1024];
+    unsigned head_len;
+    int head_read;
+    int refused;
+    long long left;
     int mutex[2];
 };
 
@@ -187,19 +188,55 @@ static void av_log(const char *fmt, int a = 0, int b = 0, int c = 0, int d = 0)
 }
 
 static char video_lock;
+static char film_lock;
+static char film_cmd;
+static CFileAv *film;
 volatile int nv_raw_video_open;
+volatile int nv_film_leaving;
 
-int nv_video_lock(void)
+static int try_lock(char *lock)
 {
     int got;
-    __asm__ volatile("tas.b @%1\n\tmovt %0" : "=r"(got) : "r"(&video_lock) : "t", "memory");
+    __asm__ volatile("tas.b @%1\n\tmovt %0" : "=r"(got) : "r"(lock) : "t", "memory");
     return got;
 }
 
-void nv_video_unlock(void)
+static void unlock(char *lock)
 {
     __asm__ volatile("" : : : "memory");
-    *(volatile char *)&video_lock = 0;
+    *(volatile char *)lock = 0;
+}
+
+static void wait_lock(char *lock)
+{
+    while (!try_lock(lock))
+        delay(2);
+}
+
+void nv_film_give_way(void)
+{
+    wait_lock(&film_lock);
+    if (film && film->has_video && !film->yielded) {
+        av_log("av video gives way to Android Auto\n");
+        film->yielded = 1;
+        film->left = film->clock->Time();
+        nv_film_leaving = 1;
+        nv_holder_flush(&film->video);
+        nv_holder_close(&film->video);
+        nv_film_leaving = 0;
+        nv_demux_need_video(&film->demux);
+        if (film->ending & NV_VIDEO_ENDING)
+            film->Ended(NV_VIDEO_ENDING);
+    }
+    unlock(&film_lock);
+}
+
+void nv_film_return(void)
+{
+    wait_lock(&film_cmd);
+    if (film)
+        film->Rejoin();
+    unlock(&film_cmd);
 }
 
 int CFileAv::AddRef()
@@ -217,7 +254,7 @@ int CFileAv::Release()
         if (clock)
             clock->Release();
         if (locked)
-            nv_video_unlock();
+            unlock(&video_lock);
         pthread_mutex_destroy(mutex);
         free(this);
     }
@@ -256,16 +293,24 @@ int CFileAv::Close()
 {
     if (!opened)
         return 0;
-    PlayStop();
+    wait_lock(&film_cmd);
+    Stop();
     nv_demux_detach(&demux);
+    wait_lock(&film_lock);
+    if (film == this) {
+        film = 0;
+        unlink(FILM_FILE);
+    }
     nv_holder_close(&video);
+    unlock(&film_lock);
     nv_audio_close(&audio);
     clock->Detach(&ccb);
     opened = 0;
     owner = 0;
     if (locked)
-        nv_video_unlock();
+        unlock(&video_lock);
     locked = 0;
+    unlock(&film_cmd);
     return 0;
 }
 
@@ -310,13 +355,16 @@ int CFileAv::ConfigureVideo()
         return NV_UNSUPPORTED;
     if (!(vreq.aspect > 0.0f))
         vreq.aspect = (float)vreq.width / vreq.height;
-    r = nv_holder_configure(&video, &vreq);
-    if (r < 0)
-        return r;
-    mode = nedl_get()->mode;
-    av_log("av video mode %dx%d\n", mode.w, mode.h);
-    has_video = 1;
-    return 0;
+    wait_lock(&film_lock);
+    yielded = nv_raw_video_open != 0;
+    r = yielded ? 0 : nv_holder_configure(&video, &vreq);
+    if (r >= 0) {
+        has_video = 1;
+        film = this;
+        close(open(FILM_FILE, 0x301, 0666));
+    }
+    unlock(&film_lock);
+    return r < 0 ? r : 0;
 }
 
 int CFileAv::ConfigureAudio()
@@ -369,7 +417,9 @@ void CFileAv::Halt()
     ending = 0;
     pthread_mutex_unlock(mutex);
     nv_audio_flush(&audio);
+    wait_lock(&film_lock);
     nv_holder_flush(&video);
+    unlock(&film_lock);
 }
 
 int CFileAv::Resume(int preroll)
@@ -384,17 +434,26 @@ int CFileAv::Resume(int preroll)
 
 int CFileAv::PlayStart()
 {
-    PlayStop();
+    wait_lock(&film_cmd);
+    Stop();
     int r = Resume(NV_PREROLL);
-    if (r < 0) {
+    if (r < 0)
         av_log("av demux start failed %x\n", r);
-        return r;
-    }
-    running = 1;
-    return 0;
+    else
+        running = 1;
+    unlock(&film_cmd);
+    return r < 0 ? r : 0;
 }
 
 int CFileAv::PlayStop()
+{
+    wait_lock(&film_cmd);
+    Stop();
+    unlock(&film_cmd);
+    return 0;
+}
+
+int CFileAv::Stop()
 {
     if (!running)
         return 0;
@@ -403,7 +462,35 @@ int CFileAv::PlayStop()
     return 0;
 }
 
+void CFileAv::Rejoin()
+{
+    if (yielded && !nv_raw_video_open && running && speed == 1.0f) {
+        long long t = has_audio ? clock->Time() : left;
+        Seek(t < 0 ? 0 : t);
+    }
+}
+
 int CFileAv::SetSpeed(float s)
+{
+    wait_lock(&film_cmd);
+    int r = Speed(s);
+    unlock(&film_cmd);
+    return r;
+}
+
+int CFileAv::SetPosition(long long pos)
+{
+    int r = 0;
+    wait_lock(&film_cmd);
+    if (scanned)
+        scanned = 0;
+    else
+        r = Seek(pos);
+    unlock(&film_cmd);
+    return r;
+}
+
+int CFileAv::Speed(float s)
 {
     s = (float)(int)(s < 0.0f ? s - 0.5f : s + 0.5f);
     if (s == speed)
@@ -411,6 +498,7 @@ int CFileAv::SetSpeed(float s)
     if (speed == 0.0f && s == saved) {
         speed = s;
         clock->SetRate(s);
+        Rejoin();
         return 0;
     }
     if (s == 0.0f) {
@@ -448,17 +536,13 @@ int CFileAv::SetSpeed(float s)
     scanned = r >= 0 && s == 1.0f;
     if (r < 0) {
         av_log("av speed failed %x\n", r);
-        PlayStop();
+        Stop();
     }
     return r < 0 ? r : 0;
 }
 
-int CFileAv::SetPosition(long long pos)
+int CFileAv::Seek(long long pos)
 {
-    if (scanned) {
-        scanned = 0;
-        return 0;
-    }
     NvInfo info;
     int r = nv_demux_info(&demux, &info);
     if (r < 0)
@@ -479,7 +563,7 @@ int CFileAv::SetPosition(long long pos)
     }
     if (r < 0) {
         av_log("av seek failed %x\n", r);
-        PlayStop();
+        Stop();
         return r;
     }
     return 0;
@@ -488,7 +572,7 @@ int CFileAv::SetPosition(long long pos)
 void CFileAv::Ending()
 {
     pthread_mutex_lock(mutex);
-    ending = (video_seen ? NV_VIDEO_ENDING : 0) | (audio_seen ? NV_AUDIO_ENDING : 0);
+    ending = (video_seen && !yielded ? NV_VIDEO_ENDING : 0) | (audio_seen ? NV_AUDIO_ENDING : 0);
     if (!ending)
         ending = has_video ? NV_VIDEO_ENDING : NV_AUDIO_ENDING;
     pthread_mutex_unlock(mutex);
@@ -514,41 +598,70 @@ void AvDemuxCb::d0()
 {
 }
 
-static int starts_with_keyframe(const NvVReq *q, const AvBuf *b)
+static int find_picture(const NvVReq *q, const AvBuf *b, int *keyframe)
 {
-    if (memcmp(&q->fourcc, "H264", 4))
-        return 1;
+    int h264 = !memcmp(&q->fourcc, "H264", 4);
+    *keyframe = !h264;
+    if (b->len < 4 || b->pos[0] || b->pos[1])
+        return 0;
     for (unsigned i = 0; i + 4 < b->len; i++) {
-        if (b->pos[i] == 0 && b->pos[i + 1] == 0 && b->pos[i + 2] == 1) {
-            int type = b->pos[i + 3] & 0x1f;
-            if (type == 5)
-                return 1;
-            if (type >= 1 && type < 5)
-                return 0;
+        const unsigned char *p = b->pos + i;
+        if (p[0] || p[1] || p[2] != 1)
+            continue;
+        int type = h264 ? p[3] & 0x1f : p[3];
+        if (h264 && type >= 1 && type <= 5) {
+            *keyframe = type == 5;
+            return i;
+        }
+        if (!h264 && type == 0xb6) {
+            *keyframe = !(p[4] & 0xc0);
+            return i;
         }
     }
     return 0;
 }
 
+static int prepend(AvBuf *b, const unsigned char *head, unsigned len)
+{
+    unsigned at = b->pos - b->data;
+    if (at + b->len + len > b->size) {
+        unsigned char *p = (unsigned char *)nv_realloc(b->data, at + b->len + len);
+        if (!p)
+            return 0;
+        b->data = p;
+        b->pos = p + at;
+        b->size = at + b->len + len;
+    }
+    memmove(b->pos + len, b->pos, b->len);
+    memcpy(b->pos, head, len);
+    b->len += len;
+    return 1;
+}
+
 int CFileAv::Yield(AvBuf *buf)
 {
-    if (nv_raw_video_open) {
-        if (!yielded) {
-            av_log("av video gives way to Android Auto\n");
-            nv_holder_flush(&video);
-        }
-        yielded = 1;
-        while (nv_raw_video_open && !halting && (!has_audio || speed != 1.0f))
-            delay(20);
-    }
+    int keyframe;
+    while (yielded && nv_raw_video_open && !halting && (!has_audio || speed != 1.0f))
+        delay(20);
     if (!yielded)
         return 0;
-    if (nv_raw_video_open || !starts_with_keyframe(&vreq, buf))
+    if (refused)
         return 1;
-    av_log("av video is back\n");
-    yielded = 0;
-    nedl_set_video_mode(nedl_get(), 0, &mode);
-    return 0;
+    find_picture(&vreq, buf, &keyframe);
+    if (nv_raw_video_open || speed != 1.0f || !keyframe || !try_lock(&film_lock))
+        return 1;
+    if (!nv_raw_video_open) {
+        int r = nv_holder_configure(&video, &vreq);
+        av_log("av video is back %x\n", r);
+        if (r >= 0 && prepend(buf, head, head_len)) {
+            yielded = 0;
+        } else {
+            refused = 1;
+            nv_holder_close(&video);
+        }
+    }
+    unlock(&film_lock);
+    return yielded;
 }
 
 int AvDemuxCb::PutVideo(AvBuf *buf)
@@ -558,11 +671,21 @@ int AvDemuxCb::PutVideo(AvBuf *buf)
         if (r != 0)
             return r < 0 ? r : 0;
     }
+    if (!f->head_read) {
+        int keyframe;
+        unsigned len = find_picture(&f->vreq, buf, &keyframe);
+        f->head_len = len <= sizeof f->head ? len : 0;
+        memcpy(f->head, buf->pos, f->head_len);
+        f->head_read = 1;
+    }
     if (f->Yield(buf))
         return 0;
     if (buf->pts == 0)
         buf->pts = 1;
-    int r = nv_holder_push(&f->video, buf);
+    if (!try_lock(&film_lock))
+        return 0;
+    int r = f->yielded ? 0 : nv_holder_push(&f->video, buf);
+    unlock(&film_lock);
     if (r < 0)
         return r;
     if (buf->pts != NV_NO_TIME)
@@ -594,8 +717,13 @@ int AvDemuxCb::Started()
 int AvDemuxCb::Closed()
 {
     f->Ending();
+    wait_lock(&film_lock);
+    int away = f->yielded;
     if (f->has_video)
         nv_holder_eos(&f->video);
+    unlock(&film_lock);
+    if (away)
+        f->Ended(NV_VIDEO_ENDING);
     if (f->has_audio)
         nv_audio_eos(&f->audio);
     return 0;
@@ -693,13 +821,13 @@ int AvClockCb::OnPtm(long long t)
 int nv_video_prepare(void *g, const char *url, int fmt, void *conf, unsigned long long *dur)
 {
     NvGraph *graph = (NvGraph *)g;
-    if (nv_raw_video_open || !nv_video_lock()) {
+    if (!try_lock(&video_lock)) {
         av_log("av video is in use, audio only\n");
         return NV_BUSY;
     }
     CFileAv *f = (CFileAv *)malloc(sizeof(CFileAv));
     if (!f) {
-        nv_video_unlock();
+        unlock(&video_lock);
         return NV_NO_MEMORY;
     }
     memset(f, 0, sizeof(*f));
