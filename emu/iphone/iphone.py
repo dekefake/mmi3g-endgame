@@ -1,4 +1,5 @@
 import argparse
+import collections
 import os
 import subprocess
 import sys
@@ -30,8 +31,9 @@ def make_clips(folder):
             os.replace(path + ".new", path)
 
 
-def steps(text, phone, iap2, track, log):
-    for step in text.split():
+def steps(todo, phone, iap2, track, log):
+    while todo:
+        step = todo.popleft()
         name, *values = step.split(":")
         log("step", step)
         if name == "wait":
@@ -43,6 +45,9 @@ def steps(text, phone, iap2, track, log):
             iap2.guide(5)
         elif name == "arrive":
             iap2.guide(2)
+        elif name == "drop":
+            phone.drop()
+            return
         elif name == "prompt":
             phone.speak(101, float(values[0]))
         elif name == "siri":
@@ -69,7 +74,8 @@ def main():
     p.add_argument("--scenes", default=SCENES, help="<clip>@<pictures a second>x<seconds>, in turn (default: %(default)s); "
                    "a clip is moving, still, large or the path of an H.264 file")
     p.add_argument("--steps", default="", help="what the phone does once the session runs: wait:<s>, next, previous, play, "
-                   "pause, seek:<s>, turn:<type>:<metres>:<road>[:1 on the left], reroute, arrive, prompt:<s>, siri:<s>, call:<s>")
+                   "pause, seek:<s>, turn:<type>:<metres>:<road>[:1 on the left], reroute, arrive, prompt:<s>, siri:<s>, call:<s>, "
+                   "drop (every connection, still plugged in; the other steps follow when the car is back)")
     p.add_argument("--under-way", default="", metavar="STEPS", help="steps done before the session, such as a turn")
     p.add_argument("--trust", choices=("yes", "no"), default="yes", help="the answer to \"Trust This Computer?\"")
     p.add_argument("--trust-after", type=int, default=2, metavar="N", help="pair requests before the answer")
@@ -93,6 +99,7 @@ def main():
     Ncm(device, log)
     mux = Mux(device, log)
     phones = []
+    todo = collections.deque(options.steps.split())
 
     def carkit(stream):
         track = Track()
@@ -101,9 +108,10 @@ def main():
         iap2 = Iap2(stream, track, log, lambda *a: threading.Thread(target=phone.run, args=a, daemon=True).start(),
                     not options.no_location)
         phone.changed = iap2.now_playing
-        iap2.guided = lambda: steps(options.under_way, phone, iap2, track, log)
+        phone.drop = mux.close
+        iap2.guided = lambda: steps(collections.deque(options.under_way.split()), phone, iap2, track, log)
         if options.steps:
-            phone.running = lambda: threading.Thread(target=steps, args=(options.steps, phone, iap2, track, log),
+            phone.running = lambda: threading.Thread(target=steps, args=(todo, phone, iap2, track, log),
                                                      daemon=True).start()
         try:
             iap2.run()

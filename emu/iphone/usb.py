@@ -368,6 +368,10 @@ class Mux:
         self.streams = {}
         self.sent = self.received = 0
 
+    def close(self):
+        for stream in list(self.streams.values()):
+            stream.close()
+
     def packet(self, protocol, body):
         with self.lock:
             if protocol == 0:
