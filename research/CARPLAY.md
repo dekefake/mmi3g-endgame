@@ -107,7 +107,8 @@ call or Siri.
 ## Licences
 
 `cpl` is GPL-3.0 except `cpl/src/dsp` (PolyForm Noncommercial), which is not used. lwIP is BSD, Monocypher BSD or CC0,
-Mbed TLS Apache-2.0 or GPL-2.0-or-later. `cpd` as a program is therefore under the GPL-3.0; `aad` contains none of it.
+Mbed TLS Apache-2.0 or GPL-2.0-or-later. `cpd` as a program is therefore under the GPL-3.0 (`src/cpd/LICENSE`); `aad`
+contains none of it.
 
 ## State
 
