@@ -154,8 +154,11 @@ With an Android phone running OkCarLink, which poses as an iPhone, in the emulat
 about 34 pictures a second, and 48 kHz stereo PCM as music (22 s without a break) and as a prompt. OkCarLink offers Opus
 only; it was changed to send PCM for this.
 
-Open: when the phone drops the USB link and stays plugged in, `cpd` cannot take the device again (`Resource busy`, then
-`another driver held the iPhone for 10 s`) until it is replugged. Seen when OkCarLink was restarted.
+Known, left as it is: once, when OkCarLink was restarted, `cpd` could not release the phone (`usbd_detach ... Resource
+busy: left attached`), which then blocked its own next attach (`another driver held the iPhone for 10 s`) until the phone
+was replugged. The cause is not known. The simulated iPhone dropped every connection without unplugging 7 times
+(`--steps drop`, `--under-way drop`), before and during the session: `cpd` released it every time and took it again the 6
+times the test went on long enough.
 
 Not checked with an iPhone: prompts, Siri, calls, the microphone, the car's position, turn arrows. Not checked at all: keys on
 the error screen, and the CI job for the identity card.
