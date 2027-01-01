@@ -324,6 +324,10 @@ and the Ittiam and TI codecs, for the TI DM642 (C64x, little endian). `src/NvDsp
 - An `int` function that returns its last call's result restores its registers in another order than a `void` one (`h264mp_alloc_static_buffers`).
 - `slot = 1 - slot` on a byte folds the cast into later shifts, a second variable keeps it. Two adjacent bytes read through a pointer to a small struct share one base.
 - A search over types and orders helps after a structural fix, hardly before one. Cut statements out to see what triggers an instruction.
+- A loop that runs once is removed but still changes stack slots, registers and whether two byte stores merge (`aac_state_decode`).
+- `short` or `int` parameters of a callee change the caller's schedule; the callee's stack loads (`ldh` or `ldw`) show which is right.
+- A register kept live across a call means the callee is defined earlier in the same file: `aac_work_buffers` belongs in `aac_state.c` ahead of `aac_state_start`.
+- Check a better score against the image's loads before building on it: a volatile read or another expression can score better and be wrong.
 
 ### Parked
 
@@ -435,7 +439,10 @@ Words that differ of the function's length, best draft:
 | `aac_alg_moved` | `dsp-opus-aac-3`: 13 of 139: the zero for `used` in `b5`, not `a5`, the first state store, one order; 30,000 forms give only some 150 different codes |
 | `aac_skip_bits` | draft in `dsp-opus-aac-2`: 14 of 39, the image has a saturating shift; 37,000 forms, 16 flag sets |
 | `aac_next_element` (0x80988ca0) | 73 of 232 (`dsp-opus-aac-sbc`) differ (the image keeps `used` in its argument register and spills `element`, ours the reverse); a file of its own; `continue` in the loop or an unsigned bound keeps `a10` but changes the loop; 1,500 ways to share the locals, `restrict`, pragmas, 30 flag sets |
-| `aac_state_start`, `aac_state_open` | `dsp-opus-aac-3`: 725 words differ, and 74 of 105. In both the image moves no work ahead of the first branch. `asm(" ");` at the start of the `if` block and a second copy of `config` give `aac_state_open` that entry (diagnosis only, not tried on `aac_state_start`); then the zero registers and the store order are left. Flags, `_nassert` and `volatile` do not have the effect |
+| `aac_find_header` (0x809bad58) | `dsp-opus-aac-5`: 5 of 522, the loop test at 0x4c8-0x4d8; an `int` prototype fixes it but breaks the entry; 1,500 declaration orders, 900 local forms, casts, libxaac's loop shapes |
+| `aac_decode_block` (0x809871a0) | `dsp-opus-aac-5`: 12 of 628, the arguments of the `aac_short_filterbank` call at 0x808-0x854: two registers swapped, one load late; 15,000 forms |
+| `aac_state_decode` (0x80985d40) | `dsp-opus-aac-5`: 99 of 480 at the exact length: a zero register at the entry, `a3`/`a4` swapped from 0x204, argument order at 0x378-0x3b8, the code after the loop; 26,000 forms. The 86-word draft has a volatile read the image does not have |
+| `aac_state_start`, `aac_state_open` | `dsp-opus-aac-3`: 725 words differ, and 74 of 105. In both the image moves no work ahead of the first branch. `asm(" ");` at the start of the `if` block and a second copy of `config` give `aac_state_open` that entry (diagnosis only, not tried on `aac_state_start`); then the zero registers and the store order are left. Flags, `_nassert` and `volatile` do not have the effect. `dsp-opus-aac-5`: 276 forms of one-pass loops, control flow and `void *` parameters on `aac_state_open`; a real `while (!config->initialized)` gives its first block but leaves a loop |
 | `aac_noise_read` | 4 of 66 words differ: `a3` and `a5` swapped for the constants 1012 and 90; 768 types and declaration orders, 3,024 forms of the field access, 204 `#line` values tried; 12,000 more forms |
 | `aac_read_short_spectrum` | 31 of 230 differ, only callee-saved registers; scopes, libxaac's index form, counter types, `#line` and 1,500 combinations of `void *` tried |
 | `aac_apply_intensity`, `aac_read_stereo_mask` | drafts in `dsp-opus-aac-2`: 32 of 118, registers of the long-lived values, 8,000 forms; 15 of 114, and a 117-word one with 5 other instructions, 10,000 forms |
