@@ -773,7 +773,13 @@ void video_decoder_task(Codec *codec)
             }
         }
 
+#ifdef IMPROVED
+        if (codec->buffer + codec->buffer_size - codec->read <= codec->low_water + 16 ||
+            (consumed == 0 && codec->read != codec->buffer &&
+             codec->read + codec->bytes_left == codec->buffer + codec->buffer_size)) {
+#else
         if (codec->buffer + codec->buffer_size - codec->read <= codec->low_water + 16) {
+#endif
             memcpy(codec->buffer, codec->read, codec->bytes_left);
             codec->read = codec->buffer;
             if (consumed) {

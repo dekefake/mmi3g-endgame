@@ -195,8 +195,6 @@ static int avchigh_process(Codec *codec, unsigned *consumed, int *result)
     }
     *result = 0;
     if (codec->flush) {
-        if (high)
-            c64avc_reset(high->decoder, 1);
         codec->flush = 0;
         return 1;
     }

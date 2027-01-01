@@ -1,5 +1,5 @@
 # address size source section flags: sources compiled with -DIMPROVED for the improved image; a line replaces that of the same source and section in NvDspCodecs.functions
-80784040 2900 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text 5.1.0 -o2 -mu
+80784040 2940 src/NvDspCodecs/monitor/NvModule_CodecTasks.c .text 5.1.0 -o2 -mu
 80794b20 1520 src/NvDspCodecs/transfer/NvTransferScheduler.c .text 5.1.0 -o2 -mu
 8079e840 1a40 src/NvDspCodecs/mixer/av_mixer.c .text 5.1.0 -o2 -mu
 807ad900 1060 src/NvDspCodecs/drivers/mcbsp_md.c .text 5.1.0 -o2 -mu
