@@ -22,8 +22,9 @@ tools/cp-host.sh
   None is included, in the repository, a release or a log, and none can be made: a self-signed one passes `cpd`'s own
   check and the phone refuses it. The firmware has no use for its iPod authentication here: `iofs-ipod.so` has the
   code, but the start command has no `acp` option and nothing of it can sign for CarPlay.
-- An H.264 High decoder. iPhones send High profile; the DSP image on `main` decodes Baseline and Main only. The High
-  decoder is separate work. `cpd` passes the stream on unchanged and logs its profile and level.
+- An H.264 High decoder: iPhones send High profile, which the improved DSP image decodes ([NvDspCodecs.md](NvDspCodecs.md#h264-high-in-the-improved-image)).
+  It takes CABAC, I and P pictures, progressive, up to 800x480. `cpd` passes the stream on unchanged and logs its profile
+  and level.
 
 ## Installing the identity
 
@@ -118,6 +119,10 @@ Checked on 2026-12-31 in the emulator (HNav EU), with emulated devices:
 - Android Auto with picture before and after that.
 - The source list: grey "Android Auto / CarPlay" without a phone, "Android Auto" with one, "CarPlay" when an `aad` changed
   for the test sends `PHONE CarPlay`.
+
+On 2027-01-01, with the DSP image running in the emulator: a High clip, 800x480 at 30 pictures a second, through the
+feed that `cpd` shares with `aad` and through io-media. The pictures at the DSP's video port are right
+([NvDspCodecs.md](NvDspCodecs.md#h264-high-in-the-improved-image)); the screen behind it was not seen.
 
 On the host: `tools/cp-host.sh`, `tools/aa-host.sh all test`, `tools/sm-host.sh`.
 

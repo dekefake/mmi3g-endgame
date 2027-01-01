@@ -1482,7 +1482,7 @@ Paths are relative to the 3G High K0257 images under `firmware/3gh-k0257/`.
   picture. The measured time is what the chip offers, not a slow mode. Not readable from the image: the L2 cache mode
   (CCFG) and the SDRAM timing, hence `aa_dspregs`.
 - Limits seen in `io-media-nvidia`: *"Baseline profile H.264 bitstreams exceeding level 3 are not supported"*,
-  plus "not supported" messages for Main/High/Extended. The DSP image has an MP decoder anyway; which path rejects what is open.
+  plus "not supported" messages for Main/High/Extended (`h264dec_configure.cc`; `main` lets High through). The DSP image has an MP decoder anyway; which path rejects what is open.
   `NvDspCodecs.elf` asserts `width < 720` in `NvMixer_Video.c`, which may or may not apply to the main video path.
   Android Auto's smallest mode is 800×480 Baseline, normally level 3.1. If needed, rewrite `level_idc` in the SPS to 30.
 
