@@ -2073,7 +2073,7 @@
 8097af80 h264mp_cabac_run h264mp_cabac_load
 8097b620 h264mp_parse_bmb_non_direct_cabac
 8097bc04 h264mp_parse_bmb_cabac
-8097bee0 fn_8097bee0
+8097bee0 h264mp_parse_pmb_cabac
 8097c440 h264mp_cabac_bypass
 8097c540 h264mp_cabac_decode_bins
 8097c6e0 h264mp_cabac_residual
