@@ -1065,7 +1065,7 @@
 8093eaf0 64 src/NvDspCodecs/cal/cal_component.c .const 4.32 -o2 -ml3
 8093ed88 58 src/NvDspCodecs/cal/cal_component.c .switch 4.32 -o2 -ml3
 8093ee00 940 src/NvDspCodecs/aac/aac_spectrum.c .text 4.32 -o2 -ml3 -mt
-8093f740 1818 src/NvDspCodecs/aac/aac_window.c .text 4.32 -o2 -ml3 -mt
+8093f740 1950 src/NvDspCodecs/aac/aac_window.c .text 4.32 -o2 -ml3 -mt
 809410a0 14a0 src/NvDspCodecs/aac/aac_tns.c .text 4.32 -o2 -ml3 -mt
 80942540 e8 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_round_samples 4.32 -o2 -ml3 -mt
 80942628 2b0 src/NvDspCodecs/aac/aac_long_block.c .text=_aac_read_long_spectrum 4.32 -o2 -ml3 -mt

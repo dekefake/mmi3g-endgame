@@ -1,5 +1,5 @@
 /*
- * AAC windowing and Huffman decoding of the spectrum
+ * AAC windowing and Huffman decoding of the spectrum and the scale factors
  *
  * Copyright (C) 2018 The Android Open Source Project
  * Originally developed and contributed by Ittiam Systems Pvt. Ltd, Bangalore
@@ -26,6 +26,8 @@
 #define ESCAPE_CODEBOOK 11
 #define ESCAPE_VALUE 16
 #define MAX_QUANTIZED 8191
+#define LAST_18_BIT_CODE 0x3ffe8
+#define SCALE_FACTOR_OFFSET 60
 
 #define PEEK_2_BYTES(reader) (((reader)->next[0] << 8) | (reader)->next[1])
 #define PEEK_3_BYTES(reader) ((unsigned int)(PEEK_2_BYTES(reader) << 8) | (reader)->next[2])
@@ -354,4 +356,63 @@ int aac_huffman_decode(AacHuffmanReader *reader, const AacCodebookInfo *codebook
     }
     reader->bits_left = reader->bits_left - ((reader->next - start_next) << 3) - reader->position + start_position;
     return error;
+}
+
+static inline unsigned int peek_word(const unsigned char *next)
+{
+    return (unsigned int)(((((next[0] << 8) | next[1]) << 8) | next[2]) << 8) | next[3];
+}
+
+static inline void skip_bits(AacBitBuffer *buffer, int count)
+{
+    int position = count - buffer->read_position + 7;
+
+    buffer->read_next += position >> 3;
+    buffer->read_position = 7 - (position & 7);
+    buffer->bits_left -= count;
+}
+
+int aac_read_scale_factor(AacBitBuffer *buffer, const AacCodebookInfo *codebook, const AacTables *tables)
+{
+    int fields;
+    int index;
+    const AacScalefactorCode *first;
+    unsigned int prefix;
+    int length;
+    int code;
+    int first_length;
+    const AacScalefactorCode *codes;
+    int value;
+    int offset;
+    int bits;
+    const AacScalefactorCode *entry;
+    int position;
+
+    position = buffer->read_position;
+    code = _extur(peek_word(buffer->read_next), (((7 - position) & 31) << 5) | 12);
+    value = _norm(0xfff00000 | code);
+    value = tables->decode->scalefactor_prefix[value - 11];
+    fields = value;
+    prefix = value;
+    index = (fields >> 4) & 127;
+    offset = fields & 15;
+    first_length = (int)prefix >> 11;
+    codes = tables->section->scalefactor_codes;
+    first = &codes[index];
+    length = first_length;
+    bits = code >> (20 - length);
+    entry = &codes[(prefix >> 4) & 127];
+    if (bits > (int)first->code) {
+        length = first_length + 1;
+        bits = code >> (20 - length);
+        entry = &first[offset];
+        if (bits > LAST_18_BIT_CODE) {
+            entry += 7;
+            length++;
+            bits = code >> (20 - length);
+        }
+    }
+    skip_bits(buffer, length);
+    entry += entry->code - bits;
+    return (short)((signed char)entry->index - SCALE_FACTOR_OFFSET);
 }
