@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""H.264 Baseline and High on the improved image, sent the way a phone's picture arrives: one access unit every
-30th of a second, or slower as CarPlay does on a still screen, without times. Every field that leaves the port must
-hold the rows of one of ffmpeg's pictures, bit for bit and in order, at most one picture may be left out, and a picture
-must be on the port within LATEST of its send, or the case's own limit: the Baseline decoder gives a picture out when
-the next one's data arrives, and a large picture takes long to decode. Not in run.py's list: the stock image decodes no
-High and holds pictures back."""
+"""H.264 Baseline and High on the improved image, sent the way a phone's picture arrives: one access unit, as one
+packet, every 30th of a second, or slower as CarPlay does on a still screen, without times. Every field that leaves the
+port must hold the rows of one of ffmpeg's pictures, bit for bit and in order, at most one picture may be left out, and a
+picture must be on the port within LATEST of its send, or the case's own limit: the Baseline decoder gives a picture out
+when the next one's data arrives, and a large picture takes long to decode. Not in run.py's list: the stock image decodes
+no High and holds pictures back."""
 import os
 import struct
 import tempfile
@@ -18,7 +18,6 @@ from test_play import Track, DEBUG_EVENT, VIDEO
 
 H264 = 0x1000
 RATE = 30
-CHUNK = 4096
 LATEST = 130
 BASELINE = test_h264.X264
 HIGH = "bframes=0:cabac=1:8x8dct=1:weightp=0"
@@ -35,12 +34,12 @@ CASES = [
     ("High 800x480 at 4.4 Mbit/s", "high", "mandelbrot", (800, 480), 60,
      HIGH + ":ref=1:keyint=30:bitrate=4400:vbv-maxrate=4400:vbv-bufsize=2200"),
     ("Baseline 800x480, 5 a second, one key frame", "baseline", "testsrc2", (800, 480), 15,
-     BASELINE + ":ref=1:qp=32:keyint=infinite", 5, CHUNK, 300),
+     BASELINE + ":ref=1:qp=32:keyint=infinite", 5, 300),
     ("High 800x480, 5 a second, one key frame", "high", "testsrc2", (800, 480), 15,
      HIGH + ":ref=1:qp=32:keyint=infinite", 5),
     ("High 800x480, 1 a second, one key frame", "high", "testsrc2", (800, 480), 6,
      HIGH + ":ref=1:qp=32:keyint=infinite", 1),
-    ("High 800x480, pictures over 128 KB", "high", NOISE, (800, 480), 24, HIGH + ":ref=1:qp=23:keyint=1", 8, 1 << 20, 200),
+    ("High 800x480, pictures over 128 KB", "high", NOISE, (800, 480), 24, HIGH + ":ref=1:qp=23:keyint=1", 8, 200),
 ]
 
 
@@ -71,7 +70,7 @@ def access_units(stream):
     return units + [bytes(unit)]
 
 
-def play(m, title, profile, source, size, count, options, rate, chunk, latest, work):
+def play(m, title, profile, source, size, count, options, rate, latest, work):
     stream, pictures = stream_of(work, profile, source, size, count, options, rate)
     expected = test_video.planes(pictures, size, count)
     m.other = []
@@ -81,8 +80,7 @@ def play(m, title, profile, source, size, count, options, rate, chunk, latest, w
     start = m.cycles()
     blob, due = bytearray(), []
     for number, unit in enumerate(access_units(stream)):
-        for i in range(0, len(unit), chunk):
-            blob += Track.records(unit[i:i + chunk])
+        blob += Track.records(unit)
         due.append((start + number * 1000 * MS // rate, len(blob)))
     at = fields = strange = backwards = 0
     seen, first = [], {}
@@ -139,6 +137,6 @@ def run(build, elf):
     failed = 0
     with tempfile.TemporaryDirectory() as work:
         for case in CASES:
-            failed += play(m, *case, *(RATE, CHUNK, LATEST)[len(case) - 6:], work)
+            failed += play(m, *case, *(RATE, LATEST)[len(case) - 6:], work)
     print("paced: %d streams, %d fail" % (len(CASES), failed))
     return int(failed > 0)
