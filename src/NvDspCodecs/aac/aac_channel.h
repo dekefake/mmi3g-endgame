@@ -52,11 +52,11 @@ enum { AAC_ZERO_CODEBOOK = 0, AAC_RESERVED_CODEBOOK = 12, AAC_NOISE_CODEBOOK = 1
 
 typedef struct {
     short mask_present;
-    int used[49];
+    int used[64];
 } AacStereo;
 
-typedef struct {
-    int *coefficients;
+typedef struct AacChannel {
+    short *coefficients;
     short *scale_factors;
     char *codebooks;
     int *spectrum;
@@ -91,8 +91,10 @@ typedef struct {
 
 enum {
     AAC_ERROR_CODEBOOK = -26623,
+    AAC_ERROR_COUPLING = -26621,
     AAC_ERROR_GAIN_CONTROL = -26620,
     AAC_ERROR_OVERRUN = -26617,
+    AAC_ERROR_ELEMENT = -26616,
     AAC_ERROR_MAX_SFB = -26615,
     AAC_ERROR_HUFFMAN = -26614
 };
@@ -100,7 +102,7 @@ enum {
 void aac_tns_filter_order12(int *spectrum, int count, int step, const int *lpc, int *state, int shift);
 void aac_pulse_read(AacBitBuffer *buffer, AacPulse *pulse);
 int aac_tns_read(AacBitBuffer *buffer, AacChannel *channel, const AacTables *tables);
-void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const AacCodebookInfo *codebook, int global_gain, int band,
+void aac_noise_read(AacChannel *channel, AacBitBuffer *buffer, const void *codebook, int global_gain, int band,
                     int group, const AacTables *tables);
 int aac_read_scale_factor(AacBitBuffer *buffer, const AacCodebookInfo *codebook, const AacTables *tables);
 int aac_read_long_sections(AacBitBuffer *buffer, AacChannel *channel);
