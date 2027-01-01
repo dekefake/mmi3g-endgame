@@ -996,6 +996,7 @@
 8092d020 240 src/NvDspCodecs/h264/chroma_average.c .text 4.32 -o2 -ml3 -mt -mi10
 8092d308 64 src/NvDspCodecs/h264/alg.c .const 4.32 -o2 -ml3 -mt -mi10
 8092db38 64 src/NvDspCodecs/h264/bufapi.c .const 4.32 -o2 -ml3 -mt -mi10
+8092dbd0 8 src/NvDspCodecs/h264/inter_mb.c .const 4.32 -o2 -ml3 -mt -mi10
 8092dc10 3c src/NvDspCodecs/h264/bufapi.c .switch 4.32 -o2 -ml3 -mt -mi10
 8092dc4c 20 src/NvDspCodecs/h264/nal.c .switch 4.32 -o2 -ml3 -mt -mi10
 8092dd00 2f0 src/NvDspCodecs/h264/reconstruct.c .text 4.32 -o2 -ml3 -mt -mi10
@@ -1150,7 +1151,7 @@
 80989320 68 src/NvDspCodecs/aac/aac_byte_align.c .text 4.32 -o2 -ml3 -mt -ms2
 8098ef40 5a0 src/NvDspCodecs/h264/inter_pred.c .gap=_fn_8098ef40 4.32 -o2 -ml3 -mt -mi10
 8098f4e0 d4 src/NvDspCodecs/h264/motion_copy.c .text 4.32 -o2 -ml3 -mt -mi10
-8098f5c0 7e0 src/NvDspCodecs/h264/inter_mb.c .gap=_fn_8098f5c0 4.32 -o2 -ml3 -mt -mi10
+8098f5c0 7e0 src/NvDspCodecs/h264/inter_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 80990000 150 src/NvDspCodecs/h264/next_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 80990160 94 src/NvDspCodecs/h264/deblock_params.c .text 4.32 -o2 -ml3 -mt -mi10
 80990200 1c4 src/NvDspCodecs/h264/skip_mb.c .gap=_h264bp_skip_mb 4.32 -o2 -ml3 -mt -mi10

@@ -36,22 +36,23 @@
 void h264bp_cavlc_residual(H264Decoder *decoder, MacroblockInfo *mb, int index, int start);
 int fn_8098ec60(H264Decoder *decoder, MacroblockInfo *mb, BlockMotion *motion, BlockMotion *above, BlockMotion *predicted, int block,
                 int width, int unknown_7, int unknown_8, unsigned char mb_mode, int above_step);
-void fn_8098ef40(unsigned char width, int mv_x, unsigned char height, int mv_y, int x, unsigned char y, PictureBuffer *picture, H264Decoder *decoder);
+void fn_8098ef40(unsigned char width, short mv_x, unsigned char height, short mv_y, unsigned char x, unsigned char y, PictureBuffer *picture,
+                 H264Decoder *decoder);
 
 int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, int index, BlockMotion *motion_out, BlockMotion *above)
 {
-    Bitstream *bits = decoder->bits;
-    unsigned *data;
-    const unsigned char *num_parts_table = decoder->tables->mb_num_parts;
-    unsigned mb_type = mb->mb_type;
     signed char ref_idx[4];
-    int i;
+    int qp_delta;
+    unsigned char last_reference;
+    unsigned short i;
+    Bitstream *restrict bits = decoder->bits;
+    unsigned char coded_block_pattern;
+    unsigned char num_parts;
+    unsigned *data;
     unsigned sub_modes = 0;
     unsigned char sub_mb;
-    unsigned char last_reference;
-    unsigned char num_parts;
-    unsigned char coded_block_pattern;
-    int qp_delta;
+    const unsigned char *num_parts_table = decoder->tables->mb_num_parts;
+    unsigned char mb_type = mb->mb_type;
     unsigned position;
 
     mb->mb_mode = mb_type;
@@ -86,18 +87,19 @@ int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, 
     }
     {
         BlockMotion motion = { { 0, 0 }, -1, 0, 0 };
-        const unsigned char *index_table = decoder->tables->sub_mb_index + sub_mb * 6;
+        PictureBuffer **references = decoder->ref_lists[0];
         const unsigned char *sub_width = decoder->tables->sub_mb_width;
         const unsigned char *sub_height = decoder->tables->sub_mb_height;
-        const unsigned char *sub_num_parts = decoder->tables->sub_mb_num_parts;
-        PictureBuffer **references = decoder->ref_lists[0];
         unsigned char height = decoder->tables->mb_part_height[mb_type];
-        int width = decoder->tables->mb_part_width[mb_type];
+        const unsigned char *sub_num_parts = decoder->tables->sub_mb_num_parts;
+        const unsigned char *index_table = decoder->tables->sub_mb_index + sub_mb * 6;
+        unsigned char width = decoder->tables->mb_part_width[mb_type];
         const unsigned char *block_index = index_table + (mb_type << 1);
         unsigned char num_sub_parts = 1;
         unsigned short sub_blocks = 0x28a;
         unsigned char block = 0;
         int above_step = decoder->one_reference ? 1 : 2;
+        int mvd_y;
 
         motion.ref_idx = ref_idx[0];
         for (i = 0; i < num_parts; i++) {
@@ -107,13 +109,13 @@ int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, 
             if (sub_mb) {
                 unsigned char mode = sub_modes >> 24;
 
-                height = sub_height[mode];
-                width = sub_width[mode];
                 num_sub_parts = sub_num_parts[mode];
+                width = sub_width[mode];
+                height = sub_height[mode];
                 block_index = index_table + (mode << 1);
                 block = sub_blocks >> 12;
-                sub_blocks <<= 4;
                 sub_modes <<= 8;
+                sub_blocks <<= 4;
             }
             motion.ref_idx = ref_idx[i];
             picture = references[motion.ref_idx];
@@ -121,27 +123,31 @@ int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, 
                 h264bp_error(36, decoder);
             for (j = 0; j < num_sub_parts; j++) {
                 int mvd_x;
-                short mvd_y;
                 BlockMotion *out;
-                BlockMotion *row;
+                double *row;
                 int x;
                 int y;
 
-                block += *block_index++;
                 position = decoder->bits->position;
+                block += *block_index++;
                 mvd_x = READ_MVD();
                 mvd_y = READ_MVD();
                 fn_8098ec60(decoder, mb, motion_out + block, above + (block & 3), &motion, block, width, 0, 1, mb->mb_mode, above_step);
-                motion.mv[1] += mvd_y;
-                motion.mv[0] += mvd_x;
-                fn_8098ef40(width, motion.mv[0], height, motion.mv[1], block & 3, block >> 2, picture, decoder);
+                {
+                    int mx = motion.mv[0] + mvd_x;
+                    int my = motion.mv[1] + mvd_y;
+
+                    motion.mv[0] = mx;
+                    motion.mv[1] = my;
+                    fn_8098ef40(width, mx, height, my, block & 3, block >> 2, picture, decoder);
+                }
+                row = (double *)motion_out + block;
                 motion.unknown_7 = picture->marking;
-                motion.unknown_6 = picture->buf_id;
-                row = motion_out + block;
+                ((unsigned char *)&motion)[6] = picture->buf_id;
                 for (y = height; y != 0; y--) {
-                    out = row;
+                    out = (BlockMotion *)row;
                     for (x = width; x != 0; x--)
-                        *out++ = motion;
+                        _memd8(out++) = _itod(((unsigned *)&motion)[1], ((unsigned *)&motion)[0]);
                     row += 4;
                 }
             }
@@ -155,7 +161,8 @@ int fn_8098f5c0(H264Decoder *decoder, MacroblockInfo *mb, DeblockInfo *deblock, 
     coded_block_pattern = decoder->tables->cbp_inter[coded_block_pattern];
     mb->coded_block_pattern = coded_block_pattern;
     if (coded_block_pattern) {
-        qp_delta = (signed char)READ_MB(EXP_GOLOMB_SE, 0);
+        qp_delta = READ_MB(EXP_GOLOMB_SE, 0);
+        qp_delta = (signed char)qp_delta;
         if (qp_delta)
             h264bp_update_qp(decoder, qp_delta);
     }
