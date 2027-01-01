@@ -767,6 +767,7 @@
 808f41a0 228 src/NvDspCodecs/h264mp/finish_picture_mp.c .text 4.32 -o2 -ml3 -mt
 808f43e0 1b0 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_fetch_edge 4.32 -o2 -ml3 -mt
 808f4590 f8 src/NvDspCodecs/h264mp/deblock_reference_mp.c .text=_h264mp_deblock_set_row 4.32 -o2 -ml3 -mt
+808f4688 8cc src/NvDspCodecs/h264mp/deblock_fetch_reference_mp.c .text=_h264mp_deblock_fetch_reference 4.32 -o2 -ml3 -mt
 808f4f60 53c src/NvDspCodecs/h264mp/dma_mp.c .text 4.32 -o2 -ml3 -mt
 808f54a0 b8 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_version 4.32 -o2 -ml3 -mt
 808f5558 120 src/NvDspCodecs/h264mp/alg_mp.c .text=_h264mp_register_sections 4.32 -o2 -ml3 -mt
@@ -1007,6 +1008,7 @@
 80932324 13c src/NvDspCodecs/h264/deblock_dma.c .text=_h264bp_deblock_copy_edge 4.32 -o2 -ml3 -mt -mi10
 80932460 198 src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_fetch_edge 4.32 -o2 -ml3 -mt -mi10
 809325f8 cc src/NvDspCodecs/h264/deblock_reference.c .text=_h264bp_deblock_set_row 4.32 -o2 -ml3 -mt -mi10
+809326c4 8b0 src/NvDspCodecs/h264/deblock_fetch_reference.c .text=_h264bp_deblock_fetch_reference 4.32 -o2 -ml3 -mt -mi10
 80934e00 a20 src/NvDspCodecs/h264/deblock_mb.c .text 4.32 -o2 -ml3 -mt -mi10
 809367c0 340 src/NvDspCodecs/h264/extend_border.c .text 4.32 -o2 -ml3 -mt -mi10
 80936b00 360 src/NvDspCodecs/h264/extend_side.c .gap=_h264bp_extend_side 4.32 -o2 -ml3 -mt -mi10
