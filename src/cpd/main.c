@@ -74,6 +74,7 @@
 #define JOY_MS 150
 #define TILT 127
 #define JOY_MAP "UURRDDDL"
+#define NO_JOYSTICK "/HBpersistence/aa_rotary"
 
 enum { S_MAIN, S_ALT, S_HIGH, SLOTS };
 enum { TO_NONE, TO_MEDIA, TO_VOICE };
@@ -764,6 +765,16 @@ static void hmi_key(char type, int code, int a, int b)
 	case 14: button = AIRPLAY_BUTTON_NEXT; break;
 	case 5: ui = "maps:"; break;
 	case 2: ui = "nowplaying:"; break;
+	case 10:
+		if (access(NO_JOYSTICK, F_OK))
+			return;
+		pthread_mutex_lock(&g.lock);
+		if (g.airplay) {
+			airplay_tilt(g.airplay, TILT, 0);
+			airplay_tilt(g.airplay, 0, 0);
+		}
+		pthread_mutex_unlock(&g.lock);
+		return;
 	}
 	if (button >= 0) {
 		press(button);

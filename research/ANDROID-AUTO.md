@@ -32,12 +32,14 @@ above); the `PSSBSSProcess.sh` loop does not start `aad` while the file exists, 
 connects anyway with `QUIT` and ignores its `SESSION 1`, `SHOW` and `SRC 1`. adblink runs either way. Checked, the
 file is removed and the loop starts `aad` within 5 s.
 
-Panel without a joystick (an MMI 2G panel on a 3G unit, issue #73): the "Panel without joystick" checkbox on the
-same page (model 110208, off by default) creates `/HBpersistence/aa_rotary`. `aad` looks for it at each session start
-and then leaves UP, DOWN, LEFT and RIGHT out of the key codes in service discovery (`panel without joystick` on the
-`sensors` line of `aad.log`). By the reporter's car test the phone then lets the knob move between the app and the
-bottom bar, which it does not with the D-pad advertised, and still takes the arrow codes that were not advertised. The knob
-still cannot cross between the dashboard's cards or to a map's side buttons, so the bottom-left soft key (10) sends RIGHT.
+Panel without a joystick (an MMI 2G panel on a 3G unit, issue #73): the "Panel without joystick" checkbox under that one
+(model 110208, off by default) creates `/HBpersistence/aa_rotary`. `aad` looks for it at each session start and then
+leaves UP, DOWN, LEFT and RIGHT out of the key codes in service discovery (`panel without joystick` on the `sensors` line
+of `aad.log`). By the reporter's car test the phone then lets the knob move between the app and the bottom bar, which it
+does not with the D-pad advertised, and still takes the arrow codes that were not advertised. The knob still cannot cross
+between the dashboard's cards or to a map's side buttons, so the bottom-left soft key (10) sends RIGHT. In CarPlay the key
+tilts the knob right. The unit cannot tell which panel it has: `SysConst` 50 (joystick) is a constant 1 that no coding
+sets, and the panel's key frames do not name it.
 
 `aad` options: `-c <host:port>` (TCP to a head unit server instead of USB accessory mode; reconnects every 5 s),
 `-t <graph type>` (default `trackplayer`), `-T` (no graph), `-o <output>` (default `mixer:DSPOUT_PCI1_RIPPER`),

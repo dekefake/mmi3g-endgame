@@ -153,6 +153,7 @@ With an iPhone connected and CarPlay on the screen:
 | --- | --- |
 | **Knob** | Turn to scroll, press to select |
 | **Joystick** | Up, down, left, right |
+| **Bottom-left soft key** | Right, with "Panel without joystick" on |
 | **BACK** | Back |
 | **Top-left soft key** | CarPlay home |
 | **NAV** | Apple Maps |
