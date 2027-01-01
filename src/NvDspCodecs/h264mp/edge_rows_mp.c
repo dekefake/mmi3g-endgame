@@ -16,11 +16,13 @@ void fn_809056c0(const unsigned char *prev, const unsigned char *cur, unsigned s
 {
     const unsigned char *rows[20];
     const unsigned char **rp = rows;
-    unsigned short width = width_mbs * 16;
+    unsigned short width = width_mbs << 4;
     int is_luma = state->taps == 3;
-    int prev_rows = is_luma ? 7 : 5;
+    unsigned char prev_rows = is_luma ? 7 : 5;
     unsigned char cur_rows = height - prev_rows + 3;
     unsigned short y, x, k;
+    const unsigned char *p, *r0, *r1, *r2, *r3;
+    unsigned char v;
 
     for (k = 0; k < prev_rows; k++)
         *rp++ = prev + k * stride;
@@ -28,45 +30,39 @@ void fn_809056c0(const unsigned char *prev, const unsigned char *cur, unsigned s
         *rp++ = cur + k * stride;
 
     if (state->mode == 0) {
-        unsigned short count = height - (is_luma ? 6 : 4);
-        for (y = 0; y < count; y++) {
-            const unsigned char *p = cur + y * stride;
-            for (x = 0; x < width && is_luma; x++) {
-                unsigned char v = *p++;
-                out[width] = v;
-                *out++ = v;
-            }
-            for (x = 0; x < width && !is_luma; x++) {
-                unsigned char v = *p++;
-                out[0] = v;
-                out[width] = v;
-                out[2 * width] = v;
-                out[3 * width] = v;
+        height -= is_luma ? 6 : 4;
+        for (y = 0; y < height; y++) {
+            p = cur + y * stride;
+            for (x = 0; is_luma && x < width; x++) {
+                *out = out[width] = *p++;
                 out++;
             }
-            out += is_luma ? width : 3 * width;
+            for (x = 0; x < width && !is_luma; x++) {
+                *out = out[width] = out[2 * width] = out[3 * width] = *p++;
+                out++;
+            }
+            out += is_luma ? width : width * 3;
         }
     } else {
         rp = rows;
         for (y = 0; y < height; y++) {
-            const unsigned char *r1 = rp[1];
-            const unsigned char *p1 = r1;
-            const unsigned char *r0, *r2, *r3;
-            for (x = 0; x < width && is_luma; x++)
-                *out++ = *p1++;
+            r1 = rp[1];
+            p = r1;
+            for (x = 0; is_luma && x < width; x++)
+                *out++ = *p++;
             for (x = 0; x < width && !is_luma; x++) {
-                unsigned char v = *p1++;
+                v = *p++;
                 out[width] = v;
                 *out++ = v;
             }
+            r0 = rp[0];
             out += is_luma ? 0 : width;
             r3 = rp[3];
             r2 = rp[2];
-            r0 = rp[0];
-            for (x = 0; x < width && is_luma; x++)
-                *out++ = (9 * (r1[x] + r2[x]) - r0[x] - r3[x] + 15) >> 4;
+            for (x = 0; is_luma && x < width; x++)
+                *out++ = (9 * (*r1++ + *r2++) - *r0++ - *r3++ + 15) >> 4;
             for (x = 0; x < width && !is_luma; x++) {
-                unsigned char v = (9 * (r1[x] + r2[x]) - r0[x] - r3[x] + 15) >> 4;
+                v = (9 * (*r1++ + *r2++) - *r0++ - *r3++ + 15) >> 4;
                 out[width] = v;
                 *out++ = v;
             }
@@ -74,26 +70,30 @@ void fn_809056c0(const unsigned char *prev, const unsigned char *cur, unsigned s
             rp++;
         }
         if (state->mode == 2) {
-            unsigned short count = is_luma ? 6 : 4;
+            height = is_luma ? 6 : 4;
             cur += (is_luma ? 10 : 4) * stride;
-            for (y = 0; y < count; y++) {
-                const unsigned char *p = cur + y * stride;
-                for (x = 0; x < width && is_luma; x++) {
-                    unsigned char v = *p++;
+            for (y = 0; y < height; y++) {
+                p = cur + y * stride;
+                for (x = 0; is_luma && x < width; x++) {
+                    v = *p++;
                     out[width] = v;
                     *out++ = v;
                 }
                 for (x = 0; x < width && !is_luma; x++) {
-                    unsigned char v = *p++;
-                    out[3 * width] = v;
-                    out[2 * width] = v;
-                    out[width] = v;
-                    *out++ = v;
+                    *out = out[width] = out[2 * width] = out[3 * width] = *p++;
+                    out++;
                 }
-                out += is_luma ? width : 3 * width;
+                out += is_luma ? width : width * 3;
             }
         }
     }
+}
+
+void fn_80905ec8(void)
+{
+    int rows[7];
+
+    rows[0] = 0;
 }
 
 void fn_80905ed4(const BatchWindow *window, const H264Decoder *decoder, int full, int list)
