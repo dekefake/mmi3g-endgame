@@ -92,7 +92,15 @@ typedef struct {
 } AacProgramConfig;
 
 enum { XDM_SETDEFAULT = 4 };
-enum { AAC_ELEMENT_SINGLE, AAC_ELEMENT_PAIR, AAC_ELEMENT_COUPLING, AAC_ELEMENT_LFE };
+enum {
+    AAC_ELEMENT_SINGLE,
+    AAC_ELEMENT_PAIR,
+    AAC_ELEMENT_COUPLING,
+    AAC_ELEMENT_LFE,
+    AAC_ELEMENT_DATA,
+    AAC_ELEMENT_PROGRAM_CONFIG,
+    AAC_ELEMENT_FILL
+};
 
 typedef struct {
     const AacFunctions *functions;
@@ -256,6 +264,8 @@ int aac_state_start(AacState *state, AacConfig *config, unsigned char *input, un
                     const AacReservedTable *option, int *unused);
 int aac_state_decode(AacState *state, AacConfig *config, unsigned char *input, unsigned char *output);
 void aac_list_elements(AacState *state);
+int aac_next_element(AacState *state, int index, int *element, int *channels, const int *tags, int count, char *flags,
+                     int max_channels);
 int aac_find_header(AacState *state, unsigned char *input, int size, int unknown_40, int *consumed, const AacSectionTables *tables,
                     int unknown_44);
 void aac_work_buffers(AacWorkBuffers *buffers, void *base, void *output, int channels, int max_channels);

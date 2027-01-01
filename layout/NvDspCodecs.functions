@@ -1144,7 +1144,7 @@
 809881d4 230 src/NvDspCodecs/aac/aac_interface.c .text:_aac_process 4.32 -o2 -ml3 -mt -ms3 -mo
 80988404 ac src/NvDspCodecs/aac/aac_interface.c .text:_aac_check_memory 4.32 -o2 -ml3 -mt -ms3 -mo
 809884c0 7c4 src/NvDspCodecs/aac/aac_element.c .text 4.32 -o2 -ml3 -mt -ms2
-80989040 1e8 src/NvDspCodecs/aac/aac_channel_mask.c .text 4.32 -o2 -ml3 -mt -ms2
+80988ca0 588 src/NvDspCodecs/aac/aac_next_element.c .text 4.32 -o2 -ml3 -mt -ms2
 80989240 cc src/NvDspCodecs/aac/aac_data_stream.c .text 4.32 -o2 -ml3 -mt -ms2
 80989320 68 src/NvDspCodecs/aac/aac_byte_align.c .text 4.32 -o2 -ml3 -mt -ms2
 8098ef40 5a0 src/NvDspCodecs/h264/inter_pred.c .gap=_fn_8098ef40 4.32 -o2 -ml3 -mt -mi10
