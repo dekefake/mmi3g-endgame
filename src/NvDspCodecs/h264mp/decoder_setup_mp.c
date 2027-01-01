@@ -23,7 +23,17 @@
 
 #define H264_MAIN
 #include "../h264/decoder_setup.c"
+#include "h264mp/h264mp_memory.h"
 #include "h264mp/h264mp_types.h"
+
+#define PPS_BYTES 1792
+#define SPS_BYTES 55808
+#define REQUEST(n, field, bytes) \
+    { \
+        buffer = &request.buffers[n]; \
+        buffer->size = (bytes); \
+        buffer->target = &(field); \
+    }
 
 void h264mp_init_decoder(int u0, int u1, int u2, void *arg)
 {
@@ -96,4 +106,47 @@ void h264mp_init_decoder(int u0, int u1, int u2, void *arg)
     decoder->display->display_from_pool = 0;
     decoder->display->frame_ready = 0;
     decoder->display->field_ready = 0;
+}
+
+int h264mp_alloc_static_buffers(H264Decoder *decoder)
+{
+    BufferRequest request;
+    RequestedBuffer *buffer;
+    DecoderMemory *memory;
+    MemoryArena *arena;
+    int *error_env;
+
+    REQUEST(0, decoder->pps_table, PPS_BYTES);
+    REQUEST(1, decoder->sps, SPS_BYTES);
+    REQUEST(2, decoder->sei, 24);
+    REQUEST(3, decoder->cabac_init_table, 20);
+    REQUEST(4, decoder->dpb, 2472);
+    REQUEST(5, decoder->marking, 520);
+    REQUEST(6, decoder->status, 8);
+    REQUEST(7, decoder->setup, 184);
+    REQUEST(8, decoder->display, 100);
+    REQUEST(9, decoder->bits, 16);
+    memory = decoder->memory;
+    error_env = decoder->error_env;
+    arena = &memory->start[0];
+    request.count = 10;
+    h264mp_arena_alloc_request(REQUEST_BUFFERS, 1, &request, arena, error_env);
+    memset(decoder->pps_table, 0, PPS_BYTES);
+    memset(decoder->sps, 0, SPS_BYTES);
+
+    REQUEST(0, decoder->bits->data, 1048576);
+    memory = decoder->memory;
+    error_env = decoder->error_env;
+    arena = &memory->start[0];
+    request.count = 1;
+    h264mp_arena_alloc_request(REQUEST_BUFFERS, 1, &request, arena, error_env);
+
+    REQUEST(0, decoder->slice, 488);
+    REQUEST(1, decoder->poc_buf_id_map, 512);
+    REQUEST(2, decoder->tables, 188);
+    memory = decoder->memory;
+    request.count = 3;
+    error_env = decoder->error_env;
+    arena = &memory->start[1];
+    return h264mp_arena_alloc_request(REQUEST_FAST_BUFFERS, 1, &request, arena, error_env);
 }
