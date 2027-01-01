@@ -182,7 +182,8 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
     AacExtendedOutArgs *extended = (AacExtendedOutArgs *)out_args;
     AacObject *object = (AacObject *)handle;
     int error;
-    const AacTables *tables;
+    int bytes;
+    AacState *state;
 
     if (extended && extended->base.size > (int)sizeof extended->base.size) {
         memset(&extended->base.extended_error, 0, extended->base.size - sizeof extended->base.size);
@@ -199,13 +200,14 @@ int aac_process(IALG_Handle handle, XDM_BufDesc *input, XDM_BufDesc *output, Aac
     if (in_args->size != sizeof(AacInArgs)) {
         return -1;
     }
-    object->instance.state->input_bytes = in_args->bytes;
-    tables = &object->tables;
+    bytes = ((volatile AacInArgs *)in_args)->bytes;
+    ((volatile AacState *)((volatile AacObject *)object)->instance.state)->input_bytes = bytes;
+    state = ((volatile AacObject *)object)->instance.state;
     if (object->instance.state->decoding) {
-        error = aac_state_decode(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], tables);
+        error = aac_state_decode(state, &object->instance.config, input->bufs[0], output->bufs[0]);
     } else {
-        error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0], tables,
-                                object->reserved_table, object->unknown_516);
+        error = aac_state_start(object->instance.state, &object->instance.config, input->bufs[0], output->bufs[0],
+                                &object->tables, object->reserved_table, object->unknown_516);
     }
     if (extended->base.size != sizeof(AacExtendedOutArgs)) {
         if (extended->base.size != sizeof(AacOutArgs)) {
