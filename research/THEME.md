@@ -43,6 +43,8 @@ load the stock file by path. The rail and key outlines are Lucide's (ISC, `src/t
 - US units pick another stock font (`FontLoader`, country variants 1 to 3 and 10 to 12), Asian ones their own; both keep it.
 - The open combo box shows its background outside the frame in the emulator, as stock does there: QEMU does not apply
   the composite's mask.
-- Seen in the emulator with the EU card: radio, iPod and Bluetooth playback, telephone with a call, directory, Car and Setup
-  menus, parking display, volume pop-up. Not seen: maps (no navigation data there), climate pop-ups, DVD video, Android Auto.
+- Tested in the emulator with the EU card. A test build showed all 1130 screens and pop-ups by id, and the errors it logged were compared
+  with the same screens of the stock HMI: the theme adds none (the Asian spellers fail on an EU unit in both). Used by hand: radio, iPod
+  and Bluetooth playback, a call, directory, Car and Setup, parking with sensors, voice control, volume pop-up, and an Android Auto
+  session with `aa-phone`. Not seen: a map picture (no navigation data there), DVD video, a camera picture.
 - Not run on a car yet. The background is one more 800x480 layer for the NV18 to draw.

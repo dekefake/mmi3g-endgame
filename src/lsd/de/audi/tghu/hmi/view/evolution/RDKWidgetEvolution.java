@@ -305,16 +305,16 @@ extends AbstractWidget {
     private int state2Color(int n) {
         switch (n & Integer.MAX_VALUE) {
             case 0: {
-                return -9962982;
+                return Theme.graphics(-9962982);
             }
             case 1: {
-                return -1638619;
+                return Theme.graphics(-1638619);
             }
             case 2: {
-                return -65536;
+                return Theme.graphics(-65536);
             }
         }
-        return -1;
+        return Theme.graphics(-1);
     }
 
     private Paint state2Paint(int n) {

@@ -335,7 +335,7 @@ extends AbstractScreenFactory {
             case 37: {
                 AndroidAutoScreen androidAutoScreen = new AndroidAutoScreen(this);
                 androidAutoScreen.setFonts(FontFactory.getFonts(0));
-                androidAutoScreen.setPaints(SystemScreenFactory.getPaintArray(0));
+                androidAutoScreen.setPaints(new SolidPaint[]{SystemScreenFactory.getPaint(0), SystemScreenFactory.getPaint(7), SystemScreenFactory.getPaint(2), SystemScreenFactory.getPaint(3)});
                 return androidAutoScreen;
             }
             case 38: {

@@ -872,7 +872,7 @@ implements ICellManager {
                     this.renderSDSCenterFrameTexture(redrawContext);
                 }
                 this.composites[8].addDrawable(centerSDSFrameTexture, 41);
-                centerSDSFrameTexture.setModulateColor(redrawContext.getColor(1));
+                centerSDSFrameTexture.setModulateColor(redrawContext.getAccent());
                 int n = this.width / 2 - this.centerSDSFrameContentWidth / 2;
                 this.sdsContainerCell.setBounds(0, 0, this.centerSDSFrameContentWidth, this.height);
                 this.sdsContainerCell.setLeftPosition(n);

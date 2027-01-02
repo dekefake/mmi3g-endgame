@@ -20,7 +20,7 @@ class AndroidAutoWait extends AbstractWidget implements TimerListener {
     static final int W = 800;
     static final int H = 480;
     static final int ACCENT = Theme.graphics(-37376);
-    static final int DIM = 0xFF4A1414;
+    static final int DIM = 0xFF4A2E14;
     static final int GREY = 0xFF8A8A8A;
     static final int RING = 120;
     static final int RADIUS = 54;
