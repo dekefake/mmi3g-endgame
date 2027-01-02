@@ -85,6 +85,7 @@ FUNCTION_KEYS = [
     ("shuffle", None, 28166, None, None), ("", None, 28167, None, None), ("prev", None, 28168, None, None), ("d", 28192, 28193, 28194, 28195),
 ]
 FUNCTION_KEY = 72
+FAN = ["M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z", "M12 12v.01"]
 
 
 def strokes(d):
@@ -281,8 +282,8 @@ def key_art(c, x, y, key, font, color, label):
     c.mask_at(m, x, y + 54, label)
 
 
-def rail(corner, w, h, font):
-    """A corner's half of a side rail; the key positions are Theme.keyY's."""
+def rail(corner, w, h, font, keys=True):
+    """A corner's half of a side rail; the key positions are Theme.keyY's. The climate screens put their values on it, without keys."""
     c = Canvas(w, h)
     left, top = corner < 2, corner % 2 == 0
     x = 0 if left else w - RAIL
@@ -290,7 +291,7 @@ def rail(corner, w, h, font):
     c.rect(x, y0, x + RAIL, y1, PANEL)
     c.rect(x + RAIL - 1 if left else x, y0, x + RAIL if left else x + 1, y1, WHITE, 0.09)
     c.rect(x, y0 if top else y1 - 1, x + RAIL, y0 + 1 if top else y1, WHITE, 0.09)
-    for i in range(2):
+    for i in range(2 if keys else 0):
         key_art(c, x, y0 + i * KEY_H, 2 * corner + i, font, DISABLED, DISABLED)
     return c.im
 
@@ -351,16 +352,32 @@ def open_list(h, accent, lit):
     return c.im
 
 
-def dial(size, accent):
-    """The face of a rotary control; the HMI draws the pointer and scale around it."""
+def dial(size, accent, k=1.0):
+    """The face of a rotary control, its margin scaled by k; the HMI draws the pointer and scale around it."""
     c = Canvas(size, size)
-    m, r = size / 2, size / 2 - 1
+    m, r, rim = size / 2, size / 2 - 1, 13 * k
     for i in range(24):
         t = i / 23
-        c.disc(m, m, (r - 13) * (1 - 0.9 * t) + 1, tuple(round(18 + v * t) for v in (12, 14, 19)), 1 if i == 0 else 0.35)
-    c.ring(m, m, r - 12, 2, accent, 0.85)
+        c.disc(m, m, (r - rim) * (1 - 0.9 * t) + 1, tuple(round(18 + v * t) for v in (12, 14, 19)), 1 if i == 0 else 0.35)
+    c.ring(m, m, r - rim + k, 2, accent, 0.85)
     c.ring(m, m, r, 2, WHITE, 0.55)
     return c.im
+
+
+def tinted(mask, color):
+    im = Image.new("RGBA", mask.size, color + (0,))
+    im.putalpha(mask)
+    return im
+
+
+def popin(im):
+    """The climate pop-ups' panel: the stock shape in the rails' colour with a quieter outline."""
+    a = np.asarray(im.convert("RGBA")).astype(float)
+    face = (a[..., 3] > 150) & (a[..., :3].max(-1) < 90)
+    line = (a[..., 3] > 150) & ~face
+    a[face, :3] = (20, 24, 31)
+    a[line, :3] = a[line, :3] * 0.45
+    return Image.fromarray(a.round().astype("uint8"), "RGBA")
 
 
 def knob(face, rim):
@@ -412,7 +429,7 @@ def chrome(font_path):
         for i, lit in zip(big[corner], (False, True)):
             w = 201 if corner % 2 == 0 else 200
             im2 = Image.new("RGBA", (w, 195 if corner % 2 == 0 else 205))
-            im2.paste(im, (0 if corner < 2 else w - im.width, 0))
+            im2.paste(rail(corner, im.width, h, font, False), (0 if corner < 2 else w - im.width, 0))
             bar = lamp(corner, ACCENTS[1], lit)
             im2.alpha_composite(bar, (0 if corner < 2 else w - 82, 9 if corner % 2 == 0 else 158))
             out[i] = im2
@@ -421,15 +438,36 @@ def chrome(font_path):
     for corner, groups in enumerate(lamps):
         for (dim, lit), accent in zip(groups, ACCENTS):
             out[dim], out[lit] = lamp(corner, accent, False), lamp(corner, accent, True)
+    # the curved lamps of the cars with the keys around the knob; a few map screens have no others
+    curved = [((8141, 8143), (8146, 8148), (8311, 8313), (8013, 8015)), ((8151, 8153), (8156, 8158), (8316, 8318), (8019, 8021)),
+              ((8171, 8173), (8176, 8178, 8179), (8326, 8328), (8031, 8033)), ((8161, 8163), (8166, 8168), (8321, 8323), (8025, 8027))]
+    for corner, groups in enumerate(curved):
+        for ids, accent in zip(groups, ACCENTS):
+            for i in ids:
+                out[i] = Image.new("RGBA", (90, 120))
+                out[i].paste(lamp(corner, accent, i == ids[-1]), (0, 0))
     for i, accent in per_accent((8182,), (8037, 8242), (8331,), (8038,)):
         out[i] = overlay(accent)
     for i, accent in per_accent((8127,), (8129,), (8293,), (8073,)):
         out[i] = chevron(30, 13, [(7, 9), (15, 3), (23, 9)], accent)
     for i, accent in per_accent((8128, 8373), (8130, 8489), (8294, 8441), (8074, 8081)):
         out[i] = chevron(30, 13, [(7, 4), (15, 10), (23, 4)], accent)
-    for i, w, h, size, tilt in ((38005, 133, 42, 42, 0), (38010, 133, 42, 42, 0), (38006, 80, 125, 64, 16), (38008, 80, 125, 64, -16)):
+    for i, w, h in ((38005, 133, 42), (38010, 133, 42), (38006, 80, 125), (38008, 80, 125)):
         c = Canvas(w, h)
-        c.mask_at(icon(KEYS[7][2], size).rotate(tilt, Image.BICUBIC), (w - size) // 2, (h - size) // 2, ACCENTS[3])
+        c.mask_at(icon(KEYS[7][2], 42), (w - 42) // 2, (h - 42) // 2, ACCENTS[3])
+        out[i] = c.im
+    out[38007] = Image.new("RGBA", (242, 29))
+    for i, x in ((68027, 0), (68028, 0), (68036, 4), (68037, 4)):  # the climate screens' left and right zone markers
+        c = Canvas(80, 20)
+        c.rect(x, 8, x + 76, 12, ACCENTS[1] if i in (68027, 68036) else WHITE, 1 if i in (68027, 68036) else 0.14, r=2)
+        out[i] = c.im
+    for i, size in ((68145, 86), (68178, 116), (68179, 116), (68180, 116), (68181, 116)):
+        out[i] = dial(size, ACCENTS[1], 0.5)
+    out[68179].alpha_composite(tinted(icon(FAN, 64), SECONDARY), (26, 26))
+    for i, accent in ((8520, ACCENTS[1]), (8568, ACCENTS[2])):  # the wait and progress discs
+        c = Canvas(140, 140)
+        c.disc(70, 70, 69, accent, 0.28)
+        c.ring(70, 70, 69, 2, accent)
         out[i] = c.im
     for i in (38000, 38001, 38020):
         out[i] = Image.new("RGBA", (61, 23))
@@ -499,6 +537,8 @@ def images(top, font_path):
             if new.size != im.size and new.size != (FUNCTION_KEY, FUNCTION_KEY):
                 print("%s: %dx%d, the theme's is %dx%d; only recoloured" % (path, *im.size, *new.size), file=sys.stderr)
                 new = recolour(im)
+        elif i in (68143, 68184):
+            new = popin(im)
         elif i in TABS:
             new = untab(im)
         else:

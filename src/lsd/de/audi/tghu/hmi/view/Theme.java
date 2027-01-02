@@ -61,6 +61,7 @@ public class Theme {
             }
             case -15532544:
             case -16711936:
+            case -9962982:
             case -9006489: {
                 return PHONE;
             }

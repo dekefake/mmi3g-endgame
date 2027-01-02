@@ -20,8 +20,8 @@ implements WidgetConstants {
     public static final SolidPaint whitePaint = new SolidPaint(-1);
     public static final SolidPaint yellowPaint = new SolidPaint(-1638619);
     public static final SolidPaint orangePaint = new SolidPaint(-37376);
-    public static final SolidPaint redPaint = new SolidPaint(Theme.graphics(-65536));
-    public static final SolidPaint greenPaint = new SolidPaint(Theme.isEnabled() ? Theme.graphics(-16711936) : -9962982);
+    public static final SolidPaint redPaint = new SolidPaint(-65536);
+    public static final SolidPaint greenPaint = new SolidPaint(-9962982);
     public static final SolidPaint bluePaint = new SolidPaint(-13657089);
     public static final SolidPaint cyanPaint = new SolidPaint(-16711681);
     public static final SolidPaint PAINT_SHADE = new SolidPaint(-771751936);
