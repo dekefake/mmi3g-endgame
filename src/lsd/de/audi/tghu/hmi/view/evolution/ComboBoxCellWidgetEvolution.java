@@ -35,18 +35,14 @@ SharedStorageComboboxTimer {
     private static final int ARROW_DOWN_WIDTH = 26;
     private static float[] hookPoly;
     private static final int COMPOSITE_STANDARD = 0;
-    private static byte[] arrowDownCmds;
     private static final float ARROW_MOVE_H = 11.0f;
     private static final float ARROW_MOVE_V = 13.0f;
     private static final float HOOK_MOVE_H = 11.0f;
     private static final float HOOK_MOVE_V = 10.0f;
-    private static float[] arrowDownArray;
     private static byte[] roundRectCmds;
     private static byte[] openBoxCmds;
     private static float[] openBoxPoly;
     private static float[] roundRectPoly;
-    private static Path cursorPath;
-    private static Path cursorCenterPath;
     private static Path arrowDownPath;
     private static Path roundRectPath;
     private static Path openBoxPath;
@@ -303,7 +299,7 @@ SharedStorageComboboxTimer {
     }
 
     private float calculateAnimatedEllipseRadiusH() {
-        this.ellipticRadiusH = 0.5f + (6.0f * (float)this.rowOverall - this.morphingBoxHeight) / (5.0f * (float)this.rowOverall);
+        this.ellipticRadiusH = 0.01f;
         return this.ellipticRadiusH;
     }
 
@@ -502,11 +498,9 @@ SharedStorageComboboxTimer {
             hookPoly = new float[]{12.0f, 15.0f, 13.0f, 14.5f, 15.0f, 15.0f, 16.5f, 19.5f, 17.0f, 20.0f, 18.5f, 20.0f, 30.0f, 10.0f, 30.5f, 11.5f, 30.0f, 13.0f, 24.0f, 19.5f, 16.7f, 26.0f, 15.0f, 26.5f, 12.5f, 22.0f, 12.2f, 20.0f, 11.0f, 17.0f};
             hookPath.appendPolygon(hookPoly, true);
         }
-        if (arrowDownPath == null || arrowDownCmds == null || arrowDownArray == null) {
+        if (arrowDownPath == null) {
             arrowDownPath = new Path(4, 8);
-            arrowDownCmds = new byte[]{2, 4, 20, 4, 20, 4, 20};
-            arrowDownArray = new float[]{13.0f, 13.0f, 35.0f, 13.0f, 5.0f, 5.0f, 0.0f, 37.0f, 15.0f, 25.0f, 35.0f, 5.0f, 5.0f, 0.0f, 23.0f, 35.0f, 11.0f, 15.0f, 5.0f, 5.0f, 0.0f, 13.0f, 13.0f};
-            arrowDownPath.append(arrowDownCmds, arrowDownArray);
+            arrowDownPath.appendPolygon(new float[]{15.0f, 19.0f, 23.0f, 27.0f, 31.0f, 19.0f}, false);
         }
         if (roundRectPath == null || roundRectCmds == null || roundRectPoly == null) {
             roundRectPath = new Path(10, 30);
@@ -519,14 +513,6 @@ SharedStorageComboboxTimer {
             openBoxCmds = new byte[]{2, 4, 20, 4, 20, 4, 20};
             openBoxPoly = new float[30];
             openBoxPath.append(openBoxCmds, openBoxPoly);
-        }
-        if (cursorPath == null) {
-            cursorPath = new Path(4, 12);
-            cursorPath.appendEllipse(20.0f, 20.0f, 20.0f, 20.0f);
-        }
-        if (cursorCenterPath == null) {
-            cursorCenterPath = new Path(4, 12);
-            cursorCenterPath.appendEllipse(20.0f, 20.0f, 14.0f, 14.0f);
         }
     }
 
@@ -636,8 +622,9 @@ SharedStorageComboboxTimer {
         final Graphics2D instance = Graphics2D.getInstance();
         instance.bindTarget(bitmap);
         instance.clear(0);
-        instance.setFill(RedrawContext.whitePaint);
-        instance.fillPath(ComboBoxCellWidgetEvolution.arrowDownPath);
+        instance.setStroke(RedrawContext.whitePaint);
+        instance.setStrokeWidth(2.5f);
+        instance.strokePath(ComboBoxCellWidgetEvolution.arrowDownPath);
         instance.releaseTarget();
         SolidPaint solidPaint;
         if (b) {
@@ -816,12 +803,6 @@ SharedStorageComboboxTimer {
         Graphics2D graphics2D = Graphics2D.getInstance();
         graphics2D.bindTarget(bitmap);
         graphics2D.clear(0);
-        graphics2D.setFill(RedrawContext.blackPaint);
-        graphics2D.setStroke(RedrawContext.whitePaint);
-        graphics2D.setStrokeWidth(2.0f);
-        graphics2D.fillAndStrokePath(cursorPath);
-        graphics2D.setFill(RedrawContext.whitePaint);
-        graphics2D.fillPath(cursorCenterPath);
         graphics2D.releaseTarget();
         return bitmap;
     }

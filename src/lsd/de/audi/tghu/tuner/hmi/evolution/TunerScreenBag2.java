@@ -656,10 +656,10 @@ public class TunerScreenBag2 {
         functionWheelWidgetEvolution.add(buttonWidget5);
         functionWheelWidgetEvolution.add(buttonWidget6);
         functionWheelWidgetEvolution.setTooltip(choiceLabelWidget);
-        LabelWidget labelWidget = new LabelWidget(346, 237, 110, 30);
+        LabelWidget labelWidget = new LabelWidget(200, 166, 400, 84);
         labelWidget.setAlignment(2, 5);
         labelWidget.setPaints(TunerScreenFactory.getPaintArray(4));
-        labelWidget.setFonts(FontFactory.getFonts(5));
+        labelWidget.setFonts(FontFactory.getFonts(7));
         labelWidget.setModelID(10077);
         LabelWidget labelWidget2 = CommonWidgetTemplatesEvolution.getEvolutionSubtitleLabel(17189);
         labelWidget2.setReplacementIDs(new int[]{10083, 10076});

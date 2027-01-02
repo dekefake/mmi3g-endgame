@@ -2,6 +2,7 @@
 
 ## 2006
 
+- Modern theme for the 3G High: dark screens lit in each section's colour, key rails, a highlighted row instead of the arc, new icons and font, large readouts with a row of keys for tuning and media, and an FM scale; only run in the emulator so far
 - US 3G High firmware (HNav_US_K0133_3_D1), with everything the EU 3G High has; only run in the emulator so far
 - Chinese 3G High firmware (HNav_CN_K0377), only run in the emulator so far
 - Bluetooth audio connects more reliably, stutters less and pauses without lag

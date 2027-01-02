@@ -125,7 +125,7 @@ public class FontLoader {
                 break;
             }
             default: {
-                STANDARD_FONT_PLAIN = "Zurich_with Utah_9";
+                STANDARD_FONT_PLAIN = Theme.isEnabled() ? "Sofia Sans Semi Condensed" : "Zurich_with Utah_9";
                 STANDARD_FONT_BOLD = "Audi Univers 540 Med";
             }
         }

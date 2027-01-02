@@ -768,10 +768,10 @@ public class MediaScreenBag3 {
         functionWheelWidgetEvolution.add(buttonWidget7);
         functionWheelWidgetEvolution.add(buttonWidget8);
         functionWheelWidgetEvolution.setTooltip(choiceLabelWidget);
-        LabelWidget labelWidget2 = new LabelWidget(337, 237, 121, 30);
+        LabelWidget labelWidget2 = new LabelWidget(200, 166, 400, 84);
         labelWidget2.setAlignment(2, 5);
         labelWidget2.setPaints(MediaScreenFactory.getPaintArray(2));
-        labelWidget2.setFonts(FontFactory.getFonts(2));
+        labelWidget2.setFonts(FontFactory.getFonts(10));
         labelWidget2.setModelID(20149);
         DecoratorWidget decoratorWidget = new DecoratorWidget(255, 114, 276, 269);
         decoratorWidget.setBitmaps(new int[]{8554, -1, -1, -1});

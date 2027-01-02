@@ -64,7 +64,7 @@
               ninja
               gnutar
               curl
-              (python3.withPackages (p: [ p.python-lzo p.pefile p.unicorn ]))
+              (python3.withPackages (p: [ p.python-lzo p.pefile p.unicorn p.pillow p.numpy p.fonttools ]))
               mksh
               jdk8
               cfr

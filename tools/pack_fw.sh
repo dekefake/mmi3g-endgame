@@ -43,6 +43,12 @@ stage() {
 }
 python3 -I "$root/tools/ifs_tree.py" "$pkg/$ifs" "$out/ifs" > /dev/null
 stage "$out/ifs" "${ifs_args[@]}"
+if [ "$FW_MACHINE" = mmi3g ]; then
+    fonts=/mnt/ifs-root/java/resources
+    python3 "$root/tools/theme.py" font "$root/src/theme/SofiaSansSemiCondensed.ttf" "$out/theme.ttf"
+    grep -q "] $fonts/ZURCHEwithUtah_9.ttf=" "$out/ifs/ifs.build" || { echo "$fonts: not in ifs-root" >&2; exit 1; }
+    sed -i "\\|] $fonts/ZURCHEwithUtah_9.ttf=|{h;s|ZURCHEwithUtah_9.ttf=.*|SofiaSansSemiCondensed.ttf=$out/theme.ttf|;H;x}" "$out/ifs/ifs.build"
+fi
 "$root/tools/mkifs.sh" "$out/ifs" "$out/card/$ifs"
 python3 -I "$root/tools/efs_tree.py" "$pkg/$efs" "$out/efs" > /dev/null
 stage "$out/efs" "${efs_args[@]}"
@@ -55,6 +61,14 @@ for a in "${efs_new[@]}"; do
     [ ! -x "${a#*=}" ] || perms=0777
     sed -i "\|] $(dirname "$f")=|a [type=file uid=0 gid=0 perms=$perms] $f=$out/efs/new.$(basename "$f")" "$out/efs/efs.build"
 done
+if [ "$FW_MACHINE" = mmi3g ]; then
+    images=lsd/images/HMISystemEvolution
+    python3 "$root/tools/theme.py" images "$out/efs/tree/lsd/images" "$out/theme.ttf"
+    for f in "$out/efs/tree/$images"/*.png; do
+        f=$images/${f##*/}
+        grep -q "] $f=" "$out/efs/efs.build" || sed -i "\\|] $images=|a [type=file uid=0 gid=0 perms=0666] $f=$out/efs/tree/$f" "$out/efs/efs.build"
+    done
+fi
 "$root/tools/mkefs.sh" "$out/efs" "$out/card/$efs"
 meta=("ifs-root=$out/card/$ifs" "efs-system=$out/card/$efs")
 release=$("$root/tools/release_name.sh" "$fw_id")
