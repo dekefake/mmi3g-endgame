@@ -86,7 +86,6 @@ A failed start is tried again after 30 s, after "Don't Trust" only when the phon
 | Stream 100 (other), 101 | 16 kHz mono into the speech output; a prompt during a call or Siri is mixed into it |
 | Microphone | The car's, resampled to the phone's rate, 20 ms packets (1416 bytes at most) |
 | Knob, push, joystick | Knob device: wheel, select, tilt |
-| Bottom-left soft key with "Rotary-only mode" on (`/HBpersistence/aa_rotary`) | Tilt right. The knob's descriptor is Apple's and always has the tilt, so nothing is left out as for Android Auto |
 | BACK, top-left soft key, top-right soft key or push-to-talk | Back, home, Siri |
 | NAV, MEDIA | `requestUI` `maps:`, `nowplaying:` |
 | MME play, pause, next, previous | Media keys. Leaving the source pauses the phone |
