@@ -4,9 +4,13 @@
 
 - Theme selector for the 3G High in SETUP > Settings > MMI 3G endgame: the original look or the new modern theme, applied after a restart; more themes can be added
 - Modern theme for the 3G High: dark screens lit in each section's colour, key rails, a highlighted row instead of the arc, new icons and font, large readouts with a row of keys for tuning and media, and an FM scale; tested on a Q5 with the EU firmware
+- CarPlay with an iPhone on the cable, unfinished; needs your own identity files (3G High)
 - US 3G High firmware (HNav_US_K0133_3_D1), with everything the EU 3G High has; only run in the emulator so far
 - Chinese 3G High firmware (HNav_CN_K0377), only run in the emulator so far
 - Bluetooth audio connects more reliably, stutters less and pauses without lag
+- Android Auto with a control panel that has no joystick (MMI 2G), with a switch in SETUP MMI
+- The top-left soft key on the media screen goes back to Android Auto or CarPlay
+- The "Navigation maps" switch is now called "Load stock navigation"
 - The zips and the update menu name the region, as the stock updates do: `HNav_EU_endgame_<version>`, `BNav_EU_endgame_<version>`
 
 ## 2005

@@ -33,7 +33,7 @@ import de.audi.atip.sysapp.SysApp;
 import de.audi.atip.timer.Timer;
 import de.audi.atip.timer.TimerListener;
 import de.audi.tghu.combi.app.LatinText;
-import de.audi.tghu.fwhmi.AndroidAutoLink;
+import de.audi.tghu.fwhmi.PhoneLink;
 import de.audi.tghu.hmi.view.Theme;
 import de.audi.tghu.settings.app.Activator;
 import de.audi.tghu.settings.app.CombiProcessor;
@@ -64,6 +64,7 @@ RangeListener {
     private static AppSettings instance;
     private static final String NAVMAPS_OFF_FILE = "/HBpersistence/navmaps_off";
     private static final String A2DP_SBC_FILE = "/HBpersistence/a2dp_sbc";
+    private static final String NO_JOYSTICK_FILE = "/HBpersistence/aa_rotary";
     private final boolean bootNavMapsOff = new File(NAVMAPS_OFF_FILE).exists();
     private final boolean bootA2dpSbc = new File(A2DP_SBC_FILE).exists();
     public final LogChannel logSettingsHMI;
@@ -106,7 +107,7 @@ RangeListener {
         this.modelPool.skinList.setListListener(this);
         this.modelPool.loggingActiveChoice.setChoiceListener(this);
         this.modelPool.androidAutoChoice.setChoiceListener(this);
-        this.modelPool.androidAutoChoice.setValue(AndroidAutoLink.enabled() ? 1 : 0);
+        this.modelPool.androidAutoChoice.setValue(PhoneLink.enabled() ? 1 : 0);
         this.modelPool.navMapsChoice.setChoiceListener(this);
         this.modelPool.navMapsChoice.setValue(this.bootNavMapsOff ? 0 : 1);
         this.modelPool.aacChoice.setChoiceListener(this);
@@ -116,6 +117,8 @@ RangeListener {
         this.modelPool.volumePopupChoice.setValue(VolumePopup.isEnabled() ? 1 : 0);
         this.modelPool.clusterLatinChoice.setChoiceListener(this);
         this.modelPool.clusterLatinChoice.setValue(LatinText.isEnabled() ? 1 : 0);
+        this.modelPool.noJoystickChoice.setChoiceListener(this);
+        this.modelPool.noJoystickChoice.setValue(new File(NO_JOYSTICK_FILE).exists() ? 1 : 0);
         this.modelPool.themeChoice.setChoiceListener(this);
         this.modelPool.themeChoice.setValue(Theme.getCurrent());
         this.modelPool.settingsTimeMetrics.setMetricsListener(this);
@@ -351,7 +354,7 @@ RangeListener {
                 break;
             }
             case 110199: {
-                AndroidAutoLink.setEnabled(n2 == 1);
+                PhoneLink.setEnabled(n2 == 1);
                 this.modelPool.androidAutoChoice.setValue(n2);
                 break;
             }
@@ -383,6 +386,11 @@ RangeListener {
                 break;
             }
             case 110208: {
+                AppSettings.setFlag(NO_JOYSTICK_FILE, n2 == 1);
+                this.modelPool.noJoystickChoice.setValue(n2);
+                break;
+            }
+            case 110209: {
                 if (Theme.choose(n2)) {
                     this.modelPool.themeChoice.setValue(n2);
                     this.updateRestartPending();

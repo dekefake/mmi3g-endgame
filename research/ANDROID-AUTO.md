@@ -7,7 +7,7 @@ knob as Android Auto rotary input. Moved here from the separate `mmi3g-aa` proje
 | Path | Contents |
 |---|---|
 | `src/aad` | `aad` (in-car daemon) and `iomplay` (io-media test player); the protocol core `aa.c`/`pb.c` is portable C |
-| `src/lsd/de/audi/tghu/fwhmi/AndroidAutoLink.java` | In the HMI: control socket on `127.0.0.1:37001`, display context switching, which keys Android Auto takes |
+| `src/lsd/de/audi/tghu/fwhmi/PhoneLink.java` | In the HMI: control socket on `127.0.0.1:37001`, display context switching, which keys Android Auto takes |
 | `tools/aa-host` | The same core on the laptop: `aa-host` (libusb or TCP), `aa_loop` (phone simulator self-test), `adbfwd` (adblink's adb core and `-f` on libusb) |
 | `tools/aa_deps.sh` | Fetches pinned mbedTLS 3.6.7 and aasdk (head unit certificate) into `.cache/`, patches `x509.c` |
 
@@ -26,11 +26,20 @@ SIGINT and SIGHUP and takes them in one thread: it answers every pending and new
 before this), a dying `aad` blocked in io-media while io-media's reader waited on `aad`'s dead resource manager, and the
 whole media side hung until reboot (car 2026-12-14/15).
 
-On/off: SETUP MMI > MMI 3G endgame has an "Android Auto" checkbox (model 110199, on by default). Unchecked, the HMI
+On/off: SETUP MMI > MMI 3G endgame has an "Android Auto / CarPlay" checkbox (model 110199, on by default). Unchecked, the HMI
 creates `/HBpersistence/aa_off` and sends `QUIT` on the control socket, which `aad` takes as SIGTERM (the shutdown
 above); the `PSSBSSProcess.sh` loop does not start `aad` while the file exists, and the HMI answers any `aad` that
 connects anyway with `QUIT` and ignores its `SESSION 1`, `SHOW` and `SRC 1`. adblink runs either way. Checked, the
 file is removed and the loop starts `aad` within 5 s.
+
+Panel without a joystick (an MMI 2G panel on a 3G unit, issue #73): the "Rotary-only mode" checkbox under that one
+(model 110208, off by default) creates `/HBpersistence/aa_rotary`. `aad` looks for it at each session start and then
+leaves UP, DOWN, LEFT and RIGHT out of the key codes in service discovery (`rotary-only mode` on the `sensors` line
+of `aad.log`). By the reporter's car test the phone then lets the knob move between the app and the bottom bar, which it
+does not with the D-pad advertised, and still takes the arrow codes that were not advertised. The knob still cannot cross
+between the dashboard's cards or to a map's side buttons, so the bottom-left soft key (10) sends RIGHT. CarPlay
+ignores the setting: its knob needs no help. The unit cannot tell which panel it has: `SysConst` 50 (joystick) is a
+constant 1 that no coding sets, and the panel's key frames do not name it.
 
 `aad` options: `-c <host:port>` (TCP to a head unit server instead of USB accessory mode; reconnects every 5 s),
 `-t <graph type>` (default `trackplayer`), `-T` (no graph), `-o <output>` (default `mixer:DSPOUT_PCI1_RIPPER`),
@@ -56,13 +65,14 @@ pending reads get EOF before the graph is stopped, and the video graph's stop fi
 the file the graph has open and answers later reads on them with EOF, so `iom_stop` never waits on a read that only
 new phone data would answer. Reads past 2^31 are served (aad keeps its own 64-bit position
 instead of `iofunc_read_verify`'s 32-bit check); if io-media's reader still closes mid-session (after 64 reads, while
-the session runs), aad restarts the graph, at most every 10 s.
+the session runs), aad restarts the graph, at most every 10 s. While the HMI shows another screen and a film is open, aad stops
+the graph: the DSP decodes one video ("What this repo changes" in `VIDEO-FILES.md`).
 
 Timestamps: every phone video message that holds a picture goes into the feed behind a 32-byte user-data SEI
 (payload type 5, UUID `AADtsMMI3Gh264!!`, then the phone's microsecond timestamp as eight 7-bit groups with the top bit
 set, so no start code emulation). The `-d` dump holds the phone's bytes without it.
 
-Screen: Android Auto is an HMI screen, `AndroidAutoScreen` (system module, screen ID 37, built by
+Screen: Android Auto is an HMI screen, `PhoneLinkScreen` (system module, screen ID 37, built by
 `SystemScreenFactory`). Its `DisplayControllerWidget` returns display context 6 (`CONTEXT_DVD_VIDEO`, displayable 25
 only). On every repaint `HWGManager.handleContextSwitch` switches the display to the current screen's context, so the
 video shows exactly while this screen is current: popups (rear camera context 11, parking sensors, calls) cover it and
@@ -71,7 +81,7 @@ the HMI returns to it when they close. Popins (the climate panel's temperature, 
 screen as it is, so in context 6 they were not visible. While a popin is shown, screen 37 uses context 5
 (`CONTEXT_HMI_DVD_VIDEO`, 16 over 25, as the stock video settings screen), where the HMI layer is transparent except
 for the popin; `FwHMI` switches when a popin is shown and when its hide animation ends. Until the session's first
-picture is on the screen, screen 37 also uses context 5 and `AndroidAutoWait` covers the HMI layer: black, a dim ring
+picture is on the screen, screen 37 also uses context 5 and `PhoneLinkWait` covers the HMI layer: black, a dim ring
 with a red arc turning every 80 ms around a phone outline, "Connecting to phone..." in red and "Unlock the phone if
 it asks" in grey, in the HMI's own font. io-media creates `/fs/tmpfs/aa_picture` when it hands the first stamped
 picture of a graph to the capture layer (`aa_lat_cap`), `aad` turns that into `VIDEO 1` (sent again when the HMI
@@ -94,7 +104,7 @@ every key release came late and in pairs.
 | NAV (5) | held back by the HMI until release or 0.8 s. Released before 0.8 s: Android Auto's key, NAVIGATION (65538), the phone's navigation; Android Auto stays in front and NAV is lit. Still held at 0.8 s: the original key event goes to the stock dispatcher, which opens the stock navigation as on any screen | the same: a short press brings Android Auto to the front with NAVIGATION, a press of 0.8 s is the stock key | stock |
 | MED (2) | held back the same way. Released before 0.8 s: MEDIA (65537), the phone's media app, Android Auto stays in front, MED is lit and the Android Auto source gets the entertainment audio (below); with the mediastore not loaded only the phone's media app opens. Still held at 0.8 s: the stock key, the stock media screen (to pick the Jukebox or another source) | the same: a short press brings Android Auto to the front with MEDIA and gives its source the audio, 0.8 s is the stock key | stock |
 | Knob turn and press (17), BACK (15), joystick (22) | the screen's own key handlers: rotary, ENTER, BACK, D-pad | stock | stock |
-| Soft keys (9 top-left, 11 top-right, 10 bottom-left, 12 bottom-right; the Android Auto view shows no corner labels) | 9 HOME (sent on release; held for 0.8 s it switches the display off on every screen, as SETUP's "Switch off display"), 11 the voice key (Assistant), 12 the sound menu (below) on a short press as on the stock screens; 10 is not taken, `aad` has no mapping for it and the Android Auto state has no transition for it: it does nothing (the phone is on the stock TEL key) | stock (9 held: display off) | stock (9 held: display off) |
+| Soft keys (9 top-left, 11 top-right, 10 bottom-left, 12 bottom-right; the Android Auto view shows no corner labels) | 9 HOME (sent on release; held for 0.8 s it switches the display off on every screen, as SETUP's "Switch off display"), 11 the voice key (Assistant), 12 the sound menu (below) on a short press as on the stock screens; 10 goes to `aad`, which sends RIGHT with "Rotary-only mode" on and nothing otherwise (the phone is on the stock TEL key) | stock (9 held: display off), but on the media screen of the Android Auto source (20031) 9 is labelled with the phone's name (`PhoneLinkKey`) and a short press brings Android Auto or CarPlay to the front as it was left | stock (9 held: display off) |
 | Prev/next (13/14; the steering wheel's next/prev most likely arrive as these too) | stock: the active source skips; with Android Auto as the source that is MME's next/previous on `/dev/aad/player` (`player: next` in `aad.log`) | same | stock |
 | Push-to-talk on the wheel (18), SDS key (21) | taken: a short press of 18 is sent on release as Android Auto's voice key (Assistant); a long press (23) is left to the stock voice control | same | stock |
 | Wheel: left roller (20 turn, press probably 19) | stock cluster menu; with Android Auto or Bluetooth as the source its media list pages are Android Auto's list (below) | same | cluster menu |
@@ -174,12 +184,12 @@ the audio (SM event 1085)`) and goes on in `audioTaken` when media has the focus
 focus, source 12 gets its connection`).
 
 Key light: on entry of 137, on 1080 while it is active and after each of the two audio actions while it is active.
-A short press of NAV or MED lights that key (`AndroidAutoLink.litKey`), and it stays lit over Android Auto, also after
+A short press of NAV or MED lights that key (`PhoneLink.litKey`), and it stays lit over Android Auto, also after
 a stock screen in between, until the other key, HOME (9) or the session end. Without such a key MED is lit when media
 has the audio, else the key of the active application (`activeApplicationChoice`). The phone does not report which app
 is in front, so an app opened with the knob, the launcher or by voice does not move the light.
 
-Keys. `KeyEventDistributor.keyPressed` runs on the event thread. During a session `AndroidAutoLink.pressed` keeps
+Keys. `KeyEventDistributor.keyPressed` runs on the event thread. During a session `PhoneLink.pressed` keeps
 the `KeyEvent` of MED or NAV and starts a stock `Timer` (0.8 s, through `TimerSyncer`, so it fires on the event
 thread too). The release before that is Android Auto's key (`key <n>: Android Auto's key[, Android Auto comes to the
 front]`: SM event 1080, `K P`/`K R` to the phone, and for MED `SourceController.mediaKey`). The timer hands the kept
@@ -324,7 +334,7 @@ The design that follows from it:
 - The MMI has no phone driver on this port: `vdev-medialaunch` runs with `-I usbpfs`, so no MTP client starts, and the
   iPod driver that runs is on the AMI's serial line.
 - An idle `aad` holds nothing another phone daemon needs. Its player answers `ENOENT` without a session, and the HMI
-  (`AndroidAutoLink`) takes the newest connection on port 37001: the one before is parked, its lines are ignored, and it
+  (`PhoneLink`) takes the newest connection on port 37001: the one before is parked, its lines are ignored, and it
   is closed when the newer one ends, so its daemon connects again and announces its state as after an HMI restart.
 - Loop protection: after a switch, no other device is switched for 5 s (60 s after three such tries) unless the accessory asked for service
   discovery (`aoa: the accessory runs Android Auto, no hold-off`) or stayed 30 s (`aoa: accessory devno <n> stayed
@@ -494,7 +504,7 @@ Knob turns (second desk pass, 2026-12-15): nothing on the head unit holds a turn
 | Stage | ms | Basis |
 |---|---|---|
 | Panel and IOC to the HMI event | 0-100, 50 on average | turns sit on the same 100 ms grid as presses (65 `key T` lines of car-1214/1215: one phase per run, 40-79 ms modulo 100 for 62 of them, and gaps of 100 or 200 ms within a turn), a faster turn arrives as one event with a click count (8 of the 65); the stock screens get the same events |
-| HMI: event queue, `KeyEventDistributor`, `AndroidAutoScreen.keyTurned`, socket write | 1-3 expected | the thread and call path of the stock rotary widgets; no timer, no acceleration, no merging, and the write does not wait for `aad`'s reply byte. Logged now: `ms in the HMI` |
+| HMI: event queue, `KeyEventDistributor`, `PhoneLinkScreen.keyTurned`, socket write | 1-3 expected | the thread and call path of the stock rotary widgets; no timer, no acceleration, no merging, and the write does not wait for `aad`'s reply byte. Logged now: `ms in the HMI` |
 | `aad`: line, session lock, one TLS record, one `send` | under 1, a few behind a video chunk | `TCP_NODELAY`; the lock is shared with the receive loop for one 16 KB chunk at most. Logged now: `sent in` |
 | adblink and USB | 1-5 | forwards on receipt, no flush timer; a write waits for the phone's OKAY of the one before (a video ack, 30 a second) |
 | Phone: rotary event to the first changed picture | not known, 60 assumed | the phone sends a picture every 33 ms also when nothing changes (10-11 bytes). Logged now: `key: changed picture after` |
@@ -1058,7 +1068,7 @@ Pull `/tmp/aad.log`, `/tmp/aa-hmi.log` and `iom_dbg.txt` afterwards.
 The MME database must be the one the flash creates (the new slot row). Pull `/tmp/aad.log`, `/tmp/aa-hmi.log` and
 `/fs/tmpfs/iom_dbg.txt` afterwards.
 
-1. Boot without the phone: the source list (MEDIA, source softkey) is as before, with a grey Android Auto row.
+1. Boot without the phone: the source list (MEDIA, source softkey) is as before, with a grey "Android Auto / CarPlay" row.
    `aad.log` has `player: serving /dev/aad/player, read for 48000 Hz 2 ch PCM as the phone sends it`. Radio, SD,
    Jukebox and Bluetooth audio play and switch as before.
 2. Connect the phone with the radio playing: `player: available`; within a few seconds the "Android Auto" row
@@ -1348,7 +1358,7 @@ the phone.
    entered`), MED lit. BACK or the phone's exit while it plays (`leaving Android Auto (SM event 1081)`): the stock
    media screen of the Android Auto source, never the radio screen under foreign audio. Unplug there: the radio
    screen and the radio's audio (`source: the tuner takes the audio (SM event 1085)`).
-8. Bottom-left soft key (10) with Android Auto shown: nothing (no `K P 10` in `aad.log`, no screen change).
+8. Bottom-left soft key (10) with Android Auto shown: nothing (`key P 10 0 0` without `sent` in `aad.log`, no screen change).
 9. MED held during a session, Android Auto shown over the radio: after 0.8 s, still holding, HMI `key 2 held for
    800 ms: the stock key`, `state machine: Android Auto left` and the stock media view, where the Jukebox or
    another source can be picked; no `K P 2` in `aad.log`. A short MED still opens Android Auto's media app (on
@@ -1482,7 +1492,7 @@ Paths are relative to the 3G High K0257 images under `firmware/3gh-k0257/`.
   picture. The measured time is what the chip offers, not a slow mode. Not readable from the image: the L2 cache mode
   (CCFG) and the SDRAM timing, hence `aa_dspregs`.
 - Limits seen in `io-media-nvidia`: *"Baseline profile H.264 bitstreams exceeding level 3 are not supported"*,
-  plus "not supported" messages for Main/High/Extended. The DSP image has an MP decoder anyway; which path rejects what is open.
+  plus "not supported" messages for Main/High/Extended (`h264dec_configure.cc`; `main` lets High through). The DSP image has an MP decoder anyway; which path rejects what is open.
   `NvDspCodecs.elf` asserts `width < 720` in `NvMixer_Video.c`, which may or may not apply to the main video path.
   Android Auto's smallest mode is 800×480 Baseline, normally level 3.1. If needed, rewrite `level_idc` in the SPS to 30.
 
@@ -1512,9 +1522,9 @@ Paths are relative to the 3G High K0257 images under `firmware/3gh-k0257/`.
   access unit per sample with its time and plays in real time.
 - `nvaudio_on_ptm` (`0x80549a0`) ends a track when `duration - position` drops below 250 ms; with duration 0 the
   difference goes negative at the first clock notification (about 0.4 s) and the track stops (input EOF event).
-- Video in `trackplayer` (on `main`, card 1115): `nv_track_prepare` calls `nv_video_prepare`
-  (`src/io-media-nvidia/nv_file_video.cc`) for `.264` (type 38) and `.mp4` (type 27; an `.mp4` with audio or without
-  video falls back to the audio player). `CFileVideo` is the missing `INvmFileVideo`, set as `graph->video`: the stock
+- Video in `trackplayer` (on `main`, card 1115): `nv_track_prepare` calls `nv_raw_video_prepare`
+  (`src/io-media-nvidia/nv_file_video.cc`) for `.264` (type 38); other video files have their own player
+  (`VIDEO-FILES.md`). `CFileVideo` is the missing `INvmFileVideo`, set as `graph->video`: the stock
   demux slot (`0x8105880`…, callback slots put video 2, audio 3, started 4, closed 5, error 6), an `NvAvSync` clock
   (`0x8179f40`) and the video decoder holder (`0x80de7a0`…; `configure` `0x80dea00` creates the decoder by fourcc,
   `CMedia::push` through `0x80de980`, end of stream `0x80de940`). The decoder's callback is need-data 2 (kicks the
@@ -1641,7 +1651,8 @@ behind the clock, it is not a delay). aad asks for an IDR at most every `-I` ms
   maps displayable 25 to video source DVD (4) → sink display (1) and drives `/dev/videoctrl`, part 3 calls
   `lmgrShowDisplayables`; layermanager binds the VCAP to a layer (`gf_vcap_attach`/`bind_to_layer`/`enable`) for video
   displayables. There is no `requestSetVideoFormat`; `CVideoManager` has `requestSetVideoViewport`/`Standard`.
-- Stock 3G High plays only DVD video: video extensions are commented out in `etc/mme.conf`; 3G+ K0942 enables mp4/avi/mpg/mov/wmv.
+- Stock 3G High plays only DVD video: video extensions are commented out in `etc/mme.conf`; 3G+ K0942 enables
+  mp4/avi/mpg/mov/wmv, and so does `main` (`VIDEO-FILES.md`).
 
 ### DSP firmware
 
@@ -1758,7 +1769,7 @@ Guidance shares 116/117 with the stock navigation (`navi/app/audio/AudioState`):
 it did not request, acknowledges a stop as well, and releases the connection on a pause. A stock prompt while an
 Android Auto prompt holds `navi` cannot open the device (SSSProcess logs it); prompts are short, so this is left as is.
 
-HMI (`AndroidAutoLink`): proxies audio management for `aad` (lines below) and releases whatever `aad` requested when
+HMI (`PhoneLink`): proxies audio management for `aad` (lines below) and releases whatever `aad` requested when
 it disconnects. Audio management itself answers within 0.2-0.5 s.
 
 | `aad` → HMI | DSI call | HMI → `aad` | DSI callback |
@@ -1882,7 +1893,7 @@ The pieces:
   `player.c` marks the stream ended and replies 0 bytes to any parked read (kept across unrelated `open()` calls until
   `PLAYER_PLAY`, reader start `0x5fd`, or a new session), and devctl `0x5fc` ends reads on the caller's own OCB so
   io-media's `nv_demux_stop`/close always unblocks a parked reader immediately.
-- MED selects the source: a short MED during a session (`AndroidAutoLink.media`) also asks the media application
+- MED selects the source: a short MED during a session (`PhoneLink.media`) also asks the media application
   for source 12 (`SourceController.mediaKey`): `source: MED pressed:
   source <n> -> 12`, the tuner keeps the audio until the source is ready to play as above, then media takes it,
   MED is lit while Android Auto is in front, and MME's play makes `aad` give the phone the focus and
@@ -1986,7 +1997,7 @@ The pieces:
   (`bulk`, `run_session`, the pumps, the forward thread, kill and reap of its shells), `aad` (session loop and
   end, `recv_cb`, the player and video feed resource managers, command thread, audio output
   and microphone threads, DSP meter, ch5, HMI link, focus, mixer route), io-media (player poller, status
-  thread, flush, player filter), the HMI (`AndroidAutoLink` threads, `SESSION 0`, cluster lines and screens,
+  thread, flush, player filter), the HMI (`PhoneLink` threads, `SESSION 0`, cluster lines and screens,
   `navEnd`, `ClusterService.setExternalGuidance`, `showScreen` hook, `leaveSource`, the audio handover). `aad` runs its
   session thread (receive, TLS, demux), audio output and mic threads at 16 (`AUDIO_PRIO`), and libusbdi's callback
   thread too (`evtprio`); the rest stays at its start priority. Its resource manager threads work at their client's
@@ -2161,7 +2172,7 @@ The pieces:
 - Cluster and status line come from the stock pages, fed by the media application's models. With source 12
   active the media application has the audio focus and the cluster's audio source choice is 1, so the cluster
   state machine shows its media pages and the navigation page with the media header by itself. Title line: the
-  track name label, "Android Auto" while there is no title. Subtitle line: the artist, shown through the stock
+  track name label, the phone's name (`PhoneLink.name()`) while there is no title. Subtitle line: the artist, shown through the stock
   folder line (subtitle choice 13, `folderNameLabel`, folder symbol 32, the one the stock uses for an artist
   category). Progress: the stock audio status pages (190010, 190014-190016, 190075, 190085, 190086) carry one
   more widget, `CombiProgressBar` (`hmi/view/combi`, the shape of the stock `CombiReceptionStrength`), bound to the
@@ -2172,7 +2183,7 @@ The pieces:
   and the bar, not from the complete title (element 9) that the stock title labels write, so the widget, added
   after them, copies element 9 into element 11 (`addDirtyCombiElements`) and marks the one in use dirty when the bar
   comes or goes. Without that the page had  the bar and no title. The list pages (190006, 190007, 190017, 190096, 190098) cannot come from MME, which has one device track
-  and no list; for both stream sources the cluster state machine goes to a state of its own with `AndroidAutoClusterScreen`
+  and no list; for both stream sources the cluster state machine goes to a state of its own with `PhoneLinkClusterScreen`
   (below): the phone's media browser for Android Auto when the phone offers one, the previous/next list otherwise
   and for Bluetooth. Skip from that list is the content's hard key listener (`SourceController.skip`: button 20107
   or 20108, what the stock next and previous buttons send it).
@@ -2199,7 +2210,7 @@ The pieces:
   before is Bluetooth audio, source 12 stays`): going back would send play again and undo the pause. At the end of
   the session the Bluetooth source comes back like any source before. The cluster list follows the source through the
   cluster state machine (below); the end of a session and a phone without browser refill the page that is up
-  (`AndroidAutoClusterScreen.refresh`).
+  (`PhoneLinkClusterScreen.refresh`).
 
 Not yet: with the radio screen itself showing while the phone has taken the source, the steering wheel's station
 keys do not take the audio back (the tuner ignores them without the focus); TUN and a station select do.
@@ -2227,9 +2238,9 @@ The HMI asks with `B G <start> <path>` (get node `0x8005`, no album art) and `B 
 path, unsolicited nodes) is checked with `aa-host -B` on the laptop: `g`/`G` ask for `""`/`"/"`, `-B` walks the
 tree from every node received, all as `[media]` lines.
 
-Cluster: `AndroidAutoClusterScreen` (combi screen 190097, a free ID in `CombiScreenFactory`; list frame, logical
+Cluster: `PhoneLinkClusterScreen` (combi screen 190097, a free ID in `CombiScreenFactory`; list frame, logical
 widget 2, style 2) writes its four lines (text elements 1-4), the line under the top line (13: the browser folder,
-else "Android Auto" or "Bluetooth" by the source model 20167) and the cursor bar into `CombiElementBank` itself;
+else `PhoneLink.name()` or "Bluetooth" by the source model 20167) and the cursor bar into `CombiElementBank` itself;
 the top line (9) is a `CombiLabel` bound to the media application's track name label (20172). The rows are not a
 `CombiList` on a list model: the phone's browser is a tree fetched piece by piece on request, and a list model for
 it (window requests, list handles) is not written. It stands in for the stock media list pages (190006, 190007,
@@ -2239,7 +2250,7 @@ it the way it picks those: `CombiSMM` state 9 (the media list) chooses its child
 screen 190097 (`CombiSMM.initStreamList`), and the stock mediator that re-enters state 9 when the content type
 changes (`ChangeMediator`, event 20043) also watches the source model, so a source change while the list is up
 picks again. `FwHMI.showScreen` is the stock code again. The page decides what it lists when it connects
-(`AndroidAutoLink.clusterList`: `cluster list: media browser` or `cluster list: skip list` in `/tmp/aa-hmi.log`).
+(`PhoneLink.clusterList`: `cluster list: media browser` or `cluster list: skip list` in `/tmp/aa-hmi.log`).
 The `AAB` and `NAV` lines from `aad`, the page's keys and its painting all run on the HMI's event thread.
 `tools/sm-host.sh` also runs the cluster state machine on the laptop
 (`CombiTest`: 200000 random events and source changes; the page is 190097 exactly while the source is 11 or 12).
@@ -2418,7 +2429,7 @@ others have no Android Auto sensor in aasdk.
 
 Service discovery names the car `Audi` with the model from the unit's coding, in `headunit_info` (17) and as
 `Audi <model>` in `display_name` (14). Fields 2-5 and 7-10 repeat it for older phones; Google's current definition
-marks them deprecated. `session_configuration` (13) replaces the old `hide_clock` (12). `AndroidAutoLink` decodes
+marks them deprecated. `session_configuration` (13) replaces the old `hide_clock` (12). `PhoneLink` decodes
 `SysConst` 30 (platform: 0 D3, 1 C6, 2 Q7, 3 B8, 4 Q5, 5 D4, 6 C7, 7 AB2 which is the A3 8P, 8 AU250, AU210
 in the engineering menu, which is the A1 8X, 9 TT), 27 (body: 0 saloon, 1 Avant, 2 Cabriolet, 3 Coupé, 4
 Sportback, 5 allroad, 6 SUV) and 49 (line: 0 S line, 1 S, 2 RS, 3 standard) into `A1`, `A1 Sportback`, `A3`,
@@ -2438,7 +2449,7 @@ In the car logs up to 2026-12-28 the HMI connected 0.05 to 0.6 s after `aad star
 
 ### Sensors
 
-`AndroidAutoLink` forwards car data to `aad` on the control socket; `aad` keeps the last values and hands them to each
+`PhoneLink` forwards car data to `aad` on the control socket; `aad` keeps the last values and hands them to each
 new session. Service discovery advertises driving status and night always, and location, speed, lights, low fuel and gear once
 `aad` has a source for them (the GPS device or channel 5 opened, or a line received).
 
@@ -2547,7 +2558,7 @@ one again. Car 1126, standing still: `NAVSTATUS 2`, `NAVSTATUS 1` and no `NAVTUR
 `13,192 Linnu tee`), so the cluster stayed on the audio page and MODE cycled past navigation.
 Media status (0x8001 state, 0x8003 song, artist, album, duration) is only logged.
 
-`AndroidAutoLink` feeds `navi/app/guidance/ClusterService`, the class the stock navigation fills the cluster through
+`PhoneLink` feeds `navi/app/guidance/ClusterService`, the class the stock navigation fills the cluster through
 (`DSIDataDisplay` frame 3 via `CombiDriver`): `updateTurnToStreet`, `updateCurrentStreet`, `updateRGIString`,
 `updateTravelParameters` (ETA = `SysApp.getCurrentTime()` + seconds, as `NavInfoListener.refreshETA`) and
 `updateDistanceToNextManeuver` (split out of `refreshDistanceToNextManeuver`). `setExternalGuidance` lets status 1 or 3

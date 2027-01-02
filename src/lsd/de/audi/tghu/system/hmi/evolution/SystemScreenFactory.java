@@ -11,7 +11,7 @@ import de.audi.atip.hmi.view.AbstractScreenFactory;
 import de.audi.atip.hmi.view.HMIView;
 import de.audi.atip.hmi.view.Screen;
 import de.audi.atip.sysapp.SysConst;
-import de.audi.tghu.fwhmi.AndroidAutoScreen;
+import de.audi.tghu.fwhmi.PhoneLinkScreen;
 import de.audi.tghu.fwhmi.HMITerminalRegistry;
 import de.audi.tghu.hmi.view.ATIPFont;
 import de.audi.tghu.hmi.view.AbstractWidget;
@@ -334,7 +334,7 @@ extends AbstractScreenFactory {
                 return SystemScreenBag2.noTelBundleSetupAvailable(this);
             }
             case 37: {
-                AndroidAutoScreen androidAutoScreen = new AndroidAutoScreen(this);
+                PhoneLinkScreen androidAutoScreen = new PhoneLinkScreen(this);
                 androidAutoScreen.setFonts(FontFactory.getFonts(0));
                 androidAutoScreen.setPaints(!Theme.isEnabled() ? SystemScreenFactory.getPaintArray(0) : new SolidPaint[]{SystemScreenFactory.getPaint(0), SystemScreenFactory.getPaint(7), SystemScreenFactory.getPaint(2), SystemScreenFactory.getPaint(3)});
                 return androidAutoScreen;

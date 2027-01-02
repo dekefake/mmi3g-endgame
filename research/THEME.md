@@ -43,7 +43,7 @@ To go back without the menu: `echo original > /HBpersistence/theme` in a shell o
 | What | Where |
 |---|---|
 | Finding, reading and choosing themes, bitmap ids, which key an application has | `src/lsd/de/audi/tghu/hmi/view/Theme.java` |
-| The row in the menu | `SettingsScreenEndgame`, `ThemeTexts`, `AppSettings` (model 110208) |
+| The row in the menu | `SettingsScreenEndgame`, `ThemeTexts`, `AppSettings` (model 110209) |
 | Theme image or stock image | `Theme.image`, called by `ImageLoader` |
 | Stock paints to theme colours | `RedrawContext`: `getColor` is for text, `getPaint` and `getAccent` for graphics |
 | Background | `HWGManager.updateBackground`; none while the display context has a map, video or browser behind the HMI, and none on screens without the frame: display off and sleep must stay black |

@@ -23,7 +23,7 @@
 #include "media.h"
 #include "ch5.h"
 #include "wheel.h"
-#include "rgi.h"
+#include "nav.h"
 #include "gps.h"
 #include "iom.h"
 #include "player.h"
@@ -45,6 +45,7 @@ extern const char aa_hu_key[];
 #define CROP_FILE "/fs/tmpfs/aa_vcrop"
 #define PAD_FILE "/fs/tmpfs/aa_vpad"
 #define RESTART_FILE "/fs/tmpfs/aa_restart"
+#define FILM_FILE "/fs/tmpfs/film_video"
 #define ACK_MAX_MS 1000
 #define ACK_PACE_MS 150
 #define ACK_POLL_MS 5
@@ -73,6 +74,8 @@ extern const char aa_hu_key[];
 #define TRAIL_OLD "/HBpersistence/aad_trail.old"
 #define TRAIL_MAX 131072
 #define WHEEL_FILE "/HBpersistence/aa_wheel"
+#define ROTARY_FILE "/HBpersistence/aa_rotary"
+#define KEY_SK_SW 10
 #define WHEEL_STALE_US 2000000ULL
 #define WHEEL_SEND_US 500000ULL
 #define STAMP_MOD 100000000L
@@ -159,6 +162,7 @@ static struct {
 	pthread_mutex_t graph_lock;
 	pthread_cond_t graph_cond;
 	int graph_want;
+	int graph_lent;
 	int graph_busy;
 	int video_started;
 	int quiet;
@@ -188,6 +192,7 @@ static struct {
 	int src_loading;
 	const char *joy;
 	int keymap[32];
+	int rotary_only;
 	int key_hold;
 	uint64_t key_us;
 	uint64_t pic_us;
@@ -700,31 +705,6 @@ static int phone_wait_ms(void)
 	return (int)((g.phone_wait_us - now) / 1000) + 1;
 }
 
-static void nav_text(char *dst, size_t cap, const char *src)
-{
-	size_t i;
-
-	for (i = 0; i + 1 < cap && src[i]; i++)
-		dst[i] = (unsigned char)src[i] < 0x20 ? ' ' : src[i];
-	dst[i] = 0;
-}
-
-static void nav_line(int kind, const char *line)
-{
-	static char last[5][300];
-
-	if (kind < 0) {
-		memset(last, 0, sizeof(last));
-		return;
-	}
-	if (!strcmp(last[kind], line))
-		return;
-	if (kind == 0)
-		memset(last, 0, sizeof(last));
-	snprintf(last[kind], sizeof(last[kind]), "%s", line);
-	hmi_send(line);
-}
-
 static const char *tab_field(char **p)
 {
 	char *s = *p, *e = strchr(s, '\t');
@@ -792,58 +772,10 @@ static void media_request(const char *line)
 		hmi_send("AAB NONE\n");
 }
 
-static void nav_turn(const uint8_t *rgi, int n, const char *road)
-{
-	char line[300], text[100];
-	int i, len = snprintf(line, sizeof(line), "NAVTURN ");
-
-	for (i = 0; i < n; i++)
-		len += snprintf(line + len, sizeof(line) - len, i ? ",%u" : "%u", rgi[i]);
-	nav_text(text, sizeof(text), road);
-	snprintf(line + len, sizeof(line) - len, " %s\n", text);
-	nav_line(1, line);
-}
-
 static void nav_cb(void *ctx, const struct aa_nav *nav)
 {
-	static struct aa_nav turn;
-	static int rht = 1, dist = -1;
-	char line[160], text[120];
-	uint8_t rgi[RGI_MAX];
-
 	(void)ctx;
-	if (nav->has & AA_NAV_STATUS) {
-		snprintf(line, sizeof(line), "NAVSTATUS %d\n", nav->status);
-		nav_line(0, line);
-		if (nav->status == AA_NAV_REROUTING)
-			nav_turn(rgi, rgi_recalc(rgi), "");
-		if (nav->status != AA_NAV_ACTIVE)
-			memset(&turn, 0, sizeof(turn));
-	}
-	if (nav->has & AA_NAV_TURN) {
-		if (nav->maneuver != turn.maneuver || strcmp(nav->road, turn.road))
-			dist = -1;
-		turn = *nav;
-	}
-	if (nav->has & AA_NAV_DIST)
-		dist = nav->dist_m;
-	if ((nav->has & AA_NAV_TURN) || ((nav->has & AA_NAV_DIST) && rgi_is_destination(turn.maneuver))) {
-		rgi_road(turn.maneuver, turn.exit, turn.angle, turn.road, text, sizeof(text));
-		nav_turn(rgi, rgi_maneuver(turn.maneuver, turn.exit, turn.angle, dist, &rht, rgi), text);
-	}
-	if (nav->has & AA_NAV_DIST) {
-		snprintf(line, sizeof(line), "NAVDIST %d\n", nav->dist_m);
-		nav_line(2, line);
-	}
-	if (nav->has & AA_NAV_DEST) {
-		snprintf(line, sizeof(line), "NAVDEST %d %d\n", nav->dest_m, nav->dest_s);
-		nav_line(3, line);
-	}
-	if (nav->has & AA_NAV_ROAD) {
-		nav_text(text, sizeof(text), nav->cur_road);
-		snprintf(line, sizeof(line), "NAVROAD %s\n", text);
-		nav_line(4, line);
-	}
+	nav_lines(nav, hmi_send);
 }
 
 static void shown(int on)
@@ -1670,6 +1602,8 @@ static void hmi_key(char type, int code, int a, int b, long stamp)
 
 		if (code >= 0 && code < 32)
 			k = g.keymap[code];
+		if (!k && code == KEY_SK_SW && g.rotary_only)
+			k = AA_KEY_RIGHT;
 		if (k && g.key_hold) {
 			aa_send_key(g.aa, k, down);
 			sent = 1;
@@ -1970,6 +1904,7 @@ static void run_session(void)
 	unlink(IOM_WANT_IDR);
 	unlink(IOM_PICTURE);
 	g.video_started = 0;
+	g.graph_lent = 0;
 	g.pictured = 0;
 	pthread_mutex_lock(&g.aa_lock);
 	g.linked = 0;
@@ -1979,6 +1914,7 @@ static void run_session(void)
 	cfg.video_fps_code = g.fps_code;
 	cfg.tls_chacha = g.tls_chacha;
 	cfg.version_minor = g.version_minor;
+	cfg.rotary_only = g.rotary_only = !access(ROTARY_FILE, F_OK);
 	g.vr_start_us = 0;
 	g.key_us = 0;
 	g.pic_us = 0;
@@ -1992,8 +1928,8 @@ static void run_session(void)
 	g.pause_wait_idr = 0;
 	if (g.crop_w && g.crop_w < cfg.touch_w)
 		cfg.margin_w = cfg.touch_w - g.crop_w;
-	logmsg("sensors 0x%x, car %s %s, driver on the %s", cfg.sensors, cfg.name, cfg.model,
-	       cfg.right_hand_drive ? "right" : "left");
+	logmsg("sensors 0x%x, car %s %s, driver on the %s%s", cfg.sensors, cfg.name, cfg.model,
+	       cfg.right_hand_drive ? "right" : "left", cfg.rotary_only ? ", rotary-only mode" : "");
 	g.aa = aa_new(&cfg, &io, aa_hu_cert, aa_hu_key);
 	if (g.aa)
 		car_state(g.aa);
@@ -2060,6 +1996,18 @@ static void run_session(void)
 			feedrm_take_lost();
 			request_graph();
 		}
+		if (g.graph_lent && (g.shown || access(FILM_FILE, F_OK))) {
+			g.graph_lent = 0;
+			logmsg("video: the film is done with the decoder");
+			feedrm_take_lost();
+			request_graph();
+		} else if (g.hmi_fd >= 0 && !g.shown && g.video_started == 2 && g.graph_fd >= 0 &&
+			   !access(FILM_FILE, F_OK)) {
+			g.graph_lent = 1;
+			logmsg("video: a film takes the decoder");
+			stop_graph();
+			feedrm_take_lost();
+		}
 		if (g.warm_s && !g.warm_armed && g.video_started == 2 && g.graph_fd >= 0) {
 			g.warm_armed = 1;
 			g.warm_at_us = now_us(NULL) + (uint64_t)g.warm_s * 1000000;
@@ -2082,6 +2030,7 @@ static void run_session(void)
 	g.src_drop_us = 0;
 	pthread_mutex_unlock(&g.aa_lock);
 	g.video_started = 0;
+	g.graph_lent = 0;
 	g.media_flow = 0;
 	stall_step(STALL_MAIN, "end: play_take", 1);
 	play_take(0);
@@ -2500,7 +2449,7 @@ int main(int argc, char **argv)
 			hmi_send("SESSION 0\n");
 		}
 		stall_step(STALL_MAIN, "end: nav_line", 1);
-		nav_line(-1, "");
+		nav_reset();
 		stall_step(STALL_MAIN, "end: stop_graph", 1);
 		stop_graph();
 		stall_step(STALL_MAIN, "end: shown", 1);

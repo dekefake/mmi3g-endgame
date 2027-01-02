@@ -7,7 +7,7 @@ A switch that keeps the stock navigation's map database from starting. The navig
 
 | File | Change |
 |---|---|
-| SETUP MMI > MMI 3G endgame "Navigation maps" checkbox (model 110200, `AppSettings`) | unchecked creates `/HBpersistence/navmaps_off`, checked deletes it; takes effect on the next restart |
+| SETUP MMI > MMI 3G endgame "Load stock navigation" checkbox (model 110200, `AppSettings`) | unchecked creates `/HBpersistence/navmaps_off`, checked deletes it; takes effect on the next restart |
 | `vdev-logvolmgr.sh` → ifs-root `/usr/bin/vdev-logvolmgr` | with the flag set: appends `skipped: <args>` to `/tmp/navmaps.log` and exits; otherwise execs the stock binary |
 | stock `vdev-logvolmgr` → efs-system `bin/vdev-logvolmgr` | the real map database manager |
 
@@ -31,7 +31,7 @@ Nothing else of the navigation can be skipped from outside:
 
 - The engine (SPHNavigation, SPHMapViewer) runs inside MMI3GApplication and is started by the Java navigation app
   over DSI. The starter's NAVI package is empty.
-- Android Auto needs the Java navigation app. NAV switches to it before `AndroidAutoLink` shows Android Auto over it,
+- Android Auto needs the Java navigation app. NAV switches to it before `PhoneLink` shows Android Auto over it,
   and the cluster turn arrows go through its `ClusterService` external guidance (`DSIResponseContainer.isRgActive`).
 - `ndr` and `vdev-flexgps` stay: `aad` takes the car GPS from `/dev/flexgps`. `ndr` runs with `-e=lvm` and finds
   no `/dev/lvm` with the maps off.
