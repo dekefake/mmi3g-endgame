@@ -34,6 +34,7 @@ import de.audi.atip.timer.Timer;
 import de.audi.atip.timer.TimerListener;
 import de.audi.tghu.combi.app.LatinText;
 import de.audi.tghu.fwhmi.AndroidAutoLink;
+import de.audi.tghu.hmi.view.Theme;
 import de.audi.tghu.settings.app.Activator;
 import de.audi.tghu.settings.app.CombiProcessor;
 import de.audi.tghu.settings.app.DiagnosisHandler;
@@ -115,6 +116,8 @@ RangeListener {
         this.modelPool.volumePopupChoice.setValue(VolumePopup.isEnabled() ? 1 : 0);
         this.modelPool.clusterLatinChoice.setChoiceListener(this);
         this.modelPool.clusterLatinChoice.setValue(LatinText.isEnabled() ? 1 : 0);
+        this.modelPool.themeChoice.setChoiceListener(this);
+        this.modelPool.themeChoice.setValue(Theme.getCurrent());
         this.modelPool.settingsTimeMetrics.setMetricsListener(this);
         this.modelPool.settingsDateMetrics.setMetricsListener(this);
         this.modelPool.settingsTimeTimeSourceChoice.setChoiceListener(this);
@@ -377,6 +380,13 @@ RangeListener {
             case 110207: {
                 LatinText.setEnabled(n2 == 1);
                 this.modelPool.clusterLatinChoice.setValue(n2);
+                break;
+            }
+            case 110208: {
+                if (Theme.choose(n2)) {
+                    this.modelPool.themeChoice.setValue(n2);
+                    this.updateRestartPending();
+                }
                 break;
             }
             case 110206: {
@@ -799,7 +809,7 @@ RangeListener {
     }
 
     private void updateRestartPending() {
-        boolean bl = this.modelPool.navMapsChoice.getValue() != (this.bootNavMapsOff ? 0 : 1) || this.modelPool.aacChoice.getValue() != (this.bootA2dpSbc ? 0 : 1);
+        boolean bl = this.modelPool.navMapsChoice.getValue() != (this.bootNavMapsOff ? 0 : 1) || this.modelPool.aacChoice.getValue() != (this.bootA2dpSbc ? 0 : 1) || this.modelPool.themeChoice.getValue() != Theme.getCurrent();
         this.modelPool.restartPendingChoice.setValue(bl ? 1 : 0);
     }
 

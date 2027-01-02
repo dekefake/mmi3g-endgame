@@ -106,7 +106,7 @@ public class SoftKeyWidgetEvolution extends AbstractSoftKeyWidget
     }
     
     private void addLitKey(final Composite composite) {
-        final int key = Theme.key(super.screenFactory);
+        final int key = Theme.isEnabled() ? Theme.key(super.screenFactory) : -1;
         if (key < 0 || Theme.corner(key) != this.getCorner()) {
             return;
         }

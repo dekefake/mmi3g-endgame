@@ -27,6 +27,7 @@ import de.audi.tghu.hmi.view.MultilineLabelWidget;
 import de.audi.tghu.hmi.view.ScreenWidget;
 import de.audi.tghu.hmi.view.SpellerControllerEurope;
 import de.audi.tghu.hmi.view.TemperatureCellWidget;
+import de.audi.tghu.hmi.view.Theme;
 import de.audi.tghu.hmi.view.ToolTipWidget;
 import de.audi.tghu.hmi.view.evolution.CommonWidgetTemplatesEvolution;
 import de.audi.tghu.hmi.view.evolution.CursorBarWidgetEvolution;
@@ -768,11 +769,15 @@ public class MediaScreenBag3 {
         functionWheelWidgetEvolution.add(buttonWidget7);
         functionWheelWidgetEvolution.add(buttonWidget8);
         functionWheelWidgetEvolution.setTooltip(choiceLabelWidget);
-        LabelWidget labelWidget2 = new LabelWidget(200, 166, 400, 84);
+        LabelWidget labelWidget2 = new LabelWidget(337, 237, 121, 30);
         labelWidget2.setAlignment(2, 5);
         labelWidget2.setPaints(MediaScreenFactory.getPaintArray(2));
-        labelWidget2.setFonts(FontFactory.getFonts(10));
+        labelWidget2.setFonts(FontFactory.getFonts(2));
         labelWidget2.setModelID(20149);
+        if (Theme.isEnabled()) {
+            labelWidget2.setBounds(200, 166, 400, 84);
+            labelWidget2.setFonts(FontFactory.getFonts(10));
+        }
         DecoratorWidget decoratorWidget = new DecoratorWidget(255, 114, 276, 269);
         decoratorWidget.setBitmaps(new int[]{8554, -1, -1, -1});
         FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);

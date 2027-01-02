@@ -1,32 +1,53 @@
 #!/usr/bin/env python3
-"""The modern theme's bitmaps and font (research/THEME.md).
+"""The files of an HMI theme (research/THEME.md) from its directory, src/theme/<id>.
 
-  theme.py images DIR FONT   restyle the stock HMI images in DIR (lsd/images of efs-system) in place, add the new ones
-  theme.py font SRC OUT      the HMI's font from the variable Sofia Sans Semi Condensed
+  theme.py files THEME STOCK FONT OUT   theme.properties and the images that differ from the stock ones in STOCK
+                                        (lsd/images of efs-system), lettered in FONT, into OUT
+  theme.py font THEME OUT               the theme's font.ttf with the HMI's private characters and line metrics
 """
 import glob
 import math
 import os
 import re
+import shutil
+import struct
 import sys
 import unicodedata
+import zlib
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-THEME_JAVA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../src/lsd/de/audi/tghu/hmi/view/Theme.java")
+ACCENT_KEYS = ("media", "car", "navigation", "phone")
+ACCENTS = []
 
 
-def accents():
-    """The section colours from Theme.java: media, car, navigation, phone."""
-    with open(THEME_JAVA, encoding="utf-8") as f:
-        found = re.findall(r"0xFF([0-9A-Fa-f]{6})", re.search(r"ACCENTS = new int\[\]\{([^}]*)\}", f.read()).group(1))
-    if len(found) != 4:
-        sys.exit("%s: four ACCENTS expected" % THEME_JAVA)
-    return [tuple(bytes.fromhex(c)) for c in found]
+def properties(theme):
+    """theme.properties, checked: the HMI skips a theme it cannot read."""
+    path = os.path.join(theme, "theme.properties")
+    name = os.path.basename(os.path.normpath(theme))
+    if not re.fullmatch("[a-z0-9_-]{1,32}", name) or name == "original":
+        sys.exit("%s: a theme's directory has a name of a-z, 0-9, _ and -, other than original" % theme)
+    p = {}
+    with open(path, encoding="ascii") as f:
+        for line in f:
+            line = line.strip()
+            if line and line[0] != "#":
+                key, eq, value = line.partition("=")
+                if not eq or "\\" in value:
+                    sys.exit("%s: %r is not key=value" % (path, line))
+                p[key.strip()] = value.strip()
+    if not 0 < len(p.get("name", "")) <= 20:
+        sys.exit("%s: name has 1 to 20 characters" % path)
+    for key in ACCENT_KEYS:
+        if not re.fullmatch("[0-9A-Fa-f]{6}", p.get(key, "")):
+            sys.exit("%s: %s is a colour, RRGGBB" % (path, key))
+    if os.path.exists(os.path.join(theme, "font.ttf")) and not p.get("font"):
+        sys.exit("%s: font is the family name of font.ttf" % path)
+    ACCENTS[:] = [tuple(bytes.fromhex(p[key])) for key in ACCENT_KEYS]
+    return p
 
 
-ACCENTS = accents()
 # the stock accents and the hue range (degrees) their pixels lie in
 STOCK = [((255, 110, 0), 13, 45), ((255, 0, 0), -14, 13), ((47, 155, 255), 196, 226), ((60, 252, 12), 84, 126)]
 WHITE, TEXT, SECONDARY, DISABLED = (255, 255, 255), (0xD3, 0xD8, 0xE0), (0x98, 0xA1, 0xAE), (0x62, 0x6A, 0x76)
@@ -36,7 +57,7 @@ RAIL = 72
 KEY_H = 86
 
 # colours that mean something by themselves: road signs, photos, test pictures, tyre and fluid warnings
-KEEP = {48018, 48019, 48020, 48090, 48091, 48092, 48101, 48102, 48103, 48104, 68137, 118002, 118003}
+KEEP = {28188, 38009, 68271, 48018, 48019, 48020, 48090, 48091, 48092, 48101, 48102, 48103, 48104, 68137, 118002, 118003}
 
 # control panel keys in the order of Theme.KEYS, with their Lucide outlines (ISC licence, theme/LICENSE-lucide)
 KEYS = [
@@ -520,9 +541,30 @@ TABS = {*range(8048, 8060), *range(8061, 8064), *range(8191, 8203), *range(8204,
 ON_BLACK = {*range(8067, 8073), *range(8075, 8078), *range(8105, 8116), *range(8448, 8454), *range(8470, 8473)}
 
 
-def images(top, font_path):
+def save(im, path):
+    im.save(path, optimize=True)
+    if im.mode == "RGB":
+        # the dithered backgrounds pack better with every row filtered by its left neighbour, which Pillow does not try
+        a = np.asarray(im).astype("int16")
+        a[:, 1:] -= a[:, :-1].copy()
+        rows = np.hstack([np.ones((im.height, 1), "uint8"), a.astype("uint8").reshape(im.height, -1)]).tobytes()
+        chunks = ((b"IHDR", struct.pack(">IIBBBBB", *im.size, 8, 2, 0, 0, 0)), (b"IDAT", zlib.compress(rows, 9)), (b"IEND", b""))
+        data = b"\x89PNG\r\n\x1a\n" + b"".join(struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d)) for t, d in chunks)
+        if len(data) < os.path.getsize(path):
+            with open(path, "wb") as f:
+                f.write(data)
+
+
+def files(theme, top, font_path, out):
+    p = properties(theme)
     drawn = chrome(font_path)
+    modules = {os.path.basename(d) for d in glob.glob(os.path.join(top, "*")) if os.path.isdir(d)}
     seen = set()
+
+    def target(module, i):
+        os.makedirs(os.path.join(out, "images", module), exist_ok=True)
+        return os.path.join(out, "images", module, "%d.png" % i)
+
     for path in sorted(glob.glob(os.path.join(top, "*", "*.png"))):
         name = os.path.basename(path)[:-4]
         if not name.isdigit() or int(name) in KEEP:
@@ -544,21 +586,38 @@ def images(top, font_path):
         else:
             new = recolour(off_black(im) if i in ON_BLACK else im)
         seen.add(i)
-        new.save(path, optimize=True)
+        if new.convert("RGBA").tobytes() != im.convert("RGBA").tobytes():
+            save(new, target(os.path.basename(os.path.dirname(path)), i))
     for i in sorted(set(drawn) - seen):
         if 8640 <= i < 8658:
-            drawn[i].save(os.path.join(top, "HMISystemEvolution", "%d.png" % i), optimize=True)
+            save(drawn[i], target("HMISystemEvolution", i))
         else:
             print("%d.png: no such stock image, not drawn" % i, file=sys.stderr)
+    # images the theme brings itself replace the made ones
+    for path in sorted(glob.glob(os.path.join(theme, "images", "**", "*"), recursive=True)):
+        if os.path.isdir(path):
+            continue
+        module, name = os.path.split(os.path.relpath(path, os.path.join(theme, "images")))
+        if module not in modules or not re.fullmatch("[0-9]+[.]png", name):
+            sys.exit("%s: not images/<module>/<id>.png with a module of lsd/images" % path)
+        shutil.copyfile(path, target(module, int(name[:-4])))
+    with open(os.path.join(out, "theme.properties"), "w", encoding="ascii", newline="\n") as f:
+        f.writelines("%s=%s\n" % (key, p[key]) for key in ("name", *ACCENT_KEYS, "font") if key in p)
 
 
-def font(src, out):
+def font(theme, out):
+    props = properties(theme)
     from fontTools.pens.ttGlyphPen import TTGlyphPen
     from fontTools.pens.transformPen import TransformPen
     from fontTools.ttLib import TTFont
     from fontTools.varLib.instancer import instantiateVariableFont
-    f = TTFont(src)
-    instantiateVariableFont(f, {"wght": 450}, inplace=True)
+    f = TTFont(os.path.join(theme, "font.ttf"))
+    if "glyf" not in f:
+        sys.exit("%s: font.ttf has no TrueType outlines" % theme)
+    if "fvar" in f:
+        instantiateVariableFont(f, {**{a.axisTag: a.defaultValue for a in f["fvar"].axes}, "wght": float(props.get("font.weight", 450))}, inplace=True)
+    if f["name"].getDebugName(1) != props["font"]:
+        sys.exit("%s: font.ttf is the family %r, theme.properties has %r" % (theme, f["name"].getDebugName(1), props["font"]))
     for tag in ("GPOS", "GSUB", "GDEF", "STAT"):
         if tag in f:
             del f[tag]
@@ -626,7 +685,7 @@ def font(src, out):
         if t.isUnicode():
             t.cmap.update(codes)
     # the stock line metrics at the stock glyph size, so text sits where the screens expect it
-    scale = 1.10
+    scale = float(props.get("font.scale", 1))
     upm = round(f["head"].unitsPerEm / scale)
     f["head"].unitsPerEm = upm
     f["hhea"].ascent, f["hhea"].descent, f["hhea"].lineGap = round(upm * 1927 / 2048), -round(upm * 483 / 2048), 0
@@ -634,7 +693,9 @@ def font(src, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] in ("images", "font"):
-        {"images": images, "font": font}[sys.argv[1]](*sys.argv[2:])
+    if len(sys.argv) == 6 and sys.argv[1] == "files":
+        files(*sys.argv[2:])
+    elif len(sys.argv) == 4 and sys.argv[1] == "font":
+        font(*sys.argv[2:])
     else:
         sys.exit(__doc__)

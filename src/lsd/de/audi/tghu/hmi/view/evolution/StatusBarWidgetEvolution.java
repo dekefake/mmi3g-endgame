@@ -20,6 +20,7 @@ import de.audi.tghu.hmi.view.ICellManager;
 import de.audi.tghu.hmi.view.ImageCellWidget;
 import de.audi.tghu.hmi.view.LabelCellWidget;
 import de.audi.tghu.hmi.view.RedrawContext;
+import de.audi.tghu.hmi.view.Theme;
 import fi.hybrid.a2dg.Graphics2D;
 import fi.hybrid.a2dg.Path;
 import fi.hybrid.hwg.Bitmap;
@@ -41,7 +42,7 @@ implements ICellManager {
     private static final int GAP_TEMPERATURE_RIGHT = 7;
     private static final int SPACER_WIDTH = 3;
     private static final int STYLE_MAP_Y_OFFSET = 1;
-    private static final int STANDARD_Y_OFFSET = 7;
+    private static final int THEME_Y_OFFSET = 7;
     private static final int COMPOSITE_STATUSBAR_ROOT = 0;
     private static final int COMPOSITE_STATUSBAR_STANDARD = 1;
     private static final int COMPOSITE_CLOCK = 2;
@@ -137,7 +138,7 @@ implements ICellManager {
     }
 
     private int getRestingY() {
-        return this.y + (this.renderStyle == 1 ? 0 : STANDARD_Y_OFFSET);
+        return this.y + (Theme.isEnabled() && this.renderStyle != 1 ? THEME_Y_OFFSET : 0);
     }
 
     public void disconnecting() {
@@ -693,10 +694,54 @@ implements ICellManager {
 
     private void renderFrameTexture(final RedrawContext redrawContext) {
         StatusBarWidgetEvolution.renderedStyle = 0;
+        StatusBarWidgetEvolution.centerPartPoly[0] = 1.0f;
+        StatusBarWidgetEvolution.centerPartPoly[1] = 0.0f;
+        StatusBarWidgetEvolution.centerPartPoly[2] = 27.0f;
+        StatusBarWidgetEvolution.centerPartPoly[3] = 5.5f;
+        StatusBarWidgetEvolution.centerPartPoly[4] = 5.5f;
+        StatusBarWidgetEvolution.centerPartPoly[5] = 90.0f;
+        StatusBarWidgetEvolution.centerPartPoly[6] = 6.5f;
+        StatusBarWidgetEvolution.centerPartPoly[7] = 32.0f;
+        StatusBarWidgetEvolution.centerPartPoly[8] = this.centerFrameContentWidth - 6.5f;
+        StatusBarWidgetEvolution.centerPartPoly[9] = 5.5f;
+        StatusBarWidgetEvolution.centerPartPoly[10] = 5.5f;
+        StatusBarWidgetEvolution.centerPartPoly[11] = 90.0f;
+        StatusBarWidgetEvolution.centerPartPoly[12] = this.centerFrameContentWidth - 1.0f;
+        StatusBarWidgetEvolution.centerPartPoly[13] = 27.0f;
+        StatusBarWidgetEvolution.centerPartPoly[14] = 0.0f;
+        StatusBarWidgetEvolution.centerPartPath.clear();
+        StatusBarWidgetEvolution.centerPartPath.append(StatusBarWidgetEvolution.centerPartCmds, StatusBarWidgetEvolution.centerPartPoly);
+        int n = 2;
+        if (super.etcStatusCell != null && this.checkVisibilityOfCell(super.etcStatusCell)) {
+            n += this.etcCellWidth;
+            this.appendSpacerPath(n);
+            n += 3;
+        }
+        if (this.temperatureCellWidth > 0) {
+            n += this.temperatureCellWidth + 7;
+            this.appendSpacerPath(n);
+            n += 3;
+        }
+        if (this.checkVisibilityOfCell(super.phoneStatusCell)) {
+            n = n + (this.clockCellWidth + 4);
+            this.appendSpacerPath(n);
+            n += 3;
+        }
         final Graphics2D instance = Graphics2D.getInstance();
         instance.bindTarget(StatusBarWidgetEvolution.centerFrameTexture);
         instance.clear(0);
+        if (!Theme.isEnabled()) {
+            instance.setStroke(RedrawContext.whitePaint);
+            instance.setStrokeWidth(2.0f);
+            instance.setFill(RedrawContext.PAINT_SHADE);
+            instance.fillAndStrokePath(StatusBarWidgetEvolution.centerPartPath);
+        }
         instance.releaseTarget();
+    }
+
+    private void appendSpacerPath(int n) {
+        centerPartPath.appendLine(n + 1, 0.0f, n + 1, 32.0f);
+        centerPartPath.appendLine(n + 2, 0.0f, n + 2, 32.0f);
     }
 
     private void renderFrameMapTexture(RedrawContext redrawContext) {

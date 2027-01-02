@@ -26,6 +26,7 @@ import de.audi.tghu.hmi.view.RotaryActionWidget;
 import de.audi.tghu.hmi.view.ScreenWidget;
 import de.audi.tghu.hmi.view.SubmenuWidget;
 import de.audi.tghu.hmi.view.TemperatureCellWidget;
+import de.audi.tghu.hmi.view.Theme;
 import de.audi.tghu.hmi.view.evolution.CommonWidgetTemplatesEvolution;
 import de.audi.tghu.hmi.view.evolution.CursorBarWidgetEvolution;
 import de.audi.tghu.hmi.view.evolution.FishcanWidgetEvolution;
@@ -973,17 +974,24 @@ public class MediaScreenBag2 {
         functionWheelWidgetEvolution.add(buttonWidget7);
         functionWheelWidgetEvolution.add(buttonWidget8);
         functionWheelWidgetEvolution.setTooltip(choiceLabelWidget);
-        LabelWidget labelWidget2 = new LabelWidget(200, 138, 400, 40);
+        LabelWidget labelWidget2 = new LabelWidget(340, 214, 121, 30);
         labelWidget2.setAlignment(2, 5);
         labelWidget2.setTextId(27246);
         labelWidget2.setPaints(MediaScreenFactory.getPaintArray(2));
         labelWidget2.setFonts(FontFactory.getFonts(2));
         labelWidget2.setReplacementIDs(new int[]{20216});
-        LabelWidget labelWidget3 = new LabelWidget(200, 178, 400, 84);
+        if (Theme.isEnabled()) {
+            labelWidget2.setBounds(200, 138, 400, 40);
+        }
+        LabelWidget labelWidget3 = new LabelWidget(337, 253, 127, 30);
         labelWidget3.setAlignment(2, 5);
         labelWidget3.setPaints(MediaScreenFactory.getPaintArray(2));
-        labelWidget3.setFonts(FontFactory.getFonts(10));
+        labelWidget3.setFonts(FontFactory.getFonts(2));
         labelWidget3.setModelID(20237);
+        if (Theme.isEnabled()) {
+            labelWidget3.setBounds(200, 178, 400, 84);
+            labelWidget3.setFonts(FontFactory.getFonts(10));
+        }
         DecoratorWidget decoratorWidget = new DecoratorWidget(255, 114, 276, 269);
         decoratorWidget.setBitmaps(new int[]{8554, -1, -1, -1});
         FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
@@ -1343,11 +1351,15 @@ public class MediaScreenBag2 {
         functionWheelWidgetEvolution.add(buttonWidget7);
         functionWheelWidgetEvolution.add(buttonWidget8);
         functionWheelWidgetEvolution.setTooltip(choiceLabelWidget2);
-        LabelWidget labelWidget = new LabelWidget(200, 166, 400, 84);
+        LabelWidget labelWidget = new LabelWidget(337, 237, 121, 30);
         labelWidget.setAlignment(2, 5);
         labelWidget.setPaints(MediaScreenFactory.getPaintArray(2));
-        labelWidget.setFonts(FontFactory.getFonts(10));
+        labelWidget.setFonts(FontFactory.getFonts(2));
         labelWidget.setModelID(20149);
+        if (Theme.isEnabled()) {
+            labelWidget.setBounds(200, 166, 400, 84);
+            labelWidget.setFonts(FontFactory.getFonts(10));
+        }
         DecoratorWidget decoratorWidget = new DecoratorWidget(255, 114, 276, 269);
         decoratorWidget.setBitmaps(new int[]{8554, -1, -1, -1});
         FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);
@@ -1843,11 +1855,15 @@ public class MediaScreenBag2 {
         functionWheelWidgetEvolution.add(buttonWidget7);
         functionWheelWidgetEvolution.add(buttonWidget8);
         functionWheelWidgetEvolution.setTooltip(choiceLabelWidget2);
-        LabelWidget labelWidget = new LabelWidget(200, 166, 400, 84);
+        LabelWidget labelWidget = new LabelWidget(337, 253, 127, 30);
         labelWidget.setAlignment(2, 5);
         labelWidget.setPaints(MediaScreenFactory.getPaintArray(2));
-        labelWidget.setFonts(FontFactory.getFonts(10));
+        labelWidget.setFonts(FontFactory.getFonts(2));
         labelWidget.setModelID(20237);
+        if (Theme.isEnabled()) {
+            labelWidget.setBounds(200, 166, 400, 84);
+            labelWidget.setFonts(FontFactory.getFonts(10));
+        }
         DecoratorWidget decoratorWidget = new DecoratorWidget(255, 114, 276, 269);
         decoratorWidget.setBitmaps(new int[]{8554, -1, -1, -1});
         FishcanWidgetEvolution fishcanWidgetEvolution = new FishcanWidgetEvolution(1, 100, 60, 600, 362);

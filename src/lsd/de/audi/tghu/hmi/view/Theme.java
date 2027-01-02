@@ -2,11 +2,20 @@ package de.audi.tghu.hmi.view;
 
 import de.audi.atip.hmi.view.AbstractScreenFactory;
 import fi.hybrid.a2dg.SolidPaint;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Arrays;
 import java.util.Hashtable;
+import java.util.Properties;
+import java.util.Vector;
 
 /**
- * Colours and chrome of the modern theme (research/THEME.md). The screens keep the stock paint values; text and
- * graphics are mapped to the theme's when a widget asks RedrawContext for them.
+ * The HMI's themes (research/THEME.md): the original look and one for each directory in DIRECTORY, picked in SETUP MMI
+ * and read once at start. The screens keep the stock paint values; text and graphics are mapped to the theme's when a
+ * widget asks RedrawContext for them.
  */
 public class Theme {
     public static final int TEXT = 0xFFD3D8E0;
@@ -18,9 +27,14 @@ public class Theme {
     public static final int CAR = 1;
     public static final int NAVI = 2;
     public static final int PHONE = 3;
-    private static final int[] ACCENTS = new int[]{0xFFFF9A3D, 0xFFF4434F, 0xFF52A8FF, 0xFF3FD69B};
+    private static final String[] ACCENT_KEYS = new String[]{"media", "car", "navigation", "phone"};
 
-    /** Bitmaps in images/HMISystemEvolution, each followed by those of the other accents. */
+    private static final String DIRECTORY = "/mnt/efs-system/lsd/themes/";
+    private static final String CHOICE_FILE = "/HBpersistence/theme";
+    private static final String ORIGINAL = "original";
+    private static final String DEFAULT = "modern";
+
+    /** Bitmaps in the theme's images/HMISystemEvolution, each followed by those of the other accents. */
     public static final int BITMAP_BACKGROUND = 8640;
     public static final int BITMAP_ROW = 8644;
     /** The lit keys of the rails, in the order of KEYS. */
@@ -33,15 +47,160 @@ public class Theme {
     private static final int KEY_HEIGHT = 86;
     private static final Hashtable paints = new Hashtable();
     private static int lastKey = -1;
-    private static boolean enabled = false;
+    private static final Vector ids = new Vector();
+    private static final Vector names = new Vector();
+    private static int current = 0;
+    private static String images;
+    private static String font;
+    private static int[] accents;
 
     /** For the 800x480 display; the 3G Basic shares these classes and stays stock. */
     public static void enable() {
-        enabled = true;
+        if (ids.isEmpty()) {
+            Theme.find();
+            current = Theme.pick(Theme.readChoice());
+            if (current > 0) {
+                Theme.load((String)ids.elementAt(current));
+            }
+        }
+    }
+
+    private static void find() {
+        ids.addElement(ORIGINAL);
+        names.addElement("Original");
+        String[] stringArray = new File(DIRECTORY).list();
+        if (stringArray == null) {
+            return;
+        }
+        Arrays.sort(stringArray);
+        for (int i = 0; i < stringArray.length; ++i) {
+            Properties properties = Theme.read(stringArray[i]);
+            if (properties != null) {
+                ids.addElement(stringArray[i]);
+                names.addElement(properties.getProperty("name", stringArray[i]));
+            }
+        }
+    }
+
+    /** The chosen theme, else the default one: a newer firmware may lack the theme that was chosen. */
+    private static int pick(String string) {
+        int n = ids.indexOf(string);
+        return n >= 0 ? n : Math.max(0, ids.indexOf(DEFAULT));
+    }
+
+    private static void load(String string) {
+        Properties properties = Theme.read(string);
+        accents = Theme.parseAccents(properties);
+        font = properties.getProperty("font");
+        images = DIRECTORY + string + "/images/";
+    }
+
+    /** A theme's properties, null when it is not one the HMI can show. */
+    private static Properties read(String string) {
+        Properties properties = new Properties();
+        InputStream inputStream = null;
+        try {
+            inputStream = new FileInputStream(DIRECTORY + string + "/theme.properties");
+            properties.load(inputStream);
+            Theme.parseAccents(properties);
+            return properties;
+        }
+        catch (Exception exception) {
+            AbstractWidget.logChannel.log(10000, "Theme#read %1 is not a theme: %2", (Object)string, (Object)exception);
+            return null;
+        }
+        finally {
+            Theme.close(inputStream);
+        }
+    }
+
+    private static int[] parseAccents(Properties properties) {
+        int[] nArray = new int[ACCENT_KEYS.length];
+        for (int i = 0; i < nArray.length; ++i) {
+            nArray[i] = 0xFF000000 | Integer.parseInt(properties.getProperty(ACCENT_KEYS[i]), 16);
+        }
+        return nArray;
+    }
+
+    private static String readChoice() {
+        InputStream inputStream = null;
+        try {
+            inputStream = new FileInputStream(CHOICE_FILE);
+            byte[] byArray = new byte[64];
+            int n = inputStream.read(byArray);
+            return n < 0 ? "" : new String(byArray, 0, n).trim();
+        }
+        catch (IOException iOException) {
+            return "";
+        }
+        finally {
+            Theme.close(inputStream);
+        }
+    }
+
+    private static void close(InputStream inputStream) {
+        if (inputStream != null) {
+            try {
+                inputStream.close();
+            }
+            catch (IOException iOException) {}
+        }
+    }
+
+    /** The themes to choose from; the first is the original look. */
+    public static int getCount() {
+        return names.size();
+    }
+
+    public static String getName(int n) {
+        return (String)names.elementAt(n);
+    }
+
+    /** The theme the HMI started with. */
+    public static int getCurrent() {
+        return current;
+    }
+
+    /** Stores the theme for the next start; false when it could not be stored. */
+    public static boolean choose(int n) {
+        if (n < 0 || n >= ids.size()) {
+            return false;
+        }
+        FileOutputStream fileOutputStream = null;
+        try {
+            fileOutputStream = new FileOutputStream(CHOICE_FILE);
+            fileOutputStream.write(((String)ids.elementAt(n)).getBytes());
+            return true;
+        }
+        catch (IOException iOException) {
+            AbstractWidget.logChannel.log(10000, "Theme#choose %1 failed", (Object)CHOICE_FILE);
+            return false;
+        }
+        finally {
+            if (fileOutputStream != null) {
+                try {
+                    fileOutputStream.close();
+                }
+                catch (IOException iOException) {}
+            }
+        }
     }
 
     public static boolean isEnabled() {
-        return enabled;
+        return current > 0;
+    }
+
+    /** The font of the theme, or the stock one. */
+    public static String font(String stock) {
+        return font == null ? stock : font;
+    }
+
+    /** The file of an image: the theme's if it has one, else the stock one. */
+    public static String image(String root, String string) {
+        if (images != null && new File(images + string).exists()) {
+            return images + string;
+        }
+        return root + string;
     }
 
     /** MEDIA, CAR, NAVI or PHONE for a stock accent or its dimmed soft key shade, -1 for any other colour. */
@@ -74,19 +233,19 @@ public class Theme {
     }
 
     public static int graphics(int stock) {
-        if (!enabled) {
+        if (!Theme.isEnabled()) {
             return stock;
         }
         int n = Theme.section(stock);
         if (n >= 0) {
-            return ACCENTS[n];
+            return accents[n];
         }
         return Theme.neutral(stock);
     }
 
     /** Text is neutral; only a highlighted soft key (state 3) keeps the accent. */
     public static int text(int state, int stock) {
-        if (!enabled) {
+        if (!Theme.isEnabled()) {
             return stock;
         }
         if (Theme.section(stock) < 0) {

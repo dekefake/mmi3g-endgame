@@ -13,6 +13,7 @@ import de.audi.tghu.hmi.view.Layout;
 import de.audi.tghu.hmi.view.LineDescription;
 import de.audi.tghu.hmi.view.RedrawContext;
 import de.audi.tghu.hmi.view.WidgetConstants;
+import de.audi.tghu.hmi.view.Theme;
 import fi.hybrid.a2dg.Graphics2D;
 import fi.hybrid.hwg.Bitmap;
 import fi.hybrid.hwg.Composite;
@@ -98,18 +99,43 @@ WidgetConstants {
     private static final int TEXT_EXPORT_MAX_DATE_WIDTH = 200;
     private static final int POPIN_DELTA_TURNOVER = 5;
 
-    /** The theme's soft key lamps are the same bar in every car. */
     private static void computeVehicleDependentParameters() {
-        skNWLampX = 0;
-        skNWLampY = 9;
-        skNELampX = 76;
-        skNELampY = 9;
-        skSWLampX = 0;
-        skSWLampY = 158;
-        skSELampX = 75;
-        skSELampY = 158;
-        bitmapOffsetSoftkey = 5;
-        skTelOffsetY = -25;
+        int n = SysConst.getSysConst(30);
+        if (Theme.isEnabled()) {
+            // the lamps are the same bar in every car
+            skNWLampX = 0;
+            skNWLampY = 9;
+            skNELampX = 76;
+            skNELampY = 9;
+            skSWLampX = 0;
+            skSWLampY = 158;
+            skSELampX = 75;
+            skSELampY = 158;
+            bitmapOffsetSoftkey = 5;
+            skTelOffsetY = -25;
+        } else if (n == 3 || n == 4) {
+            skNWLampX = 0;
+            skNWLampY = 17;
+            skNELampX = 76;
+            skNELampY = 17;
+            skSWLampX = 0;
+            skSWLampY = 150;
+            skSELampX = 75;
+            skSELampY = 150;
+            bitmapOffsetSoftkey = 5;
+            skTelOffsetY = -25;
+        } else {
+            skNWLampX = 39;
+            skNWLampY = 58;
+            skNELampX = 30;
+            skNELampY = 58;
+            skSWLampX = 39;
+            skSWLampY = 18;
+            skSELampX = 29;
+            skSELampY = 18;
+            bitmapOffsetSoftkey = 0;
+            skTelOffsetY = 0;
+        }
     }
 
     private static void initializeStaticBitmapParameters() {
@@ -120,7 +146,7 @@ WidgetConstants {
 
     private static void initializeStaticCompositeParameters() {
         LayoutEvolution.staticCompositeParameters[8] = new int[]{74, 245};
-        LayoutEvolution.staticCompositeParameters[9] = new int[]{624, 46};
+        LayoutEvolution.staticCompositeParameters[9] = Theme.isEnabled() ? new int[]{624, 46} : new int[]{80, 22};
         LayoutEvolution.staticCompositeParameters[10] = new int[]{22, 22};
         LayoutEvolution.staticCompositeParameters[11] = new int[]{22, 22};
         LayoutEvolution.staticCompositeParameters[14] = new int[]{80, 1};

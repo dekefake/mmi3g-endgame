@@ -7,6 +7,7 @@ import de.audi.atip.hmi.view.AbstractScreenFactory;
 import de.audi.tghu.hmi.view.AbstractFunctionWheelWidget;
 import de.audi.tghu.hmi.view.HMITerminalImpl;
 import de.audi.tghu.hmi.view.RedrawContext;
+import de.audi.tghu.hmi.view.Theme;
 
 public class FunctionWheelWidgetEvolution
 extends AbstractFunctionWheelWidget {
@@ -22,7 +23,7 @@ extends AbstractFunctionWheelWidget {
     }
 
     public void connected(HMITerminalImpl hMITerminalImpl, AbstractScreenFactory abstractScreenFactory, boolean bl) {
-        if (!this.rowLaidOut) {
+        if (Theme.isEnabled() && !this.rowLaidOut) {
             this.layoutRow();
             this.rowLaidOut = true;
         }
