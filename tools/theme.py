@@ -427,6 +427,10 @@ def chrome(font_path):
         out[i] = chevron(30, 13, [(7, 9), (15, 3), (23, 9)], accent)
     for i, accent in per_accent((8128, 8373), (8130, 8489), (8294, 8441), (8074, 8081)):
         out[i] = chevron(30, 13, [(7, 4), (15, 10), (23, 4)], accent)
+    for i, w, h, size, tilt in ((38005, 133, 42, 42, 0), (38010, 133, 42, 42, 0), (38006, 80, 125, 64, 16), (38008, 80, 125, 64, -16)):
+        c = Canvas(w, h)
+        c.mask_at(icon(KEYS[7][2], size).rotate(tilt, Image.BICUBIC), (w - size) // 2, (h - size) // 2, ACCENTS[3])
+        out[i] = c.im
     for i in (38000, 38001, 38020):
         out[i] = Image.new("RGBA", (61, 23))
     for i in (38002, 38003, 38018):

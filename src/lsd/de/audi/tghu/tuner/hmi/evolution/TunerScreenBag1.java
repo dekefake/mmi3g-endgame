@@ -118,7 +118,7 @@ public class TunerScreenBag1 {
         labelWidget.setPaints(TunerScreenFactory.getPaintArray(4));
         labelWidget.setFonts(FontFactory.getFonts(7));
         labelWidget.setModelID(10031);
-        LabelWidget labelWidget2 = new LabelWidget(498, 158, 120, 50);
+        LabelWidget labelWidget2 = new LabelWidget(508, 158, 120, 50);
         labelWidget2.setAlignment(1, 5);
         labelWidget2.setPaints(TunerScreenFactory.getPaintArray(4));
         labelWidget2.setFonts(FontFactory.getFonts(5));

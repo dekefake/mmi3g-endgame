@@ -3,8 +3,8 @@
 The 800x480 HMI (3G High) restyled: a dark background lit in the section's colour, key rails instead of the knob's
 metal surround, one plate behind the focused row instead of the arc with the ball, a row of keys instead of the function
 wheel, and Sofia Sans instead of Univers. The 3G Basic shares most of the classes and stays stock (`Theme.enable()` is only
-called for the High's terminal). The screens themselves are untouched apart from the function screens' labels: everything
-goes through the widgets they share.
+called for the High's terminal). Nearly everything goes
+through the widgets its 1100 or so screens share; only the tuning, media control and Bluetooth playing screens are laid out anew.
 
 ## Design
 
@@ -20,11 +20,12 @@ goes through the widgets they share.
 |---|---|
 | Colours, bitmap ids, which key an application has | `src/lsd/de/audi/tghu/hmi/view/Theme.java` |
 | Stock paints to theme colours | `RedrawContext`: `getColor` is for text, `getPaint` and `getAccent` for graphics |
-| Background | `HWGManager.updateBackground`; none while the display context has a map, video or browser behind the HMI |
+| Background | `HWGManager.updateBackground`; none while the display context has a map, video or browser behind the HMI, and none on screens without the frame: display off and sleep must stay black |
 | Focused row, scroll arrows | `CursorBarWidgetEvolution` |
 | Rails, soft key lamps | `SoftKeyWidgetEvolution`, positions in `LayoutEvolution` |
 | Function keys | `AbstractFunctionWheelWidget.layoutRow` places the screens' wheel buttons in a row; clockwise becomes left to right |
 | FM scale | `BandScaleWidget` |
+| Bluetooth playing screen | `NowPlayingWidget`, with `TrackProgressWidget` there and in its control menu |
 | Bitmaps and font | `tools/theme.py`, run by `tools/pack_fw.sh` |
 
 `tools/theme.py images` works on the stock images while the card is packed, so no Audi artwork is in the repo: it moves
@@ -42,4 +43,6 @@ load the stock file by path. The rail and key outlines are Lucide's (ISC, `src/t
 - US units pick another stock font (`FontLoader`, country variants 1 to 3 and 10 to 12), Asian ones their own; both keep it.
 - The open combo box shows its background outside the frame in the emulator, as stock does there: QEMU does not apply
   the composite's mask.
+- Seen in the emulator with the EU card: radio, iPod and Bluetooth playback, telephone with a call, directory, Car and Setup
+  menus, parking display, volume pop-up. Not seen: maps (no navigation data there), climate pop-ups, DVD video, Android Auto.
 - Not run on a car yet. The background is one more 800x480 layer for the NV18 to draw.
