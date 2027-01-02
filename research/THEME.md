@@ -35,6 +35,7 @@ To go back without the menu: `echo original > /HBpersistence/theme` in a shell o
   section keeps a colour of its own, as in the stock HMI: media amber, car red, navigation blue, phone green.
 - The rails are the control panel: NAV, INFO, CAR, SETUP left and RADIO, MEDIA, NAME, TEL right, with the key of the
   current application lit. Right-hand drive cars have the two groups swapped on the panel; the rails do not follow yet.
+- A call shows one handset. Stock draws two, each up or down, and a line between them (38005 to 38008).
 - The bar next to each soft key label is the key's lamp: dim when the key does something, lit while its menu is open.
 
 ## Where things are
@@ -73,8 +74,12 @@ load it by path. The rail and key outlines are Lucide's (ISC, `src/theme/LICENSE
   differ between two runs of that build. The climate pop-ins (about 30 ids from 60080 to 60113) cannot be shown by id and were not compared.
   With a theme, used by hand: radio, iPod and Bluetooth playback, a call, directory, Car and Setup, parking with sensors, voice control, volume
   pop-up, and an Android Auto session with `aa-phone`. Not seen: a map picture (no navigation data there), DVD video, a camera picture.
+- Tested on a car: Q5 8R, 3G High EU, head unit 8T1 035 666 E. Seen there: a map with a route, Bluetooth playback, a call, directory, the Car menu,
+  the seat heating pop-up and the parking sensors. The trim round its display covers about 4 pixels at the right edge, so the soft key labels
+  and lamps are 8 pixels further in than stock (`Theme.SOFT_KEY_INSET`, `INSET` in `tools/theme.py`); that change and the single handset
+  of the call screens have only run in the emulator.
 - The selector was tested with two more themes, a stored theme that does not exist, an empty choice and an unreadable `theme.properties`:
   the HMI starts with `Original` and leaves the broken theme out of the list.
 - The US and Chinese sources were only compiled, against the EU class library (it lacks one class that the Chinese `HWGManager` uses); their
   cards were not built with the selector.
-- Not run on a car yet. The background is one more 800x480 layer for the NV18 to draw.
+- The background is one more 800x480 layer for the NV18 to draw.
