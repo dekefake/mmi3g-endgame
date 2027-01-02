@@ -100,6 +100,7 @@ public class HWGManager implements IGUIManager
     private Composite[] containerComposites;
     private Composite clippingComposite;
     private Bitmap background;
+    private Bitmap lightBackground;
     private int terminalID;
     private ArrayList menuLinePool;
     private Context context;
@@ -458,10 +459,11 @@ public class HWGManager implements IGUIManager
     }
     
     public TextElement getTextElement(final Font font, final String string, final int color) {
+        final int c = Theme.isLight() ? Theme.lightColor(color) : color;
         if (HWGManager.useTextElementCache && this.textElementCache.size() > 0) {
             final TextElement textElement = (TextElement)this.textElementCache.remove(0);
             textElement.setFont(font);
-            textElement.setColor(color);
+            textElement.setColor(c);
             textElement.setString(string);
             textElement.setPosition(0, 0);
             textElement.enableFade(false);
@@ -469,7 +471,7 @@ public class HWGManager implements IGUIManager
             return textElement;
         }
         HWGManager.logHybridCalls.log(10000000, "HWGManager#getTextElement before getTextElement call");
-        final TextElement textElement2 = this.graphicsHWG.createTextElement(font, string, color);
+        final TextElement textElement2 = this.graphicsHWG.createTextElement(font, string, c);
         HWGManager.logHybridCalls.log(10000000, "HWGManager#getTextElement after getTextElement call");
         ++this.drawablesConstructed;
         ++this.textElementsConstructed;
@@ -643,7 +645,24 @@ public class HWGManager implements IGUIManager
     /** The theme's background behind the current screen, or none while the display context has a map or video there. */
     public void updateBackground() {
         final int section = (this.currentScreen == null) ? -1 : this.currentScreen.getBackgroundSection();
-        final Bitmap bitmap = (section < 0) ? null : this.getPermanentBitmap(Theme.BITMAP_BACKGROUND + section, 1);
+        Bitmap bitmap = null;
+        if (section >= 0) {
+            if (Theme.isLight()) {
+                if (this.lightBackground == null) {
+                    final int w = this.layout.getDistance(1);
+                    final int h = this.layout.getDistance(2);
+                    this.lightBackground = this.graphicsHWG.createBitmap(1, w, h);
+                    final fi.hybrid.a2dg.Graphics2D g = fi.hybrid.a2dg.Graphics2D.getInstance();
+                    g.bindTarget(this.lightBackground);
+                    g.clear(Theme.LIGHT_BG);
+                    g.releaseTarget();
+                    this.lightBackground.setPosition(0, 0);
+                }
+                bitmap = this.lightBackground;
+            } else {
+                bitmap = this.getPermanentBitmap(Theme.BITMAP_BACKGROUND + section, 1);
+            }
+        }
         if (bitmap != this.background) {
             if (this.background != null) {
                 this.releaseDrawable(this.background);

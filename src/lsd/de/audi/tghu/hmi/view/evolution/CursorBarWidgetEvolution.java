@@ -390,6 +390,9 @@ implements AnimationListener {
         final Composite composite = super.composites[4];
         composite.clearDrawables();
         if (super.showCursor) {
+            if (Theme.isLight()) {
+                this.cursorLineTexture.setModulateColor(Theme.lightColor(-1));
+            }
             composite.setOpacity(super.opacity);
             composite.addDrawable(this.cursorLineTexture, 0);
         }

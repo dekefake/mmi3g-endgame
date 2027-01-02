@@ -605,6 +605,9 @@ SharedStorageComboboxTimer {
                     this.renderArrowDownTexture(redrawContext, bitmap, true);
                     this.sharedStorage.storeBitmap(6, bitmap);
                 }
+                if (Theme.isLight()) {
+                    bitmap.setModulateColor(Theme.lightColor(-1));
+                }
                 Composite composite;
                 if ((composite = this.sharedStorage.getComposite(3)) == null) {
                     composite = this.terminal.getHWGManager().getComposite(40, 40);
@@ -624,6 +627,9 @@ SharedStorageComboboxTimer {
                     this.renderArrowDownTexture(redrawContext, bitmap, false);
                     this.sharedStorage.setBitmapDirty(5, false);
                 }
+                if (Theme.isLight()) {
+                    bitmap.setModulateColor(redrawContext.getColor(this.getCurrentVisState()));
+                }
                 this.composites[0].addDrawable(bitmap, -1);
                 bitmap.setPosition(this.x, 0);
             }
@@ -633,6 +639,9 @@ SharedStorageComboboxTimer {
                 bitmap = this.terminal.getHWGManager().getBitmap(3, 40, 40);
                 this.renderArrowDownTexture(redrawContext, bitmap, false);
                 this.sharedStorage.storeBitmap(7, bitmap);
+            }
+            if (Theme.isLight()) {
+                bitmap.setModulateColor(redrawContext.getColor(this.getCurrentVisState()));
             }
             this.sharedStorage.getComposite(1).addDrawable(bitmap, -1);
         }
@@ -700,6 +709,9 @@ SharedStorageComboboxTimer {
                 } else if (this.sharedStorage.isBitmapDirty(3)) {
                     this.renderClosedPathTexture(bitmap);
                     this.sharedStorage.setBitmapDirty(3, false);
+                }
+                if (Theme.isLight()) {
+                    bitmap.setModulateColor(Theme.lightColor(-1));
                 }
                 bitmap.setPosition(this.x, 0);
                 this.composites[0].addDrawable(bitmap, -1);
@@ -853,6 +865,9 @@ SharedStorageComboboxTimer {
             bitmap = this.renderHookTexture();
             this.sharedStorage.storeBitmap(0, bitmap);
         }
+        if (Theme.isLight()) {
+            bitmap.setModulateColor(Theme.lightColor(-1));
+        }
         Composite composite = this.sharedStorage.getComposite(5);
         if (composite == null) {
             composite = this.terminal.getHWGManager().getComposite(40, 40);
@@ -926,7 +941,7 @@ SharedStorageComboboxTimer {
             }
             textElement.setPosition(98, (int)(this.calculateMorphingImageTransform() + this.calculateMorphingOffset() + (float)n3 + (float)(n % this.visibleRowsPerPage * this.rowOverall) + 0.5f));
             if (n == this.focusedIndex) {
-                textElement.setColor(-1);
+                textElement.setColor(Theme.lightColor(-1));
             } else {
                 textElement.setColor(n2);
             }
@@ -961,6 +976,9 @@ SharedStorageComboboxTimer {
     private void renderOpenPath(RedrawContext redrawContext) {
         if (this.openPathTexture == null) {
             this.openPathTexture = this.terminal.getHWGManager().getBitmap(3, 450, 300);
+        }
+        if (Theme.isLight()) {
+            this.openPathTexture.setModulateColor(Theme.lightColor(-1));
         }
         this.openPathTexture.setPosition(0, 0);
         this.openComposite.addDrawable(this.openPathTexture, -1);

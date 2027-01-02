@@ -18,7 +18,7 @@ A theme has the layout above with its own colours, and if it wants its own font 
 
 | In `src/theme/<id>/` | What |
 |---|---|
-| `theme.properties` | `name` (1 to 20 characters, shown in the selector) and the section colours `media`, `car`, `navigation`, `phone` as `RRGGBB`; all required |
+| `theme.properties` | `name` (1 to 20 characters, shown in the selector) and the section colours `media`, `car`, `navigation`, `phone` as `RRGGBB`; all required. Optional `style=light` keeps the stock layout and font in light colours (in-memory PNG adaptation, no extra images in flash) |
 | `font.ttf` | Optional, with `font=` its family name in `theme.properties`. TrueType outlines; `font.weight` (450) picks the weight of a variable font, `font.scale` (1) its size. Without it the theme has the stock font |
 | `images/<module>/<id>.png` | Optional; replaces the image of that id, for instance `images/HMISystemEvolution/8640.png` for the media background. `<module>` is a directory of `lsd/images`, the size should be the stock image's |
 

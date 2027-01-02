@@ -562,42 +562,45 @@ def save(im, path):
 
 def files(theme, top, font_path, out):
     p = properties(theme)
-    drawn = chrome(font_path)
+    os.makedirs(out, exist_ok=True)
     modules = {os.path.basename(d) for d in glob.glob(os.path.join(top, "*")) if os.path.isdir(d)}
-    seen = set()
 
     def target(module, i):
         os.makedirs(os.path.join(out, "images", module), exist_ok=True)
         return os.path.join(out, "images", module, "%d.png" % i)
 
-    for path in sorted(glob.glob(os.path.join(top, "*", "*.png"))):
-        name = os.path.basename(path)[:-4]
-        if not name.isdigit() or int(name) in KEEP:
-            continue
-        i = int(name)
-        with Image.open(path) as im:
-            im.load()
-        if i not in drawn and im.mode not in ("RGB", "RGBA"):
-            continue  # a greyscale image may be loaded as a mask
-        if i in drawn:
-            new = drawn[i]
-            if new.size != im.size and new.size != (FUNCTION_KEY, FUNCTION_KEY):
-                print("%s: %dx%d, the theme's is %dx%d; only recoloured" % (path, *im.size, *new.size), file=sys.stderr)
-                new = recolour(im)
-        elif i in (68143, 68184):
-            new = popin(im)
-        elif i in TABS:
-            new = untab(im)
-        else:
-            new = recolour(off_black(im) if i in ON_BLACK else im)
-        seen.add(i)
-        if new.convert("RGBA").tobytes() != im.convert("RGBA").tobytes():
-            save(new, target(os.path.basename(os.path.dirname(path)), i))
-    for i in sorted(set(drawn) - seen):
-        if 8640 <= i < 8658:
-            save(drawn[i], target("HMISystemEvolution", i))
-        else:
-            print("%d.png: no such stock image, not drawn" % i, file=sys.stderr)
+    if p.get("style") != "light":
+        drawn = chrome(font_path)
+        seen = set()
+
+        for path in sorted(glob.glob(os.path.join(top, "*", "*.png"))):
+            name = os.path.basename(path)[:-4]
+            if not name.isdigit() or int(name) in KEEP:
+                continue
+            i = int(name)
+            with Image.open(path) as im:
+                im.load()
+            if i not in drawn and im.mode not in ("RGB", "RGBA"):
+                continue  # a greyscale image may be loaded as a mask
+            if i in drawn:
+                new = drawn[i]
+                if new.size != im.size and new.size != (FUNCTION_KEY, FUNCTION_KEY):
+                    print("%s: %dx%d, the theme's is %dx%d; only recoloured" % (path, *im.size, *new.size), file=sys.stderr)
+                    new = recolour(im)
+            elif i in (68143, 68184):
+                new = popin(im)
+            elif i in TABS:
+                new = untab(im)
+            else:
+                new = recolour(off_black(im) if i in ON_BLACK else im)
+            seen.add(i)
+            if new.convert("RGBA").tobytes() != im.convert("RGBA").tobytes():
+                save(new, target(os.path.basename(os.path.dirname(path)), i))
+        for i in sorted(set(drawn) - seen):
+            if 8640 <= i < 8658:
+                save(drawn[i], target("HMISystemEvolution", i))
+            else:
+                print("%d.png: no such stock image, not drawn" % i, file=sys.stderr)
     # images the theme brings itself replace the made ones
     for path in sorted(glob.glob(os.path.join(theme, "images", "**", "*"), recursive=True)):
         if os.path.isdir(path):
@@ -607,7 +610,7 @@ def files(theme, top, font_path, out):
             sys.exit("%s: not images/<module>/<id>.png with a module of lsd/images" % path)
         shutil.copyfile(path, target(module, int(name[:-4])))
     with open(os.path.join(out, "theme.properties"), "w", encoding="ascii", newline="\n") as f:
-        f.writelines("%s=%s\n" % (key, p[key]) for key in ("name", *ACCENT_KEYS, "font") if key in p)
+        f.writelines("%s=%s\n" % (key, p[key]) for key in ("name", "style", *ACCENT_KEYS, "font") if key in p)
 
 
 def font(theme, out):

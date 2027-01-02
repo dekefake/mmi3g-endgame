@@ -172,7 +172,15 @@ implements IImageLoader {
                 bitmap = this.terminal.getHWGManager().getGraphicsHWG().createBitmap(n2, (InputStream)object, false);
             } else {
                 AbstractWidget.widgetsActivator.logTimestamp("ImageLoader.loadHybridImage: loading file: " + (String)object);
-                bitmap = this.terminal.getHWGManager().getGraphicsHWG().createBitmap(n2, (String)object, false);
+                InputStream adaptedStream = null;
+                if (n >= 0 && this.terminal.getTerminalID() == 0 && Theme.isLight()) {
+                    adaptedStream = PngLightAdapter.adaptFile((String)object);
+                }
+                if (adaptedStream != null) {
+                    bitmap = this.terminal.getHWGManager().getGraphicsHWG().createBitmap(n2, adaptedStream, false);
+                } else {
+                    bitmap = this.terminal.getHWGManager().getGraphicsHWG().createBitmap(n2, (String)object, false);
+                }
             }
             logHybridCalls.log(10000000, "ImageLoader#doLoadHybridBitmap after createBitmap call for id: %1 size: %2 : %3", (long)n, (long)bitmap.getWidth(), (long)bitmap.getHeight());
         }

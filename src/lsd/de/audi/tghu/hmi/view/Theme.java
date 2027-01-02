@@ -22,6 +22,7 @@ public class Theme {
     public static final int TEXT_SECONDARY = 0xFF98A1AE;
     public static final int TEXT_DISABLED = 0xFF626A76;
     public static final int TEXT_UNAVAILABLE = 0xFF464C56;
+    public static final int LIGHT_BG = 0xFFEEF1F5;
 
     public static final int MEDIA = 0;
     public static final int CAR = 1;
@@ -51,6 +52,7 @@ public class Theme {
     private static final Vector ids = new Vector();
     private static final Vector names = new Vector();
     private static int current = 0;
+    private static boolean light = false;
     private static String images;
     private static String font;
     private static int[] accents;
@@ -90,6 +92,7 @@ public class Theme {
 
     private static void load(String string) {
         Properties properties = Theme.read(string);
+        light = "light".equals(properties.getProperty("style"));
         accents = Theme.parseAccents(properties);
         font = properties.getProperty("font");
         images = DIRECTORY + string + "/images/";
@@ -187,7 +190,11 @@ public class Theme {
     }
 
     public static boolean isEnabled() {
-        return current > 0;
+        return current > 0 && !light;
+    }
+
+    public static boolean isLight() {
+        return light;
     }
 
     /** The font of the theme, or the stock one. */
@@ -233,6 +240,9 @@ public class Theme {
     }
 
     public static int graphics(int stock) {
+        if (light) {
+            return Theme.lightColor(stock);
+        }
         if (!Theme.isEnabled()) {
             return stock;
         }
@@ -245,6 +255,9 @@ public class Theme {
 
     /** Text is neutral; only a highlighted soft key (state 3) keeps the accent. */
     public static int text(int state, int stock) {
+        if (light) {
+            return Theme.lightColor(stock);
+        }
         if (!Theme.isEnabled()) {
             return stock;
         }
@@ -255,6 +268,73 @@ public class Theme {
             return TEXT_SECONDARY;
         }
         return state == 3 ? Theme.graphics(stock) : TEXT;
+    }
+
+    /** Adapts stock dark-mode ARGB colours for crisp readability on LIGHT_BG. */
+    public static int lightColor(int argb) {
+        if (!light) {
+            return argb;
+        }
+        int a = (argb >>> 24) & 0xFF;
+        if (a == 0) {
+            return argb;
+        }
+        int r = (argb >>> 16) & 0xFF;
+        int g = (argb >>> 8) & 0xFF;
+        int b = argb & 0xFF;
+
+        int max = Math.max(r, Math.max(g, b));
+        int min = Math.min(r, Math.min(g, b));
+        int chroma = max - min;
+
+        if (chroma <= 24) {
+            int lum = (r * 77 + g * 150 + b * 29) >> 8;
+            if (lum >= 200) {
+                return (a << 24) | 0x141820;
+            }
+            if (lum <= 24) {
+                return (a << 24) | 0x141820;
+            }
+            int mapped = 116 + ((200 - lum) * 32) / 176;
+            if (mapped < 96) {
+                mapped = 96;
+            }
+            if (mapped > 152) {
+                mapped = 152;
+            }
+            return (a << 24) | (mapped << 16) | (mapped << 8) | Math.min(255, mapped + 8);
+        }
+
+        int nr = r;
+        int ng = g;
+        int nb = b;
+        if (r >= g && r >= b) {
+            if (g > 75 && b < 80) {
+                nr = (r * 76) / 100;
+                ng = (g * 62) / 100;
+                nb = (b * 55) / 100;
+            } else if (chroma < 90) {
+                nr = (r * 76) / 100;
+                ng = (g * 66) / 100;
+                nb = (b * 68) / 100;
+            } else {
+                nr = (r * 78) / 100;
+                ng = (g * 45) / 100;
+                nb = Math.max(nb, 22);
+            }
+        } else if (g >= r && g >= b) {
+            nr = (r * 55) / 100;
+            ng = (g * 54) / 100;
+            nb = (b * 60) / 100;
+        } else {
+            nr = (r * 60) / 100;
+            ng = (g * 62) / 100;
+            nb = (b * 76) / 100;
+        }
+        if (nr < 0) nr = 0; else if (nr > 255) nr = 255;
+        if (ng < 0) ng = 0; else if (ng > 255) ng = 255;
+        if (nb < 0) nb = 0; else if (nb > 255) nb = 255;
+        return (a << 24) | (nr << 16) | (ng << 8) | nb;
     }
 
     private static int neutral(int stock) {

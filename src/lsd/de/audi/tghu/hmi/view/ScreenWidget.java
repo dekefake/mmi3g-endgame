@@ -236,7 +236,13 @@ public class ScreenWidget extends AbstractWidget implements Screen, TimerListene
 
     /** Section whose background this screen gets, -1 when a map, video or browser shows through it. */
     int getBackgroundSection() {
-        if (!Theme.isEnabled() || !this.hasFrame() || !this.isOpaque() || this.paints == null || this.paints.length < 2) {
+        if ((!Theme.isEnabled() && !Theme.isLight()) || !this.hasFrame() || !this.isOpaque()) {
+            return -1;
+        }
+        if (Theme.isLight()) {
+            return 0;
+        }
+        if (this.paints == null || this.paints.length < 2) {
             return -1;
         }
         final int n = (this.colorScheme << 2) + 1;
