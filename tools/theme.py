@@ -328,10 +328,13 @@ def lit_key(key, font):
     return c.im
 
 
+INSET = 8  # Theme.SOFT_KEY_INSET
+
+
 def lamp(corner, accent, lit):
     c = Canvas(82, 30)
     left, top = corner < 2, corner % 2 == 0
-    x = 11 if left else 82 - 11 - 44 + (0 if top else 1)
+    x = 11 + INSET if left else 82 - 11 - INSET - 44 + (0 if top else 1)
     y = 4 if top else 15
     c.rect(x, y, x + 44, y + 3, accent, 1 if lit else 0.38, r=1.5)
     return c.im
@@ -473,11 +476,13 @@ def chrome(font_path):
         out[i] = chevron(30, 13, [(7, 9), (15, 3), (23, 9)], accent)
     for i, accent in per_accent((8128, 8373), (8130, 8489), (8294, 8441), (8074, 8081)):
         out[i] = chevron(30, 13, [(7, 4), (15, 10), (23, 4)], accent)
-    for i, w, h in ((38005, 133, 42), (38010, 133, 42), (38006, 80, 125), (38008, 80, 125)):
+    # Stock draws a call as two handsets, each up or down, on a line. Here the line is one handset and the two are empty.
+    for i, w, h, size in ((38010, 133, 42, 42), (38007, 242, 29, 29)):
         c = Canvas(w, h)
-        c.mask_at(icon(KEYS[7][2], 42), (w - 42) // 2, (h - 42) // 2, ACCENTS[3])
+        c.mask_at(icon(KEYS[7][2], size), (w - size) // 2, (h - size) // 2, ACCENTS[3])
         out[i] = c.im
-    out[38007] = Image.new("RGBA", (242, 29))
+    for i, w, h in ((38005, 133, 42), (38006, 80, 125), (38008, 80, 125)):
+        out[i] = Image.new("RGBA", (w, h))
     for i, x in ((68027, 0), (68028, 0), (68036, 4), (68037, 4)):  # the climate screens' left and right zone markers
         c = Canvas(80, 20)
         c.rect(x, 8, x + 76, 12, ACCENTS[1] if i in (68027, 68036) else WHITE, 1 if i in (68027, 68036) else 0.14, r=2)

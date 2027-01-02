@@ -44,6 +44,8 @@ public class Theme {
     private static final String[] KEYS = new String[]{"HMINavi", "HMIInfo", "HMICar", "HMISettings", "HMITuner", "HMIMedia", "HMIAddressBook", "HMIPhone"};
     private static final int KEYS_PER_CORNER = 2;
     private static final int KEY_HEIGHT = 86;
+    /** How much further in than stock the soft key labels are: the trim round the display covers its edge. tools/theme.py has it for the lamps. */
+    private static final int SOFT_KEY_INSET = 8;
     private static final Hashtable paints = new Hashtable();
     private static int lastKey = -1;
     private static final Vector ids = new Vector();
@@ -302,6 +304,14 @@ public class Theme {
     /** Corner (0 NW, 1 SW, 2 NE, 3 SE) whose soft key bitmap draws the key. */
     public static int corner(int key) {
         return key / KEYS_PER_CORNER;
+    }
+
+    /** Where a label starts; only the soft keys' labels are 208x50. */
+    public static int softKeyLabelX(int x, int width, int height) {
+        if (!Theme.isEnabled() || width != 208 || height != 50) {
+            return x;
+        }
+        return x < 400 ? x + SOFT_KEY_INSET : x - SOFT_KEY_INSET;
     }
 
     public static int keyY(int key) {
