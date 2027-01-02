@@ -78,8 +78,8 @@ extends LabelWidget {
         }
     }
 
-    protected void freeTextElements() {
+    public void disconnecting() {
+        super.disconnecting();
         this.freeLines();
-        super.freeTextElements();
     }
 }
