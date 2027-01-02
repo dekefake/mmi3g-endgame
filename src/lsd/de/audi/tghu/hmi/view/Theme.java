@@ -32,7 +32,6 @@ public class Theme {
     private static final String DIRECTORY = "/mnt/efs-system/lsd/themes/";
     private static final String CHOICE_FILE = "/HBpersistence/theme";
     private static final String ORIGINAL = "original";
-    private static final String DEFAULT = "modern";
 
     /** Bitmaps in the theme's images/HMISystemEvolution, each followed by those of the other accents. */
     public static final int BITMAP_BACKGROUND = 8640;
@@ -82,10 +81,9 @@ public class Theme {
         }
     }
 
-    /** The chosen theme, else the default one: a newer firmware may lack the theme that was chosen. */
+    /** The chosen theme, else the original look: a newer firmware may lack the theme that was chosen. */
     private static int pick(String string) {
-        int n = ids.indexOf(string);
-        return n >= 0 ? n : Math.max(0, ids.indexOf(DEFAULT));
+        return Math.max(0, ids.indexOf(string));
     }
 
     private static void load(String string) {

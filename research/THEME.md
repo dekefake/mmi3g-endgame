@@ -3,7 +3,7 @@
 The 800x480 HMI (3G High) has a theme selector: SETUP > Settings > MMI 3G endgame > Theme. `Original` is the stock look, and each
 directory under `src/theme/` is one more entry. The choice is kept in `/HBpersistence/theme` (the directory's name) and read once when
 the HMI starts, so it applies after a restart of the MMI. Without a choice, or when the firmware no longer has the chosen theme,
-the HMI starts with `modern`. The 3G Basic shares most of the classes and stays stock (`Theme.enable()` is only called for the
+the HMI starts with `Original`. The 3G Basic shares most of the classes and stays stock (`Theme.enable()` is only called for the
 High's terminal).
 
 With a theme the HMI has a dark background lit in the section's colour, key rails instead of the knob's metal surround, one plate behind
@@ -74,7 +74,7 @@ load it by path. The rail and key outlines are Lucide's (ISC, `src/theme/LICENSE
   With a theme, used by hand: radio, iPod and Bluetooth playback, a call, directory, Car and Setup, parking with sensors, voice control, volume
   pop-up, and an Android Auto session with `aa-phone`. Not seen: a map picture (no navigation data there), DVD video, a camera picture.
 - The selector was tested with two more themes, a stored theme that does not exist, an empty choice and an unreadable `theme.properties`:
-  the HMI starts with `modern` and leaves the broken theme out of the list.
+  the HMI starts with `Original` and leaves the broken theme out of the list.
 - The US and Chinese sources were only compiled, against the EU class library (it lacks one class that the Chinese `HWGManager` uses); their
   cards were not built with the selector.
 - Not run on a car yet. The background is one more 800x480 layer for the NV18 to draw.
